@@ -6,9 +6,9 @@ The project asks when mathematical structure, proof identity and transformation 
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Which classical proofs can a compositional geometry distinguish?** Thinness would force every parallel pair to agree in every model satisfying these cut and identity equations. A complete separating invariant would instead specify the proof information such a model could retain. [Q05-request-04](open/Q05-request-04.md)
-2. **Can one finite geometric language present dependent products at every nesting depth?** A fully faithful initial presentation would settle substitution, binding and definitional equality throughout this fragment. An obstruction would identify an expressiveness limit of the proposed local moves. [Q06-request-03](open/Q06-request-03.md)
-3. **Can fidelity be decided uniformly across dimensions?** A decision theorem would classify every finite input passing the intersection check; undecidability would explain why a complete effective recognition programme for that class must stop. [Q02-request-05](open/Q02-request-05.md)
+1. **Can edits in several partial diagrams keep a shared object consistent?** A criterion would decide when every visible edit can be realized reversibly without hidden changes after a round trip. An obstruction would tell us when a proposed collection of views needs extra information or restricted edits. This directly addresses simultaneous manipulation, even in domains with a complete calculus already available. [Q13-request-01](open/Q13-request-01.md)
+2. **Which classical proofs can a compositional geometry distinguish?** Thinness would force every parallel pair to agree in every model satisfying these cut and identity equations. A complete separating invariant would instead specify the proof information such a model could retain. [Q05-request-04](open/Q05-request-04.md)
+3. **Can one finite geometric language present dependent products at every nesting depth?** A fully faithful initial presentation would settle substitution, binding and definitional equality throughout this fragment. An obstruction would identify an expressiveness limit of the proposed local moves. [Q06-request-03](open/Q06-request-03.md)
 
 ## Current frontier
 
@@ -16,6 +16,7 @@ These requests can proceed independently. Literature-wide novelty is unverified.
 
 | Request | Current mathematical obligation |
 | --- | --- |
+| [Q13-request-01](open/Q13-request-01.md) | Characterize coherent reversible editing across constrained partial views. |
 | [Q02-request-05](open/Q02-request-05.md) | Is faithful molecular comparison decidable uniformly in dimension? |
 | [Q05-request-04](open/Q05-request-04.md) | Which classical proof distinctions survive the universal cut quotient? |
 | [Q06-request-03](open/Q06-request-03.md) | Is there a finite geometric calculus for the free dependent product theory? |
