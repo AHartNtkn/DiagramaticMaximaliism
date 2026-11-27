@@ -1,5 +1,11 @@
 # Addressed research
 
+## Completed assignments
+
+[Q08](Q08.md) gives a canonical split-then-sum diagram for every commutative monoid theory with the equation ax = bx, a > b ≥ 1. One mixed reduction bounds the multiplicity at each input-output pair. [Submitted proof](../responses/Q08R.md)
+
+## Earlier findings
+
 The following narrower questions have answers in the initial researcher notes. Entries summarize the researchers’ arguments and link to their evidence.
 
 | Addressed question | Reported conclusion | Related proposal |
@@ -10,4 +16,4 @@ The following narrower questions have answers in the initial researcher notes. E
 | Can every classical cut reduction be invertible while preserving exact proof identity? | No. Two distinct cut-free results would become equal. [Response](../../InitialDump/ResearcherNote3.md) | [Q05](../open/Q05.md) |
 | Do all finitely presented theories have a unique finite atomic tensor factorization? | No. Existence and uniqueness each fail under the specified tensor. [Response](../../InitialDump/ResearcherNote4.md) | [Q07](../deferred/Q07.md) |
 | Which consequence relations have certificates under the weak algorithmic reading of Q04? | With effective syntax, exactly the computably enumerable relations, with identity and cut closure where required. The checker can hide bounded proof search. [Response, §6](../../InitialDump/ResearcherNote2.md) | [Q04](../deferred/Q04.md) |
-| When do mixed normal forms yield completeness? | Sound mixed rules, normalization and bijectivity of composition on pairs modulo the interface suffice. [Response, §7](../../InitialDump/ResearcherNote4.md) | [Q08](../open/Q08.md) |
+| When do mixed normal forms yield completeness? | Sound mixed rules, normalization and bijectivity of composition on pairs modulo the interface suffice. [Response, §7](../../InitialDump/ResearcherNote4.md) | [Q08](Q08.md) |

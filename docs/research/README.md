@@ -4,14 +4,15 @@ The project asks when mathematical structure, proof identity and transformation 
 
 ## Current frontier
 
-Four assignments have a concrete mathematical obligation and a benchmark in the researcher responses. Start with Q01 for the project's central question. Each assignment includes a literature comparison. Publication-wide open status is unverified.
+Three assignments have a concrete mathematical obligation and a benchmark in the researcher responses. Start with Q01 for the project's central question. Each assignment includes a literature comparison. Publication-wide open status is unverified.
 
 | ID | Question to investigate now |
 | --- | --- |
 | [Q01](open/Q01.md) | Which presentation data distinguish native composition from encoding? |
 | [Q02](open/Q02.md) | Which free calculi admit a uniform geometric comparison? |
 | [Q05](open/Q05.md) | Can classical proof composition preserve exact proof identity? |
-| [Q08](open/Q08.md) | When do interface equations suffice to combine graphical calculi? |
+
+Q08 is addressed for the assigned family of monoid equations. [Decision and original prompt](addressed/Q08.md) · [Submitted proof](responses/Q08R.md)
 
 ## Deferred proposals
 
