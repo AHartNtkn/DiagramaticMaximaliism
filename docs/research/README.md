@@ -4,7 +4,18 @@ The project asks when mathematical structure, proof identity and transformation 
 
 ## Current frontier
 
-[Q02-request-03 · Verify the proposed molecular comparison](open/Q02-request-03.md) is the active assignment. A sufficient condition and two four-dimensional computations have been submitted. Both example calculations have been reproduced with the [public verifier](responses/Q02_verify.py). The remaining review concerns the general enumeration and comparison proof and the argument distinguishing the two negative-example expressions in the free source.
+Each request below can be assigned immediately and independently. Q02 concerns a specific four-dimensional comparison. All other requests can proceed with the definitions and examples in their own files. Each asks for a mathematical result or a precise match to published work. Literature-wide novelty is unverified.
+
+| Request | Current mathematical obligation |
+| --- | --- |
+| [Q02-request-03](open/Q02-request-03.md) | Verify the general comparison proof after reproducing the two finite examples. |
+| [Q05-request-02](open/Q05-request-02.md) | Which proof identities does imposing units and cut equations force? |
+| [Q07-request-01](open/Q07-request-01.md) | Does unique factorization extend from finite group actions to aperiodic monoid actions? |
+| [Q08-request-02](open/Q08-request-02.md) | Which finite graphical reductions handle a group-labelled nonlinear quotient? |
+| [Q11-request-01](open/Q11-request-01.md) | Which permutation predicates can wiring and cycle views each express? |
+| [Q06-request-01](open/Q06-request-01.md) | Does incidence gluing realize dependent substitution and context extension? |
+| [Q09-request-01](open/Q09-request-01.md) | Exactly when does an incidence diagram preserve a relational quotient? |
+| [Q12-request-01](open/Q12-request-01.md) | Do continuous adjacent swaps identify precisely the independent rewrites? |
 
 ## Recent decisions
 
@@ -20,14 +31,9 @@ These IDs preserve the initial agenda. The final column records what would justi
 
 | ID | Proposal | Reason or reopening condition |
 | --- | --- | --- |
-| [Q03](deferred/Q03.md) | Minimum geometric dimension | Extend the Q01 graph benchmark to a specified higher-dimensional class and comparisons. |
-| [Q04](deferred/Q04.md) | Proofs without syntax | The weak algorithmic formulation has an answer. Reopen the stronger version given a specific proof equivalence, admissible correctness predicates and cut operations, plus a family beyond existing examples. |
-| [Q06](deferred/Q06.md) | Diagrammatic dependent type theory | Specify a type-theory fragment, substitution and geometric moves, and compare existing models on reflection of definitional equality before commissioning an initiality theorem. |
-| [Q07](deferred/Q07.md) | Factorization of theories | Unrestricted tensor factorization fails. Reopen for a named family with an independent recognition criterion beyond the finite-group action case, or a specified library whose generation can be tested. |
-| [Q09](deferred/Q09.md) | Universal geometric realization | Fix the target geometric maps and predicate language and test full faithfulness on a single signature before asking for uniformity across signatures. |
-| [Q10](deferred/Q10.md) | Finite bases of realizations | Fix the universe of realizations, equivalence and closure operations. A basis depends on all three. |
-| [Q11](deferred/Q11.md) | Complementary presentations | Q01 gives a one-way separation. Specify a converse benchmark or a classification of operations across the views. |
-| [Q12](deferred/Q12.md) | Continuous realization of rewrites | Specify directed path equivalence and local geometric primitives and compare the resulting construction with existing models of concurrent rewrites. |
+| [Q03](deferred/Q03.md) | Minimum geometric dimension | Q01 fixes a graph test. A numerical dimension bound still needs a cross-dimensional encoding model specifying admissible subdivisions, labels and uniform resource bounds. Q02 does not supply that model. |
+| [Q04](deferred/Q04.md) | Proofs without syntax | The certificate question is settled. Q05-request-02 measures the cost of changing proof equality in one calculus. A cross-logic classification still requires a common class of correctness tests and compositions. |
+| [Q10](deferred/Q10.md) | Finite bases of realizations | A generating-family theorem needs a universe of views and operations on views. Q11 tests expressiveness of two fixed views; it does not yet define generation of new views. |
 
 ## Responses and decisions
 

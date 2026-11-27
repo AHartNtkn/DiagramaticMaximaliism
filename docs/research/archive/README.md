@@ -9,3 +9,7 @@ Q02 tracks the four-dimensional molecular comparison. The request number identif
 | [Q02-request-03](../open/Q02-request-03.md) | Active follow-up limited to the mathematical proof obligations. | Awaiting a response. |
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
+
+## Further requests on addressed benchmarks
+
+[Q05-request-02](../open/Q05-request-02.md) changes the exact proof equality of the [completed Q05 benchmark](../addressed/Q05.md) and measures the identifications this forces. [Q08-request-02](../open/Q08-request-02.md) extends the [completed Q08 benchmark](../addressed/Q08.md) to labelled wires. The original unnumbered files are the historical first requests in those lines.
