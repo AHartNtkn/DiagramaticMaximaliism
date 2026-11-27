@@ -6,6 +6,6 @@ For a new response, use a file such as `Q05-02.md` with the original response te
 | --- | --- |
 | [Embedded reply on presentation independence](../../InitialDump/FirstConvo.md#L2035) | [Q01](../open/Q01.md) |
 | [Free coherence and presentation equations](../../InitialDump/ResearcherNote1.md) | [Q02](../open/Q02.md) |
-| [Certificates and proof identity](../../InitialDump/ResearcherNote2.md) | [Q04](../open/Q04.md) |
+| [Certificates and proof identity](../../InitialDump/ResearcherNote2.md) | [Q04](../deferred/Q04.md) |
 | [Classical cut reduction](../../InitialDump/ResearcherNote3.md) | [Q05](../open/Q05.md) |
-| [Theory factorization and combination](../../InitialDump/ResearcherNote4.md) | [Q07](../open/Q07.md), [Q08](../open/Q08.md) |
+| [Theory factorization and combination](../../InitialDump/ResearcherNote4.md) | [Q07](../deferred/Q07.md), [Q08](../open/Q08.md) |
