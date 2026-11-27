@@ -4,15 +4,15 @@ The project asks when mathematical structure, proof identity and transformation 
 
 ## Current frontier
 
-Three assignments have a concrete mathematical obligation and a benchmark in the researcher responses. Start with Q01 for the project's central question. Each assignment includes a literature comparison. Publication-wide open status is unverified.
+[Q02 · Verify the proposed molecular comparison](open/Q02.md) is the active assignment. A sufficient condition and two four-dimensional computations have been submitted. The remaining work is to check the enumeration proof and reproduce the positive and negative examples from accessible data.
 
-| ID | Question to investigate now |
+## Recent decisions
+
+| Assignment | Decision |
 | --- | --- |
-| [Q01](open/Q01.md) | Which presentation data distinguish native composition from encoding? |
-| [Q02](open/Q02.md) | Which free calculi admit a uniform geometric comparison? |
-| [Q05](open/Q05.md) | Can classical proof composition preserve exact proof identity? |
-
-Q08 is addressed for the assigned family of monoid equations. [Decision and original prompt](addressed/Q08.md) · [Submitted proof](responses/Q08R.md)
+| [Q01](addressed/Q01.md) | A single graph predicate distinguishes the specified wire and list presentations and classifies the finite-category tables. |
+| [Q05](addressed/Q05.md) | Every selection of ordinary cut reducts fails a unit law for the prescribed proof identity. |
+| [Q08](addressed/Q08.md) | The assigned monoid quotients have canonical reduced split-then-sum forms. |
 
 ## Deferred proposals
 
@@ -20,13 +20,13 @@ These IDs preserve the initial agenda. The final column records what would justi
 
 | ID | Proposal | Reason or reopening condition |
 | --- | --- | --- |
-| [Q03](deferred/Q03.md) | Minimum geometric dimension | Fix admissible encodings and the geometric moves (Q01) before assigning a minimum dimension. |
+| [Q03](deferred/Q03.md) | Minimum geometric dimension | Extend the Q01 graph benchmark to a specified higher-dimensional class and comparisons. |
 | [Q04](deferred/Q04.md) | Proofs without syntax | The weak algorithmic formulation has an answer. Reopen the stronger version given a specific proof equivalence, admissible correctness predicates and cut operations, plus a family beyond existing examples. |
 | [Q06](deferred/Q06.md) | Diagrammatic dependent type theory | Specify a type-theory fragment, substitution and geometric moves, and compare existing models on reflection of definitional equality before commissioning an initiality theorem. |
 | [Q07](deferred/Q07.md) | Factorization of theories | Unrestricted tensor factorization fails. Reopen for a named family with an independent recognition criterion beyond the finite-group action case, or a specified library whose generation can be tested. |
 | [Q09](deferred/Q09.md) | Universal geometric realization | Fix the target geometric maps and predicate language and test full faithfulness on a single signature before asking for uniformity across signatures. |
 | [Q10](deferred/Q10.md) | Finite bases of realizations | Fix the universe of realizations, equivalence and closure operations. A basis depends on all three. |
-| [Q11](deferred/Q11.md) | Complementary presentations | Define native operations for two concrete views and exhibit an operation whose realizability separates them. That gives the proposed duality something to classify. |
+| [Q11](deferred/Q11.md) | Complementary presentations | Q01 gives a one-way separation. Specify a converse benchmark or a classification of operations across the views. |
 | [Q12](deferred/Q12.md) | Continuous realization of rewrites | Specify directed path equivalence and local geometric primitives and compare the resulting construction with existing models of concurrent rewrites. |
 
 ## Responses and decisions

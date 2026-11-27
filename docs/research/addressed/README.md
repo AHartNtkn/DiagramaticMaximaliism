@@ -2,6 +2,8 @@
 
 ## Completed assignments
 
+[Q01](Q01.md) settles the four presentation benchmarks. [Q05](Q05.md) rules out unital composition by selecting ordinary cut reducts on the specified classical proofs.
+
 [Q08](Q08.md) gives a canonical split-then-sum diagram for every commutative monoid theory with the equation ax = bx, a > b ≥ 1. One mixed reduction bounds the multiplicity at each input-output pair. [Submitted proof](../responses/Q08R.md)
 
 ## Earlier findings
@@ -10,10 +12,10 @@ The following narrower questions have answers in the initial researcher notes. E
 
 | Addressed question | Reported conclusion | Related proposal |
 | --- | --- | --- |
-| Can theory equivalence alone distinguish wires from serialized permutations? | No. Both present the same permutation category. [Response](../../InitialDump/FirstConvo.md#L2035) | [Q01](../open/Q01.md) |
+| Can theory equivalence alone distinguish wires from serialized permutations? | No. Both present the same permutation category. [Response](../../InitialDump/FirstConvo.md#L2035) | [Q01](Q01.md) |
 | Does fixed-boundary free coherence extend to parallel presentation equations? | Yes, by the corresponding congruence quotient. [Response](../../InitialDump/ResearcherNote1.md) | [Q02](../open/Q02.md) |
 | Do the algorithmic conditions force proof distinctions? | No. A certificate construction collapses proofs of the same sequent. [Response](../../InitialDump/ResearcherNote2.md) | [Q04](../deferred/Q04.md) |
-| Can every classical cut reduction be invertible while preserving exact proof identity? | No. Two distinct cut-free results would become equal. [Response](../../InitialDump/ResearcherNote3.md) | [Q05](../open/Q05.md) |
+| Can every classical cut reduction be invertible while preserving exact proof identity? | No. Two distinct cut-free results would become equal. [Response](../../InitialDump/ResearcherNote3.md) | [Q05](Q05.md) |
 | Do all finitely presented theories have a unique finite atomic tensor factorization? | No. Existence and uniqueness each fail under the specified tensor. [Response](../../InitialDump/ResearcherNote4.md) | [Q07](../deferred/Q07.md) |
 | Which consequence relations have certificates under the weak algorithmic reading of Q04? | With effective syntax, exactly the computably enumerable relations, with identity and cut closure where required. The checker can hide bounded proof search. [Response, §6](../../InitialDump/ResearcherNote2.md) | [Q04](../deferred/Q04.md) |
 | When do mixed normal forms yield completeness? | Sound mixed rules, normalization and bijectivity of composition on pairs modulo the interface suffice. [Response, §7](../../InitialDump/ResearcherNote4.md) | [Q08](Q08.md) |
