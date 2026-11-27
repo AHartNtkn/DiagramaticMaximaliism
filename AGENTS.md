@@ -9,3 +9,5 @@ When the owner relays a response, preserve the supplied text and provenance in t
 Keep the repository easy to navigate. Verify links and consistency, commit the changes, push directly to main and verify the remote revision. The owner has authorized direct updates.
 
 Give each active question its own standalone Markdown file with a stable ID. Specify the inputs, target, quantifiers, required comparisons, and what constitutes a solution, obstruction or partial result. Keep the research method open where the result is unambiguous. Check prompts from the perspective of a researcher receiving only the file.
+
+Researchers receive individual requests and have internet access to the public repository. Assume no local checkout or knowledge of the broader goals. Include the mathematical context and necessary prior findings in the request itself. Use absolute GitHub URLs for repository material and direct public links for published references. Apply this check whenever drafting, revising or reactivating a request.
