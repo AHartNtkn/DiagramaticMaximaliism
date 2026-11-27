@@ -6,43 +6,36 @@ The project asks when mathematical structure, proof identity and transformation 
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **When do two views of the same permutation earn their place?** Wiring exposes order, while a cycle layout exposes component membership. If each view admits a query the other cannot express, the project gains a worked criterion for when combining faithful views adds expressive power. If one view already expresses both benchmark queries, the next comparison needs a stronger witness of complementarity. This bears directly on why a domain should have several diagrammatic languages. [Q11-request-01](open/Q11-request-01.md)
-2. **How much proof identity survives imposing a unit and cut equations?** Exact proof identity already fails the unit law for the specified classical cuts. If the quotient identifies the one-copy and two-copy proofs, any geometry meant to distinguish those proofs must change its composition or its equations. If they remain distinct, a separating model supplies an invariant for evaluating candidate geometries. Classifying all copy counts measures the loss across the family. [Q05-request-02](open/Q05-request-02.md)
-3. **Can geometric fidelity be decided for every input passing the intersection check?** The existing sufficient test certifies some four-dimensional presentations and leaves others undecided. A complete algorithm would let the project determine exactly which presentations in this class preserve strict cell equality. An undecidability proof would direct the search toward smaller decidable families and certificates for individual cases. [Q02-request-04](open/Q02-request-04.md)
+1. **Is there a finite basis of cycle views?** The first two-view separation is established. A finite basis would give a stopping rule for this family; an impossibility proof would show exactly why more cycle predicates keep adding expressive power. [Q10-request-01](open/Q10-request-01.md)
+2. **Can eager cleanup prevent proof collapse?** All endoproofs at the tested object collapse under unrestricted reduction. Separating two copy counts would exhibit proof information recovered by a scheduling constraint. Another collapse would rule out this repair. [Q05-request-03](open/Q05-request-03.md)
+3. **Can fidelity be decided after the intersection check?** An exact procedure would settle inputs the sufficient test leaves unresolved. Undecidability would direct work toward restricted families or per-input certificates. [Q02-request-04](open/Q02-request-04.md)
 
 ## Current frontier
 
-Each request below can be assigned immediately and independently. Q02 concerns a specific four-dimensional comparison. All other requests can proceed with the definitions and examples in their own files. Each asks for a mathematical result or a precise match to published work. Literature-wide novelty is unverified.
+These requests can proceed independently. Literature-wide novelty is unverified.
 
 | Request | Current mathematical obligation |
 | --- | --- |
-| [Q02-request-04](open/Q02-request-04.md) | Decide comparison exactly for the entire class passing the intersection check. |
-| [Q05-request-02](open/Q05-request-02.md) | Which proof identities does imposing units and cut equations force? |
-| [Q07-request-01](open/Q07-request-01.md) | Does unique factorization extend from finite group actions to aperiodic monoid actions? |
-| [Q08-request-02](open/Q08-request-02.md) | Which finite graphical reductions handle a group-labelled nonlinear quotient? |
-| [Q11-request-01](open/Q11-request-01.md) | Which permutation predicates can wiring and cycle views each express? |
-| [Q06-request-01](open/Q06-request-01.md) | Does incidence gluing realize dependent substitution and context extension? |
-| [Q09-request-01](open/Q09-request-01.md) | Exactly when does an incidence diagram preserve a relational quotient? |
-| [Q12-request-01](open/Q12-request-01.md) | Do continuous adjacent swaps identify precisely the independent rewrites? |
+| [Q02-request-04](open/Q02-request-04.md) | Decide comparison exactly for all inputs passing the intersection check. |
+| [Q05-request-03](open/Q05-request-03.md) | Does mandatory garbage collection preserve any proof distinctions? |
+| [Q06-request-02](open/Q06-request-02.md) | Can explicit binder diagrams realize dependent function substitution? |
+| [Q08-request-03](open/Q08-request-03.md) | Can canonical wire counts respect every label translation? |
+| [Q10-request-01](open/Q10-request-01.md) | Can finitely many cycle views generate all power-cycle queries? |
+| [Q12-request-02](open/Q12-request-02.md) | Which braid equations arise when selected triple collisions are allowed? |
 
 ## Recent decisions
 
-| Assignment | Decision |
-| --- | --- |
-| [Q02](addressed/Q02.md) | A decidable sufficient condition gives the fixed-boundary comparison through dimension four, and strict inequality is proved for the full obstruction. |
-| [Q01](addressed/Q01.md) | A single graph predicate distinguishes the specified wire and list presentations and classifies the finite-category tables. |
-| [Q05](addressed/Q05.md) | Every selection of ordinary cut reducts fails a unit law for the prescribed proof identity. |
-| [Q08](addressed/Q08.md) | The assigned monoid quotients have canonical reduced split-then-sum forms. |
+- [The single-object quotient is trivial](addressed/Q05.md)
+- [Variable-only dependent substitution has an incidence model](addressed/Q06.md)
+- [Finite aperiodic action theories factor uniquely](addressed/Q07.md)
+- [Finite normalization for the group-labelled norm equation](addressed/Q08.md)
+- [Exact quotients for ordered ternary incidence](addressed/Q09.md)
+- [Two faithful permutation views have incomparable first-order queries](addressed/Q11.md)
+- [Directed adjacent-swap paths have exactly the commutation classes](addressed/Q12.md)
 
-## Deferred proposals
+## Broader proposals
 
-These IDs preserve the initial agenda. The final column records what would justify a new assignment.
-
-| ID | Proposal | Reason or reopening condition |
-| --- | --- | --- |
-| [Q03](deferred/Q03.md) | Minimum geometric dimension | Q01 fixes a graph test. A numerical dimension bound still needs a cross-dimensional encoding model specifying admissible subdivisions, labels and uniform resource bounds. Q02 does not supply that model. |
-| [Q04](deferred/Q04.md) | Proofs without syntax | The certificate question is settled. Q05-request-02 measures the cost of changing proof equality in one calculus. A cross-logic classification still requires a common class of correctness tests and compositions. |
-| [Q10](deferred/Q10.md) | Finite bases of realizations | A generating-family theorem needs a universe of views and operations on views. Q11 tests expressiveness of two fixed views; it does not yet define generation of new views. |
+Q03 still needs a cross-dimensional encoding and resource model. Q04 still needs a common proof equivalence and structural checking language across logics. Q10 now has an independently testable permutation benchmark. The factors of finite monoid actions are covered by Q07; a wider factorization request needs a class beyond these actions. Q09 supplies the duplicate-tuple obstruction and its reflector for ternary relations; portwise generalization to another fixed arity uses the same argument. [Initial proposals](deferred/) · [Earlier decisions](addressed/README.md)
 
 ## Responses and decisions
 

@@ -15,3 +15,15 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Edge-count obstruction to a unit](Q05R.md) | [Q05](../../addressed/Q05.md) |
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
+
+## Bundle 4720319
+
+| Submitted files | Request and disposition |
+| --- | --- |
+| [Q05R2.md](../../responses/incorporated/bundle-4720319/Q05R2.md) | [Q05-request-02](../../archive/Q05-request-02.md) · [decision](../../addressed/Q05.md) |
+| [Q06R.md](../../responses/incorporated/bundle-4720319/Q06R.md) | [Q06-request-01](../../archive/Q06-request-01.md) · [decision](../../addressed/Q06.md) |
+| [Q07R.md](../../responses/incorporated/bundle-4720319/Q07R.md) | [Q07-request-01](../../archive/Q07-request-01.md) · [decision](../../addressed/Q07.md) |
+| [Q08R.md](../../responses/incorporated/bundle-4720319/Q08R.md) | [Q08-request-02](../../archive/Q08-request-02.md) · [decision](../../addressed/Q08.md) |
+| [Q09R.md](../../responses/incorporated/bundle-4720319/Q09R.md) · [Q09-resolution.md](../../responses/incorporated/bundle-4720319/Q09-resolution.md) | [Q09-request-01](../../archive/Q09-request-01.md) · [decision](../../addressed/Q09.md) |
+| [Q11R.md](../../responses/incorporated/bundle-4720319/Q11R.md) · [Q11-resolution.md](../../responses/incorporated/bundle-4720319/Q11-resolution.md) | [Q11-request-01](../../archive/Q11-request-01.md) · [decision](../../addressed/Q11.md) |
+| [Q12R.md](../../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Q12-request-01](../../archive/Q12-request-01.md) · [decision](../../addressed/Q12.md) |

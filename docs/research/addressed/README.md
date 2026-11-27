@@ -1,5 +1,15 @@
 # Addressed research
 
+## Newly reviewed rounds
+
+- [The single-object quotient is trivial](Q05.md)
+- [Variable-only dependent substitution has an incidence model](Q06.md)
+- [Finite aperiodic action theories factor uniquely](Q07.md)
+- [Finite normalization for the group-labelled norm equation](Q08.md)
+- [Exact quotients for ordered ternary incidence](Q09.md)
+- [Two faithful permutation views have incomparable first-order queries](Q11.md)
+- [Directed adjacent-swap paths have exactly the commutation classes](Q12.md)
+
 ## Completed assignments
 
 [Q02, requests 01–03](Q02.md) establishes the sufficient comparison theorem and the four-dimensional obstruction.

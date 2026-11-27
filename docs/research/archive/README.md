@@ -11,6 +11,14 @@ Q02 tracks the four-dimensional molecular comparison. The request number identif
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
 
-## Further requests on addressed benchmarks
+## Incorporated requests
 
-[Q05-request-02](../open/Q05-request-02.md) changes the exact proof equality of the [completed Q05 benchmark](../addressed/Q05.md) and measures the identifications this forces. [Q08-request-02](../open/Q08-request-02.md) extends the [completed Q08 benchmark](../addressed/Q08.md) to labelled wires. The original unnumbered files are the historical first requests in those lines.
+| Request | Responses | Disposition |
+| --- | --- | --- |
+| [Q05-request-02](Q05-request-02.md) | [Q05R2.md](../responses/incorporated/bundle-4720319/Q05R2.md) | [Decision](../addressed/Q05.md). [Successor Q05-request-03](../open/Q05-request-03.md). |
+| [Q06-request-01](Q06-request-01.md) | [Q06R.md](../responses/incorporated/bundle-4720319/Q06R.md) | [Decision](../addressed/Q06.md). [Successor Q06-request-02](../open/Q06-request-02.md). |
+| [Q07-request-01](Q07-request-01.md) | [Q07R.md](../responses/incorporated/bundle-4720319/Q07R.md) | [Decision](../addressed/Q07.md). Benchmark complete. |
+| [Q08-request-02](Q08-request-02.md) | [Q08R.md](../responses/incorporated/bundle-4720319/Q08R.md) | [Decision](../addressed/Q08.md). [Successor Q08-request-03](../open/Q08-request-03.md). |
+| [Q09-request-01](Q09-request-01.md) | [Q09R.md](../responses/incorporated/bundle-4720319/Q09R.md) · [Q09-resolution.md](../responses/incorporated/bundle-4720319/Q09-resolution.md) | [Decision](../addressed/Q09.md). Benchmark complete. |
+| [Q11-request-01](Q11-request-01.md) | [Q11R.md](../responses/incorporated/bundle-4720319/Q11R.md) · [Q11-resolution.md](../responses/incorporated/bundle-4720319/Q11-resolution.md) | [Decision](../addressed/Q11.md). [Successor Q10-request-01](../open/Q10-request-01.md). |
+| [Q12-request-01](Q12-request-01.md) | [Q12R.md](../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Decision](../addressed/Q12.md). [Successor Q12-request-02](../open/Q12-request-02.md). |
