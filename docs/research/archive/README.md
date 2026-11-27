@@ -7,7 +7,7 @@ Q02 tracks the four-dimensional molecular comparison. The request number identif
 | [Q02-request-01](Q02-request-01.md) | Original sufficient-condition and benchmark assignment. The same assignment later received [public reference links](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/5dbd7e2/docs/research/open/Q02.md). | [Proposed criterion and example calculations](../responses/incorporated/Q02R.md). The comparison proof required review. |
 | [Q02-request-02](Q02-request-02.md) | Follow-up requesting the missing example data, verifier and proof checks. | [Verifier](../responses/incorporated/Q02_verify.py) supplied and both examples reproduced. The outstanding proof obligations passed to request 03. |
 | [Q02-request-03](Q02-request-03.md) | Proof review completed. | [Response](../responses/incorporated/Q02-request-03R.md) and [full proof](../responses/incorporated/Q02_1_resolved.md) accepted for all three obligations. [Decision](../addressed/Q02.md). |
-| [Q02-request-04](../archive/Q02-request-04.md) | Earlier dimension-four decision request. | Superseded in scope; incoming replies remain attributable to this round. |
+| [Q02-request-04](../archive/Q02-request-04.md) | Earlier dimension-four decision request. | Answered for dimension four. [Full proof](../responses/incorporated/bundle-571246c/Q02_request04_resolved.md) · [decision](../addressed/Q02.md). |
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
 
@@ -23,6 +23,7 @@ The archived files preserve the historical wording, including their original hea
 | [Q11-request-01](Q11-request-01.md) | [Q11R.md](../responses/incorporated/bundle-4720319/Q11R.md) · [Q11-resolution.md](../responses/incorporated/bundle-4720319/Q11-resolution.md) | [Decision](../addressed/Q11.md). [Successor Q10-request-01](Q10-request-01.md). |
 | [Q10-request-01](Q10-request-01.md) | [Response](../responses/incorporated/Q10R.md) · [full proof](../responses/incorporated/Q10-resolution.md) | [Addressed negatively](../addressed/Q10.md). Family-level endpoint reached. |
 | [Q12-request-01](Q12-request-01.md) | [Q12R.md](../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Decision](../addressed/Q12.md). [Successor Q12-request-02](../archive/Q12-request-02.md). |
+| [Q08-request-04](Q08-request-04.md) | [Response](../responses/incorporated/bundle-571246c/Q08R.md) | [Decision](../addressed/Q08.md). Full endpoint reached. |
 
 ## Requests superseded when the endpoint was broadened
 
@@ -30,8 +31,8 @@ Credit incoming replies to their original request number and assess what they es
 
 | Earlier request | Disposition | Current request |
 | --- | --- | --- |
-| [Q02-request-04](Q02-request-04.md) | Superseded in scope | [Q02-request-05](../open/Q02-request-05.md) · Is faithful molecular comparison decidable uniformly in dimension? |
+| [Q02-request-04](Q02-request-04.md) | Addressed for dimension four | [Q02-request-05](../open/Q02-request-05.md) · Is faithful molecular comparison decidable uniformly in dimension? |
 | [Q05-request-03](Q05-request-03.md) | Superseded in scope | [Q05-request-04](../open/Q05-request-04.md) · Which classical proof distinctions survive the universal cut quotient? |
 | [Q06-request-02](Q06-request-02.md) | Superseded in scope | [Q06-request-03](../open/Q06-request-03.md) · Is there a finite geometric calculus for the free dependent product theory? |
-| [Q08-request-03](Q08-request-03.md) | Superseded in scope | [Q08-request-04](../open/Q08-request-04.md) · Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
+| [Q08-request-03](Q08-request-03.md) | Cyclic family settled by round 04 | [Q08-request-04](Q08-request-04.md) · Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
 | [Q12-request-02](Q12-request-02.md) | Superseded in scope | [Q12-request-03](../open/Q12-request-03.md) · Which local rewrite histories can be realized by continuous local motion? |

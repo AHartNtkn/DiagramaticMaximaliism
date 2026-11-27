@@ -13,6 +13,8 @@
 
 ## Completed assignments
 
+[Q02-request-04](Q02.md) gives the exact decision through dimension four. [Q08-request-04](Q08.md) decides equivariant representative selection for all specified weight-preserving presentations.
+
 [Q02, requests 01–03](Q02.md) establishes the sufficient comparison theorem and the four-dimensional obstruction.
 
 [Q01](Q01.md) settles the four presentation benchmarks. [Q05](Q05.md) rules out unital composition by selecting ordinary cut reducts on the specified classical proofs.

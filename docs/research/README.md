@@ -17,14 +17,15 @@ These requests can proceed independently. Literature-wide novelty is unverified.
 | Request | Current mathematical obligation |
 | --- | --- |
 | [Q13-request-01](open/Q13-request-01.md) | Characterize coherent reversible editing across constrained partial views. |
-| [Q02-request-05](open/Q02-request-05.md) | Is faithful molecular comparison decidable uniformly in dimension? |
+| [Q02-request-05](open/Q02-request-05.md) | Lift the exact dimension-four comparison test to a uniform decision or obstruction. |
 | [Q05-request-04](open/Q05-request-04.md) | Which classical proof distinctions survive the universal cut quotient? |
 | [Q06-request-03](open/Q06-request-03.md) | Is there a finite geometric calculus for the free dependent product theory? |
-| [Q08-request-04](open/Q08-request-04.md) | Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
 | [Q12-request-03](open/Q12-request-03.md) | Which local rewrite histories can be realized by continuous local motion? |
 
 ## Recent decisions
 
+- [Exact molecular comparison through dimension four](addressed/Q02.md)
+- [Deciding symmetry-preserving representatives for wire quotients](addressed/Q08.md)
 - [No finite first-order basis of power-cycle views](addressed/Q10.md)
 - [The single-object quotient is trivial](addressed/Q05.md)
 - [Variable-only dependent substitution has an incidence model](addressed/Q06.md)

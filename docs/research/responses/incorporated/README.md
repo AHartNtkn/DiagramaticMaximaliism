@@ -31,3 +31,8 @@ Each submission below has been reviewed and its disposition recorded. The five i
 ## Power-cycle basis
 
 [Q10R.md](Q10R.md) and [Q10-resolution.md](Q10-resolution.md) answer the [first Q10 request](../../archive/Q10-request-01.md). [Decision](../../addressed/Q10.md)
+
+## Bundle 571246c
+
+- [Q02-request-04](../../archive/Q02-request-04.md) · [response](bundle-571246c/Q02R.md), [full proof](bundle-571246c/Q02_request04_resolved.md), [program](bundle-571246c/exact_decision.py), [certificates](bundle-571246c/exact_decision_results.json) · [decision](../../addressed/Q02.md)
+- [Q08-request-04](../../archive/Q08-request-04.md) · [response](bundle-571246c/Q08R.md) · [decision](../../addressed/Q08.md)
