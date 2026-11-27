@@ -4,7 +4,7 @@ The project asks when mathematical structure, proof identity and transformation 
 
 ## Current frontier
 
-[Q02 · Verify the proposed molecular comparison](open/Q02.md) is the active assignment. A sufficient condition and two four-dimensional computations have been submitted. Both example calculations have been reproduced with the [public verifier](responses/Q02_verify.py). The remaining review concerns the general enumeration and comparison proof and the argument distinguishing the two negative-example expressions in the free source.
+[Q02-request-03 · Verify the proposed molecular comparison](open/Q02-request-03.md) is the active assignment. A sufficient condition and two four-dimensional computations have been submitted. Both example calculations have been reproduced with the [public verifier](responses/Q02_verify.py). The remaining review concerns the general enumeration and comparison proof and the argument distinguishing the two negative-example expressions in the free source.
 
 ## Recent decisions
 
@@ -31,6 +31,6 @@ These IDs preserve the initial agenda. The final column records what would justi
 
 ## Responses and decisions
 
-Relay a response with its question ID, or drop the text in [responses](responses/README.md). I’ll preserve the response, assess its claims, revise every affected prompt, and add a new numbered question whenever the evidence justifies a distinct problem. A partial response can narrow, split or retire an assignment. When a question is addressed, I’ll move its prompt to [addressed](addressed/README.md), record the conclusion and evidence, and update links and the open list.
+Send the request filename with a reply or add the reply to [responses](responses/README.md). Each follow-up gets a new numbered filename under the same question ID. The [request history](archive/README.md) links each round to its responses, decision and successor. Completed questions and their conclusions appear in [addressed research](addressed/README.md).
 
 The [original conversation](../InitialDump/FirstConvo.md) includes the project philosophy, an earlier catalogue of 26 domain-level tasks, and the 12 original proposals reviewed here.
