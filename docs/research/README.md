@@ -2,6 +2,14 @@
 
 The project asks when mathematical structure, proof identity and transformation can be realized by geometry. A wiring diagram of a permutation is one motivating example. Joining wires computes composition, and other views of the same permutation can expose different operations. The programme seeks general theorems explaining when such presentations exist, how they combine and where their limits lie.
 
+## Highest priorities
+
+Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
+
+1. **When do two views of the same permutation earn their place?** Wiring exposes order, while a cycle layout exposes component membership. If each view admits a query the other cannot express, the project gains a worked criterion for when combining faithful views adds expressive power. If one view already expresses both benchmark queries, the next comparison needs a stronger witness of complementarity. This bears directly on why a domain should have several diagrammatic languages. [Q11-request-01](open/Q11-request-01.md)
+2. **How much proof identity survives imposing a unit and cut equations?** Exact proof identity already fails the unit law for the specified classical cuts. If the quotient identifies the one-copy and two-copy proofs, any geometry meant to distinguish those proofs must change its composition or its equations. If they remain distinct, a separating model supplies an invariant for evaluating candidate geometries. Classifying all copy counts measures the loss across the family. [Q05-request-02](open/Q05-request-02.md)
+3. **Can geometric fidelity be decided for every input passing the intersection check?** The existing sufficient test certifies some four-dimensional presentations and leaves others undecided. A complete algorithm would let the project determine exactly which presentations in this class preserve strict cell equality. An undecidability proof would direct the search toward smaller decidable families and certificates for individual cases. [Q02-request-04](open/Q02-request-04.md)
+
 ## Current frontier
 
 Each request below can be assigned immediately and independently. Q02 concerns a specific four-dimensional comparison. All other requests can proceed with the definitions and examples in their own files. Each asks for a mathematical result or a precise match to published work. Literature-wide novelty is unverified.
