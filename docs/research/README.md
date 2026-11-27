@@ -8,7 +8,7 @@ Each request below can be assigned immediately and independently. Q02 concerns a
 
 | Request | Current mathematical obligation |
 | --- | --- |
-| [Q02-request-03](open/Q02-request-03.md) | Verify the general comparison proof after reproducing the two finite examples. |
+| [Q02-request-04](open/Q02-request-04.md) | Decide comparison exactly for the entire class passing the intersection check. |
 | [Q05-request-02](open/Q05-request-02.md) | Which proof identities does imposing units and cut equations force? |
 | [Q07-request-01](open/Q07-request-01.md) | Does unique factorization extend from finite group actions to aperiodic monoid actions? |
 | [Q08-request-02](open/Q08-request-02.md) | Which finite graphical reductions handle a group-labelled nonlinear quotient? |
@@ -21,6 +21,7 @@ Each request below can be assigned immediately and independently. Q02 concerns a
 
 | Assignment | Decision |
 | --- | --- |
+| [Q02](addressed/Q02.md) | A decidable sufficient condition gives the fixed-boundary comparison through dimension four, and strict inequality is proved for the full obstruction. |
 | [Q01](addressed/Q01.md) | A single graph predicate distinguishes the specified wire and list presentations and classifies the finite-category tables. |
 | [Q05](addressed/Q05.md) | Every selection of ordinary cut reducts fails a unit law for the prescribed proof identity. |
 | [Q08](addressed/Q08.md) | The assigned monoid quotients have canonical reduced split-then-sum forms. |
