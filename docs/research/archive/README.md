@@ -7,7 +7,7 @@ Q02 tracks the four-dimensional molecular comparison. The request number identif
 | [Q02-request-01](Q02-request-01.md) | Original sufficient-condition and benchmark assignment. The same assignment later received [public reference links](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/5dbd7e2/docs/research/open/Q02.md). | [Proposed criterion and example calculations](../responses/incorporated/Q02R.md). The comparison proof required review. |
 | [Q02-request-02](Q02-request-02.md) | Follow-up requesting the missing example data, verifier and proof checks. | [Verifier](../responses/incorporated/Q02_verify.py) supplied and both examples reproduced. The outstanding proof obligations passed to request 03. |
 | [Q02-request-03](Q02-request-03.md) | Proof review completed. | [Response](../responses/incorporated/Q02-request-03R.md) and [full proof](../responses/incorporated/Q02_1_resolved.md) accepted for all three obligations. [Decision](../addressed/Q02.md). |
-| [Q02-request-04](../open/Q02-request-04.md) | Open successor asking for exact decidability after the intersection check. | Awaiting a response. |
+| [Q02-request-04](../archive/Q02-request-04.md) | Earlier dimension-four decision request. | Superseded in scope; incoming replies remain attributable to this round. |
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
 
@@ -15,10 +15,22 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Responses | Disposition |
 | --- | --- | --- |
-| [Q05-request-02](Q05-request-02.md) | [Q05R2.md](../responses/incorporated/bundle-4720319/Q05R2.md) | [Decision](../addressed/Q05.md). [Successor Q05-request-03](../open/Q05-request-03.md). |
-| [Q06-request-01](Q06-request-01.md) | [Q06R.md](../responses/incorporated/bundle-4720319/Q06R.md) | [Decision](../addressed/Q06.md). [Successor Q06-request-02](../open/Q06-request-02.md). |
+| [Q05-request-02](Q05-request-02.md) | [Q05R2.md](../responses/incorporated/bundle-4720319/Q05R2.md) | [Decision](../addressed/Q05.md). [Successor Q05-request-03](../archive/Q05-request-03.md). |
+| [Q06-request-01](Q06-request-01.md) | [Q06R.md](../responses/incorporated/bundle-4720319/Q06R.md) | [Decision](../addressed/Q06.md). [Successor Q06-request-02](../archive/Q06-request-02.md). |
 | [Q07-request-01](Q07-request-01.md) | [Q07R.md](../responses/incorporated/bundle-4720319/Q07R.md) | [Decision](../addressed/Q07.md). Benchmark complete. |
-| [Q08-request-02](Q08-request-02.md) | [Q08R.md](../responses/incorporated/bundle-4720319/Q08R.md) | [Decision](../addressed/Q08.md). [Successor Q08-request-03](../open/Q08-request-03.md). |
+| [Q08-request-02](Q08-request-02.md) | [Q08R.md](../responses/incorporated/bundle-4720319/Q08R.md) | [Decision](../addressed/Q08.md). [Successor Q08-request-03](../archive/Q08-request-03.md). |
 | [Q09-request-01](Q09-request-01.md) | [Q09R.md](../responses/incorporated/bundle-4720319/Q09R.md) · [Q09-resolution.md](../responses/incorporated/bundle-4720319/Q09-resolution.md) | [Decision](../addressed/Q09.md). Benchmark complete. |
 | [Q11-request-01](Q11-request-01.md) | [Q11R.md](../responses/incorporated/bundle-4720319/Q11R.md) · [Q11-resolution.md](../responses/incorporated/bundle-4720319/Q11-resolution.md) | [Decision](../addressed/Q11.md). [Successor Q10-request-01](../open/Q10-request-01.md). |
-| [Q12-request-01](Q12-request-01.md) | [Q12R.md](../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Decision](../addressed/Q12.md). [Successor Q12-request-02](../open/Q12-request-02.md). |
+| [Q12-request-01](Q12-request-01.md) | [Q12R.md](../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Decision](../addressed/Q12.md). [Successor Q12-request-02](../archive/Q12-request-02.md). |
+
+## Requests superseded when the endpoint was broadened
+
+Credit incoming replies to their original request number and assess what they establish toward the new endpoint.
+
+| Earlier request | Disposition | Current request |
+| --- | --- | --- |
+| [Q02-request-04](Q02-request-04.md) | Superseded in scope | [Q02-request-05](../open/Q02-request-05.md) · Is faithful molecular comparison decidable uniformly in dimension? |
+| [Q05-request-03](Q05-request-03.md) | Superseded in scope | [Q05-request-04](../open/Q05-request-04.md) · Which classical proof distinctions survive the universal cut quotient? |
+| [Q06-request-02](Q06-request-02.md) | Superseded in scope | [Q06-request-03](../open/Q06-request-03.md) · Is there a finite geometric calculus for the free dependent product theory? |
+| [Q08-request-03](Q08-request-03.md) | Superseded in scope | [Q08-request-04](../open/Q08-request-04.md) · Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
+| [Q12-request-02](Q12-request-02.md) | Superseded in scope | [Q12-request-03](../open/Q12-request-03.md) · Which local rewrite histories can be realized by continuous local motion? |

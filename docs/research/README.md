@@ -6,22 +6,22 @@ The project asks when mathematical structure, proof identity and transformation 
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Is there a finite basis of cycle views?** The first two-view separation is established. A finite basis would give a stopping rule for this family; an impossibility proof would show exactly why more cycle predicates keep adding expressive power. [Q10-request-01](open/Q10-request-01.md)
-2. **Can eager cleanup prevent proof collapse?** All endoproofs at the tested object collapse under unrestricted reduction. Separating two copy counts would exhibit proof information recovered by a scheduling constraint. Another collapse would rule out this repair. [Q05-request-03](open/Q05-request-03.md)
-3. **Can fidelity be decided after the intersection check?** An exact procedure would settle inputs the sufficient test leaves unresolved. Undecidability would direct work toward restricted families or per-input certificates. [Q02-request-04](open/Q02-request-04.md)
+1. **Which classical proofs can a compositional geometry distinguish?** Thinness would force every parallel pair to agree in every model satisfying these cut and identity equations. A complete separating invariant would instead specify the proof information such a model could retain. [Q05-request-04](open/Q05-request-04.md)
+2. **Can one finite geometric language present dependent products at every nesting depth?** A fully faithful initial presentation would settle substitution, binding and definitional equality throughout this fragment. An obstruction would identify an expressiveness limit of the proposed local moves. [Q06-request-03](open/Q06-request-03.md)
+3. **Can fidelity be decided uniformly across dimensions?** A decision theorem would classify every finite input passing the intersection check; undecidability would explain why a complete effective recognition programme for that class must stop. [Q02-request-05](open/Q02-request-05.md)
 
 ## Current frontier
 
-These requests can proceed independently. Literature-wide novelty is unverified.
+These requests can proceed independently. Q10 already asks for a basis or a proof that every finite choice fails across the entire power-cycle family; either verdict closes that family-level question. Literature-wide novelty is unverified.
 
 | Request | Current mathematical obligation |
 | --- | --- |
-| [Q02-request-04](open/Q02-request-04.md) | Decide comparison exactly for all inputs passing the intersection check. |
-| [Q05-request-03](open/Q05-request-03.md) | Does mandatory garbage collection preserve any proof distinctions? |
-| [Q06-request-02](open/Q06-request-02.md) | Can explicit binder diagrams realize dependent function substitution? |
-| [Q08-request-03](open/Q08-request-03.md) | Can canonical wire counts respect every label translation? |
+| [Q02-request-05](open/Q02-request-05.md) | Is faithful molecular comparison decidable uniformly in dimension? |
+| [Q05-request-04](open/Q05-request-04.md) | Which classical proof distinctions survive the universal cut quotient? |
+| [Q06-request-03](open/Q06-request-03.md) | Is there a finite geometric calculus for the free dependent product theory? |
+| [Q08-request-04](open/Q08-request-04.md) | Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
 | [Q10-request-01](open/Q10-request-01.md) | Can finitely many cycle views generate all power-cycle queries? |
-| [Q12-request-02](open/Q12-request-02.md) | Which braid equations arise when selected triple collisions are allowed? |
+| [Q12-request-03](open/Q12-request-03.md) | Which local rewrite histories can be realized by continuous local motion? |
 
 ## Recent decisions
 
