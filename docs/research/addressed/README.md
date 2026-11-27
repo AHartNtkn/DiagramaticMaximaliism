@@ -6,7 +6,7 @@
 
 [Q01](Q01.md) settles the four presentation benchmarks. [Q05](Q05.md) rules out unital composition by selecting ordinary cut reducts on the specified classical proofs.
 
-[Q08](Q08.md) gives a canonical split-then-sum diagram for every commutative monoid theory with the equation ax = bx, a > b ≥ 1. One mixed reduction bounds the multiplicity at each input-output pair. [Submitted proof](../responses/Q08R.md)
+[Q08](Q08.md) gives a canonical split-then-sum diagram for every commutative monoid theory with the equation ax = bx, a > b ≥ 1. One mixed reduction bounds the multiplicity at each input-output pair. [Submitted proof](../responses/incorporated/Q08R.md)
 
 ## Earlier findings
 

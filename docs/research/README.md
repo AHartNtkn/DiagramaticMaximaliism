@@ -46,6 +46,6 @@ These IDs preserve the initial agenda. The final column records what would justi
 
 ## Responses and decisions
 
-Send the request filename with a reply or add the reply to [responses](responses/README.md). Each follow-up gets a new numbered filename under the same question ID. The [request history](archive/README.md) links each round to its responses, decision and successor. Completed questions and their conclusions appear in [addressed research](addressed/README.md).
+Send the request filename with a reply or add the reply to the [pending inbox](responses/pending/). Reviewed replies and supporting files are listed in the [incorporated archive](responses/incorporated/). Each follow-up gets a new numbered filename under the same question ID. The [request history](archive/README.md) links each round to its responses, decision and successor. Completed questions and their conclusions appear in [addressed research](addressed/README.md).
 
 The [original conversation](../InitialDump/FirstConvo.md) includes the project philosophy, an earlier catalogue of 26 domain-level tasks, and the 12 original proposals reviewed here.
