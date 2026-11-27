@@ -24,6 +24,8 @@ The archived files preserve the historical wording, including their original hea
 | [Q10-request-01](Q10-request-01.md) | [Response](../responses/incorporated/Q10R.md) · [full proof](../responses/incorporated/Q10-resolution.md) | [Addressed negatively](../addressed/Q10.md). Family-level endpoint reached. |
 | [Q12-request-01](Q12-request-01.md) | [Q12R.md](../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Decision](../addressed/Q12.md). [Successor Q12-request-02](../archive/Q12-request-02.md). |
 | [Q08-request-04](Q08-request-04.md) | [Response](../responses/incorporated/bundle-571246c/Q08R.md) | [Decision](../addressed/Q08.md). Full endpoint reached. |
+| [Q12-request-03](Q12-request-03.md) | [Response](../responses/incorporated/bundle-691083d/Q12R3.md) · [full proof](../responses/incorporated/bundle-691083d/Q12-general-local-realization.md) | [String endpoint addressed](../addressed/Q12.md). [Graph realization request](../open/Q12-request-04.md). |
+| [Q13-request-01](Q13-request-01.md) | [Response](../responses/incorporated/bundle-691083d/Q13.md) · [full proof](../responses/incorporated/bundle-691083d/Q13-resolution.md) | [Finite classification and complexity settled](../addressed/Q13.md). |
 
 ## Requests superseded when the endpoint was broadened
 
@@ -35,4 +37,4 @@ Credit incoming replies to their original request number and assess what they es
 | [Q05-request-03](Q05-request-03.md) | Superseded in scope | [Q05-request-04](../open/Q05-request-04.md) · Which classical proof distinctions survive the universal cut quotient? |
 | [Q06-request-02](Q06-request-02.md) | Superseded in scope | [Q06-request-03](../open/Q06-request-03.md) · Is there a finite geometric calculus for the free dependent product theory? |
 | [Q08-request-03](Q08-request-03.md) | Cyclic family settled by round 04 | [Q08-request-04](Q08-request-04.md) · Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
-| [Q12-request-02](Q12-request-02.md) | Superseded in scope | [Q12-request-03](../open/Q12-request-03.md) · Which local rewrite histories can be realized by continuous local motion? |
+| [Q12-request-02](Q12-request-02.md) | Superseded in scope | [Q12-request-03](Q12-request-03.md) · Which local rewrite histories can be realized by continuous local motion? |

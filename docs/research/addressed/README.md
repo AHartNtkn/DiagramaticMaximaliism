@@ -13,6 +13,8 @@
 
 ## Completed assignments
 
+[Q12-request-03](Q12.md) realizes presented string-rewrite histories by continuous local motions. [Q13-request-01](Q13.md) classifies coherent reversible edits of finite partial views.
+
 [Q02-request-04](Q02.md) gives the exact decision through dimension four. [Q08-request-04](Q08.md) decides equivariant representative selection for all specified weight-preserving presentations.
 
 [Q02, requests 01–03](Q02.md) establishes the sufficient comparison theorem and the four-dimensional obstruction.

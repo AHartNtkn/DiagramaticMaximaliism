@@ -6,9 +6,9 @@ The project asks when mathematical structure, proof identity and transformation 
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Can edits in several partial diagrams keep a shared object consistent?** A criterion would decide when every visible edit can be realized reversibly without hidden changes after a round trip. An obstruction would tell us when a proposed collection of views needs extra information or restricted edits. This directly addresses simultaneous manipulation, even in domains with a complete calculus already available. [Q13-request-01](open/Q13-request-01.md)
-2. **Which classical proofs can a compositional geometry distinguish?** Thinness would force every parallel pair to agree in every model satisfying these cut and identity equations. A complete separating invariant would instead specify the proof information such a model could retain. [Q05-request-04](open/Q05-request-04.md)
-3. **Can one finite geometric language present dependent products at every nesting depth?** A fully faithful initial presentation would settle substitution, binding and definitional equality throughout this fragment. An obstruction would identify an expressiveness limit of the proposed local moves. [Q06-request-03](open/Q06-request-03.md)
+1. **Which classical proofs can a compositional geometry distinguish?** Thinness would force every parallel pair to agree in every model satisfying these cut and identity equations. A complete separating invariant would instead specify the proof information such a model could retain. [Q05-request-04](open/Q05-request-04.md)
+2. **Can one finite geometric language present dependent products at every nesting depth?** A fully faithful initial presentation would settle substitution, binding and definitional equality throughout this fragment. An obstruction would identify an expressiveness limit of the proposed local moves. [Q06-request-03](open/Q06-request-03.md)
+3. **Can continuous local interaction realize branching diagram rewrites?** The string construction settles chains. A graph realization would also cover diagrams whose edited region has several connections to its surroundings. An obstruction would delimit the uses of local dragging even when the discrete calculus is complete. [Q12-request-04](open/Q12-request-04.md)
 
 ## Current frontier
 
@@ -16,14 +16,15 @@ These requests can proceed independently. Literature-wide novelty is unverified.
 
 | Request | Current mathematical obligation |
 | --- | --- |
-| [Q13-request-01](open/Q13-request-01.md) | Characterize coherent reversible editing across constrained partial views. |
 | [Q02-request-05](open/Q02-request-05.md) | Lift the exact dimension-four comparison test to a uniform decision or obstruction. |
 | [Q05-request-04](open/Q05-request-04.md) | Which classical proof distinctions survive the universal cut quotient? |
 | [Q06-request-03](open/Q06-request-03.md) | Is there a finite geometric calculus for the free dependent product theory? |
-| [Q12-request-03](open/Q12-request-03.md) | Which local rewrite histories can be realized by continuous local motion? |
+| [Q12-request-04](open/Q12-request-04.md) | Realize all finite branching port-graph presentations in the stated class, or prove an obstruction. |
 
 ## Recent decisions
 
+- [Coherent reversible editing is equivalent to an invariant partition into admissible sections](addressed/Q13.md)
+- [Finite string-rewrite presentations admit an exact local PL realization](addressed/Q12.md)
 - [Exact molecular comparison through dimension four](addressed/Q02.md)
 - [Deciding symmetry-preserving representatives for wire quotients](addressed/Q08.md)
 - [No finite first-order basis of power-cycle views](addressed/Q10.md)

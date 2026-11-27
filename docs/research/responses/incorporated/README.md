@@ -36,3 +36,8 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 - [Q02-request-04](../../archive/Q02-request-04.md) · [response](bundle-571246c/Q02R.md), [full proof](bundle-571246c/Q02_request04_resolved.md), [program](bundle-571246c/exact_decision.py), [certificates](bundle-571246c/exact_decision_results.json) · [decision](../../addressed/Q02.md)
 - [Q08-request-04](../../archive/Q08-request-04.md) · [response](bundle-571246c/Q08R.md) · [decision](../../addressed/Q08.md)
+
+## Bundle 691083d
+
+- [Q12-request-03](../../archive/Q12-request-03.md) · [response](bundle-691083d/Q12R3.md) · [full proof](bundle-691083d/Q12-general-local-realization.md) · [decision](../../addressed/Q12.md)
+- [Q13-request-01](../../archive/Q13-request-01.md) · [response](bundle-691083d/Q13.md) · [full proof](bundle-691083d/Q13-resolution.md) · [decision](../../addressed/Q13.md)
