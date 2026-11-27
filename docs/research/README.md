@@ -4,7 +4,7 @@ The project asks when mathematical structure, proof identity and transformation 
 
 ## Current frontier
 
-[Q02 · Verify the proposed molecular comparison](open/Q02.md) is the active assignment. A sufficient condition and two four-dimensional computations have been submitted. The remaining work is to check the enumeration proof and reproduce the positive and negative examples from accessible data.
+[Q02 · Verify the proposed molecular comparison](open/Q02.md) is the active assignment. A sufficient condition and two four-dimensional computations have been submitted. Both example calculations have been reproduced with the [public verifier](responses/Q02_verify.py). The remaining review concerns the general enumeration and comparison proof and the argument distinguishing the two negative-example expressions in the free source.
 
 ## Recent decisions
 

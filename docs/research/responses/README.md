@@ -13,3 +13,4 @@ For a new response, use a file such as `Q05-02.md` with the original response te
 | [Gluing and equal-label contraction](Q01R.md) | [Q01](../addressed/Q01.md) |
 | [Finite molecular comparison test](Q02R.md) | [Q02](../open/Q02.md) |
 | [Edge-count obstruction to a unit](Q05R.md) | [Q05](../addressed/Q05.md) |
+| [Q02 verifier and embedded example data](Q02_verify.py) | [Q02 · both finite calculations reproduced](../open/Q02.md) |
