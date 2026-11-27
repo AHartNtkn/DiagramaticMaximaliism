@@ -7,3 +7,5 @@ Start with docs/research/README.md. Keep the active list small enough to reflect
 When the owner relays a response, preserve the supplied text and provenance in the response collection, check its hypotheses and reasoning against the prompt, and update every affected question. Record addressed claims with evidence. Keep deferred and superseded proposals traceable by their original IDs. Reconsider them as evidence arrives. Give priority to general mathematical understanding of diagrammatic maximalism.
 
 Keep the repository easy to navigate. Verify links and consistency, commit the changes, push directly to main and verify the remote revision. The owner has authorized direct updates.
+
+Give each active question its own standalone Markdown file with a stable ID. Specify the inputs, target, quantifiers, required comparisons, and what constitutes a solution, obstruction or partial result. Keep the research method open where the result is unambiguous. Check prompts from the perspective of a researcher receiving only the file.
