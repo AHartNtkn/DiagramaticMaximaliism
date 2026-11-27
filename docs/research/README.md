@@ -12,7 +12,7 @@ Ranked by how much a resolution would change the next mathematical decision. The
 
 ## Current frontier
 
-These requests can proceed independently. Q10 already asks for a basis or a proof that every finite choice fails across the entire power-cycle family; either verdict closes that family-level question. Literature-wide novelty is unverified.
+These requests can proceed independently. Literature-wide novelty is unverified.
 
 | Request | Current mathematical obligation |
 | --- | --- |
@@ -20,11 +20,11 @@ These requests can proceed independently. Q10 already asks for a basis or a proo
 | [Q05-request-04](open/Q05-request-04.md) | Which classical proof distinctions survive the universal cut quotient? |
 | [Q06-request-03](open/Q06-request-03.md) | Is there a finite geometric calculus for the free dependent product theory? |
 | [Q08-request-04](open/Q08-request-04.md) | Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
-| [Q10-request-01](open/Q10-request-01.md) | Can finitely many cycle views generate all power-cycle queries? |
 | [Q12-request-03](open/Q12-request-03.md) | Which local rewrite histories can be realized by continuous local motion? |
 
 ## Recent decisions
 
+- [No finite first-order basis of power-cycle views](addressed/Q10.md)
 - [The single-object quotient is trivial](addressed/Q05.md)
 - [Variable-only dependent substitution has an incidence model](addressed/Q06.md)
 - [Finite aperiodic action theories factor uniquely](addressed/Q07.md)
@@ -35,7 +35,7 @@ These requests can proceed independently. Q10 already asks for a basis or a proo
 
 ## Broader proposals
 
-Q03 still needs a cross-dimensional encoding and resource model. Q04 still needs a common proof equivalence and structural checking language across logics. Q10 now has an independently testable permutation benchmark. The factors of finite monoid actions are covered by Q07; a wider factorization request needs a class beyond these actions. Q09 supplies the duplicate-tuple obstruction and its reflector for ternary relations; portwise generalization to another fixed arity uses the same argument. [Initial proposals](deferred/) · [Earlier decisions](addressed/README.md)
+Q03 still needs a cross-dimensional encoding and resource model. Q04 still needs a common proof equivalence and structural checking language across logics. Q10 settles the permutation power-cycle benchmark negatively. The general basis proposal still requires a specified universe of views and generation operations. The factors of finite monoid actions are covered by Q07; a wider factorization request needs a class beyond these actions. Q09 supplies the duplicate-tuple obstruction and its reflector for ternary relations; portwise generalization to another fixed arity uses the same argument. [Initial proposals](deferred/) · [Earlier decisions](addressed/README.md)
 
 ## Responses and decisions
 

@@ -2,6 +2,7 @@
 
 ## Newly reviewed rounds
 
+- [Power-cycle views have no finite first-order basis](Q10.md)
 - [The single-object quotient is trivial](Q05.md)
 - [Variable-only dependent substitution has an incidence model](Q06.md)
 - [Finite aperiodic action theories factor uniquely](Q07.md)

@@ -27,3 +27,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q09R.md](../../responses/incorporated/bundle-4720319/Q09R.md) · [Q09-resolution.md](../../responses/incorporated/bundle-4720319/Q09-resolution.md) | [Q09-request-01](../../archive/Q09-request-01.md) · [decision](../../addressed/Q09.md) |
 | [Q11R.md](../../responses/incorporated/bundle-4720319/Q11R.md) · [Q11-resolution.md](../../responses/incorporated/bundle-4720319/Q11-resolution.md) | [Q11-request-01](../../archive/Q11-request-01.md) · [decision](../../addressed/Q11.md) |
 | [Q12R.md](../../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Q12-request-01](../../archive/Q12-request-01.md) · [decision](../../addressed/Q12.md) |
+
+## Power-cycle basis
+
+[Q10R.md](Q10R.md) and [Q10-resolution.md](Q10-resolution.md) answer the [first Q10 request](../../archive/Q10-request-01.md). [Decision](../../addressed/Q10.md)

@@ -20,7 +20,8 @@ The archived files preserve the historical wording, including their original hea
 | [Q07-request-01](Q07-request-01.md) | [Q07R.md](../responses/incorporated/bundle-4720319/Q07R.md) | [Decision](../addressed/Q07.md). Benchmark complete. |
 | [Q08-request-02](Q08-request-02.md) | [Q08R.md](../responses/incorporated/bundle-4720319/Q08R.md) | [Decision](../addressed/Q08.md). [Successor Q08-request-03](../archive/Q08-request-03.md). |
 | [Q09-request-01](Q09-request-01.md) | [Q09R.md](../responses/incorporated/bundle-4720319/Q09R.md) · [Q09-resolution.md](../responses/incorporated/bundle-4720319/Q09-resolution.md) | [Decision](../addressed/Q09.md). Benchmark complete. |
-| [Q11-request-01](Q11-request-01.md) | [Q11R.md](../responses/incorporated/bundle-4720319/Q11R.md) · [Q11-resolution.md](../responses/incorporated/bundle-4720319/Q11-resolution.md) | [Decision](../addressed/Q11.md). [Successor Q10-request-01](../open/Q10-request-01.md). |
+| [Q11-request-01](Q11-request-01.md) | [Q11R.md](../responses/incorporated/bundle-4720319/Q11R.md) · [Q11-resolution.md](../responses/incorporated/bundle-4720319/Q11-resolution.md) | [Decision](../addressed/Q11.md). [Successor Q10-request-01](Q10-request-01.md). |
+| [Q10-request-01](Q10-request-01.md) | [Response](../responses/incorporated/Q10R.md) · [full proof](../responses/incorporated/Q10-resolution.md) | [Addressed negatively](../addressed/Q10.md). Family-level endpoint reached. |
 | [Q12-request-01](Q12-request-01.md) | [Q12R.md](../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Decision](../addressed/Q12.md). [Successor Q12-request-02](../archive/Q12-request-02.md). |
 
 ## Requests superseded when the endpoint was broadened
