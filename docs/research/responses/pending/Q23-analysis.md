@@ -4,7 +4,7 @@ For full naming the answer is
 \[
  g(n,1)=U(n):=n+1-\min_{p\text{ prime}}D_p(n),
 \]
-where \(D_p(n)\) is the base-\(p\) digit sum. For a partial assignment the same number is a universal upper bound. A test below gives lower bounds even when the assignment determines no individual label. For example, choosing an unordered pair of ten points takes exactly **nine** modes. For single-point selection, (6) improves the primary lower bound at 20, 30, 35 and 210 points. Choosing a *single* point of ten takes exactly **six** modes, and the ten-point decision below terminates for every subgroup. For arbitrary input, a terminating algorithm below narrows the answer to two consecutive integers. Deciding between them in every case remains open in this response.
+where \(D_p(n)\) is the base-\(p\) digit sum. For a partial assignment the same number is a universal upper bound. A test below gives lower bounds even when the assignment determines no individual label. For example, choosing an unordered pair of ten points takes exactly **nine** modes. For single-point selection, (6) improves the primary lower bound at 20, 30, 35 and 210 points. Choosing a *single* point takes exactly **six** modes at ten points and **eight** at fourteen. In both degrees the decision below terminates for every subgroup. For arbitrary input, a terminating algorithm below narrows the answer to two consecutive integers. Deciding between them in every case remains open in this response.
 
 ## The upper bound from the Sylow orbits
 
@@ -281,20 +281,25 @@ from functools import lru_cache
 from random import Random
 import numpy as np
 
+# Default: degree four on ten sites. Pass 9 for degree three on nine sites.
+import sys
+n = int(sys.argv[1]) if len(sys.argv)>1 else 10
+assert n in (9,10)
+d = n-6
 prime = 101
-edges = list(combinations(range(10), 2))
+edges = list(combinations(range(n), 2))
 left, right = np.array(edges).T
-edge_id = np.zeros((10, 10), dtype=np.uint8)
+edge_id = np.zeros((n, n), dtype=np.uint8)
 for i, (u, v) in enumerate(edges):
     edge_id[u,v] = edge_id[v,u] = i
-words = np.array(list(combinations(range(45), 4)))
-binoms = np.array([[comb(44-i, 4-j) for i in range(45)] for j in range(4)])
+words = np.array(list(combinations(range(len(edges)), d)))
+binoms = np.array([[comb(len(edges)-1-i, d-j) for i in range(len(edges))] for j in range(d)])
 def parity(seq):
     return (-1)**sum(int(i > j) for i, j in combinations(seq, 2))
 def group(blocks):
     rows = []
     for images in product(*(permutations(block) for block in blocks)):
-        g = list(range(10))
+        g = list(range(n))
         for block, image in zip(blocks, images):
             for i, j in zip(block, image):
                 g[i] = j
@@ -307,16 +312,16 @@ def young(shape):
         rows.append(range(start, start+size))
     cols = [[r[j] for r in rows if j < len(r)] for j in range(shape[0])]
     R, C = group(rows), group(cols)
-    G = R[:,C].reshape(-1,10)
+    G = R[:,C].reshape(-1,n)
     return edge_id[G[:,left], G[:,right]], np.tile([parity(c) for c in C],len(R))
 def orient(a):
     s = np.ones(len(a), dtype=int)
-    for i,j in combinations(range(4),2):
+    for i,j in combinations(range(d),2):
         s[a[:,i] > a[:,j]] *= -1
     return s, np.sort(a,axis=1)
 def column(op, signs, seed):
     s, a = orient(op[:,seed])
-    index = len(words)-1-sum(binoms[j,a[:,j]] for j in range(4))
+    index = len(words)-1-sum(binoms[j,a[:,j]] for j in range(d))
     v = np.zeros(len(words),dtype=int)
     np.add.at(v,index,signs*s)
     nz = np.flatnonzero(v % prime)
@@ -324,19 +329,22 @@ def column(op, signs, seed):
 
 def mask(t):
     return sum(1 << j for j in t)
-masks = [mask(t) for t in combinations(range(8),4)]
-quot = np.zeros((512,70),dtype=int)
-for t in combinations(range(9),4):
-    if 8 not in t:
-        quot[mask(t),masks.index(mask(t))] = 9
+masks = [mask(t) for t in combinations(range(n-2),d)]
+quot = np.zeros(((1<<(n-1)),len(masks)),dtype=int)
+for t in combinations(range(n-1),d):
+    if n-2 not in t:
+        quot[mask(t),masks.index(mask(t))] = n-1
     else:
-        for j in range(8):
+        for j in range(n-2):
             if j not in t:
-                v = t[:3]+(j,)
+                v = t[:-1]+(j,)
                 quot[mask(t),masks.index(mask(v))] = -(j+1)*parity(v)
-dual = [masks.index(255 ^ x) for x in masks]
-sgn = np.array([parity(tuple(j for j in range(8) if x >> j & 1) +
-                       tuple(j for j in range(8) if not x >> j & 1)) for x in masks])
+fullmask = (1<<(2*d))-1
+on_face = [v for v in masks if v<=fullmask]
+face_columns = [masks.index(v) for v in on_face]
+dual = [masks.index(fullmask ^ v) for v in on_face]
+sgn = np.array([parity(tuple(j for j in range(2*d) if v>>j&1) +
+                       tuple(j for j in range(2*d) if not v>>j&1)) for v in on_face])
 
 def insert(basis, v):
     v = v.copy() % prime
@@ -351,11 +359,11 @@ def insert(basis, v):
 def evaluate(order, w, polys):
     t = (np.maximum(order[left],order[right])-1)[w]
     s, t = orient(t)
-    key = np.minimum((1 << t).sum(axis=1),511)
+    key = np.minimum((1 << t).sum(axis=1),((1<<(n-1))-1))
     s[np.any(t[:,1:] == t[:,:-1],axis=1)] = 0
     vectors = []
     for ix,c in polys:
-        coeff = np.zeros(512,dtype=int)
+        coeff = np.zeros((1<<(n-1)),dtype=int)
         np.add.at(coeff,key[ix],s[ix]*c)
         vectors.append(coeff @ quot % prime)
     return np.stack(vectors)
@@ -363,10 +371,10 @@ def evaluate(order, w, polys):
 def check(shape, m, l):
     op, signs = young(shape)
     rng = Random(715)
-    flags = [np.array(rng.sample(range(10),10)) for _ in range(7)]
+    flags = [np.array(rng.sample(range(n),n)) for _ in range(7)]
     basis, polys = {}, []
     for trial in range(2500):
-        seed = tuple(sorted(rng.sample(range(45),4)))
+        seed = tuple(sorted(rng.sample(range(len(edges)),d)))
         nz,c = column(op,signs,seed)
         if not len(nz):
             continue
@@ -386,9 +394,9 @@ def check(shape, m, l):
     evaluated, quadratic = [], {}
     target = (m*(m+1)-l*(l+1))//2
     for trial in range(150):
-        v = evaluate(np.array(rng.sample(range(10),10)),w,polys)
+        v = evaluate(np.array(rng.sample(range(n),n)),w,polys)
         for u in [*evaluated,v]:
-            form = (v[:,dual]*sgn[dual]) @ u.T
+            form = (v[:,dual]*sgn) @ u[:,face_columns].T
             insert(quadratic,(form+form.T)[np.triu_indices(m)])
         evaluated.append(v)
         if len(quadratic) == target:
@@ -434,27 +442,27 @@ def traces(cycles):
                 for b,y in terms.items():
                     nxt[a+b] += x*y
             polynomial = nxt
-    size = factorial(10)//prod(i**m*factorial(m) for i,m in counts.items())
+    size = factorial(n)//prod(i**m*factorial(m) for i,m in counts.items())
     B = C = 0
-    for j in range(5):
-        B = (-1)**j*polynomial.get(10-j,0)-B
+    for j in range(d+1):
+        B = (-1)**j*polynomial.get(n-j,0)-B
         C = B-(counts[1]-1)*C
     return size,B,C
 
-data = {t:traces(t) for t in partitions(10)}
+data = {t:traces(t) for t in partitions(n)}
 ranks = []
-for shape in partitions(10):
+for shape in partitions(n):
     mult = [sum(size*character(shape,t)*v[j] for t,(size,*v) in data.items())
             for j in range(2)]
-    assert all(x % factorial(10) == 0 for x in mult)
-    m,l = (x//factorial(10) for x in mult)
+    assert all(x % factorial(n) == 0 for x in mult)
+    m,l = (x//factorial(n) for x in mult)
     assert 0 <= l <= m
     if m:
-        ranks.append(check(shape,m,l))
+        ranks.append(check(shape,m,l if n==10 else 0))
 print(len(ranks),sum(ranks))
 ```
 
-The program returns the pair (27, 729), the number of shapes checked and the sum of the certified quadratic ranks.
+The default run returns (27, 729), the number of shapes checked and the sum of the certified quadratic ranks. The nine-site run below uses the same verifier.
 
 ### A top-dimensional detector at every prime power
 
@@ -579,6 +587,329 @@ There is also an exact algorithm for all subgroups on seven or eight points. At 
 
 For a four-mode budget the only possible exceptions to (,g(n,H)>4,) at (nge7), apart from (S_n,A_n), are the one-root subgroup (S_{11}) and its alternating subgroup (A_{11}) fixing the same point at (n=12). To see this, the transitive lower bounds just given are at least five in every degree (nge7). For an intransitive input (16) allows an orbit of size (r=1,2,3). For (r=2) both (n-1,n) must divide 24: only the primes two and three occur, with prime powers at most eight. No two divisors of 24 are consecutive with larger member at least seven. For (r=3) each of (n-2,n-1,n) divides 72 by the prime-power cap of twelve. The positive divisors of 72 have no run of three ending at seven or higher. For (r=1) the prime-power cap of four gives (nmid12), hence (n=12). Both 7 and 11 must divide (|H|), since omitting either gives a block lower bound exceeding four. On the eleven remaining labels the 11-cycle gives transitivity and primitivity, and the 7-cycle fixes four labels, so Jordan gives (A_{11}le Hle S_{11}). This confines the unresolved four-mode decision in all degrees above six to these two subgroups.
 
+## Fourteen points and the seven-point obstruction
+
+Choosing one of fourteen points requires **eight** modes. Consequently there is an exact decision for **every** subgroup on fourteen points. More generally, choosing one point of \(7r\) requires at least eight modes for every \(r\ge2\), including 21.
+
+Here is the cohomology calculation used in the proof. In \(A=H^*(F_{14};\mathbb Q)\) put \(B=\ker\partial\) and let \(C\) be the pullback from \(M_{0,14}\), as in the ten-point proof. Suppose \(W\subseteq A^6\) is \(S_{14}\)-invariant and all products of two elements of \(W\) vanish. On every isotypic component of \(W\) indexed by a hook or by a partition of the form \((a,2,1^b)\), one has
+\[
+                          W_\lambda\subseteq\theta A^5+C^6.       \tag{18}
+\]
+A hook here means \((a,1^b)\), including \((14)\). The table contains all types in the assertion having positive multiplicity in \(B^6\). The columns \(m,l\) are their multiplicities in \(B^6,C^6\), respectively. The last column is the rank certified below.
+
+| \(\lambda\) | Sum of contents | \(m\) | \(l\) | Quadratic rank |
+|---|---:|---:|---:|---:|
+| \((13,1)\) | 77 | 1 | 0 | 1 |
+| \((12,2)\) | 65 | 5 | 0 | 15 |
+| \((12,1^2)\) | 63 | 6 | 1 | 20 |
+| \((11,2,1)\) | 52 | 28 | 3 | 400 |
+| \((11,1^3)\) | 49 | 14 | 2 | 102 |
+| \((10,2,1^2)\) | 39 | 65 | 10 | 2,090 |
+| \((10,1^4)\) | 35 | 20 | 2 | 207 |
+| \((9,2,1^3)\) | 26 | 80 | 14 | 3,135 |
+| \((9,1^5)\) | 21 | 21 | 4 | 221 |
+| \((8,2,1^4)\) | 13 | 56 | 13 | 1,505 |
+| \((8,1^6)\) | 7 | 11 | 4 | 56 |
+| \((7,2,1^5)\) | 0 | 19 | 7 | 162 |
+
+**Deduction of the genus.** Folding two copies of seven labels into seven centers gives the cyclic transgression in the alternating summand described above. More explicitly, the degree-six classes needed in that argument lift from \(\Lambda^6 V_{14}\otimes V_{14}\), with \(V_m\) the functions on \([m]\) modulo constants. The sixth exterior power of the standard representation is the hook \((8,1^6)\). Tensoring a hook with the permutation representation restricts it to \(S_{13}\) and induces it back: the branching rule removes one box and then adds one. Each resulting partition is a hook or has only one box outside the first row and column. Tensoring with the standard representation gives a summand of this calculation. Thus (18) applies to the pullback of the whole alternating summand of any seven-mode map. The opposite-disk map kills \(\theta\) and \(C^6\), by the cross-ratio argument preceding the ten-point certificate with \(p=7\). The transgressing class cannot pull back to zero. This excludes seven modes; the stable Sylow bound gives eight. For this upper bound a Sylow subgroup can select from a smallest orbit, of size at most seven at every prime, and eight is in the stable range. For arbitrary \(H\le S_{14}\), if \(13\nmid |H|\) then a free block gives at least thirteen modes. If \(13\mid |H|\) and \(H\) is intransitive, the 13-cycle forces the remaining point to be fixed, giving the lower bound eight. The transitive case was settled by the prime-cycle reduction. Every outstanding test from eight upward is in the stable range, and a positive test constructs the optimal local rules as in the first section.
+
+For an intransitive \(H\) the value at fourteen is explicitly **eight** for the point-stabilizing copies of \(A_{13},S_{13}\), and **thirteen** for every other subgroup. In fact \(U(14)=13\). Failing divisibility by thirteen gives this lower bound via one block; failing divisibility by seven gives it via two seven-blocks in (1). If both primes divide the order, the transitive action on the thirteen moving sites is primitive, and a 7-cycle fixes six of those sites. Jordan's theorem places \(A_{13}\) in this point stabilizer. For the upper bound for \(A_{13}\), choose a point together with the parity of its full ordering as in the six-point argument. At odd primes the parity choice is constant on a Sylow group and the smallest orbit needs at most seven modes. At two there is an orbit of size two, giving at most three modes together with parity. The stable lemma therefore gives eight.
+
+For \(7r\) sites, fold all \(r\) copies onto the same seven labels. Use a transgressing class \(y\) in the alternating summand on the join of seven-label fibers. Its folded class lifts from the integral alternating tensors on \(7r\) labels, since these agree with exterior powers up to the factor \(6!\), a unit modulo seven. When all but two disks are held still, \(V_{7r}|_{S_{14}}\) is the direct sum over \(\mathbb Q\) of \(V_{14}\) and trivial representations. Every type in the restriction of \(\Lambda^6 V_{7r}\otimes V_{7r}\) therefore occurs in some exterior power of \(V_{14}\), or such a power tensored with \(V_{14}\). The same branching rule and (18) kill the opposite-disk evaluation on these inputs. Integral freeness passes this vanishing to the selected mod-seven class. In the notation of (13) the pair evaluations give \(d_7(a_i)+d_7(a_j)=0\) for every pair, by the mixed-component norm argument proving (14). For two disks the sum contradicts (13) directly; for at least three, the pair equations force every summand to vanish because two is invertible modulo seven. This proves the stated bound for every \(r\).
+
+### Proof and reproduction of (18)
+
+The projection \(1-\theta\partial/91\) identifies \(A/(\theta)\) with \(B\) equivariantly as rings, over the rationals and modulo 101. Project \(W\) to this quotient. We test cup products on the same ranked tori as at ten points, now with thirteen angles and the relation \(\sum_{j=1}^{13}j t_j=0\). Each degree-six evaluation therefore has \(\binom{12}{6}=924\) coordinates. Two evaluations pair by wedging complementary six-subsets.
+
+We describe how to obtain the multiplicity spaces without handling all permutations of fourteen labels. Color the labels with multiplicities \((a,b,c)\), \(c\le1\), and take vectors on which \(S_a\times S_b\times S_c\) acts by the sign of the middle factor. On this space the central sum of all transpositions acts on each Specht type by its sum of contents (column minus row over its boxes). The multiplicity of the prescribed sign character in each type can be checked by Frobenius reciprocity or the horizontal and vertical strip rules. Equivalently use the character inner products in the ten-point proof: for the extra color character at a cycle type, distribute the cycles among three bins of capacities \(a,b,c\) and sum the signs of the permutations in the middle bin. Compute \(B,C\) by the displayed trace recursion there through degree six at \(n=14\). These finite sums give the table and the dimensions in the calls to the verifier. For each reported rank the sign character occurs **once** in the tested Specht type for that profile. Where a profile contains two copies of that character in the same type we skip that eigenspace and use a profile in which its multiplicity is one. The eigenvalues used in each profile are distinct modulo 101. For the standard branching, tensor and content rules see [A. Okounkov and A. Vershik, *A new approach to representation theory of symmetric groups*](https://arxiv.org/abs/math/0503040).
+
+On the resulting space \(E\) of dimension \(m\) let \(L\) be the part coming from \(C^6\), of dimension \(l\). Every pair of rankings evaluates translates of a vector \(v\in E\) on the same twelve-generator exterior algebra. The wedge pairing yields a quadratic form. The common kernel of the corresponding linear forms on \(\operatorname{Sym}^2 E\) contains \(\operatorname{Sym}^2 L\): all products of two classes in \(C^6\) vanish since \(M_{0,14}\) has cohomological dimension eleven. In each row the certificate produces rank \((m(m+1)-l(l+1))/2\), so equality holds in this kernel containment. For \(v\) in the projected square-zero space, \(v\otimes v\) must lie in this kernel, which implies \(v\in L\). In any submodule of that Specht type the translates of the sign-character part span the submodule, by irreducibility and semisimplicity. This proves (18).
+
+**How the colored evaluations work.** In homology the little-disks product places configurations side by side and the generating loop revolves one about the other. A coordinate subtorus of a ranked torus is obtained by adjoining one label at a time. Use the product when its angle is fixed and the generating loop when its angle varies. Moving the old configuration into a sufficiently small disk gives these homotopies for all radii in increasing order. Putting the new loop before the previously introduced angles changes the orientation by the same overall sign \((-1)^{\binom62}\) for every degree-six subtorus. The little-disks homology operations are the graded-commutative product and the degree-one Gerstenhaber bracket. On homogeneous inputs \(u,v\) the loop operation is \((-1)^{|u|}[u,v]\), up to the common choice of loop orientation. This convention makes the loop generator graded symmetric. [Sinha, *The homology of the little disks operad*](https://arxiv.org/abs/math/0610236) · [Cohen and Voronov, Theorem 2.1.1](https://math.stanford.edu/~ralph/main.pdf)
+
+Evaluate these homology operations with identical even letters of color 0, identical odd letters of color 1, and a single even letter of color 2 when present. Each coordinate functional of the resulting algebra gives a cohomology class with the required sign symmetry, because interchanging two odd inputs changes the sign. For an explicit Gerstenhaber algebra use the free Lie superalgebra on the parity-shifted letters, shift its parity back and take the graded symmetric algebra, extending the bracket by the graded Leibniz rule. Lie brackets in the program are supercommutators of words in the tensor algebra. The procedure stores independent bracket words in echelon form and keeps only degrees needed for six loops. Sorting products of Lie factors includes their Koszul signs and a repeated odd factor vanishes. Thus the columns computed by the program are evaluations of actual cohomology classes. The measured full column rank on a set of flags proves they span the required quotient space.
+
+All linear rank bounds are taken modulo 101. The ordered configuration cohomology is integrally free, the sign projector divides by a divisor of \(14!\), and both 91 and all differences of the relevant distinct contents are units at 101. Thus the projected cohomology spaces and their isotypic summands reduce from lattices over \(\mathbb Z_{(101)}\). In particular any mod-101 basis used for the calculation lifts to a basis over that local ring, so nonzero modular minors bound the rational ranks from below. This avoids any assumption about lifting a particular word-echelon basis.
+
+Run the following with Python 3, NumPy and SciPy. The signed columns for the thirteenth angle implement the torus relation, clearing a factor of thirteen. Swapping differently colored entries of a flag counts the odd entries crossed by an odd letter. The complementary-mask order reverses the list of six-subsets. Floating-point matrix multiplication is used only for dot products of integer residues: each absolute sum is bounded by \(924\cdot100^2\) in a wedge pairing or \(48\cdot100^2\) in the row reduction. Both are exact in binary64 and fit in the ensuing signed 32-bit conversion. All other matrix operations use integer residues. The seed and finite trial limits select witnesses, and every required rank is checked before the program reports success.
+
+
+```python
+from collections import Counter, defaultdict
+from functools import lru_cache
+from itertools import combinations
+from random import Random
+import numpy as np
+from scipy.sparse import csr_matrix
+
+p, n, d = 101, 14, 6
+def shifted(word):
+    return sum(letter != 1 for letter in word) % 2
+def odd(word):
+    return 1 - shifted(word)
+
+# Pivot words index independent Lie polynomials in the tensor algebra.
+polys = {(j,): {(j,): 1} for j in range(3)}
+@lru_cache(None)
+def bracket(word, letter):
+    v = Counter()
+    sign = 1 if shifted(word) and letter != 1 else -1
+    for t, a in polys[word].items():
+        v[t+(letter,)] += a
+        v[(letter,)+t] += sign*a
+    v = {t:a%p for t,a in v.items() if a%p}
+    result = {}
+    while v:
+        t = min(v)
+        a = result[t] = v[t]
+        if t not in polys:
+            polys[t] = {u:c*pow(a,-1,p)%p for u,c in v.items()}
+            break
+        for u,c in polys[t].items():
+            value = (v.get(u,0)-a*c)%p
+            if value:
+                v[u] = value
+            else:
+                v.pop(u,None)
+    return result
+
+for length in range(1,d+1):
+    for word in sorted(w for w in polys if len(w)==length):
+        for j in range(3):
+            if word.count(2)+(j==2) <= 1:
+                bracket(word,j)
+
+def normalize(factors):
+    pairs = list(combinations(factors,2))
+    if any(a==b and odd(a) for a,b in pairs):
+        return 0, ()
+    return (-1)**sum(a>b and odd(a) and odd(b) for a,b in pairs), tuple(sorted(factors))
+
+@lru_cache(None)
+def operation(factors,j,loop):
+    if not loop:
+        s,v = normalize(factors+((j,),))
+        return {v:s} if s else {}
+    out = Counter()
+    for i,w in enumerate(factors):
+        exponent = sum(map(odd,factors)) + (j!=1)*sum(map(odd,factors[i+1:]))
+        for t,c in bracket(w,j).items():
+            s,v = normalize(factors[:i]+(t,)+factors[i+1:])
+            out[v] += s*(-1)**exponent*c
+    return {v:c%p for v,c in out.items() if c%p}
+
+@lru_cache(None)
+def products(color,k):
+    words = sorted(w for w in polys if len(w)-1<=k and
+                   all(w.count(i)<=color[i] for i in range(3)))
+    out = []
+    def visit(rem,left,start,factors):
+        if not left:
+            if not any(rem):
+                out.append(factors)
+            return
+        for i in range(start,len(words)):
+            w = words[i]
+            residual = tuple(rem[j]-w.count(j) for j in range(3))
+            if min(residual)>=0 and sum(residual)>=left-1:
+                visit(residual,left-1,i+odd(w),factors+(w,))
+    visit(color,sum(color)-k,0,())
+    return out
+
+def sparse(values,rows,cols,shape):
+    return csr_matrix((np.array(values,dtype=np.int32),(rows,cols)),shape=shape)
+
+@lru_cache(None)
+def step(color,j,k,loop):
+    target = tuple(a+(i==j) for i,a in enumerate(color))
+    src, dest = products(color,k), products(target,k+loop)
+    ix = {v:i for i,v in enumerate(dest)}
+    rows,cols,values = [],[],[]
+    for i,u in enumerate(src):
+        for v,c in operation(u,j,loop).items():
+            rows.append(ix[v]); cols.append(i); values.append(c%p)
+    return sparse(values,rows,cols,(len(dest),len(src)))
+
+def masks(size,k):
+    return sorted(sum(1<<j for j in S) for S in combinations(range(size),k))
+def torus_quotient():
+    full,short = masks(n-1,d),masks(n-2,d)
+    ix = {v:i for i,v in enumerate(short)}
+    rows,cols,values = [],[],[]
+    for i,u in enumerate(full):
+        if u in ix:
+            rows.append(ix[u]); cols.append(i); values.append(n-1)
+        else:
+            v = u^(1<<(n-2))
+            for j in range(n-2):
+                if not v & (1<<j):
+                    rows.append(ix[v|(1<<j)]); cols.append(i)
+                    values.append(-(-1)**((v>>(j+1)).bit_count())*(j+1))
+    return sparse(values,rows,cols,(len(short),len(full)))
+Q = torus_quotient()
+
+def evaluate(seq):
+    color = tuple(int(i==seq[0]) for i in range(3))
+    arr = {0: np.ones((1,1),dtype=np.int32)}
+    for length,j in enumerate(seq[1:],2):
+        nxt = {}
+        for k in range(max(0,d-n+length),min(d,length-1)+1):
+            parts = []
+            if k in arr:
+                parts.append(step(color,j,k,0) @ arr[k])
+            if k-1 in arr:
+                parts.append(step(color,j,k-1,1) @ arr[k-1])
+            nxt[k] = np.concatenate(parts,axis=1)%p
+        color = tuple(a+(i==j) for i,a in enumerate(color))
+        arr = nxt
+    return (Q @ arr[d].T)%p
+
+def reduce_rows(A):
+    A = A.copy()%p
+    piv = []
+    for j in range(A.shape[1]):
+        r = len(piv)
+        nz = np.flatnonzero(A[r:,j])
+        if not len(nz):
+            continue
+        i = r+nz[0]
+        A[[r,i]] = A[[i,r]]
+        A[r] = A[r]*pow(int(A[r,j]),-1,p)%p
+        c = A[:,j].copy(); c[r] = 0
+        A = (A-c[:,None]*A[r])%p
+        piv.append(j)
+        if len(piv)==len(A):
+            break
+    return piv,A
+
+def transpositions(seq):
+    terms = Counter()
+    for i,j in combinations(range(n),2):
+        a,b = seq[i],seq[j]
+        t = list(seq); t[i],t[j] = b,a
+        if a==b:
+            sign = -1 if a==1 else 1
+        else:
+            sign = (-1)**seq[i+1:j].count(1) if 1 in (a,b) else 1
+        terms[tuple(t)] += sign
+    return terms
+
+masks12 = masks(n-2,d)
+signs = np.array([(-1)**(sum(j for j in range(n-2) if u>>j&1)-d*(d-1)//2)
+                  for u in masks12])
+def verify(profile,table,skip=()):
+    rng = Random(852)
+    labels = [j for j,a in enumerate(profile) for _ in range(a)]
+    def flag():
+        seq = labels.copy(); rng.shuffle(seq)
+        return tuple(seq)
+    size = sum(m for m,l in table.values())
+    eq,selected = None,[]
+    for trial in range(200):
+        s = flag(); z = evaluate(s)
+        k = 0 if eq is None else len(eq)
+        U = z if eq is None else np.concatenate([eq,z])
+        ids = reduce_rows(U.T)[0]
+        new = [j-k for j in ids if j>=k]
+        if new:
+            selected.append((s,new))
+        eq = U[ids]
+        if len(eq)==size:
+            break
+    assert len(eq)==size
+    cols = reduce_rows(eq)[0]
+    shifted_eq = []
+    for s,ids in selected:
+        shifted_eq.append(sum(c*evaluate(t)[np.ix_(ids,cols)] for t,c
+                              in transpositions(s).items())%p)
+    T = reduce_rows(np.column_stack((eq[:,cols],np.concatenate(shifted_eq))))[1][:,size:]
+    for t,(m,l) in table.items():
+        piv,R = reduce_rows(T-t*np.eye(size,dtype=int))
+        free = [j for j in range(size) if j not in piv]
+        assert len(free)==m
+        if t in skip:
+            continue
+        V = np.zeros((size,m),dtype=int)
+        V[free] = np.eye(m,dtype=int); V[piv] = -R[:len(piv),free]%p
+        tri = np.triu_indices(m)
+        target = (m*(m+1)-l*(l+1))//2
+        flags,rows,basis = [],[],[]
+        rank = 0
+        for trial in range(350):
+            z = ((evaluate(flag())[:,cols] @ V)%p).astype(float)
+            if not z.any():
+                continue
+            dual = z[::-1]*signs[:,None]
+            for prior in [*flags,z]:
+                h = (prior.T @ dual).astype(np.int32)
+                rows.append((h+h.T)[tri]%p)
+            flags.append(z)
+            if len(rows)<target+max(50,target//4) and trial<349:
+                continue
+            for i in range(0,len(rows),48):
+                block = np.array(rows[i:i+48])
+                for piv,R in basis:
+                    block = (block-(block[:,piv].astype(float) @ R.astype(float)).astype(np.int32))%p
+                piv,R = reduce_rows(block)
+                if piv:
+                    basis.append((piv,R[:len(piv)]))
+                rank += len(piv)
+            rows = []
+            if rank>=target:
+                break
+        assert rank==target,(t,rank,target)
+        print(profile,t,m,l,rank,flush=True)
+
+verify((7,6,1),{21:(21,4),13:(56,13),0:(19,7),7:(22,8)},skip=(7,))
+verify((7,7,0),{7:(11,4)})
+verify((11,2,1),{77:(1,0),65:(5,0),63:(12,2),52:(28,3),49:(14,2)},skip=(63,))
+verify((10,3,1),{63:(6,1),52:(28,3),49:(28,4),39:(65,10),35:(20,2)},skip=(52,49))
+verify((9,4,1),{49:(14,2),39:(65,10),35:(40,4),26:(80,14),21:(21,4)},skip=(49,39,35,21))
+```
+
+## Unordered pairs inside clusters and the four-mode decision
+
+For every \(n\ge7\) and \(H\le S_n\) with \(A_n\nleq H\), one has **\(g(n,H)\ge5\)**. In particular, choosing one of twelve points requires at least five modes. We first give the winding construction that resolves the two remaining four-mode candidates identified above.
+
+Let \(q=p^a\ge2\), let \(m=bq+s\) with \(b\ge2\), \(0\le s<q\), and suppose that for every \(S_m\)-invariant square-zero subspace of \(H^{q-1}(F_m;\mathbb Q)\) its degree-\((q-1)\) classes lie in the ideal of \(\theta_{[m]}\). If \(H\) preserves an \(r\)-subset and \(s< r\bmod p\), then
+\[
+                              g(m,H)\ge q+1.                    \tag{19}
+\]
+The square-zero condition here means that the product of any two elements of the subspace vanishes. By (7) the hypothesis holds for \(q\ge3\) and \(m\ge4q\). Thus (19) strictly improves the first inequality of (16) in that range, including at powers of two. For \(r=1\), this extends (15) to \(p=2\).
+
+**Proof.** At center \(z_i\) of an ordered \(q\)-configuration form the circle-valued function
+\[
+ u_i(z)=\prod_{j\ne i}
+ \left(\frac{z_j-z_i}{|z_j-z_i|}\right)^{-b^2}.
+\]
+Adjoin a choice \(t_i\in S^1\) with \(t_i^2=u_i(z)\) for every center, giving a finite cover \(\pi:\widehat F\to F_q\) with the group of independent sign changes \(N=(C_2)^q\) acting freely and transitively in each fiber. The cover may be disconnected. A Sylow \(p\)-subgroup \(P\le S_q\) acts by permuting centers and roots together. Over \(\widehat F\) place the two ordered offsets \(\pm t_i/8\) and \(b-2\) distinct fixed real offsets in \((1/2,1)\) at each center, all scaled by a quarter of the minimum intercenter distance. This is an ordered configuration of \(bq\) sites. Embed the plane containing them into a disk and add \(s\) fixed points outside. The resulting map \(h:\widehat F\to F_m\) is equivariant for \(N\rtimes P\), acting on the sites by flips within clusters and permutations of clusters.
+
+The \(b^2\) differences between sites at two distinct centers contribute \(b^2\pi^*a_{ij}\) in total, by shrinking all offsets. Within cluster \(i\) only the difference between the two rotating points contributes winding, with class \([t_i]=[u_i\circ\pi]/2\) rationally. Summing over \(i\) counts each unordered center pair twice with exponent \(-b^2\). All spectator differences have zero winding, so \(h^*\theta_{[m]}=0\). The disk embedding preserves the original winding classes, for example by the radial embedding used in the opposite-disk proof.
+
+For a coset in \(X=S_m/H\), take its assigned \(r\)-subset and count how many selected points lie in each cluster. The total of these counts is between \(r-s\) and \(r\), prime to \(p\). The projection to \(P\) of the coset stabilizer preserves the count vector. On each of its center orbits the count is constant, so it must have a singleton orbit with count nonzero modulo \(p\). Choosing a fixed center for each coset orbit gives an \((N\rtimes P)\)-map \(X\to[q]\), with \(N\) acting trivially on the target. For a hypothetical \(q\)-mode map, compose \(h\), that map, and the induced map on joins. The composite descends to a \(P\)-map \(F_q\to J_q([q])\) because it is constant on the \(N\)-orbits. Its ordinary rational top pullback vanishes after \(\pi^*\) by the square-zero hypothesis and the computed winding. Transfer makes \(\pi^*\) rationally injective, even on this possibly disconnected cover. This contradicts the prime-power top detector. The proof uses transfer only over the rationals on the auxiliary cover; its degree may be divisible by \(p\). \(\square\)
+
+**The required degree-three calculation.** For every \(m\ge9\), all \(S_m\)-invariant square-zero subspaces \(W\subset H^3(F_m;\mathbb Q)\) lie in \(\theta_{[m]}A^2\). At nine points project by \(1-\theta\partial/36\). Use the first rank verifier in this response with argument `9`. The target exterior algebra now has seven angle generators after the relation. Set the seventh to zero and wedge the two degree-three evaluations in the remaining six generators. Each pairing of two different flags gives a quadratic constraint on the primitive Young subspace, including in this odd degree, since its two evaluations are translates of the same vector. For the fifteen partitions with positive multiplicity \(m_\lambda\), in reverse lexicographic order, the character recursion gives
+\[
+              (m_\lambda)=(1,2,3,3,5,3,1,5,2,4,2,2,2,1,1).
+\]
+The program verifies rank \(m_\lambda(m_\lambda+1)/2\) in each case, reporting \((15,77)\). The resulting kernel on each symmetric square is zero, forcing the projected invariant subspace to be zero. For more sites restrict \(W\) to nine at a time in one disk with fixed spectators. Each restriction is invariant under permutation of those nine labels and is square-zero, so the restriction of \(\theta_{[m]}W\) to every such disk vanishes. A degree-four forest uses at most eight labels and is detected on any nine containing its support. Hence \(\theta_{[m]}W=0\), and applying \(\partial\) proves the assertion.
+
+Take \(m=12,q=4,b=3,r=1\) in (19). The lower bound of five applies also to the point-stabilizing \(A_{11}\). These were the only two possible exceptions above six points, proving the universal four-mode assertion. More explicitly, **\(g(n,H)\le4\)** iff one of the following holds:
+
+- \(n\le4\);
+- \(n=5\) and \(H\) is transitive;
+- \(n=6\) and \(15\mid|H|\);
+- \(n\ge7\) and \(A_n\le H\).
+
+At five, each intransitive orbit gives the prime-power lower bound five. A transitive group contains a 5-cycle fixing a coset, and the other two Sylow groups have full-ordering block constructions of at most four modes. The stable lemma applies. The six-point row follows from the subgroup classification and constructions above. The trivial and sign covers give the last row's upper bounds.
+
+For a **five**-mode budget and \(n\ge10\), the only candidates outside the trivial and sign covers are now the two point-stabilizing groups \(S_{11},A_{11}\) at twelve points. Here are the details of the finite enumeration from (16). For orbit size \(r=1,2,3,4\) let \(D_r\) be the products of powers of \(2,3,5\) with each individual prime power at most \(5r\), allowing the zeroth powers. Retain \(n\ge2r\) with \(n,n-1,\ldots,n-r+1\in D_r\). For \(p=2,3,5\) discard \(n\) when any power \(5<q=p^a\le n\) satisfies \(n\bmod q<r\bmod p\). The lists in order of \(r\) are
+\[
+ (2,3,4,5,6,10,12,15,20,30,60),\qquad (4,5,6),\qquad (6,10),\qquad () .
+\]
+For \(r=1\) every surviving degree at least ten other than twelve is a multiple of five, excluded by (13)–(14) at five. For \(r=3,n=10\) a product of two 5-cycles fixes no three-subset, so the ten-point theorem excludes five. At twelve the 7-cycle and 11-cycle argument again leaves just the two stated groups. The transitive bounds are at least six throughout \(n\ge10\). The exact status of five modes for the two candidates is still unresolved.
+
 ## Boundary of the results
 
-For ten points the upper and lower bounds for selecting one point match at six, and the threshold algorithm handles every subgroup. For general \(n,H\), (3) gives adjacent candidate values and the stable decision theorem handles the stated families. There are still unstable thresholds beyond the calculations here. For example, for one point of fourteen the seven-point replication gives a lower bound of seven, and the stable Sylow construction gives eight. The ten-point certificate proves an \(S_{10}\)-representation statement and does not decide that \(S_{14}\) case.
+Choosing one point takes exactly six modes at ten points and eight at fourteen. In each of those degrees every subgroup has an exact decision and an optimal-cover construction. For arbitrary input (3) constructs a cover and leaves at most one mode of uncertainty. For example, choosing one of twelve points requires at least five modes by (19) and at most seven by the stable Sylow upper bound. Other unresolved instances include the transitive six-point copies of \(A_5,S_5\). No all-input decision between the two candidates is established here.
