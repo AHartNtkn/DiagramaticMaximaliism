@@ -1,6 +1,6 @@
-# Q25-request-02 · Disk closure with a diagonal high-frequency constant
+# Q25-request-02 · Multirate synthesis and obstructions
 
-Section 27 proves a finite two-mass decision for two independent rank-one residues on any number of terminals. Section 28 gives a static circular-minor decision at arbitrary pole count for terminal groups whose inverse transfer has constant off-diagonals. The unrestricted multirate decision is open in this analysis. [Current request](../../open/Q25-request-02.md) · [Sections 1–21](../incorporated/bundle-4b6fe12/Q25-analysis.md) · [Sections 22–26](../incorporated/Q25-analysis.md)
+Section 27 proves a finite two-mass decision for two independent rank-one residues on any number of terminals. Section 28 gives a static circular-minor decision at arbitrary pole count for terminal groups whose inverse transfer has constant off-diagonals. Section 29 extends a quantitative spring inequality to unbounded trial spectra and decides compensated two-terminal targets, including three rates with a rank-one middle residue. The unrestricted multirate decision is open in this analysis. [Current request](../../open/Q25-request-02.md) · [Sections 1–21](../incorporated/bundle-4b6fe12/Q25-analysis.md) · [Sections 22–26](../incorporated/Q25-analysis.md)
 
 ## 27. Two simple modes with diagonal high-frequency constant
 
@@ -180,4 +180,81 @@ def check_group_sectors():
 
 
 check_group_sectors()
+```
+
+## 29. A spring inequality for disk limits with unbounded hidden spectra
+
+Let $C^{\mathsf T}(\Lambda+zI)^{-1}C=A-W(z)$ be a minimal symmetric realization of the normalized target. For nonnegative terminal drives $u,v$, put $f=Cu$, $g=Cv$ in this Euclidean spectral space. Individual entries of these two vectors need not be positive. Let $\alpha,\gamma$ be the least and greatest target rates, $c_j=u^{\mathsf T}R_jv$, $c=\sum_j c_j$ and $J=\sum_j(\gamma-\lambda_j)c_j$. Write
+\[
+  M=\sum_{\alpha<\lambda_j<\gamma}(\gamma-\lambda_j)^2
+            [u\ v]^{\mathsf T}R_j[u\ v].
+\]
+Every disk limit satisfies
+\[
+   c_1\ge0,\quad c\ge0,\qquad
+    2\max(0,-J)^2\le c\bigl(\sqrt{M_{11}M_{22}}+M_{12}\bigr).           \tag{49}
+\]
+The drives can be quantified simultaneously by real quantifier elimination. The inequality applies also with arbitrary wiring. [R1, Appendix AK.1](../incorporated/bundle-ccef628/Q18-analysis.md#ak1-a-quantitative-rejection-with-full-rank-intermediate-residues) proves it for exact networks. Here the trial networks may carry arbitrarily large or small physical rates with nonzero spectral weight and have unbounded terminal-coupling norms. The extension gives a total closure decision for the compensated two-terminal inputs below.
+
+**Controlling the trial generators.** Fix $x,y>0$, let $d=xu+yv$ and use $K_N,C_N$ for the physical clamped stiffness and terminal couplings. Use the following nonnegative trial columns, with integer $m\ge3$:
+\[
+ f_N=\left[m(K_N+mI)^{-1}\right]^3 C_Nu,\quad
+ g_N=\left[m(K_N+mI)^{-1}\right]^3 C_Nv,\quad
+ w_N=(1+\alpha)^m(K_N+I)^{-m}C_Nd .
+\]
+Set $h_N=xf_N+yg_N$ and $T_N=\gamma I-K_N$. Along a diagonal sequence taking the graph limit before $m\to\infty$, the Gram inner products of $f_N,g_N,T_N f_N,T_N g_N,w_N$ converge to the corresponding inner products of $f,g,(\gamma I-\Lambda)f,(\gamma I-\Lambda)g,P_\alpha Cd$. In fact each fixed filter, including its product by $\gamma-\theta$ where used, is bounded near zero and $O(\theta^{-2})$ at infinity. The products multiplied by $\theta(1+\theta)$ are continuous kernels for the compact measure of (6). On every target rate the cubic filter tends to one and the last filter isolates precisely $\alpha$. This proves the Gram convergence without bounding $\|K_N\|$ or $\|C_N\|$. It gives $c\ge0$ and the same slow filter applied separately to $u,v$ gives $c_1\ge0$.
+
+In particular $f_N^{\mathsf T}T_Ng_N\to J$ and, with $r_N=T_Nh_N-(\gamma-\alpha)w_N$,
+\[
+          \|r_N\|^2\longrightarrow (x,y)M(x,y)^{\mathsf T}.
+\]
+Define $p_i=xf_{N,i}/h_{N,i}$ when the denominator is positive and zero otherwise. The exact algebraic identity of [R1, Appendix AK] reads
+\[
+ xy f_N^{\mathsf T}T_Ng_N =
+ \sum_i h_{N,i}(T_Nh_N)_i p_i(1-p_i)
+ +\sum_{i<j}(T_N)_{ij}h_{N,i}h_{N,j}(p_i-p_j)^2 .
+\]
+The second term is nonnegative since $K_N$ has nonpositive off-diagonals. In the first term the part using $w_N$ is nonnegative. The remaining multiplier has squared norm at most $xy f_N^{\mathsf T}g_N/4$, because $p_i(1-p_i)\le1/4$ and $h_{N,i}^2p_i(1-p_i)=xy f_{N,i}g_{N,i}$. Taking limits and applying Cauchy–Schwarz therefore gives
+\[
+    xyJ\ \ge\ -\tfrac12\sqrt{xy c}\,
+                              \sqrt{(x,y)M(x,y)^{\mathsf T}} .
+\]
+For $J<0$, square and minimize over $x/y>0$, using the infimum
+$2(\sqrt{M_{11}M_{22}}+M_{12})$ of the squared quadratic norm divided by $xy$. Zero diagonal entries are covered by limits. This proves (49).
+
+**Two-terminal decision.** Suppose a single strictly positive terminal vector lies in the kernel of every strictly intermediate residue. There may be arbitrarily many such rates and either endpoint residue may be nonsingular. Subject to the elementary normalized and off-diagonal checks, disk closure is equivalent to
+\[
+           c_1\ge0,\qquad c\ge0,\qquad J\ge0
+\]
+for the two coordinate drives. Necessity follows directly from the pre-minimization inequality at the compensating vector. The positive pair and three-pole path construction of [R1, Appendix AK](../incorporated/bundle-ccef628/Q18-analysis.md#appendix-ak-removing-the-fastest-mode-in-a-compensated-two-terminal-drive) proves sufficiency with finite exact disks. In particular **all three-rate two-terminal inputs with middle residue of rank one are decided**, including either sign of its cross coefficient and arbitrary outer ranks. If the middle cross coefficient is negative, the middle residue has a strictly positive kernel vector. If it is nonnegative, nonnegativity of $c_1$ and $c$ gives nonnegative partial cross sums, and the prefix construction of §21 applies. Consequently every two-terminal input of total proper dimension at most three is now decided in closure.
+
+For example, at rates $1,2,3$ prescribe $R_1=\mathbf1\mathbf1^{\mathsf T}+e_1e_1^{\mathsf T}$, $R_2=t(2,-1)^{\mathsf T}(2,-1)$ and $R_3=(2,1)^{\mathsf T}(2,1)$, with constant diagonal fixed by the floating row sums. At $t=1$ the cross coefficients are $(1,-2,2)$, with $J=0$, and the finite path construction applies. At $t=5/4$ they are $(1,-5/2,2)$, with $J=-1/2$. The same middle compensator $(1,2)$ makes (49) reject even approximation. The cross impulse is strictly positive for every positive time in this negative example, since $1-5X/2+2X^2>0$ for real $X$.
+
+There is a useful general reading of the proof. For any two nonnegative trial vectors $f_N,g_N$ obtained from nonnegative terminal drives by positive combinations of resolvent powers, their limiting spectral columns can be used instead of $Cu,Cv$ provided their Gram products with $T_N$ converge. An extra cubic filter tending to the identity on the target rates ensures this convergence. If $(\gamma I-\Lambda)(xf+yg)$ is a norm limit of similarly accessible nonnegative spectral columns, the first summand has asymptotically nonnegative lower limit and $f^{\mathsf T}(\gamma I-\Lambda)g\ge0$. To see this, take a fixed filter approximation to that vector first and then let its spectral error go to zero in the Cauchy–Schwarz bound. Thus testing a compensated pair need not require that the compensation be the projection onto a single slow mode.
+
+### Symbolic check of the compensated bound
+
+```python
+import sympy as sp
+
+
+def check_compensated_bound():
+    x, y = sp.symbols("x y", positive=True)
+    f, g = sp.Matrix([1,3,0]), sp.Matrix([2,1,1])
+    T = sp.Matrix([[-2,1,0],[1,-1,2],[0,2,-3]])
+    h = x*f+y*g
+    p = [x*f[i]/h[i] for i in range(3)]
+    diagonal = sum(h[i]*(T*h)[i]*p[i]*(1-p[i]) for i in range(3))
+    off = sum(T[i,j]*h[i]*h[j]*(p[i]-p[j])**2
+              for i in range(3) for j in range(i+1,3))
+    assert sp.cancel(x*y*f.dot(T*g)-diagonal-off) == 0
+    drive = sp.Matrix([1,2])
+    for t, expected in [(1,0),(sp.Rational(5,4),-sp.Rational(1,2))]:
+        mid = t*sp.Matrix([2,-1])*sp.Matrix([[2,-1]])
+        assert mid*drive == sp.zeros(2,1)
+        assert 2+mid[0,1] == expected and 1+mid[0,1]+2 > 0
+        assert sp.sqrt(mid[0,0]*mid[1,1])+mid[0,1] == 0
+
+
+check_compensated_bound()
 ```
