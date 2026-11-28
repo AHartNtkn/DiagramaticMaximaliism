@@ -4,6 +4,10 @@ Maintain the mathematical research frontier for diagrammatic maximalism. The own
 
 Start with docs/research/README.md. The open directory is the complete set of currently justified, independently assignable requests. Express priorities by ordering or annotation. At each frontier update, reassess completed results, adjacent tracks and every deferred proposal for meaningful work that can proceed now. Use concrete benchmarks to test a precisely formulated endpoint. Record genuine dependencies and promote independent work immediately. For each prompt, explain what the evidence establishes, what precise obligation survives and what result would change the project. Before promoting a conjecture or claiming novelty, compare it with the relevant literature. Distinguish a reported argument, a checked consequence and a literature-wide open status. A proposal in the initial dump or a researcher's inability to solve it is insufficient grounds for promotion.
 
+## Scope of a standing research problem
+
+The aim is a rigorous general understanding of diagrammatic maximalism. Before commissioning a domain-specific problem, state the general claim it could prove or refute, the foundational ambiguity it could resolve, or the precise dependency that makes its answer necessary. A single-domain counterexample can decide a universal claim. Once the needed separation or obstruction is established, retain it and retire the family-specific residual unless another such consequence is identified. The usefulness of an interface, the number of applications of one equation, and an unfinished classification do not by themselves justify standing work. Apply the same test to the process of collecting examples. [Project purpose](docs/InitialDump/FirstConvo.md#L2203)
+
 ## Frame research requests around ends
 
 Ask for ends, not steps. Choose the most ambitious precise question whose resolution would settle a consequential project decision or subsume a family of problems. Rank ambition by the implications of a rigorous answer, including an impossibility theorem, independently of how likely the desired construction appears.

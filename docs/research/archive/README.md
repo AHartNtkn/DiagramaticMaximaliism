@@ -47,7 +47,7 @@ The archived files preserve the historical wording, including their original hea
 | [Q17-request-01](Q17-request-01.md) | [Response](../responses/incorporated/bundle-3d54105/Q17R.md) · [full proof](../responses/incorporated/bundle-3d54105/Q17-resolution.md) | [Single-display classification settled](../addressed/Q17.md). |
 | [Q19-request-01](Q19-request-01.md) | [Response](../responses/incorporated/bundle-8291487/Q19R.md) · [full proof](../responses/incorporated/bundle-8291487/Q19-resolution.md) · [verification package](../responses/incorporated/bundle-8291487/Q19-verification.zip) | [Joint partial-display classification settled](../addressed/Q19.md). |
 | [Q16-request-01](Q16-request-01.md) | [Proof](../responses/incorporated/bundle-df4c392/Q16-analysis.md) · [companion checker](../responses/incorporated/bundle-596f8a4/q16_tau_counterexample.py) | [Decidable with a selector and a bound on every positive instance. Q16 closed.](../addressed/Q16.md) |
-| [Q18-request-01](Q18-request-01.md) | [Partial results and exact checks](../responses/incorporated/bundle-ccef628/Q18-analysis.md) | [Finite verification and restricted synthesis incorporated](../addressed/Q18.md). [Successor Q18-request-02](../open/Q18-request-02.md) asks for recognition of all negative instances. |
+| [Q18-request-01](Q18-request-01.md) | [Partial results and exact checks](../responses/incorporated/bundle-ccef628/Q18-analysis.md) | [Finite verification and restricted synthesis incorporated](../addressed/Q18.md). [Successor Q18-request-02](../archive/Q18-request-02.md) asks for recognition of all negative instances. |
 | [Q24-request-01](Q24-request-01.md) | [General proof](../responses/incorporated/bundle-e218308/Q24-analysis.md) · [supporting results and checks](../responses/incorporated/README.md#bundle-404b659) | [Sharp disk budget decidable by near unanimity. Q24 closed.](../addressed/Q24.md) |
 
 ## Requests superseded when the endpoint was broadened
@@ -71,11 +71,11 @@ Credit incoming replies to their original request number and assess what they es
 
 ## Disk approximation
 
-[Q25-request-01](Q25-request-01.md) received [partial results](../addressed/Q25.md) in [the full analysis](../responses/incorporated/bundle-4b6fe12/Q25-analysis.md). [Q25-request-02](../open/Q25-request-02.md) asks for the remaining normalized multirate decision. Its [second-round supplement](../responses/incorporated/Q25-analysis.md) settles additional classes. [Disposition](../addressed/Q25.md#round-02--multirate-closure)
+[Q25-request-01](Q25-request-01.md) received [partial results](../addressed/Q25.md) in [the full analysis](../responses/incorporated/bundle-4b6fe12/Q25-analysis.md). [Q25-request-02](../archive/Q25-request-02.md) asks for the remaining normalized multirate decision. The request is now retired on scope grounds. Its [second-round supplement](../responses/incorporated/Q25-analysis.md) settles additional classes. [Disposition](../addressed/Q25.md#round-02--multirate-closure)
 
 ## Requests with incorporated partial results
 
 | Request | Reviewed response | Decision |
 | --- | --- | --- |
-| [Q18-request-02](../open/Q18-request-02.md) | [Disk obstructions and positive constructions](../responses/incorporated/bundle-809b60c/Q18-analysis-02.md) | [Keep open for exact finite attainment](../addressed/Q18.md#round-02-partial-result). |
+| [Q18-request-02](../archive/Q18-request-02.md) | [Disk obstructions and positive constructions](../responses/incorporated/bundle-809b60c/Q18-analysis-02.md) | [Partial results, exact request retired](../addressed/Q18.md#round-02-partial-result). |
 | [Q23-request-01](Q23-request-01.md) | [Sharper mode bounds and exact cases](../responses/incorporated/bundle-809b60c/Q23-analysis.md) | [One-mode guarantee established](../addressed/Q23.md). [Exact residual deferred](../deferred/Q23.md). |
