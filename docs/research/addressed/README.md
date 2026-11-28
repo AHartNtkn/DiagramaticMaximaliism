@@ -2,6 +2,9 @@
 
 ## Results established during frontier review
 
+- [Least repaint radius for reversible single edits and a limit on shape-changing synchronization](reversible-edge-edits.md)
+- [General finite convex display synthesis](Q19.md#generating-convex-panes-for-an-arbitrary-finite-symmetry-action) · [Continuous online lifting](dragging.md#continuous-online-lifting-for-a-supplied-control-map) · [Finite wiring bases from finite model tables](macro-boxes.md#can-finite-model-tables-generate-a-finite-complete-equational-wiring-calculus)
+
 - [Synthesizing the smallest independent word labels for a synchronized judgment](independent-word-labels.md)
 
 - [Which distinctions and design choices a finite model determines](finite-model-choices.md)

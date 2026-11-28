@@ -10,8 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Determine whether a partial view admits local, reversible edits.** Q27 would construct a single policy that restores hidden choices on undo and bounds repaint distance, or establish a limit on recognizing such views. [Q27-request-01](open/Q27-request-01.md)
-2. **Determine whether local reasoning suffices for a component library.** Q28 now has complete Boolean and Mal’tsev classifications. A general decision would certify when bounded propagation suffices on every disk drawing, or identify a limit on making that promise for a new library. [Q28-request-01](open/Q28-request-01.md)
+1. **Derive junctions and boxes from the source mathematics.** Q32 asks when joining ports and fusing junctions can absorb precisely the source equations. Success generates the geometry and inverse translations. An impossibility theorem would identify a limit even with decidable equality. [Q32-request-01](open/Q32-request-01.md)
+2. **Generate proofs between two languages.** Q35 asks when every valid cross-sort judgment can be assembled from finitely many valid pieces in the two native composition orders. Success supplies a proof kit and a negative answer explains when extra intermediate judgments are needed for this form of composition. [Q35-request-01](open/Q35-request-01.md)
+3. **Determine when copying and erasure can be native.** Q34 would synthesize the diagonals, deletions and independent operations for an exact term calculus with sharing, or establish the limits of that discovery. [Q34-request-01](open/Q34-request-01.md)
 
 ## Current frontier
 
@@ -19,10 +20,17 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q27-request-01](open/Q27-request-01.md) | Recognize regular reversible editing policies with bounded repaint distance and exact recovery of hidden state. |
-| [Q28-request-01](open/Q28-request-01.md) | Decide bounded planar propagation on the remaining finite libraries after the effective algebraic tests. |
+| [Q32-request-01](open/Q32-request-01.md) | Generate or rule out a hypergraph language with free junctions realizing exactly the source equations. |
+| [Q35-request-01](open/Q35-request-01.md) | Synthesize native, composable proof pieces for a judgment on two independently ordered diagram sorts. |
+| [Q34-request-01](open/Q34-request-01.md) | Recognize free cartesian term structure with variable copying and deletion from an ordinary process presentation. |
+| [Q33-request-01](open/Q33-request-01.md) | Discover cups, caps and process boxes for a compact closed drawing language with genuine scalar loops. |
+| [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
+| [Q36-request-01](open/Q36-request-01.md) | Decide whether a partly specified cross-view judgment has any finite independent regular label scheme. |
+| [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Second independent review and dispositions](coverage.md#second-independent-review), including constructive finite convex displays, continuous online lifting and equational bases from models.
 
 - [Q28 settles bounded propagation for Boolean and Mal’tsev libraries and supplies obstruction transfers with an explicit width loss](addressed/Q28.md).
 - [Independent finite labels for synchronized word judgments can be decided, minimized and synthesized](addressed/independent-word-labels.md).
