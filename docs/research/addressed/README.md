@@ -13,6 +13,8 @@
 
 ## Completed assignments
 
+[Q02-request-05](Q02.md) decides faithful comparison uniformly on its promised class. [Q06-request-03](Q06.md) presents dependent products via scoped graphs and checked equality certificates.
+
 [Q12-request-03](Q12.md) realizes presented string-rewrite histories by continuous local motions. [Q13-request-01](Q13.md) classifies coherent reversible edits of finite partial views.
 
 [Q02-request-04](Q02.md) gives the exact decision through dimension four. [Q08-request-04](Q08.md) decides equivariant representative selection for all specified weight-preserving presentations.

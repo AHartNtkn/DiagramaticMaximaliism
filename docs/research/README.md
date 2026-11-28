@@ -7,7 +7,7 @@ The project asks when mathematical structure, proof identity and transformation 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
 1. **Which classical proofs can a compositional geometry distinguish?** Thinness would force every parallel pair to agree in every model satisfying these cut and identity equations. A complete separating invariant would instead specify the proof information such a model could retain. [Q05-request-04](open/Q05-request-04.md)
-2. **Can one finite geometric language present dependent products at every nesting depth?** A fully faithful initial presentation would settle substitution, binding and definitional equality throughout this fragment. An obstruction would identify an expressiveness limit of the proposed local moves. [Q06-request-03](open/Q06-request-03.md)
+2. **Can the binder diagram itself decide dependent conversion?** A terminating local normalization strategy would let a researcher manipulate one typed diagram and compare its result directly. An obstruction would identify which capabilities the certificate-based presentation needs to retain. [Q06-request-04](open/Q06-request-04.md)
 3. **Can continuous local interaction realize branching diagram rewrites?** The string construction settles chains. A graph realization would also cover diagrams whose edited region has several connections to its surroundings. An obstruction would delimit the uses of local dragging even when the discrete calculus is complete. [Q12-request-04](open/Q12-request-04.md)
 
 ## Current frontier
@@ -16,13 +16,14 @@ These requests can proceed independently. Literature-wide novelty is unverified.
 
 | Request | Current mathematical obligation |
 | --- | --- |
-| [Q02-request-05](open/Q02-request-05.md) | Lift the exact dimension-four comparison test to a uniform decision or obstruction. |
 | [Q05-request-04](open/Q05-request-04.md) | Which classical proof distinctions survive the universal cut quotient? |
-| [Q06-request-03](open/Q06-request-03.md) | Is there a finite geometric calculus for the free dependent product theory? |
+| [Q06-request-04](open/Q06-request-04.md) | Decide dependent βη equality by direct normalization of a scoped graph. |
 | [Q12-request-04](open/Q12-request-04.md) | Realize all finite branching port-graph presentations in the stated class, or prove an obstruction. |
 
 ## Recent decisions
 
+- [Uniform decision on the molecular intersection-check class](addressed/Q02.md)
+- [Finite proof-checking port graphs present dependent products at all finite depths](addressed/Q06.md)
 - [Coherent reversible editing is equivalent to an invariant partition into admissible sections](addressed/Q13.md)
 - [Finite string-rewrite presentations admit an exact local PL realization](addressed/Q12.md)
 - [Exact molecular comparison through dimension four](addressed/Q02.md)

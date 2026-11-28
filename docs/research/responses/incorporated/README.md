@@ -41,3 +41,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 - [Q12-request-03](../../archive/Q12-request-03.md) · [response](bundle-691083d/Q12R3.md) · [full proof](bundle-691083d/Q12-general-local-realization.md) · [decision](../../addressed/Q12.md)
 - [Q13-request-01](../../archive/Q13-request-01.md) · [response](bundle-691083d/Q13.md) · [full proof](bundle-691083d/Q13-resolution.md) · [decision](../../addressed/Q13.md)
+
+## Bundle 0771a40
+
+[Q02 uniform decision, executable and compressed certificate, and Q06 port-graph construction](bundle-0771a40/README.md)
