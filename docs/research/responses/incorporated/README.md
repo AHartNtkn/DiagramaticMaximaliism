@@ -48,9 +48,17 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 ## Bundle 75f854c
 
-- [Q06-request-04](../../archive/Q06-request-04.md) · [response](bundle-75f854c/Q06R4.md) · [decision and outstanding proof obligation](../../addressed/Q06.md)
+- [Q06-request-04](../../archive/Q06-request-04.md) · [response](bundle-75f854c/Q06R4.md) · [full construction](bundle-1cf30a4/Q06-request-04.md) · [decision](../../addressed/Q06.md)
 - [Q12-request-04](../../archive/Q12-request-04.md) · [response](bundle-75f854c/Q12R4.md) · [full proof](bundle-75f854c/Q12-port-graph-realization.md) · [decision](../../addressed/Q12.md)
 
 ## Bundle d5da0db
 
-- [Q05-request-04](../../archive/Q05-request-04.md) · [response](bundle-d5da0db/Q05R4.md) · [decision and remaining verification](../../addressed/Q05.md)
+- [Q05-request-04](../../archive/Q05-request-04.md) · [response](bundle-d5da0db/Q05R4.md) · [full proof](bundle-bd755a3/Q05-request-04.md) · [decision](../../addressed/Q05.md)
+
+## Bundle bd755a3
+
+The [full proof for Q05-request-04](bundle-bd755a3/Q05-request-04.md) accompanies the [original response](bundle-d5da0db/Q05R4.md) and resolves the [round 05 verification request](../../archive/Q05-request-05.md). [Decision](../../addressed/Q05.md)
+
+## Bundle 1cf30a4
+
+The [full proof for Q06-request-04](bundle-1cf30a4/Q06-request-04.md) accompanies the [original response](bundle-75f854c/Q06R4.md) and resolves the [round 05 verification request](../../archive/Q06-request-05.md). [Decision](../../addressed/Q06.md)

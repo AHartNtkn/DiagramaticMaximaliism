@@ -2,9 +2,9 @@
 
 ## Newly reviewed rounds
 
-- [Hughes cut quotient: reachability settled, reported global collapse awaiting the strict reduction proof](Q05.md)
+- [All parallel Hughes proofs coincide under the specified cut equations](Q05.md)
 - [Continuous local motion presents finite branching port-graph rewrite categories](Q12.md)
-- [Native dependent normalization has a copying strategy and local η test. Bounded implementation remains under review.](Q06.md)
+- [Native binder-graph normalization decides equality for the dependent-product fragment](Q06.md)
 
 - [Power-cycle views have no finite first-order basis](Q10.md)
 - [The single-object quotient is trivial](Q05.md)

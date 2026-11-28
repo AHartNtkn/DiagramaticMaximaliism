@@ -28,9 +28,11 @@ The archived files preserve the historical wording, including their original hea
 | [Q13-request-01](Q13-request-01.md) | [Response](../responses/incorporated/bundle-691083d/Q13.md) · [full proof](../responses/incorporated/bundle-691083d/Q13-resolution.md) | [Finite classification and complexity settled](../addressed/Q13.md). |
 | [Q02-request-05](Q02-request-05.md) | [Response, proof and certificates](../responses/incorporated/bundle-0771a40/README.md) | [Uniform endpoint addressed](../addressed/Q02.md). |
 | [Q06-request-03](Q06-request-03.md) | [Response](../responses/incorporated/bundle-0771a40/Q06R3.md) | [Finite presentation addressed](../addressed/Q06.md). [Direct normalization request](Q06-request-04.md). |
-| [Q06-request-04](Q06-request-04.md) | [Native normalization strategy](../responses/incorporated/bundle-75f854c/Q06R4.md) | [Partial on deposited evidence](../addressed/Q06.md). [Local implementation obligation](../open/Q06-request-05.md). |
+| [Q06-request-04](Q06-request-04.md) | [Native normalization strategy](../responses/incorporated/bundle-75f854c/Q06R4.md) | [Native normalization established](../addressed/Q06.md) after [round 05 verification](Q06-request-05.md). |
+| [Q06-request-05](Q06-request-05.md) | [Full construction supplied for request 04](../responses/incorporated/bundle-1cf30a4/Q06-request-04.md) | [Bounded implementation established for the full product fragment](../addressed/Q06.md). |
 | [Q12-request-04](Q12-request-04.md) | [Response](../responses/incorporated/bundle-75f854c/Q12R4.md) · [full proof](../responses/incorporated/bundle-75f854c/Q12-port-graph-realization.md) | [Full rooted port-graph endpoint addressed](../addressed/Q12.md). |
-| [Q05-request-04](Q05-request-04.md) | [Global collapse argument](../responses/incorporated/bundle-d5da0db/Q05R4.md) | [Reachability settled](../addressed/Q05.md). [Verify the proposed strict reductions](../open/Q05-request-05.md). |
+| [Q05-request-04](Q05-request-04.md) | [Global collapse argument](../responses/incorporated/bundle-d5da0db/Q05R4.md) | [Classification established](../addressed/Q05.md) after [round 05 verification](Q05-request-05.md). |
+| [Q05-request-05](Q05-request-05.md) | [Full proof supplied for request 04](../responses/incorporated/bundle-bd755a3/Q05-request-04.md) | [All parallel paths coincide. Q05 closed.](../addressed/Q05.md) |
 
 ## Requests superseded when the endpoint was broadened
 
