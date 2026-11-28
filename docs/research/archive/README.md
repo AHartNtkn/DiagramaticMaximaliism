@@ -11,6 +11,12 @@ Q02 tracks molecular comparison through arbitrary finite dimension. The request 
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
 
+## Completed requests with a proof in the pending inbox
+
+| Request | Response | Disposition |
+| --- | --- | --- |
+| [Q20-request-01](Q20-request-01.md) | [Undecidability reduction and constructive positive search](../responses/pending/Q20-analysis.md) | [Q20 closed](../addressed/Q20.md). The requested uniform decision is undecidable. |
+
 ## Incorporated requests
 
 | Request | Responses | Disposition |

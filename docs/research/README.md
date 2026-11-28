@@ -8,9 +8,9 @@ For a particular theory or lesson, start with the [domain problem catalogue](../
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Can a finite relation library eliminate wire crossings?** A decision test would identify which libraries can compile every wiring diagram into the disk with the same boundary behavior. Undecidability would rule out a general compiler that also recognizes when compilation is impossible. [Q20-request-01](open/Q20-request-01.md)
-2. **Can a rejection always be explained with a bounded number of the user’s choices?** A library test would tell a planar editor when it can promise a bounded conflict report for every diagram. A negative library needs explanations that can grow with the task. [Q24-request-01](open/Q24-request-01.md)
-3. **How many continuous modes does a role assignment require?** An exact criterion would tell an interface designer the minimum number of modes for each group of interchangeable roles, including when partial naming saves a mode. [Q23-request-01](open/Q23-request-01.md)
+1. **Can a rejection always be explained with a bounded number of the user’s choices?** A library test would tell a planar editor when it can promise a bounded conflict report for every diagram. A negative library needs explanations that can grow with the task. [Q24-request-01](open/Q24-request-01.md)
+2. **How many continuous modes does a role assignment require?** An exact criterion would tell an interface designer the minimum number of modes for each group of interchangeable roles, including when partial naming saves a mode. [Q23-request-01](open/Q23-request-01.md)
+3. **Which terminal dynamics can a planar mass–spring network realize?** A synthesis decision would let a designer construct a network with a specified response or certify that the physical library cannot realize it. [Q18-request-01](open/Q18-request-01.md)
 
 ## Current frontier
 
@@ -18,7 +18,6 @@ Each file is independently assignable now. Priority orders attention. Literature
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q20-request-01](open/Q20-request-01.md) | Decide whether the library admits a planar crossover gadget and construct one whenever it does. |
 | [Q24-request-01](open/Q24-request-01.md) | Decide which planar component libraries admit uniformly bounded explanations of infeasible terminal pins. |
 | [Q23-request-01](open/Q23-request-01.md) | Determine the minimum number of continuous modes for assigning roles to interchangeable moving points from their current positions alone. |
 | [Q18-request-01](open/Q18-request-01.md) | Decide which terminal dynamics a planar scalar mass–spring diagram can realize and synthesize a network on positive inputs. |
@@ -27,6 +26,7 @@ The owner reports partial progress on Q18. Its uniform network synthesis decisio
 
 ## Recent decisions
 
+- [Planar crossover existence is undecidable for finite relational libraries](addressed/Q20.md)
 - [Bounded-sensitivity regular display synthesis is decidable for all total synchronized word relations](addressed/Q16.md)
 - [Exact linear models for completing multiplicative proofs can require superpolynomial size](addressed/Q21.md)
 - [Synthesis of regular translations between semantically determined word views is undecidable](addressed/Q22.md)

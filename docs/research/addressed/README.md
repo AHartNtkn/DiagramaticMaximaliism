@@ -2,6 +2,7 @@
 
 ## Results established during frontier review
 
+- [Planar crossover existence for finite relational libraries is undecidable](Q20.md)
 - [Exact linear formulations of proof completions have a traveling salesman polytope obstruction](Q21.md)
 - [Synthesis of regular word-view translations is undecidable even for a one-bit target](Q22.md)
 
