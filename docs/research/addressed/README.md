@@ -2,6 +2,7 @@
 
 ## Newly reviewed rounds
 
+- [Classification of jointly faithful partial convex permutation displays](Q19.md)
 - [Undecidability of faithful monoid amalgamation](Q08.md)
 - [Effective minimal view selection on ordered words](Q11.md)
 - [Exact convex permutation displays are permutohedra for path swap systems](Q17.md)
