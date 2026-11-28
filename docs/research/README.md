@@ -12,7 +12,7 @@ Ranked by how much a resolution would change the next mathematical decision. The
 
 1. **Can a reusable palette faithfully represent every pasting?** A decision would let the author certify a palette before users start composing cells. An undecidability theorem would put a limit on that certification even with well-typed inputs. The old test already excludes a valid two-edge cycle. [Q02-request-06](open/Q02-request-06.md)
 2. **Can copying and discarding be separated from the mathematical operations?** When a lesson can change its primitive boxes, a positive answer supplies equivalent presentations and translations in both directions. A negative decision would establish when the separation is impossible, even if the editor already decides all term equalities. [Q07-request-02](open/Q07-request-02.md)
-3. **Can an edit stay local on a branching expression diagram?** A decision would synthesize a policy with a finite repaint radius whenever one exists. A proof of undecidability would limit what an editor can certify beyond testing a prescribed radius. [Q26-request-01](open/Q26-request-01.md)
+3. **Can a planar spring diagram meet every requested precision?** A decision would let an editor promise successive refinements over the specified parameter band. An undecidability proof would limit that promise even when each individual diagram can be checked. [Q25-request-01](open/Q25-request-01.md)
 
 ## Current frontier
 
@@ -22,11 +22,12 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | --- | --- |
 | [Q02-request-06](open/Q02-request-06.md) | Certify that freely composed recipes and labelled molecular diagrams agree at every boundary when users can reuse generators without limit. |
 | [Q07-request-02](open/Q07-request-02.md) | Recognize and synthesize a presentation that separates copying and discarding, while allowing the editor to redefine primitive operations. |
-| [Q26-request-01](open/Q26-request-01.md) | Decide existence of *some* uniform edit radius on branching ordered trees and synthesize a compatible display. [Decisions for words and prescribed tree radii](addressed/streaming-and-locality.md) |
 | [Q25-request-01](open/Q25-request-01.md) | Decide whether one disk for each requested tolerance can approximate a prescribed terminal response uniformly on a band. |
 | [Q18-request-02](open/Q18-request-02.md) | Decide whether one finite disk realizes the prescribed response exactly, with arbitrary hidden wiring. [Partial results, both rounds](addressed/Q18.md) |
 
 ## Recent decisions
+
+- [Finite repaint radius is decidable on branching ordered trees, with synthesis at the least feasible radius.](addressed/Q26.md)
 
 - [Q23 supplies stateless role assignments within one mode of optimal for every input. The remaining exact classification is deferred.](deferred/Q23.md)
 

@@ -48,7 +48,7 @@ Start each research-management session with the first outstanding checkpoint. A 
 
 - [Q02 · Reusable pastings](open/Q02-request-06.md) tests whether the mathematical equivalence survives unrestricted reuse of cells. Apply a result to a proof or redraw brief only if that brief actually uses the specified molecular comparison.
 - [Q07 · Change of primitives](open/Q07-request-02.md) directly serves the module comparison above. That comparison can be written using the known controls while the general decision is open.
-- [Q26 · Local tree edits](open/Q26-request-01.md) addresses the spatial extent of visible changes. Apply it when a redraw brief uses rank-preserving label substitutions on a fixed tree shape. Splitting a selected vertex changes the shape and needs its own analysis.
+- Q26 decides whether a uniform repaint radius is feasible and constructs an optimal display policy for rank-preserving substitutions on ordered trees. A vertex split changes the shape and needs its own analysis. [Local tree edits](addressed/Q26.md)
 - [Q25 · Approximation](open/Q25-request-01.md) and [Q18 · Exact realization](open/Q18-request-02.md) support different mechanics lessons. Record whether each lesson promises a finite exact construction or diagrams at every requested precision. For a nonlinear mechanism or a causal dragging policy, specify the component law and the information available during the drag before transferring either result. [Existing lifting results](addressed/dragging.md#tracking-a-prescribed-drag-in-a-nonlinear-mechanism)
 
 ## Keeping the plan current

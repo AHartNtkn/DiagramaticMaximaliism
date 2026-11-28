@@ -15,6 +15,7 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
+| [Q26-request-01](Q26-request-01.md) | [General decision and synthesis proof, §7](../responses/pending/Q26-analysis.md#7-deciding-the-existence-of-a-uniform-radius) | [Q26 closed](../addressed/Q26.md). The least feasible radius is computable on every positive instance. |
 | [Q20-request-01](Q20-request-01.md) | [Undecidability reduction and constructive positive search](../responses/incorporated/bundle-d557aec/Q20-analysis.md) | [Q20 closed](../addressed/Q20.md). The requested uniform decision is undecidable. |
 
 ## Incorporated requests

@@ -16,6 +16,8 @@
 
 ## Newly reviewed rounds
 
+- [Deciding and synthesizing the least uniform repaint radius on ordered trees](Q26.md)
+
 - [Q23 partial decision on exact mode budgets for stateless role assignment](Q23.md)
 
 - [Sharp bounds on explanations for incompatible terminal settings](Q24.md)
