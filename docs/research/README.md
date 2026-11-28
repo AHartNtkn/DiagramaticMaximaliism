@@ -6,8 +6,9 @@ The project asks when mathematical structure, proof identity and transformation 
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Can a synchronized display absorb a one-site edit with bounded changes?** A synthesis algorithm would produce a stable display policy for all input lengths. Undecidability would rule out a general design test even on paths. [Q16-request-01](open/Q16-request-01.md)
-2. **Which terminal dynamics admit a planar mass–spring realization?** A synthesis procedure would turn a prescribed boundary response into a mechanical diagram when feasible. An impossibility result would limit automatic synthesis even for this fixed library. [Q18-request-01](open/Q18-request-01.md)
+1. **Can a finite relation library eliminate wire crossings?** A decision test would identify which libraries can compile every wiring diagram into the disk with the same boundary behavior. Undecidability would rule out a general compiler that also recognizes when compilation is impossible. [Q20-request-01](open/Q20-request-01.md)
+2. **Can a synchronized display absorb a one-site edit with bounded changes?** A synthesis algorithm would produce a stable display policy for all input lengths. Undecidability would rule out a general design test even on paths. [Q16-request-01](open/Q16-request-01.md)
+3. **Which terminal dynamics admit a planar mass–spring realization?** A synthesis procedure would turn a prescribed boundary response into a mechanical diagram when feasible. An impossibility result would limit automatic synthesis even for this fixed library. [Q18-request-01](open/Q18-request-01.md)
 
 ## Current frontier
 
@@ -15,10 +16,16 @@ Each file is independently assignable now. Priority orders attention. Literature
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
+| [Q20-request-01](open/Q20-request-01.md) | Decide whether the library admits a planar crossover gadget and construct one whenever it does. |
 | [Q16-request-01](open/Q16-request-01.md) | Synthesize a regular synchronized display whose response to a one-site edit has bounded size, or establish the algorithmic limit. |
 | [Q18-request-01](open/Q18-request-01.md) | Decide which terminal dynamics a planar scalar mass–spring diagram can realize and synthesize a network on positive inputs. |
 
+The owner reports partial progress on Q16 and Q18. Both endpoints remain open. No new proof for either accompanied this update.
+
 ## Recent decisions
+
+- [Exact linear models for completing multiplicative proofs can require superpolynomial size](addressed/Q21.md)
+- [Synthesis of regular translations between semantically determined word views is undecidable](addressed/Q22.md)
 
 - [Ordered partitions classify swap systems admitting jointly faithful partial convex displays](addressed/Q19.md)
 - [Faithful gluing of convergent monoid calculi is undecidable](addressed/Q08.md)

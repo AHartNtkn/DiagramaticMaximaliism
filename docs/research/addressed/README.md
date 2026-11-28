@@ -1,5 +1,10 @@
 # Addressed research
 
+## Results established during frontier review
+
+- [Exact linear formulations of proof completions have a traveling salesman polytope obstruction](Q21.md)
+- [Synthesis of regular word-view translations is undecidable even for a one-bit target](Q22.md)
+
 ## Newly reviewed rounds
 
 - [Classification of jointly faithful partial convex permutation displays](Q19.md)
