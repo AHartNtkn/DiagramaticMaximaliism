@@ -23,6 +23,9 @@ All new claims below are accompanied by proofs. Appendices B, D, F, H, I, J and 
 | Three-connected witnesses, at least three terminals, bounded number of vertices per massless component | Computable size bound from disjoint paths in the disk | Appendix M |
 | Every admissible mass row couples to three terminals in an independent set of the high-frequency spring graph | An input test bounds all positive masses and yields a finite planar synthesis bound, for any number of poles | Appendix N |
 | Two terminals and a nonzero constant cross numerator over the full pole denominator | Exact planar synthesis attaining the minimum number of positive interior masses | Appendix O |
+| Two boundary terminals, a budget of at most three positive interior masses | Exact decision with arbitrarily many massless vertices; at most one auxiliary vertex is needed | Appendix P |
+| Approximation of a prescribed response at $2s+3$ frequencies | Uniform stability on every compact positive interval; exactness of bounded-vertex limits; effective separation outside the closure at fixed positive-mass budget | Appendix Q |
+| A realization whose reduced inter-mass couplings have a rank-$t$ diagonal completion | At most $r(t+b)$ positive interior masses suffice, with the original disk embedding, for proper dimension $r$ and total residue rank $b$ | Appendix R |
 | General circular planar input | No complete decision procedure or impossibility proof established | Section 11 |
 
 ## 1. Energy, positivity, and an observable total mass
@@ -823,7 +826,7 @@ The precise uses of the requested restrictions in the proofs above are:
 
 ## 11. What remains to be proved
 
-The one-pole circular planar subclass is decided by Appendix C, the two-terminal, two-pole subclass by Appendix D, and the additional arbitrary-pole two-terminal subclasses by Appendices G–H. Appendix J also decides rank-one total residue at arbitrary pole count. Appendices K and L give planar exclusion certificates, Appendix M bounds witnesses subject to additional graph hypotheses, and Appendix N decides a class specified entirely by the input, with arbitrarily many visible poles. Appendix O decides two-terminal inputs with a nonzero constant cross numerator and attains the spectral lower bound on mass count. The general boundary-response decision still includes inputs with three or more terminals and at least two poles, and two-terminal inputs with at least three poles outside the decided classes. The remaining request is to establish either:
+The one-pole circular planar subclass is decided by Appendix C, the two-terminal, two-pole subclass by Appendix D, and the additional arbitrary-pole two-terminal subclasses by Appendices G–H. Appendix J also decides rank-one total residue at arbitrary pole count. Appendices K and L give planar exclusion certificates, Appendix M bounds witnesses subject to additional graph hypotheses, and Appendix N decides a class specified entirely by the input, with arbitrarily many visible poles. Appendix O decides two-terminal inputs with a nonzero constant cross numerator and attains the spectral lower bound on mass count. Appendix P decides the two-terminal budget of up to three positive interior masses. Appendix Q proves finite-sample stability and separates inputs outside the closure at fixed positive-mass budget. Its approximation bound depends on the tolerance. Appendix R shows how to reduce the positive-mass count without introducing crossings when the reduced couplings admit a low-rank diagonal completion. The general boundary-response decision still includes inputs with three or more terminals and at least two poles, and two-terminal inputs with at least three poles outside the decided classes. The remaining request is to establish either:
 
 - a computable bound on the number of vertices needed whenever the input is realizable, or another terminating complete existence test with algebraic synthesis; or
 - a reduction from an undecidable problem proving that no algorithm with the requested specification exists.
@@ -4188,3 +4191,139 @@ The result is a path between the terminals, an optional direct terminal spring, 
  F(z)=\frac{1}{q}\begin{pmatrix}x^2-1&2\\2&4(x^2-1)\end{pmatrix}.
 \]
 Here $v=(5/4,3/2,7/4)^{\mathsf T}$. The three masses are $25/16,9/4,49/16$, and the four spring stiffnesses along the terminal-to-terminal path are $5/4,15/8,21/8,7/2$. The terminal masses vanish and $A=\operatorname{diag}(5/4,7/2)$. The cross residues, ordered by increasing rate, are $1/2,-1,1/2$. The fastest cross residue is positive, and the two faster matrices do not both annihilate uniform translation. This input falls outside Sections 8.6 and 8.7.
+
+## Appendix P. Preserving five marked spring displacements with two prescribed outer terminals
+
+**Theorem.** Let a connected static spring network have at most five marked vertices and let two specified marks be the terminals. Its full static response on the marks has a disk realization with those two terminals on the boundary, all other marks in the interior, and at most one additional vertex. The original spring graph can have arbitrary size and wiring. Consequently, for two terminals, the existence of a scalar realization using at most three positive interior masses is decidable with no restriction on the number of massless vertices. Within this mass budget, permitting crossings gives exactly the same responses.
+
+**Proof.** Eliminate all unmarked vertices statically. Write the resulting Laplacian as $S$, with pair stiffnesses $w_{ij}=-S_{ij}\ge0$. Select the first prescribed terminal $e$. Set aside its incident springs, leaving a weighted graph on at most four marks. For at most three remaining marks, simply draw those edges in a disk with the marks on its rim. For four marks, select as opposite pairs $ac$ and $bd$ a pairing minimizing the product of its two stiffnesses among the three pairings. Draw the rim in order $a,b,c,d$. With $C=w_{ac}w_{bd}$ we have
+\[
+ C\le w_{ab}w_{cd},\qquad C\le w_{ad}w_{bc}.
+\]
+These are precisely the circular-minor inequalities on this four-mark Laplacian in the selected order. Here is a direct realization with at most one extra vertex, including the equality cases.
+
+If $C=0$, at most one of the two diagonals is present, so the remaining graph already fits in the rim. For $C>0$, all six weights are positive. Choose $X=w_{ab}$ and $Y=w_{ad}$. Choose positive numbers $l_a,l_b,l_c,l_d$ by
+\[
+ l_a=\sqrt{XY/w_{bd}},\qquad l_b=X/l_a,\qquad
+ l_d=Y/l_a,\qquad l_c=w_{ac}/l_a.
+\]
+Then $l_al_c=w_{ac}$ and $l_bl_d=w_{bd}$. The rim products at $ab,ad$ equal their required weights, and those at $cd,bc$ are $C/X,C/Y$, respectively, within their required weights. Put a massless central vertex in the disk and give its four spokes stiffnesses $l_i\sum_j l_j$. Its Schur complement contributes $l_i l_j$ to each pair stiffness. Add the nonnegative remainder on each rim edge, omitting zeros. This yields the prescribed four-mark Laplacian.
+
+On the opposite side of the rim on the sphere, put $e$ and draw its set-aside springs as spokes to the rim. The resulting graph has response $S$ on all the marks. The second prescribed terminal is a rim vertex. It is cofacial with $e$, including when their spoke has weight zero: draw the full outside fan to select the incident face and retain the positive spokes. Within that face a simple boundary curve can pass through the two terminals with every other vertex and edge on the graph side. Equivalently, use the complement on the sphere of a thin open lens along a face arc joining the terminals. This gives the required disk. All operations preserve real algebraicity. For rational $S$ even the spoke stiffnesses are rational: each equals $l_i^2+\sum_{j\ne i}l_i l_j$, and the displayed formulas give rational squares and pair products. The construction uses at most ten springs, since the four-mark construction uses at most six.
+
+Restore the original masses at the marks. Static elimination of the one possible auxiliary vertex gives exactly the pencil $S+zM$ on the marks. The subsequent interior Schur complement agrees at every $z$. For the claimed decision, test the general reduced Laplacian on two terminals and zero to three positive interior masses using the finite coefficient identities of Section 7 and connectivity. On success take a real algebraic sample and apply the construction. Conversely every realization within the mass budget supplies such a reduced Laplacian. This algorithm also decides whether the spectral lower bound $r=\sum_j\operatorname{rank}R_j$ on the number of positive interior masses is attained whenever $n=2$ and $r\le3$, by searching exactly $r$ masses.
+
+**Sharp boundary for this static argument.** Six marked vertices can carry the unit-weight $K_{3,3}$ Laplacian. It has no planar realization preserving all six marked displacements, even if none has a prescribed position. In a purported realization, each connected component of unmarked vertices contributes a strictly positive pair stiffness between every two distinct marks it touches, by the strictly positive inverse of its Dirichlet block. Its attachment marks form a clique in the given support graph. Since that graph is triangle-free, each component touches at most two marks. For each required pair choose its direct edge or a path through a component touching that pair. Different pairs use disjoint unmarked interiors. These nine paths give a subdivision of $K_{3,3}$, contradicting planarity. This distinguishes preservation of the full marked response from preservation only of the two-terminal dynamic response. It leaves open the general size bound for a marked response already known to have a planar realization.
+
+The four-mark step uses the same product comparison as the static circular planar characterization. Earlier work on five-node re-embedding also compares determinantal signs while varying the placement of marked nodes. The explicit construction above fixes the two designated outer terminals and supplies component values for the dynamic reconstruction. [Curtis, Ingerman and Morrow](https://doi.org/10.1016/S0024-3795(98)10087-3) · [Mueller, Section 3.3](https://sites.math.washington.edu/~reu/papers/1998/mueller/mueller.pdf)
+
+## Appendix Q. Finite-sample stability and exact realization at bounded size
+
+Section J.3 gave a finite interpolation test on a single candidate. The following quantitative version is uniform in candidate graph size, pole count, and component values. It also controls limits in which springs or masses diverge.
+
+**Theorem.** Let $W_*$ pass the spectral tests (7), with $s$ distinct visible rates, $W_*(0)\succeq0$ and nonnegative diagonal terminal mass. Fix any $m=2s+3$ distinct positive rational samples $z_j$. On every compact interval $J\subset(0,\infty)$ with rational endpoints there is an effectively computable constant $C_J$ such that every allowed network response $W$ satisfies
+\[
+ \sup_{z\in J}\|W(z)-W_*(z)\|_{\rm op}
+ \le C_J\max_{1\le j\le m}\|W(z_j)-W_*(z_j)\|_{\rm op}.
+ \tag{Q.1}
+\]
+The constant depends only on the target rates, the interval and the samples.
+
+**Proof.** Put $k_z(u)=z/[1+(z-1)u]$ for $0\le u\le1$. Every candidate has a finite positive semidefinite matrix measure $\nu$ such that
+\[
+ W(z)=\int k_z(u)\,d\nu(u).
+\]
+Indeed the atoms at $u=1,0$ are $W(0),D$, respectively. A rate $\lambda$ gives an atom at $u=(1+\lambda)^{-1}$ of mass $R_\lambda/[\lambda(1+\lambda)]$. This recovers $W(z)=W(0)+zD+\sum_\lambda z R_\lambda/[\lambda(z+\lambda)]$. Use $\nu_*$ for the target measure. Write $u_a=(1+\lambda_a)^{-1}$ for its internal support points and put
+\[
+ P(u)=u(1-u)\prod_{a=1}^s(u-u_a)^2,\qquad
+ Q(u)=\prod_j(1+(z_j-1)u).
+\]
+Then $w=P/Q\ge0$ and $\int w\,d\nu_*=0$. The $m$ sample kernels form a basis of all $H/Q$ with $\deg H\le m-1$. In fact their numerators have degree at most $m-1$ and are independent: a linear relation has zero residue at each distinct pole corresponding to $z_j\ne1$, leaving at most a constant from $z_j=1$. Thus $w=\sum c_j k_{z_j}$. If $\eta$ denotes the maximum error in (Q.1), then
+\[
+ 0\preceq\int w\,d\nu,\qquad
+ \left\|\int w\,d\nu\right\|_{\rm op}\le\eta\sum_j|c_j|.
+\]
+
+For each $z\in J$ let $H_z$ be the polynomial of degree at most $m-2$ that interpolates $Q k_z$ at $0,1$ and interpolates both its value and first derivative at each $u_a$. These $m-1$ conditions determine it uniquely by polynomial Hermite interpolation. Write $H_z/Q=\sum_j b_j(z)k_{z_j}$. The quotient $E_z=(Q k_z-H_z)/P$ has removable singularities at all interpolation nodes. More explicitly, $zQ-(1+(z-1)u)H_z$ is a polynomial divisible by $P$; after division the remaining denominator $1+(z-1)u$ is uniformly positive on $J\times[0,1]$. Thus $E_z(u)$ is continuous there. The interpolation error in the kernel is $wE_z$, vanishing on the target support. For a positive semidefinite matrix measure,
+\[
+ -\|E_z\|_\infty\int w\,d\nu
+ \preceq\int w E_z\,d\nu
+ \preceq\|E_z\|_\infty\int w\,d\nu.
+\]
+Combining these bounds proves (Q.1) with any uniform upper bound on $\sum_j|b_j(z)|+\|E_z\|_\infty\sum_j|c_j|$. All coefficients are real algebraic or rational functions of $z$ over the real algebraic numbers. Real quantifier elimination can find an integer upper bound on the compact domain. This proves effectiveness, also for $s=0$.
+
+For the unit-mass control the internal support point is $1/3$. At samples $1,2,3,4,5$ and evaluation argument $z=6$, the two coefficient lists and the error quotient in the proof are
+\[
+ (c_j)=(-1/24,8/27,-25/36,2/3,-49/216),\quad
+ (b_j)=(0,-1/4,25/16,-27/8,49/16),\quad E_6(u)=-27/[8(1+5u)].
+\]
+Substitution into the two rational identities verifies the coefficients. Thus a maximum sample error $\eta$ bounds the error at $6$ by $59\eta/4$, for every allowed candidate regardless of its hidden poles.
+
+**Closure with a vertex budget.** Suppose in addition $W_*(0)\mathbf1=0$ and $\operatorname{rank} W_*(0)=n-1$. For every fixed integer $N$, there exists a disk realization of $W_*$ on at most $N$ vertices if and only if, for every $\epsilon>0$, some disk network on at most $N$ vertices matches the $m$ samples to error less than $\epsilon$. Component magnitudes need no bounds.
+
+To prove the converse choose a sequence with sample error tending to zero. Equation (Q.1) gives convergence at every positive $z$. Combine parallel springs and pass to one fixed finite labelled topology and disk embedding along a subsequence. Pass again so each stiffness and each mass has a limit in $[0,\infty]$. At fixed terminal drive $x$ clamp all displacements to $[\min(0,\min_i x_i),\max(0,\max_i x_i)]$. This preserves the terminal values and can only decrease the spring and mass energy. Thus minimizers for Section 1 may always be taken in one compact box.
+
+In the limiting energy each infinite spring enforces equality of its endpoints and each infinite mass enforces zero displacement at that vertex. Subject to these constraints, take the sum of the finite limiting energy terms. For each $x$ and $z>0$ the energies of the minimizing sequence are bounded by the convergence already proved. Any limit point of those minimizers satisfies the constraints and its finite energy bounds the limit inferior from below. Conversely a minimizing feasible vector exists on the compact box, and testing it in each network gives the limit superior bound since all infinite-limit terms vanish identically on it. Thus the constrained minimum is exactly $x^{\mathsf T}W_*(z)x$.
+
+Contract the infinite-spring components, add masses there, and retain the positive finite springs between components. Bounded energy for all terminal drives prevents merging two different terminals or pinning any terminal. Disk planarity and terminal order persist by contracting a spanning tree of each such component; each meets at most one terminal. A surviving finite-spring path of total series resistance $r$ from a terminal to a pinned vertex would contribute energy at least $1/r$ under uniform unit terminal drive, for every $z>0$, by weighted Cauchy–Schwarz. This contradicts $\mathbf1^{\mathsf T}W_*(z)\mathbf1\to0$ as $z\downarrow0$. Thus all components meeting the terminals have only finite masses. Their union has response $W_*$; its static nullity counts its connected components, so the static rank hypothesis places all terminals in one component. That component is an allowed realization on at most $N$ vertices. For rational input, Section 7 supplies algebraic values on its finite topology.
+
+Hence failure at fixed $N$ is separated from all size-$N$ sample vectors by a strictly positive distance. A rational lower bound can be found by fixed-size quantifier elimination once failure is known. For unrestricted $N$ the closedness of every bounded-size class does not establish closedness of their union or supply a computable upper bound on the size of a successful class.
+
+### Q.2. An effective outer test when only the number of positive masses is bounded
+
+Let $p$ be a proposed upper bound on the number of positive interior masses, and $k=n+p$. For each rational $0<\epsilon<1/2$ there is a computable edge bound $B(k,\epsilon)$ with this property: any allowed realization within that mass budget admits one allowed approximating network, with the same mass budget and at most $B(k,\epsilon)$ edges, satisfying simultaneously for **all** $z>0$
+\[
+ (1+\epsilon)^{-1}W(z)\preceq W_{\epsilon}(z)
+ \preceq(1-\epsilon)^{-1}W(z).
+ \tag{Q.2}
+\]
+No face condition on the positive-mass vertices is required.
+
+Mark the terminals and the positive interior masses of the original graph. Ignore the masses temporarily. Let $S$ be the static Schur complement on those marks. For any zero-sum demand $b$ on the marks, the minimum flow energy is $b^{\mathsf T}S^+b$. Apply the spectral subspace sparsification theorem of Li and Schild to the marked zero-sum demand space, of dimension $d\le k-1$. It yields a connected reweighted minor for which all these energies lie between $1-\epsilon$ and $1+\epsilon$ times their original values. The demand on a contracted vertex is the sum on its preimage. A contraction can never put two marks in one vertex of the resulting minor: their unit difference demand would have zero energy after contraction and strictly positive energy before. The construction uses an initially connected graph and contracts spanning-tree edges while deleting only permitted nontree edges. Thus the minor retains distinct marks, disk planarity, and the order of the boundary marks. For $d\ge2$, Algorithm 1 and the choice $\rho=2$ in Section 3.1 give a stopping threshold $40000d\log(d)/\epsilon^2$; the looser integer bound $B(k,\epsilon)=\lceil 10^6 k^2/\epsilon^2\rceil$ suffices. In dimension one a single spring realizes the two-mark static response exactly. [Li and Schild, Definition 1.1, Theorem 1.2 and Section 3.1](https://arxiv.org/pdf/1810.03224)
+
+Write $S_\epsilon$ for the marked response of this minor. On the orthogonal complement of the constants, inversion of the energy inequalities gives $S/(1+\epsilon)\preceq S_\epsilon\preceq S/(1-\epsilon)$. Both matrices kill the constants, so the inequalities hold on the full marked space. Restore each marked mass at its image. Adding the same nonnegative diagonal form $zM$ preserves the two multiplicative bounds. Minimizing each energy over the marked interior displacements gives (Q.2).
+
+In particular, for fixed $p$ one can **semidecide being outside the closure** of all sample vectors attainable with at most $p$ positive interior masses and arbitrarily many massless vertices. Use the $m$ samples above and choose a rational $H\ge1+\max_j\|W_*(z_j)\|_{\rm op}$. For $\epsilon=2^{-h}$, $h=2,3,\ldots$, test by real quantifier elimination whether a disk network with at most $p$ positive interior masses and at most $B(k,\epsilon)$ edges has maximum sample error at most $4\epsilon H$. Reject upon the first infeasible test. If the target belongs to the closure, choose a trial with sample error less than $\epsilon H$. Its sample norms are at most $(1+\epsilon)H$, and (Q.2) adds error at most $\epsilon(1+\epsilon)H/(1-\epsilon)$. The finite test therefore succeeds. Conversely success for every $h$ supplies trial vectors converging to the target. A point outside the closure therefore fails some finite test. This combines with positive graph enumeration to decide fixed-mass-budget inputs under the promise that they are either realizable or outside that closure. On inputs in the closure, exact finite realization is the remaining issue. The edge bound here grows with the requested precision. This isolates a possible route to exact synthesis: a computable bound on the positive-mass budget for each realizable input, together with a proof that rational targets in the corresponding sample closure have finite realizations within that budget, would suffice. One would run graph enumeration and the finite outer tests in parallel. Neither of those two hypotheses has been established in general.
+
+## Appendix R. Exact thinning of masses while retaining a disk embedding
+
+A Schur complement on all positive masses may contain crossings in its usual graph drawing. Nevertheless, a particular operation on that dense matrix has an implementation on the original disk graph. It permits an exact bound on the number of positive masses when their interaction matrix has low rank after choosing its diagonal.
+
+**Static identity.** Mark vertices $V_0$ in a connected spring network and write $S$ for the static response on the marks. Choose values $h_i\ge0$ at the marks, at least one positive, and extend $h$ harmonically to the unmarked vertices. Give each spring $ij$ the new stiffness $k_{ij}h_i h_j$, retaining positive springs and the marks with positive $h$. The static response between two distinct retained marks is
+\[
+ S'_{ij}=h_i h_j S_{ij}. \tag{R.1}
+\]
+For an unmarked component with at least one positive neighboring mark, inverse positivity gives $h>0$ throughout the component. With $H=\operatorname{diag}(h)$ the new Laplacian before isolating zero vertices is
+$HLH-\operatorname{diag}(h_i(Lh)_i)$. The diagonal correction vanishes at every unmarked vertex. Schur complementation at the unmarked component therefore gives the stated off-diagonal factors, also for zero-weight incident arcs. A component all of whose neighboring marks have zero value contributes to no retained pair. Direct marked-to-mark springs obey the same rule. This proves (R.1); the new diagonal entries are fixed by the zero row sums. Every spring in the construction follows an original arc.
+
+**Thinning theorem.** Let the target's proper symmetric realization have dimension $r=\sum_\lambda\operatorname{rank}R_\lambda>0$, and let $b=\operatorname{rank}\sum_\lambda R_\lambda$. In a given planar realization form the reduced static Laplacian $S$ on the terminals and the positive interior masses. Suppose the symmetric off-diagonal array $c_{ij}=-S_{ij}$ between distinct positive interior masses admits a real matrix completion $C$ of rank $t$ by choosing its diagonal entries. Then the same response has a circular planar realization with at most
+\[
+                         r(t+b)
+\]
+positive interior masses. The original spring graph supplies the embedding. If it has no massless interior vertices, the new realization has at most $n+r(t+b)$ vertices in total.
+
+**Proof.** Let $E_{ti}=-S_{ti}\ge0$ denote the terminal coupling and let $U_i(z)$ be the original displacement row of positive site $i$ under the terminal drives. From the spectral expansion of (6) the positive-site transfer matrix factors as
+\[
+ U(z)=H F(z),\qquad H\in\mathbb R^{N\times r}.
+\]
+Indeed choose a basis of the span of the columns of all spectral projections $P_\lambda B$; the summands are orthogonal across distinct rates and their ranks are $\operatorname{rank}R_\lambda$. Apply the inverse mass square root to this basis to obtain $H$. In particular $\mathbf1_N=H F(0)\mathbf1_n$ by static uniform displacement. Mass scaling is invertible, so $\operatorname{rank}E=\operatorname{rank}B=b$.
+
+Let $d$ be the dimension of the combined row spaces of $C$ and $E$, and choose a basis with values $a_{vi}$ at vertex $i$ ($1\le v\le d$). To each mass assign the vector with coordinates $a_{vi}H_{i\ell}$, $1\le\ell\le r$. Conic Carathéodory represents the sum of these vectors using at most $dr$ original indices with nonnegative coefficients $h_i$; put $h_i=0$ elsewhere. Thus for every row $g$ of $C$ or $E$,
+\[
+ \sum_i(h_i-1)g_i U_i(z)=0,\qquad \sum_i(h_i-1)g_i=0. \tag{R.2}
+\]
+The first identity follows by multiplication by $F(z)$. The second follows by taking uniform drive at $z=0$.
+
+Give every terminal $h=1$ and apply (R.1) to all springs. Give retained interior site $i$ mass $h_i m_i$, and keep the terminal masses. On the reduced graph the new positive couplings are $h_i h_j c_{ij}$ between retained masses and $h_i E_{ti}$ to terminals. For each retained site $i$, its new force equation evaluated on the old rows $U$ differs from $h_i$ times its old equation by
+\[
+ h_i\sum_j(h_j-1)C_{ij}(U_i-U_j).
+\]
+This is zero by (R.2); the chosen diagonal of $C$ has no effect on this expression. At a terminal $t$ the force difference is $\sum_i(h_i-1)E_{ti}(e_t^{\mathsf T}-U_i)$, again zero by (R.2). Thus the response agrees for every $z>0$. No terminal-free connected component can contain a retained positive mass: the original rows under uniform drive are strictly positive, whereas the homogeneous energy equations on such a component with positive mass have only the zero solution. Components devoid of both masses and terminals make no contribution. The common static response has rank $n-1$, so the terminals are connected. Since $d\le t+b$, the asserted bound follows. The theorem requires neither a sign condition on the diagonal completion nor planarity of its matrix factorization.
+
+**Example.** Use one massless hub and $\ell$ sites for each of two terminals. Each site has mass $1/\ell$ and two springs of stiffness $1/\ell$, one to its terminal and one to the hub. The two families of parallel two-edge paths fit in disjoint regions at the hub. After eliminating the hub all distinct mass pairs have conductance $1/(2\ell^2)$, which admits a rank-one completion. Choose one site per family with $h_i=\ell$ and zero at every other site. The original rows agree within each family by symmetry, so (R.2) holds; the harmonic value at the hub is one. The new network is a path with four unit springs, two unit interior masses, and a massless midpoint. In both networks the normalized interior matrix has rates $1$ on the uniform mode and $2$ on its orthogonal complement, and the response is
+\[
+ I_2-\frac{\mathbf1\mathbf1^{\mathsf T}}{2(z+1)}
+     -\frac{\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)}{2(z+2)}.
+\]
+
+The completion rank $t$ is a hypothesis on a realization. The input bounds $r$ and $b$ directly. A bound on $t$ for some planar realization of every realizable input has yet to be established. Even with a bound on the positive masses, exact compression of arbitrary massless regions is a separate obligation as described in Appendix Q.
