@@ -1,0 +1,651 @@
+# Q35 — Verified results and the unresolved decision problem
+
+## Status
+
+**This is a partial analysis, not a complete resolution of Q35.**
+
+The general promised-input problem has not been decided here. No reduction proving its undecidability has been established either. In particular, failure of a regular-language construction for the indecomposables does not prove undecidability.
+
+The results below establish:
+
+1. A decision procedure for checking any proposed finite generating set, including an effective certificate of a sufficient length bound.
+2. A procedure that terminates on every finitely generated input and returns its unique minimal generating set.
+3. An equivalent search over a computable family of regular languages, using a bound on the difference between the two cut positions.
+4. Total decisions for the equal-length and recognizable cases, and for automatic submonoids with no nonidentity unilateral pairs.
+5. An explicit promised automatic input whose indecomposable relation is not automatic.
+6. A finitely generated recognizable counterexample to bounding the remaining length differences after removing unilateral factors from both ends.
+
+Sections 6.5–6.6 give an obstruction using unilateral factors and a total decision for unary interval fibres under the stated projection hypotheses. Section 7.1 gives a decision for bounded word expressions and proves undecidability of testing atoms in an arbitrary automatic region. The remaining obligation is stated precisely in Section 10. The absence of a solution in this analysis is not a claim that the problem is open in the literature.
+
+## 1. Definitions
+
+Let
+
+\[
+M=A^*\times B^*,\qquad e=(\varepsilon,\varepsilon),
+\]
+
+with multiplication
+
+\[
+(u,v)(s,t)=(us,vt).
+\]
+
+The input specifies a submonoid \(R\subseteq M\) by a finite automaton for its canonical right-padded convolution. Write \(\square\) for the padding symbol. Padding is permitted only after the last letter on a tape, and a canonical convolution has no \((\square,\square)\) columns. The convolution of \(e\) is the empty word.
+
+Define
+
+\[
+R_+=R\setminus\{e\},\qquad
+\ell(u,v)=|u|+|v|,
+\]
+
+and
+
+\[
+\operatorname{At}(R)=R_+\setminus R_+R_+.
+\]
+
+Thus an atom is a valid nonidentity pair admitting no factorization into two valid nonidentity pairs. Products and differences of relations in these formulas are operations on pairs of words, not on their padded convolution words.
+
+## 2. The atom theorem
+
+**Proposition 2.1.** Every pair in \(R\) is a finite product of atoms. Every generating set for \(R\), after removal of the identity, includes every atom. Consequently,
+
+\[
+R\text{ is finitely generated}
+\iff
+\operatorname{At}(R)\text{ is finite}.
+\]
+
+When this set is finite, it is the unique inclusion-minimal generating set and has the smallest possible cardinality.
+
+**Proof.** The length function is additive:
+
+\[
+\ell(rs)=\ell(r)+\ell(s).
+\]
+
+If \(r\in R_+\) is not an atom, write \(r=st\) with \(s,t\in R_+\). Both factors have strictly smaller total length. Induction on \(\ell(r)\) therefore factors every nonidentity pair into atoms; the empty product gives \(e\).
+
+Now suppose \(r\) is an atom and is expressed as a product of nonidentity members of a generating set. This product cannot have two or more factors, since its first factor and the product of its remaining factors would give a nontrivial factorization in \(R\). The product must consist of \(r\) itself. Thus every generating set includes \(r\). These two assertions prove the conclusions. \(\square\)
+
+The same total-length argument appears for free-monoid fibre products in Clayton, Lemma 4.3 [1]. No fibre-product hypothesis is needed for the proof above.
+
+For a specified pair \((u,v)\), atomhood is decidable directly. Enumerate all
+
+\[
+0\le i\le |u|,\qquad 0\le j\le |v|,
+\]
+
+except \((i,j)=(0,0)\) and \((i,j)=(|u|,|v|)\). Test membership in \(R\) for both
+
+\[
+(u[0:i],v[0:j])
+\quad\text{and}\quad
+(u[i:|u|],v[j:|v|]).
+\]
+
+The pair is an atom exactly when it belongs to \(R_+\) and no tested cut gives two valid factors. No synchronization restriction is imposed on \(i\) and \(j\).
+
+## 3. A complete finite-certificate test
+
+**Theorem 3.1.** Let \(F\subseteq R_+\) be finite. Then
+
+\[
+\boxed{
+R=F^*
+\iff
+R_+\subseteq\bigcup_{f\in F}fR.
+}
+\tag{1}
+\]
+
+The right side is decidable from the input automaton and the finite list \(F\).
+
+**Proof of the equivalence.** If \(R=F^*\), take the first factor of any nonempty factorization over \(F\). The remaining product belongs to \(R\), so the right side follows.
+
+Conversely, suppose the right side holds. Every \(r\in R_+\) has an expression \(r=fs\), where \(f\in F\) and \(s\in R\). Since \(f\ne e\), we have \(\ell(s)<\ell(r)\). Induction expresses \(s\), and hence \(r\), as a product over \(F\). The reverse inclusion \(F^*\subseteq R\) follows from the submonoid promise. \(\square\)
+
+**Why the test is effective.** For each fixed \(f=(x,y)\), the relation
+
+\[
+fR=\{(xu,yv):(u,v)\in R\}
+\]
+
+is effectively automatic. A finite automaton first checks the two fixed prefixes. Their lengths differ by the constant \(d=|x|-|y|\). Once the prefixes have been consumed, simulating the automaton for \(R\) requires retaining at most \(|d|\) letters from the tape whose remaining word began earlier. End-of-word padding and the final retained letters are also handled by finitely many states. This constructs the canonical convolution language of \(fR\).
+
+Therefore
+
+\[
+E_F=R_+\setminus\bigcup_{f\in F}fR
+\tag{2}
+\]
+
+is effectively regular. Equation (1) holds exactly when its convolution automaton accepts no word. A nonempty \(E_F\) supplies an explicit pair showing that \(F\) is insufficient.
+
+This argument uses fixed-prefix multiplication only. It does not assume that the product of two arbitrary automatic relations is automatic. The distinction between automatic and general rational relations, and the dependence of product closure on synchronization, are treated in [2]. Related positive closure statements are given in [3, Fact 3.11].
+
+### Certifying a numerical bound
+
+For \(N\ge0\), enumerate the finite set
+
+\[
+F_N=\{r\in R:1\le\ell(r)\le N\}.
+\]
+
+Then the following statements are equivalent:
+
+\[
+\begin{aligned}
+&\text{Every atom has total length at most }N;\\
+&R=F_N^*;\\
+&E_{F_N}=\varnothing.
+\end{aligned}
+\tag{3}
+\]
+
+Thus a supplied bound is decidably certifiable. One can provide the input automaton, the list \(F_N\), and the finite automaton construction showing that \(E_{F_N}\) is empty. Reachability in that last finite directed graph verifies the certificate.
+
+The unresolved issue is deciding whether such a bound exists, not checking a proposed bound.
+
+## 4. An affirmative semidecision that returns only necessary generators
+
+The finite-cover test gives a more direct procedure than enumerating every pair up to successive bounds.
+
+1. Set \(F=\varnothing\).
+2. Construct \(E_F\) from (2).
+3. If \(E_F\) is empty, return \(F\).
+4. Otherwise choose a member \(r\in E_F\) of smallest total length, add it to \(F\), and repeat.
+
+To select a pair of smallest total length, assign each convolution column weight equal to its number of nonpadding letters, either one or two, and find a minimum-weight accepting path. This is a finite graph computation.
+
+**Proposition 4.1.** Every pair added at Step 4 is an atom.
+
+**Proof.** Suppose the chosen \(r\) were \(st\), with \(s,t\in R_+\). Since \(\ell(s)<\ell(r)\), minimality gives \(s\notin E_F\). Hence \(s=fu\) for some \(f\in F\) and \(u\in R\). Closure gives \(ut\in R\), so
+
+\[
+r=f(ut)\in fR,
+\]
+
+contradicting \(r\in E_F\). \(\square\)
+
+An atom that has not yet been selected belongs to \(E_F\): a factorization \(r=fs\) with \(f\in F\) would force \(s=e\) and \(r=f\). Thus every iteration adds a previously unselected mandatory generator.
+
+If \(R\) is finitely generated, Proposition 2.1 says that only finitely many atoms exist. The procedure selects all of them and terminates. Its output is exactly \(\operatorname{At}(R)\). If there are infinitely many atoms, it continues selecting atoms without returning a negative answer.
+
+This proves recursive enumerability of the affirmative instances within the promised input class. It is not a total decision procedure.
+
+## 5. An equivalent search using bounded cut differences
+
+For each integer \(D\ge0\), define
+
+\[
+P_D=\{(u,v)\in R_+:\bigl||u|-|v|\bigr|\le D\},
+\]
+
+and
+
+\[
+C_D=R_+\setminus P_D R_+.
+\tag{4}
+\]
+
+**Theorem 5.1.** The following statements hold.
+
+1. An automaton for the canonical convolution language of \(C_D\) is effectively computable from the input and \(D\).
+2. \(C_D^*=R\) for every \(D\).
+3. \(R\) is finitely generated if and only if \(C_D\) is finite for some \(D\).
+
+**Proof of 1.** The first factor in \(P_D R_+\) ends at cut positions whose difference is at most \(D\). An automaton guesses the cuts and verifies the first factor. Between the earlier and later cut, it feeds padding on the earlier-cut tape to the first-factor verifier and retains the actual letters on that tape for the second-factor verifier. The retained word has length at most \(D\). Once both cuts are reached, the automaton verifies the second factor using this finite buffer. Padding and flushing at the end need only finite control. Hence \(P_D R_+\) is automatic, and regular difference gives \(C_D\).
+
+Equivalently, a bounded-difference automatic relation is an effective finite union of relations \(E\{f\}\), where \(E\) is length-preserving and \(f\) is a fixed unilateral pair of length at most \(D\), possibly \(e\). Fixed left multiplication preserves automaticity by Section 3, and a length-preserving automatic left factor preserves automaticity by [3, Fact 3.11].
+
+**Proof of 2.** Induct on total length. If \(r\in C_D\), it is already a generator. Otherwise \(r\in R_+\) has a factorization \(r=ps\) with \(p\in P_D\) and \(s\in R_+\). Both factors are shorter and therefore belong to \(C_D^*\). Closure gives the reverse inclusion. The identity is the empty product.
+
+**Proof of 3.** If \(C_D\) is finite, assertion 2 gives a finite generating set. Conversely, if \(R\) is finitely generated, its atom set is finite. Choose
+
+\[
+D\ge\max_{(u,v)\in\operatorname{At}(R)}\bigl||u|-|v|\bigr|,
+\]
+
+using \(D=0\) if the atom set is empty. Every nonatom has a first atomic factor followed by a nonidentity product of atoms. That first factor belongs to \(P_D\), so the nonatom does not belong to \(C_D\). Atoms belong to every \(C_D\). Therefore \(C_D=\operatorname{At}(R)\), which is finite. \(\square\)
+
+Consequently,
+
+\[
+\boxed{
+R\text{ finitely generated}
+\iff
+\exists D\ge0\; C_D\text{ finite}.
+}
+\tag{5}
+\]
+
+For each fixed \(D\), finiteness is decided by checking for a directed cycle on a path from an initial to an accepting state in an epsilon-free automaton for \(C_D\). If no such cycle exists, enumerate all accepted words. Their decoded pairs generate \(R\). Applying the finite cut test from Section 2 removes any nonatoms and returns the unique minimal kit.
+
+A finite \(C_D\) need not equal the atom set at that particular \(D\); the pruning step is therefore necessary if the minimal kit is wanted. If \(C_D=\varnothing\), return the empty generating set and bound \(0\). Otherwise, the longest accepting path, weighted by one or two per column, supplies an explicit total-length bound for all atoms.
+
+Equation (5) is a reduction to an unbounded existence question over a computable family of regular languages. It does not by itself decide that existence question.
+
+## 6. Total decisions on specified subclasses
+
+### 6.1 Every valid pair has equal coordinate lengths
+
+Let \(L\subseteq(A\times B)^*\) be the convolution language. In this case convolution preserves multiplication. Writing \(L_+=L\setminus\{\varepsilon\}\), the atom language is
+
+\[
+L_+\setminus L_+L_+.
+\]
+
+It is effectively regular. Its finiteness is decidable; if finite, decode its words to obtain the required kit. A useful-state cycle gives infinitely many atoms and therefore a negative answer.
+
+### 6.2 Recognizable relations
+
+Here “recognizable” means a finite union
+
+\[
+R=\bigcup_{i=1}^k U_i\times V_i
+\]
+
+of products of regular one-tape languages. This is stronger than automaticity.
+
+Finite unions of such products are effectively closed under Boolean operations. They are also closed under componentwise product because
+
+\[
+(U\times V)(U'\times V')=(UU')\times(VV').
+\]
+
+It follows that \(\operatorname{At}(R)=R_+\setminus R_+R_+\) is effectively recognizable. Decide its finiteness and enumerate it in the finite case.
+
+If only a convolution automaton is supplied, with the additional promise that its relation is recognizable, first enumerate finite unions of products of regular languages. Each candidate has an effectively constructed convolution automaton, so equality with the input is decidable by regular symmetric difference and emptiness. The additional promise guarantees that an equal candidate will be found. Apply the preceding construction to that candidate. This gives a total procedure on the recognizable subclass without requiring a product description as extra input.
+
+### 6.3 No nonidentity unilateral pairs
+
+Define
+
+\[
+K_A=\{u:(u,\varepsilon)\in R\},\qquad
+K_B=\{v:(\varepsilon,v)\in R\}.
+\]
+
+These are effectively regular submonoids of the respective free monoids.
+
+**Proposition 6.1.** If \(K_A=K_B=\{\varepsilon\}\) and \(R\) is finitely generated, every pair in \(R\) has equal coordinate lengths.
+
+**Proof.** Suppose \(R=F^*\), with finite \(F\subseteq R_+\). Every generator has two nonempty coordinates. For any fixed \(v\), a product whose second coordinate is \(v\) uses at most \(|v|\) generators. Its first coordinate therefore ranges over a finite set. The symmetric statement also holds.
+
+Let the input automaton have \(n\) states. An accepted pair with \(|u|-|v|\ge n\) has a first-tape-only padding tail of length at least \(n\). An accepting run repeats a state in this tail. Repeating the loop gives infinitely many different first words paired with the same \(v\), a contradiction. Thus positive length differences are bounded. Negative differences are bounded symmetrically.
+
+If \((u,v)\in R\) had a nonzero difference \(d=|u|-|v|\), the powers \((u^k,v^k)\in R\) would have differences \(kd\), contradicting boundedness. \(\square\)
+
+Thus this subclass has a total decision: test whether an unequal-length valid pair exists. If one exists, answer no. Otherwise apply Section 6.1.
+
+The one-sided versions give additional negative tests:
+
+- If \(K_A=\{\varepsilon\}\) and a valid pair satisfies \(|u|>|v|\), then \(R\) is not finitely generated.
+- If \(K_B=\{\varepsilon\}\) and a valid pair satisfies \(|v|>|u|\), then \(R\) is not finitely generated.
+
+Also, finite generation of \(R\) implies finite generation of \(K_A\) and \(K_B\). In a factorization with empty second coordinate, every factor has empty second coordinate. Therefore the atoms of \(K_A\), paired with \(\varepsilon\), are precisely the unilateral first-coordinate atoms of \(R\), and symmetrically for \(K_B\). Their finiteness is decidable by the ordinary one-tape construction.
+
+### 6.4 Fixed-coordinate atomic fibres
+
+For a fixed \(y\in B^*\), let
+
+\[
+L_y^+=\{x\in A^*:(x,y)\in R_+\}.
+\]
+
+Fixing one tape of the supplied automaton makes this an effectively regular one-tape language. For any fixed \(v\),
+
+\[
+\{u:(u,v)\in\operatorname{At}(R)\}
+=L_v^+\setminus\bigcup_{v=yt}L_y^+L_t^+.
+\tag{6}
+\]
+
+There are exactly \(|v|+1\) possible cuts \(v=yt\). Thus the atomic fibre over a specified second word is effectively regular, and its finiteness is decidable. The symmetric result holds with the first word fixed. An infinite such fibre certifies non-finite-generation, but these tests do not cover every possible infinite atom set.
+
+### 6.5 What an unbounded length difference forces on the longer tape
+
+For a one-tape language \(K\), let \(\operatorname{Fact}(K)\) be the set of contiguous factors of its words. Write \(\pi_A\) for first-coordinate projection.
+
+**Proposition.** Suppose \(R\) is finitely generated and contains a pair whose first word is longer than its second. Then
+\[
+\operatorname{Fact}(\pi_A R)=\operatorname{Fact}(K_A).
+\]
+The counterpart for the other tape follows by symmetry. Both languages in the equality are effectively regular, so a failed equality certifies infinitely many atoms.
+
+**Proof.** First fix any \((u,v)\in R\) with \(|u|>|v|\). Take a large power \((u^n,v^n)\). Its padding tail on the first tape contains more complete copies of \(u\) than there are states in the input automaton. On an accepting run two copy boundaries in that tail have the same state. Pump between them. This gives accepted pairs with the second word fixed at \(v^n\) and an arbitrarily long block of consecutive copies of \(u\) in the first word.
+
+In a factorization over a finite kit \(F\), at most \(|v^n|\) pieces can consume a second-tape letter. Their first words have uniformly bounded total length. Removing these pieces splits the factor sequence into at most \(|v^n|+1\) runs of unilateral pieces. On the first tape these runs cover the rest of the long periodic block. Some single run must cover at least \(2|u|\) consecutive letters of that block once the block is sufficiently long. Its first word lies in \(K_A\) and contains \(u\). This argument also covers \(v=\varepsilon\).
+
+Given any \((x,y)\in R\), prepend sufficiently many copies of one positive-difference pair. The resulting pair has positive difference and its first word contains \(x\). The preceding paragraph therefore puts \(x\) in \(\operatorname{Fact}(K_A)\). Conversely \(K_A\subseteq\pi_A R\). The factor closure of a regular language is effective by taking as possible starts the accessible states and as possible ends the coaccessible states of its automaton. \(\square\)
+
+For example, take \(R=((ab)^*\times\{\varepsilon\})\cup(\{a,b\}^*\times y^+)\). It is closed under multiplication and has positive differences. Both first-tape letters occur in \(K_A\), but \(aa\) occurs only in the larger factor language. The proposition rules out a finite kit.
+
+### 6.6 Interval fibres on a unary tape
+
+Suppose the second alphabet is \(\{b\}\), and every pair satisfies \(|v|\le |w|\), where \(w\) is its first word. Write \(P=\pi_A R\) and \(V(w)=\{k:(w,b^k)\in R\}\). These sets can be read by marking a single position *between* letters of \(w\). The position \(k\) is the end of the paired part of the convolution, with both endpoints allowed.
+
+**Theorem.** There is a total decision with synthesis in each of the following cases.
+
+1. For every \(w\in P\), \(V(w)=[l(w),|w|]\), or for every \(w\in P\), \(V(w)=[0,h(w)]\).
+2. Every \(V(w)\) for \(w\in P\) is an integer interval \([l(w),h(w)]\), and the projection satisfies the following cut condition: \(u,uv,vt,t\in P\) implies \(v\in P\). In particular this covers \(P=A^*\).
+
+The hypotheses are effective. Projection is regular. On a marked word an automaton can guess two additional positions and test whether they are valid marks on either side of a missing mark. A failure of the interval property is exactly such a witness. The required endpoint tests in case 1 are also regular. In case 2, a finite monoid recognizing \(P\) suffices to test the cut condition on the triples of realizable word images.
+
+**Extremal costs.** Over \(P\) let \(l(w)=\min V(w)\) and \(h(w)=\max V(w)\). Their marked positions are effectively regular by guessing a smaller or larger valid position and using regular difference. Closure gives
+\[
+ l(xy)\le l(x)+l(y),\qquad h(xy)\ge h(x)+h(y)
+ \quad(x,y\in P).
+\]
+For each endpoint \(g=l,h\), one can compute the regular language \(E_g\) of nonempty \(w\in P\) admitting no split \(w=xy\), \(x,y\in P\setminus\{\varepsilon\}\), with \(g(w)=g(x)+g(y)\).
+
+To see this, annotate \(x\#y\) with the three verified marks for \(g(x),g(y),g(xy)\), ignoring the separator in the whole-word test. A finite-state machine counts one signed unit per letter before each relevant mark. Give the three counts signs so the weight of a complete path is respectively \(l(x)+l(y)-l(xy)\) or \(h(xy)-h(x)-h(y)\). Every accepting path has nonnegative total weight. Trim the graph, use one start and one final sink, and assign each state its shortest-path distance from the start. The distances exist since a useful negative cycle would give negative accepting paths. Replacing each edge weight by its weight plus the source distance minus the destination distance gives nonnegative weights. Every accepting path of original weight zero has new total weight equal to the fixed negative of the sink distance. If this target is negative there are no such paths. Otherwise a bounded counter suffices to recognize them. Empty trim graphs give the empty language directly. Project away the separator and marks and take the difference inside \(P\setminus\{\varepsilon\}\) to obtain \(E_g\).
+
+A pair \((w,b^{g(w)})\) with \(w\in E_g\) is an atom. Any nontrivial factorization would attain the endpoint with two nonempty first words, forcing equality in the corresponding bound and the endpoint in each factor. Conversely, induction on word length gives an endpoint-attaining partition of every \(w\) into words of \(E_g\).
+
+**Case 1.** For intervals with upper endpoint \(|w|\), test finiteness of \(E_l\). An infinite result gives infinitely many atoms. Otherwise take every valid cost on the finite list \(E_l\). The endpoint-attaining partition realizes \(l(w)\), and its upper endpoints sum to \(|w|\). The sum of integer intervals contains every integer between its endpoints. Thus these pieces generate every valid pair. For intervals starting at zero apply the same argument to \(E_h\).
+
+**Case 2.** Reject if either extremal language is infinite. Otherwise let \(N\) bound the word lengths in both, taking \(N=0\) if both are empty. Use as kit all valid pairs of first-word length at most \(2N\). To prove sufficiency, fix a nonempty \(w\) and its partitions attaining the two endpoints. Call their sets of boundaries \(L\) and \(H\), respectively, including both ends. At each \(i\in H\), use the upper partition up to \(i\) and the lower partition from the first \(j\in L\) with \(j\ge i\). Use \(w[i:j]\) as a single piece if \(i<j\). It has length at most \(N\). Its prefix on the left, the prefix through \(j\), its suffix on the right and the suffix from \(i\) all lie in \(P\), by the two given partitions. The cut condition puts \(w[i:j]\) in \(P\). Each such partition realizes an interval of costs. The partitions at \(0\) and \(|w|\) attain \(l(w)\) and \(h(w)\), respectively.
+
+For consecutive \(i,i'\in H\), take \(j'\) the first lower boundary at or after \(i'\). The two partitions agree before \(i\) and after \(j'\). Merge their intervening pieces into the single word \(w[i:j']\), of length at most \(2N\). Closure makes every cost previously realized on that substring valid on the merged piece. Its fibre is an interval, so this coarser partition connects the cost intervals of the two consecutive partitions. The resulting union contains every integer from \(l(w)\) through \(h(w)\). Each piece used belongs to the kit, and the identity covers the empty word. \(\square\)
+
+### 6.7 A unary tape with a positive unilateral piece
+
+Suppose \(B=\{b\}\) and \((\varepsilon,b^m)\in R\) for some \(m>0\). Here the words on the unary tape may have any lengths relative to their partners. The existence of such an \(m\), and one witness, are decidable on \(K_B\).
+
+**Theorem.** Finite generation is decidable under this hypothesis, with effective extraction of the minimal kit.
+
+**Proof.** For \(w\in A^*\) and \(r\in\mathbb Z/m\mathbb Z\), denote by \(c_r(w)\) the least \(k\equiv r\bmod m\) such that \((w,b^k)\in R\), if it exists. In that residue, multiplication by the unilateral piece gives exactly the costs \(c_r(w)+m\mathbb N\). If the input DFA has \(s\) states, every defined minimum is at most \(|w|+ms\). Otherwise the padding tail repeats a pair consisting of a state and the length modulo \(m\), and shortening that loop gives a smaller accepted cost in the same residue.
+
+Each minimum therefore has a regular representation by a marked position of \(w\) or by its right endpoint with a bounded excess. In this representation a finite automaton checks feasibility and excludes the existence of a smaller feasible cost of the same residue by a second guessed mark or bounded excess. Closure gives
+\[
+ c_r(x)+c_t(y)\ \ge\ c_{r+t}(xy)
+\]
+whenever the two terms on the left exist, and guarantees existence on the right.
+
+For a candidate \((w,b^{c_j(w)})\ne e\), a nontrivial factorization must use the minima of its two factor residues. Replacing a nonminimal factor by its minimum would otherwise reduce the total cost by a positive multiple of \(m\) while keeping the product valid. It follows that the candidate is decomposable exactly when some split \(w=xy\) has \(r+t=j\) and equality in the displayed inequality, with both resulting pairs nonidentity. The paths on \(x\#y\) verifying the three minima form a finite automaton as in Section 6.6. Count each bounded excess on a final transition of the corresponding verifier. Empty \(x\) or \(y\) is allowed exactly when its factor has positive cost. For each residue choice, the nonnegative-total-weight argument in Section 6.6 recognizes paths of weight zero. Erasing the separator and auxiliary annotations gives a regular test on \(w\) for decomposability of the minimum in residue \(j\).
+
+Test finiteness of the complementary languages of words giving indecomposable minima in each of the finitely many residues. An infinite language gives infinitely many atoms. If all are finite, enumerate their pairs and add \((\varepsilon,b^m)\). Every remaining nonminimal pair is a minimum times copies of this last piece. Every decomposable minimum factors into shorter minima by total length, so induction proves generation. Checking the enumerated pieces by Section 2 yields the minimal kit, including the correct treatment of unilateral pairs over \(w=\varepsilon\). \(\square\)
+
+In particular, a unary second tape *longer* on at least one valid pair gives a total decision. With trivial \(K_B\), Section 6.3 rules out finite generation. Otherwise the theorem applies. This leaves the nonnegative differences \(|w|-k\) as the case to investigate for arbitrary unary fibres.
+
+## 7. Atoms need not be automatic under the promise
+
+Let \(A=\{a,b,\#\}\), \(B=\{c\}\), and define
+
+\[
+S_1=\{(\#a^n,\varepsilon):n\ge0\},
+\qquad
+S_2=\{(\#b^m,c^m):m\ge0\}.
+\]
+
+Set
+
+\[
+R=\{e\}\cup S_1\cup S_2
+\cup\{(u,v):u\text{ has at least two }\#\text{ letters}\}.
+\tag{7}
+\]
+
+**Automaticity.** The convolution language of \(S_1\) is
+
+\[
+(\#,\square)(a,\square)^*.
+\]
+
+For \(S_2\), it is
+
+\[
+\{(\#,\square)\}
+\cup
+(\#,c)(b,c)^*(b,\square).
+\]
+
+The last relation in (7) is recognizable, hence automatic: it imposes a regular condition on the first word and no condition on the second word. The finite union is automatic.
+
+**Closure.** Every nonidentity member has at least one \(\#\) in its first word. The product of two nonidentity members therefore has at least two and belongs to the last relation in (7). Products with \(e\) are unchanged. Thus this is a promised input.
+
+Restrict to the recognizable relation
+
+\[
+K=\{(\#a^n\#b^m,c^k):n,m,k\ge1\}.
+\]
+
+A pair in \(K\) can factor nontrivially only into two factors each having one \(\#\). Each such factor must belong to \(S_1\cup S_2\) and must start its first word with \(\#\). Hence the first-word cut is forced to lie immediately before the second \(\#\). Since \(n,m\ge1\), the two factors must be
+
+\[
+(\#a^n,\varepsilon)
+\quad\text{and}\quad
+(\#b^m,c^m).
+\]
+
+Consequently,
+
+\[
+K\cap R_+R_+
+=\{(\#a^n\#b^m,c^m):n,m\ge1\}.
+\tag{8}
+\]
+
+Intersect the convolution language of (8) with the regular language
+
+\[
+(\#,c)(a,c)^+(\#,c)(b,\square)^+.
+\]
+
+The second word ends at the second \(\#\), so its length is \(n+2\). Equation (8) then forces \(m=n+2\). The intersection is exactly
+
+\[
+\{(\#,c)(a,c)^n(\#,c)(b,\square)^{n+2}:n\ge1\}.
+\tag{9}
+\]
+
+This language is not regular: for a sufficiently long word, pumping a DFA loop within the first repeated block changes its length without changing the length of the final repeated block, violating their difference of two. Thus \(R_+R_+\) is not automatic.
+
+If \(\operatorname{At}(R)\) were automatic, then
+
+\[
+R_+R_+=R_+\setminus\operatorname{At}(R)
+\]
+
+would be automatic by Boolean closure, a contradiction.
+
+This example disproves the claim that the submonoid promise makes the full atom relation automatic. It does not prove undecidability: all members of \(S_1\) are already unilateral atoms, so its failure of finite generation has a direct certificate.
+
+### 7.1 Testing atoms within a specified region
+
+Independent bounds on the shapes of the two words give a decision procedure. An arbitrary regular constraint on their convolution can make even the existence of one atom undecidable.
+
+**Proposition.** Fix nonempty words \(a_1,\ldots,a_k\) on the first tape and \(b_1,\ldots,b_j\) on the second. One can compute a Presburger formula for the exponent tuples whose pair
+\[
+(a_1^{m_1}\cdots a_k^{m_k},\,b_1^{n_1}\cdots b_j^{n_j})
+\]
+is an atom of \(R\).
+
+**Proof.** Both \(R_+\) and \(R_+R_+\) have effective asynchronous finite automata. For the product, join the final states of the first machine to the initial states of the second by empty transitions. For either machine, split transition labels into single-tape letter steps, retaining intermediate control states. On each tape, simultaneously parse its word as a product of the displayed powers. A finite-state parser chooses when to advance to the next block at a copy boundary and records one event of that block's type for each completed copy. Empty blocks are allowed. The Parikh image of the resulting regular accepting-path language, projected to the copy events, gives an effective semilinear set of exponent tuples. Conversely, every accepting run and every prescribed parsing of its two words can be combined, so this set contains *all* exponent tuples for an accepted pair. Thus even an ambiguous bounded expression causes no problem. Subtract the two tuple sets in Presburger arithmetic to obtain precisely the asserted atoms. \(\square\)
+
+Total length is a linear form in these exponents. Its boundedness is a Presburger sentence, and a successful bound permits enumeration by Section 2. This also decides Q35 whenever a finite family of such rectangles covers an automatic superset of its atoms, for example \(C_D\) from Section 5. Coverage by a proposed family is decidable by regular inclusion. Whether every infinite atom set has such a rectangle witnessing its infinitude requires a separate argument.
+
+**Theorem.** There exists a fixed promised automatic submonoid \(S\) for which each of the following questions about an input convolution automaton \(D\) is undecidable.
+
+1. Does \(D\) contain any atom of \(S\)?
+2. Does \(D\) contain only finitely many atoms of \(S\)?
+
+This holds even when every pair accepted by \(D\) belongs to \(S\).
+
+**Proof.** Use a payload alphabet \(\Gamma=\{0,1,!,t\}\) and two fresh first-tape markers \(c,d\). Let \(S=\{e\}\cup P\cup Q\cup J\), where
+\[
+\begin{aligned}
+P &= \{(c,z):z\in\Gamma^*\},\\
+Q &= \{(du,w):u,w\in\Gamma^*,\ |u|=|w|,\ u\ne w\},\\
+J &= \{(x,v):x\text{ contains at least two markers},\ v\in\Gamma^*\}.
+\end{aligned}
+\]
+Here \(x\) ranges over \((\Gamma\cup\{c,d\})^*\). Each set is automatic. In particular \(Q\) is obtained from a length-preserving automatic relation by fixed left multiplication. Each nonidentity pair contains a marker on its first tape, so the product of any two such pairs lies in \(J\).
+
+For \(u,v\in\Gamma^*\) with \(|u|\le |v|\), consider \((cdu,v)\in J\). Its left word has precisely two markers, which forces any nontrivial factorization to have one marker in each factor. Only \(P\) can start with \(c\), so the first cut on the left is immediately after \(c\). The second factor belongs to \(Q\) precisely when the suffix of \(v\) of length \(|u|\) differs from \(u\). Hence
+\[
+(cdu,v)\in\operatorname{At}(S)
+\quad\Longleftrightarrow\quad
+u\text{ is a suffix of }v.
+\]
+This includes \(u=\varepsilon\), for which there is no unequal word of the same length.
+
+Barceló, Figueira and Libkin prove that deciding whether a given right-padded automatic relation contains a suffix pair is undecidable. The alphabet can be binary by uniform fixed-length coding, and interchanging the two tapes interchanges the conventions for the order of the suffix test. [Theorem 5.1 and its proof](https://arxiv.org/pdf/1304.4150)
+
+Given that binary relation \(T\), intersect it with \(|u|\le|v|\), then prefix \(cd\) on the first tape. These effective operations give the region \(D\) for the first reduction. For the second, first form
+\[
+T'=\{(u\,!\,t^i,v\,!\,t^j):(u,v)\in T,\ i,j\ge0\}.
+\]
+To recognize this region, check each tape's marker and tail independently and feed padding to the \(T\)-automaton on each tape starting at its marker. Stop that simulation before the first column where both payloads have ended. The letters \(!,t\) are fresh for \(T\). Consequently \(u\,!\,t^i\) is a suffix of \(v\,!\,t^j\) exactly when \(i=j\) and \(u\) is a suffix of \(v\). Apply the same length filter and first-tape prefix to \(T'\). Each original witness gives infinitely many distinct atoms in the resulting region, and absence of a witness gives an empty intersection. This proves both claims. \(\square\)
+
+Every element of \(P\) is already an atom because it has exactly one marker. The global answer for \(S\) is therefore always negative. The variable input in this theorem is the region \(D\). Converting regional undecidability into a reduction for Q35 would require varying the promised submonoid and controlling its atoms outside the region as well.
+
+### 7.2 Why changing just a bounded number of marker layers is insufficient
+
+Suppose a designated first-tape letter has additive count \(g\). Assume every pair of grade \(g\ge k\) is valid, for a fixed \(k\ge1\), and that there is a decision and synthesis procedure for the grade-zero submonoid. These assumptions give a total decision for \(R\).
+
+Indeed the grade-zero atoms are atoms of \(R\). If they are infinite, stop. Otherwise proceed in increasing grades \(m=1,\ldots,2k-1\). Let \(F_{<m}\) be all atoms already found, and \(F_0\) the grade-zero atoms. Within the automatic grade-\(m\) slice, the decomposable pairs are precisely those in
+\[
+ \bigcup_{f\in F_{<m}} fR_+
+ \quad\cup\quad
+ \bigcup_{f\in F_0}R_+ f .
+\]
+In a nontrivial factorization with first factor of grade less than \(m\), take its first atom. If the first factor has grade \(m\), take the last atom of the grade-zero second factor. Both choices leave a nonidentity remainder. The reverse implication follows from membership in the displayed products. Fixed left multiplication is automatic by Section 3. For fixed right multiplication one can guess where the prescribed suffix begins on each tape, checking those letters and supplying padding to the prefix verifier on a tape that has reached its cut. Thus the remaining atoms at this grade have an effective regular language. Test finiteness and enumerate or return a negative answer. Finally every pair of grade at least \(2k\) splits on its first tape just after its \(k\)-th marker, putting the entire second word in either factor. Both resulting grades are at least \(k\). This exhausts all grades. The same proof applies if \(g\) counts occurrences of letters in a fixed marker set.
+
+In the fixed example of Section 7.1 the unrestricted grade-two region enforces the promise, and the grade-one atoms already decide global finite generation. This grade argument explains the same issue even if the lower layers of a proposed example have nontrivial finite kits.
+
+## 8. Removing unilateral end factors does not bound the remaining differences
+
+The following finitely generated recognizable example rules out another potential shortcut.
+
+Let
+
+\[
+H=\{a,aba,abab,abbb,bb\},\qquad P=H^*,
+\]
+
+and
+
+\[
+F=\{(h,\varepsilon):h\in H\}
+\cup\{(b,y),(\varepsilon,y)\}.
+\]
+
+Then \(R=F^*\) is the recognizable relation
+
+\[
+R=(P\times y^*)
+\cup(PbP\times y^+)
+\cup(\{a,b\}^*\times y^{\ge2}).
+\tag{10}
+\]
+
+To verify (10), put \(Q=\{a,ab,bb\}\). Parsing a word from the right gives
+
+\[
+\{a,b\}^*=Q^*\cup bQ^*.
+\]
+
+Indeed, a final \(a\) is parsed alone; a final \(b\) with a preceding letter is parsed as \(ab\) or \(bb\). Only a single initial \(b\) can remain.
+
+Next, parse any sequence of \(Q\)-words from the left. Whenever the next word is \(ab\), pair it with the following \(Q\)-word, if one exists. These pairs are \(aba,abab,abbb\), all in \(H\). The other \(Q\)-words, \(a\) and \(bb\), are already in \(H\). Only a final \(ab\) can remain. Thus
+
+\[
+Q^*=P\cup Pab.
+\]
+
+Since \(a\in P\), these identities imply
+
+\[
+\{a,b\}^*=P\cup bP\cup Pb\cup bPb.
+\]
+
+Every first word therefore needs at most two uses of the mixed generator \((b,y)\). Extra \(y\)'s are supplied by \((\varepsilon,y)\). Zero mixed uses give exactly \(P\); one gives \(PbP\). This proves (10).
+
+For every \(n\ge2\), consider
+
+\[
+r_n=(ba^nb,y^2).
+\]
+
+It belongs to \(R\), since
+
+\[
+r_n=(b,y)(a,\varepsilon)^n(b,y).
+\]
+
+The first word has no nonempty prefix in \(P\): the only word of \(H\) starting with \(b\) is \(bb\), whereas it starts with \(ba\). It also has no nonempty suffix in \(P\), as inspection of the possible final words from \(H\) shows. In particular, it is in neither \(P\) nor \(PbP\).
+
+Removing a nonempty unilateral second-coordinate factor from either end would leave at most one \(y\), and (10) would then require the first word to belong to \(P\) or \(PbP\). This is impossible. Removing a unilateral first-coordinate factor is excluded by the prefix and suffix observations.
+
+Therefore \(r_n\) has no nonidentity unilateral factor at either end, but
+
+\[
+|ba^nb|-|y^2|=n
+\]
+
+is unbounded. The relation nevertheless has the seven generators in \(F\). A test that treats unbounded differences after unilateral end removal as a negative certificate is unsound.
+
+## 9. The controls in the request
+
+For
+
+\[
+R=\{(a^m,b^n):m\ge n\ge0\},
+\]
+
+every pair has the factorization
+
+\[
+(a^m,b^n)=(a,b)^n(a,\varepsilon)^{m-n}.
+\]
+
+Both displayed generators are atoms, so they form the unique minimal kit. This also shows why unequal coordinate lengths alone cannot be a negative test when unilateral pairs exist.
+
+For \(W=(ab^*c)^*\) and a letter-for-letter renaming \(\rho\), put
+
+\[
+R=\{(w,\rho(w)):w\in W\}.
+\]
+
+Every valid factor has equal coordinate lengths. A nonempty word in \(W\) splits at its block boundaries, and an individual block \(ab^nc\) has no nonempty proper prefix in \(W\). Therefore
+
+\[
+\operatorname{At}(R)
+=\{(ab^nc,\rho(ab^nc)):n\ge0\}.
+\]
+
+This is an infinite set, so no finite kit exists despite the automatic input.
+
+## 10. Exact remaining obligation
+
+The general problem would be settled by either of the following:
+
+1. A total procedure deciding whether some \(N\) satisfies (3), equivalently whether some \(D\) satisfies (5), with a proof of termination on negative instances; or
+2. A computable reduction from an undecidable problem to automata whose recognized relations always satisfy the identity and multiplication-closure promises, with a proof of both directions of the finite-generation equivalence.
+
+Neither has been supplied here. The following statements do not replace that obligation:
+
+- Atomhood of each specified finite pair is decidable.
+- Every proposed finite kit or numerical bound is decidably checkable.
+- The positive semidecision terminates on every positive input.
+- The general atom relation can fail to be automatic.
+- Inclusion or boundedness is undecidable in a larger class of rational transducers.
+
+In particular, the known undecidability of unknown resynchronization bounds for one-way nondeterministic transducers [4] is not a reduction for this problem. It concerns containment of two transducers modulo an unknown resynchronizer, rather than finite generation of one supplied synchronous submonoid.
+
+All positive procedures above use automaton states only to perform the decision or certificate check. The returned proof pieces are concrete members of \(R\), and their intermediate products belong to \(R\) by the promised closure. They do not introduce auxiliary proof judgments. The missing result concerns total decidability for the full promised class.
+
+## References
+
+[1] Ashley Clayton. *On finitary properties for fiber products of free semigroups and free monoids*. Semigroup Forum 101 (2020), 326–357. Lemma 4.3 gives the atom argument for fibre products; Theorem 5.6 gives a finite-generation decision for fibre products over free monoids, not for arbitrary automatic submonoids. <https://doi.org/10.1007/s00233-020-10127-0>
+
+[2] María Emilia Descotte, Diego Figueira, and Santiago Figueira. *Closure Properties of Synchronized Relations*. STACS 2019, article 22. <https://doi.org/10.4230/LIPIcs.STACS.2019.22>
+
+[3] Emanuele D’Osualdo, Roland Meyer, and Georg Zetzsche. *First-order logic with reachability for infinite-state systems*. LICS 2016. Fact 3.11 states product closure with a recognizable right factor and with a length-preserving automatic left factor. <https://lsv.ens-paris-saclay.fr/Publis/PAPERS/PDF/DOMZ-lics16.pdf>
+
+[4] Denis Kuperberg and Jan Martens. *Regular Resynchronizability of Origin Transducers Is Undecidable*. MFCS 2020, article 58. Theorem 20 and Corollary 25 concern unknown resynchronization bounds and are not a finite-generation theorem for the input class in Q35. <https://doi.org/10.4230/LIPIcs.MFCS.2020.58>
