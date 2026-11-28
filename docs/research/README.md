@@ -10,8 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Can a planar spring diagram meet every requested precision?** A decision would let an editor promise successive refinements over the specified parameter band. An undecidability proof would limit that promise even when each individual diagram can be checked. [Q25-request-02](open/Q25-request-02.md)
-2. **Can one finite planar spring diagram realize the exact response?** A decision would settle finite exact synthesis with arbitrary hidden wiring. Rational verification of a supplied diagram already works. [Q18-request-02](open/Q18-request-02.md)
+1. **Can a user edit a partial view locally and recover every hidden choice on undo?** A decision would synthesize coherent updates for arbitrarily long rows or establish a limit on certifying them. This affects every lesson using this kind of hidden state. [Q27-request-01](open/Q27-request-01.md)
+2. **Can propagation detect every impossible planar puzzle made from a given library?** A positive test certifies a polynomial-time completion method for the whole library. An impossibility result would limit what an author can infer from finite component tables. [Q28-request-01](open/Q28-request-01.md)
+3. **Can a planar spring diagram meet every requested precision?** A decision would let an editor promise successive refinements over the specified band. Undecidability would rule out general certification. Exact realization by a single disk remains independently assignable below. [Q25-request-02](open/Q25-request-02.md)
 
 ## Current frontier
 
@@ -19,7 +20,9 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q25-request-02](open/Q25-request-02.md) | Decide simultaneous disk approximation on the normalized multirate class, with arbitrary hidden wiring. [Cases settled in round 01](addressed/Q25.md) |
+| [Q27-request-01](open/Q27-request-01.md) | Recognize regular reversible editing policies with bounded repaint distance and exact recovery of hidden state. |
+| [Q28-request-01](open/Q28-request-01.md) | Decide whether bounded local consistency suffices on every pinned disk diagram over a finite library. |
+| [Q25-request-02](open/Q25-request-02.md) | Decide simultaneous disk approximation on the normalized multirate class, with arbitrary hidden wiring. [Partial results in both rounds](addressed/Q25.md) |
 | [Q18-request-02](open/Q18-request-02.md) | Decide whether one finite disk realizes the prescribed response exactly, with arbitrary hidden wiring. [Partial results, both rounds](addressed/Q18.md) |
 
 ## Recent decisions
