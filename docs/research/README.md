@@ -2,7 +2,7 @@
 
 The project asks how to take a mathematical subject specified unambiguously and derive, generate or objectively judge diagrams for it. The specification may be symbolic, model-based or given another precise way. Which structures deserve diagrams and which relationships to express depend on the subject. A useful theorem produces a representation, certifies what its geometry makes available, compares alternatives, or explains why the input cannot determine such an answer.
 
-For a particular theory or lesson, start with the [domain problem catalogue](../domain-problems/README.md). Its worked briefs use the results below to make concrete interface decisions.
+For a particular theory or lesson, start with the [domain problem catalogue](../domain-problems/README.md). The [instance-view guide](../domain-problems/instance-views.md) derives the five permutation displays and identifies the data that each uses. The catalogue links worked briefs to the results below.
 
 The [research plan](plan.md) gives the next manager actions, their review checkpoints and the conditions for resolving each deferral.
 
@@ -11,8 +11,8 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
 1. **Derive junction geometry together with its scalar laws.** A two-value relational model already gives exact junction diagrams while forgetting every detached vertex. Q38 asks which conventions the source supports and constructs the geometry and translations on success. Undecidability would limit this discovery even with decidable source equality. [Q38-request-01](open/Q38-request-01.md)
-2. **Generate proofs across different diagram languages.** Q37 seeks finite bridge pieces for a specified asynchronous judgment with native exchanges inside each language. A construction gives usable proof rules; an undecidability result would establish a limit on automatically choosing such rules. [Q37-request-01](open/Q37-request-01.md)
-3. **Derive junctions with equality given by graph isomorphism.** Q32 now has a finite search for forward interpretations. Recovering the elementary junctions in the source remains the obstacle. A solution would decide when graph comparison alone carries every equation, including exact detached-vertex counts. [Q32-request-02](open/Q32-request-02.md)
+2. **Infer an object view that works across a family.** Q39 asks whether the supplied objects and their edits admit one rule drawing each state as an order of its parts. A positive answer builds the order and its associated permutation views; an obstruction would separate instance-by-instance drawings from a uniform design. [Q39-request-01](open/Q39-request-01.md)
+3. **Generate proofs across different diagram languages.** Q37 seeks finite bridge pieces for a specified asynchronous judgment with native exchanges inside each language. A construction gives usable proof rules; an undecidability result would establish a limit on automatically choosing such rules. [Q37-request-01](open/Q37-request-01.md)
 
 ## Current frontier
 
@@ -21,6 +21,7 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | Request | Mathematical decision and project consequence |
 | --- | --- |
 | [Q38-request-01](open/Q38-request-01.md) | Discover both the graphical primitives and which pure detached scalars their source identifies. |
+| [Q39-request-01](open/Q39-request-01.md) | Discover one order diagram constructor for a family promised to have faithful adjacent-swap displays at each size. |
 | [Q37-request-01](open/Q37-request-01.md) | Generate composable bridge axioms from an asynchronous judgment modulo each language’s native exchanges. |
 | [Q32-request-02](open/Q32-request-02.md) | Generate or rule out a hypergraph language with free junctions realizing exactly the source equations. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A general obstruction for asynchronous inputs need not settle this restricted input. |
@@ -28,6 +29,8 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Five views of an individual permutation](../domain-problems/instance-views.md) · [Exact discovery of a smallest token-order display from a finite move graph](addressed/order-views.md)
 
 - [Q33 derives free compact wiring](addressed/Q33.md) and [Q34 derives free cartesian term diagrams](addressed/Q34.md). Both give terminating recognition and inverse translations. The [finite-model construction](addressed/Q34.md#starting-from-finite-operation-tables) works directly from operation tables.
 - [Q36 proves unrestricted independent-label existence recursively enumerable complete](addressed/Q36.md). Compatible-pair annotations can be found on every feasible input.

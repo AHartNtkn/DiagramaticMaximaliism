@@ -2,6 +2,7 @@
 
 ## Results established during frontier review
 
+- [Discovering a smallest metric-preserving token-order view](order-views.md)
 - [Q33 · Exact compact diagrams](Q33.md) · [Q34 · Free cartesian terms](Q34.md) · [Q36 · Limits of independent regular labels](Q36.md)
 
 - [What a bridge must preserve under gluing, and how to generate reversible bridges](bridge-operations.md)

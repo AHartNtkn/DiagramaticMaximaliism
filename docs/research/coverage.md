@@ -28,6 +28,12 @@ Q29 covers Q04’s case where proof identity and symmetric monoidal composition 
 
 The different-carrier checkpoint gives a finite interpretation test for domain judgments, including incidence, without assuming a shared node set. It requires a specified joint structure. Q31 adds a construction and a limit for relational semantics. Neither supplies a new requirement on the deferred screen geometry, proof equivalence, rewrite history or naming budget, or a new reader for the deferred unrestricted view problems. [Different carriers](addressed/finite-model-choices.md#generating-a-view-on-a-different-carrier) · [Deferral decisions](#deferral-decisions)
 
+## Drawing individual objects
+
+All six previously open requests could have been resolved while leaving a designer with a particular permutation to invent its views. Q17 and Q19 derive convex displays once swap semantics are given. The finite-model orbit tests identify invariant choices and Q36 assesses independent labels. None of those outputs alone explains how starting with a bijection gives a labelled cycle, or which extra data supply a wiring history. The [instance-view guide](../domain-problems/instance-views.md) now derives all five lab displays and checks their different responses to the same edit. Its finite-map example tests how much transfers when bijectivity is removed.
+
+On a single connected finite edit graph the distance cuts decide the existence of a metric-preserving token order and yield a finite search that returns the smallest ones. When a subject specifies an entire family, even if every size can be drawn separately, the designer may need a single comparator that recovers the order from each object's description. Q39 asks for that constructor with named handles, exact one-swap adjacency and a regular input/output convention. This is one particular transferable claim about instance views. Its answer cannot identify all geometries for an arbitrary object. The other foundational and deferred requests retain their own criteria. [Finite construction](addressed/order-views.md) · [Uniform request](open/Q39-request-01.md)
+
 ## Starting with models
 
 Take a finite family of finite models with equality given by agreement of boundary tables in every model. Each fixed boundary then admits finitely many denotations. On a nonempty set of wire sorts, Q32's strict hypergraphs and Q33's free compact diagrams each have infinitely many distinct empty-boundary scalars. This alone precludes an exact representation of those table semantics in either strict language.
