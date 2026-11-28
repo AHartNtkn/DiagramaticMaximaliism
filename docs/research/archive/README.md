@@ -71,7 +71,7 @@ Credit incoming replies to their original request number and assess what they es
 
 ## Disk approximation
 
-[Q25-request-01](Q25-request-01.md) received [partial results](../addressed/Q25.md) in [the full analysis](../responses/incorporated/bundle-4b6fe12/Q25-analysis.md). [Q25-request-02](../open/Q25-request-02.md) asks for the remaining normalized multirate decision.
+[Q25-request-01](Q25-request-01.md) received [partial results](../addressed/Q25.md) in [the full analysis](../responses/incorporated/bundle-4b6fe12/Q25-analysis.md). [Q25-request-02](../open/Q25-request-02.md) asks for the remaining normalized multirate decision. Its [second-round supplement](../responses/incorporated/Q25-analysis.md) settles additional classes. [Disposition](../addressed/Q25.md#round-02--multirate-closure)
 
 ## Requests with incorporated partial results
 

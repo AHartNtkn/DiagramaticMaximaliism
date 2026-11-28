@@ -128,3 +128,5 @@ The files preserve their contents at 809b60c. Their original paths, including re
 
 - [Q07-request-02](../../archive/Q07-request-02.md), commit 938ded1. [Response](bundle-938ded1/Q07R2.md) · [Proof](bundle-938ded1/Q07-request-02.md) · [Checker](bundle-938ded1/q07_lr_reduction.py) · [Decision](../../addressed/Q07.md)
 - [Q25-request-01](../../archive/Q25-request-01.md), originally supplied in 202b9e9 and expanded in 4b6fe12. [Complete submitted version, including executable checks](bundle-4b6fe12/Q25-analysis.md) · [Partial result and disposition](../../addressed/Q25.md)
+
+[Q25 multirate supplement, commit 1758e01](Q25-analysis.md) continues the [first response](bundle-4b6fe12/Q25-analysis.md) and addresses [Q25-request-02](../../open/Q25-request-02.md) in part. [Round 02 disposition](../../addressed/Q25.md#round-02--multirate-closure)

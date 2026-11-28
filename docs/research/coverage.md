@@ -15,6 +15,18 @@ The [domain catalogue](../domain-problems/README.md) turns the original domain t
 
 Q23 also decides the four-mode budget for every subgroup. A three-mode limit would make the transitive six-point cases consequential for a lesson requiring one of those assignments. The catalogue identifies no such lesson. [Deferral](deferred/Q23.md) Q18's second report supplies an exact decision on annular templates with common site profiles, conditional on a template being supplied, and new obstructions that survive approximation. A lesson author who supplies terminal data alone still needs to know whether the exact construction puzzle has a solution. Positive search and a complete rejection test together would decide that for every target. A target can pass every tolerance and still lack a finite exact diagram, so Q25 leaves this authoring decision open. [Q23 review](addressed/Q23.md) · [Q18 review](addressed/Q18.md#round-02-partial-result)
 
+## Decisions that can proceed independently of spring synthesis
+
+The previous audit followed each deferral to a worked example. It missed two promises already present in the domain catalogue because each spans two earlier results.
+
+| Author’s decision | Why the current evidence leaves work | Disposition |
+| --- | --- | --- |
+| Enable editing of a partial view while keeping hidden decisions on undo. | Q13 computes coherent updates for an explicitly finite state space. Regular word selection can bound repaint distance across lengths, but a selector may always pick the same hidden representative. The two promises must hold for one operation. Prefix-XOR recovery forces changes arbitrarily far away even with equal-sized fibres. | [Q27](open/Q27-request-01.md), independent of all network-synthesis requests. |
+| Advertise propagation as a complete method for a library of planar construction puzzles. | Q24 bounds pins in a conflict assuming access to a feasibility test. The unrestricted bounded-width theorem supplies a sufficient condition. Negative witnesses must respect the disk and port order. Grid parity gives planar failures at every width despite a polynomial-time linear solver. | [Q28](open/Q28-request-01.md), independent of Q27, Q18 and Q25. |
+| Give the author a target-specific verdict under a vertex cap, at each precision, or for one exact disk. | Fixed-size quantifier elimination and an explicit realization already decide the worked positive example. The crossing obstruction excludes the negative example even in closure. The two general decisions remain separate. | [Worked controls](../domain-problems/examples.md#choosing-a-promise-for-a-terminal-force-lesson) · [Q18](open/Q18-request-02.md) · [Q25](open/Q25-request-02.md) |
+
+The nine historical deferrals below keep their recorded scope. Q27 fixes a reader and its editable operation for one important class of views. Q28 fixes the algorithm a learner can run on a partial construction. Neither calls for a general theory of view lattices, surface proof identity, or optimal naming. Exact literature-wide novelty for these decisions is unverified.
+
 ## Decisions from the external review
 
 | Proposed direction | What a designer can use and what remains |
