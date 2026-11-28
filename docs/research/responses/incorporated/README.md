@@ -87,3 +87,11 @@ The [full proof](bundle-41feb8d/Q15-resolution.md) and [exhaustive verifier](bun
 ## Bundle 8291487
 
 - [Q19-request-01](../../archive/Q19-request-01.md) · [response](bundle-8291487/Q19R.md) · [full proof](bundle-8291487/Q19-resolution.md) · [verification package](bundle-8291487/Q19-verification.zip) · [decision and replay](../../addressed/Q19.md)
+
+## Bundle df4c392
+
+- [Q16-request-01](../../archive/Q16-request-01.md) · [synthesis proof](bundle-df4c392/Q16-analysis.md) · [decision](../../addressed/Q16.md)
+
+## Bundle 596f8a4
+
+- [Q16-request-01](../../archive/Q16-request-01.md) · [three-state example checker](bundle-596f8a4/q16_tau_counterexample.py) · [replay and scope](../../addressed/Q16.md#review-of-q16-request-01)

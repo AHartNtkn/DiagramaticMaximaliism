@@ -39,7 +39,7 @@ The archived files preserve the historical wording, including their original hea
 | [Q11-request-02](Q11-request-02.md) | [Response](../responses/incorporated/bundle-6e28d85/Q11R2.md) · [full proof](../responses/incorporated/bundle-6e28d85/Q11-view-selection-resolution.md) | [Menu selection and formula synthesis settled](../addressed/Q11.md). |
 | [Q17-request-01](Q17-request-01.md) | [Response](../responses/incorporated/bundle-3d54105/Q17R.md) · [full proof](../responses/incorporated/bundle-3d54105/Q17-resolution.md) | [Single-display classification settled](../addressed/Q17.md). |
 | [Q19-request-01](Q19-request-01.md) | [Response](../responses/incorporated/bundle-8291487/Q19R.md) · [full proof](../responses/incorporated/bundle-8291487/Q19-resolution.md) · [verification package](../responses/incorporated/bundle-8291487/Q19-verification.zip) | [Joint partial-display classification settled](../addressed/Q19.md). |
-| [Q16-request-01](Q16-request-01.md) | [Q16-analysis.md](../responses/pending/Q16-analysis.md) | [Decidable with a selector and a bound on every positive instance. Q16 closed.](../addressed/Q16.md) |
+| [Q16-request-01](Q16-request-01.md) | [Proof](../responses/incorporated/bundle-df4c392/Q16-analysis.md) · [companion checker](../responses/incorporated/bundle-596f8a4/q16_tau_counterexample.py) | [Decidable with a selector and a bound on every positive instance. Q16 closed.](../addressed/Q16.md) |
 
 ## Requests superseded when the endpoint was broadened
 
