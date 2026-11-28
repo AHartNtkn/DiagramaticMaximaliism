@@ -22,6 +22,7 @@ All new claims below are accompanied by proofs. Appendices B, D, F, H, I, J and 
 | Two distinct poles, arbitrary terminal count, crossings permitted | A finite graph bound decides unrestricted scalar synthesis | Section L.1 |
 | Three-connected witnesses, at least three terminals, bounded number of vertices per massless component | Computable size bound from disjoint paths in the disk | Appendix M |
 | Every admissible mass row couples to three terminals in an independent set of the high-frequency spring graph | An input test bounds all positive masses and yields a finite planar synthesis bound, for any number of poles | Appendix N |
+| Two terminals and a nonzero constant cross numerator over the full pole denominator | Exact planar synthesis attaining the minimum number of positive interior masses | Appendix O |
 | General circular planar input | No complete decision procedure or impossibility proof established | Section 11 |
 
 ## 1. Energy, positivity, and an observable total mass
@@ -822,7 +823,7 @@ The precise uses of the requested restrictions in the proofs above are:
 
 ## 11. What remains to be proved
 
-The one-pole circular planar subclass is decided by Appendix C, the two-terminal, two-pole subclass by Appendix D, and the additional arbitrary-pole two-terminal subclasses by Appendices G–H. Appendix J also decides rank-one total residue at arbitrary pole count. Appendices K and L give planar exclusion certificates, Appendix M bounds witnesses subject to additional graph hypotheses, and Appendix N decides a class specified entirely by the input, with arbitrarily many visible poles. The general boundary-response decision still includes inputs with three or more terminals and at least two poles, and two-terminal inputs with at least three poles outside the decided classes. The remaining request is to establish either:
+The one-pole circular planar subclass is decided by Appendix C, the two-terminal, two-pole subclass by Appendix D, and the additional arbitrary-pole two-terminal subclasses by Appendices G–H. Appendix J also decides rank-one total residue at arbitrary pole count. Appendices K and L give planar exclusion certificates, Appendix M bounds witnesses subject to additional graph hypotheses, and Appendix N decides a class specified entirely by the input, with arbitrarily many visible poles. Appendix O decides two-terminal inputs with a nonzero constant cross numerator and attains the spectral lower bound on mass count. The general boundary-response decision still includes inputs with three or more terminals and at least two poles, and two-terminal inputs with at least three poles outside the decided classes. The remaining request is to establish either:
 
 - a computable bound on the number of vertices needed whenever the input is realizable, or another terminating complete existence test with algebraic synthesis; or
 - a reduction from an undecidable problem proving that no algorithm with the requested specification exists.
@@ -4151,3 +4152,39 @@ For every integer \(m\ge1\), take \(n=3m\) terminals partitioned into consecutiv
 Here \(A=I_n\), \(K=3I_m+L_{\rm path}\), and \(B\) has the \(m\) different standard basis columns, each repeated three times. In particular \(B\) has full row rank. Every eigenvalue of \(K\) is visible, and the path tridiagonal has simple eigenvalues: the first coordinate of an eigenvector determines every other coordinate by its recurrence, and a zero first coordinate forces the eigenvector to vanish. Thus the rational response has exactly \(m\) poles.
 
 One may take \((\Lambda,C)=(K,B)\) in (E.8). Every \(y\in P\) has \(y^{\mathsf T}B\ge0\). It has at least one positive entry since \(B\) spans the state space and \(h^{\mathsf T}y=1\). Its positive entry is repeated on a whole triple. The entire terminal set is independent in \(G_A\), so (N.1) holds. The example with \(m=3\) has nine terminals and the three rates \(3,4,6\).
+
+## Appendix O. Exact two-terminal synthesis for a constant cross numerator
+
+Let the input have two terminals and $s\ge1$ distinct finite poles. Perform the spectral checks of Section 2. In particular the rates $\lambda_j$ are positive, the coefficients $R_j$ are nonzero positive semidefinite matrices, and
+\[
+ W(z)=A+zD-F(z),\qquad
+ F(z)=\sum_j\frac{R_j}{z+\lambda_j},\qquad
+ q(z)=\prod_j(z+\lambda_j).
+\]
+Suppose $q(z) F_{12}(z)=c$ is a **nonzero constant**. This is the largest possible order of vanishing at infinity for a nonzero cross entry with this denominator. It includes cross entries with alternating residue signs at arbitrarily many poles.
+
+**Theorem.** In this class the necessary spectral checks, $c>0$, $D$ nonnegative diagonal, $A=A^{\mathsf T}$ with $A_{12}\le0$, and $W(0)\mathbf1=0$, $\operatorname{rank}W(0)=1$, are sufficient for circular planar synthesis. The minimum number of positive interior masses is exactly $\sum_j\operatorname{rank}R_j$.
+
+**Necessity.** Sections 1 and 2 give the matrix tests. The nonnegative resolvent of the interior spring matrix implies $F_{12}(z)\ge0$ for $z>0$; the denominator is strictly positive there. For the mass bound, each $R_j=B^{\mathsf T}P_jB$ has rank at most the dimension of its eigenspace in the positive-mass matrix (6). Those eigenspaces are mutually orthogonal. This lower bound applies even with extra zero-mass sites.
+
+**Construction.** Put $a_j=(R_j)_{11}$, $b_j=(R_j)_{22}$, and $h_j=(R_j)_{12}=c/q'(-\lambda_j)$. Each $h_j$ is nonzero, so $a_j>0$ and $b_j\ge h_j^2/a_j$. Let $a=\sum_j a_j$. Construct the $s$-by-$s$ Jacobi matrix $K$ of Section H.3, with eigenvalues $\lambda_j$, negative adjacent entries $-k_i$, and spectral weights $a_j/a$ at its first coordinate. Empty products below are one. The endpoint cofactor gives
+\[
+ e_1^{\mathsf T}(zI+K)^{-1}e_s
+ =\frac{\prod_{i=1}^{s-1}k_i}{q(z)}.
+\]
+Indeed, deleting the last row and first column leaves a triangular minor with diagonal $-k_1,\ldots,-k_{s-1}$, and the cofactor sign cancels their signs. This holds for $s=1$ as well. Use the two coupling columns
+\[
+ B_1=\sqrt a\,e_1,\qquad
+ B_2=\frac{c}{\sqrt a\prod_i k_i}\,e_s.
+\]
+Both are nonnegative. The first diagonal entry of the proper response equals $F_{11}$ by its spectral weights, and the cross entry equals $F_{12}$ by the cofactor formula. At each pole the eigenspace is one-dimensional. Its coefficient matrix therefore has first diagonal entry $a_j$, cross entry $h_j$, and second diagonal entry $h_j^2/a_j$.
+
+Set $v=K^{-1}(B_1+B_2)>0$, using connectedness of the Jacobi path and inverse positivity. Give path site $i$ mass $v_i^2$, its adjacent spring $i,i+1$ stiffness $v_i k_i v_{i+1}$, and its spring to terminal $t$ stiffness $v_i(B_t)_i$ whenever positive. The identity $Kv=B_1+B_2$ makes its interior stiffness matrix $\operatorname{diag}(v)K\operatorname{diag}(v)$. For every $j$ with $\delta_j=b_j-h_j^2/a_j>0$, attach at terminal 2 a leaf of mass $\delta_j/\lambda_j^2$ by a spring of stiffness $\delta_j/\lambda_j$. The leaf adds the missing proper coefficient $\delta_j e_2 e_2^{\mathsf T}$. Join the terminals by a spring of stiffness $-A_{12}$ if positive, and give them the masses $D$. These choices set the off-diagonal of the polynomial part. The absence of ground springs forces its constant row sums to equal $F(0)\mathbf1=A\mathbf1$, fixing its diagonal as well.
+
+The result is a path between the terminals, an optional direct terminal spring, and leaves at terminal 2. It embeds in the disk with both terminals on its boundary. It has $s$ path masses plus one leaf for each rank-two $R_j$. This attains the lower bound. All operations use real algebraic numbers for rational input.
+
+**Three-pole check.** Take $K$ tridiagonal with diagonal $(2,2,2)$ and adjacent entries $-1$, and use $B_1=e_1$, $B_2=2e_3$. With $x=z+2$, its determinant is $q=x^3-2x$, and its proper response is
+\[
+ F(z)=\frac{1}{q}\begin{pmatrix}x^2-1&2\\2&4(x^2-1)\end{pmatrix}.
+\]
+Here $v=(5/4,3/2,7/4)^{\mathsf T}$. The three masses are $25/16,9/4,49/16$, and the four spring stiffnesses along the terminal-to-terminal path are $5/4,15/8,21/8,7/2$. The terminal masses vanish and $A=\operatorname{diag}(5/4,7/2)$. The cross residues, ordered by increasing rate, are $1/2,-1,1/2$. The fastest cross residue is positive, and the two faster matrices do not both annihilate uniform translation. This input falls outside Sections 8.6 and 8.7.
