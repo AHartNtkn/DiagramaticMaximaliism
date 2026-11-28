@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive junctions and boxes from the source mathematics.** Q32 asks when joining ports and fusing junctions can absorb precisely the source equations. Success generates the geometry and inverse translations. An impossibility theorem would identify a limit even with decidable equality. [Q32-request-01](open/Q32-request-01.md)
-2. **Generate proofs across different diagram languages.** Q37 seeks a finite kit of valid bridge pieces when the two sides advance at different rates and each permits its own internal exchanges. A positive construction produces usable axioms; a negative result delineates the limits of this proof language. [Q37-request-01](open/Q37-request-01.md)
-3. **Determine when copying and erasure can be native.** Q34 would synthesize the diagonals, deletions and independent operations for an exact term calculus with sharing, or establish the limits of that discovery. [Q34-request-01](open/Q34-request-01.md)
+1. **Derive junction geometry together with its scalar laws.** A two-value relational model already gives exact junction diagrams while forgetting every detached vertex. Q38 asks which conventions the source supports and constructs the geometry and translations on success. Undecidability would limit this discovery even with decidable source equality. [Q38-request-01](open/Q38-request-01.md)
+2. **Generate proofs across different diagram languages.** Q37 seeks finite bridge pieces for a specified asynchronous judgment with native exchanges inside each language. A construction gives usable proof rules; an undecidability result would establish a limit on automatically choosing such rules. [Q37-request-01](open/Q37-request-01.md)
+3. **Derive junctions with equality given by graph isomorphism.** Q32 now has a finite search for forward interpretations. Recovering the elementary junctions in the source remains the obstacle. A solution would decide when graph comparison alone carries every equation, including exact detached-vertex counts. [Q32-request-02](open/Q32-request-02.md)
 
 ## Current frontier
 
@@ -20,17 +20,17 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q32-request-01](open/Q32-request-01.md) | Generate or rule out a hypergraph language with free junctions realizing exactly the source equations. |
-| [Q37-request-01](open/Q37-request-01.md) | Generate composable bridge axioms from an asynchronous judgment modulo each language’s native exchanges. |
-| [Q34-request-01](open/Q34-request-01.md) | Recognize free cartesian term structure with variable copying and deletion from an ordinary process presentation. |
 | [Q38-request-01](open/Q38-request-01.md) | Discover both the graphical primitives and which pure detached scalars their source identifies. |
-| [Q33-request-01](open/Q33-request-01.md) | Discover cups, caps and process boxes for a compact closed drawing language with genuine scalar loops. |
+| [Q37-request-01](open/Q37-request-01.md) | Generate composable bridge axioms from an asynchronous judgment modulo each language’s native exchanges. |
+| [Q32-request-02](open/Q32-request-02.md) | Generate or rule out a hypergraph language with free junctions realizing exactly the source equations. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A general obstruction for asynchronous inputs need not settle this restricted input. |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
-| [Q36-request-01](open/Q36-request-01.md) | Decide whether a partly specified cross-view judgment has any finite independent regular label scheme. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q33 derives free compact wiring](addressed/Q33.md) and [Q34 derives free cartesian term diagrams](addressed/Q34.md). Both give terminating recognition and inverse translations. The [finite-model construction](addressed/Q34.md#starting-from-finite-operation-tables) works directly from operation tables.
+- [Q36 proves unrestricted independent-label existence recursively enumerable complete](addressed/Q36.md). Compatible-pair annotations can be found on every feasible input.
 
 - [Follow-up review, priority changes and mathematical dispositions](coverage.md#follow-up-on-geometry-and-cross-language-proofs). [Shared structural lemma and scalar test](addressed/structural-wires.md) · [Mixed proofs and boundary identification](addressed/bridge-operations.md)
 

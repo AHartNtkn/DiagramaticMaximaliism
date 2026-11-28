@@ -16,6 +16,12 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle 37aa1b2
+
+- [Q33-request-01](../../archive/Q33-request-01.md) · [response](bundle-37aa1b2/Q33R.md) · [proof](bundle-37aa1b2/Q33-resolution.md) · [closed, review and disposition](../../addressed/Q33.md)
+- [Q34-request-01](../../archive/Q34-request-01.md) · [response](bundle-37aa1b2/Q34R.md) · [proof](bundle-37aa1b2/Q34-resolution.md) · [closed, review and disposition](../../addressed/Q34.md)
+- [Q36-request-01](../../archive/Q36-request-01.md) · [response](bundle-37aa1b2/Q36R.md) · [proof](bundle-37aa1b2/Q36-resolution.md) · [verifier](bundle-37aa1b2/Q36-verification.py) · [closed, review and disposition](../../addressed/Q36.md)
+
 ## Bundle c743c91
 
 [Q30R2.md](bundle-c743c91/Q30R2.md) and [Q30-existence-resolution.md](bundle-c743c91/Q30-existence-resolution.md) answer [Q30-request-02](../../archive/Q30-request-02.md). [Finite marking existence is undecidable](../../addressed/Q30.md#round-02--existence-at-any-finite-cost).

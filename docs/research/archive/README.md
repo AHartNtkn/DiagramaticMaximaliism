@@ -15,6 +15,10 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
+| [Q32-request-01](Q32-request-01.md) | [Finite forward search transferred from Q33](../addressed/structural-wires.md#finite-forward-search-for-strict-junctions) | Superseded after manager review. [Q32-request-02](../open/Q32-request-02.md) retains the full decision and supplies the finite forward search. |
+| [Q33-request-01](Q33-request-01.md) | [Response](../responses/incorporated/bundle-37aa1b2/Q33R.md) and [proof](../responses/incorporated/bundle-37aa1b2/Q33-resolution.md) | [Closed](../addressed/Q33.md). Compact recognition and synthesis. No successor. |
+| [Q34-request-01](Q34-request-01.md) | [Response](../responses/incorporated/bundle-37aa1b2/Q34R.md) and [proof](../responses/incorporated/bundle-37aa1b2/Q34-resolution.md) | [Closed](../addressed/Q34.md). Cartesian recognition and synthesis. No successor. |
+| [Q36-request-01](Q36-request-01.md) | [Response](../responses/incorporated/bundle-37aa1b2/Q36R.md) and [proof](../responses/incorporated/bundle-37aa1b2/Q36-resolution.md) | [Closed](../addressed/Q36.md). Unrestricted label existence RE-complete. No successor. |
 | [Q31-request-01](Q31-request-01.md) | [Proof and both solvers](../responses/incorporated/bundle-1095954/Q31-analysis.md) | [Closed](../addressed/Q31.md). Existence and minimum both undecidable in the requested medium. No successor. |
 | [Q29-request-01](Q29-request-01.md) | [Response](../responses/incorporated/bundle-4fa949a/Q29R.md) and [proof](../responses/incorporated/bundle-4fa949a/Q29-resolution.md) | [Closed with decision and synthesis](../addressed/Q29.md). No successor. |
 | [Q30-request-01](Q30-request-01.md) | [Response](../responses/incorporated/bundle-4fa949a/Q30R.md) and [proof](../responses/incorporated/bundle-4fa949a/Q30-resolution.md) | [Exact minimization settled negatively](../addressed/Q30.md). [Request 02](Q30-request-02.md) addressed finite feasibility at any cost. |

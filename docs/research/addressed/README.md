@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q33 · Exact compact diagrams](Q33.md) · [Q34 · Free cartesian terms](Q34.md) · [Q36 · Limits of independent regular labels](Q36.md)
+
 - [What a bridge must preserve under gluing, and how to generate reversible bridges](bridge-operations.md)
 - [Structural junction and bend maps, and an exact test for additional scalar laws](structural-wires.md)
 - [Proof-size comparison](macro-boxes.md#comparing-shortest-derivations-across-complete-calculi) · [Repaint tradeoffs](reversible-edge-edits.md#exact-repaint-tradeoffs-for-a-menu-of-complementary-panes) · [Constructive online lifting](dragging.md#constructing-online-lifts-for-finite-fibres-and-graph-controls) · [Geometric duality](Q19.md#deriving-geometric-duality-from-finite-incidence-data)
