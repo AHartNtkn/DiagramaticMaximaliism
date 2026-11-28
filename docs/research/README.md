@@ -4,6 +4,8 @@ The project asks when mathematical structure, proof identity and transformation 
 
 For a particular theory or lesson, start with the [domain problem catalogue](../domain-problems/README.md). Its worked briefs use the results below to make concrete interface decisions.
 
+The [research plan](plan.md) gives the next manager actions, their review checkpoints and the conditions for resolving each deferral.
+
 ## Highest priorities
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.

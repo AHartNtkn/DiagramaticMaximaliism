@@ -56,6 +56,8 @@ Q16 settles the synchronized word-edit decision for arbitrary path length and fi
 
 ## Deferral decisions
 
+The [research plan](plan.md) turns these reasons into worked briefs with owners, checkpoints and completion criteria. Its [wire-tracing result](addressed/Q09.md#which-wire-traces-survive-a-vertex-merge) settles a reader and merge convention shared by Q09, Q10 and Q11.
+
 Two obligations can now go directly to researchers. Q07 is one of the nine records under `deferred/`. Q02's broader scope was recorded in the coverage review after the earlier decision on a promised input class. The table includes both and distinguishes results obtained during this audit from requests still needing an answer.
 
 | Line | Decision after testing the earlier reason for deferral |
