@@ -6,6 +6,8 @@ For full naming the answer is
 \]
 where \(D_p(n)\) is the base-\(p\) digit sum. For a partial assignment the same number is a universal upper bound. A test below gives lower bounds even when the assignment determines no individual label. For example, choosing an unordered pair of ten points takes exactly **nine** modes. For single-point selection, (6) improves the primary lower bound at 20, 30, 35 and 210 points. Choosing a *single* point takes exactly **six** modes at ten points and **eight** at fourteen. In both degrees the decision below terminates for every subgroup. For arbitrary input, a terminating algorithm below narrows the answer to two consecutive integers. Deciding between them in every case remains open in this response.
 
+The [companion response](Q23-results-and-remaining-gap.md) contains the earlier analysis and its five- and six-point verification programs. The later ten- and fourteen-point decisions are proved below.
+
 ## The upper bound from the Sylow orbits
 
 Write \(G=S_n\), \(X=G/H\), and \(J_k(X)=X^{*k}\) with numbered join factors. Giving \(k\) assignment rules is equivalent to giving a \(G\)-map \(F_n\to J_k(X)\). From sections, take a partition of unity subordinate to their domains. In the opposite direction the positive-weight locus of the \(i\)-th factor descends to an open set, and its locally constant coset \(aH\) sends an ordered lift \(z\) to \([a^{-1}z]_H\). This is independent of the lift and the representative. Use the finite free equivariant configuration model \(K_n\) of dimension \(n-1\), and its equivariant retraction. Its cells can be enumerated from the barred permutations in Theorem 3.13 of [Blagojević and Ziegler](https://arxiv.org/pdf/1202.5504). The join correspondence also appears in Propositions 1.2–1.3 of [De Concini, Procesi and Salvetti](https://ems.press/content/serial-article-files/43019).
@@ -909,6 +911,93 @@ For a **five**-mode budget and \(n\ge10\), the only candidates outside the trivi
  (2,3,4,5,6,10,12,15,20,30,60),\qquad (4,5,6),\qquad (6,10),\qquad () .
 \]
 For \(r=1\) every surviving degree at least ten other than twelve is a multiple of five, excluded by (13)–(14) at five. For \(r=3,n=10\) a product of two 5-cycles fixes no three-subset, so the ten-point theorem excludes five. At twelve the 7-cycle and 11-cycle argument again leaves just the two stated groups. The transitive bounds are at least six throughout \(n\ge10\). The exact status of five modes for the two candidates is still unresolved.
+
+## Exchanging two pairs of modes in the twelve-point construction
+
+The twelve-point upper bound uses a four-point orbit of a Sylow 2-subgroup. One possible compression would use a four-mode rule on that orbit together with a continuous homotopy that interchanges the first two modes with the last two. This extra compatibility is impossible, even on the four-point orbit itself.
+
+Precisely, let \(Y=J_4([4])\) and let \(\tau\) permute its join factors by \((1\,3)(2\,4)\), preserving the labels. For every \(S_4\)-map \(f:F_4\to Y\), the maps \(f\) and \(\tau f\) are in distinct equivariant homotopy classes. The same holds with a Sylow 2-subgroup of \(S_4\) in place of \(S_4\).
+
+**Proof.** Such a homotopy is equivalent to a section over \(B_4\times S^1\) with fiber \(Y\), braid monodromy permuting labels and circle monodromy \(\tau\). Cut the circle at one point to recover the homotopy. Work over \(\mathbb F_2\). Write \(D\) for the two-term complex \(\mathbb F_2[4]\xrightarrow{\epsilon}\mathbb F_2\) in degrees one and zero. The augmented chain complex of the join, shifted up one degree, is \(D^{\otimes4}\). It is exact except in degree four, where its cycles are \(I^{\otimes4}\) with \(I=\ker\epsilon\). A section would give an augmentation-preserving equivariant chain map from the universal-cover cellular chains into the augmented join chains, by cellular approximation on the free source. The obstruction to this chain map is the fourth connecting class of 1 in \(H^4(B_4\times S^1;I^{\otimes4})\). Indeed one lifts 1 successively through the four differentials, taking each coboundary before the next lift. Changing the lifts alters the final cocycle by a coboundary, by exactness in the lower degrees.
+
+Use the Salvetti cochains from (17) times the one-cell circle. The top cocycle has 81 coordinates. The last differential has 324 columns, three blocks from the Salvetti faces and one from \(1+\tau\). The following verifier gives a separating functional on these columns and pairs it with the cocycle. It works in the basis \(u_i=e_i+e_3\) for \(0\le i<3\). To obtain the lifts, split \(D\) into the contractible summand \(e_3\mapsto1\) and the degree-one summand \(I\). Contract the first slot in the former summand, leaving words entirely in \(I\) as top cycles. This is the operator `fill` in the verifier. The incidence sums in `terms` are precisely the minimal parabolic representatives from (17), with all signs equal to one in this field.
+
+```python
+from functools import lru_cache
+from itertools import combinations, permutations, product
+
+# Words use 0 for the empty slot, 1 for e_3, and 2+i for e_i+e_3.
+def unit(i):
+    return {2+i} if i<3 else set()
+
+@lru_cache(None)
+def action(w, word):
+    columns = []
+    for i in word:
+        if i == 0:
+            columns.append({0})
+        elif i == 1:
+            columns.append({1} | unit(w[3]))
+        else:
+            columns.append(unit(w[i-2]) ^ unit(w[3]))
+    return set(product(*columns))
+
+def swap(word):
+    return word[2:]+word[:2]
+
+@lru_cache(None)
+def terms(J):
+    result = []
+    for j in J:
+        L = tuple(t for t in J if t!=j)
+        for w in permutations(range(4)):
+            if any(set(w[:i+1]) != set(range(i+1)) for i in range(3) if i not in J):
+                continue
+            if all(w[i]<w[i+1] for i in L):
+                result.append((L,w))
+    return result
+
+def fill(chain):
+    result = set()
+    for t in chain:
+        for i,slot in enumerate(t):
+            if slot<2:
+                if slot==0:
+                    result ^= {t[:i]+(1,)+t[i+1:]}
+                break
+    return result
+
+h = {}
+for degree in range(5):
+    for circle in range(min(degree,1)+1):
+        for J in combinations(range(3),degree-circle):
+            chain = {(0,0,0,0)} if degree==0 else set()
+            for L,w in terms(J):
+                for t in h[L,circle]:
+                    chain ^= action(w,t)
+            if circle:
+                chain ^= h[J,0] ^ {swap(t) for t in h[J,0]}
+            if degree<4:
+                h[J,circle] = fill(chain)
+            else:
+                obstruction = chain
+
+top = list(product(range(2,5),repeat=4))
+support = {top[j] for j in (11,17,19,25,32,48,61,65,69,73)}
+assert obstruction <= set(top) and len(obstruction & support)%2==1
+full = (0,1,2)
+for t in top:
+    assert len(({t} ^ {swap(t)}) & support)%2==0
+    for L in combinations(full,2):
+        column = set()
+        for face,w in terms(full):
+            if face==L:
+                column ^= action(w,t)
+        assert len(column & support)%2==0
+print("Verified 324 coboundary columns and the nonzero obstruction pairing.")
+```
+
+The pairing with the obstruction is one, and every coboundary pairs to zero. Pullback along \((F_4/P)\times S^1\to B_4\times S^1\), for a Sylow 2-subgroup \(P\), preserves this nonzero class because transfer multiplies it by the odd index three. This proves both assertions. The test excludes this particular interchange of modes. The established twelve-point bounds for selecting one point remain five through seven.
 
 ## Boundary of the results
 
