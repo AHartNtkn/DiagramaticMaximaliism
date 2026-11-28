@@ -1,6 +1,6 @@
-# Q25-request-02 · Two simple modes with a diagonal high-frequency constant
+# Q25-request-02 · Disk closure with a diagonal high-frequency constant
 
-This supplement proves a finite two-mass decision for two independent rank-one residues on any number of terminals. The unrestricted multirate decision is open in this analysis. [Current request](../../open/Q25-request-02.md) · [Sections 1–21](../incorporated/bundle-4b6fe12/Q25-analysis.md) · [Sections 22–26](../incorporated/Q25-analysis.md)
+Section 27 proves a finite two-mass decision for two independent rank-one residues on any number of terminals. Section 28 gives a static circular-minor decision at arbitrary pole count for terminal groups whose inverse transfer has constant off-diagonals. The unrestricted multirate decision is open in this analysis. [Current request](../../open/Q25-request-02.md) · [Sections 1–21](../incorporated/bundle-4b6fe12/Q25-analysis.md) · [Sections 22–26](../incorporated/Q25-analysis.md)
 
 ## 27. Two simple modes with diagonal high-frequency constant
 
@@ -92,4 +92,92 @@ def check_two_center_reduction():
 
 
 check_two_center_reduction()
+```
+
+## 28. Arbitrary rates with independent scalar loads behind terminal groups
+
+Here is a finite decision for a different class in request 02. It allows arbitrarily many interacting modes, a dense proper graph and several nonconsecutive terminal groups. On this class the inequalities at high frequency already force the joint geometry needed for synthesis.
+
+Assume diagonal $A=W(\infty)$ in the normalized problem. Let $S=\sum_\ell R_\ell$. Suppose its positive diagonal indices partition into groups on which $S$ is strictly positive of rank one, with all entries between groups zero. No index can be inactive in a connected normalized input with diagonal $A$, since every residue would have zero row there and static force balance would give a zero row of $W(0)$. Let $B$ have one positive factor row per group, supported precisely on that group, so $S=B^{\mathsf T}B$. Write
+\[
+         A-W(z)=B^{\mathsf T}H(z)B,\qquad
+         H(z)=I/z-K_0/z^2+O(z^{-3}).                                   \tag{47}
+\]
+The function $H$ on the $k$ groups exists and is unique. Each residue is supported in $\operatorname{im} S$ as a linear map, and $B$ has full row rank. Require as a further **input hypothesis** that every off-diagonal entry of $H(z)^{-1}$ is constant in $z$. These hypotheses are effective algebraic tests.
+
+**Decision.** Draw a star for each group with one spoke to each of its terminals and centers in the disk interior. Apply the following finite tests.
+
+1. The groups form a noncrossing partition. In particular the disjoint stars can be drawn as stated.
+2. Put $K_s=H(0)^{-1}$. Require $(K_s)_{ij}\le0$ for distinct groups and put $h=K_s^{-1}B\mathbf1$. A pair of centers that do not bound a common complementary region of the stars must have $(K_s)_{ij}=0$.
+3. For each complementary region, on its incident centers in their boundary order form the zero-row-sum Laplacian with off-diagonals $h_i(K_s)_{ij}h_j$. Require it to be a circular planar static response. One center contributes the zero form.
+
+Circular minors suffice in step 3. These tests accept exactly the disk limits under the input hypotheses, and every accepted target has an exact disk. The inverse condition holds automatically if $\sum_\ell\operatorname{rank}R_\ell=k$. It can also hold when the difference between this sum and $k$ is arbitrarily large.
+
+**The group pencil.** Take the minimal symmetric realization with diagonal positive operator $\Lambda$ and terminal rows stacked as $C$, so $C^{\mathsf T}C=B^{\mathsf T}B$. Write $C=UB$ where $U^{\mathsf T}U=I_k$. Then $H=U^{\mathsf T}(\Lambda+zI)^{-1}U$ and $K_0=U^{\mathsf T}\Lambda U$. Complete $U$ to an orthogonal matrix and write the stiffness in these coordinates as $\left(\begin{smallmatrix}K_0&J^{\mathsf T}\\J&D\end{smallmatrix}\right)$. Hence
+\[
+  H(z)^{-1}=zI+K_0-J^{\mathsf T}(D+zI)^{-1}J,\qquad
+  H(z)^{-1}-K_s=zI+\sum_{\eta}\frac{zT_\eta}{\eta(\eta+z)}.             \tag{48}
+\]
+Here $D\succ0$ if nonempty and $T_\eta=J^{\mathsf T}P_\eta(D)J\succeq0$. Under the input hypothesis each $T_\eta$ is diagonal by uniqueness of partial fractions, and $K_s$ and $K_0$ have the same off-diagonals. With no orthogonal complement the sum is empty. Also $K_s\succ0$, so if its off-diagonals are nonpositive its inverse is nonnegative with positive diagonal and $h>0$.
+
+**Why the regions are forced.** For any target in closure, the signed static circular minors of $W(z)$ on disjoint row and column sets have the required signs at every positive $z$, by §§3 and 14. Write $b_p=B_{ip}$ for terminal $p$ of group $i$. The mutual conductance between two different terminals of the same group has leading term $b_p b_q/z$. Between different groups $i,j$ it has leading expansion $-b_p b_q(K_0)_{ij}/z^2+O(z^{-3})$. This gives the sign in step 2. Interleaved pairs from two different groups would have an alternating product of order $z^{-2}$, bounded above by a nonalternating product of order $O(z^{-4})$ by the order-two circular minor. This proves step 1.
+
+For a noncrossing partition draw disjoint stars, for instance inside disjoint neighborhoods of the group hulls, keeping the rim contacts fixed. The incidence graph between stars and complementary regions is a tree. To see this, insert one star at a time in the one region containing its interior. A star with $m$ spokes splits that region into $m$ regions, also for $m=1$. Each previously incident center stays incident to exactly one of the new regions because the new star has endpoints only on previously unused rim terminals. At a prior center the sector of the old region is connected, as it is at a new center in each new region. Thus a region vertex of the incidence tree is replaced by a star-shaped tree, reattaching its old neighbors once each. This also shows that two stars can share at most one complementary region.
+
+If centers $i,j$ have no common region, an intervening third star on their incidence-tree path has two spokes whose terminal endpoints separate a terminal from $i$ and a terminal from $j$ in cyclic order. Indeed the two components of the path at that star lie in distinct sectors of its spokes. Let $p,q$ be these terminals of $i,j$ and $u,v$ the two terminals of the intervening star. If $(K_0)_{ij}<0$, the alternating product for $pq,uv$ has strictly positive leading term of order $z^{-3}$. Each nonalternating product has order $O(z^{-4})$, again impossible. This proves the forced zeros in step 2.
+
+For any region choose one representative terminal for each incident center in the region's center order. Such representatives exist because one can draw disjoint arcs from a small inner circle of the region to its incident centers in their facial order and continue them along one spoke each to the rim. These disjoint arcs preserve cyclic order, allowing reversal of all labels. For disjoint row and column sets of the selected groups, multiply the corresponding minor of $W(z)$ of order $m$ by $z^{2m}$ and take the limit. The result is the same minor of $K_0$ times the positive representative-port factors. Thus every circular minor in step 3 has the required sign, also after the further positive scaling by $h_i$ on each row and column. This establishes necessity without any bound on the approaching disks.
+
+**Constructing the disk.** Realize each region Laplacian by a static disk in that region, with its incident centers as its only marked boundary vertices. This is possible by the circular planar response theorem, including zero conductances and disconnected static blocks. The sectors at each center let the drawings meet only there. The centers' total static Laplacian after summation is
+\[
+  L_{\rm in}=\operatorname{diag}(h)K_s\operatorname{diag}(h)
+                   -\operatorname{diag}\bigl((h_i(B\mathbf1)_i)_i\bigr).
+\]
+Indeed every nonzero mutual occurs in exactly one region and $K_s h=B\mathbf1$. Use physical terminal spokes of stiffness $h_i b_p$ and center masses $h_i^2$. At each center $i$ attach one private leaf for each positive diagonal entry $(T_\eta)_{ii}$, giving the load $h_i^2 z(T_\eta)_{ii}/[\eta(\eta+z)]$. A spring of stiffness $h_i^2(T_\eta)_{ii}/\eta$ and mass equal to that stiffness divided by $\eta$ does this. The leaves fit in sectors at their centers. After their elimination and static reduction of the region disks, the center block is exactly $\operatorname{diag}(h)H(z)^{-1}\operatorname{diag}(h)$ by (48). The spoke stiffnesses at the terminals yield $A$, since it is diagonal and $A\mathbf1=B^{\mathsf T}H(0)B\mathbf1=B^{\mathsf T}h$. The Schur complement is therefore (47). Every retained interior component meets a terminal, and the normalized static rank makes the full network connected. This gives exact synthesis and the required arbitrary-precision witnesses on this class.
+
+**Separating examples.** Put four terminals in order and take groups $d=\{1,3\}$, $b=\{2\}$ and $c=\{4\}$, with every terminal spoke of unit stiffness and each center of unit mass. Place unit internal springs $db,dc$ and attach any number of private leaves of different positive rates to $b$. This is a disk, with centers $b,c$ on opposite sides of the $d$ star. Every interior eigenvector that vanishes at the three centers must vanish at the leaves: distinct rates allow at most one nonzero leaf value and balance at $b$ excludes it. Thus the observable dimension grows by one per leaf while the leading rank stays three. Adding a positive spring $bc$ in the algebraic model violates step 2, so the resulting rational input is outside disk closure when the weights are rational. The contradiction uses the order-$z^{-3}$ term and holds for all choices of the private loads.
+
+There is an obstruction to iterating (48) as an unrestricted disk test. Take three terminals, a two-site path between 1 and 2 and a second two-site path between 2 and 3. Each path has unit terminal leads, unit internal spring and unit masses on both interior sites. This exact disk has diagonal $S=\operatorname{diag}(1,2,1)$, hence three singleton groups. In (47) it has $H_{13}=0$ and $H_{12},H_{23}>0$ at every positive argument. The cofactor formula gives $(H^{-1})_{13}=H_{12}H_{23}/\det H>0$ even though this entry tends to zero at infinity. This inverse cannot be the clamped terminal pencil of a passive inner network with one center per group, since its off-diagonal is positive. Failure of the inverse condition is therefore inconclusive. The proof above works because all of the residual frequency dependence in (48) can be supplied at individual centers.
+
+### Symbolic check of separating group sectors and the inverse condition
+
+```python
+import sympy as sp
+
+
+def check_group_sectors():
+    z = sp.symbols("z", positive=True)
+    B = sp.Matrix([[1,0,1,0],[0,1,0,0],[0,0,0,1]])
+    A = sp.eye(4)
+    for cross in (0,1):
+        graph = sp.zeros(8)
+        def spring(i, j, weight):
+            d = sp.eye(8)[:,i]-sp.eye(8)[:,j]
+            return weight*d*d.T
+        for i,j,k in ((0,4,1),(2,4,1),(1,5,1),(3,6,1),
+                      (4,5,1),(4,6,1),(5,7,2),(5,6,cross)):
+            graph += spring(i,j,k)
+        pencil = graph+sp.diag(0,0,0,0,z,z,z,z)
+        response = A-pencil[:4,4:]*pencil[4:,4:].inv()*pencil[4:,:4]
+        representative = [0,1,3]
+        H = (A-response).extract(representative, representative)
+        Hinv = H.inv().applyfunc(sp.cancel)
+        Kstatic = sp.Matrix([[4,-1,-1],[-1,2+cross,-cross],[-1,-cross,2+cross]])
+        assert (Hinv-Kstatic-sp.diag(z,z+2*z/(z+2),z)).applyfunc(sp.cancel) == sp.zeros(3)
+        assert (response-A+B.T*H*B).applyfunc(sp.cancel) == sp.zeros(4)
+        minor = response[0,1]*response[2,3]-response[0,2]*response[1,3]
+        assert sp.limit(z**3*minor,z,sp.oo) == -cross
+        assert response.subs(z,0).rank() == 3
+
+    # Two independent length-three paths sharing only the middle terminal.
+    leads = sp.Matrix([[1,0,0],[0,1,0],[0,1,0],[0,0,1]])
+    pair = sp.Matrix([[2,-1],[-1,2]])
+    F = leads.T*(sp.diag(pair,pair)+z*sp.eye(4)).inv()*leads
+    D = sp.diag(1,1/sp.sqrt(2),1)
+    H = D*F*D
+    far = sp.factor(H.inv()[0,2])
+    assert H[0,2] == 0 and far.is_positive and sp.limit(far,z,sp.oo) == 0
+
+
+check_group_sectors()
 ```
