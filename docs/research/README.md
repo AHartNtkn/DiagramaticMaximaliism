@@ -7,8 +7,8 @@ The project asks when mathematical structure, proof identity and transformation 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
 1. **Which classical proofs can a compositional geometry distinguish?** Thinness would force every parallel pair to agree in every model satisfying these cut and identity equations. A complete separating invariant would instead specify the proof information such a model could retain. [Q05-request-04](open/Q05-request-04.md)
-2. **Can the binder diagram itself decide dependent conversion?** A terminating local normalization strategy would let a researcher manipulate one typed diagram and compare its result directly. An obstruction would identify which capabilities the certificate-based presentation needs to retain. [Q06-request-04](open/Q06-request-04.md)
-3. **Can continuous local interaction realize branching diagram rewrites?** The string construction settles chains. A graph realization would also cover diagrams whose edited region has several connections to its surroundings. An obstruction would delimit the uses of local dragging even when the discrete calculus is complete. [Q12-request-04](open/Q12-request-04.md)
+2. **When can local equations identify every edit history with the same endpoints?** The continuous realization theorem takes the path equations as input. An algorithm finding a finite complete list, or recognizing its absence, would let a designer decide whether a finite interaction library can enforce endpoint equality for a given convergent rewrite system with its rules fixed. Undecidability would rule out that general design procedure. [Q14-request-01](open/Q14-request-01.md)
+3. **Does the proposed graph normalizer implement dependent conversion locally?** Checking the copying and binding operations would turn a strategy on annotated terms into a conversion test carried out on one diagram. A failed simulation would identify an operation that needs a different implementation. [Q06-request-05](open/Q06-request-05.md)
 
 ## Current frontier
 
@@ -17,11 +17,13 @@ These requests can proceed independently. Literature-wide novelty is unverified.
 | Request | Current mathematical obligation |
 | --- | --- |
 | [Q05-request-04](open/Q05-request-04.md) | Which classical proof distinctions survive the universal cut quotient? |
-| [Q06-request-04](open/Q06-request-04.md) | Decide dependent βη equality by direct normalization of a scoped graph. |
-| [Q12-request-04](open/Q12-request-04.md) | Realize all finite branching port-graph presentations in the stated class, or prove an obstruction. |
+| [Q14-request-01](open/Q14-request-01.md) | Decide existence of a finite basis for equality of parallel forward paths in a terminating, confluent port-graph calculus, and construct one on positive inputs. |
+| [Q06-request-05](open/Q06-request-05.md) | Validate the bounded local implementation of the native copying normalizer at arbitrary binder depth. |
 
 ## Recent decisions
 
+- [Branching rooted port-graph presentations admit an exact local PL realization](addressed/Q12.md)
+- [Dependent conversion has a native copying strategy. Its local implementation remains to be verified.](addressed/Q06.md)
 - [Uniform decision on the molecular intersection-check class](addressed/Q02.md)
 - [Finite proof-checking port graphs present dependent products at all finite depths](addressed/Q06.md)
 - [Coherent reversible editing is equivalent to an invariant partition into admissible sections](addressed/Q13.md)

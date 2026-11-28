@@ -45,3 +45,8 @@ Each submission below has been reviewed and its disposition recorded. The five i
 ## Bundle 0771a40
 
 [Q02 uniform decision, executable and compressed certificate, and Q06 port-graph construction](bundle-0771a40/README.md)
+
+## Bundle 75f854c
+
+- [Q06-request-04](../../archive/Q06-request-04.md) · [response](bundle-75f854c/Q06R4.md) · [decision and outstanding proof obligation](../../addressed/Q06.md)
+- [Q12-request-04](../../archive/Q12-request-04.md) · [response](bundle-75f854c/Q12R4.md) · [full proof](bundle-75f854c/Q12-port-graph-realization.md) · [decision](../../addressed/Q12.md)

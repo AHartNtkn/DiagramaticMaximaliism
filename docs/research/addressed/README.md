@@ -2,6 +2,9 @@
 
 ## Newly reviewed rounds
 
+- [Continuous local motion presents finite branching port-graph rewrite categories](Q12.md)
+- [Native dependent normalization has a copying strategy and local η test. Bounded implementation remains under review.](Q06.md)
+
 - [Power-cycle views have no finite first-order basis](Q10.md)
 - [The single-object quotient is trivial](Q05.md)
 - [Variable-only dependent substitution has an incidence model](Q06.md)

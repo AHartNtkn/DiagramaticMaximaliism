@@ -24,10 +24,12 @@ The archived files preserve the historical wording, including their original hea
 | [Q10-request-01](Q10-request-01.md) | [Response](../responses/incorporated/Q10R.md) · [full proof](../responses/incorporated/Q10-resolution.md) | [Addressed negatively](../addressed/Q10.md). Family-level endpoint reached. |
 | [Q12-request-01](Q12-request-01.md) | [Q12R.md](../responses/incorporated/bundle-4720319/Q12R.md) · [Q12-resolution.md](../responses/incorporated/bundle-4720319/Q12-resolution.md) | [Decision](../addressed/Q12.md). [Successor Q12-request-02](../archive/Q12-request-02.md). |
 | [Q08-request-04](Q08-request-04.md) | [Response](../responses/incorporated/bundle-571246c/Q08R.md) | [Decision](../addressed/Q08.md). Full endpoint reached. |
-| [Q12-request-03](Q12-request-03.md) | [Response](../responses/incorporated/bundle-691083d/Q12R3.md) · [full proof](../responses/incorporated/bundle-691083d/Q12-general-local-realization.md) | [String endpoint addressed](../addressed/Q12.md). [Graph realization request](../open/Q12-request-04.md). |
+| [Q12-request-03](Q12-request-03.md) | [Response](../responses/incorporated/bundle-691083d/Q12R3.md) · [full proof](../responses/incorporated/bundle-691083d/Q12-general-local-realization.md) | [String endpoint addressed](../addressed/Q12.md). [Graph realization request](Q12-request-04.md). |
 | [Q13-request-01](Q13-request-01.md) | [Response](../responses/incorporated/bundle-691083d/Q13.md) · [full proof](../responses/incorporated/bundle-691083d/Q13-resolution.md) | [Finite classification and complexity settled](../addressed/Q13.md). |
 | [Q02-request-05](Q02-request-05.md) | [Response, proof and certificates](../responses/incorporated/bundle-0771a40/README.md) | [Uniform endpoint addressed](../addressed/Q02.md). |
-| [Q06-request-03](Q06-request-03.md) | [Response](../responses/incorporated/bundle-0771a40/Q06R3.md) | [Finite presentation addressed](../addressed/Q06.md). [Direct normalization request](../open/Q06-request-04.md). |
+| [Q06-request-03](Q06-request-03.md) | [Response](../responses/incorporated/bundle-0771a40/Q06R3.md) | [Finite presentation addressed](../addressed/Q06.md). [Direct normalization request](Q06-request-04.md). |
+| [Q06-request-04](Q06-request-04.md) | [Native normalization strategy](../responses/incorporated/bundle-75f854c/Q06R4.md) | [Partial on deposited evidence](../addressed/Q06.md). [Local implementation obligation](../open/Q06-request-05.md). |
+| [Q12-request-04](Q12-request-04.md) | [Response](../responses/incorporated/bundle-75f854c/Q12R4.md) · [full proof](../responses/incorporated/bundle-75f854c/Q12-port-graph-realization.md) | [Full rooted port-graph endpoint addressed](../addressed/Q12.md). |
 
 ## Requests superseded when the endpoint was broadened
 
