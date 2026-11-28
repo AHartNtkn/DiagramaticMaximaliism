@@ -4,7 +4,7 @@ For full naming the answer is
 \[
  g(n,1)=U(n):=n+1-\min_{p\text{ prime}}D_p(n),
 \]
-where \(D_p(n)\) is the base-\(p\) digit sum. For a partial assignment the same number is a universal upper bound. A test below gives lower bounds even when the assignment determines no individual label. For example, choosing an unordered pair of ten points takes exactly **nine** modes. For single-point selection, (6) improves the primary lower bound at 30, 35 and 210 points. The argument does not determine whether choosing a *single* point of ten takes five or six. For arbitrary input, a terminating algorithm below narrows the answer to two consecutive integers. Deciding between them in every case remains open in this response.
+where \(D_p(n)\) is the base-\(p\) digit sum. For a partial assignment the same number is a universal upper bound. A test below gives lower bounds even when the assignment determines no individual label. For example, choosing an unordered pair of ten points takes exactly **nine** modes. For single-point selection, (6) improves the primary lower bound at 20, 30, 35 and 210 points. The argument does not determine whether choosing a *single* point of ten takes five or six. For arbitrary input, a terminating algorithm below narrows the answer to two consecutive integers. Deciding between them in every case remains open in this response.
 
 ## The upper bound from the Sylow orbits
 
@@ -120,59 +120,44 @@ For ten points this gives two tests on a prospective square-zero image in degree
 
 Let \(p\) be an odd prime dividing \(n\). For the one-point assignment,
 \[
-                 n\ge 4p+3 \quad\Longrightarrow\quad
+                 n\ge 4p \quad\Longrightarrow\quad
                  g(n,S_{n-1})\ge p+1.                         \tag{6}
 \]
-For example, the primary height in equation (28a) of the companion analysis gives five modes as a lower bound at \(n=30\), and seven at \(n=35\) and \(210\). Formula (6) gives six, eight and eight, respectively. The argument uses the products of translates of an ordinary cohomology class on the **ordered** configuration space.
+For example, the primary height in equation (28a) of the companion analysis gives five modes as a lower bound at \(n=20,30\), and seven at \(n=35\) and \(210\). Formula (6) gives six at 20 and 30 points and eight at 35 and 210 points. In particular, for every prime \(p\ge5\), the primary lower bound at \(n=4p\) is \(p\), while (6) gives \(p+1\). The argument uses products in ordinary cohomology on the **ordered** configuration space.
 
-### Classes with a bounded set of marked labels
+### Square-zero invariant subspaces on the ordered cover
 
-Use rational coefficients and put \(A_T=H^*(F_T;\mathbb Q)\) for configurations indexed by a finite set \(T\). Write \(\theta_T=\sum_{\{i,j\}\subset T}a_{ij}\). Suppose \(w\in A_{[n]}^d\), \(d\ge2\), is fixed by all permutations outside a marked set \(S\) of size \(b\), and
+Use rational coefficients and put \(A_T=H^*(F_T;\mathbb Q)\) for configurations indexed by a finite set \(T\). Write \(\theta_T=\sum_{\{i,j\}\subset T}a_{ij}\). If \(W\subseteq A_{[n]}^d\) is \(S_n\)-invariant, \(d\ge2\), and every product of two elements of \(W\) is zero, then
 \[
-                        w\,\sigma^*w=0\qquad(\sigma\in S_n).
+              n\ge4(d+1)\quad\Longrightarrow\quad
+              W\subseteq\theta_{[n]} A_{[n]}^{d-1}.            \tag{7}
 \]
-If \(n\ge 3(d+1)+b+3\), then \(w\in\theta_{[n]}A_{[n]}^{d-1}\).
 
-**Proof.** Restrict configurations to disjoint disks, one disk per moving set, with all other points fixed outside. The induced ring map keeps each within-disk edge generator in its factor and sends every other edge generator to zero. This follows by taking small round disks and evaluating the direction of each difference.
+**Proof.** First restrict configurations to disjoint round disks, one per moving set, with all other points fixed outside. The induced ring map keeps each within-disk edge generator in its factor and sends every other edge generator to zero, by its winding-number description.
 
-First take any \(T\) of size \(m\ge2\) satisfying \(n\ge 2m+|S\setminus T|+2\). Choose \(m+2\) unmarked labels outside \(T\), divided into a copy \(T'\) of \(T\) and a pair \(R\). Restrict first to the two disks for \(T\) and \(T'\cup R\). The second factor is invariant under its full symmetric group. Its invariant cohomology is the cohomology of the unordered configuration space by rational transfer. It is spanned by \(1\) and \(\theta_{T'\cup R}\) in degrees zero and one. This uses the rational braid group calculation of Arnol'd. [Church, Ellenberg and Farb, §4.1](https://arxiv.org/pdf/1309.6038)
+Fix \(w\in W\) and a set \(T\) of size \(2\le m\le n/2\). Choose a disjoint copy \(T'\) of \(T\). Average \(w\) over \(S_{T'}\) and denote the result by \(v\). Invariance of \(W\) gives \(v\in W\), and the restriction with only \(T\) moving is the same class \(a\) for both \(v\) and \(w\). Restrict \(v\) now to the two moving disks. The second factor is invariant under its full symmetric group. Its invariant cohomology is the cohomology of the unordered configuration space by rational transfer, spanned by \(1\) and \(\theta_{T'}\) in degrees zero and one. [Church, Ellenberg and Farb, §4.1, following Proposition 4.1](https://arxiv.org/pdf/1309.6038)
 
-Splitting the second disk into the \(T'\) and \(R\) disks now gives the following two restrictions, of \(w\) and its translate exchanging \(T,T'\) and fixing \(R\),
+Identify the two disk label sets. The restrictions of \(v\) and of its translate exchanging the two sets are respectively \(a_1+\theta_2 b_1\) and \(a_2+\theta_1 b_2\), where subscripts indicate the disk and the \(b_i\) are copies of a class of degree \(d-1\). This follows on edge generators. Both classes come from \(W\). Their product in bidegree \((d,d)\) is
 \[
-                  a_1+(\theta_2+t)b_1,\qquad
-                  a_2+(\theta_1+t)b_2 .
+                 a_1a_2-(\theta_1 b_1)(\theta_2 b_2)=0.
 \]
-Here \(t=\theta_R\), the subscripts denote the two copies, \(a\in A_T^d\) is the restriction with only \(T\) moving, and \(b_1,b_2\) are copies of the same class in \(A_T^{d-1}\). The formula for the translate follows on edge generators, so no choice of identifications between disk embeddings enters the calculation.
+The minus sign comes from moving the odd edge generators past one another and the \(b_i\) into factor order. Künneth gives \(a\otimes a=(\theta_T b)\otimes(\theta_T b)\). Over the rationals this implies \(a=\pm\theta_T b\), including the case of a zero tensor. Hence \(\theta_T a=0\).
 
-Their product vanishes. In tridegree \((d,d-1,1)\), moving \(t\) to the left gives precisely \((-1)^d t(a_1-\theta_1 b_1)b_2\). If \(b_2\ne0\), the Künneth isomorphism forces \(a_1=\theta_1 b_1\). If \(b_2=0\), the whole product is \(a_1a_2\), which forces \(a=0\). In both cases \(\theta_T a=0\).
+Apply this to \(\theta_{[n]}w\) of degree \(d+1\). A forest basis monomial in that degree uses at most \(2(d+1)\) labels. Restriction to its support retains it and every basis monomial supported there, and kills all other basis monomials. The retained monomials are independent in the inherited forest basis. Thus a nonzero coefficient would be detected on some \(T\) of size at most \(2(d+1)\). The hypothesis on \(n\) allows the two-disk test on every such support, and it gives \((\theta_{[n]}w)|_T=\theta_T a=0\). Consequently \(\theta_{[n]}w=0\). The degree-minus-one derivation \(\partial(a_{ij})=1\) descends by the Arnol'd three-term relation. Applying it yields \(\binom n2 w=\theta_{[n]}\partial w\), as claimed. \(\square\)
 
-It remains to show that these restrictions detect \(\theta_{[n]}w\). Its degree is \(e=d+1\). Decompose by the connected-component partition of an edge monomial, as in the transgression argument. The summand for a partition is the tensor product over its nonsingleton blocks \(B\) of \(A_B^{|B|-1}\). Indeed multiplication of the forest bases on those blocks gives precisely the forest basis of the summand. In particular, a nonzero partition component with \(c\) nonsingleton blocks has support \(T\) of size \(m=e+c\), with \(c\le e\), and survives restriction to \(T\).
-
-The class \(\theta_{[n]}w\) is invariant under permutations outside \(S\). For a block disjoint from \(S\), its component is therefore invariant under \(S_B\). The invariant calculation above forces \(|B|=2\) for such a nonsingleton block. There can be at most one of them. Exchanging two wholly unmarked pairs would fix the partition and act by minus one on its summand, since it exchanges two degree-one edge classes. Consequently \(|S\cap T|\ge c-1\) in every possible nonzero summand, and
-\[
-        2m+|S\setminus T|+2
-          \le 2e+c+b+3 \le 3e+b+3\le n .
-\]
-The disk calculation thus kills the restriction of \(\theta_{[n]}w\) to the support of every possible nonzero component. This proves \(\theta_{[n]}w=0\). The degree-minus-one derivation \(\partial(a_{ij})=1\) descends to the Arnol'd algebra by its three-term relation. Applying it to this equality gives \(\binom n2 w=\theta_{[n]}\partial w\), proving the claimed divisibility. \(\square\)
-
-For a \(G\)-map \(f:F_n\to J_k(X)\), put \(d=k-1\ge2\). The top cohomology of the join is the tensor product of \(k\) copies of \(\widetilde H^0(X)\), naturally for maps of the numbered factors. It is generated by tensors of point indicator classes modulo constants. If the pointwise stabilizer of a set of \(s\) indices is contained in \(H\), each coset in \(X\) is fixed by the pointwise stabilizer of a conjugate set of \(s\) indices. Each generating tensor thus uses at most \(ks\) marked indices. Its pullback and every translate have zero product because \(H^{2d}(J_k(X))=0\). The lemma proves
-\[
- n\ge 3k+ks+3\quad\Longrightarrow\quad
-     f^* H^{k-1}(J_k(X);\mathbb Q)\subseteq
-        \theta_{[n]} A_{[n]}^{k-2}.                            \tag{7}
-\]
+For any \(G\)-map \(f:F_n\to J_k(X)\) with \(k\ge3\), the rational image in degree \(d=k-1\) is an invariant \(W\) with zero products, since the join has dimension \(d\). Thus (7) applies to every assignment fiber when \(n\ge4k\).
 
 ### Replication that kills total winding
 
 Write \(n=rp\) with \(r\ge2\). There is a \(C_p\)-map \(h:F_p\to F_{rp}\) for which \(h^*\theta_{[rp]}=0\) **integrally**. Index the centers cyclically. In the construction of \(v_i\) above, use exponent \(-r^2\) on each shifted representative direction. In the unit disk for center \(i\) use two offsets \(\pm v_i/8\) and \(r-2\) distinct fixed real offsets in \((1/2,1)\). Multiply the offsets by \(\min_{i\ne j}|z_i-z_j|/4\) and add \(z_i\). The disks are disjoint, and cyclic shift carries the offset pattern to the next center's pattern. The \(r^2\) differences above each pair of centers give \(r^2a_{ij}\) by shrinking offsets. Within a disk only the difference of the two rotating offsets contributes winding. The others have constant direction or deform to one by shrinking the rotating offset alone. The sum of the rotating-pair contributions is \(-r^2\theta_{[p]}\) by the cyclic edge-orbit construction. This proves the equality.
 
-If \(k=p\) and \(X=[n]\), take \(s=1\) in (7). A hypothetical map \(f\) would then give \(h^*f^*=0\) in rational degree \(p-1\). Projecting each cluster label to its center, the resulting map \(F_p\to J_p([p])\) must induce a nonzero map in this degree by the cyclic transgression and integral freeness above. This contradiction proves (6). Composition with the map of fibers gives the same lower bound for every assignment that determines an individual point.
+If \(k=p\) and \(X=[n]\), apply (7) with \(d=p-1\). A hypothetical map \(f\) would then give \(h^*f^*=0\) in rational degree \(p-1\). Projecting each cluster label to its center, the resulting map \(F_p\to J_p([p])\) must induce a nonzero map in this degree by the cyclic transgression and integral freeness above. This contradiction proves (6). Composition with the map of fibers gives the same lower bound for every assignment that determines an individual point.
 
-More generally, suppose \(p\mid n\), \(n\ge(3+s)p+3\), and \(H\) contains no permutation of cycle type \(p^{n/p}\), where \(s\) is any support bound as in (7). The cyclic group used by \(h\) acts freely on \(G/H\). Indeed, a fixed coset is equivalent to a conjugate of its generator in \(H\), and every proper subgroup of \(C_p\) is trivial. Choosing one representative in each free orbit gives a \(C_p\)-map \(G/H\to[p]\). Replacing the cluster projection by this map in the same transgression argument gives \(g(n,H)\ge p+1\). For an unordered \(l\)-subset one may use \(s=\min(l,n-l)\), and the cycle condition holds exactly when \(p\nmid l\).
+More generally, suppose \(p\mid n\), \(n\ge4p\), and \(H\) contains no permutation of cycle type \(p^{n/p}\). The cyclic group used by \(h\) acts freely on \(G/H\). Indeed, a fixed coset is equivalent to a conjugate of its generator in \(H\), and every proper subgroup of \(C_p\) is trivial. Choosing one representative in each free orbit gives a \(C_p\)-map \(G/H\to[p]\). Replacing the cluster projection by this map in the same transgression argument gives \(g(n,H)\ge p+1\). For an unordered \(l\)-subset the cycle condition holds exactly when \(p\nmid l\).
 
 ### Two linear tests at the ten-point threshold
 
-A two-disk restriction retains a necessary condition even when the spare pair in the proof of (7) is unavailable. Take \(n=2p\), \(d=p-1\), and fix a partition into two sets \(T,T'\) of size \(p\), with an identification between them. Suppose \(f:F_{2p}\to J_p(X)\) exists. For each class \(u\in H^d(J_p(X);\mathbb Q)^{S_{T'}}\), write the two-disk restriction of \(f^*u\) as
+The two-disk restriction also gives a necessary condition below the support bound in (7). Take \(n=2p\), \(d=p-1\), and fix a partition into two sets \(T,T'\) of size \(p\), with an identification between them. Suppose \(f:F_{2p}\to J_p(X)\) exists. For each class \(u\in H^d(J_p(X);\mathbb Q)^{S_{T'}}\), write the two-disk restriction of \(f^*u\) as
 \[
                             a_1+\theta_2 b_1 .
 \]
