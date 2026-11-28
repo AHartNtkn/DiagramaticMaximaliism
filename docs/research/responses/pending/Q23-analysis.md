@@ -4,7 +4,7 @@ For full naming the answer is
 \[
  g(n,1)=U(n):=n+1-\min_{p\text{ prime}}D_p(n),
 \]
-where \(D_p(n)\) is the base-\(p\) digit sum. For a partial assignment the same number is a universal upper bound. A test below gives lower bounds even when the assignment determines no individual label. For example, choosing an unordered pair of ten points takes exactly **nine** modes. For single-point selection, (6) improves the primary lower bound at 20, 30, 35 and 210 points. The argument does not determine whether choosing a *single* point of ten takes five or six. For arbitrary input, a terminating algorithm below narrows the answer to two consecutive integers. Deciding between them in every case remains open in this response.
+where \(D_p(n)\) is the base-\(p\) digit sum. For a partial assignment the same number is a universal upper bound. A test below gives lower bounds even when the assignment determines no individual label. For example, choosing an unordered pair of ten points takes exactly **nine** modes. For single-point selection, (6) improves the primary lower bound at 20, 30, 35 and 210 points. Choosing a *single* point of ten takes exactly **six** modes, and the ten-point decision below terminates for every subgroup. For arbitrary input, a terminating algorithm below narrows the answer to two consecutive integers. Deciding between them in every case remains open in this response.
 
 ## The upper bound from the Sylow orbits
 
@@ -114,7 +114,7 @@ For the first space, put the duplicate labels at \(z_i\pm\epsilon(z)(z_{i+1}-z_i
 
 For the second space, partition the unordered pairs of source labels into orbits of cyclic shift, each of length \(p\). Choose an oriented representative edge in each orbit, and shift it around the orbit keeping its orientation. For label \(i\in\mathbb Z/p\), let \(v_i(z)\in S^1\) be the product, over the representatives shifted by \(i\), of the inverse fourth powers of the unit complex directions of those edges. These directions transform by cyclic relabeling. Put the duplicates at \(z_i\pm\delta(z)v_i(z)\), where \(\delta=\min_{i\ne j}|z_i-z_j|/4\). Each difference between duplicates with distinct centers is homotopic through nonzero differences to the difference of the centers, by shrinking the offsets simultaneously. The four differences over each center pair therefore contribute \(4a_{ij}\) to \(h^*\theta\). The one within-center difference over \(i\) has direction \(v_i\) up to constant sign. As \(i\) varies, the shifted representatives use each edge exactly once, so these terms contribute \(-4\sum a_{ij}\). Thus \(h^*\theta=0\) integrally. This proves (5).
 
-For ten points this gives two tests on a prospective square-zero image in degree four. A subspace with a nonzero component in each of the two directions remains possible on the evidence of these tests.
+For ten points (5) gives two tests on a prospective square-zero image in degree four. The calculation below excludes the remaining possibility of a subspace with components in both directions.
 
 ## A lower bound beyond the primary cup powers
 
@@ -170,7 +170,7 @@ for every such \(u\) and every ordered partition into two sets of size \(p\).
 Indeed the block-exchanging translate restricts to \(a_2+\theta_1 b_2\). The \((d,d)\)-component of the zero product is
 \(a_1a_2-(\theta_1 b_1)(\theta_2 b_2)\), by graded commutativity. Thus \(a\otimes a=(\theta_T b)\otimes(\theta_T b)\). Over the rationals this forces \(a=\pm\theta_T b\), including when either vector is zero. For a fixed partition the input space of \(u\)'s is the union of the kernels of the two linear maps \(u\mapsto a\mp\theta_T b\). A vector space cannot be a union of two proper linear subspaces, so one sign works for the whole input space. Equivariance transports this sign to every ordered partition.
 
-For \(p=5\), (8) gives two computable linear systems on the matrix of a prospective integral primary pullback. Construct the domain as the fifth tensor power of functions on the fiber modulo constants, impose \(S_{10}\)-equivariance, and take the fixed subspace for the last five labels by linear algebra. Set the crossing edge generators to zero in the Arnol'd basis. The coefficient of any one edge of the second disk recovers \(b_1\) with the sign specified by putting that edge on the left. Equations (8) then involve only rational matrix coefficients, so clearing denominators gives integer equations. Every five-mode solution must pass at least one system and the mod-five transgression test. Determining whether such a primary map extends through the remaining integral obstructions is still necessary for a positive answer.
+For \(p=5\), (8) gives two computable linear systems on the matrix of a prospective integral primary pullback. Construct the domain as the fifth tensor power of functions on the fiber modulo constants, impose \(S_{10}\)-equivariance, and take the fixed subspace for the last five labels by linear algebra. Set the crossing edge generators to zero in the Arnol'd basis. The coefficient of any one edge of the second disk recovers \(b_1\) with the sign specified by putting that edge on the left. Equations (8) then involve only rational matrix coefficients, so clearing denominators gives integer equations. Every five-mode solution must pass at least one system and the mod-five transgression test. The ten-point theorem below excludes the five-mode map by a further restriction.
 
 There is an integral form of (8) that uses every input \(u\). Let \(a(u)\) be its pure first-disk restriction. For each edge \(e\) of the second disk, let \(b_e(u)\) be its coefficient in bidegree \((d-1,1)\), putting the edge on the left. Average \(u\) over permutations of the second disk over the rationals. This keeps \(a(u)\) and replaces each \(b_e(u)\) by their common mean. Hence (8) is equivalent to
 \[
@@ -187,6 +187,245 @@ in the Cartan–Leray spectral sequence of the single moving disk \(F_p\) with i
 
 To verify (10), first keep all \(r\) disks moving independently. In the spectral sequence of \(F_p^r\) for the diagonal cyclic group, the ordinary cohomology in degrees \(1,\ldots,p-2\) is free over the cyclic group algebra. Each Künneth summand has a free factor by the partition argument above, and tensoring a free module with any module over the field, with diagonal action, gives a free module. Thus \(z\) survives to page \(p\), as for the single disk. The pulled-back class transgresses to \(z\) by naturality. Its mixed Künneth summands in degree \(p-1\) again have a free factor. Their invariant parts consist of norms, which are permanent cycles because the transfer to the quotient restricts to the norm. The pure Künneth components are equal up to their disk identifications. Indeed the fold is invariant under disk permutations, \(f\) is equivariant, and relabeling the restriction map permutes the cohomology factors by its formula on the edge generators. Each pure component is therefore the pullback of \(a(u)\) by one coordinate projection. Such projections are cyclically equivariant. The incoming differentials from intermediate rows into any positive-column base entry used here vanish by freeness, and all outgoing differentials from bidegree \((0,p-1)\) before page \(p\) land in positive columns of intermediate rows. Summing the \(r\) pure transgressions proves (10). At ten points the required value on a single disk is \(3z\) over \(\mathbb F_5\).
 
+## The exact ten-point decision
+
+Selecting one of ten points has genus **six**. More generally, for any finite \(S_{10}\)-set \(X\), if a product of two disjoint 5-cycles acts freely on \(X\), there is no \(S_{10}\)-map \(F_{10}\to J_5(X)\). This gives an exact algorithm for **every** \(H\le S_{10}\).
+
+### Oppositely oriented disks
+
+Make a configuration of ten from one ordered configuration of five by placing an orientation-preserving copy in one disk and an orientation-reversing copy in a disjoint disk. For example, use translates of \(z/(1+|z|)\) and \(\bar z/(1+|z|)\). Call this diagonal \(S_5\)-map \(h\). On first-disk edges \(h^*a_{ij}=a_{ij}\), on second-disk edges the pullback is \(-a_{ij}\), and on crossing edges it is zero. In particular \(h^*\theta_{[10]}=0\).
+
+Write \(M_{0,m}\) for configurations of \(m\) labeled points on the Riemann sphere modulo Möbius transformations, and let \(C^j\subset A_{[10]}^j\) be the rational cohomology pulled back from \(M_{0,10}\). Then
+\[
+                        h^*C^4=0 .                              \tag{11}
+\]
+Indeed, \(H^*(M_{0,m};\mathbb Q)\) is generated by degree-one logarithmic winding classes of cross ratios. To see the generation, normalize three labels to \(0,1,\infty\) and add the other labels successively. Each fiber is a punctured plane, and the windings of the new point about its punctures restrict to a basis of its first cohomology. Leray–Hirsch gives the assertion inductively. In the original coordinates the normalized differences are products and ratios of differences with balanced exponents at every label, as follows from the formula for a fractional linear transformation. Equivalently their logarithmic classes are sums of cross-ratio winding classes.
+
+For any such class \(\eta=\sum c_{ij}a_{ij}\), the incident coefficients sum to zero at each label. Summing over each disk separately gives the same sum of *internal* coefficients in the two disks, because the crossing coefficients occur once in each sum. Thus \(\partial h^*\eta=0\), with \(\partial a_{ij}=1\). Geometrically this means the class on \(F_5\) comes from \(M_{0,6}\), obtained by marking infinity and quotienting out complex affine transformations. Indeed \(F_5\) splits as that space times the affine group by normalizing two labels. Contraction along rotation is the derivation \(\partial\), as can be checked on edge generators. The kernel consists of classes from the normalized factor. The successive punctured-plane fibrations give \(H^4(M_{0,6};\mathbb Q)=0\), since there are only three moving labels after normalization. This proves (11).
+
+### The degree-four cup calculation
+
+Every \(S_{10}\)-invariant subspace \(W\subset A_{[10]}^4\) whose pairwise products vanish satisfies
+\[
+                         W\subseteq\theta_{[10]} A_{[10]}^3+C^4. \tag{12}
+\]
+Here is a proof with a finite rank certificate. Put \(B^*=\ker\partial\) in \(A_{[10]}^*\). This is the cohomology from \(M_{0,11}\) with the eleventh label at infinity. Since \(\partial\theta_{[10]}=45\), the map \(P=1-\theta_{[10]}\partial/45\) is a multiplicative equivariant projection onto \(B^*\) with kernel \(\theta_{[10]} A_{[10]}^*\). This follows by the derivation rule and \(\theta_{[10]}^2=0\). It suffices to show \(P(W)\subseteq C^4\).
+
+For a partition \(\lambda\vdash10\), let \(e_\lambda\) be the row symmetrizer times the column antisymmetrizer of the row-filled tableau. Its normalized form is a primitive idempotent. It picks one line from each copy of the Specht representation of shape \(\lambda\) and kills the other types. Set \(E=e_\lambda B^4\), \(L=e_\lambda C^4\), with respective dimensions \(m,l\). The inclusion \(C^*\hookrightarrow B^*\) and the dimensions can be checked before the cup calculation. Forget the eleventh label on \(M_{0,11}\). The fiber is a sphere with ten punctures. Cross-ratio windings involving the forgotten label give all differences of puncture windings on that fiber, spanning its degree one cohomology. Thus Leray–Hirsch gives injectivity and the associated graded has rows \(C^*\) and \(C^*\) tensored with the nine-dimensional standard representation in fiber degree one. The filtration is equivariant, so for each cycle type \(\tau\) the traces satisfy
+\[
+ B_j=A_j-B_{j-1},\qquad C_j=B_j-(m_1(\tau)-1) C_{j-1},
+ \qquad B_{-1}=C_{-1}=0.
+\]
+The first equality uses the affine-group splitting with the invariant generator \(\theta_{[10]}\). For cycle counts \(m_i(\tau)\), the trace \(A_j\) is \((-1)^j\) times the coefficient of \(q^{10-j}\) in
+\[
+ \prod_i\prod_{a=0}^{m_i(\tau)-1}
+       \left(\sum_{e\mid i}\mu(e)q^{i/e}-ia\right).
+\]
+Indeed one counts ordered distinct Frobenius orbits of the indicated lengths, with a choice of cyclic start in each orbit. The polynomial is the count of squarefree monic polynomials of that factorization type times the size of its permutation centralizer. The equivariant trace formula identifies its coefficients with the stated characters. Apply Proposition 4.1 to the indicator of the cycle type, which on \(S_{10}\) is a character polynomial by interpolation in the cycle counts. The program takes inner products with the Specht characters by the Murnaghan–Nakayama rule. [Church, Ellenberg and Farb, Proposition 4.1](https://arxiv.org/pdf/1309.6038)
+
+For \(v\in e_\lambda P(W)\) every product of two translates of \(v\) vanishes. Test these products on the following explicit tori. Rank the ten labels from 0 to 9. Fix the first label at the origin and place each following label on a circle of strictly larger radius, with independent angles. An edge restricts to the angle generator of its higher-ranked label. Writing the nine generators as \(t_1,\ldots,t_9\), the restriction of \(\theta_{[10]}\) is \(\sum_{j=1}^9 j t_j\). Mod out by this element. In the resulting exterior algebra on eight generators, restriction of a representative monomial agrees with restriction of its \(P\)-projection. Different rankings of the labels evaluate translates on the same torus after identifying angles by rank. Wedge the two degree-four evaluations and take the coefficient in top degree. On \(E\) this is a quadratic form in the coordinates of \(v\).
+
+These forms define linear equations on \(\operatorname{Sym}^2 E\). Their common kernel contains \(\operatorname{Sym}^2 L\). Indeed \(C^4\) is invariant, and \(H^8(M_{0,10};\mathbb Q)=0\) by the seven punctured-plane fibrations above. The certificate checks, for **every** shape with \(m>0\), that the equations have rank at least
+\[
+                      \binom{m+1}{2}-\binom{l+1}{2}.
+\]
+It follows that the kernel equals \(\operatorname{Sym}^2 L\). Therefore \(v\otimes v\) projects to zero in \(\operatorname{Sym}^2(E/L)\), forcing \(v\in L\). This holds in each primitive idempotent. Over \(\mathbb Q\) the translates of its image generate the corresponding isotypic summand of any invariant subspace, whence \(P(W)\subseteq C^4\). This proves (12).
+
+### Lower bound, upper bound, and construction
+
+If \(f:F_{10}\to J_5(X)\) were equivariant, its degree-four rational pullback image would satisfy (12), since the join has dimension four. Equations (11) and \(h^*\theta_{[10]}=0\) give \(h^*f^*=0\) in degree four. Under the free cyclic action in the theorem there is an equivariant map \(X\to[5]\), obtained by labeling each orbit cyclically. Compose \(fh\) with its fivefold join. The result is a cyclically equivariant map \(F_5\to J_5([5])\) with zero rational pullback in degree four. The cyclic transgression proved above requires nonzero mod-five pullback, and the integral join and ordered-space cohomology are free. This contradiction proves the lower bound. In particular it applies to \(X=[10]\). Its six-mode upper bound follows by the stable Sylow argument with digit blocks of minimum sizes \(2,1,5,1\) for \(p=2,3,5,7\), respectively. The equivariant subdivision search at six therefore terminates and its positive-weight loci construct an optimal cover.
+
+For arbitrary \(H\le S_{10}\), first handle \(A_{10}\) and \(S_{10}\) by the parity and global rules. If \(7\nmid |H|\), use (1) on a seven-point block to get genus at least seven. Otherwise \(H\) contains a 7-cycle. If it also contains a product of two disjoint 5-cycles, each \(H\)-orbit has size divisible by five, and one orbit contains the seven moved points. Thus \(H\) is transitive. As in (2), the 7-cycle forces primitivity, and Jordan's theorem then gives \(A_{10}\le H\). For every remaining \(H\), the cyclic group generated by the product of two disjoint 5-cycles acts freely on \(S_{10}/H\), since fixing a coset would put a conjugate in \(H\). The new lower bound gives at least six. In both lower-bound cases every threshold still to test lies in the stable decision range \(9\le2k-3\). Test successively through \(U(10)=9\) and construct the first successful cover as above. This proves the all-subgroup ten-point claim.
+
+### Reproducing the rank certificate
+
+Run the following block with Python 3 and NumPy using 64-bit integers. It constructs the dimensions \(m,l\), finds \(m\) independent Young projections of four-edge monomials by evaluations on ranked tori, and certifies the required ranks modulo 101. Independence and rank lower bounds over the rationals follow from nonzero minors modulo 101. The finite seed limits only control the search for witnesses. A failed search raises an assertion and cannot certify a rank.
+
+The four edges are sorted with exterior signs. The formula in \(\mathrm{column}\) is their zero-based lexicographic index. The quotient matrix evaluates \(9t_9=-\sum_{j<9}j t_j\), multiplying the entire degree-four evaluation by 9. Repeated angle generators give zero. The complementary four-subset and its orientation compute the wedge pairing. The upper triangle of the symmetrized matrix represents the corresponding symmetric bilinear form in odd characteristic. All products preceding modular reduction fit in signed 64-bit integers. The only random choices choose edge monomials or label permutations, with fixed seeds. Every claimed lower bound is checked by elimination.
+
+```python
+from itertools import combinations, permutations, product
+from math import comb, factorial, prod
+from collections import Counter
+from functools import lru_cache
+from random import Random
+import numpy as np
+
+prime = 101
+edges = list(combinations(range(10), 2))
+left, right = np.array(edges).T
+edge_id = np.zeros((10, 10), dtype=np.uint8)
+for i, (u, v) in enumerate(edges):
+    edge_id[u,v] = edge_id[v,u] = i
+words = np.array(list(combinations(range(45), 4)))
+binoms = np.array([[comb(44-i, 4-j) for i in range(45)] for j in range(4)])
+def parity(seq):
+    return (-1)**sum(int(i > j) for i, j in combinations(seq, 2))
+def group(blocks):
+    rows = []
+    for images in product(*(permutations(block) for block in blocks)):
+        g = list(range(10))
+        for block, image in zip(blocks, images):
+            for i, j in zip(block, image):
+                g[i] = j
+        rows.append(g)
+    return np.array(rows,dtype=np.uint8)
+def young(shape):
+    rows = []
+    for j, size in enumerate(shape):
+        start = sum(shape[:j])
+        rows.append(range(start, start+size))
+    cols = [[r[j] for r in rows if j < len(r)] for j in range(shape[0])]
+    R, C = group(rows), group(cols)
+    G = R[:,C].reshape(-1,10)
+    return edge_id[G[:,left], G[:,right]], np.tile([parity(c) for c in C],len(R))
+def orient(a):
+    s = np.ones(len(a), dtype=int)
+    for i,j in combinations(range(4),2):
+        s[a[:,i] > a[:,j]] *= -1
+    return s, np.sort(a,axis=1)
+def column(op, signs, seed):
+    s, a = orient(op[:,seed])
+    index = len(words)-1-sum(binoms[j,a[:,j]] for j in range(4))
+    v = np.zeros(len(words),dtype=int)
+    np.add.at(v,index,signs*s)
+    nz = np.flatnonzero(v % prime)
+    return nz, v[nz] % prime
+
+def mask(t):
+    return sum(1 << j for j in t)
+masks = [mask(t) for t in combinations(range(8),4)]
+quot = np.zeros((512,70),dtype=int)
+for t in combinations(range(9),4):
+    if 8 not in t:
+        quot[mask(t),masks.index(mask(t))] = 9
+    else:
+        for j in range(8):
+            if j not in t:
+                v = t[:3]+(j,)
+                quot[mask(t),masks.index(mask(v))] = -(j+1)*parity(v)
+dual = [masks.index(255 ^ x) for x in masks]
+sgn = np.array([parity(tuple(j for j in range(8) if x >> j & 1) +
+                       tuple(j for j in range(8) if not x >> j & 1)) for x in masks])
+
+def insert(basis, v):
+    v = v.copy() % prime
+    for j, row in sorted(basis.items()):
+        v = (v-v[j]*row) % prime
+    nz = np.flatnonzero(v)
+    if len(nz):
+        j = int(nz[0])
+        basis[j] = v*pow(int(v[j]),-1,prime) % prime
+
+
+def evaluate(order, w, polys):
+    t = (np.maximum(order[left],order[right])-1)[w]
+    s, t = orient(t)
+    key = np.minimum((1 << t).sum(axis=1),511)
+    s[np.any(t[:,1:] == t[:,:-1],axis=1)] = 0
+    vectors = []
+    for ix,c in polys:
+        coeff = np.zeros(512,dtype=int)
+        np.add.at(coeff,key[ix],s[ix]*c)
+        vectors.append(coeff @ quot % prime)
+    return np.stack(vectors)
+
+def check(shape, m, l):
+    op, signs = young(shape)
+    rng = Random(715)
+    flags = [np.array(rng.sample(range(10),10)) for _ in range(7)]
+    basis, polys = {}, []
+    for trial in range(2500):
+        seed = tuple(sorted(rng.sample(range(45),4)))
+        nz,c = column(op,signs,seed)
+        if not len(nz):
+            continue
+        local = [(np.arange(len(nz)),c)]
+        v = np.concatenate([evaluate(g,words[nz],local)[0] for g in flags])
+        old = len(basis)
+        insert(basis,v)
+        if len(basis) > old:
+            polys.append((nz,c))
+        if len(basis) == m:
+            break
+    assert len(polys) == m
+    keep = np.unique(np.concatenate([ix for ix,c in polys]))
+    w = words[keep]
+    polys = [(np.searchsorted(keep,ix),c) for ix,c in polys]
+    rng = Random(23)
+    evaluated, quadratic = [], {}
+    target = (m*(m+1)-l*(l+1))//2
+    for trial in range(150):
+        v = evaluate(np.array(rng.sample(range(10),10)),w,polys)
+        for u in [*evaluated,v]:
+            form = (v[:,dual]*sgn[dual]) @ u.T
+            insert(quadratic,(form+form.T)[np.triu_indices(m)])
+        evaluated.append(v)
+        if len(quadratic) == target:
+            return target
+    raise AssertionError((shape,len(quadratic),target))
+
+def partitions(n, maximum=10):
+    if not n:
+        yield ()
+    for i in range(min(n,maximum),0,-1):
+        for rest in partitions(n-i,i):
+            yield (i,)+rest
+
+@lru_cache(None)
+def character(shape, cycles):
+    if not cycles:
+        return int(not shape)
+    beta = tuple(x+len(shape)-1-i for i,x in enumerate(shape))
+    total = 0
+    for i, start in enumerate(beta):
+        end = start-cycles[0]
+        if end < 0 or end in beta:
+            continue
+        new = sorted(beta[:i]+beta[i+1:]+(end,),reverse=True)
+        smaller = [x-len(new)+1+j for j,x in enumerate(new)]
+        total += (-1)**(new.index(end)-i)*character(
+            tuple(x for x in smaller if x),cycles[1:])
+    return total
+
+def divisors(n):
+    return [i for i in range(1,n+1) if not n%i]
+def mobius(n):
+    return 1 if n==1 else -sum(mobius(i) for i in divisors(n)[:-1])
+def traces(cycles):
+    counts = Counter(cycles)
+    polynomial = {0:1}
+    for i,m in counts.items():
+        terms = {i//e:mobius(e) for e in divisors(i)}
+        for j in range(m):
+            terms[0] = -i*j
+            nxt = Counter()
+            for a,x in polynomial.items():
+                for b,y in terms.items():
+                    nxt[a+b] += x*y
+            polynomial = nxt
+    size = factorial(10)//prod(i**m*factorial(m) for i,m in counts.items())
+    B = C = 0
+    for j in range(5):
+        B = (-1)**j*polynomial.get(10-j,0)-B
+        C = B-(counts[1]-1)*C
+    return size,B,C
+
+data = {t:traces(t) for t in partitions(10)}
+ranks = []
+for shape in partitions(10):
+    mult = [sum(size*character(shape,t)*v[j] for t,(size,*v) in data.items())
+            for j in range(2)]
+    assert all(x % factorial(10) == 0 for x in mult)
+    m,l = (x//factorial(10) for x in mult)
+    assert 0 <= l <= m
+    if m:
+        ranks.append(check(shape,m,l))
+print(len(ranks),sum(ranks))
+```
+
+The program returns the pair (27, 729), the number of shapes checked and the sum of the certified quadratic ranks.
+
 ## Boundary of the results
 
-For the point stabilizer \(S_9\le S_{10}\), repeating each point of a five-point configuration in two disjoint copies of the plane gives the lower bound five. A choice from the ten points projects to a choice from the original five. The upper bound six follows from the stable Sylow argument: for \(p=2,3,5,7\) the digit blocks of 10 have a block of size \(2,1,5,1\), respectively. Selecting from that block gives each Sylow group a map into the sixfold join, and \(9\le 2(6-2)+1\) permits transfer and destabilization. The fivefold join is only 3-connected, and \(9>2\cdot3+1\). On every Sylow restriction five modes already suffice, so the transferred ordinary primary obstruction vanishes even at this threshold. These facts neither construct five modes nor rule them out. The existing pending analysis treats the six-point single-selection case and the low-dimensional obstruction calculations separately. An all-input criterion still requires deciding the unstable thresholds of partial assignments such as this one.
+For ten points the upper and lower bounds for selecting one point match at six, and the threshold algorithm handles every subgroup. For general \(n,H\), (3) gives adjacent candidate values and the stable decision theorem handles the stated families. There are still unstable thresholds beyond the calculations here. For example, for one point of fourteen the seven-point replication gives a lower bound of seven, and the stable Sylow construction gives eight. The ten-point certificate proves an \(S_{10}\)-representation statement and does not decide that \(S_{14}\) case.
