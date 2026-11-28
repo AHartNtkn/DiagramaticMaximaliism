@@ -1,0 +1,4153 @@
+# Q18 — verified partial results; the general decision problem remains unresolved
+
+## Status
+
+This document does **not** give the terminating, sound and complete synthesis procedure requested in `Q18-request-01.md`, and it does **not** prove that such a procedure is impossible. In particular, no computable bound on the size of a realizing circular planar graph has been established here for general input. The central request remains unresolved. This analysis responds to [Q18-request-01](../../open/Q18-request-01.md).
+
+The results below establish algebraic witnesses and a positive-instance recognition procedure, solve the affine case and the circular planar one-pole case for every terminal count, and give an explicit six-vertex synthesis criterion for every two-terminal response with two distinct finite poles. They also prove several obstructions to proposed general solutions and identify exactly why the two cited synthesis theories do not settle the stated problem. Appendices J and N give two input tests that decide further circular planar cases with any number of poles. Failure to find an applicable theorem is not a proof that the problem is known to be open or undecidable.
+
+All new claims below are accompanied by proofs. Appendices B, D, F, H, I, J and K include complete runnable SymPy programs. They verify the stated exact identities, two-terminal constructions, and rational exclusion certificates; none is a general synthesis algorithm.
+
+| Input class | Result proved here | Location |
+|---|---|---|
+| Affine response, arbitrary terminal count | Terminating decision and synthesis by static circular planar synthesis | Section 8.1 |
+| One distinct finite pole, arbitrary terminal count | Terminating decision and synthesis; at most $1+n^2[n(n-1)+1]$ vertices | Section 8.4 and Appendix C |
+| Two terminals and two distinct finite poles | Explicit necessary and sufficient inequalities; at most six vertices and eight springs | Section 8.5 and Appendix D |
+| Two terminals, any pole count, all faster cross coefficients nonpositive | Explicit necessary and sufficient inequalities; at most $3s+1$ vertices for $s$ poles | Section 8.6 and Appendix G |
+| Two terminals, all faster coefficients proportional to the two-terminal Laplacian | Sharp construction with $s+\operatorname{rank}R_1-1$ positive interior masses | Section 8.7 and Appendix H |
+| Arbitrary pole count without planarity | Exact compact finite-support formulation, with no support-size bound | Appendix E |
+| Rank-one total residue, any terminal count and pole count | Terminating planar synthesis by a one-pole reduction and explicit mass and spring attachments | Appendix J |
+| Common realization at finitely many sample arguments | Matching the target at any $2s+3$ positive arguments forces equality everywhere, even for a trial network of unknown order | Section J.3 |
+| Circular minors, any pole count | Complete monotonicity is necessary; a four-terminal scalar network violates it despite planar realizability at each argument | Appendix K |
+| Two distinct poles, arbitrary terminal count, crossings permitted | A finite graph bound decides unrestricted scalar synthesis | Section L.1 |
+| Three-connected witnesses, at least three terminals, bounded number of vertices per massless component | Computable size bound from disjoint paths in the disk | Appendix M |
+| Every admissible mass row couples to three terminals in an independent set of the high-frequency spring graph | An input test bounds all positive masses and yields a finite planar synthesis bound, for any number of poles | Appendix N |
+| General circular planar input | No complete decision procedure or impossibility proof established | Section 11 |
+
+## 1. Energy, positivity, and an observable total mass
+
+Let $T$ be the terminal set, $I$ the interior vertex set, and $L$ the weighted spring Laplacian. For any terminal displacement $x\in\mathbb R^n$,
+
+\[
+x^{\mathsf T}W(z)x
+=\min_{u_T=x}\left[
+\sum_{\{v,w\}\in E}k_{vw}(u_v-u_w)^2
++z\sum_v m_vu_v^2\right].
+\tag{1}
+\]
+
+The Hessian in the interior variables is $2(L_{II}+zM_I)$. The matrix $L_{II}$ is positive definite: extend an interior vector by zero at all terminals; zero spring energy forces equal values along every edge, and connectedness then forces every value to be zero. Thus the minimum is unique for all $z\ge0$, including $z=0$.
+
+It follows that every realizable response is regular at zero and satisfies
+
+\[
+W(0)=W(0)^{\mathsf T},\qquad
+W(0)\mathbf1=0,\qquad
+\operatorname{rank}W(0)=n-1.
+\tag{2}
+\]
+
+If at least one mass is positive, $W(z)\succ0$ for every $z>0$. Indeed, zero energy in (1) forces all displacements to be equal, and a positive mass then forces that common value to be zero.
+
+Write the minimizing extension as $u=E(z)x$, so
+
+\[
+E_T(z)=I_n,\qquad
+E_I(z)=-(L_{II}+zM_I)^{-1}L_{IT}.
+\]
+
+Every entry of $E(z)$ is nonnegative. To see the inverse sign directly, a symmetric positive definite matrix $S$ with nonpositive off-diagonal entries can be written $S=\alpha I-N$, where $N\ge0$ and $\alpha>\lambda_{\max}(S)$. Its inverse is the entrywise nonnegative convergent series $\alpha^{-1}\sum_{j\ge0}(N/\alpha)^j$.
+
+Differentiating $W=E^{\mathsf T}(L+zM)E$, the terms involving $E'$ vanish because $E'_T=0$ and $((L+zM)E)_I=0$. Hence
+
+\[
+\boxed{W'(z)=E(z)^{\mathsf T}ME(z).}
+\tag{3}
+\]
+
+A symmetric matrix is **completely positive** when it is a finite sum of matrices $bb^{\mathsf T}$ with $b\ge0$ entrywise. Equation (3) proves that $W'(z)$ is completely positive for every $z\ge0$, not merely positive semidefinite and entrywise nonnegative.
+
+At zero, $E(0)\mathbf1=\mathbf1$. Therefore
+
+\[
+\boxed{\mathbf1^{\mathsf T}W'(0)\mathbf1=\sum_v m_v.}
+\tag{4}
+\]
+
+The total mass is determined by the input function. This does not bound the number of positive masses, because arbitrarily small positive masses are allowed.
+
+A further immediate obstruction is useful when comparing with vector elasticity. If $W(z_0)\mathbf1=0$ for some $z_0>0$, applying (1) to $x=\mathbf1$ forces every mass to be zero. Thus such a response must be constant. For example,
+
+\[
+\left(1+\frac{z}{z+1}\right)
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\]
+
+cannot be realized by the stated scalar networks.
+
+## 2. An exact algebraic form and constraints across different arguments
+
+Partition $I=P\sqcup Z$, where $P$ consists of positive-mass vertices and $Z$ of zero-mass vertices. Eliminate $Z$ first:
+
+\[
+\widehat L=L_{T\cup P,T\cup P}
+-L_{T\cup P,Z}L_{ZZ}^{-1}L_{Z,T\cup P}.
+\tag{5}
+\]
+
+This is a connected weighted Laplacian: symmetry and zero row sums follow from those of $L$, and the inverse sign proved above gives nonpositive off-diagonal entries. This elimination is an algebraic argument; its resulting graph need not be planar.
+
+Put
+
+\[
+D=M_T,\qquad A=\widehat L_{TT},\qquad
+K=M_P^{-1/2}\widehat L_{PP}M_P^{-1/2},\qquad
+B=-M_P^{-1/2}\widehat L_{PT}.
+\]
+
+Associativity of Schur complementation gives
+
+\[
+\boxed{W(z)=zD+A-B^{\mathsf T}(zI+K)^{-1}B,}
+\tag{6}
+\]
+
+where $D$ is nonnegative diagonal, $K=K^{\mathsf T}\succ0$, $K_{ij}\le0$ for $i\ne j$, and $B\ge0$ entrywise. If $P=\varnothing$, the last term is zero.
+
+For the orthogonal spectral projections $P_\lambda$ of $K$,
+
+\[
+W(z)=zD+A-\sum_\lambda\frac{R_\lambda}{z+\lambda},
+\qquad R_\lambda=B^{\mathsf T}P_\lambda B\succeq0.
+\tag{7}
+\]
+
+The residue of $W$ at $-\lambda$ is $-R_\lambda$; throughout this document $R_\lambda$ denotes the positive-sign coefficient in (7). Consequently all actual poles are simple and negative, the polynomial part has degree at most one, and the coefficient of $z$ is nonnegative diagonal. A pole disappears precisely when $P_\lambda B=0$. In particular, a degree count records observable modes and can omit internal modes.
+
+Also,
+
+\[
+\sum_\lambda R_\lambda=B^{\mathsf T}B
+\tag{8}
+\]
+
+is completely positive. Individual coefficients $R_\lambda$ need not be entrywise nonnegative when several poles are present.
+
+Let $F(z)=zD+A-W(z)$. Its uniquely determined exponential kernel is
+
+\[
+G(t)=B^{\mathsf T}e^{-Kt}B,
+\qquad F(z)=\int_0^\infty e^{-zt}G(t)\,dt.
+\tag{9}
+\]
+
+Uniqueness here can be verified without a transform theorem: the Laurent coefficients of $F$ at infinity are $(-1)^jB^{\mathsf T}K^jB$, and these give all Taylor coefficients of the entire matrix function $G$.
+
+Two restrictions follow.
+
+**Strict sign restriction.** Each $G_{ij}$ is either identically zero or strictly positive for every $t>0$. Choose $\beta\ge\max_v K_{vv}$. Then $Q=\beta I-K\ge0$, and
+
+\[
+G_{ij}(t)=e^{-\beta t}\sum_{r\ge0}\frac{t^r}{r!}
+B_i^{\mathsf T}Q^rB_j.
+\tag{10}
+\]
+
+Every coefficient is nonnegative. Either all are zero or a positive coefficient makes the sum positive for every $t>0$.
+
+**Joint Gram restriction.** For any finite list of terminals $i_a$ and times $t_a\ge0$,
+
+\[
+\Gamma_{ab}=G_{i_ai_b}(t_a+t_b)
+\tag{11}
+\]
+
+is completely positive. It is the Gram matrix of the nonnegative vectors $e^{-Kt_a}B_{i_a}$. Symmetry of $K$ is essential to this equality.
+
+These restrictions apply even when the planarity requirement is removed.
+
+They are not sufficient, even when one nonnegative factor works for all terminal–time pairs simultaneously. Appendix F constructs a rational five-terminal, three-pole response that passes every joint Gram test and every fixed-argument circular planar test, but has no finite symmetric positive extension in any hidden dimension. Its rejection certificate is a reversible-flow inequality, after the moment identities force every hidden coordinate to one of five specified points.
+
+Appendix E gives an exact finite-support formulation of symmetric positive extension. It bounds the normalized state coordinates in an explicitly computable compact polytope and specifies both their covariance and their pointwise force equations. The still-unbounded number of support points is the remaining obstruction to using that formulation as a general decision procedure; it also does not impose planarity.
+
+## 3. Exact fixed-argument characterization and its finite algebraic test
+
+For a symmetric real matrix $X$, set
+
+\[
+r=X\mathbf1,\qquad \Lambda=X-\operatorname{diag}(r).
+\]
+
+Fix $z_0>0$. There is an allowed connected scalar circular planar network whose response equals $X$ **at $z_0$** if and only if
+
+1. $r\ge0$ entrywise;
+2. $\Lambda$ is the response of a connected circular planar resistor network with the prescribed terminal order.
+
+Here and below, a fixed-argument statement allows the chosen graph and its parameters to depend on $z_0$. The structural equivalence holds for real data. Its decision procedure takes rational or explicitly specified real algebraic data; it is not an algorithm on unspecified arbitrary real inputs.
+
+### Necessity
+
+Solve the network with terminal displacement $\mathbf1$, and denote its full displacement by $h$. The inverse sign and the maximum principle give $0<h_v\le1$. For a terminal $i$,
+
+\[
+r_i=\sum_{j\sim i}k_{ij}(1-h_j)+z_0m_i\ge0.
+\]
+
+The matrix
+
+\[
+L^h=\operatorname{diag}(h)(L+z_0M)\operatorname{diag}(h)
+-\operatorname{diag}_T(r)
+\tag{12}
+\]
+
+is a spring Laplacian on the **same embedded graph**, with spring constants $k_{ij}h_ih_j>0$. Its interior row sums vanish because $((L+z_0M)h)_I=0$; its terminal row sums vanish by subtraction of $r$. Since $h_T=\mathbf1$, its terminal Schur complement is $X-\operatorname{diag}(r)$.
+
+### Sufficiency
+
+Take a static planar realization of $\Lambda$, and put a mass $r_i/z_0$ at terminal $i$. Its response at $z_0$ is $X$.
+
+The static test used here is finite. For disjoint sequences $P=(p_1,\ldots,p_k)$, $Q=(q_1,\ldots,q_k)$ in cyclic order $p_1,\ldots,p_k,q_k,\ldots,q_1$, Curtis–Ingerman–Morrow characterize circular planar responses by symmetry, zero row sums, and
+
+\[
+(-1)^k\det\Lambda_{P,Q}\ge0.
+\tag{13}
+\]
+
+Connectedness adds $\operatorname{rank}\Lambda=n-1$. [CIM, Definition 1.1 and Theorem 3.]
+
+For a rational $W$, asking whether this test holds at **every** $z>0$ is a finite first-order formula over the reals, hence decidable by quantifier elimination. Section 4 proves that passing it does not decide the original problem.
+
+## 4. An explicit response that passes every fixed-argument planar test but is impossible
+
+Let $C$ be the adjacency matrix of the five-cycle with terminals in its cyclic order, and let $J=\mathbf1\mathbf1^{\mathsf T}$. Define
+
+\[
+R=I_5+\frac35C+\frac1{10}J,
+\qquad
+\boxed{W_5(z)=\frac{27}{10}I_5-\frac{R}{z+1}.}
+\tag{14}
+\]
+
+This input has rational coefficients. The eigenvalues of $R$ are
+
+\[
+\frac{27}{10},\quad
+\frac{7+3\sqrt5}{10}\text{ twice},\quad
+\frac{7-3\sqrt5}{10}\text{ twice}.
+\]
+
+They are strictly positive, and every entry of $R$ is strictly positive. Therefore the response has the form (7) with a positive definite coefficient $R$, and its proper exponential kernel $Re^{-t}$ is strictly positive entrywise.
+
+### 4.1 An allowed planar realization at each selected positive argument
+
+Write $L_{C_5}=2I-C$ and $L_{K_5}=5I-J$. Then
+
+\[
+W_5(0)=\frac35L_{C_5}+\frac1{10}L_{K_5}.
+\tag{15}
+\]
+
+Realize this by five cycle springs of stiffness $3/5$, and one massless central vertex joined to each terminal by a spring of stiffness $1/2$. Eliminating the central vertex contributes $\tfrac1{10}L_{K_5}$. The springs can be drawn without crossings, with the cycle edges slightly within the disk.
+
+For a fixed $\zeta>0$, divide every spring constant in this wheel by $\zeta+1$, and give each terminal mass $27/[10(\zeta+1)]$. At $z=\zeta$ its response is
+
+\[
+\frac{W_5(0)}{\zeta+1}
++\frac{27\zeta}{10(\zeta+1)}I_5=W_5(\zeta).
+\tag{16}
+\]
+
+This meets every wiring restriction at the selected argument. The values vary with $\zeta$, so (16) is not a realization of the whole function.
+
+### 4.2 A finite certificate excluding every common scalar network
+
+Put $H=J-2C$. We first prove $x^{\mathsf T}Hx\ge0$ for every $x\ge0$.
+
+Normalize $\sum_i x_i=1$, and maximize $f(x)=\sum_{\{i,j\}\in E(C_5)}x_ix_j$ on the simplex. Choose a maximizer with the fewest positive coordinates. If two such coordinates $x_u,x_v$ correspond to nonadjacent vertices, transferring their fixed sum between them makes $f$ affine in the transfer parameter. An endpoint of that interval has at least the same value and fewer positive coordinates, a contradiction. Hence the positive coordinates form a clique. The five-cycle has no triangles, so there are at most two, giving $f(x)\le1/4$. By homogeneity,
+
+\[
+x^{\mathsf T}Hx=(\mathbf1^{\mathsf T}x)^2-4f(x)\ge0.
+\tag{17}
+\]
+
+But direct calculation gives
+
+\[
+\operatorname{tr}(HR)=5-6+\frac12=-\frac12.
+\tag{18}
+\]
+
+If $R=\sum_a b_ab_a^{\mathsf T}$ with $b_a\ge0$, (17) would give $\operatorname{tr}(HR)=\sum_a b_a^{\mathsf T}Hb_a\ge0$. Thus $R$ is not completely positive.
+
+Every allowed realization would satisfy $W_5'(0)=R$ completely positive by (3), contradicting (18). Therefore **no common scalar network realizes (14), even without planarity**.
+
+This disproves a solution obtained by combining fixed-argument planar synthesis with the ordinary spectral and entrywise positivity conditions. It does not disprove the existence of a different decision algorithm.
+
+## 5. A two-terminal obstruction that survives all alternating derivative sign tests
+
+Let
+
+\[
+J_2=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
+Q_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},
+\]
+
+and define
+
+\[
+\boxed{W_2(z)=3I_2-\frac{J_2}{z+2}
+-\frac{4Q_2}{z+3}-\frac{4J_2}{z+4}.}
+\tag{19}
+\]
+
+Its static response is $W_2(0)=Q_2/6$. Its eigenvalues on the uniform and difference directions are, respectively,
+
+\[
+w_+(z)=\frac{z(3z+8)}{(z+2)(z+4)},\qquad
+w_-(z)=\frac{3z+1}{z+3}.
+\tag{20}
+\]
+
+Both are positive for $z>0$, and
+
+\[
+(W_2)_{12}(z)
+=-\frac{z^2+3z+4}{(z+2)(z+3)(z+4)}<0.
+\]
+
+At any fixed $\zeta>0$, a single spring with stiffness
+
+\[
+k_\zeta=\frac{\zeta^2+3\zeta+4}
+{(\zeta+2)(\zeta+3)(\zeta+4)}
+\]
+
+and two terminal masses
+
+\[
+m_\zeta=\frac{3\zeta+8}{(\zeta+2)(\zeta+4)}
+\]
+
+realizes $W_2(\zeta)$.
+
+The proper kernel specified by (19) is
+
+\[
+G(t)=J_2e^{-2t}+4Q_2e^{-3t}+4J_2e^{-4t}.
+\]
+
+Its off-diagonal entry is
+
+\[
+G_{12}(t)=e^{-2t}-4e^{-3t}+4e^{-4t}
+=(e^{-t}-2e^{-2t})^2.
+\tag{21}
+\]
+
+This is nonzero, but vanishes at $t=\log2>0$, contradicting (10). Thus (19) has no allowed scalar realization.
+
+This example satisfies more than finitely many sign tests. All three residue matrices of $3I-W_2$ are positive semidefinite. For every integer $r\ge1$,
+
+\[
+(-1)^{r-1}W_2^{(r)}(z)
+=\int_0^\infty t^re^{-zt}G(t)\,dt
+\]
+
+is positive semidefinite and entrywise positive. Each such matrix is also completely positive: it has the form $\begin{pmatrix}a&b\\b&a\end{pmatrix}=bJ_2+(a-b)I_2$ with $a\ge b\ge0$. In particular,
+
+\[
+W_2'(0)=\frac1{18}J_2+\frac89I_2,
+\qquad \mathbf1^{\mathsf T}W_2'(0)\mathbf1=2.
+\]
+
+Appendix A strengthens this example so that every entry of $G(t)$ is strictly positive, while a finite joint Gram certificate still excludes realization.
+
+## 6. McMillan degree is not an upper bound on the required mass count
+
+Take four terminals in cyclic order. For each adjacent pair $12,23,34,41$, insert an interior vertex of mass $2$, and join it to the two terminals by unit springs. Give the terminals zero mass. This allowed graph is a subdivided four-cycle.
+
+Its response is
+
+\[
+W_4(z)=2I_4-\frac{R_4}{z+1},\qquad
+R_4=\begin{pmatrix}
+1&1/2&0&1/2\\
+1/2&1&1/2&0\\
+0&1/2&1&1/2\\
+1/2&0&1/2&1
+\end{pmatrix}.
+\tag{22}
+\]
+
+The eigenvalues of $R_4$ are $2,1,1,0$. For this single simple pole, the minimal unrestricted state dimension is its residue rank, namely $3$: every state realization has residue rank at most its dimension, and a rank factorization supplies a three-dimensional realization.
+
+Nevertheless every scalar spring–mass realization of (22) needs at least **four positive interior masses**. In (6), comparison at infinity forces $D=0$, $A=2I_4$. Since the coefficients $R_\lambda$ in (7) are positive semidefinite, absence of other poles forces $P_\lambda B=0$ for $\lambda\ne1$, and hence $R_4=B^{\mathsf T}B$.
+
+For each nonnegative row $b$ of $B$, the zeros $(R_4)_{13}=(R_4)_{24}=0$ imply $b_1b_3=b_2b_4=0$. Its positive coordinates can therefore cover at most one edge of the four-cycle. The four positive entries $(R_4)_{12},(R_4)_{23},(R_4)_{34},(R_4)_{41}$ require at least four rows. The number of rows of $B$ is exactly the number of positive interior masses.
+
+This refutes the proposed bound by minimal state dimension. It does not refute larger computable bounds.
+
+Appendix I also disproves the proposed bound $N\le r(r+1)/2$ for the number of positive interior masses in a general scalar realization without planarity, where $r$ is the minimal symmetric proper-state dimension. Its rational example has $r=3$ and requires exactly seven masses. Seven exact Farkas certificates exclude all choices of six or fewer normalized hidden coordinates, including arbitrary unobservable modes. Section L.2 excludes planar realization of that example for every terminal order. The lower bound leaves larger computable bounds possible.
+
+## 7. Fixed graphs, algebraic witnesses, and positive-instance recognition
+
+Fix a connected finite graph with a disk embedding and the required terminal order. Assign a variable $k_e>0$ to each edge and $m_v\ge0$ to each vertex. Write the input matrix as $P(z)/q(z)$, with polynomial matrix $P$ and nonzero polynomial $q$, all over $\mathbb Q$.
+
+For $S(z)=L_{II}+zM_I$, equality of responses is equivalent to the polynomial matrix identity
+
+\[
+q(z)\left[(L_{TT}+zM_T)\det S(z)
+-L_{TI}\operatorname{adj}(S(z))L_{IT}\right]
+-P(z)\det S(z)=0.
+\tag{23}
+\]
+
+Set every coefficient of every entry to zero. Together with $k_e>0,m_v\ge0$, this is a finite semialgebraic feasibility problem over $\mathbb Q$. Invertibility on $z>0$ follows from connectedness, so clearing denominators introduces no spurious positive-domain solution. The case of empty $I$ uses $W=L_{TT}+zM_T$ directly.
+
+Real quantifier elimination decides feasibility and can produce real algebraic sample coordinates. Equivalently, the field of real algebraic numbers is a real closed field, so any such rational-coefficient existential formula true over $\mathbb R$ is true over the real algebraic numbers. Thus a transcendental choice of network values is never essential once a finite topology is fixed. [BPR, Chapters 11, 13–14.]
+
+Enumerating connected finite graphs and their finite combinatorial embeddings, retaining the disk embeddings with the given terminal order, and solving (23) recognizes all positive instances and returns algebraic values. Parallel edges can be combined and self-loops removed, so simple graphs suffice. This enumeration has no proved stopping rule on all negative instances.
+
+A total computable upper bound $N(W)$ on the number of vertices needed on positive instances would turn this into a terminating synthesis algorithm. Conversely, a terminating decision algorithm combined with the recognition procedure would compute such a bound: return zero on rejected inputs and the size of the first found realization on accepted inputs. This equivalence identifies the remaining computability obligation precisely.
+
+## 8. Fully decided restricted cases
+
+### 8.1 Affine responses
+
+An affine function $W(z)=\Lambda+zD$ is realizable if and only if $D$ is diagonal and nonnegative and $\Lambda$ is a connected circular planar static response in the prescribed order.
+
+Necessity of the slope follows from (6). If there were a positive interior mass, connectedness of the reduced graph would make $B\ne0$; (8) would then give a nonzero proper term, contradicting affinity. Sufficiency follows by adding the terminal masses $D_{ii}$ to a static realization of $\Lambda$.
+
+For completeness, the static graph can be chosen critical. The conductance-to-response map for a critical graph is a diffeomorphism onto its response cell [CIM, Theorem 4 and Remark 1]. The ambient space of symmetric zero-row-sum matrices has dimension $n(n-1)/2$, so such a graph has at most that many edges. After discarding irrelevant isolated vertices, connectedness gives at most $1+n(n-1)/2$ vertices. This is an effective bound for the affine case, not the dynamic case.
+
+### 8.2 One pole when planarity is omitted
+
+For
+
+\[
+W(z)=A+zD-\frac{R}{z+\lambda},\qquad \lambda>0,
+\tag{24}
+\]
+
+connected scalar realizability without the planar restriction is equivalent to
+
+\[
+\begin{gathered}
+D\text{ nonnegative diagonal},\qquad A=A^{\mathsf T},\qquad A_{ij}\le0\ (i\ne j),\\
+R\text{ completely positive},\qquad
+A\mathbf1=R\mathbf1/\lambda,\qquad
+\operatorname{rank}(A-R/\lambda)=n-1.
+\end{gathered}
+\tag{25}
+\]
+
+Necessity follows from (2), (6), and (8). To prove sufficiency, factor $R=\sum_a b_ab_a^{\mathsf T}$ with $b_a\ge0$, omit zero vectors, and put $s_a=\mathbf1^{\mathsf T}b_a>0$. For each $a$, introduce one mass and its incident springs:
+
+\[
+m_a=(s_a/\lambda)^2,
+\qquad k_{ai}=(s_a/\lambda)(b_a)_i
+\quad\text{whenever }(b_a)_i>0.
+\tag{26}
+\]
+
+Their sum is $\lambda m_a$, so this star contributes $\operatorname{diag}(k_a)-b_ab_a^{\mathsf T}/(z+\lambda)$. Add a direct spring $-A_{ij}$ whenever $A_{ij}<0$, and add terminal masses $D_{ii}$. The summed constant diagonal is correct by $A\mathbf1=R\mathbf1/\lambda$. The static response is a Laplacian of rank $n-1$, so the constructed graph is connected.
+
+There is a bounded factor search: the cone of symmetric $n\times n$ matrices has dimension $h=n(n+1)/2$, and conic Carathéodory gives a completely positive factorization using at most $h$ nonzero vectors. An elementary proof repeatedly uses a linear dependence among more than $h$ outer products to adjust nonnegative coefficients until one vanishes. Therefore (25) is a finite semialgebraic test and gives algebraic synthesis.
+
+For $n=2$, the construction (26) is also planar in the required disk: draw its terminal-to-terminal paths in parallel and its one-terminal branches beside their attachment terminals. Thus **the two-terminal one-pole case is decided**.
+
+For $n>2$, different stars and direct springs in this construction can cross. Conditions (25) alone do not assert circular planar realizability. A separate planar reduction, proved in Appendix C, now gives a terminating test for every terminal count in the one-pole subclass.
+
+### 8.3 The supplied control
+
+The request's unit-mass, two-unit-spring network gives
+
+\[
+W_{\mathrm{control}}(z)=I_2-\frac{J_2}{z+2}.
+\]
+
+Its uniform eigenvalue is $z/(z+2)$, and its difference eigenvalue is $1$. At zero its response is $Q_2/2$. Replacing it by a single static spring of stiffness $1/2$ preserves that static response but gives uniform eigenvalue zero at every argument and removes the pole. The construction (26), with $b=(1,1)^{\mathsf T}$, $\lambda=2$, returns exactly the original unit mass and unit springs.
+
+### 8.4 One pole with arbitrary terminal count and prescribed circular order
+
+If a response with one distinct finite pole is realizable by the allowed circular planar network, Appendix C proves that it is realizable with at most
+
+\[
+E_{\max}=n^2\bigl(n(n-1)+1\bigr),\qquad
+N_{\max}=1+n^2\bigl(n(n-1)+1\bigr).
+\]
+
+Consequently, finite graph enumeration followed by the exact feasibility test in Section 7 is a terminating, sound, and complete synthesis procedure for this subclass. Terminal masses are retained on the existing terminals. This is a bound on actual spring graphs, including massless interior vertices.
+
+The proof first shows that all positive-mass vertices in each connected subgraph of the graph after deleting the terminals have identical displacement rows. Static reductions at one- and two-vertex separators, recorded without treating them as dynamic equivalences, locate all these masses in one subgraph that can be replaced by a single mass. Weighted harmonic embedding and the punctured-disk resistor theorem supply the planar part of the argument. Conic Carathéodory then bounds the number of additive subgraphs by $n^2$. The complete proof, its source hypotheses, and the bounded synthesis procedure are in Appendix C.
+
+### 8.5 Two terminals and two distinct finite poles
+
+Write
+
+\[
+W(z)=A+zD-\frac{R_1}{z+\lambda_1}-\frac{R_2}{z+\lambda_2},
+\qquad 0<\lambda_1<\lambda_2,
+\qquad S=\frac{R_1}{\lambda_1}+\frac{R_2}{\lambda_2},
+\]
+
+with nonzero $2\times2$ matrices $R_1,R_2$. Appendix D proves that an allowed connected circular planar realization exists exactly when
+
+\[
+\begin{gathered}
+R_1,R_2\succeq0,\qquad
+(R_1)_{12}\ge0,\qquad (R_1+R_2)_{12}\ge0,\\
+A=A^{\mathsf T},\quad A_{12}\le0,\quad
+D\text{ diagonal and nonnegative},\\
+A\mathbf1=S\mathbf1,\qquad -A_{12}+S_{12}>0.
+\end{gathered}
+\]
+
+The construction uses at most four positive-mass interior vertices, no massless interior vertices, and eight springs. Thus there are at most six vertices in total. Arithmetic and square roots construct all parameters from the algebraic partial-fraction data. The number of positive interior masses is sharp: $R_1=R_2=I_2$ requires four, by the sum of the ranks at the two poles. Appendix D proves the criterion, the planar embedding, all degenerate cases, and the full rational response identity.
+
+### 8.6 Any pole count when all faster cross coefficients are nonpositive
+
+For two terminals write $W=A+zD-\sum_{j=1}^{s}R_j/(z+\lambda_j)$ with $0<\lambda_1<\cdots<\lambda_s$, and put
+
+\[
+c_j=(R_j)_{12},\qquad
+S=\sum_jR_j/\lambda_j,\qquad
+\eta=\sum_{j=2}^{s}\max\{-c_j,0\}.
+\]
+
+The following are sufficient for an allowed connected circular planar realization:
+
+\[
+R_j\succeq0,\quad c_1\ge\eta,\quad
+A=A^{\mathsf T},\quad A_{12}\le0,\quad
+A\mathbf1=S\mathbf1,\quad
+D\text{ diagonal and nonnegative},\quad
+-A_{12}+S_{12}>0.
+\]
+
+If every $c_j\le0$ for $j\ge2$, these conditions are also necessary. The construction allocates the slow coefficient among two-pole terms and nonnegative one-pole terms, and embeds those terms simultaneously between the two terminals. It uses at most $3s-1$ positive interior masses and no massless interior vertices, hence at most $3s+1$ vertices in total. Appendix G proves all statements, including why the budget inequality is not necessary when faster cross coefficients have mixed signs.
+
+### 8.7 A sharp construction when every faster coefficient annihilates uniform translation
+
+Within Section 8.6, suppose $s\ge2$ and $R_j=r_jL_2$ for $j\ge2$, where $r_j>0$ and
+
+\[
+L_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+
+Appendix H constructs a path of $s$ masses with terminal springs forming a planar fan, plus one optional mass leaf. It uses exactly $s+\operatorname{rank}R_1-1$ positive interior masses, which is the lower bound from the sum of the active residue ranks. Its criterion is $(R_1)_{12}\ge\sum_{j\ge2}r_j$, together with the spectral, polynomial-part, and translation conditions above; static connectedness then follows automatically. This theorem permits any finite number of poles but retains the stated restriction on all faster coefficients.
+
+## 9. Further reductions for arbitrary pole count
+
+### 9.1 Distance to the terminal-coupled rows
+
+Let the distinct observable poles be $-\lambda_1,\ldots,-\lambda_s$, and set $q(x)=\prod_a(x-\lambda_a)$. Equation (7) gives $q(K)B=0$.
+
+In the graph with edges $ij$ where $K_{ij}<0$, let $S$ be the vertices indexing nonzero rows of $B$. Every connected block of $K$ meets $S$, because the reduced Laplacian is connected to the terminals. Every vertex is at distance at most $s-1$ from $S$: a larger distance would give a vertex at distance exactly $s$ along a shortest path. For such a vertex, the corresponding rows of $K^jB$ would vanish for $j<s$. At least one entry of $K^sB$ would be nonzero: shortest walks have $s$ off-diagonal factors, all of sign $(-1)^s$, and terminate at a positive entry of $B$. Thus the leading term in $q(K)B$ could not cancel.
+
+This bounds a distance, not a vertex count. Moreover, the graph of $K$ can be nonplanar after (5).
+
+### 9.2 Number of subgraphs separated by deleting all terminals
+
+Delete all terminals of an existing realization. Each resulting connected interior subgraph, together with its incident terminal springs, contributes additively to the terminal response. Terminal-to-terminal springs and terminal masses give additional additive terms.
+
+Every pole of a contributing term is a pole of the total response: its coefficients $R_\lambda$ in (7) are positive semidefinite and cannot cancel in a sum. Thus the terms lie in a vector space of dimension at most
+
+\[
+d=(s+2)\frac{n(n+1)}2,
+\]
+
+using their two polynomial coefficients and their $s$ residue matrices as coordinates. Scaling all springs and masses of any one term by a positive scalar scales its response by that scalar. Conic Carathéodory therefore lets us retain and rescale at most $d$ of the original terms. Deleting the others preserves the embedding; equality of the static response preserves connectivity among the terminals, and each retained interior subgraph is attached to a terminal.
+
+This bounds the number of such subgraphs. It does not bound the size of one connected interior subgraph.
+
+### 9.3 Compression through a fixed separator
+
+Let $q(z)=\prod_{a=1}^s(z+\lambda_a)$ and let $U_v(z)$ be the displacement row at vertex $v$ under the original terminal drives. Every row has denominator dividing $q$, and $qU_v$ has degree at most $s$. For positive-mass vertices this follows from the spectral expansion and the absence of unobservable projections of the input. Zero-mass vertices are fixed linear combinations of the terminal and positive-mass rows.
+
+Fix a separator $S$ of $k$ vertices and consider the connected subgraphs $C$ of the graph after deleting $S$ that meet no original terminal. Leave masses at $S$ outside these subgraphs. The force exerted by $C$ at $S$, under the original terminal drives, is
+
+\[
+F_C(z)=Y_C(z)U_S(z)=\frac{R_C(z)}{q(z)},\qquad \deg R_C\le s.
+\]
+
+The degree bound follows directly because the force is a sum of spring terms $k_{vw}(U_v-U_w)$. It holds even when the standalone response $Y_C$ has additional poles. These force matrices belong to a vector space of dimension at most $kn(s+1)$. Scaling all the springs and interior masses of $C$ preserves its driven displacement and scales its force. Conic Carathéodory therefore retains and positively rescales at most $kn(s+1)$ such subgraphs with the same summed force at $S$.
+
+The original displacement rows still satisfy every retained vertex equation, and the summed equations at $S$ are unchanged. Thus the response is unchanged. Deletion preserves planarity. A separated subgraph with no terminal can only be massless: otherwise the strictly positive original displacement under uniform positive boundary drive would solve its homogeneous massive equations, contradicting the energy identity. Delete such massless subgraphs; equality of $W(0)$ and its rank $n-1$ ensures that the remaining terminals are connected.
+
+This bounds branching at a fixed separator. It does not bound the size of a retained subgraph or a sequence of different separators.
+
+### 9.4 A full-rank interface bounds the local rational degree
+
+Suppose a terminal-free region attaches through $k\le n$ vertices, and $U_S$ has row rank $k$ over $\mathbb R(z)$. Write $U_S=P/q$ and $F_C=R/q$, with both numerator degrees at most $s$. Select $k$ input columns forming an invertible square matrix $P_0$, and let $R_0$ be the matching force columns. Then
+
+\[
+Y_C(z)=R_0(z)P_0(z)^{-1}
+=\frac{R_0(z)\operatorname{adj}P_0(z)}{\det P_0(z)}.
+\]
+
+The denominator degree is at most $ks$. Hence the standalone response has at most $ks$ distinct poles and McMillan degree at most $k^2s$. This is a rational-order bound; it does not by itself bound the number of physical masses.
+
+### 9.5 Exact replacement of every one-vertex pendant region
+
+For a terminal-free region attached only at $v$, exclude $m_v$ from the region. Its scalar response $y(z)$ satisfies $F_C=yU_v$. Under uniform terminal drive, $h_v=U_v\mathbf1>0$ and $f_C=F_C\mathbf1$ have denominator $q$ and numerator degree at most $s$. Thus $y=f_C/h_v$ has at most $s$ poles.
+
+Its zero attachment mass gives a bounded response at infinity, and absence of ground springs gives $y(0)=0$. The scalar spectral form is therefore
+
+\[
+y(z)=\sum_{j=1}^{r}\frac{r_j}{\mu_j}\frac{z}{z+\mu_j},
+\qquad r_j>0,\quad \mu_j>0,\quad r\le s.
+\]
+
+Replace the region by $r$ independent mass leaves at $v$, with spring stiffness $r_j/\mu_j$ and mass $r_j/\mu_j^2$. Each leaf contributes exactly its displayed summand. The replacement fits in the original region and preserves its full response. A massless pendant region contributes zero and can be deleted.
+
+### 9.6 A fixed response with arbitrarily many distinct massive-vertex transfer rows
+
+**Proposition.** One fixed rational two-terminal response with two poles has realizations with arbitrarily many positive-mass vertices, all having distinct full displacement transfer rows, whose spring graphs are planar and 3-connected. The same response also has a four-vertex realization. Thus the example obstructs counting vertices in an existing realization from observable degree and distinct profiles; it does not obstruct a bound on the size of an equivalent realization.
+
+For any integer $N\ge3$, take terminals $a,b$ and interior vertices $v_1,\ldots,v_N$. Give each interior vertex mass $1/N$, and give the terminals zero mass. Put
+
+\[
+\phi_i=i-\frac{N+1}{2},\qquad
+\varepsilon_N=\frac1{\sqrt{N^2-1}}.
+\]
+
+Join consecutive interior vertices by springs
+
+\[
+k_{v_i v_{i+1}}=\frac{i(N-i)}{2N}
+\quad(1\le i<N),
+\]
+
+and join every interior vertex to both terminals by springs
+
+\[
+k_{av_i}=\frac1N\left(\frac12+\varepsilon_N\phi_i\right),
+\qquad
+k_{bv_i}=\frac1N\left(\frac12-\varepsilon_N\phi_i\right).
+\tag{9.6.1}
+\]
+
+These are positive real algebraic numbers: $|\phi_i|\le(N-1)/2<\sqrt{N^2-1}/2$.
+
+#### Planarity and connectivity
+
+Place $a=(-1,0)$, $b=(1,0)$, and all $v_i$ in increasing order on the open vertical diameter of the unit disk. Draw straight springs. The springs incident to $a$ lie in the left half-disk; those incident to $b$ lie in the right half-disk. Within either half, they meet only at their terminal. The path springs lie on the vertical diameter. Thus there are no crossings and only the terminals meet the disk boundary.
+
+Deleting any two vertices leaves a connected graph. If both terminals are deleted, the interior path remains. If exactly one terminal is deleted, the other is adjacent to every remaining interior vertex. If neither terminal is deleted, at least one interior vertex remains because $N\ge3$; it joins the two terminals, and every other remaining interior vertex is adjacent to both. The cases of zero or one deletion are immediate from the same descriptions. Hence the graph is 3-connected.
+
+#### Exact response calculation
+
+Let $L_N$ be the path Laplacian with weights $w_i=i(N-i)/2$, and put $w_0=w_N=0$. Its constant vector is a zero eigenvector. Since consecutive $\phi_i$ differ by one,
+
+\[
+(L_N\phi)_i=w_{i-1}-w_i
+=i-\frac{N+1}{2}=\phi_i.
+\tag{9.6.2}
+\]
+
+After normalizing the interior masses, the Dirichlet matrix and terminal coupling are
+
+\[
+K=I+L_N,\qquad
+B=\frac1{\sqrt N}
+\left[
+\frac12\mathbf1+\varepsilon_N\phi\quad
+\frac12\mathbf1-\varepsilon_N\phi
+\right].
+\]
+
+The terminal diagonal block is $A=\tfrac12 I_2$. The elementary finite sums are
+
+\[
+\sum_{i=1}^N\phi_i=0,\qquad
+\sum_{i=1}^N\phi_i^2=\frac{N(N^2-1)}{12}.
+\tag{9.6.3}
+\]
+
+Equations (9.6.2)–(9.6.3) show that the columns of $B$ lie in the orthogonal eigenspaces of $K$ with eigenvalues $1,2$. Their resolvent Gram matrix is
+
+\[
+B^{\mathsf T}(K+zI)^{-1}B
+=\frac{1}{4(z+1)}
+\begin{pmatrix}1&1\\1&1\end{pmatrix}
++\frac{1}{12(z+2)}
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+
+Therefore every $N\ge3$ gives the identical rational response
+
+\[
+\boxed{
+W(z)=\frac12 I_2
+-\frac{1}{4(z+1)}
+\begin{pmatrix}1&1\\1&1\end{pmatrix}
+-\frac{1}{12(z+2)}
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.}
+\tag{9.6.4}
+\]
+
+Both spectral coefficients have rank one, so the observable state dimension is two.
+
+#### Every massive vertex has a different transfer row
+
+For terminal displacements $(u_a,u_b)$, the transfer row at $v_i$ is
+
+\[
+U_i(z)=\frac{1}{2(z+1)}(1,1)
++\frac{\varepsilon_N\phi_i}{z+2}(1,-1).
+\tag{9.6.5}
+\]
+
+The $\phi_i$ are pairwise distinct, so all these rational rows are pairwise distinct. Their static rows $U_i(9.6.0)$ are also distinct. In particular no spring joins vertices with identical full transfer rows. Every mass vertex is directly adjacent to both terminals, and the entire spring graph has diameter two.
+
+The formulas also work for $N=2$, giving an allowed planar realization of (9.6.4) with just two terminals and two interior masses. Consequently this family supplies **no lower bound growing with $N$ on the smallest equivalent realization**. It proves only that low observable order, planarity, 3-connectedness, bounded distance, and absence of equal massive-vertex profiles do not bound the size of the original graph. A successful synthesis bound must use a replacement that can change the existing transfer profiles or replace an entire region.
+
+### 9.7 Equal transfer rows in the furthest possible mass layer
+
+#### Lemma
+
+Consider one connected subgraph left after deleting the terminals of an allowed network. Give its attachment terminals independent displacements and assign them no mass. Assume that the subgraph has positive interior mass and that its response has exactly $s\ge1$ distinct visible poles
+$-\lambda_1,\ldots,-\lambda_s$, ordered by
+$0<\lambda_1<\cdots<\lambda_s$.
+
+Eliminate its zero-mass interior vertices. Write its response and its positive-mass displacement matrix as
+
+\[
+W_C(z)=A-B^{\mathsf T}(K+zI)^{-1}B,\qquad
+U(z)=M^{-1/2}(K+zI)^{-1}B,
+\tag{9.7.1}
+\]
+
+where $M$ is positive diagonal, $K$ is symmetric positive definite with nonpositive off-diagonal entries, and $B\ge0$. The graph of the strictly negative off-diagonal entries of $K$ is connected. Let
+
+\[
+S=\{i:B_{i,:}\ne0\},\qquad
+q(z)=\prod_{a=1}^s(z+\lambda_a).
+\]
+
+Every positive-mass vertex is at graph distance at most $s-1$ from $S$. Moreover, there is one strictly positive probability row $p^{\mathsf T}$, independent of the vertex, such that every vertex at distance $s-1$ has the full displacement transfer row
+
+\[
+\boxed{U_i(z)=\frac{q(0)}{q(z)}p^{\mathsf T}.}
+\tag{9.7.2}
+\]
+
+The reduced graph used for this distance need not be planar.
+
+#### Proof
+
+Let $P_a$ be the spectral projection of $K$ for $\lambda_a$. Every other spectral projection annihilates $B$: its response coefficient is the positive semidefinite matrix $(P_\lambda B)^{\mathsf T}(P_\lambda B)$, so an absent pole forces $P_\lambda B=0$. Thus
+
+\[
+\prod_{a=1}^s(K-\lambda_aI)B=0.
+\tag{9.7.3}
+\]
+
+If there were a vertex farther than $s-1$ from $S$, some vertex along a shortest path from $S$ would have distance exactly $s$. Its rows in $K^jB$ vanish for $j<s$. Its row in $K^sB$ is nonzero: shortest paths contribute products of $s$ strictly negative off-diagonal entries followed by a positive entry of $B$, all of the same sign. This contradicts the monic identity (9.7.3).
+
+The lowest eigenvalue of the irreducible symmetric matrix $K$ has a strictly positive normalized eigenvector $u$, and is simple. One can see this directly by minimizing the Rayleigh quotient: replacing coordinates by their absolute values cannot increase the quadratic form, so a nonnegative minimizing eigenvector exists. A zero coordinate in it would propagate zero along every negative off-diagonal edge by its eigenvector equation. Simplicity follows because two independent minimizing eigenvectors would have a nonzero linear combination with a zero coordinate, whose absolute value would again be a nonnegative minimizing eigenvector. Since $B\ge0$ is nonzero, this eigenvalue is visible; it is $\lambda_1$. Set
+
+\[
+b^{\mathsf T}=u^{\mathsf T}B,\qquad
+p^{\mathsf T}=\frac{b^{\mathsf T}}{b^{\mathsf T}\mathbf1}.
+\tag{9.7.4}
+\]
+
+Every attachment terminal has a nonzero column of $B$, because it can reach a positive-mass vertex through the connected interior subgraph. Hence every entry of $b$, and therefore of $p$, is positive.
+
+Now fix a vertex $i$ at distance $s-1$. Its rows in $K^jB$ vanish for $0\le j\le s-2$. Consequently the first $s-1$ terms in the expansion at infinity of
+
+\[
+R_i(z):=((K+zI)^{-1}B)_{i,:}
+=\sum_{a=1}^s\frac{(P_aB)_{i,:}}{z+\lambda_a}
+\]
+
+vanish. Since the common denominator has degree $s$, its numerator is a constant row:
+
+\[
+R_i(z)=\frac{c_i^{\mathsf T}}{q(z)}.
+\tag{9.7.5}
+\]
+
+For $s=1$, the list of vanishing coefficients is empty and the same conclusion follows directly.
+
+The residue at $-\lambda_1$ is
+$(P_1B)_{i,:}=u_i b^{\mathsf T}$. Comparing this with (9.7.5) gives
+
+\[
+c_i^{\mathsf T}=q'(-\lambda_1)u_i b^{\mathsf T},
+\qquad
+q'(-\lambda_1)=\prod_{a>1}(\lambda_a-\lambda_1)>0.
+\tag{9.7.6}
+\]
+
+At $z=0$, uniform attachment displacement produces uniform displacement throughout the ungrounded spring network. Thus
+$U_i(0)\mathbf1=1$. Equations (9.7.1), (9.7.5), and (9.7.6) then force
+$c_i^{\mathsf T}/\sqrt{m_i}=q(0)p^{\mathsf T}$, which is (9.7.2).
+
+#### Consequence and remaining gap
+
+For $s=1$, all positive-mass vertices are in this layer, recovering the equality used in the one-pole theorem. For $s=2$, every positive-mass vertex with a zero row of $B$ has the same full transfer row.
+
+With at least three attachment terminals, the static separator reductions and harmonic embedding proved in Appendix C locate all vertices satisfying (9.7.2) in one recorded vertex region or one recorded edge region: their static harmonic-measure rows are all $p^{\mathsf T}$, hence their harmonic drawing positions coincide.
+
+This does not complete an induction on $s$. That same recorded region can also have positive masses in shallower layers with different transfer rows. The one-pole dynamic replacement requires equality of **all** positive-mass transfer rows in the region, so it cannot be applied from (9.7.2) alone. The lemma bounds neither the number of shallower vertices nor the size of an equivalent realization.
+
+## 10. Comparison with the cited literature and the role of the hypotheses
+
+The Curtis–Ingerman–Morrow result supplies the static test used in Section 3. Its static reductions do not preserve the allowed dynamic elements. Eliminating a vertex of mass $m>0$ with incident spring constants $a_i$ gives off-diagonal terms
+
+\[
+-\frac{a_i a_j}{\sum_\ell a_\ell+zm},
+\]
+
+rather than constant spring coefficients. Applying the static theorem separately at different arguments therefore does not prove a common realization.
+
+Guevara Vasquez–Milton–Onofrei work with displacement vectors in dimension $d=2$ or $3$; the planar case has two displacement coordinates per vertex. Their Theorem 4 is genuinely noncrossing: Section 2.3 replaces crossings by vector spring mechanisms. Those replacements use directional stiffness and are unavailable for one scalar displacement per vertex. Thus scalar displacement, rather than a permission for actual crossings, is the decisive mismatch. [GVMO, Sections 1.1, 2.3 and Theorem 4.]
+
+The precise uses of the requested restrictions in the proofs above are:
+
+| Restriction | Mathematical consequence used here |
+|---|---|
+| One scalar displacement per vertex | An edge has energy $k(u_v-u_w)^2$, so Laplacian off-diagonal entries are nonpositive and the extension matrix is nonnegative. |
+| Positive springs and nonnegative point masses | Energy terms cannot cancel; the mass matrix is diagonal; (3), (8), (10), and (11) follow. |
+| No ground spring connections | $L\mathbf1=0$, giving the static translation mode, the total-mass identity, and the row relation in (25). |
+| Connectedness | Interior Dirichlet matrices are positive definite, and the static terminal response has rank $n-1$. |
+| Prescribed cyclic order | It determines which index sequences are circular pairs in (13). |
+| No crossings | It is required by the static circular-minor characterization and is retained in (12); arbitrary parallel superposition need not preserve it. |
+| One common network for all arguments | It forces the fixed matrices in (6), and consequently the derivative, exponential-kernel, and joint Gram constraints. |
+| No transformers, levers, or active elements | No change of state coordinates or crossing replacement can be treated as an allowed circuit unless it preserves the scalar spring and diagonal-mass forms. |
+
+## 11. What remains to be proved
+
+The one-pole circular planar subclass is decided by Appendix C, the two-terminal, two-pole subclass by Appendix D, and the additional arbitrary-pole two-terminal subclasses by Appendices G–H. Appendix J also decides rank-one total residue at arbitrary pole count. Appendices K and L give planar exclusion certificates, Appendix M bounds witnesses subject to additional graph hypotheses, and Appendix N decides a class specified entirely by the input, with arbitrarily many visible poles. The general boundary-response decision still includes inputs with three or more terminals and at least two poles, and two-terminal inputs with at least three poles outside the decided classes. The remaining request is to establish either:
+
+- a computable bound on the number of vertices needed whenever the input is realizable, or another terminating complete existence test with algebraic synthesis; or
+- a reduction from an undecidable problem proving that no algorithm with the requested specification exists.
+
+The examples exclude several proposed sufficiency claims, but are not undecidability reductions. Graph enumeration recognizes positive instances but has no general rejection certificate. Minimal state-space realization, complete-positive factor compression, and a distance bound do not by themselves preserve the required local force equations and planar wiring.
+
+Accordingly, the unrestricted decision/synthesis question in Q18 is not resolved by this document.
+
+## References
+
+- **[CIM]** E. B. Curtis, D. Ingerman, J. A. Morrow, *Circular planar graphs and resistor networks*, Linear Algebra and its Applications 283 (1998), 115–150. [DOI](https://doi.org/10.1016/S0024-3795(98)10087-3); [full paper](https://math.hse.ru/data/2020/02/04/1571788208/curtis%20Circular%20planar%20graphs%20and%20resistor%20networks.pdf). The DOI year segment is `(98)`.
+- **[GVMO]** F. Guevara Vasquez, G. W. Milton, D. Onofrei, *Complete characterization and synthesis of the response function of elastodynamic networks*. [arXiv:0911.1501](https://arxiv.org/abs/0911.1501); [author-hosted full paper](https://www.math.uh.edu/~onofrei/elastic-networks.pdf).
+- **[BPR]** S. Basu, R. Pollack, M.-F. Roy, *Algorithms in Real Algebraic Geometry*, second edition. [Publisher](https://doi.org/10.1007/3-540-33099-2); [author-hosted full text](https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted3.pdf).
+
+## Appendix A. Strictly positive two-terminal kernels are still insufficient
+
+This appendix rules out the proposed repair of Section 5 that merely requires strict positivity of each scalar kernel entry.
+
+Set $\varepsilon=10^{-6}$ and
+
+\[
+W_\varepsilon(z)=(3+\varepsilon)I_2
+-\frac{(1+\varepsilon)J_2}{z+2}
+-\frac{4Q_2}{z+3}-\frac{4J_2}{z+4}.
+\tag{27}
+\]
+
+Its static response is $(1/6+\varepsilon/2)Q_2$. Its uniform and difference eigenvalues are $w_+(z)+\varepsilon z/(z+2)>0$ and $w_-(z)+\varepsilon>0$. Its off-diagonal response is negative. Its proper kernel has off-diagonal entry
+
+\[
+e^{-2t}\left[(1-2e^{-t})^2+\varepsilon\right]>0.
+\]
+
+All diagonal entries are also strictly positive. The residues of $(3+\varepsilon)I_2-W_\varepsilon$ are positive semidefinite. All alternating derivative matrices have the completely positive two-by-two form described after (21). Each fixed-argument planar test still passes.
+
+Nevertheless (27) violates the joint Gram restriction (11). Choose
+
+\[
+(x_1,\ldots,x_6)=
+\left(1,-\frac12,\frac34,-\frac23,\frac23,-\frac34\right),
+\qquad t_a=-\log|x_a|.
+\]
+
+Choose terminal 1 for positive $x_a$, terminal 2 for negative $x_a$. Substitution into (11), followed by positive diagonal congruence with entries $x_a^{-2}$, gives the rational matrix
+
+\[
+N_{ab}=(1+2x_ax_b)^2+\varepsilon.
+\tag{28}
+\]
+
+Thus a scalar realization would force $N$ to be completely positive. Let $V$ have rows $(1,x_a,x_a^2)$. Then
+
+\[
+N=V\operatorname{diag}(1+\varepsilon,4,4)V^{\mathsf T},
+\tag{29}
+\]
+
+and $V$ has rank three.
+
+Suppose $N=UU^{\mathsf T}$ with $U\ge0$. Every column of $U$ belongs to the column space of $V$: if $V^{\mathsf T}v=0$, then $0=v^{\mathsf T}Nv=\|U^{\mathsf T}v\|^2$. Write those columns as the values of polynomials $h_j(x)=a_j+b_jx+c_jx^2$ at the six $x_a$. All six values of each polynomial are nonnegative. Multiplying (29) and the Gram factorization by a left inverse of $V$ and its transpose yields
+
+\[
+\sum_j(a_j^2+b_j^2+c_j^2)=9+\varepsilon.
+\tag{30}
+\]
+
+For any such polynomial $h$, define
+
+\[
+p(h)=h(x_1)h(x_2)+h(x_3)h(x_4)+h(x_5)h(x_6)\ge0.
+\]
+
+From each pair, choose an endpoint where $h\le\sqrt{p(h)}$. The resulting three interpolation nodes are distinct, their absolute values are at most one, and their pairwise distances are at least $1/12$. Each degree-two Lagrange basis polynomial therefore has denominator of absolute value at least $1/144$, and numerator coefficient absolute values at most $1,2,1$. Its coefficient vector has squared norm at most $144^2(1+4+1)=124416$. The triangle inequality for the three interpolation terms gives
+
+\[
+a^2+b^2+c^2\le9\cdot124416\,p(h)=1119744\,p(h).
+\tag{31}
+\]
+
+But $x_1x_2=x_3x_4=x_5x_6=-1/2$, so (28) implies $\sum_jp(h_j)=3\varepsilon$. Equations (30)–(31) would force
+
+\[
+9+\varepsilon\le1119744\cdot3\varepsilon=3.359232,
+\]
+
+a contradiction. Hence $N$ is not completely positive, and (27) has no scalar realization even when crossings are allowed.
+
+This finite certificate supplies a further obstruction. It does not prove that all joint Gram tests, or any finite list of them, are sufficient for network synthesis.
+
+## Appendix B. Complete exact verification program
+
+Run the following with Python 3 and SymPy. It checks the algebraic identities used above, including the two pointwise constructions and the interpolation constants. The universal arguments, such as copositivity in (17), are proved in the text rather than inferred from sampled numerical values.
+
+```python
+#!/usr/bin/env python3
+"""Exact algebraic checks for Q18-partial-analysis.md.
+
+Requires Python 3 and SymPy. This checks the displayed finite identities;
+the general impossibility proofs are given in the accompanying Markdown.
+It is not a general network-realizability decision program.
+"""
+
+import itertools
+import sympy as s
+
+
+def equal_matrix(left, right):
+    assert left.shape == right.shape
+    assert all(s.cancel(a - b) == 0 for a, b in zip(left, right))
+
+
+def laplacian(vertex_count, edges):
+    result = s.zeros(vertex_count)
+    for u, v, stiffness in edges:
+        stiffness = s.sympify(stiffness)
+        assert u != v and stiffness.is_positive
+        result[u, u] += stiffness
+        result[v, v] += stiffness
+        result[u, v] -= stiffness
+        result[v, u] -= stiffness
+    return result
+
+
+def response(spring_matrix, masses, terminal_count, variable):
+    pencil = spring_matrix + variable * s.diag(*masses)
+    terminal = list(range(terminal_count))
+    interior = list(range(terminal_count, pencil.rows))
+    result = pencil.extract(terminal, terminal)
+    if interior:
+        result -= (
+            pencil.extract(terminal, interior)
+            * pencil.extract(interior, interior).inv()
+            * pencil.extract(interior, terminal)
+        )
+    return result.applyfunc(s.cancel)
+
+
+def verify():
+    z = s.symbols("z", positive=True)
+    t = s.symbols("t", real=True)
+    x = s.symbols("x")
+    one2 = s.ones(2, 1)
+    difference = s.Matrix([1, -1])
+    J2 = s.ones(2)
+    K2 = s.Matrix([[1, -1], [-1, 1]])
+
+    # The control from the request.
+    L = laplacian(3, [(0, 2, 1), (1, 2, 1)])
+    control = response(L, [0, 0, 1], 2, z)
+    equal_matrix(control, s.eye(2) - J2 / (z + 2))
+    equal_matrix(control.subs(z, 0), K2 / 2)
+    equal_matrix(control * one2, z * one2 / (z + 2))
+    equal_matrix(control * difference, difference)
+
+    # Four positive interior masses, but McMillan degree three.
+    C4 = s.Matrix([[1, 1, 0, 0], [0, 1, 1, 0],
+                   [0, 0, 1, 1], [1, 0, 0, 1]])
+    R4 = C4.T * C4 / 2
+    edges4 = [(j, 4 + i, 1) for i in range(4)
+              for j in range(4) if C4[i, j] == 1]
+    W4 = response(laplacian(8, edges4), [0] * 4 + [2] * 4, 4, z)
+    equal_matrix(W4, 2 * s.eye(4) - R4 / (z + 1))
+    assert R4.rank() == 3
+    assert R4.eigenvals() == {s.Integer(2): 1, s.Integer(1): 2,
+                            s.Integer(0): 1}
+    equal_matrix(W4.subs(z, 0) * s.ones(4, 1), s.zeros(4, 1))
+
+    # Five-terminal complete-positivity obstruction.
+    C5 = s.zeros(5)
+    for i in range(5):
+        C5[i, (i + 1) % 5] = 1
+        C5[(i + 1) % 5, i] = 1
+    J5 = s.ones(5)
+    R5 = s.eye(5) + s.Rational(3, 5) * C5 + J5 / 10
+    a = s.Rational(27, 10)
+    W5 = a * s.eye(5) - R5 / (z + 1)
+    W50 = a * s.eye(5) - R5
+    H5 = J5 - 2 * C5
+    equal_matrix(R5 * s.ones(5, 1), a * s.ones(5, 1))
+    assert all(entry > 0 for entry in R5)
+    assert (H5 * R5).trace() == -s.Rational(1, 2)
+    expected_characteristic = (
+        (x - a)
+        * (x**2 - s.Rational(7, 5) * x + s.Rational(1, 25))**2
+    )
+    assert s.expand(R5.charpoly(x).as_expr() - expected_characteristic) == 0
+    assert 7**2 > (3 * s.sqrt(5))**2
+    wheel_edges = [(i, (i + 1) % 5, s.Rational(3, 5)) for i in range(5)]
+    wheel_edges += [(i, 5, s.Rational(1, 2)) for i in range(5)]
+    wheel = laplacian(6, wheel_edges)
+    equal_matrix(response(wheel, [0] * 6, 5, z), W50)
+    equal_matrix(W5, W50 / (z + 1) + a * z * s.eye(5) / (z + 1))
+    scaled_wheel = wheel / (z + 1)
+    point_masses = [a / (z + 1)] * 5 + [0]
+    equal_matrix(response(scaled_wheel, point_masses, 5, z), W5)
+    equal_matrix(W5.diff(z).subs(z, 0), R5)
+
+    # Two-terminal isolated-zero obstruction.
+    W2 = 3 * s.eye(2) - J2 / (z + 2) - 4 * K2 / (z + 3) - 4 * J2 / (z + 4)
+    wp = z * (3 * z + 8) / ((z + 2) * (z + 4))
+    wm = (3 * z + 1) / (z + 3)
+    equal_matrix(W2.subs(z, 0), K2 / 6)
+    equal_matrix(W2 * one2, wp * one2)
+    equal_matrix(W2 * difference, wm * difference)
+    stiffness2 = (z**2 + 3 * z + 4) / ((z + 2) * (z + 3) * (z + 4))
+    mass2 = (3 * z + 8) / ((z + 2) * (z + 4))
+    equal_matrix(W2, stiffness2 * K2 + z * mass2 * s.eye(2))
+    equal_matrix(W2.diff(z).subs(z, 0), J2 / 18 + s.Rational(8, 9) * s.eye(2))
+    assert (one2.T * W2.diff(z).subs(z, 0) * one2)[0] == 2
+    g12 = s.exp(-2*t) - 4*s.exp(-3*t) + 4*s.exp(-4*t)
+    assert s.expand(g12 - (s.exp(-t) - 2*s.exp(-2*t))**2) == 0
+    assert s.simplify(g12.subs(t, s.log(2))) == 0
+    assert g12.subs(t, 0) == 1
+
+    # Strictly positive two-terminal extension and finite Gram obstruction.
+    eps = s.Rational(1, 10**6)
+    Weps = ((3 + eps) * s.eye(2) - (1 + eps) * J2 / (z + 2)
+            - 4 * K2 / (z + 3) - 4 * J2 / (z + 4))
+    equal_matrix(Weps.subs(z, 0), (s.Rational(1, 6) + eps / 2) * K2)
+    equal_matrix(Weps * one2, (wp + eps * z / (z + 2)) * one2)
+    equal_matrix(Weps * difference, (wm + eps) * difference)
+    nodes = [s.Integer(1), -s.Rational(1, 2), s.Rational(3, 4),
+             -s.Rational(2, 3), s.Rational(2, 3), -s.Rational(3, 4)]
+    V = s.Matrix([[1, u, u*u] for u in nodes])
+    Gram = s.Matrix([[(1 + 2*u*v)**2 + eps for v in nodes] for u in nodes])
+    equal_matrix(Gram, V * s.diag(1 + eps, 4, 4) * V.T)
+    assert V.rank() == Gram.rank() == 3
+    assert min(abs(u-v) for u, v in itertools.combinations(nodes, 2)) == s.Rational(1, 12)
+    assert max(abs(u) for u in nodes) == 1
+    assert sum(Gram[i, i+1] for i in (0, 2, 4)) == 3 * eps
+    assert 144**2 * 6 == 124416
+    assert 9 * 124416 == 1119744
+    assert 9 + eps > 3 * 1119744 * eps
+    # Directly verify every three-node interpolation norm estimate used.
+    for selected in itertools.product((0, 1), (2, 3), (4, 5)):
+        for index in selected:
+            polynomial = s.Integer(1)
+            for other in selected:
+                if other != index:
+                    polynomial *= (x - nodes[other]) / (nodes[index] - nodes[other])
+            coefficients = s.Poly(s.expand(polynomial), x).all_coeffs()
+            assert sum(c*c for c in coefficients) <= 124416
+
+    print("All exact checks passed: control, four-mass bound, five-terminal")
+    print("copositive certificate, pointwise planar constructions, and both")
+    print("two-terminal impulse/Gram obstructions.")
+
+
+if __name__ == "__main__":
+    verify()
+```
+
+
+## Appendix C. A finite circular planar synthesis bound for one pole
+
+### Scope and theorem
+
+This document treats the case of **one distinct finite pole**. It does not settle Q18 for two or more distinct finite poles.
+
+The allowed networks are finite connected graphs embedded in a disk, with $n\ge2$ labelled terminals in a prescribed cyclic order, strictly positive scalar spring constants, and nonnegative diagonal point masses. Only the terminals meet the disk boundary. For a spring Laplacian $L$ and diagonal mass matrix $M$, the response is
+
+\[
+W(z)=L_{TT}+zM_T-L_{TI}(L_{II}+zM_I)^{-1}L_{IT}.
+\]
+
+**Theorem.** Suppose the rational input has the form
+
+\[
+W(z)=A+zD-\frac{R}{z+\lambda},
+\qquad \lambda>0,
+\tag{C.1}
+\]
+
+with real coefficients and a nonzero residue coefficient $R$; the actual residue at $-\lambda$ is $-R$. If it has an allowed circular planar realization, it has one with at most
+
+\[
+\boxed{E_{\max}=n^2\bigl(n(n-1)+1\bigr)}
+\tag{C.2}
+\]
+
+spring edges and at most
+
+\[
+\boxed{N_{\max}=1+n^2\bigl(n(n-1)+1\bigr)}
+\tag{C.3}
+\]
+
+vertices. The terminal masses are separate from this count of spring edges and do not require additional vertices.
+
+For rational-coefficient input, this gives a terminating, sound, and complete decision and synthesis procedure for the one-pole subclass: enumerate the finitely many allowed graphs up to (C.3), and solve their polynomial response identities and sign constraints by real quantifier elimination. A successful instance has a realization with real algebraic spring constants and masses.
+
+The proof has four parts:
+
+1. Within each connected subgraph left after deleting the terminals, a single observable pole forces all positive-mass vertices to have identical displacement transfer rows.
+2. In a circular planar graph, those equal rows can be localized through static one- and two-vertex separations; the subgraph can then be replaced by one with at most one positive interior mass.
+3. A static punctured-disk reduction bounds the number of springs needed around that one mass.
+4. Conic Carathéodory bounds how many such subgraphs are needed.
+
+The second part uses a harmonic drawing only to locate a subgraph for a valid replacement. It does not identify arbitrary nonadjacent equipotential vertices.
+
+### C.1. Separate terminal masses and terminal-deleted subgraphs
+
+Delete all terminals from an existing realization. Let $C$ range over the connected subgraphs that remain. Assign to $C$ its interior masses, all its spring edges, and its spring edges incident to the terminals. Assign zero mass to its attachment terminals. Terminal-to-terminal springs are additional separate terms. The original terminal masses remain in the separate term $zD$.
+
+The response is the sum of the responses of these terms and $zD$. Each interior subgraph is connected to at least one terminal. Its interior Dirichlet spring matrix is positive definite, so its response is well-defined at $z=0$.
+
+Eliminating zero-mass interior vertices in a term gives a weighted Laplacian $\widehat L$ on its attachment terminals and its positive-mass vertices $P$. Let
+
+\[
+K=M_P^{-1/2}\widehat L_{PP}M_P^{-1/2},
+\qquad
+B=-M_P^{-1/2}\widehat L_{PT}.
+\]
+
+Then $K$ is symmetric positive definite with nonpositive off-diagonal entries, $B\ge0$, and the term's response is
+
+\[
+W_C(z)=A_C-B^{\mathsf T}(K+zI)^{-1}B.
+\tag{C.4}
+\]
+
+For the orthogonal spectral projections $P_\mu$ of $K$,
+
+\[
+W_C(z)=A_C-\sum_\mu
+\frac{B^{\mathsf T}P_\mu B}{z+\mu},
+\qquad B^{\mathsf T}P_\mu B\succeq0.
+\tag{C.5}
+\]
+
+The positive semidefinite matrices multiplying the negative resolvent terms cannot cancel between additive terms. Therefore every pole of every term is a pole of the total response (C.1). A term with positive interior mass has a nonzero proper part: connectedness implies $B\ne0$, and the sum of its residue coefficients is $B^{\mathsf T}B$.
+
+Consequently every term with positive interior mass has exactly the same single observable pole $-\lambda$. Terms with no interior mass are static.
+
+### C.2. Identical positive-mass displacement rows
+
+Fix a terminal-deleted connected subgraph $C$ with positive interior mass. Write its number of attachment terminals as $b$.
+
+The graph of $K$, with edges $ij$ wherever $K_{ij}<0$, is connected. Indeed, a path in $C$ between positive-mass vertices becomes a path of retained vertices after zero-mass elimination. Hence $K$ is irreducible as a symmetric matrix with nonpositive off-diagonal entries.
+
+By (C.5), every spectral projection other than the one at $\lambda$ annihilates $B$:
+
+\[
+P_\mu B=0\quad(\mu\ne\lambda).
+\]
+
+Thus $KB=\lambda B$. A nonzero column of $B$ is nonnegative. The Perron theorem applied to $\alpha I-K$, for sufficiently large $\alpha$, shows that a nonnegative eigenvector belongs to the simple lowest eigenspace of $K$, and is strictly positive. Therefore $B$ has rank one and all its columns are proportional to the same strictly positive vector.
+
+Put $a=(\sqrt{m_i})_{i\in P}$. The zero row sums of $\widehat L$ give
+
+\[
+Ka=B\mathbf1.
+\tag{C.6}
+\]
+
+Since $B\mathbf1$ lies in the eigenspace at $\lambda$, (C.6) implies that $a$ lies in the same eigenspace. There is a probability row $p^{\mathsf T}$, with all coordinates positive, such that
+
+\[
+B_{it}=\sqrt{m_i}\,\lambda p_t,
+\qquad
+\sum_{t=1}^b p_t=1.
+\tag{C.7}
+\]
+
+Every positive-mass vertex therefore has the same displacement transfer row:
+
+\[
+\boxed{U_i(z)=\frac{\lambda}{z+\lambda}p^{\mathsf T}.}
+\tag{C.8}
+\]
+
+Strict positivity of every $p_t$ also follows directly at zero: the interior subgraph $C$ is connected and is incident to every one of its attachment terminals, so its harmonic measure at each such terminal is positive.
+
+Writing $M_C=\sum_{i\in P}m_i$, (C.4) becomes
+
+\[
+W_C(z)=A_C-\frac{\lambda^2M_C\,pp^{\mathsf T}}{z+\lambda},
+\qquad
+A_C\mathbf1=\lambda M_Cp.
+\tag{C.9}
+\]
+
+For $b=1$ or $b=2$, this already gives a planar one-mass synthesis. Set $k=\lambda M_Cp$. The matrix
+
+\[
+L_0=A_C-\operatorname{diag}(k)
+\tag{C.10}
+\]
+
+is a Laplacian: it has zero row sums and nonpositive off-diagonal entries. A mass $M_C$ joined to terminal $t$ by stiffness $k_t$, together with the static response $L_0$, realizes (C.9). For one terminal $L_0=0$; for two terminals it is one optional direct spring. Both constructions are circular planar.
+
+The case $b\ge3$ requires the following localization argument.
+
+### C.3. Static localization of equal harmonic-measure rows
+
+#### C.3.1 A reduction used only for the harmonic drawing
+
+Temporarily set every interior mass to zero and add a positive spring cycle through the $b$ attachment terminals in their cyclic order. Draw the added cycle close to the disk boundary. Adding terminal-to-terminal springs does not change any interior harmonic-measure row.
+
+Keep the attachment terminals as a fixed set $B_0$. Repeatedly perform the following static reductions.
+
+- If a nonempty connected component $H$ of the graph after deleting a set of at most two retained vertices has no vertex of $B_0$, use its actual neighbor set $S$, so $1\le |S|\le2$.
+- If $S=\{a\}$, remove $H$. Its one-terminal static response is zero.
+- If $S=\{a,b\}$, replace $H$ and its incident edges by a spring between $a$ and $b$ with the same static two-terminal response. Its stiffness is positive.
+- Combine parallel springs by addition.
+
+Every reduction removes at least one vertex other than a terminal, so the process terminates. Every retained harmonic-measure row is unchanged.
+
+These reductions are analysis steps. A region that has positive masses in the original network is recorded, rather than treated as dynamically equivalent to its static replacement.
+
+Maintain records as follows.
+
+- A retained vertex has its original vertex and any removed one-terminal networks attached to it.
+- A retained edge has a two-terminal network with the edge's endpoints as its only retained vertices.
+- When a region is removed, include all the vertex and edge records it replaces.
+- When parallel edges are combined, combine their two-terminal records in parallel.
+
+The interiors of these records have no original attachment terminal. Their interiors are disjoint, and no edge joins interiors of different records. Each vertex record meets the remaining graph only at its retained vertex. Each edge record has the following stronger two-sided property: every connected component left after deleting its two endpoints is incident to both endpoints. Equivalently, every interior vertex can reach either endpoint without passing through the other.
+
+These assertions hold initially. When a connected retained region with actual neighbor set $\{a,b\}$ is removed, its vertices have paths to both endpoints through that region. A vertex record absorbed at one of those vertices inherits those paths. An absorbed edge record has the two-sided property at its old endpoints, and then reaches $a,b$ through the removed region. Parallel unions preserve the two-sided property. For a one-terminal removal, every absorbed record becomes attached solely at the retained endpoint. This proves the record properties by induction.
+
+For a vertex record, every original vertex other than its retained attachment has the same static harmonic-measure row as that attachment. For an edge record with endpoints $a,b$, every original interior vertex has static harmonic-measure row
+
+\[
+H_v=\alpha_vH_a+(1-\alpha_v)H_b,
+\qquad 0<\alpha_v<1.
+\tag{C.11}
+\]
+
+The strict inequalities follow from the two-sided property and the strict maximum principle for the two-terminal Dirichlet problem.
+
+Call the final graph the core. It still has the auxiliary terminal cycle. It has no terminal-free connected region separated from the terminal cycle by one or two vertices.
+
+#### C.3.2 The core's harmonic drawing is an embedding
+
+Place the attachment terminals at the vertices of a strictly convex polygon and place every other core vertex at its weighted harmonic position.
+
+The following reduction to the ordinary weighted Tutte theorem verifies injectivity.
+
+First, the core has no cut vertex: after removing one vertex, all surviving terminal-cycle vertices remain connected along that cycle. Any other connected component would be a forbidden terminal-free region.
+
+Next, any two-vertex cut of the core consists of two attachment terminals. If at most one removed vertex were a terminal, the surviving terminal-cycle vertices would still be connected; any other component would again be a forbidden terminal-free region.
+
+For such a terminal cut pair, deleting its two vertices leaves exactly two components, one containing each surviving arc of the terminal cycle. Each arc is connected, and any additional component would be terminal-free and therefore forbidden. In particular, the two terminals cannot be consecutive on the cycle.
+
+Split recursively along these pairs, adding their chord to each resulting piece. The added chord joins fixed terminals and does not change any interior harmonic equation. The two arcs determine the two sides of the chord, each with at least one additional terminal. Thus every piece with interior vertices has at least three fixed terminals on its outer boundary. The pieces occupy convex subpolygons separated by noncrossing terminal chords.
+
+The absence of terminal-free one- or two-vertex separations persists in a piece: its added terminal chord replaces the connectivity of the omitted side. Continue until a piece is 3-connected or has only boundary vertices. Apply the positive-weight Tutte theorem to each 3-connected piece; boundary-only pieces are drawn using their noncrossing chords. The harmonic positions agree on their fixed terminal intersections. The combined drawing is therefore an embedding.
+
+The needed weighted theorem is stated in [GGT, Theorem 3.1], with arbitrary positive row-normalized neighbor weights in equation (3). This is a theorem about the actual harmonic solution, not merely existence of some convex drawing.
+
+In particular, distinct core vertices have distinct positions, no core vertex lies in an edge's open segment, and different core edges have disjoint open segments.
+
+#### C.3.3 All positive masses belong to one record
+
+Every positive-mass vertex has harmonic-measure row $p^{\mathsf T}$ by (C.8). Let
+
+\[
+\xi=\sum_{t\in B_0}p_t\,\xi_t
+\]
+
+be its harmonic position, where the terminal positions are $\xi_t$. Since $b\ge3$, the polygon is strictly convex, and all $p_t>0$, the point $\xi$ is strictly in the polygon's interior.
+
+By the record properties, a positive-mass vertex maps either to a core vertex or to the open segment of a core edge. The core embedding shows that all positive masses belong to one of the following:
+
+1. one core vertex and its one-terminal record; or
+2. one core edge's two-terminal record.
+
+This is a localization statement about the recorded subgraphs. No distinct massive vertices have been identified.
+
+The auxiliary terminal-cycle edges cannot be the core edge in the second case, since $\xi$ is strictly interior. All other records have zero mass and may be reduced statically in the actual dynamic network.
+
+### C.4. Dynamic replacement of the localized record
+
+#### C.4.1 A local equality lemma
+
+Let a region have attachment set $S$, and let $U_S(z)$ be its attachment displacement matrix under the original terminal drives. Suppose $U_S$ has full row rank over $\mathbb R(z)$.
+
+If all its positive-mass vertices have equal global displacement rows, they also have equal rows when $S$ is independently driven. Indeed, if $H_i(z)$ is the local transfer row from $S$ to mass vertex $i$, then
+
+\[
+(H_i-H_j)U_S=0.
+\]
+
+A right inverse of $U_S$ over $\mathbb R(z)$ gives $H_i=H_j$.
+
+Now eliminate the region's zero-mass interior vertices. Write $C=-\widehat L_{PS}\ge0$, and let $r(z)$ be the common local positive-mass transfer row. Since all positive-mass displacements agree, the equation at mass $i$ is
+
+\[
+(s_i+zm_i)r(z)=C_i,
+\qquad s_i=C_i\mathbf1.
+\tag{C.12}
+\]
+
+Each $s_i$ is positive: if it were zero, $C_i=0$ and (C.12) would force $r=0$, contradicting the static identity $r(0)\mathbf1=1$.
+
+Equation (C.12) forces
+
+\[
+\frac{s_i}{m_i}=\mu>0,\qquad
+\frac{C_i}{s_i}=p_{\mathrm{loc}}^{\mathsf T},
+\]
+
+independently of $i$, and therefore
+
+\[
+r(z)=\frac{\mu}{z+\mu}p_{\mathrm{loc}}^{\mathsf T}.
+\tag{C.13}
+\]
+
+The region has one observable pole and a rank-one residue. The construction (C.9)–(C.10), now with the attachment set $S$, replaces it by one mass plus a static Laplacian on $S$.
+
+#### C.4.2 The edge-record case
+
+Let $a,b$ be the endpoints of the localized core edge. Their static harmonic-measure rows are distinct, because their harmonic drawing positions are distinct. Both rows sum to one. Distinct probability rows are linearly independent, so
+
+\[
+\operatorname{rank}U_{\{a,b\}}(0)=2.
+\]
+
+Hence $U_{\{a,b\}}$ has row rank two over $\mathbb R(z)$. The local equality lemma applies. Its replacement is one mass connected to $a,b$, with an optional direct spring $ab$. It can be drawn along a thin neighborhood of an $a$-to-$b$ path in the old record, without crossing the remaining graph.
+
+#### C.4.3 The vertex-record case
+
+Let $v$ be the localized core vertex.
+
+If $m_v=0$, its nonzero static harmonic-measure row makes $U_v$ a nonzero row over $\mathbb R(z)$, so the local equality lemma applies with one attachment. The entire vertex record is replaced by one spring and one mass leaf at $v$.
+
+If $m_v>0$, then $v$ itself has the common full displacement row (C.8). There can be no additional positive mass in a one-terminal record attached at $v$. Otherwise all positive masses in that record and its attachment would have the same displacement for every terminal drive. The intervening zero-mass vertices would have that same displacement as the unique solution of their static equations with equal boundary values. All incident spring forces at each positive-mass vertex would then be zero, while its equation also includes $zm_iU_i(z)\ne0$. This is a contradiction.
+
+Thus $v$ is already the only positive mass in this case. All its massless one-terminal records have zero response and can be deleted.
+
+After these replacements, remove the auxiliary terminal-cycle springs. They were used only for the harmonic drawing and do not belong to the original response. If one was combined with an original parallel terminal spring, subtract precisely its known auxiliary stiffness; the original nonnegative remainder remains. Since the localized point was strictly interior, no mass replacement used an auxiliary cycle edge.
+
+We have proved:
+
+**One-mass reduction lemma.** Every terminal-deleted connected subgraph whose response has one observable pole has a circular planar realization, in the same attachment order, with at most one positive interior mass.
+
+### C.5. A spring bound with one protected interior mass
+
+For a one-mass term with $b\ge2$ attachments, treat its massive vertex as a protected interior terminal of the static spring network. Choose an edge-minimal network obtainable by the positive moves in [ABCC, Theorem 4]: $Y$-$\Delta$, series/parallel reductions, ordinary pendant/self-loop removal, and antenna jumping. Its static response at the $b+1$ marked vertices is unchanged; restoring the same mass therefore preserves the dynamic response.
+
+By [ABCC, Definition 15 and Theorem 4], its medial graph has $b$ open strands, no closed strands, at most one self-intersection in total, and at most two intersections per distinct strand pair. Each spring corresponds to one intersection. Thus
+
+\[
+E_C\le 2\binom b2+1=b(b-1)+1.
+\tag{C.14}
+\]
+
+No completeness conjecture is used. The marked mass vertex is never eliminated; antenna jumping changes only its embedding.
+
+For $b=1$, the preceding one-mass construction is a single mass leaf, so (C.14) still holds.
+
+A static term with $b\ge2$ attachment terminals has a critical circular planar realization with at most $\binom b2$ edges. This follows from [CIM, Theorem 4 and Remark 1]: a critical graph's positive conductance space has dimension equal to its edge count and maps diffeomorphically to its response cell, whose ambient symmetric zero-row-sum space has dimension $\binom b2$. A static one-terminal term is zero and may be discarded.
+
+Consequently every retained term can be represented using at most $n(n-1)+1$ edges.
+
+### C.6. Count the additive terms and preserve their simultaneous embedding
+
+Keep the terminal mass matrix $D$ fixed. Each remaining additive term has the form
+
+\[
+W_C(z)=A_C-\frac{R_C}{z+\lambda},
+\qquad
+A_C=A_C^{\mathsf T},\quad R_C=R_C^{\mathsf T},\quad
+A_C\mathbf1=R_C\mathbf1/\lambda.
+\tag{C.15}
+\]
+
+Static terms have $R_C=0$. Extend a term by zero rows and columns at terminals it does not meet.
+
+The real vector space of pairs $(A_C,R_C)$ satisfying (C.15) has dimension
+
+\[
+2\frac{n(n+1)}2-n=n^2.
+\tag{C.16}
+\]
+
+The $n$ row constraints are independent, since varying the diagonal of $A_C$ alone gives an arbitrary change in $A_C\mathbf1-R_C\mathbf1/\lambda$.
+
+The original response $W-zD$ is a finite conic combination of these pairs. Conic Carathéodory lets us retain at most $n^2$ original terms with nonnegative coefficients, discarding zero coefficients. Multiplying all springs and all interior masses of a retained term by its positive coefficient scales its response by that coefficient and preserves its pole.
+
+It remains to justify that isolated planar replacements of the retained terms can be drawn together. For each original terminal-deleted connected subgraph, choose an embedded tree connecting its attachment terminals and with those terminals as leaves. One incident edge per attachment terminal suffices; prune unnecessary interior leaves. Trees belonging to different terms have disjoint interiors. Choose thin regular neighborhoods that are pairwise disjoint except at shared terminal points. Each neighborhood is a topological disk, with its attachment terminals in the inherited cyclic order. Any circular planar replacement of that term fits into its neighborhood. For a one-terminal term, use a small neighborhood of an incident path; direct terminal-to-terminal springs can be kept along their original arcs.
+
+Thus every independently reduced term can be embedded simultaneously, without assuming that an arbitrary sum of circular planar networks is circular planar.
+
+There are at most $n^2$ terms and each has at most $n(n-1)+1$ edges. This proves (C.2). Their static sum equals $W(0)$, which has rank $n-1$ because the original network is connected. Therefore all terminals belong to one connected spring graph. Every retained term is attached to a terminal, so the full graph is connected. Removing self-loops and combining parallel edges if necessary gives
+
+\[
+|V|\le |E|+1,
+\]
+
+which proves (C.3).
+
+### C.7. Terminating synthesis on the one-pole subclass
+
+For rational input with one finite pole, first extract its polynomial part and residue. Reject if it is not of the form (C.1) with $\lambda>0$, $D$ diagonal and nonnegative, and $W(0)$ a connected static response; these are necessary checks, not the complete one-pole test.
+
+Compute $N_{\max}$ from (C.3). Enumerate connected finite simple graphs on at most $N_{\max}$ vertices, with labelled terminals and combinatorial disk embeddings in the required order. Assign positive variables to their spring constants and nonnegative variables to their masses.
+
+For each graph, write the input as $P(z)/q_0(z)$ over $\mathbb Q$, put $S(z)=L_{II}+zM_I$, and impose the coefficient identities
+
+\[
+q_0(z)\bigl[(L_{TT}+zM_T)\det S(z)
+-L_{TI}\operatorname{adj}S(z)L_{IT}\bigr]
+-P(z)\det S(z)=0.
+\tag{C.17}
+\]
+
+Use the direct formula when there are no interior vertices. Together with $k_e>0$ and $m_v\ge0$, these are rational-coefficient semialgebraic conditions. Connectedness and positive spring constants ensure that the interior Dirichlet block is invertible for $z>0$, so clearing denominators introduces no spurious positive-domain realization. Real quantifier elimination decides each finite feasibility problem. If feasible, real algebraic sample coordinates provide the required parameter values. Equivalently, the real algebraic numbers form a real closed field, so a rational-coefficient existential formula true over $\mathbb R$ has a real algebraic solution. See [BPR, Chapters 11, 13–14].
+
+The enumeration is finite. The size theorem proves completeness on the one-pole subclass. If every test is infeasible, reject. If any test is feasible, return its planar graph, terminal order, and algebraic spring and mass values.
+
+This procedure does not claim a bound or a decision algorithm for responses with two or more distinct finite poles.
+
+### References and exact versions used
+
+- **[ABCC]** Yulia Alexandr, Brian Burks, Sunita Chepuri, Patricia Commins, *Recovering Conductances of Resistor Networks in a Punctured Disk*, arXiv:1812.01517v1, 2018. [Abstract](https://arxiv.org/abs/1812.01517v1), [four-author PDF](https://arxiv.org/pdf/1812.01517v1). Definition 15 and Theorem 4. This is the four-author arXiv version, not the earlier three-author REU draft.
+- **[GGT]** Steven J. Gortler, Craig Gotsman, Dylan Thurston, *One-Forms on Meshes and Applications to 3D Mesh Parameterization*. [Author-hosted PDF](https://www.cs.harvard.edu/~sjg/papers/oneForm.pdf). Theorem 3.1 and equation (3) state the positive-weight harmonic embedding result used here. The linked PDF's title is used, even though some search metadata labels it *An Elementary Proof of Tutte's Planar Embedding Theorem*.
+- **[CIM]** E. B. Curtis, D. Ingerman, J. A. Morrow, *Circular planar graphs and resistor networks*, Linear Algebra and its Applications 283 (1998), 115–150. [DOI](https://doi.org/10.1016/S0024-3795(98)10087-3), [full paper](https://math.hse.ru/data/2020/02/04/1571788208/curtis%20Circular%20planar%20graphs%20and%20resistor%20networks.pdf). Theorem 4 and Remark 1 give the static edge bound used here.
+- **[BPR]** Saugata Basu, Richard Pollack, Marie-Françoise Roy, *Algorithms in Real Algebraic Geometry*, second edition. [Publisher](https://doi.org/10.1007/3-540-33099-2), [author-hosted full text](https://perso.univ-rennes1.fr/marie-francoise.roy/bpr-ed2-posted3.pdf).
+
+
+
+## Appendix D. Complete two-terminal, two-pole criterion and synthesis
+
+This theorem solves the subclass with two terminals and exactly two distinct finite poles. It does not settle arbitrary terminal counts or three or more poles. The criterion and construction below are proved directly; the accompanying complete SymPy program checks the construction on seven exact examples, including negative off-diagonal fast-pole coefficients.
+
+### D.1. Necessary and sufficient conditions
+
+Let
+
+\[
+W(z)=A+zD-\frac{R_1}{z+\lambda_1}-\frac{R_2}{z+\lambda_2},
+\qquad 0<\lambda_1<\lambda_2,
+\tag{D.1}
+\]
+
+where $R_1,R_2$ are nonzero real $2\times2$ matrices. The actual residues of $W$ at its poles are $-R_1,-R_2$. Define
+
+\[
+S=\frac{R_1}{\lambda_1}+\frac{R_2}{\lambda_2},
+\qquad
+L_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\tag{D.2}
+\]
+
+**Theorem.** There is a finite connected scalar spring–mass graph embedded in a disk, with its two terminals on the boundary, positive spring constants, nonnegative vertex masses, and response $W(z)$, if and only if all the following conditions hold:
+
+1. $R_1,R_2$ are symmetric positive semidefinite.
+2. $(R_1)_{12}\ge0$ and $(R_1+R_2)_{12}\ge0$.
+3. $A=A^{\mathsf T}$ and $A_{12}\le0$.
+4. $D=\operatorname{diag}(d_1,d_2)$, with $d_1,d_2\ge0$.
+5. $A\mathbf1=S\mathbf1$.
+6. $\kappa:=-A_{12}+S_{12}>0$.
+
+When the conditions hold, the construction uses at most four positive-mass interior vertices and no massless interior vertices: at most six vertices in total. It uses at most eight springs after parallel springs are combined. All spring constants and masses are real algebraic when the data in (D.1) are real algebraic.
+
+The sixth condition is precisely connectedness at zero frequency: the first, third, and fifth conditions give
+
+\[
+W(0)=A-S=\kappa L_2.
+\tag{D.3}
+\]
+
+The second condition also implies $S_{12}\ge0$, because, writing $c=(R_1)_{12}$,
+
+\[
+S_{12}
+=c\left(\frac1{\lambda_1}-\frac1{\lambda_2}\right)
++\frac{(R_1+R_2)_{12}}{\lambda_2}\ge0.
+\tag{D.4}
+\]
+
+Thus checking the stated conditions is a terminating decision procedure for this subclass. The following proof is also an explicit synthesis procedure. Square roots and arithmetic suffice after the partial-fraction data have been obtained.
+
+### D.2. Necessity
+
+Eliminate all zero-mass interior vertices of an allowed network. The resulting stiffness matrix is a weighted graph Laplacian, and the remaining interior mass matrix $M$ is positive diagonal. Let $H$ be its interior stiffness block and $E\ge0$ the negatives of its interior-to-terminal entries. Connectedness to the terminals makes $H$ positive definite. Set
+
+\[
+K=M^{-1/2}HM^{-1/2},
+\qquad C=M^{-1/2}E.
+\]
+
+Then $K$ is symmetric positive definite, $K_{ij}\le0$ for $i\ne j$, and $C\ge0$. Schur complementation gives
+
+\[
+W(z)=A+zD-C^{\mathsf T}(zI+K)^{-1}C.
+\tag{D.5}
+\]
+
+The polynomial part is unique. Consequently $A$ is the terminal block of the reduced Laplacian, so $A=A^{\mathsf T}$ and $A_{12}\le0$; $D$ is the nonnegative diagonal terminal mass matrix. The spectral theorem gives positive semidefinite coefficients $C^{\mathsf T}P_\lambda C$. Comparing with (D.1) makes these coefficients zero at every other eigenvalue. Since each equals $(P_\lambda C)^{\mathsf T}(P_\lambda C)$, its vanishing implies $P_\lambda C=0$. This proves condition 1 without imposing any bound on hidden eigenvalues or their multiplicities.
+
+The matrix $e^{-tK}$ is entrywise nonnegative for $t\ge0$: choose $a$ so large that $aI-K\ge0$ entrywise and use its exponential power series. Hence
+
+\[
+G(t):=C^{\mathsf T}e^{-tK}C
+=e^{-\lambda_1t}R_1+e^{-\lambda_2t}R_2
+\ge0
+\tag{D.6}
+\]
+
+entrywise. At $t=0$, its off-diagonal entry gives $(R_1+R_2)_{12}\ge0$. Multiplying that entry by $e^{\lambda_1t}$ and letting $t$ tend to infinity gives $(R_1)_{12}\ge0$.
+
+Finally, the static response of a connected graph on two terminals is $\kappa L_2$ for some $\kappa>0$. To see strict positivity directly, its quadratic form is the minimum spring energy for prescribed terminal displacements. Distinct terminal displacements cannot have zero energy on a connected graph. Comparing with $W(0)=A-S$ proves conditions 5 and 6.
+
+### D.3. A nonnegative triangular factor for a $3\times3$ matrix
+
+We use the following elementary fact.
+
+**Lemma.** Every symmetric positive semidefinite, entrywise nonnegative $3\times3$ matrix $M_0$ has a factor
+
+\[
+M_0=VV^{\mathsf T},\qquad V\ge0,
+\tag{D.7}
+\]
+
+with at most three columns. After choosing the column order, their numbers of nonzero entries are at most $3,2,1$, respectively.
+
+**Proof.** If a diagonal entry is zero, the corresponding row and column vanish by the $2\times2$ principal-minor inequalities. Factor the remaining entrywise nonnegative positive semidefinite $2\times2$ matrix by nonnegative Cholesky; the conclusion follows.
+
+Otherwise all diagonal entries are positive. Define
+
+\[
+r_{ij}=\frac{(M_0)_{ij}}
+{\sqrt{(M_0)_{ii}(M_0)_{jj}}}\in[0,1].
+\]
+
+Choose the pair $j,k$ for which $r_{jk}$ is largest, and use the remaining index $i$ as first Cholesky pivot. Then
+
+\[
+r_{jk}\ge r_{ij}r_{ik},
+\]
+
+because both factors on the right belong to $[0,1]$ and each is at most $r_{jk}$. Therefore the off-diagonal entry of the Schur complement at that pivot is nonnegative:
+
+\[
+(M_0)_{jk}
+-\frac{(M_0)_{ji}(M_0)_{ik}}{(M_0)_{ii}}\ge0.
+\]
+
+The Schur complement is also positive semidefinite. Its ordinary $2\times2$ Cholesky factor can be chosen nonnegative: a positive first pivot gives a nonnegative subdiagonal entry, and a zero first pivot forces its entire row to vanish. Thus, in the selected row order, $M_0=LL^{\mathsf T}$ with $L$ lower triangular and nonnegative. Undoing the row permutation preserves the column support sizes $3,2,1$. Delete zero columns. This proves the lemma.
+
+### D.4. Construct the hidden symmetric system
+
+Write
+
+\[
+R_1=\begin{pmatrix}a&c\\c&d\end{pmatrix}.
+\]
+
+If $a>0$, set
+
+\[
+b=\begin{pmatrix}\sqrt a\\c/\sqrt a\end{pmatrix},
+\qquad
+\gamma=d-\frac{c^2}{a}\ge0.
+\tag{D.8}
+\]
+
+If $a=0$, positive semidefiniteness forces $c=0$; set $b=(0,\sqrt d)^{\mathsf T}$ and $\gamma=0$. In either case,
+
+\[
+R_1=bb^{\mathsf T}+\gamma e_2e_2^{\mathsf T},
+\qquad b\ge0,\quad b\ne0.
+\tag{D.9}
+\]
+
+The last inequality uses the assumption that $R_1\ne0$.
+
+Define
+
+\[
+M_0=
+\begin{pmatrix}
+1&b^{\mathsf T}\\
+b&bb^{\mathsf T}+R_2
+\end{pmatrix}.
+\tag{D.10}
+\]
+
+Its Schur complement at the top-left entry is $R_2$, so $M_0$ is positive semidefinite. Its entries are nonnegative: the only potentially negative off-diagonal entry is
+$b_1b_2+(R_2)_{12}=c+(R_2)_{12}$, which is nonnegative by condition 2.
+
+Apply the lemma and write its factor as
+
+\[
+V=\begin{pmatrix}u^{\mathsf T}\\C^{\mathsf T}\end{pmatrix},
+\qquad
+u\in\mathbb R_{\ge0}^{N},\quad
+C\in\mathbb R_{\ge0}^{N\times2},\quad N\le3.
+\tag{D.11}
+\]
+
+After zero columns of $V$ have been deleted,
+
+\[
+u^{\mathsf T}u=1,\qquad C^{\mathsf T}u=b,\qquad
+C^{\mathsf T}C=bb^{\mathsf T}+R_2.
+\tag{D.12}
+\]
+
+Put $\delta=\lambda_2-\lambda_1>0$ and
+
+\[
+K=\lambda_2I-\delta uu^{\mathsf T}.
+\tag{D.13}
+\]
+
+Its eigenvalue on $\mathbb Ru$ is $\lambda_1$, its eigenvalue on $u^\perp$ is $\lambda_2$, and its off-diagonal entries are nonpositive. Equations (D.12) immediately give
+
+\[
+C^{\mathsf T}(zI+K)^{-1}C
+=\frac{bb^{\mathsf T}}{z+\lambda_1}
++\frac{R_2}{z+\lambda_2}.
+\tag{D.14}
+\]
+
+The nonnegative term $\gamma e_2e_2^{\mathsf T}/(z+\lambda_1)$ will be supplied by one additional mass attached only to terminal 2.
+
+### D.5. Springs and masses
+
+Set
+
+\[
+v=K^{-1}C\mathbf1
+=\frac{C\mathbf1}{\lambda_2}
++\frac{\delta\,u\,b^{\mathsf T}\mathbf1}{\lambda_1\lambda_2},
+\qquad s=u^{\mathsf T}v=\frac{b^{\mathsf T}\mathbf1}{\lambda_1}>0.
+\tag{D.15}
+\]
+
+Every entry of $v$ is positive. Indeed, every retained column of $V$ has either $u_i>0$ or a positive entry in row $i$ of $C$, and $b^{\mathsf T}\mathbf1>0$.
+
+For each $i=1,\ldots,N$, create a vertex of mass $v_i^2$. Join it to terminal $t$ by a spring of stiffness
+
+\[
+k_{it}=v_iC_{it}.
+\tag{D.16}
+\]
+
+For the moment introduce one massless interior vertex $q$, and join it to vertex $i$ by a spring of stiffness
+
+\[
+h_i=\delta s\,u_iv_i.
+\tag{D.17}
+\]
+
+Omit all springs whose stipulated stiffness is zero. The total stiffness at $q$ is
+
+\[
+\sum_i h_i=\delta s^2>0.
+\]
+
+Eliminating $q$ creates a spring between distinct vertices $i,j$ of stiffness
+
+\[
+\frac{h_ih_j}{\sum_\ell h_\ell}
+=\delta u_i v_i u_jv_j.
+\tag{D.18}
+\]
+
+The reduced interior stiffness matrix is exactly
+$\operatorname{diag}(v)K\operatorname{diag}(v)$. Its off-diagonal entries follow from (D.18). For its diagonal entries, use $Kv=C\mathbf1$:
+
+\[
+v_i(C\mathbf1)_i+h_i-\frac{h_i^2}{\sum_\ell h_\ell}
+=\lambda_2v_i^2-\delta u_i^2v_i^2.
+\tag{D.19}
+\]
+
+Thus the proper term of this subnetwork is (D.14).
+
+If $\gamma>0$, add one more interior vertex, of mass $\gamma/\lambda_1^2$, joined only to terminal 2 by a spring of stiffness $\gamma/\lambda_1$. Eliminating this vertex contributes polynomial part $(\gamma/\lambda_1)e_2e_2^{\mathsf T}$ and proper term
+$-\gamma e_2e_2^{\mathsf T}/(z+\lambda_1)$.
+
+Join the two terminals by a spring of stiffness $\tau=-A_{12}\ge0$, omitting it if $\tau=0$. Assign their masses $d_1,d_2$.
+
+The sum of the terminal spring stiffnesses from all interior vertices is
+
+\[
+C^{\mathsf T}v+\frac{\gamma}{\lambda_1}e_2
+=S\mathbf1.
+\tag{D.20}
+\]
+
+Consequently the terminal stiffness block is
+$\operatorname{diag}(S\mathbf1)+\tau L_2=A$, by condition 5. Equations (D.14) and (D.20) establish the full identity (D.1), including its polynomial part.
+
+Every interior vertex is connected to a terminal. For $u_i=0$, positivity of $v_i$ implies a terminal spring at $i$. For $u_i>0$, vertex $i$ connects to $q$, and $b=C^{\mathsf T}u\ne0$ supplies a terminal spring from at least one vertex in this hub-connected set. The optional extra vertex has its stipulated terminal spring. If the full graph were disconnected, its two terminals would belong to distinct connected subgraphs and $W(0)$ would have rank zero. Condition 6 excludes this, so the graph is connected.
+
+### D.6. Planarity and the size bound
+
+Before eliminating $q$, each column of $V$ gives one mass vertex. Its neighbors are precisely those of the three vertices $q,T_1,T_2$ corresponding to its positive entries in that column. The lemma therefore gives at most three mass vertices, ordered so that their degree bounds are $3,2,1$.
+
+Temporarily add an unweighted auxiliary edge $T_1T_2$ if the direct terminal spring is absent. Ignore the optional extra vertex attached only to $T_2$. Delete the third mass vertex, if present. If a second mass vertex is present, suppress it when it has two neighbors and otherwise delete it. The resulting multigraph has at most four vertices: $q,T_1,T_2$, and the first mass vertex. Every multigraph on at most four vertices is planar: its simple graph is a subgraph of $K_4$, and parallel edges can be drawn next to each other. Choose a face incident to the auxiliary or actual edge $T_1T_2$ as the outer face. Restore subdivisions and deleted leaves within faces. This gives a planar drawing in which both terminals are on the outer face. Delete the auxiliary edge if it was added, and restore the optional one-terminal mass as a leaf. The drawing can be placed in a disk with precisely the two terminals on its boundary.
+
+The massless vertex $q$ has degree at most three. Its elimination is therefore a local pendant deletion, a series reduction, or a positive star–triangle transformation. Each can be performed within a small disk around that vertex and its incident edges, preserving the disk embedding. Formula (D.18) gives the positive replacement springs. Thus no massless vertex is needed.
+
+There are at most $3+1=4$ positive-mass interior vertices, hence at most six vertices altogether. Before eliminating $q$, the factor gives at most $3+2+1=6$ springs; the direct terminal spring and optional one-terminal spring add at most two. Eliminating a vertex of degree at most three does not increase the number of edges, after parallel edges have been combined. Hence at most eight springs are needed.
+
+The bound of four positive-mass interior vertices cannot be lowered uniformly. For example, choose $R_1=R_2=I_2$, any distinct positive pole parameters, and any positive direct terminal spring. The active symmetric state dimension is
+$\operatorname{rank}R_1+\operatorname{rank}R_2=4$. In every network, after massless vertices have been eliminated, the two orthogonal active eigenspaces have dimensions at least those residue ranks. Therefore it needs at least four positive-mass interior vertices.
+
+### D.7. Exact verification program
+
+Run the complete accompanying file:
+
+~~~bash
+python q18_two_terminal_two_pole_verify.py
+~~~
+
+It implements the factor and spring formulas, verifies the full Schur response as a symbolic rational identity, checks positivity and the size bounds, and verifies a combinatorial planar embedding with both terminals incident to a common face. It checks the graph both before and after eliminating the massless hub. Planarity is verified by enumerating cyclic orders of incident edges and checking the Euler characteristic of the resulting orientable rotation system; no optional graph package is required.
+
+The examples include a full-rank negative off-diagonal fast residue, saturation of the off-diagonal sum inequality, rank-one residues, a diagonal slow residue, a zero slow diagonal entry, the four-state lower-bound situation, and a proper term attached to just one terminal. These finite checks verify the implementation and identities on the listed inputs. The necessity, sufficiency, and uniform six-vertex bound are established by the proofs above.
+
+### D.8. Complete construction and verification code
+
+Save the following block as `q18_two_terminal_two_pole_verify.py` and run it with Python 3 and SymPy.
+
+```python
+#!/usr/bin/env python3
+"""Exact synthesis and verification for Q18's two-terminal, two-pole subclass.
+
+Run with Python 3 and SymPy:
+    python q18_two_terminal_two_pole_verify.py
+
+The mathematical proof is in Q18-two-terminal-two-pole.md. This program checks
+seven exact examples, their full rational Schur responses, positive parameters,
+and disk planarity before and after elimination of a massless hub. A finite
+rotation-system enumerator avoids any dependency on a graph library.
+"""
+
+from itertools import combinations, permutations, product
+import sympy as sp
+
+
+Z = sp.Symbol("z", positive=True)
+ONE2 = sp.ones(2, 1)
+L2 = sp.Matrix([[1, -1], [-1, 1]])
+
+
+def clean(value):
+    return sp.cancel(sp.radsimp(sp.simplify(value)))
+
+
+def clean_matrix(matrix):
+    return matrix.applyfunc(clean)
+
+
+def same(left, right):
+    left = sp.Matrix(left)
+    right = sp.Matrix(right)
+    assert left.shape == right.shape
+    assert all(clean(value) == 0 for value in left - right), (left, right)
+
+
+def nonnegative(value):
+    value = clean(value)
+    result = value.is_nonnegative
+    if result is None:
+        raise ValueError(f"SymPy could not determine the exact sign of {value}")
+    return bool(result)
+
+
+def positive(value):
+    return nonnegative(value) and clean(value) != 0
+
+
+def psd2(matrix):
+    return (
+        matrix == matrix.T
+        and nonnegative(matrix[0, 0])
+        and nonnegative(matrix[1, 1])
+        and nonnegative(matrix.det())
+    )
+
+
+def nonnegative_factor3(matrix):
+    """Return V>=0 with VV^T=matrix and column supports bounded by 3,2,1."""
+    assert matrix.shape == (3, 3) and matrix == matrix.T
+    assert all(nonnegative(value) for value in matrix)
+    for order in permutations(range(3)):
+        permuted = matrix.extract(order, order)
+        lower = sp.zeros(3)
+        valid = True
+        for j in range(3):
+            pivot = clean(permuted[j, j] - sum(lower[j, k] ** 2 for k in range(j)))
+            if not nonnegative(pivot):
+                valid = False
+                break
+            if pivot == 0:
+                if any(
+                    clean(permuted[i, j] - sum(lower[i, k] * lower[j, k] for k in range(j)))
+                    != 0
+                    for i in range(j + 1, 3)
+                ):
+                    valid = False
+                    break
+                continue
+            lower[j, j] = sp.sqrt(pivot)
+            for i in range(j + 1, 3):
+                lower[i, j] = clean(
+                    (permuted[i, j] - sum(lower[i, k] * lower[j, k] for k in range(j)))
+                    / lower[j, j]
+                )
+                if not nonnegative(lower[i, j]):
+                    valid = False
+                    break
+            if not valid:
+                break
+        if not valid:
+            continue
+        factor = sp.zeros(3)
+        for i in range(3):
+            for j in range(3):
+                factor[order[i], j] = lower[i, j]
+        columns = [j for j in range(3) if any(factor[i, j] != 0 for i in range(3))]
+        factor = clean_matrix(factor[:, columns])
+        same(factor * factor.T, matrix)
+        assert all(nonnegative(value) for value in factor)
+        degrees = sorted(
+            [sum(factor[i, j] != 0 for i in range(3)) for j in range(factor.cols)],
+            reverse=True,
+        )
+        assert all(degree <= bound for degree, bound in zip(degrees, [3, 2, 1]))
+        return factor
+    raise AssertionError("No nonnegative triangular factor found")
+
+
+def connected(vertices, edges):
+    adjacency = {v: set() for v in vertices}
+    for a, b in edges:
+        adjacency[a].add(b)
+        adjacency[b].add(a)
+    seen = {vertices[0]}
+    todo = [vertices[0]]
+    while todo:
+        v = todo.pop()
+        for w in adjacency[v] - seen:
+            seen.add(w)
+            todo.append(w)
+    return len(seen) == len(vertices)
+
+
+def disk_embedding(vertices, edges):
+    """Find a spherical rotation system after adding edge (0,1).
+
+    A face incident to this edge can be chosen as the outer face, proving
+    that terminals 0 and 1 are cofacial. The edge may then be removed.
+    """
+    vertices = tuple(vertices)
+    edges = set(tuple(sorted(edge)) for edge in edges)
+    edges.add((0, 1))
+    assert connected(vertices, edges)
+    adjacency = {v: [] for v in vertices}
+    for a, b in sorted(edges):
+        adjacency[a].append(b)
+        adjacency[b].append(a)
+    choices = []
+    for v in vertices:
+        neighbors = adjacency[v]
+        assert neighbors
+        # Cyclic rotations are equivalent, so fix the first neighbor.
+        choices.append(
+            [tuple([neighbors[0], *tail]) for tail in permutations(neighbors[1:])]
+        )
+    darts = {(a, b) for a, b in edges} | {(b, a) for a, b in edges}
+    for selected in product(*choices):
+        rotation = dict(zip(vertices, selected))
+        successor = {}
+        for a, b in darts:
+            around_b = rotation[b]
+            successor[(a, b)] = (b, around_b[(around_b.index(a) + 1) % len(around_b)])
+        unseen = set(darts)
+        faces = []
+        while unseen:
+            start = min(unseen)
+            dart = start
+            face = []
+            while True:
+                assert dart in unseen
+                unseen.remove(dart)
+                face.append(dart)
+                dart = successor[dart]
+                if dart == start:
+                    break
+            faces.append(tuple(face))
+        if len(vertices) - len(edges) + len(faces) == 2:
+            assert any((0, 1) in face or (1, 0) in face for face in faces)
+            return rotation, faces
+    raise AssertionError("No disk embedding with the terminals cofacial")
+
+
+def laplacian(vertex_count, edges):
+    result = sp.zeros(vertex_count)
+    for (i, j), stiffness in edges.items():
+        assert positive(stiffness)
+        result[i, i] += stiffness
+        result[j, j] += stiffness
+        result[i, j] -= stiffness
+        result[j, i] -= stiffness
+    return clean_matrix(result)
+
+
+def response(stiffness, masses):
+    pencil = stiffness + Z * sp.diag(*masses)
+    if pencil.rows == 2:
+        return pencil
+    return clean_matrix(
+        pencil[:2, :2] - pencil[:2, 2:] * pencil[2:, 2:].inv() * pencil[2:, :2]
+    )
+
+
+def synthesize_and_verify(name, lambda1, lambda2, residue1, residue2, tau, terminal_masses):
+    lambda1, lambda2, tau = map(sp.sympify, (lambda1, lambda2, tau))
+    residue1, residue2 = sp.Matrix(residue1), sp.Matrix(residue2)
+    terminal_masses = list(map(sp.sympify, terminal_masses))
+    assert positive(lambda1) and positive(lambda2 - lambda1)
+    assert psd2(residue1) and psd2(residue2)
+    assert residue1 != sp.zeros(2) and residue2 != sp.zeros(2)
+    assert nonnegative(residue1[0, 1])
+    assert nonnegative(residue1[0, 1] + residue2[0, 1])
+    assert nonnegative(tau) and all(nonnegative(mass) for mass in terminal_masses)
+    static_proper = residue1 / lambda1 + residue2 / lambda2
+    assert positive(tau + static_proper[0, 1])
+    polynomial = sp.diag(*(static_proper * ONE2)) + tau * L2
+    target = polynomial + Z * sp.diag(*terminal_masses)
+    target -= residue1 / (Z + lambda1) + residue2 / (Z + lambda2)
+
+    a, c, d = residue1[0, 0], residue1[0, 1], residue1[1, 1]
+    if positive(a):
+        b = sp.Matrix([sp.sqrt(a), c / sp.sqrt(a)])
+        gamma = clean(d - c * c / a)
+    else:
+        assert a == 0 and c == 0
+        b = sp.Matrix([0, sp.sqrt(d)])
+        gamma = sp.Integer(0)
+    same(b * b.T + sp.diag(0, gamma), residue1)
+    gram = sp.ones(1, 1).row_join(b.T).col_join(b.row_join(b * b.T + residue2))
+    factor = nonnegative_factor3(gram)
+    u = factor[0, :].T
+    coupling = factor[1:, :].T
+    n = factor.cols
+    delta = lambda2 - lambda1
+    dynamic = lambda2 * sp.eye(n) - delta * u * u.T
+    v = clean_matrix(
+        coupling * ONE2 / lambda2
+        + delta * u * (b.T * ONE2)[0] / (lambda1 * lambda2)
+    )
+    same(dynamic * v, coupling * ONE2)
+    assert all(positive(value) for value in v)
+    same(coupling.T * u, b)
+    same(coupling.T * coupling, b * b.T + residue2)
+    s = clean((u.T * v)[0])
+    assert positive(s)
+
+    hub = 2 + n
+    has_leaf = positive(gamma)
+    count = 3 + n + int(has_leaf)
+    masses = terminal_masses + [clean(value * value) for value in v] + [sp.Integer(0)]
+    if has_leaf:
+        masses.append(clean(gamma / lambda1**2))
+    edges = {}
+
+    def add_edge(i, j, stiffness):
+        stiffness = clean(stiffness)
+        assert nonnegative(stiffness)
+        if stiffness != 0:
+            edge = tuple(sorted((i, j)))
+            edges[edge] = clean(edges.get(edge, 0) + stiffness)
+
+    for i in range(n):
+        for terminal in range(2):
+            add_edge(2 + i, terminal, v[i] * coupling[i, terminal])
+        add_edge(2 + i, hub, delta * s * u[i] * v[i])
+    if has_leaf:
+        add_edge(count - 1, 1, gamma / lambda1)
+    add_edge(0, 1, tau)
+    assert connected(tuple(range(count)), edges)
+    assert count <= 7 and len(edges) <= 8
+    assert sum(hub in edge for edge in edges) <= 3
+    disk_embedding(range(count), edges)
+    stiffness = laplacian(count, edges)
+    same(response(stiffness, masses), target)
+
+    # Eliminate only the massless hub, using a scalar Schur complement.
+    keep = [i for i in range(count) if i != hub]
+    reduced = stiffness.extract(keep, keep)
+    reduced -= (
+        stiffness.extract(keep, [hub])
+        * stiffness.extract([hub], keep)
+        / stiffness[hub, hub]
+    )
+    reduced = clean_matrix(reduced)
+    reduced_masses = [masses[i] for i in keep]
+    same(reduced * sp.ones(len(keep), 1), sp.zeros(len(keep), 1))
+    reduced_edges = {}
+    for i, j in combinations(range(len(keep)), 2):
+        value = clean(-reduced[i, j])
+        assert nonnegative(value)
+        if value != 0:
+            reduced_edges[(i, j)] = value
+    same(laplacian(len(keep), reduced_edges), reduced)
+    same(response(reduced, reduced_masses), target)
+    assert len(keep) <= 6 and len(reduced_edges) <= 8
+    assert all(positive(mass) for mass in reduced_masses[2:])
+    assert connected(tuple(range(len(keep))), reduced_edges)
+    disk_embedding(range(len(keep)), reduced_edges)
+    same(target.subs(Z, 0), (tau + static_proper[0, 1]) * L2)
+    assert residue1.rank() + residue2.rank() <= len(keep) - 2
+    print(
+        f"{name}: {len(keep)-2} positive interior masses, "
+        f"{len(keep)} vertices, {len(reduced_edges)} springs; "
+        "exact Schur identity and terminal-cofacial planarity verified."
+    )
+
+
+def main():
+    rat = sp.Rational
+    examples = [
+        (
+            "signed fast coefficient, full ranks",
+            2, 5, [[4, 2], [2, 3]], [[1, -rat(3, 2)], [-rat(3, 2), 4]],
+            rat(2, 7), [rat(1, 3), rat(2, 5)],
+        ),
+        (
+            "zero total off-diagonal coefficient",
+            1, 3, [[1, 1], [1, 2]], [[2, -1], [-1, 2]],
+            0, [0, 0],
+        ),
+        (
+            "two rank-one residues with a signed fast coefficient",
+            2, 7, [[4, 2], [2, 1]], [[1, -1], [-1, 1]],
+            0, [0, rat(1, 2)],
+        ),
+        (
+            "diagonal slow residue, connecting fast residue",
+            3, 8, [[1, 0], [0, 4]], [[2, 1], [1, 2]],
+            0, [0, 0],
+        ),
+        (
+            "zero leading slow diagonal",
+            2, 9, [[0, 0], [0, 9]], [[2, 1], [1, 1]],
+            0, [rat(1, 4), 0],
+        ),
+        (
+            "four necessary active states",
+            1, 2, [[1, 0], [0, 4]], [[9, 0], [0, 16]],
+            1, [0, 0],
+        ),
+        (
+            "proper term at only one terminal",
+            1, 3, [[0, 0], [0, 1]], [[0, 0], [0, 4]],
+            1, [0, 0],
+        ),
+    ]
+    for example in examples:
+        synthesize_and_verify(*example)
+    print("All seven exact synthesis and planarity checks passed.")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+
+## Appendix E. Compact normalization and an exact finite-support criterion
+
+This appendix gives an exact reformulation of finite symmetric positive realization. It gives neither a bound on the number of vertices nor a planarity criterion. All claims below are proved directly.
+
+### E.1. Data and positive extensions
+
+Let $\Lambda\in\mathbb R^{r\times r}$ be symmetric positive definite, let $C\in\mathbb R^{r\times n}$, and assume the symmetric realization is minimal:
+
+\[
+\operatorname{span}\{\Lambda^k C_i:k\ge0,\ 1\le i\le n\}=\mathbb R^r,
+\tag{E.1}
+\]
+
+where $C_i$ denotes column $i$. Assume $r\ge1$. Write
+
+\[
+F(z)=C^{\mathsf T}(\Lambda+zI)^{-1}C,
+\qquad h=\Lambda^{-1}C\mathbf1.
+\tag{E.2}
+\]
+
+A **finite positive extension** consists of an integer $N$, a symmetric positive definite matrix $\widehat K\in\mathbb R^{N\times N}$ with nonpositive off-diagonal entries, and a matrix $U\in\mathbb R^{N\times r}$, such that
+
+\[
+U^{\mathsf T}U=I_r,
+\qquad \widehat K U=U\Lambda,
+\qquad \widehat B:=UC\ge0
+\tag{E.3}
+\]
+
+entrywise. These identities imply
+
+\[
+\widehat B^{\mathsf T}(\widehat K+zI)^{-1}\widehat B=F(z).
+\tag{E.4}
+\]
+
+Conversely, any symmetric realization of $F$ with $\widehat K\succ0$, nonpositive off-diagonal entries, and $\widehat B\ge0$ yields (E.3). Indeed, equality of the expansions at infinity gives equality of all moments. The map $\Lambda^k C_i\mapsto\widehat K^k\widehat B_i$ consequently preserves every inner product, since the relevant inner products are moments of order $k+\ell$. It extends, by (E.1), to an isometry $U$ with the required intertwining identities.
+
+### E.2. A compact polytope containing every normalized row
+
+Let $\lambda_1,\ldots,\lambda_s$ be the distinct eigenvalues of $\Lambda$. Choose a rational number $\alpha>0$ small enough that
+
+\[
+\sum_{\ell=1}^s\frac{\alpha}{\lambda_\ell+\alpha}<1,
+\qquad S=(\Lambda+\alpha I)^{-1}.
+\tag{E.5}
+\]
+
+Such a rational number exists. Set $x_\ell=(\lambda_\ell+\alpha)^{-1}$, let $e_k$ be the elementary symmetric polynomial of degree $k$ in these $s$ numbers, with $e_0=1$, and put
+
+\[
+\Delta=\prod_{\ell=1}^s(1-\alpha x_\ell)>0,
+\qquad
+a_j=\frac{\alpha^{j-1}}{\Delta}
+\sum_{k=0}^{s-j}(-\alpha)^k e_k
+\quad(1\le j\le s).
+\tag{E.6}
+\]
+
+Then every $a_j>0$, and
+
+\[
+\Lambda^{-1}=\sum_{j=1}^s a_jS^j.
+\tag{E.7}
+\]
+
+For positivity, the numbers $b_k=\alpha^ke_k$ satisfy $b_0=1$, $b_1<1$, and
+$b_{k+1}\le b_1b_k/(k+1)<b_k$. Every alternating partial sum in (E.6) is therefore positive, by pairing successive terms. To verify (E.7), put $p(t)=\sum_{j=1}^s a_jt^j$. Substitution of (E.6) gives the polynomial identity
+
+\[
+(1-\alpha t)p(t)-t
+=-\frac{\alpha^s}{\Delta}\,t\prod_{\ell=1}^s(t-x_\ell).
+\]
+
+Thus $p(x_\ell)=x_\ell/(1-\alpha x_\ell)=1/\lambda_\ell$, proving (E.7) by the spectral decomposition.
+
+Define
+
+\[
+\boxed{
+P=\{y\in\mathbb R^r:
+h^{\mathsf T}y=1,\quad
+y^{\mathsf T}S^jC_i\ge0
+\text{ for }0\le j\le s,\ 1\le i\le n\}.}
+\tag{E.8}
+\]
+
+This set is a compact polytope, possibly empty. To prove boundedness, first note that the vectors $S^jC_i$, $1\le j\le s$, span $\mathbb R^r$. The matrix $(x_\ell^j)_{\ell,j=1}^s$ is invertible, so their span equals the span of the spectral projections of the $C_i$, which is all of $\mathbb R^r$ by (E.1). Moreover, (E.7) gives
+
+\[
+h=\sum_{i=1}^n\sum_{j=1}^s a_j S^j C_i.
+\tag{E.9}
+\]
+
+For $y\in P$, every summand in
+$1=h^{\mathsf T}y=\sum_{i,j}a_j y^{\mathsf T}S^jC_i$
+is nonnegative. Hence
+$0\le y^{\mathsf T}S^jC_i\le1/a_j$.
+These bounds on a spanning set of linear functionals bound $y$. Closedness follows from (E.8). Equivalently, (E.9) expresses $h$ as a strictly positive combination of a spanning set of cone generators, so $h$ lies in the interior of their cone. If the coefficients of $\Lambda,C$ are real algebraic, all coefficients defining $P$ are real algebraic and the construction is effective.
+
+### E.3. Exact finite-support equivalence
+
+Define the nonnegative function
+
+\[
+\rho(y)=y^{\mathsf T}C\mathbf1\qquad(y\in P).
+\tag{E.10}
+\]
+
+**Proposition.** A finite positive extension exists if and only if there are a finite integer $N$, vectors $y_1,\ldots,y_N\in P$, numbers $\mu_i>0$, and numbers $c_{ij}=c_{ji}\ge0$, with $c_{ii}=0$, satisfying
+
+\[
+\boxed{\sum_{i=1}^N\mu_i y_i y_i^{\mathsf T}=I_r,}
+\tag{E.11}
+\]
+
+and, at every index $i$,
+
+\[
+\boxed{
+\sum_{j=1}^N c_{ij}(y_i-y_j)
++\mu_i\rho(y_i)y_i
+=\mu_i\Lambda y_i.}
+\tag{E.12}
+\]
+
+The numbers $c_{ij}$ are symmetric conductances. Equivalently, the jump rates $q_{ij}=c_{ij}/\mu_i$ satisfy the reversibility identity $\mu_iq_{ij}=\mu_jq_{ji}$; equation (E.12) specifies their drift at each support point.
+
+#### Necessity
+
+Start with (E.3). A positive definite symmetric matrix with nonpositive off-diagonal entries has a nonnegative inverse, strictly positive within each connected block of its off-diagonal graph. For completeness, choose $\beta$ greater than its largest eigenvalue and write its inverse as the convergent series
+$\beta^{-1}\sum_{k\ge0}(I-\widehat K/\beta)^k$.
+Every summand is nonnegative; a path of negative off-diagonal entries gives strict positivity between its endpoints. The same argument applies to $\widehat K+\alpha I$.
+
+Delete any connected block on which $\widehat B$ is zero. The corresponding rows of $U$ are zero: from (E.3), they annihilate every $\Lambda^k C_i$, so (E.1) applies. Deletion therefore preserves $U^{\mathsf T}U=I_r$. On the remaining blocks,
+
+\[
+d:=\widehat K^{-1}\widehat B\mathbf1=Uh>0.
+\]
+
+Set $\mu_i=d_i^2$, $y_i=U_{i,:}^{\mathsf T}/d_i$, and
+$c_{ij}=-\widehat K_{ij}d_id_j$ for $i\ne j$. Then $h^{\mathsf T}y_i=1$. Also
+
+\[
+US^jC=(\widehat K+\alpha I)^{-j}\widehat B\ge0
+\qquad(0\le j\le s),
+\]
+
+so $y_i\in P$. The isometry identity gives (E.11). The identity $\widehat Kd=\widehat B\mathbf1$ gives
+
+\[
+\widehat K_{ii}=\rho(y_i)+\frac{1}{\mu_i}\sum_jc_{ij}.
+\tag{E.13}
+\]
+
+Substituting $U_{i,:}=\sqrt{\mu_i}y_i^{\mathsf T}$ and (E.13) into $\widehat K U=U\Lambda$ gives (E.12).
+
+#### Sufficiency, including strict positive definiteness
+
+Given (E.11)–(E.12), set
+
+\[
+U_{i,:}=\sqrt{\mu_i}y_i^{\mathsf T},\qquad
+\widehat K_{ij}=-\frac{c_{ij}}{\sqrt{\mu_i\mu_j}}\ (i\ne j),
+\qquad
+\widehat K_{ii}=\rho(y_i)+\frac{1}{\mu_i}\sum_jc_{ij}.
+\tag{E.14}
+\]
+
+Equations (E.11)–(E.12) give $U^{\mathsf T}U=I_r$ and $\widehat K U=U\Lambda$. The inequalities with $j=0$ in (E.8) give $UC\ge0$. For every $v\in\mathbb R^N$,
+
+\[
+v^{\mathsf T}\widehat Kv
+=\sum_{i<j}c_{ij}
+\left(\frac{v_i}{\sqrt{\mu_i}}-\frac{v_j}{\sqrt{\mu_j}}\right)^2
++\sum_i\rho(y_i)v_i^2\ge0.
+\tag{E.15}
+\]
+
+Every connected block of the graph $c_{ij}>0$ has some index with $\rho(y_i)>0$. Otherwise, summing (E.12) over such a block $J$ cancels all conductance terms and yields
+$\Lambda\sum_{i\in J}\mu_i y_i=0$.
+Invertibility of $\Lambda$ gives $\sum_{i\in J}\mu_i y_i=0$, whose scalar product with $h$ contradicts
+$\sum_{i\in J}\mu_i>0$.
+Consequently equality in (E.15) forces $v=0$: the first sum makes $v_i/\sqrt{\mu_i}$ constant on each block, and a positive killing term makes that constant zero. Thus $\widehat K\succ0$, proving (E.3).
+
+Two useful identities follow immediately from (E.8) and (E.11):
+
+\[
+\sum_i\mu_i y_i=h,
+\qquad
+\sum_i\mu_i=\|h\|^2.
+\tag{E.16}
+\]
+
+Repeated support points may be merged by adding their $\mu_i$ and summing their conductances to every other merged group; (E.11)–(E.12) are preserved.
+
+### E.4. Connection to scalar spring–mass networks
+
+Consider
+$W(z)=A+zD-F(z)$.
+In addition to (E.1)–(E.2), assume
+
+\[
+A=A^{\mathsf T},\quad A_{ij}\le0\ (i\ne j),\quad
+D\text{ diagonal and nonnegative},\quad
+A\mathbf1=C^{\mathsf T}h.
+\tag{E.17}
+\]
+
+A solution of (E.11)–(E.12) gives an explicit scalar network, without a planarity assertion. Give interior vertex $i$ mass $\mu_i$; use interior spring stiffness $c_{ij}$; join interior vertex $i$ to terminal $t$ with stiffness
+
+\[
+k_{it}=\mu_i y_i^{\mathsf T}C_t\ge0;
+\]
+
+join distinct terminals $t,u$ with stiffness $-A_{tu}$; and give the terminals the masses in $D$. Omit springs whose stipulated stiffness is zero. Formula (E.16), together with (E.17), verifies the terminal diagonal entries of the Laplacian. The interior block is
+$\operatorname{diag}(\sqrt\mu)\widehat K\operatorname{diag}(\sqrt\mu)$,
+and its terminal coupling is
+$-\operatorname{diag}(\sqrt\mu)UC$.
+Equation (E.4) therefore proves that the network response is exactly $W$.
+
+Every interior conductance block is connected to a terminal, by the strict-positive-definiteness argument. If $\operatorname{rank}W(0)=n-1$, the full spring graph is connected: the invertible interior block and Schur complementation give $\operatorname{rank}L=N+n-1$, so the Laplacian has a one-dimensional kernel. Conversely, eliminating massless interior vertices of an allowed connected scalar network gives a positive symmetric realization of $F$, and therefore the finite-support data above.
+
+For a fixed $N$, (E.8), (E.11), and (E.12) are finite polynomial equalities and inequalities in the unknown support points, masses, and conductances. Compactness of $P$ and the fixed total mass (E.16) do not supply a bound on $N$, and no such bound is asserted here.
+
+Appendix I gives a concrete failure of the direct second-moment support bound: three active dimensions can require seven positive interior masses, exceeding $r(r+1)/2=6$. Preserving (E.11) alone does not preserve the force equations (E.12). No claim is made that seven is an upper bound for other rank-three inputs.
+
+## Appendix F. A common nonnegative Gram factor still does not suffice
+
+### Statement and scope
+
+There is an explicit rational five-terminal response $W_*(z)$ with three simple negative poles such that:
+
+1. For every fixed real $\zeta>0$, $W_*(\zeta)$ is the response at $z=\zeta$ of a connected scalar spring–mass network embedded in a disk with terminal order $0,1,2,3,4$.
+2. Its proper part has positive semidefinite spectral coefficients, and every finite joint Gram matrix of its exponential kernel is completely positive. All these Gram matrices use restrictions of **one common five-coordinate nonnegative factor**.
+3. No finite scalar spring–mass network realizes the whole rational function $W_*(z)$. This impossibility holds without imposing planarity and permits arbitrarily many unobservable internal modes.
+
+This is a counterexample to a proposed characterization by pointwise planar tests and joint complete positivity. It is not an undecidability theorem and does not settle the general Q18 decision problem.
+
+The pentagon, its stationary nonreversible generator, and the reversible-flow separator are adapted from Samuil Petkov, *Complete positivity and equilibrium realizations of reversible observations*, Hexagon 2611.00658v1, Appendix C. The cited identifier is a Hexagon identifier, not an arXiv identifier. The reduction to a matrix resolvent and the addition of the unit five-cycle are proved below. All finite rational calculations are checked by the accompanying complete program, **q18_joint_cp_no_symmetric_extension.py**.
+
+### F.1. The rational matrix
+
+Index the terminals by $0,1,2,3,4$ in cyclic order. Put
+
+\[
+b=\begin{pmatrix}2\\2\\2\\8/5\\2\end{pmatrix},\qquad
+a=\begin{pmatrix}-2\\2\\2\\0\\-2\end{pmatrix},\qquad
+c=\begin{pmatrix}-2\\-2\\1\\2\\1\end{pmatrix},
+\qquad
+\sigma_x=\frac{17}{35},\quad \sigma_y=\frac{18}{35}.
+\tag{F.1}
+\]
+
+Let $J$ be the adjacency matrix of the five-cycle with edges
+$\{0,1\},\{1,2\},\{2,3\},\{3,4\},\{4,0\}$, each of weight one, and let $L_{C_5}=2I-J$. Define
+
+\[
+F(z)=
+\frac{bb^{\mathsf T}}{z+1}
++\frac{\sigma_x aa^{\mathsf T}}{z+21/10}
++\frac{\sigma_y cc^{\mathsf T}}{z+61/10},
+\qquad
+A=L_{C_5}+\operatorname{diag}\!\left(\frac{48}{5}b\right),
+\tag{F.2}
+\]
+
+\[
+\boxed{W_*(z)=A-F(z).}
+\tag{F.3}
+\]
+
+The three coefficients displayed in $F$ are nonzero positive semidefinite matrices of rank one. The poles are distinct and negative. Moreover,
+
+\[
+b^{\mathsf T}\mathbf1=\frac{48}{5},\qquad
+a^{\mathsf T}\mathbf1=c^{\mathsf T}\mathbf1=0,
+\qquad
+W_*(z)\mathbf1=\frac{48}{5}\frac{z}{z+1}b.
+\tag{F.4}
+\]
+
+In particular $W_*(0)\mathbf1=0$. Sections F.2–F.3 establish positivity and pointwise planar realizability. Sections F.4–F.6 prove the absence of a common network.
+
+### F.2. One nonnegative factor for every joint Gram matrix
+
+The exponential kernel whose Laplace transform is $F$ is
+
+\[
+G(t)=e^{-t}
+\left[
+bb^{\mathsf T}
++\sigma_x e^{-11t/10}aa^{\mathsf T}
++\sigma_y e^{-51t/10}cc^{\mathsf T}
+\right],
+\qquad t\ge0.
+\tag{F.5}
+\]
+
+Set $\alpha=11/10$, $\beta=51/10$. Use the five points
+
+\[
+p_0=(1,0),\quad p_1=(0,1),\quad p_2=(-1,0),\quad
+p_3=(-3/5,-4/5),\quad p_4=(3/5,-4/5),
+\tag{F.6}
+\]
+
+with weights
+
+\[
+\omega=\frac1{28}(5,8,5,5,5)^{\mathsf T}.
+\tag{F.7}
+\]
+
+Let $P$ be the $5\times2$ matrix with rows $p_i$, $H=[\mathbf1\ \ P]$, $D_\omega=\operatorname{diag}(\omega)$, and
+
+\[
+R=\begin{pmatrix}b^{\mathsf T}\\a^{\mathsf T}\\c^{\mathsf T}\end{pmatrix}.
+\]
+
+The rational row generator
+
+\[
+Q=\frac1{2520}
+\begin{pmatrix}
+-2979&1304&45&605&1025\\
+45&-7180&45&3545&3545\\
+45&1304&-2979&1025&605\\
+45&4440&2817&-7347&45\\
+2817&4440&45&45&-7347
+\end{pmatrix}
+\tag{F.8}
+\]
+
+satisfies the following identities:
+
+\[
+Q\mathbf1=0,\quad \omega^{\mathsf T}Q=0,\quad
+QH=H\operatorname{diag}(0,-\alpha,-\beta),\quad
+H^{\mathsf T}D_\omega H=\operatorname{diag}(1,\sigma_x,\sigma_y).
+\tag{F.9}
+\]
+
+Every off-diagonal entry of $Q$ is positive. The matrix of facet values is
+
+\[
+HR=
+\begin{pmatrix}
+0&4&4&8/5&0\\
+0&0&3&18/5&3\\
+4&0&0&8/5&4\\
+24/5&12/5&0&0&12/5\\
+12/5&24/5&12/5&0&0
+\end{pmatrix}\ge0.
+\tag{F.10}
+\]
+
+Define a $5\times5$ matrix for every $t\ge0$:
+
+\[
+\mathcal H(t)=e^{-t}D_\omega^{1/2}e^{tQ}HR.
+\tag{F.11}
+\]
+
+It is entrywise nonnegative. Indeed, choose $\gamma$ so that $Q+\gamma I\ge0$; then
+$e^{tQ}=e^{-\gamma t}\sum_{k\ge0}t^k(Q+\gamma I)^k/k!\ge0$.
+Equations (F.9) give, for all $s,t\ge0$,
+
+\[
+\begin{aligned}
+\mathcal H(t)^{\mathsf T}\mathcal H(s)
+&=e^{-(t+s)}
+R^{\mathsf T}e^{t\Theta}
+\operatorname{diag}(1,\sigma_x,\sigma_y)
+e^{s\Theta}R\\
+&=G(t+s),
+\qquad \Theta=\operatorname{diag}(0,-\alpha,-\beta).
+\end{aligned}
+\tag{F.12}
+\]
+
+Consequently, for any finite list of pairs $(i_\ell,t_\ell)$, with $i_\ell\in\{0,\ldots,4\}$ and $t_\ell\ge0$, the matrix
+
+\[
+\mathcal G_{\ell m}=G_{i_\ell i_m}(t_\ell+t_m)
+\tag{F.13}
+\]
+
+is the Gram matrix of the nonnegative vectors
+$\mathcal H(t_\ell)e_{i_\ell}\in\mathbb R_{\ge0}^{5}$.
+This is one factor indexed by all terminal–time pairs, not separately selected factorizations for different finite tests.
+
+Since the off-diagonal entries of $Q$ are positive, $e^{tQ}$ is strictly positive for $t>0$. Each column of (F.10) is nonzero. Thus (F.12), with one argument zero, also shows $G_{ij}(t)>0$ for every $i,j$ and $t>0$. Integration gives
+
+\[
+F_{ij}(z)=\int_0^\infty e^{-zt}G_{ij}(t)\,dt>0
+\qquad(z\ge0).
+\tag{F.14}
+\]
+
+The generator $Q$ is not reversible with respect to $\omega$:
+$D_\omega Q\ne Q^{\mathsf T}D_\omega$.
+Equation (F.12) holds because its action on the three-dimensional span of the columns of $H$ is self-adjoint for the weighted inner product in (F.9). The proof does not assert self-adjointness on all five coordinates.
+
+### F.3. Every fixed argument has a circular planar realization
+
+For $z\ge0$, define
+
+\[
+r(z)=W_*(z)\mathbf1,\qquad
+\Lambda(z)=W_*(z)-\operatorname{diag}(r(z)),\qquad
+g_{ij}(z)=J_{ij}+F_{ij}(z)\quad(i\ne j).
+\tag{F.15}
+\]
+
+Then $\Lambda(z)$ is symmetric, has zero row sums, and has off-diagonal entries $-g_{ij}(z)<0$. As a matrix it is the Laplacian of a complete graph with positive edge weights; hence its rank is four. The question here is whether the same matrix is the boundary response of a graph embedded in a disk.
+
+Curtis–Ingerman–Morrow, Definition 1.1 and Theorem 3, characterize circular planar response matrices by symmetry, zero row sums, and nonnegativity of every signed circular minor. For five terminals these minors have size at most two. Up to symmetry and cyclic permutation, the size-two tests are, for each $i<j<k<l$,
+
+\[
+A_{ijkl}=g_{il}g_{jk}-g_{ik}g_{jl}>0,\qquad
+B_{ijkl}=g_{ij}g_{kl}-g_{ik}g_{jl}>0.
+\tag{F.16}
+\]
+
+There are ten tests. The following table verifies all ten identically as rational functions. Put
+
+\[
+\Delta(z)=245(z+1)(10z+21)(10z+61)
+\tag{F.17}
+\]
+
+and define
+
+\[
+\begin{aligned}
+N_1(z)&=16(25z+382)(70z+419),\\
+N_2(z)&=(70z+643)(350z^2+2925z+5347),\\
+N_3(z)&=5(70z+419)(70z^2+913z+3699),\\
+N_4(z)&=20(3150z^2+36899z+86186),\\
+N_5(z)&=24500z^3+449400z^2+2736305z+5054257,\\
+N_6(z)&=4(6300z^2+105520z+286561).
+\end{aligned}
+\tag{F.18}
+\]
+
+| $i,j,k,l$ | $\Delta A_{ijkl}$ | $\Delta B_{ijkl}$ |
+|---|---:|---:|
+| $0,1,2,3$ | $N_1$ | $N_2$ |
+| $0,1,2,4$ | $N_3$ | $N_4$ |
+| $0,1,3,4$ | $N_1$ | $N_2$ |
+| $0,2,3,4$ | $N_5$ | $N_6$ |
+| $1,2,3,4$ | $N_6$ | $N_5$ |
+
+All displayed numerators and the denominator are positive for $z\ge0$. Thus $\Lambda(z)$ has a connected circular planar static realization for every such $z$.
+
+Fix $\zeta>0$, choose a static spring network realizing $\Lambda(\zeta)$, and put mass
+
+\[
+m_i^{(\zeta)}=\frac{r_i(\zeta)}{\zeta}
+=\frac{48}{5}\frac{b_i}{\zeta+1}>0
+\tag{F.19}
+\]
+
+at terminal $i$. Put zero mass at every interior vertex. At $z=\zeta$, its response is exactly $W_*(\zeta)$. The graph and spring constants may depend on $\zeta$.
+
+This also proves $W_*(z)\succ0$ for every $z>0$: $\Lambda(z)$ is positive semidefinite and $\operatorname{diag}(r(z))$ is positive definite.
+
+### F.4. A common network would give a symmetric nonnegative resolvent
+
+Suppose, for contradiction, that one allowed finite network realizes $W_*(z)$ for every $z>0$. No use of its embedding will be made.
+
+Eliminate its zero-mass interior vertices first. This produces a weighted Laplacian $\widehat L$ on the terminals and positive-mass interior vertices. Its off-diagonal entries remain nonpositive: the eliminated principal Laplacian block is positive definite with entrywise nonnegative inverse, so the Schur complement subtracts an entrywise nonnegative matrix from the remaining off-diagonal entries. For the inverse sign, a positive definite symmetric matrix $S$ with nonpositive off-diagonal entries admits $S=\rho I-N$, with $N\ge0$ and spectral radius less than $\rho$, by taking $\rho$ larger than the largest eigenvalue of $S$; expand $S^{-1}=\rho^{-1}\sum_{k\ge0}(N/\rho)^k$. Zero row sums are preserved by the Schur complement.
+
+Let $I_+$ be the remaining interior vertex set and $M_+$ its positive diagonal mass matrix. If $I_+$ is empty, the response is affine in $z$, already contradicting (F.3). Otherwise set
+
+\[
+K=M_+^{-1/2}\widehat L_{I_+,I_+}M_+^{-1/2},
+\qquad
+C=-M_+^{-1/2}\widehat L_{I_+,T}.
+\tag{F.20}
+\]
+
+Then $K$ is symmetric positive definite, $K_{ij}\le0$ for $i\ne j$, and $C\ge0$. Schur complementation gives
+
+\[
+W_*(z)=zD+\widehat L_{TT}
+-C^{\mathsf T}(zI+K)^{-1}C,
+\tag{F.21}
+\]
+
+where $D\ge0$ is the diagonal terminal mass matrix. The proper term tends to zero at infinity. Comparing polynomial parts of (F.3) and (F.21) forces
+$D=0$ and $\widehat L_{TT}=A$. Therefore
+
+\[
+F(z)=C^{\mathsf T}(zI+K)^{-1}C.
+\tag{F.22}
+\]
+
+We now rule out (F.22) for **every finite dimension**, without requiring the additional Laplacian identities of a physical network.
+
+### F.5. Reduction of every hidden dimension to the same five points
+
+Assume that (F.22) holds for some symmetric positive definite $K$ with nonpositive off-diagonal entries and some entrywise nonnegative $C$.
+
+#### F.5.1 Three active eigenvectors and a strictly positive slow vector
+
+Let $P_\lambda$ denote the orthogonal spectral projections of $K$. Its resolvent has coefficients
+$C^{\mathsf T}P_\lambda C=(P_\lambda C)^{\mathsf T}(P_\lambda C)$.
+Comparing with (F.2) shows that $P_\lambda C=0$ except at
+$1,21/10,61/10$. Because each of the three remaining coefficients has rank one, there are orthonormal real vectors $u,v,w$ such that
+
+\[
+Ku=u,\qquad Kv=\frac{21}{10}v,\qquad Kw=\frac{61}{10}w,
+\tag{F.23}
+\]
+
+\[
+C=ub^{\mathsf T}+\sqrt{\sigma_x}\,va^{\mathsf T}
++\sqrt{\sigma_y}\,wc^{\mathsf T}.
+\tag{F.24}
+\]
+
+The signs of these vectors are chosen to give the displayed rows. Other eigenspaces of $K$, of arbitrary dimension, are permitted.
+
+Multiplying (F.24) by $\mathbf1$ gives the crucial identity
+
+\[
+C\mathbf1=\frac{48}{5}u.
+\tag{F.25}
+\]
+
+Since $C\ge0$, $u\ge0$. Split $K$ into its irreducible diagonal blocks, using the graph of its strictly negative off-diagonal entries. Discard any block on which $C$ vanishes; it contributes zero to (F.22). On every remaining block $u$ is nonzero by (F.25), and is strictly positive. Indeed, if $u_i=0$, then the $i$-th equation $Ku=u$ is
+$\sum_{j\ne i}K_{ij}u_j=0$, a sum of nonpositive terms. Hence $u_j=0$ at every adjacent vertex; connectedness of that block propagates zero to the whole block, a contradiction.
+
+Thus, after discarding inactive blocks, $u_i>0$ at every retained coordinate. Every spectral projection of a block diagonal matrix is block diagonal. Since $C$ is zero on each discarded block, its three spectral projections are zero there, and hence so are $u,v,w$. These three vectors therefore remain orthonormal after the restriction.
+
+#### F.5.2 The facet constraints and the moment constraints
+
+For every retained coordinate define
+
+\[
+\mu_i=u_i^2,\qquad
+x_i=\sqrt{\sigma_x}\frac{v_i}{u_i},\qquad
+y_i=\sqrt{\sigma_y}\frac{w_i}{u_i}.
+\tag{F.26}
+\]
+
+The $\mu_i$ are strictly positive and sum to one. Dividing the $i$-th row of $C$ by $u_i$ gives
+
+\[
+b_j+a_jx_i+c_jy_i\ge0
+\quad(j=0,\ldots,4).
+\tag{F.27}
+\]
+
+The five inequalities in (F.27) define exactly
+
+\[
+\mathcal P=\operatorname{conv}\{p_0,p_1,p_2,p_3,p_4\}.
+\tag{F.28}
+\]
+
+Here is a finite verification of this assertion. The five normal vectors $(a_j,c_j)$ sum to zero and span $\mathbb R^2$. A recession direction $d$ would satisfy $(a_j,c_j)\cdot d\ge0$ for all $j$; summing makes every such inner product zero, and spanning then forces $d=0$. Thus the feasible polygon is bounded. Intersecting each pair of nonparallel facet lines and retaining the feasible intersections gives precisely the five points (F.6). The accompanying program checks all ten pairs exactly.
+
+Orthogonality in (F.23)–(F.24) gives
+
+\[
+\begin{gathered}
+\sum_i\mu_i x_i=\sum_i\mu_i y_i=\sum_i\mu_i x_i y_i=0,\\
+\sum_i\mu_i x_i^2=\sigma_x,\qquad
+\sum_i\mu_i y_i^2=\sigma_y.
+\end{gathered}
+\tag{F.29}
+\]
+
+Each vertex of $\mathcal P$ has Euclidean norm one. Every other point of this polygon has norm strictly less than one, because a nontrivial convex combination of distinct unit-circle points lies strictly within the unit disk. But (F.29) gives
+
+\[
+\sum_i\mu_i(x_i^2+y_i^2)=\sigma_x+\sigma_y=1.
+\tag{F.30}
+\]
+
+All $\mu_i$ are positive. Hence every $(x_i,y_i)$ is one of the five vertices $p_0,\ldots,p_4$.
+
+The total weight assigned to each vertex is necessarily $\omega$. The moment matrix whose columns are
+$(1,x,y,x^2,xy,y^2)^{\mathsf T}$ evaluated at the five vertices has column rank five: the determinant using its first five rows is $1728/625$. The vector $\omega$ satisfies all moments (F.29), so it is their unique solution.
+
+#### F.5.3 Reversible dynamics aggregate to symmetric conductances
+
+Let $U=\operatorname{diag}(u)$ and define
+
+\[
+\widetilde Q=I-U^{-1}KU.
+\tag{F.31}
+\]
+
+It is a row generator:
+$\widetilde Q\mathbf1=0$, and its off-diagonal entries are nonnegative. It is reversible with stationary weights $\mu_i=u_i^2$, since for $i\ne j$
+
+\[
+\gamma_{ij}:=\mu_i\widetilde Q_{ij}=-u_iK_{ij}u_j
+=\gamma_{ji}\ge0.
+\tag{F.32}
+\]
+
+Equations (F.23) give
+
+\[
+\widetilde Qx=-\alpha x,\qquad
+\widetilde Qy=-\beta y.
+\tag{F.33}
+\]
+
+Group coordinates according to which vertex $p_\ell$ equals $(x_i,y_i)$. For $\ell\ne m$, sum $\gamma_{ij}$ over pairs in groups $\ell,m$, and call the result $\Gamma_{\ell m}$. These sums are symmetric and nonnegative. Summing (F.33), multiplied by $\mu_i$, over group $\ell$ gives
+
+\[
+\sum_{m\ne\ell}\Gamma_{\ell m}(p_m-p_\ell)
+=\omega_\ell\,p_\ell\Omega,
+\qquad
+\Omega=\operatorname{diag}(-\alpha,-\beta).
+\tag{F.34}
+\]
+
+Thus every finite symmetric nonnegative resolvent (F.22), regardless of hidden dimension or unobservable modes, would produce symmetric nonnegative conductances on these five fixed points satisfying (F.34).
+
+### F.6. An exact separator forbids those conductances
+
+Associate the following row vectors with the five points:
+
+\[
+s_0=s_1=s_4=(0,0),\qquad
+s_2=(-35/3,35/3),\qquad s_3=(-21,7).
+\tag{F.35}
+\]
+
+For every pair $\ell<m$, let
+$\eta_{\ell m}=(s_\ell-s_m)\cdot(p_m-p_\ell)$.
+All ten values are nonpositive. The only nonzero values are
+
+\[
+\eta_{02}=-\frac{70}{3},\qquad
+\eta_{03}=-28,\qquad
+\eta_{24}=-28,\qquad
+\eta_{34}=-\frac{126}{5}.
+\tag{F.36}
+\]
+
+Take the inner product of (F.34) with $s_\ell$ and sum over $\ell$. Symmetry of $\Gamma$ yields
+
+\[
+\sum_\ell\omega_\ell\,s_\ell\cdot(p_\ell\Omega)
+=\sum_{\ell<m}\Gamma_{\ell m}\eta_{\ell m}\le0.
+\tag{F.37}
+\]
+
+However, the left side is exactly
+
+\[
+\beta-\frac{13}{3}\alpha
+=\frac{51}{10}-\frac{13}{3}\frac{11}{10}
+=\frac13>0.
+\tag{F.38}
+\]
+
+This contradiction proves that (F.22) has no finite solution. By Section F.4, $W_*(z)$ has no common finite scalar spring–mass realization.
+
+### F.7. Verification and references
+
+Run:
+
+~~~bash
+python q18_joint_cp_no_symmetric_extension.py
+~~~
+
+The program uses exact SymPy rational arithmetic. It verifies the generator identities, the nonnegative facet table, the polygon vertices, the full moment rank and weights, all separator coefficients and their positive required sum, the row sums of $W_*$, its rank at zero, all ten off-diagonal signs, and all ten circular minors as rational identities with positive-coefficient certificates. The argument from an arbitrary number of hidden coordinates to the five aggregate weights is proved in Section F.5; it is not inferred from checking a fixed candidate dimension.
+
+The counterexample establishes that even a common finite nonnegative factor for the entire joint Gram kernel, combined with realizability at each positive argument, is insufficient. It supplies an exact rejection certificate for this particular rational input. It does not provide a general criterion, a bound on the size of all realizable inputs, or a proof of undecidability.
+
+- Samuil Petkov, *Complete positivity and equilibrium realizations of reversible observations*, Hexagon 2611.00658v1, Appendix C, especially equations (49)–(53). [Exact version](https://hexagonmath.org/pdf/2611.00658v1). The five-point reversible-flow obstruction used here is credited to this source; the proof above is self-contained.
+- E. B. Curtis, D. Ingerman, J. A. Morrow, *Circular planar graphs and resistor networks*, **Linear Algebra and its Applications** 283 (1998), 115–150, Definition 1.1 and Theorem 3. [DOI](https://doi.org/10.1016/S0024-3795(98)10087-3); [full paper](https://math.hse.ru/data/2020/02/04/1571788208/curtis%20Circular%20planar%20graphs%20and%20resistor%20networks.pdf).
+
+### F.8. Complete exact verification code
+
+Save the following block as `q18_joint_cp_no_symmetric_extension.py` and run it with Python 3 and SymPy.
+
+```python
+#!/usr/bin/env python3
+"""Exact certificate for a pointwise-planar response with no common network.
+
+Run with Python 3 and SymPy:
+    python q18_joint_cp_no_symmetric_extension.py
+
+The kernel is
+  G(t) = exp(-t) [b b^T + (17/35) exp(-11t/10) a a^T
+                        + (18/35) exp(-51t/10) c c^T].
+The response is W(z) = L_C5 + diag((48/5)*b) - F(z), where F is the Laplace
+transform of G and every edge of C5 has stiffness one. The assertions certify
+a single nonnegative five-coordinate Gram factor for all G_ij(t+s), the ten
+strict circular-minor inequalities for every z >= 0, and the rational
+separating certificate ruling out every finite symmetric positive-definite
+Z-matrix resolvent realization.
+The proof reducing arbitrary hidden dimension to five aggregate states is
+given in Q18-common-frame-obstruction.md. These calculations do not decide
+the general network-realizability problem.
+
+Idea source: Samuil Petkov, Hexagon 2611.00658v1, Appendix C.
+https://hexagonmath.org/pdf/2611.00658v1 (not an arXiv identifier).
+"""
+
+from itertools import combinations
+
+import sympy as sp
+
+
+def verify():
+    rat = sp.Rational
+    points = sp.Matrix([
+        [1, 0], [0, 1], [-1, 0],
+        [-rat(3, 5), -rat(4, 5)], [rat(3, 5), -rat(4, 5)],
+    ])
+    mu = sp.Matrix([5, 8, 5, 5, 5]) / 28
+    weights = sp.diag(*mu)
+    ones = sp.ones(5, 1)
+    alpha, beta = rat(11, 10), rat(51, 10)
+    drift = sp.diag(-alpha, -beta)
+
+    generator = sp.Matrix([
+        [-2979, 1304, 45, 605, 1025],
+        [45, -7180, 45, 3545, 3545],
+        [45, 1304, -2979, 1025, 605],
+        [45, 4440, 2817, -7347, 45],
+        [2817, 4440, 45, 45, -7347],
+    ]) / 2520
+    assert all(generator[i, j] > 0 for i in range(5)
+               for j in range(5) if i != j)
+    assert generator * ones == sp.zeros(5, 1)
+    assert mu.T * generator == sp.zeros(1, 5)
+    assert weights * generator != generator.T * weights
+    assert generator * points == points * drift
+
+    b = sp.Matrix([2, 2, 2, rat(8, 5), 2])
+    a = sp.Matrix([-2, 2, 2, 0, -2])
+    c = sp.Matrix([-2, -2, 1, 2, 1])
+    coefficients = sp.Matrix.vstack(b.T, a.T, c.T)
+    basis = ones.row_join(points)
+    facets_at_points = basis * coefficients
+    assert coefficients.rank() == 3
+    assert all(value >= 0 for value in facets_at_points)
+    assert all(sum(facets_at_points[:, j]) > 0 for j in range(5))
+    assert coefficients * ones == sp.Matrix([rat(48, 5), 0, 0])
+    gram = sp.diag(1, rat(17, 35), rat(18, 35))
+    assert basis.T * weights * basis == gram
+    assert generator * basis == basis * sp.diag(0, -alpha, -beta)
+
+    # Thus exp(t Q) times each nonnegative facet-value column is nonnegative.
+    # On span{1,x,y}, Q is self-adjoint in the weights metric. These two
+    # identities give the common nonnegative factor for every joint Gram.
+    assert gram * sp.diag(0, -alpha, -beta) == (
+        gram * sp.diag(0, -alpha, -beta)).T
+
+    # The inequalities b_j+a_j*x+c_j*y >= 0 define precisely this pentagon.
+    normals = sp.Matrix.hstack(a, c)
+    assert normals.rank() == 2
+    assert normals.T * ones == sp.zeros(2, 1)
+    vertices = set()
+    for i, j in combinations(range(5), 2):
+        pair = sp.Matrix([list(normals[i, :]), list(normals[j, :])])
+        if pair.det() != 0:
+            candidate = pair.inv() * sp.Matrix([-b[i], -b[j]])
+            if all(value >= 0 for value in b + normals * candidate):
+                vertices.add(tuple(candidate))
+    assert vertices == {tuple(points[i, :]) for i in range(5)}
+    assert all(points[i, :].dot(points[i, :]) == 1 for i in range(5))
+
+    # Fixed covariance has trace one. Since the polygon is in the unit disk,
+    # it forces all hidden support onto the five vertices. Aggregate weights
+    # are uniquely determined because the moment evaluation has column rank 5.
+    moments = sp.Matrix([
+        [1, x, y, x*x, x*y, y*y] for x, y in points.tolist()
+    ]).T
+    assert moments.rank() == 5
+    assert moments[:5, :].det() == rat(1728, 625)
+    assert moments * mu == sp.Matrix([
+        1, 0, 0, rat(17, 35), 0, rat(18, 35),
+    ])
+    assert (gram[1, 1] + gram[2, 2]) == 1
+
+    separator = sp.Matrix([
+        [0, 0], [0, 0], [-rat(35, 3), rat(35, 3)], [-21, 7], [0, 0],
+    ])
+    pair_coefficients = {
+        (i, j): (separator[i, :] - separator[j, :]).dot(
+            points[j, :] - points[i, :])
+        for i, j in combinations(range(5), 2)
+    }
+    assert all(value <= 0 for value in pair_coefficients.values())
+    nonzero = {pair: value for pair, value in pair_coefficients.items() if value}
+    assert nonzero == {
+        (0, 2): -rat(70, 3), (0, 3): -28,
+        (2, 4): -28, (3, 4): -rat(126, 5),
+    }
+    gap = sum(mu[i] * separator[i, :].dot(points[i, :] * drift)
+              for i in range(5))
+    assert gap == beta - rat(13, 3) * alpha == rat(1, 3)
+
+    z = sp.symbols("z")
+    proper = (b * b.T / (z + 1)
+              + rat(17, 35) * a * a.T / (z + rat(21, 10))
+              + rat(18, 35) * c * c.T / (z + rat(61, 10)))
+    adjacency = sp.zeros(5)
+    for i in range(5):
+        j = (i + 1) % 5
+        adjacency[i, j] = adjacency[j, i] = 1
+    cycle_laplacian = 2 * sp.eye(5) - adjacency
+    constant = cycle_laplacian + sp.diag(*(rat(48, 5) * b))
+    response = constant - proper
+    row_sums = rat(48, 5) * b * z / (z + 1)
+    assert (response * ones - row_sums).applyfunc(sp.cancel) == sp.zeros(5, 1)
+    assert response.subs(z, 0) * ones == sp.zeros(5, 1)
+    assert response.subs(z, 0).rank() == 4
+    assert (ones.T * response.diff(z).subs(z, 0) * ones)[0] == rat(2304, 25)
+
+    def positive_coefficients(expression):
+        """Certify positivity for z >= 0 by exact polynomial coefficients."""
+        numerator, denominator = sp.fraction(sp.cancel(expression))
+        numerator, denominator = sp.Poly(numerator, z), sp.Poly(denominator, z)
+        assert numerator.TC() > 0 and denominator.TC() > 0
+        assert all(value >= 0 for value in numerator.all_coeffs())
+        assert all(value >= 0 for value in denominator.all_coeffs())
+
+    # The off-diagonal entries of the row-zero static response are -g_ij.
+    g = adjacency + proper
+    for i, j in combinations(range(5), 2):
+        positive_coefficients(g[i, j])
+
+    # At five terminals circular minors have size at most two. For i<j<k<l
+    # the following are precisely the two possible minors, up to symmetry.
+    denominator = 245 * (z + 1) * (10*z + 21) * (10*z + 61)
+    p1 = 16 * (25*z + 382) * (70*z + 419)
+    p2 = (70*z + 643) * (350*z*z + 2925*z + 5347)
+    p3 = 5 * (70*z + 419) * (70*z*z + 913*z + 3699)
+    p4 = 20 * (3150*z*z + 36899*z + 86186)
+    p5 = 24500*z**3 + 449400*z*z + 2736305*z + 5054257
+    p6 = 4 * (6300*z*z + 105520*z + 286561)
+    expected_numerators = {
+        (0, 1, 2, 3): (p1, p2),
+        (0, 1, 2, 4): (p3, p4),
+        (0, 1, 3, 4): (p1, p2),
+        (0, 2, 3, 4): (p5, p6),
+        (1, 2, 3, 4): (p6, p5),
+    }
+    for i, j, k, l in combinations(range(5), 4):
+        minors = (g[i, l]*g[j, k] - g[i, k]*g[j, l],
+                  g[i, j]*g[k, l] - g[i, k]*g[j, l])
+        for minor, numerator in zip(
+                minors, expected_numerators[(i, j, k, l)]):
+            assert sp.cancel(minor - numerator / denominator) == 0
+            positive_coefficients(minor)
+
+    print("Verified all exact rational identities.")
+    print("Q = (1/2520) times:")
+    print(2520 * generator)
+    print("Nonzero reversible-flow separator coefficients:", nonzero)
+    print("Required separator value:", gap, "> 0; all coefficients are <= 0.")
+    print("All joint CP Gram matrices have one common five-coordinate factor.")
+    print("All ten off-diagonal signs and all ten circular 2x2 minors hold for every z >= 0.")
+    print("For every fixed zeta > 0, W(zeta) has an allowed connected circular-planar realization.")
+    print("Static realization plus terminal masses (48/5)*b/(zeta+1) gives that fixed-argument network.")
+    print("The saturation argument rules out every finite symmetric positive-definite Z-matrix resolvent realization.")
+    print("Consequently no one finite scalar mass-spring network realizes the entire W(z).")
+
+
+if __name__ == "__main__":
+    verify()
+```
+
+
+## Appendix G. Any pole count with nonpositive faster cross coefficients
+
+Let $L_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$, and consider
+
+\[
+W(z)=A+zD-\sum_{j=1}^{s}\frac{R_j}{z+\lambda_j},
+\qquad 0<\lambda_1<\cdots<\lambda_s,
+\tag{G.1}
+\]
+
+with nonzero real symmetric $2\times2$ coefficients $R_j$. Set
+
+\[
+c_j=(R_j)_{12},\qquad
+S=\sum_{j=1}^{s}\frac{R_j}{\lambda_j},\qquad
+\eta=\sum_{j=2}^{s}\max\{-c_j,0\}.
+\tag{G.2}
+\]
+
+**Sufficient criterion.** Assume
+
+\[
+\begin{gathered}
+R_j\succeq0\quad(1\le j\le s),\qquad c_1\ge\eta,\\
+A=A^{\mathsf T},\quad A_{12}\le0,\quad A\mathbf1=S\mathbf1,\\
+D=\operatorname{diag}(d_1,d_2),\quad d_1,d_2\ge0,\\
+\kappa:=-A_{12}+S_{12}>0.
+\end{gathered}
+\tag{G.3}
+\]
+
+Then $W$ has a connected circular-planar scalar spring–mass realization, with at most $3s-1$ positive-mass interior vertices and no massless interior vertices.
+
+**Complete subclass.** If, in addition, $c_j\le0$ for every $j\ge2$, conditions (G.3) are necessary and sufficient. Thus this subclass has a terminating decision and synthesis procedure over real algebraic input data. The faster matrices may have rank two and need not annihilate the uniform terminal vector.
+
+The bound $3s-1$ concerns positive-mass interior vertices. Including the two terminals gives at most $3s+1$ vertices. The separate balanced-fast-pole construction, for $R_j=r_jL_2$ at every faster pole, improves this to the sharp $s+\operatorname{rank}R_1-1$ positive masses.
+
+### G.1. Two elementary synthesis ingredients
+
+#### One pole with an entrywise nonnegative coefficient
+
+Every positive semidefinite, entrywise nonnegative $2\times2$ matrix $R$ has a decomposition
+
+\[
+R=\sum_{\ell=1}^{q}a_\ell a_\ell^{\mathsf T},
+\qquad a_\ell\ge0,\quad q\le2.
+\tag{G.4}
+\]
+
+For a positive upper-left diagonal entry this is its nonnegative Cholesky factor; a zero diagonal forces that entire row to vanish, leaving at most one term. Delete zero factors. For each factor let $t_\ell=\mathbf1^{\mathsf T}a_\ell>0$, give one interior vertex mass $t_\ell^2/\lambda^2$, and attach it to terminal $i$ by a spring of stiffness $t_\ell(a_\ell)_i/\lambda$. Its response is
+
+\[
+\operatorname{diag}\!\left(\frac{a_\ell a_\ell^{\mathsf T}\mathbf1}{\lambda}\right)
+-\frac{a_\ell a_\ell^{\mathsf T}}{z+\lambda}.
+\tag{G.5}
+\]
+
+Each such star embeds in a disk. Thus a one-pole term with coefficient $R$ requires at most two masses.
+
+#### Two poles with a rank-one slow coefficient
+
+Suppose $0<\alpha<\beta$, $Q=bb^{\mathsf T}$ with $b\ge0$, $b\ne0$, and $R\succeq0$, with $(Q+R)_{12}\ge0$. Then
+
+\[
+\operatorname{diag}\!\left[
+\left(\frac Q\alpha+\frac R\beta\right)\mathbf1\right]
+-\frac Q{z+\alpha}-\frac R{z+\beta}
+\tag{G.6}
+\]
+
+has a circular-planar realization with at most three positive masses and no massless vertices. Here is the construction used in the two-terminal, two-pole theorem.
+
+The matrix
+
+\[
+M=\begin{pmatrix}1&b^{\mathsf T}\\b&bb^{\mathsf T}+R\end{pmatrix}
+\tag{G.7}
+\]
+
+is positive semidefinite and entrywise nonnegative. It has a nonnegative factor $M=VV^{\mathsf T}$ with at most three columns, whose support sizes are at most $3,2,1$. To prove this, if a diagonal entry vanishes, delete its zero row and use the $2\times2$ factor above. Otherwise normalize the off-diagonal entries to correlations $r_{ij}\in[0,1]$. Choose the first pivot opposite the largest correlation $r_{jk}$. Since $r_{jk}\ge r_{ij}r_{ik}$, its $2\times2$ Schur complement is entrywise nonnegative and positive semidefinite. Nonnegative Cholesky of that complement supplies the stated triangular factor, up to a row permutation.
+
+Write $V=\begin{pmatrix}u^{\mathsf T}\\C^{\mathsf T}\end{pmatrix}$. Then
+$u^{\mathsf T}u=1$, $C^{\mathsf T}u=b$, and
+$C^{\mathsf T}C=bb^{\mathsf T}+R$. Set
+
+\[
+K=\beta I-(\beta-\alpha)uu^{\mathsf T},\quad
+v=K^{-1}C\mathbf1>0,\quad t=u^{\mathsf T}v>0.
+\]
+
+Zero columns of $V$ are omitted; the displayed strict positivity follows from
+$v=C\mathbf1/\beta+(\beta-\alpha)u(b^{\mathsf T}\mathbf1)/(\alpha\beta)$.
+Give vertex $i$ mass $v_i^2$, terminal springs $v_iC_{it}$, and a spring
+$(\beta-\alpha)t u_iv_i$ to one temporary massless hub. Eliminating the hub gives interior stiffness
+$\operatorname{diag}(v)K\operatorname{diag}(v)$. The projections onto $u$ and $u^\perp$ give the proper coefficients $Q$ and $R$, while $Kv=C\mathbf1$ gives the polynomial term in (G.6).
+
+The factor support sizes give at most three mass vertices, ordered with degree bounds $3,2,1$ to the hub and two terminals. Add a temporary edge between the terminals. Delete the third mass vertex, if present. If a second mass vertex is present, suppress it when it has two neighbors and otherwise delete it. The remaining graph has at most four vertices and is planar. Choose a face at the temporary terminal edge as outer, then restore subdivisions and leaves and remove the temporary edge. Both terminals are cofacial. The hub has degree at most three, so a local pendant, series, or positive star–triangle reduction eliminates it while preserving this embedding. This proves (G.6).
+
+### G.2. Allocate the slow cross coefficient
+
+If $\eta=0$, every $R_j$ is entrywise nonnegative: this follows from positive semidefiniteness on the diagonal and $c_j\ge0$ off the diagonal. Apply (G.4)–(G.5) independently at every pole, using at most $2s\le3s-1$ masses.
+
+Suppose $\eta>0$. Then $c_1\ge\eta>0$. Write
+
+\[
+R_1=bb^{\mathsf T}+\gamma e_2e_2^{\mathsf T},
+\qquad
+b=\begin{pmatrix}\sqrt{(R_1)_{11}}\\
+c_1/\sqrt{(R_1)_{11}}\end{pmatrix},
+\qquad \gamma\ge0.
+\tag{G.8}
+\]
+
+In particular $b_1b_2=c_1$. For every $j\ge2$ with $c_j<0$, define
+
+\[
+\theta_j=\frac{-c_j}{c_1}>0,\qquad Q_j=\theta_jbb^{\mathsf T}.
+\tag{G.9}
+\]
+
+The slow coefficients satisfy
+
+\[
+\sum_{c_j<0}Q_j=\frac{\eta}{c_1}bb^{\mathsf T}\preceq R_1.
+\]
+
+For each such $j$, use the two-pole construction (G.6) with slow coefficient $Q_j$ at $\lambda_1$ and fast coefficient $R_j$ at $\lambda_j$. Its required off-diagonal inequality holds with equality:
+
+\[
+(Q_j+R_j)_{12}=-c_j+c_j=0.
+\]
+
+The unallocated slow coefficient is
+
+\[
+R_0=
+\left(1-\frac{\eta}{c_1}\right)bb^{\mathsf T}
++\gamma e_2e_2^{\mathsf T},
+\tag{G.10}
+\]
+
+which is positive semidefinite and entrywise nonnegative. Realize it by (G.4)–(G.5) at $\lambda_1$. Realize each remaining faster $R_j$, for which $c_j\ge0$, by the same one-pole construction.
+
+The proper coefficients now sum to precisely the coefficients in (G.1). The polynomial stiffness terms sum to $\operatorname{diag}(S\mathbf1)$. Add the terminal spring of stiffness $-A_{12}$, if positive, and terminal masses $d_1,d_2$. Since
+
+\[
+\operatorname{diag}(S\mathbf1)-A_{12}L_2=A,
+\]
+
+the resulting response is exactly $W(z)$.
+
+### G.3. Simultaneous disk embedding and the size bound
+
+Parallel superposition of finitely many two-terminal circular-planar graphs preserves their disk embedding when there are only two marked terminals. To see this explicitly, place the terminals at $(-1,0)$ and $(1,0)$, and choose finitely many pairs
+$-1<a_1<b_1<a_2<b_2<\cdots<a_m<b_m<1$. The curves
+$y=a_\ell(1-x^2)$ and $y=b_\ell(1-x^2)$, $-1\le x\le1$, bound a lens-shaped disk for each $\ell$. Any two such closed disks intersect exactly at the two terminal points. Put each graph in its own lens, with all edges and nonterminal vertices strictly within that lens. One-terminal stars can use separate lenses with the other terminal unused. A direct terminal spring follows another disjoint arc. Every lens lies within the unit disk. This proves simultaneous planarity without a crossing replacement.
+
+Every interior vertex connects to at least one terminal. The static response is $\kappa L_2$. Since $\kappa>0$, there is a spring path between the two terminals; otherwise the static response would vanish. The full graph is therefore connected.
+
+Let $k$ be the number of negative faster cross coefficients and $p=s-1-k$. The two-pole terms use at most $3k$ masses, the nonnegative faster terms at most $2p$, and the residual slow term at most two. Hence
+
+\[
+N\le3k+2p+2=2s+k\le3s-1.
+\tag{G.11}
+\]
+
+No massless interior vertex remains after the individual hub eliminations.
+
+### G.4. Necessity in the complete subclass
+
+For any allowed network, eliminating massless vertices gives
+$F(z)=C^{\mathsf T}(zI+K)^{-1}C$ with $C\ge0$ and $K$ symmetric positive definite with nonpositive off-diagonal entries. Its spectral coefficients are positive semidefinite, and its kernel at zero satisfies
+
+\[
+G(0)=C^{\mathsf T}C=\sum_jR_j\ge0
+\]
+
+entrywise. If every faster $c_j\le0$, the off-diagonal inequality is exactly
+
+\[
+c_1+\sum_{j=2}^{s}c_j=c_1-\eta\ge0.
+\]
+
+The remaining conditions in (G.3) follow from the terminal mass matrix, Laplacian sign and row identities, and connectedness of the static graph. Thus they are necessary as well as sufficient in this stated subclass.
+
+When faster cross coefficients have both signs, the budget $c_1\ge\eta$ remains sufficient and is not necessary. For example, the allowed path system
+
+\[
+K=3I-\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},
+\qquad C=[e_1\ e_3]
+\]
+
+has cross coefficients $1/4,-1/2,1/4$ at
+$\lambda=3-\sqrt2,3,3+\sqrt2$. Its slow coefficient $1/4$ is less than the negative faster budget $1/2$. Positive diagonal normalization $v=K^{-1}C\mathbf1$ gives a scalar spring–mass path between the two terminals. Thus no necessity claim for the budget is made outside the complete subclass above.
+
+
+## Appendix H. A sharp planar construction for balanced faster coefficients
+
+Put $L_2=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$. Consider
+
+\[
+W(z)=A+zD-\frac{R_1}{z+\lambda_1}
+-\sum_{j=2}^{s}\frac{r_jL_2}{z+\lambda_j},
+\qquad
+0<\lambda_1<\cdots<\lambda_s,\quad s\ge2,\quad r_j>0.
+\tag{H.1}
+\]
+
+Thus every coefficient at a pole faster than $-\lambda_1$ has rank one and annihilates the uniform terminal vector. This is a restriction on the supplied rational function, not a property asserted for all two-terminal networks.
+
+Write
+
+\[
+R_1=\begin{pmatrix}a&c\\c&d\end{pmatrix},\qquad
+\eta=\sum_{j=2}^{s}r_j,\qquad
+S=\frac{R_1}{\lambda_1}+\sum_{j=2}^{s}\frac{r_jL_2}{\lambda_j}.
+\tag{H.2}
+\]
+
+**Theorem.** The function (H.1) has an allowed connected circular-planar scalar spring–mass realization if and only if
+
+\[
+\begin{gathered}
+R_1\succeq0,\qquad c\ge\eta,\\
+A=A^{\mathsf T},\quad A_{12}\le0,\quad A\mathbf1=S\mathbf1,\\
+D=\operatorname{diag}(d_1,d_2),\quad d_1,d_2\ge0.
+\end{gathered}
+\tag{H.3}
+\]
+
+When these conditions hold, a realization has no massless interior vertices and exactly
+
+\[
+N=s+\operatorname{rank}R_1-1\le s+1
+\tag{H.4}
+\]
+
+positive-mass interior vertices. No realization has fewer such vertices. The graph is a path of $s$ mass vertices, with terminal 1 attached to its first vertex and terminal 2 attached along the path; when $\operatorname{rank}R_1=2$, it also has one mass attached only to terminal 2. A direct terminal spring may be present. Hence it embeds in a disk with both terminals on the boundary.
+
+For real algebraic data, the tests and construction terminate using real algebraic arithmetic and square roots.
+
+### H.1. Necessity
+
+After eliminating massless interior vertices, every allowed network has
+
+\[
+W(z)=A+zD-C^{\mathsf T}(zI+K)^{-1}C,
+\]
+
+where $K$ is symmetric positive definite with nonpositive off-diagonal entries and $C\ge0$. The spectral coefficients are positive semidefinite. Its kernel $C^{\mathsf T}e^{-tK}C$ is entrywise nonnegative, because the exponential of a Metzler matrix is entrywise nonnegative. At $t=0$, the off-diagonal entry of the kernel in (H.1) is $c-\eta$, so $c\ge\eta$.
+
+The polynomial coefficient $D$ is the nonnegative diagonal terminal mass matrix. The constant polynomial coefficient $A$ is a terminal stiffness block, so it is symmetric and $A_{12}\le0$. Translation invariance at $z=0$ gives $A\mathbf1=S\mathbf1$.
+
+There is no additional connectedness condition in this subclass. Indeed, $\eta>0$, $c\ge\eta$, and $\lambda_j>\lambda_1$ give
+
+\[
+S_{12}
+=\frac c{\lambda_1}-\sum_{j=2}^{s}\frac{r_j}{\lambda_j}
+>\frac{c-\eta}{\lambda_1}\ge0.
+\tag{H.5}
+\]
+
+Thus the required static response is
+$W(0)=(-A_{12}+S_{12})L_2$ with strictly positive coefficient.
+
+### H.2. Reduce the slow coefficient
+
+Since $c\ge\eta>0$, positive semidefiniteness implies $a,d>0$. Set
+
+\[
+b_1=\sqrt a,\qquad b_2=\frac c{\sqrt a},\qquad
+\gamma=d-\frac{c^2}{a}\ge0,\qquad \beta=b_1+b_2.
+\tag{H.6}
+\]
+
+Then
+
+\[
+R_1=bb^{\mathsf T}+\gamma e_2e_2^{\mathsf T},
+\qquad b_1,b_2>0,\qquad b_1b_2=c.
+\tag{H.7}
+\]
+
+The last term will be realized by one one-terminal mass if $\gamma>0$. It remains to realize the rank-one slow coefficient $bb^{\mathsf T}$ together with every faster coefficient.
+
+### H.3. A Jacobi matrix with prescribed spectral weights
+
+Let $h=b_1^2+\eta$ and choose the positive probability weights
+
+\[
+\rho_1=\frac{b_1^2}{h},\qquad
+\rho_j=\frac{r_j}{h}\quad(2\le j\le s).
+\tag{H.8}
+\]
+
+There is a symmetric tridiagonal positive definite matrix $K$ with strictly negative adjacent off-diagonal entries, eigenvalues $\lambda_1,\ldots,\lambda_s$, and
+
+\[
+e_1^{\mathsf T}P_{\lambda_j}e_1=\rho_j.
+\tag{H.9}
+\]
+
+Here is a direct construction. In $\mathbb R^s$, start from
+$w=(\sqrt{\rho_1},\ldots,\sqrt{\rho_s})^{\mathsf T}$ and apply Gram–Schmidt, in order, to
+
+\[
+w,\quad -\Lambda w,\quad (-\Lambda)^2w,\quad\ldots,\quad
+(-\Lambda)^{s-1}w,
+\qquad \Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_s).
+\]
+
+All Gram–Schmidt steps are nonzero: these vectors form a diagonally rescaled Vandermonde matrix with distinct nodes and nonzero weights. If $Q$ has the resulting orthonormal columns, put $K=Q^{\mathsf T}\Lambda Q$. Orthogonality of polynomials of different degrees makes $K$ tridiagonal. The Gram–Schmidt sign convention makes the adjacent entries of $Q^{\mathsf T}(-\Lambda)Q$ positive, so the adjacent entries of $K$ are negative. Orthogonal similarity proves positive definiteness and the spectrum; $Qe_1=w$ proves (H.9).
+
+Let $u>0$ be the unit eigenvector of $K$ for its smallest eigenvalue $\lambda_1$. Strict positivity follows by applying the Perron–Frobenius argument to $aI-K$ for sufficiently large $a$; this matrix is nonnegative and its adjacent entries connect the whole path. Choose the sign so that
+
+\[
+u_1=\sqrt{\rho_1}=\frac{b_1}{\sqrt h}.
+\tag{H.10}
+\]
+
+### H.4. Two nonnegative input columns
+
+Define
+
+\[
+C_1=\sqrt h\,e_1,\qquad C_2=\beta u-C_1,\qquad C=[C_1\ C_2].
+\tag{H.11}
+\]
+
+The entries of $C_1$ are nonnegative. The first entry of $C_2$ is
+
+\[
+(C_2)_1
+=\frac{\beta b_1-h}{\sqrt h}
+=\frac{c-\eta}{\sqrt h}\ge0,
+\tag{H.12}
+\]
+
+and every other entry is $\beta u_i>0$. Thus $C\ge0$.
+
+Its slow spectral coefficient is $bb^{\mathsf T}$, because
+$u^{\mathsf T}C_1=b_1$ and $u^{\mathsf T}C_2=b_2$.
+For $j\ge2$, the projection $P_{\lambda_j}u$ vanishes, so
+$P_{\lambda_j}C_2=-P_{\lambda_j}C_1$. Equation (H.9) gives
+$\|P_{\lambda_j}C_1\|^2=h\rho_j=r_j$. Therefore
+
+\[
+C^{\mathsf T}(zI+K)^{-1}C
+=\frac{bb^{\mathsf T}}{z+\lambda_1}
++\sum_{j=2}^{s}\frac{r_jL_2}{z+\lambda_j}.
+\tag{H.13}
+\]
+
+### H.5. Physical parameters, planarity, and minimality
+
+Since $C\mathbf1=\beta u$, set
+
+\[
+v=K^{-1}C\mathbf1=\frac{\beta}{\lambda_1}u>0.
+\tag{H.14}
+\]
+
+Give path vertex $i$ mass $v_i^2$. Join consecutive vertices $i,i+1$ with spring stiffness $-v_iK_{i,i+1}v_{i+1}>0$. Join path vertex $i$ to terminal $t$ with stiffness $v_iC_{it}$, omitting zero springs. The identity $Kv=C\mathbf1$ proves that its interior stiffness block is $\operatorname{diag}(v)K\operatorname{diag}(v)$, so its proper response term is (H.13).
+
+If $\gamma>0$, attach to terminal 2 a vertex of mass $\gamma/\lambda_1^2$ by a spring of stiffness $\gamma/\lambda_1$. Its proper term is $-\gamma e_2e_2^{\mathsf T}/(z+\lambda_1)$. Finally add the direct terminal spring $-A_{12}$, if positive, and the terminal masses specified by $D$.
+
+The total terminal stiffness supplied by the interior springs is
+$C^{\mathsf T}v+(\gamma/\lambda_1)e_2=S\mathbf1$.
+Consequently the terminal stiffness block is exactly
+$\operatorname{diag}(S\mathbf1)-A_{12}L_2=A$.
+This proves the entire rational response (H.1).
+
+Draw the path along one side of a polygon and terminal 2 on its other side, with the edges to terminal 2 forming a fan. Terminal 1 attaches only to the first path vertex. The optional direct terminal edge and the optional leaf at terminal 2 fit in the exterior face. Choose that face as the disk boundary face, with both terminals on its boundary and every other vertex strictly within the disk. This gives the required embedding.
+
+There are $s$ path masses and one extra mass exactly when $\gamma>0$, equivalently when $\operatorname{rank}R_1=2$. This proves (H.4). Conversely, in any realization, its mutually orthogonal active eigenspaces have total dimension at least
+
+\[
+\operatorname{rank}R_1+\sum_{j=2}^{s}\operatorname{rank}(r_jL_2)
+=\operatorname{rank}R_1+s-1.
+\]
+
+After zero-mass vertices have been eliminated, the state dimension equals the number of positive-mass interior vertices. This proves the lower bound and minimality.
+
+### Scope and verification
+
+The argument gives a complete arbitrary-pole subclass, not a complete two-terminal characterization. The sign conclusion for $C_2$ uses the special identities $P_{\lambda_j}C_2=-P_{\lambda_j}C_1$ at every faster pole. A general two-terminal rational response need not satisfy them.
+
+The companion program **q18_balanced_fast_verify.py** performs exact construction and symbolic Schur verification on three-, four-, and five-pole examples, including equality in $c\ge\eta$ and a full-rank slow coefficient.
+
+The scalar tridiagonalization used here is consistent with Theorem 4 of Christian Grussler and Tobias Damm, *A Symmetry Approach for Balanced Truncation of Positive Linear Systems* (2012), which concerns quasi-symmetric **SISO** systems. Its theorem does not assert positivity of a second transformed input column; equations (H.11)–(H.12) prove that additional requirement for this subclass. [Author-hosted full text](https://lup.lub.lu.se/search/files/3937565/3163112.pdf).
+
+### H.6. Complete exact construction and verification code
+
+Save the following block as `q18_balanced_fast_verify.py` and run it with Python 3 and SymPy.
+
+```python
+#!/usr/bin/env python3
+"""Exact checks for Q18's arbitrary-pole balanced-fast-coefficient subclass."""
+import sympy as sp
+
+
+def clean(value):
+    return sp.cancel(sp.radsimp(sp.simplify(value)))
+
+
+def cm(matrix):
+    return matrix.applyfunc(clean)
+
+
+def same(left, right):
+    assert left.shape == right.shape
+    assert all(clean(x) == 0 for x in left - right), (left, right)
+
+
+def positive(value):
+    result = clean(value).is_positive
+    assert result is not None, value
+    return bool(result)
+
+
+def nonnegative(value):
+    value = clean(value)
+    return value == 0 or positive(value)
+
+
+def verify(name, poles, fast_weights, slow_b, gamma, tau):
+    poles = list(map(sp.sympify, poles))
+    fast_weights = list(map(sp.sympify, fast_weights))
+    b1, b2 = map(sp.sympify, slow_b)
+    gamma, tau = map(sp.sympify, (gamma, tau))
+    s = len(poles)
+    assert s >= 2 and len(fast_weights) == s - 1
+    assert all(positive(x) for x in poles + fast_weights + [b1, b2])
+    assert all(positive(poles[i+1] - poles[i]) for i in range(s - 1))
+    eta = sum(fast_weights)
+    assert nonnegative(b1*b2 - eta)
+    assert nonnegative(gamma) and nonnegative(tau)
+    h = b1*b1 + eta
+    rho = [b1*b1/h] + [r/h for r in fast_weights]
+    diagonal = sp.diag(*poles)
+    w = sp.Matrix([sp.sqrt(p) for p in rho])
+    basis = []
+    krylov = w
+    for _ in range(s):
+        residual = krylov
+        for q in basis:
+            residual = cm(residual - q * (q.T * residual)[0])
+        norm2 = clean((residual.T * residual)[0])
+        assert positive(norm2)
+        basis.append(cm(residual / sp.sqrt(norm2)))
+        krylov = cm(-diagonal * krylov)
+    qmat = sp.Matrix.hstack(*basis)
+    same(qmat.T*qmat, sp.eye(s))
+    dynamic = cm(qmat.T*diagonal*qmat)
+    for i in range(s):
+        for j in range(s):
+            if abs(i-j) > 1:
+                assert dynamic[i, j] == 0
+            if abs(i-j) == 1:
+                assert positive(-dynamic[i, j])
+    u = cm(qmat.T[:, 0])
+    assert all(positive(x) for x in u)
+    same(dynamic*u, poles[0]*u)
+    c1 = sp.zeros(s, 1)
+    c1[0] = sp.sqrt(h)
+    c2 = cm((b1+b2)*u - c1)
+    coupling = c1.row_join(c2)
+    assert all(nonnegative(x) for x in coupling)
+    v = cm((b1+b2)*u/poles[0])
+    same(dynamic*v, coupling*sp.ones(2, 1))
+
+    has_leaf = positive(gamma)
+    size = s + 2 + int(has_leaf)
+    stiffness = sp.zeros(size)
+    masses = [sp.Integer(0), sp.Integer(0)] + [clean(x*x) for x in v]
+    if has_leaf:
+        masses.append(gamma/poles[0]**2)
+
+    def edge(i, j, value):
+        value = clean(value)
+        assert nonnegative(value)
+        stiffness[i, i] += value
+        stiffness[j, j] += value
+        stiffness[i, j] -= value
+        stiffness[j, i] -= value
+
+    for i in range(s-1):
+        edge(i+2, i+3, -v[i]*dynamic[i, i+1]*v[i+1])
+    for i in range(s):
+        edge(i+2, 0, v[i]*coupling[i, 0])
+        edge(i+2, 1, v[i]*coupling[i, 1])
+    if has_leaf:
+        edge(size-1, 1, gamma/poles[0])
+    edge(0, 1, tau)
+    stiffness = cm(stiffness)
+    same(stiffness*sp.ones(size, 1), sp.zeros(size, 1))
+    b = sp.Matrix([b1, b2])
+    slow = b*b.T + sp.diag(0, gamma)
+    l2 = sp.Matrix([[1, -1], [-1, 1]])
+    static_proper = slow/poles[0]
+    for pole, weight in zip(poles[1:], fast_weights):
+        static_proper += weight*l2/pole
+    a = sp.diag(*(static_proper*sp.ones(2, 1))) + tau*l2
+    z = sp.Symbol("z", positive=True)
+    target = a - slow/(z+poles[0])
+    for pole, weight in zip(poles[1:], fast_weights):
+        target -= weight*l2/(z+pole)
+    pencil = stiffness + z*sp.diag(*masses)
+    actual = pencil[:2, :2] - pencil[:2, 2:]*pencil[2:, 2:].inv()*pencil[2:, :2]
+    same(actual, target)
+    assert size-2 == s + slow.rank() - 1
+    # Only path edges, terminal2-to-path edges, terminal1-to-first-path,
+    # the terminal edge, and one optional terminal2 leaf are permitted.
+    for i in range(size):
+        for j in range(i+1, size):
+            if stiffness[i, j] == 0:
+                continue
+            allowed = (
+                i == 1
+                or (i, j) in {(0, 1), (0, 2)}
+                or (2 <= i < s+1 and j == i+1)
+            )
+            assert allowed
+    print(f"{name}: {s} poles, {size-2} positive interior masses; exact response and fan graph verified.")
+
+
+def main():
+    r = sp.Rational
+    verify("three poles, saturated inequality", [2, 3, 5], [1, 1], [1, 2], 0, 0)
+    verify("four poles, full-rank slow coefficient", [1, 2, 4, 7], [1, 2, 1], [2, 3], 2, r(1, 3))
+    verify("five poles, unequal weights", [1, 2, 3, 5, 8], [r(1, 2), 1, r(3, 2), 2], [3, 2], 3, 0)
+    print("All three arbitrary-pole exact checks passed.")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+
+## Appendix I. A rational rank-three response requiring seven positive interior masses
+
+### Result and scope
+
+The conjectured nonplanar bound $N\le r(r+1)/2$, where $r$ is the dimension of a minimal symmetric proper realization, is false. The rational response below has $r=3$, has a scalar spring–mass realization with seven positive interior masses, and has no such realization with at most six positive interior masses. The impossibility allows arbitrary massless vertices and arbitrary unobservable eigenmodes.
+
+This result does not exclude a different bound in $r$, a bound depending on the input, or a terminating general decision procedure. Section L.2 proves that every realization of this example requires crossings.
+
+All finite calculations, including the seven exclusion certificates, are verified by the standalone file `q18_rank_three_seven_state_verify.py`. That file embeds every rational certificate and requires only Python and SymPy; it does not use numerical optimization or external data files.
+
+### I.1. Explicit rational response
+
+Define the rational vectors
+
+\[
+\begin{aligned}
+b&=\frac1{4292}(845,208,600,780,507,676,676)^{\mathsf T},\\
+a&=\frac1{4292}(-169,-182,-650,-520,169,676,676)^{\mathsf T},\\
+c&=\frac1{4292}(1183,104,0,-780,-507,-338,338)^{\mathsf T}.
+\end{aligned}
+\tag{I.1}
+\]
+
+Thus $b^{\mathsf T}\mathbf1=1$ and $a^{\mathsf T}\mathbf1=c^{\mathsf T}\mathbf1=0$. Put
+
+\[
+F(z)=\frac{bb^{\mathsf T}}{z+1}
++\frac{(3/4)aa^{\mathsf T}}{z+6}
++\frac{(1/4)cc^{\mathsf T}}{z+2},
+\qquad W(z)=\operatorname{diag}(b)-F(z).
+\tag{I.2}
+\]
+
+An explicit minimal symmetric realization is
+
+\[
+\Lambda=\operatorname{diag}(1,6,2),\qquad
+C=\begin{pmatrix}b^{\mathsf T}\\(\sqrt3/2)a^{\mathsf T}\\(1/2)c^{\mathsf T}\end{pmatrix}.
+\tag{I.3}
+\]
+
+The three nonzero rank-one spectral coefficients occur at distinct poles, so the minimal state dimension is three. Although $C$ uses a square root, every entry of $W$ is rational over $\mathbb Q(z)$.
+
+### I.2. A seven-mass realization
+
+Use the seven points, in the displayed order,
+
+\[
+X=\begin{pmatrix}
+-3/5&-4/5\\4/5&-3/5\\12/13&-5/13\\12/13&5/13\\
+0&1\\-3/5&4/5\\-1&0
+\end{pmatrix},
+\quad
+\mu=\frac1{332200}(35000,20625,61347,69797,20625,20625,104181)^{\mathsf T}.
+\tag{I.4}
+\]
+
+Let $p_i$ be row $i$, with indices $0,\ldots,6$. The nonzero unordered conductances are:
+
+| Edge | Conductance |
+|---|---:|
+| $0,1$ | $165/2416$ |
+| $0,2$ | $51025/358776$ |
+| $0,4$ | $1535/239184$ |
+| $1,6$ | $205/2416$ |
+| $2,4$ | $2951/1195920$ |
+| $2,6$ | $109421/332200$ |
+| $3,4$ | $17251/531520$ |
+| $3,5$ | $585/4832$ |
+| $3,6$ | $521937/1328800$ |
+| $4,5$ | $15/4832$ |
+| $4,6$ | $7049/265760$ |
+
+All other conductances are zero. Write $H=[\mathbf1\ X]$, $M=\operatorname{diag}(\mu)$, and $L$ for this conductance Laplacian. Exact multiplication gives
+
+\[
+H^{\mathsf T}MH=\operatorname{diag}(1,3/4,1/4),
+\qquad LH=MH\operatorname{diag}(0,5,1).
+\tag{I.5}
+\]
+
+Create seven interior vertices of masses $\mu_i$, use the displayed conductances as their spring stiffnesses, and join interior vertex $i$ to terminal $t$ with stiffness
+
+\[
+k_{it}=\mu_i(b_t+a_tx_i+c_ty_i).
+\tag{I.6}
+\]
+
+These numbers are nonnegative; omit zero springs. Give the terminals zero masses and use no direct terminal springs. Each interior vertex has total terminal spring stiffness $\mu_i$. The interior stiffness block is therefore $L+M$, while its terminal coupling is $-MH[b\ a\ c]^{\mathsf T}$. Its terminal stiffness block is $\operatorname{diag}(b)$.
+
+Equation (I.5) gives $(L+M)H=MH\Lambda$. Since $L+M\succ0$, Schur complementation yields exactly (I.2). The interior conductance graph is connected, and every terminal has a positive incident spring, so the full graph is connected. All masses and spring stiffnesses in this construction are rational.
+
+### I.3. Every hidden realization reduces to these seven points
+
+Suppose $F(z)=\widehat C^{\mathsf T}(zI+K)^{-1}\widehat C$, where $K\succ0$ is symmetric with nonpositive off-diagonal entries and $\widehat C\ge0$. Comparing the three rank-one spectral coefficients gives orthonormal vectors $u,v,w$ with eigenvalues $1,6,2$, respectively, such that
+
+\[
+\widehat C=ub^{\mathsf T}+(\sqrt3/2)va^{\mathsf T}+(1/2)wc^{\mathsf T}.
+\tag{I.7}
+\]
+
+Unobservable eigenvectors of any multiplicity are allowed. Since $\widehat C\mathbf1=u$, we have $u\ge0$. Discard irreducible coordinate blocks on which $\widehat C$ is zero; the restrictions of $u,v,w$ to those blocks are also zero by the spectral projection identities. On every retained block, $u>0$: the equation $Ku=u$ propagates any zero coordinate along every strictly negative off-diagonal edge.
+
+For each retained coordinate set
+
+\[
+\widetilde\mu_i=u_i^2,
+\qquad x_i=\frac{\sqrt3\,v_i}{2u_i},
+\qquad y_i=\frac{w_i}{2u_i}.
+\tag{I.8}
+\]
+
+Nonnegativity of (I.7) puts $(x_i,y_i)$ in the polygon
+
+\[
+P=\{(x,y):b_t+a_tx+c_ty\ge0\text{ for every }t\}
+=\operatorname{conv}\{p_0,\ldots,p_6\}.
+\tag{I.9}
+\]
+
+The checker verifies the latter equality by all feasible intersections of facet pairs. Boundedness also follows because the facet normals sum to zero and span the plane.
+
+Orthonormality gives total mass one, mean zero, cross moment zero, and variances $3/4,1/4$. In particular
+
+\[
+\sum_i\widetilde\mu_i(x_i^2+y_i^2)=1.
+\tag{I.10}
+\]
+
+All seven vertices in (I.4) lie on the unit circle. Every other point of their convex hull has norm strictly less than one. Thus (I.10), with strictly positive weights, forces every hidden point to be one of those seven vertices.
+
+Set $Q=I-\operatorname{diag}(u)^{-1}K\operatorname{diag}(u)$. This is a reversible row generator with stationary weights $\widetilde\mu$; its conductances are $-u_iK_{ij}u_j\ge0$. Its coordinate drift is $Qx=-5x$, $Qy=-y$. Aggregate weights and conductances over coordinates equal to the same polygon vertex. The resulting seven weights $m_i\ge0$ and unordered conductances $d_{ij}\ge0$ must satisfy
+
+\[
+\begin{gathered}
+\sum_i m_i=1,\quad\sum_i m_ix_i=\sum_i m_iy_i=
+\sum_i m_ix_iy_i=0,\quad\sum_i m_ix_i^2=3/4,\\
+\sum_{j\ne i}d_{ij}(p_i-p_j)=m_i(5x_i,y_i)
+\quad(0\le i\le6).
+\end{gathered}
+\tag{I.11}
+\]
+
+These aggregate weights are unknown variables; they are not assumed equal to (I.4).
+
+### I.4. Exact certificates force every vertex to occur
+
+Order the unknowns in (I.11) as its seven weights followed by the twenty-one conductances in lexicographic edge order. Let $A_0z=t$ denote the resulting nineteen equations, ordering the five moment equations first and then the two drift equations at each vertex. Thus
+$t=(1,0,0,0,3/4,0,\ldots,0)^{\mathsf T}$.
+
+If vertex $k$ is absent, its weight and all incident conductances vanish. Delete those columns from $A_0$, obtaining $A_k$. The standalone checker embeds seven rational vectors $f_k\in\mathbb Q^{19}$ and verifies
+
+\[
+A_k^{\mathsf T}f_k\ge0,\qquad t^{\mathsf T}f_k=-1
+\quad(k=0,\ldots,6).
+\tag{I.12}
+\]
+
+Consequently $A_kz=t$, $z\ge0$, is impossible: its scalar product with $f_k$ would give $-1\ge0$. All seven vertices must therefore have positive aggregate weight in every realization. Every finite positive symmetric realization has at least seven coordinates.
+
+Finally, any scalar spring–mass realization can have its zero-mass interior vertices eliminated. Comparing polynomial parts then supplies a positive symmetric resolvent realization of $F$, with dimension equal to the number of positive interior masses. Thus every scalar network realizing (I.2) needs at least seven positive interior masses. Combined with Section I.2, seven is the exact minimum.
+
+The certified lower bound is $7>3(3+1)/2$. It disproves that particular proposed bound and makes no claim against larger or input-dependent computable bounds.
+
+### I.5. Complete exact realization and exclusion certificates
+
+Save this standalone program as `q18_rank_three_seven_state_verify.py` and run it with Python 3 and SymPy. Every rational certificate is embedded below.
+
+```python
+#!/usr/bin/env python3
+"""Exact rank-three example requiring seven positive interior states.
+
+Requires Python 3 and SymPy. No numerical optimizer or external data file is used.
+Run: python q18_rank_three_seven_state_verify.py
+"""
+from itertools import combinations
+import sympy as s
+
+POINTS = [["-3/5","-4/5"],["4/5","-3/5"],["12/13","-5/13"],["12/13","5/13"],["0","1"],["-3/5","4/5"],["-1","0"]]
+WEIGHTS = ["175/1661","75/1208","5577/30200","69797/332200","75/1208","75/1208","9471/30200"]
+EDGES = [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[1,3],[1,4],[1,5],[1,6],[2,3],[2,4],[2,5],[2,6],[3,4],[3,5],[3,6],[4,5],[4,6],[5,6]]
+CONDUCTANCES = ["165/2416","51025/358776","0","1535/239184","0","0","0","0","0","0","205/2416","0","2951/1195920","0","109421/332200","17251/531520","585/4832","521937/1328800","15/4832","7049/265760","0"]
+FARKAS = [
+    ["-8/3","0","41/15","0","20/9","0","0","-691/495","-2227/495","-3061/4095","-1923/455","3/65","11/65","-1/45","1/15","0","0","4/45","-2/45"],
+    ["-12/5","0","64/25","0","28/15","25048/175","-93104/175","0","0","-1724/2275","-10076/2275","4/975","132/325","-4/25","4/25","-8/75","0","8/75","-8/75"],
+    ["7572","0","0","0","-30292/3","-2056/3","-11756/5","-5816/15","-22172/5","0","0","-96152/195","42052/13","11992/5","7572","4376/3","51956/5","7576/15","-1756"],
+    ["2516/1261","0","-2516/1261","-5658/1261","-5036/1261","0","0","96/1261","-672/1261","2592/16393","-9504/16393","0","0","1296/1261","0","0","1044/1261","504/1261","792/1261"],
+    ["-36/11","0","-28/11","0","100/33","8/165","0","8/165","0","8/165","0","-9832/15015","320/91","0","0","155096/1155","3488/7","8/165","0"],
+    ["69036/2419","0","0","0","-285820/7257","-57896/12095","0","-566837/689415","-1521584/137883","-307148/157235","-326700/31447","-56084/11505","1429100/31447","-195276/12095","69036/2419","0","0","78712/36285","74200/7257"],
+    ["48/17","28/17","0","0","-260/51","0","0","0","0","0","0","0","0","0","0","0","0","0","0"]
+]
+FACETS = s.Matrix([
+    [845, 208, 600, 780, 507, 676, 676],
+    [-169, -182, -650, -520, 169, 676, 676],
+    [1183, 104, 0, -780, -507, -338, 338],
+]) / 4292
+
+
+def verify():
+    rat = s.Rational
+    points = s.Matrix([[rat(v) for v in row] for row in POINTS])
+    weights = s.Matrix([rat(v) for v in WEIGHTS])
+    conductances = [rat(v) for v in CONDUCTANCES]
+    n = 7
+    assert EDGES == [list(edge) for edge in combinations(range(n), 2)]
+    assert all(value > 0 for value in weights)
+    assert all(value >= 0 for value in conductances)
+    assert all(points[i, :].dot(points[i, :]) == 1 for i in range(n))
+    H = s.ones(n, 1).row_join(points)
+    M = s.diag(*weights)
+    gram = s.diag(1, rat(3, 4), rat(1, 4))
+    assert H.T * M * H == gram
+
+    # The facets define exactly the convex polygon with these seven vertices.
+    assert FACETS * s.ones(n, 1) == s.Matrix([1, 0, 0])
+    assert FACETS.rank() == 3
+    facet_values = H * FACETS
+    assert all(value >= 0 for value in facet_values)
+    normals = FACETS[1:, :].T
+    offsets = FACETS[0, :].T
+    assert normals.rank() == 2
+    assert normals.T * s.ones(n, 1) == s.zeros(2, 1)
+    vertices = set()
+    for i, j in combinations(range(n), 2):
+        matrix = normals[[i, j], :]
+        if matrix.det() != 0:
+            point = matrix.inv() * s.Matrix([-offsets[i], -offsets[j]])
+            if all(value >= 0 for value in offsets + normals * point):
+                vertices.add(tuple(point))
+    assert vertices == {tuple(points[i, :]) for i in range(n)}
+
+    # A connected reversible graph on all seven points realizes the drift.
+    L = s.zeros(n)
+    neighbors = [set() for _ in range(n)]
+    for (i, j), value in zip(EDGES, conductances):
+        L[i, i] += value
+        L[j, j] += value
+        L[i, j] -= value
+        L[j, i] -= value
+        if value > 0:
+            neighbors[i].add(j)
+            neighbors[j].add(i)
+    reached = {0}
+    while True:
+        larger = reached | set().union(*(neighbors[i] for i in reached))
+        if larger == reached:
+            break
+        reached = larger
+    assert reached == set(range(n))
+    assert L * H == M * H * s.diag(0, 5, 1)
+
+    # Rational network: masses weights, interior springs conductances,
+    # terminal spring matrix E, terminal stiffness diag(b), terminal masses 0.
+    E = M * facet_values
+    Lpp = L + M
+    b, a, c = [FACETS[i, :].T for i in range(3)]
+    Lambda = s.diag(1, 6, 2)
+    assert all(value >= 0 for value in E)
+    assert E.T * s.ones(n, 1) == b
+    assert Lpp * s.ones(n, 1) == E * s.ones(n, 1)
+    assert Lpp * H == M * H * Lambda
+    assert all(sum(E[:, j]) > 0 for j in range(n))
+    # Lpp is positive definite because L is a graph Laplacian and M>0.
+    z = s.symbols("z")
+    proper = (b*b.T/(z+1) + rat(3, 4)*a*a.T/(z+6)
+              + rat(1, 4)*c*c.T/(z+2))
+    assert (FACETS.T * gram * (Lambda+z*s.eye(3)).inv() * FACETS
+            - proper).applyfunc(s.cancel) == s.zeros(n)
+    response = s.diag(*b) - proper
+    assert response.subs(z, 0).rank() == n-1
+    assert (response*s.ones(n, 1) - b*z/(z+1)).applyfunc(s.cancel) == s.zeros(n, 1)
+
+    # Every possible aggregate weight remains a variable in these LP systems.
+    # Variables: seven weights, then the 21 unordered conductances.
+    A = s.zeros(5 + 2*n, n + len(EDGES))
+    target = s.zeros(5 + 2*n, 1)
+    target[0], target[4] = 1, rat(3, 4)
+    for i in range(n):
+        x, y = points[i, :]
+        A[:5, i] = s.Matrix([1, x, y, x*y, x*x])
+        A[5+2*i:7+2*i, i] = s.Matrix([-5*x, -y])
+    for column, (i, j) in enumerate(EDGES, n):
+        difference = points[i, :].T - points[j, :].T
+        A[5+2*i:7+2*i, column] = difference
+        A[5+2*j:7+2*j, column] = -difference
+    feasible = weights.col_join(s.Matrix(conductances))
+    assert A*feasible == target
+
+    # Farkas: if vertex k is absent, A_k*x=target, x>=0 is impossible.
+    # Each certificate has A_k.T*y>=0 but target.T*y=-1.
+    assert len(FARKAS) == n
+    for omitted, certificate in enumerate(FARKAS):
+        kept = [j for j in range(A.cols)
+                if j != omitted and
+                (j < n or omitted not in EDGES[j-n])]
+        y = s.Matrix([rat(v) for v in certificate])
+        assert (target.T*y)[0] == -1
+        assert all(value >= 0 for value in A[:, kept].T*y)
+
+    print("Verified a rational rank-three response with a seven-mass realization.")
+    print("Verified seven exact Farkas certificates, with all aggregate weights free.")
+    print("The polygon saturation proof therefore forces at least seven states.")
+    print("This refutes N <= r(r+1)/2; it does not refute other computable bounds.")
+
+
+if __name__ == "__main__":
+    verify()
+```
+
+## Appendix J. One terminal coupling direction permits arbitrary pole count
+
+Let $A+zD$ be the polynomial part of the input. Suppose its proper part has the sign convention of (7), with $s\ge1$ distinct simple poles $-\lambda_a<0$ and nonzero positive semidefinite coefficient matrices $R_a$. This appendix decides every input with
+\[
+\operatorname{rank}\left(\sum_a R_a\right)=1
+\]
+for every terminal count and prescribed circular order. The number of distinct poles can be arbitrarily large. This rank measures the number of terminal directions seen by the internal modes. The minimal symmetric state dimension in this case is $s$.
+
+### J.1. Reduction to a one-pole response on the same spring graph
+
+A realizable input must have $D$ nonnegative diagonal and $S_0:=\sum_a R_a=B^{\mathsf T}B$ entrywise nonnegative by (6)–(8). Reject if either requirement fails. A nonzero entrywise nonnegative positive semidefinite rank-one matrix has a unique nonnegative spanning vector $p$ normalized by $p^{\mathsf T}\mathbf1=1$, namely $p=S_0\mathbf1/(\mathbf1^{\mathsf T}S_0\mathbf1)$. Zero entries of $p$ are allowed. For $x\in\ker S_0$, each $x^{\mathsf T}R_a x=0$ by positivity, hence $R_a x=0$. Thus
+\[
+R_a=r_a pp^{\mathsf T},\qquad
+r_a=\mathbf1^{\mathsf T} R_a\mathbf1>0,\qquad
+f(z)=\sum_{a=1}^s\frac{r_a}{z+\lambda_a},\qquad c=f(0)>0.
+\]
+In particular $W(z)=A+zD-f(z)pp^{\mathsf T}$. For rational-coefficient input, $S_0$, $p$, $f$ and $c$ are rational data: $S_0$ is the leading coefficient at infinity of the strictly proper part $A+zD-W(z)$, and $f=\mathbf1^{\mathsf T}(A+zD-W)\mathbf1$. Distinct algebraic pole rates and their residues can be isolated exactly.
+
+**Theorem.** Such a $W$ is realizable if and only if the bounded one-pole function
+\[
+V(t)=A-\frac{c}{1+t}pp^{\mathsf T}
+\tag{J.1}
+\]
+is realizable with the same ordered terminals. A positive instance with $s$ finite poles admits a realization with at most $s[1+n^2(n(n-1)+1)]$ vertices.
+
+**Necessity.** In a realization set the terminal masses aside. Let $P$ be the old positive-mass interior vertices. Eliminate the remaining interior vertices only for the calculation, obtaining a reduced static spring Laplacian $\widehat L$ on $T\cup P$. Put $H=-\widehat L_{PT}$ and $K_0=\widehat L_{PP}$. By (6)–(8), $B=M_P^{-1/2}H$ and $B^{\mathsf T}B=S_0$, so each row of $H$ lies in the span of $p^{\mathsf T}$. All entries of $H$ are nonnegative. Hence $H=d p^{\mathsf T}$ with $d=H\mathbf1\ge0$. The reduced Laplacian row sums give $K_0\mathbf1=d$ and $A\mathbf1=H^{\mathsf T}\mathbf1$. The static response satisfies $W(0)\mathbf1=0$, giving $A\mathbf1=c p$ and consequently $\sum_i d_i=c$.
+
+On the **original embedded graph**, keep all springs and set the mass of each $i\in P$ to $d_i$, keeping zero mass everywhere else. For a terminal drive $x$, put displacement $(p^{\mathsf T}x)/(1+t)$ at every site of $P$. It solves the equations of the reduced graph because
+\[
+(K_0+t\operatorname{diag}d)\mathbf1=(1+t)d,
+\qquad Hx=d(p^{\mathsf T}x).
+\]
+The same calculation works for $d_i=0$. The old massless interior vertices take their unique harmonic extension. This solves the original network equations; positive definiteness of the interior Dirichlet block gives uniqueness. The resulting terminal force is $Ax-H^{\mathsf T}\mathbf1(p^{\mathsf T}x)/(1+t)=V(t)x$. The physical spring graph and its embedding were used throughout.
+
+### J.2. A pendant construction restores the pole spectrum
+
+Suppose (J.1) admits a realization. Its terminal masses are zero because its polynomial part is bounded, by (6). Define
+\[
+g(z)=\frac{c}{f(z)}-1.
+\]
+The function $g$ is positive for $z>0$, since $0<f(z)<f(0)=c$. It satisfies $g(0)=0$ and has a decomposition
+\[
+g(z)=\alpha z+\sum_{j=1}^{s-1} b_j\frac{z}{z+\nu_j},
+\qquad \alpha=\frac{c}{\sum_a r_a}>0,\quad b_j>0,\ \nu_j>0.
+\tag{J.2}
+\]
+Indeed, $f'(z)=-\sum_a r_a/(z+\lambda_a)^2<0$ wherever $f$ is real and finite. On each bounded interval between consecutive poles, $f$ decreases from $+\infty$ to $-\infty$ and has a simple zero $-\nu_j$. These are all its zeros since the numerator has degree $s-1$. The residue of $g$ at each zero is $c/f'(-\nu_j)<0$, so choosing $b_j=-c/[\nu_j f'(-\nu_j)]$ matches that residue. The slope at infinity is $\alpha$ as displayed. The remaining constant is determined by equality at $z=0$. For $s=1$ the sum is empty.
+
+At each interior vertex of positive mass $m$ in the one-pole realization, assign mass $m\alpha$ at the vertex itself. For each $j$ attach a separate leaf of mass $m b_j/\nu_j$ by a spring of stiffness $m b_j$. Elimination of the leaf contributes the diagonal term $m b_j z/(z+\nu_j)$ at its attachment. The full interior matrix after this elimination is exactly that of the one-pole realization at $t=g(z)$. Its response is therefore
+\[
+V(g(z))=A-f(z)pp^{\mathsf T}.
+\]
+Add $D$ at the terminals to obtain $W$. Every leaf fits in an arbitrarily small neighborhood of its attachment vertex, preserving the prescribed disk embedding. All new masses and stiffnesses are positive and are real algebraic whenever the input and the carrier parameters are real algebraic.
+
+Appendix C decides (J.1) and returns an algebraic realization on at most $N_1=1+n^2(n(n-1)+1)$ vertices on a positive instance. The construction adds at most $s-1$ leaves per positive interior mass, yielding at most $N_1+(s-1)N_1=sN_1$ vertices. This proves both directions of the theorem and gives a terminating synthesis algorithm for the stated subclass.
+
+### J.3. Finite samples determine a network matching a prescribed response
+
+The following separate fact applies to all residue ranks. Let $W(z)=A+zD-\sum_{a=1}^s R_a/(z+\lambda_a)$ with $\lambda_a>0$ distinct. If **one allowed network** matches $W$ at any $2s+3$ distinct positive rational arguments $z_1,\ldots,z_{2s+3}$, it matches $W$ identically. The trial network can have arbitrarily many internal masses.
+
+Set $p_0(x)=\prod_a(x-\lambda_a)$ and expand
+\[
+h(x)=\frac{p_0(x)^2}{\prod_j(x+z_j)}
+=\sum_j\frac{e_j}{x+z_j}.
+\]
+The decay $h(x)=O(x^{-3})$ gives $\sum_j e_j=\sum_j e_j z_j=0$. Thus $\sum_j e_j W(z_j)=0$, since $h(\lambda_a)=0$. If a trial network matches the samples, its spectral form (7) gives $\sum_\mu h(\mu)R_\mu^{\rm trial}=0$. Every summand is positive semidefinite, and $h(x)>0$ for $x>0$ except at the $\lambda_a$. Every visible trial pole therefore belongs to the prescribed list. Multiplying the difference of the two responses by $\prod_a(z+\lambda_a)$ gives a polynomial matrix of degree at most $s+1$ that vanishes at all sample arguments, hence vanishes identically. This also covers $s=0$. The reduction leaves simultaneous interpolation by an unknown planar graph as an existence question.
+
+### J.4. Four terminals with three distinct poles
+
+Use four terminal springs of stiffnesses $1,2,3,4$, respectively, to one central vertex, and unit springs on the boundary cycle. Here $c=10$, $p=(1,2,3,4)^{\mathsf T}/10$ and $A=L_{C_4}+\operatorname{diag}(1,2,3,4)$. A central mass of $10$ realizes (J.1). Choose
+\[
+g(z)=z+\frac{z}{z+2}+\frac{3z}{z+5}.
+\]
+The construction keeps a central mass of $10$, and uses two leaves with (spring stiffness, mass) equal to $(10,5)$ and $(30,6)$. The rational function
+\[
+f(z)=\frac{10}{1+g(z)}=
+\frac{10(z+2)(z+5)}{z^3+12z^2+28z+10}
+\]
+has three simple negative poles. Its denominator has opposite signs at the ends of each interval $(-12,-5)$, $(-5,-2)$, and $(-2,0)$. The terminal masses are all zero. The following exact check constructs the full three-vertex interior Dirichlet block and compares all sixteen response entries.
+
+```python
+import sympy as s
+
+z = s.symbols("z")
+spokes = s.Matrix([1, 2, 3, 4])
+p = spokes / 10
+cycle = s.Matrix([[2, -1, 0, -1], [-1, 2, -1, 0],
+                  [0, -1, 2, -1], [-1, 0, -1, 2]])
+A = cycle + s.diag(*spokes)
+coupling = spokes.row_join(s.zeros(4, 2))
+interior = s.Matrix([[50 + 10*z, -10, -30],
+                     [-10, 10 + 5*z, 0], [-30, 0, 30 + 6*z]])
+g = z + z/(z + 2) + 3*z/(z + 5)
+f = s.cancel(10/(1 + g))
+calculated = A - coupling * interior.inv() * coupling.T
+assert (calculated - (A-f*p*p.T)).applyfunc(s.cancel) == s.zeros(4)
+numerator, denominator = s.fraction(f)
+assert s.gcd(numerator, denominator) == 1
+assert s.Poly(denominator, z).degree() == 3
+assert all(denominator.subs(z, a)*denominator.subs(z, b) < 0
+           for a, b in [(-12, -5), (-5, -2), (-2, 0)])
+```
+
+## Appendix K. Dynamic circular minors and a four-terminal obstruction
+
+Let $P=(p_1,\ldots,p_k)$ and $Q=(q_1,\ldots,q_k)$ be disjoint terminal lists encountered in cyclic order $p_1,\ldots,p_k,q_k,\ldots,q_1$. Define $f_{P,Q}(z)=(-1)^k\det W_{P,Q}(z)$, using the displayed orders to index the determinant.
+
+**Theorem.** For every allowed disk network, $f_{P,Q}$ is a finite nonnegative linear combination of functions
+\[
+1,\qquad \prod_{j=1}^{d}\frac1{z+\theta_j}\quad(d\ge1,\ \theta_j>0).
+\tag{K.1}
+\]
+The factors may depend on the summand. In particular $(-1)^a f_{P,Q}^{(a)}(z)\ge0$ for all integers $a\ge0$ and all $z\ge0$. If $f_{P,Q}$ is nonconstant, all these inequalities are strict for $z>0$. One integer $\beta$ suffices for **every** circular minor of a given network to have a convergent expansion in $y=(z+\beta)^{-1}$ near $y=0$ with nonnegative coefficients.
+
+**Proof.** Write $S=D_{I,I}$, with empty determinant one. The Schur determinant identity gives
+\[
+\det W_{P,Q}=\frac{\det D_{(P,I),(Q,I)}}{\det S}.
+\]
+Here the same arbitrary order of $I$ is used in both lists. A permutation contributing to the numerator determines $k$ vertex-disjoint directed simple paths from $p_i$ to $q_{\sigma(i)}$, with internal vertices in $I$. Follow the selected column of row $p_i$ and continue through the selected row of each interior vertex. The remaining interior rows and columns form a permutation of the unused set. Conversely such paths and a permutation of that set determine the term. Terms using a zero edge contribute zero.
+
+Let $U$ be the set of all interior vertices on the paths and let $d=|U|$. Identify row slot $p_i$ and column slot $q_i$ for the sign calculation. On the used slots the permutation is obtained from $\sigma$ by inserting $d$ interior slots into its cycles, so its sign is $(-1)^d\operatorname{sgn}(\sigma)$. The $d+k$ path entries are off diagonal, giving a further $(-1)^{d+k}$ and the product of their positive stiffnesses. The unused permutation contributes its own sign and sums to $\det S_{I\setminus U,I\setminus U}$. Disk planarity forces $\sigma$ to be the identity: an inversion would give two disjoint paths between alternating boundary endpoints. Consequently
+\[
+f_{P,Q}(z)=\sum_{\mathcal P}
+\left(\prod_{e\in\mathcal P}k_e\right)
+\frac{\det S_{I\setminus U,I\setminus U}}{\det S},
+\tag{K.2}
+\]
+where the sum ranges over the disjoint path families pairing $p_i$ with $q_i$. This argument also covers direct terminal edges and an empty sum.
+
+Order $U$ in any way and remove its vertices one at a time from the index set of $S$. For a current set $J$ and the next vertex $v$, the ratio of the new principal determinant to the old one is $(S_{J,J}^{-1})_{vv}$ by the cofactor formula. Their product is the ratio in (K.2). For $J\ne\varnothing$ let $H=L_{J,J}\succ0$; the Dirichlet spring form is positive definite on every such principal set. Diagonalize $H^{-1/2}M_JH^{-1/2}$, which is symmetric positive semidefinite. With its spectral projections $E_\tau$,
+\[
+(S_{J,J}^{-1})_{vv}=\sum_{\tau\ge0}
+\frac{\|E_\tau H^{-1/2} e_v\|^2}{1+z\tau}.
+\]
+The $\tau=0$ term is constant and each $\tau>0$ term is a nonnegative multiple of $(z+1/\tau)^{-1}$. This includes all zero-mass cases. Expanding the finite products in (K.2) proves (K.1). The derivative inequalities follow by the product rule, with strict signs for every nonconstant product. Choose an integer $\beta$ larger than every $\theta_j$ used by the finitely many families. The identity $(z+\theta)^{-1}=y/(1-(\beta-\theta)y)$ proves the expansion claim. $\square$
+
+A finite test follows for a **specified** rational $\beta$ larger than all visible pole rates of a candidate minor having only negative real poles and a constant polynomial part. Each partial fraction $(z+\lambda)^{-j}$ becomes $y^j(1-(\beta-\lambda)y)^{-j}$. For coefficient index $m$ at least the largest multiplicity, the coefficient is therefore a finite sum $\sum_\lambda p_\lambda(m)(\beta-\lambda)^m$ with real algebraic polynomial coefficients. Its eventual sign is that of the leading coefficient of the polynomial at the largest positive base having a nonzero polynomial. The onset is effective: bound the lower powers of that polynomial by half the magnitude of its leading term, then use rational upper bounds $C m^b r^m$ with $0<r<1$ for the relative contributions from the smaller bases. Such bounds decrease eventually, as certified by their successive-term ratios. Search for an index beyond which their sum is less than the remaining leading-term bound, and check the finite prefix exactly. An identically zero tail is immediate. This verifies each given shift; searching over shifts supplies a positive test for this necessary condition alone.
+
+**Separating example.** Put unit springs on the four boundary-neighbor pairs $12,23,34,41$. Along each diagonal pair $13,24$ use a separate unit mass joined to its two endpoints by unit springs. Set the terminal masses to zero. With $u=e_1+e_3$, $v=e_2+e_4$, and $h=(z+2)^{-1}$, the two internal diagonal entries of $D$ are $z+2$, and the terminal–interior block is $-[u\ v]$. The Schur complement of this scalar network is
+\[
+W(z)=L_{C_4}+I_4-h(uu^{\mathsf T}+vv^{\mathsf T}).
+\tag{K.3}
+\]
+Each fixed $\zeta>0$ has an explicit disk realization. Put $h_\zeta=(\zeta+2)^{-1}$, spring stiffness $1-h_\zeta$ on the four boundary-neighbor pairs, stiffness $4h_\zeta$ on the four spokes to one massless central vertex, and mass $h_\zeta$ on each terminal. At $z=\zeta$, eliminating the center gives $(1-h_\zeta)L_{C_4}+h_\zeta L_{K_4}+\zeta h_\zeta I_4=W(\zeta)$, since $L_{K_4}=4I_4-\mathbf1\mathbf1^{\mathsf T}$. All components obey the sign restrictions.
+
+Nevertheless $P=(1,2)$ and $Q=(4,3)$ give
+\[
+f_{P,Q}(z)=\det\begin{pmatrix}-1&-h\\-h&-1\end{pmatrix}
+=1-\frac{1}{(z+2)^2},
+\qquad
+f_{P,Q}'(z)=\frac{2}{(z+2)^3}>0 .
+\]
+By (K.1), no disk network realizes (K.3) for the whole function. This distinguishes a planarity obstruction even among data possessing one positive scalar network for every argument simultaneously when crossings are allowed, and a disk realization at each argument considered individually. The minor test supplies a rejection witness, not a complete criterion for Q18.
+
+The following symbolic check verifies the two Schur complements and the derivative in this example.
+```python
+import sympy as s
+
+z = s.symbols("z", positive=True)
+h = 1 / (z + 2)
+eye = s.eye(4)
+ones = s.ones(4, 1)
+u = eye[:, 0] + eye[:, 2]
+v = eye[:, 1] + eye[:, 3]
+B = u.row_join(v)
+cycle = s.Matrix([[2, -1, 0, -1], [-1, 2, -1, 0],
+                  [0, -1, 2, -1], [-1, 0, -1, 2]])
+W = cycle + eye - h * (u*u.T + v*v.T)
+cross = cycle + eye - B * ((2 + z)*s.eye(2)).inv() * B.T
+spoke = 4*h*ones
+wheel = (1-h)*cycle + (4*h + z*h)*eye - spoke*spoke.T/(16*h)
+assert (cross-W).applyfunc(s.cancel) == s.zeros(4)
+assert (wheel-W).applyfunc(s.cancel) == s.zeros(4)
+minor = W.extract([0, 1], [3, 2]).det()
+assert s.cancel(minor - (1-h**2)) == 0
+assert s.cancel(s.diff(minor, z) - 2*h**3) == 0
+```
+
+## Appendix L. Arbitrary-terminal two-pole synthesis without planarity and a planar exclusion
+
+The first theorem gives a finite realization bound when crossing restrictions are lifted for two distinct poles. The second theorem imposes a planarity test even when an unknown realization contains arbitrarily many massless vertices. Applied to Appendix I, it separates planar and unrestricted scalar synthesis.
+
+### L.1. A finite bound for two poles and any number of terminals
+
+**Theorem.** Suppose the rational input has exactly two distinct finite poles. If it has a connected scalar mass–spring realization with arbitrary wiring, then it has one with at most
+\[
+n+n(n+1)\binom{n+2}{2}
+\tag{L.1}
+\]
+vertices, all of whose interior masses are positive. Feasibility over all such wirings is therefore decidable, with real algebraic witnesses on positive instances.
+
+**Proof.** In any realization, elimination of massless interior vertices gives
+\[
+W(z)=A+zD-B^{\mathsf T}(K+zI)^{-1}B
+\]
+as in (6). Here \(B\ge0\), \(K\) is symmetric positive definite with nonpositive off-diagonals, \(A\) has nonpositive off-diagonals, and \(D\) is diagonal and nonnegative. Write the two poles as \(-\alpha,-\beta\), where \(0<\alpha<\beta\). Decompose \(K\) into the connected blocks of its strictly negative off-diagonal graph. Each contributing block has a nonzero input. Its visible poles are among the two given ones since its spectral coefficients are Gram matrices and a sum of positive semidefinite matrices can vanish only when every summand vanishes.
+
+Consider a block with smallest eigenvalue \(\gamma\) and positive unit eigenvector \(u\). The smallest eigenvalue is simple by irreducibility (also for a singleton). It is visible since \(B\ge0\) and \(B\ne0\) on the block. Write \(b=B^{\mathsf T}u\ge0\). The coefficient at \(-\gamma\) is \(bb^{\mathsf T}\). A block with \(\gamma=\beta\) has no other visible pole and its proper contribution is realized by \(K'=[\beta]\), \(B'=b^{\mathsf T}\).
+
+For a block with \(\gamma=\alpha\), define \(T=B^{\mathsf T}B\). Its coefficient at \(-\beta\) is \(T-bb^{\mathsf T}\), possibly zero. Put \(x_i=B_{i,:}^{\mathsf T}/u_i\) and \(w_i=u_i^2\). These nonnegative points and positive probabilities satisfy
+\[
+\sum_i w_i=1,\qquad \sum_i w_ix_i=b,\qquad
+\sum_i w_ix_ix_i^{\mathsf T}=T.
+\tag{L.2}
+\]
+Apply convex Carathéodory to the points \((x_i,x_ix_i^{\mathsf T})\) in a space of dimension \(n+n(n+1)/2\). The same two moments are obtained with positive probabilities on at most \(\binom{n+2}{2}\) of the original points. Use these probabilities and points to define \(u'_i=\sqrt{w_i}\), \(B'_{i,:}=u'_ix_i^{\mathsf T}\), and
+\[
+K'=\beta I-(\beta-\alpha)u'u'^{\mathsf T}.
+\tag{L.3}
+\]
+This matrix is positive definite with nonpositive off-diagonals. Its spectral action on \(u'\) and \((u')^\perp\), together with (L.2), gives the two coefficients \(bb^{\mathsf T}\) and \(T-bb^{\mathsf T}\) exactly. This also covers a block with only the slow pole.
+
+The pair of coefficient matrices of each block belongs to a space of dimension \(n(n+1)\). Conic Carathéodory retains at most that many blocks whose positively rescaled coefficient pairs sum to the input pair. Implement each rescaling by multiplying \(B'\) by the square root of its coefficient. Assemble the retained matrices by block direct sum for \(K'\) and vertical stacking for \(B'\). The resulting proper response is exact. This proves the bound on interior dimension.
+
+For physical reconstruction let \(v=(K')^{-1}B'\mathbf1\). On every retained block \(v>0\) by irreducibility and the nonzero input. Give vertex \(i\) mass \(v_i^2\), use interior stiffnesses \(-v_iK'_{ij}v_j\) for \(i\ne j\), and connect it to terminal \(t\) with stiffness \(v_i B'_{it}\). Use direct terminal springs \(-A_{tu}\) for \(t\ne u\), together with terminal masses \(D\). Omit zero stiffnesses. The equation \(K'v=B'\mathbf1\) verifies the interior diagonals. The static translation identity implies \(A\mathbf1=(B')^{\mathsf T}v\), which verifies the terminal diagonals. The Schur complement gives the prescribed rational matrix. Each interior block attaches to a terminal, and \(\operatorname{rank}W(0)=n-1\) makes the full graph connected by the Schur complement rank identity.
+
+For decision enumerate the finitely many simple graphs up to (L.1) with the prescribed terminal labels, and apply the coefficient and sign tests in Section 7 to each. Parallel springs can always be combined. This gives a terminating negative test as well as a real algebraic sample on success. The conjectured planarity of any particular witness is unnecessary for this unrestricted decision. Formula (L.3) can introduce interior connections across the original embedding, so (L.1) alone supplies no bound for Q18’s circular planar witnesses. ∎
+
+### L.2. A planar incidence condition surviving massless elimination
+
+**Lemma.** Let \(S\) be a subset of the terminals such that \(A_{tu}=0\) for every distinct \(t,u\in S\), where \(A\) is the constant coefficient of the polynomial part at infinity. In every circular planar realization, the bipartite graph on \(S\) and the positive interior masses, with edges \(ti\) whenever \(B_{it}>0\) in (6), embeds in the disk with the induced cyclic order on \(S\).
+
+**Proof.** Partition the massless interior vertices into their connected components \(H\). Each grounded spring matrix \(L_{HH}\) is positive definite with irreducible nonpositive off-diagonals and hence has strictly positive inverse. Eliminating \(H\) creates a strictly negative off-diagonal entry between each pair of its distinct neighbors outside \(H\), or adds to the magnitude of an existing negative entry. Thus \(A_{tu}=0\) forbids a component adjacent to both \(t\) and \(u\). A positive reduced mass-to-terminal coupling arises exactly from a direct spring or via a single such component adjacent to both its endpoints.
+
+For each \(t\in S\), contract into \(t\) all massless components adjacent to it, using internal edges and incident springs. The contracted connected regions for distinct members of \(S\) are disjoint. They each touch the disk boundary only at their designated terminal if other terminals and their incident edges are first omitted. Keep only the mass vertices, these marked terminals, and one edge for each required incidence. This is a planar minor with its marked terminals in the prescribed order. ∎
+
+**Application to Appendix I.** The response (I.2) has diagonal \(A\), so take all seven terminals for \(S\). Equations (I.7)–(I.12) imply that each of the seven polygon vertex types occurs at least once. For a representative of type \(p_i=(x_i,y_i)\), its terminal coupling row is a positive multiple of \(b^{\mathsf T}+x_i a^{\mathsf T}+y_i c^{\mathsf T}\). The zero column pairs from (I.1) and (I.4), in row order, are
+\[
+(0,6),\ (0,1),\ (1,2),\ (2,3),\ (3,4),\ (4,5),\ (5,6).
+\]
+Every other entry is strictly positive. Keeping one mass per type gives a simple bipartite graph on 14 vertices with 35 edges. Every pair of its mass vertices has common terminal neighbors, and each terminal occurs, so it is connected. A simple connected bipartite planar graph on 14 vertices has at most \(2\cdot14-4=24\) edges. The incidence lemma rules out every circular planar realization of (I.2), for every terminal order, including realizations with extra masses and extra massless vertices. Section I.2 supplies a connected unrestricted realization of the same matrix.
+
+## Appendix M. A size bound for 3-connected disks with bounded massless components
+
+Let $n\ge3$. Suppose a realizing spring graph is 3-vertex-connected. Let $b\ge0$ be an upper bound for the number of vertices in each connected component of the induced graph on the zero-mass interior vertices. Take $b=0$ if every interior vertex has strictly positive mass. Write $s$ for the number of distinct visible poles of the response. Then its *actual number of vertices* is bounded by the following function of $n,s,b$. Put
+
+\[
+L=(3s+3)(b+1),\qquad t=L+2\binom{L}{3}+1.
+\]
+
+A valid bound is
+
+\[
+ n+\binom n3 L\,L!\,(t-1)^L. \tag{M.1}
+\]
+
+This also bounds a search for witnesses in the specified class. The proof bounds the number of positive masses used by a family of paths without any restriction on zero-mass vertices. The hypothesis on zero-mass components then bounds the total length of these paths.
+
+### M.1. A short three-fan to every interior vertex
+
+Let $v$ be an interior vertex. Add an auxiliary cycle through the terminals in their prescribed order, close to the disk boundary, for selecting faces only. All edges of the cycle are embedded outside the original spring graph apart from their endpoints. Choose an interior face incident with $v$ and name the vertices immediately before and after $v$ on its boundary $a,b$. They are distinct neighbors in the original graph. Indeed, the original 3-connected simple plane graph is 2-connected, and each face boundary is a cycle. Adding the terminal cycle preserves 2-connectivity. Parallel edges at terminals can create digons there, but do not affect the face sectors at $v$. Multiple original springs between the same endpoints can first be combined, choosing one original arc; loops can be discarded. The chosen three distinct vertices $S=\{a,v,b\}$ are incident with one disk face. The auxiliary edges play no role in the following electrical calculations or path searches.
+
+By vertex Menger, the original graph has three vertex-disjoint paths from three distinct terminals to $S$ with distinct destinations. One proof adds a new source adjacent to every terminal and a new sink adjacent to each vertex of $S$. Deleting at most two original vertices leaves both neighbor sets nonempty and the surviving original graph connected. Trim each path at the last terminal visited on the way to its destination. A path ending at a terminal becomes the length-zero path there. Let $J$ be the three sources after trimming; in particular $S\cap T\subseteq J$.
+
+Consider the $3\times3$ minor $h(z)=\det U_{S,J}(z)$ of the full Dirichlet extension matrix, using cyclic orders of the two triples. Its terms admit the identity
+
+\[
+ h(z)=\sum_{\mathcal P} \operatorname{sgn}(\pi_{\mathcal P})\left(\prod_{e\in\mathcal P} k_e\right)
+ \frac{\det D_{I\setminus V(\mathcal P),I\setminus V(\mathcal P)}(z)}{\det D_{II}(z)}. \tag{M.2}
+\]
+
+Here $\mathcal P$ runs over triples of vertex-disjoint simple paths from $S$ to $J$ whose only terminal on each path is its endpoint. Common terminals of the two lists supply a forced trivial path. The permutation $\pi_{\mathcal P}$ is the induced matching with respect to the chosen orders. For the determinant identity, first expand the identity rows $U_T$ at common endpoints, keeping their cofactor signs. For the remaining sources $S'\subset I$ and terminals $J'$, set $C=-D_{I,J'}$ and let $E$ consist of the coordinate rows selecting $S'$. Border $D_{II}$ by the block column $-C$, block row $E$, and corner zero. Its determinant by Schur complementation is $\det D_{II}\,\det(E D_{II}^{-1}C)$. In the permutation expansion each border row selects its start vertex. Following the selected columns produces disjoint oriented paths to distinct border columns. A family paired in the identity order contributes positively: each path with $d$ spring edges has $d$ negative off-diagonal factors and its closed permutation cycle on the path plus border vertex has sign $(-1)^d$. Permuting the terminal ends changes the sign by the sign of their permutation. The unused interior rows and columns contribute precisely the principal determinant in (M.2). This also proves (M.2) for length-zero destinations upon restoring the forced matches.
+
+Only matchings of one sign occur in (M.2). Take a small circle in the interior of the chosen face and join it to $a,v,b$ by disjoint face arcs. With the outer boundary circle of the disk these arcs place the path endpoints on two disjoint boundary components of an annulus. This works even if an endpoint lies on the original terminal circle: append the associated face arc to its trivial path. No arc interior meets any graph edge. Disjoint paths between the two circles preserve cyclic order, possibly with a cyclic shift, as follows by cutting the annulus along one of the paths. The three cyclic shifts all have even sign. A reversal in the initial ordering of one circle changes the common sign only. The paths guaranteed above supply at least one term.
+
+Put $P=\{i\in I:m_i>0\}$ and $Z=I\setminus P$. For any $H\subseteq I$, expansion in the mass diagonal shows
+\[
+ \deg_z\det D_{HH}=|H\cap P|,\qquad
+ [z^{|H\cap P|}]\det D_{HH}
+ =\left(\prod_{i\in H\cap P}m_i\right)\det L_{H\cap Z,H\cap Z}>0.
+\]
+The highest coefficient selects the mass term at every positive-mass vertex; all remaining rows and columns give the displayed spring determinant. Principal submatrices of the positive definite Dirichlet spring block $L_{II}$ are positive definite, and the empty determinant is one. Thus the term for a family $\mathcal P$ in (M.2) is of order $z^{-d(\mathcal P)}$ at positive infinity with positive leading magnitude, where $d(\mathcal P)=|P\cap V(\mathcal P)|$. The common sign and positive leading magnitudes show $h\ne0$ and that its order of vanishing at infinity is exactly $\min_{\mathcal P}d(\mathcal P)$. Each row of $U$ has denominator dividing $q(z)=\prod_{a=1}^s(z+\lambda_a)$ by the spectral expansion after eliminating zero-mass vertices: a direction invisible at the boundary has $P_\lambda B=0$ and contributes to no positive-mass row. Every zero-mass row is a constant linear combination of the terminal and positive-mass rows by its static Dirichlet equations. Thus $h$ has denominator dividing $q^3$ and its order of vanishing at infinity is at most $3s$. Some disjoint family uses at most $3s$ positive-mass interior vertices. This last conclusion is valid even with unrestricted zero-mass components.
+
+Every path in the family has exactly one terminal. If it uses $d_j$ positive-mass interior vertices, there are at most $d_j+1$ contiguous runs of zero-mass interior vertices, each contained in one connected component of that induced graph. The three paths together therefore use at most $b(3s+3)$ zero-mass vertices. Extend the two paths ending at $a,b$ along $av,bv$ to $v$. This gives three paths from $v$ to three distinct terminals, mutually disjoint except at $v$, using at most $L=3+3s+b(3s+3)$ vertices in total. Endpoints of the paths may include either $a$ or $b$ when they are terminals. The argument applies to every interior $v$.
+
+### M.2. Counting vertices with short three-fans
+
+Fix one three-fan per interior apex, and group the apices by their unordered triple $J$ of terminal endpoints. Fix one such triple. A set of at most $L$ vertices supports at most $L$ chosen apices. If the group contained more than $L\,L!\,(t-1)^L$ vertices, its collection of distinct fan vertex sets would have more than $L!\,(t-1)^L$ members. Pad each to size $L$ with fresh private elements. The sunflower lemma gives $t$ distinct sets with common pairwise intersection $C$. Private padding never belongs to $C$, and $J\subset C$. For completeness, the uniform lemma follows by induction on set size $d$. In a family without a $t$-sunflower a maximal disjoint subfamily has at most $t-1$ members. Its union has size at most $d(t-1)$ and hits every set. Sets through any given element, after stripping that element, have no $t$-sunflower and number at most $(d-1)!(t-1)^{d-1}$. Summing yields $d!(t-1)^d$, with empty-family-size case $d=0$ bounded by one.
+
+Take one apex per chosen set. At most $L$ of those apices lie in $C$. From each remaining apex follow each of its three paths until its first vertex in $C$. These three first contacts exist because $J\subset C$, and are distinct because the paths meet only at the apex. There are at most $\binom{L}{3}$ possible unordered triples of contacts. The definition of $t$ supplies three distinct apices with the same contact triple. For each of the three, the union of its three truncated paths without their final contact vertices is connected and disjoint from $C$. These three connected sets are mutually disjoint, since different petals share only $C$. Each is adjacent to each of the three common contacts. Contracting those connected sets yields a $K_{3,3}$ minor, impossible in a planar graph. This proves the group bound, and summation over terminal triples gives (M.1).
+
+For a rational input first apply the elementary spectral necessary tests. Enumerating the bounded graphs, checking their 3-connectivity, disk embeddings and candidate zero-mass patterns against $b$, and solving their semialgebraic component constraints terminates on this restricted witness class. A general Q18 witness can contain zero-mass components of unrestricted size or vertex cuts of size two, and can have only two terminals. No bound on the input-dependent value of $b$ needed in general follows here.
+
+## Appendix N. Circular planar decision from terminal incidences, for any pole count
+
+This theorem tests the coefficients of the prescribed response before searching for a graph. Whenever its hypothesis passes, it bounds **both** the massive and massless vertices in an equivalent circular planar realization. The number of poles on this class is unbounded.
+
+### N.1. The input test and size bound
+
+Use the necessary checks from Sections 1–2 and Appendix E. Write the proper part as \(F(z)=C^{\mathsf T}(zI+\Lambda)^{-1}C\) in minimal symmetric coordinates of dimension \(r\ge1\), and let \(P\) be the compact polytope (E.8). These data are computable over the real algebraic numbers from the negative simple poles and positive semidefinite spectral coefficients. The affine case is already decided. Let \(G_A\) have the terminals as its vertices and the pairs with \(A_{tu}<0\) as its edges, where \(A\) is the constant polynomial coefficient. Form the finite family \(\mathcal S\) of all maximal independent sets of \(G_A\) having at least three vertices.
+
+Test the following sentence by real quantifier elimination:
+\[
+\forall y\in P\quad
+\exists S\in\mathcal S\quad
+\#\{t\in S:y^{\mathsf T}C_t>0\}\ge3.
+\tag{N.1}
+\]
+Here the existential choice and the cardinality test are finite disjunctions over sets and triples. One may use any subfamily for which (N.1) holds. If \(P\) is empty, (E.11) already rejects the input.
+
+**Theorem.** For every input satisfying (N.1), the circular planar decision and algebraic synthesis requested in Q18 terminate. Define
+\[
+N_* = \sum_{S\in\mathcal S}(2|S|-4),\qquad
+k_* = n+N_*,\qquad d_* = \binom{k_*}{2}.
+\tag{N.2}
+\]
+Whenever a circular planar realization exists, there is one with at most \(d_*^2\) springs and \(1+d_*^2\) vertices.
+
+**Proof of the positive-mass bound.** Start with any realization. Eliminate the massless interior algebraically to identify its matrices \(K,B\). The isometry and normalization in Appendix E give a point \(y_i\in P\) for every positive interior mass \(i\), with \(B_{it}>0\) exactly when \(y_i^{\mathsf T}C_t>0\). Every such mass belongs to a block with some terminal coupling. Indeed, the static reduced Laplacian on the terminals and positive interior masses is connected, so no interior block can have zero coupling. Assign each mass to one witnessing \(S\) in (N.1).
+
+For a particular \(S\), keep only its assigned \(N_S\) mass vertices in the planar bipartite incidence minor from Appendix L.2. There are at least \(3N_S\) edges. The simple planar bipartite bound, also valid for disconnected graphs on at least three vertices, gives at most \(2(|S|+N_S)-4\) edges. Thus \(N_S\le2|S|-4\). Adding over \(S\) bounds the actual interior positive-mass count \(N\) by \(N_*\).
+
+### N.2. Why all massless spring regions can be compressed
+
+Work in the original disk embedding. Mark all \(k=n+N\) terminals and positive interior masses, and temporarily set the masses to zero. Each component \(H\) of the unmarked vertices gives a static spring network \(G_H\) consisting of \(H\), its neighboring marks and the springs within or incident to \(H\). Write \(R_H\) for this set of neighboring marks.
+
+Every \(v\in R_H\) is incident to the unbounded face of the isolated plane graph \(G_H\). For a boundary terminal this follows from the original disk. If \(v\) is an interior mass, choose its witnessing independent set \(S\). By the inverse sign argument of Appendix L.2, \(H\) can touch at most one terminal in \(S\). Of the three or more positive couplings of \(v\) to terminals in \(S\), choose \(t\) which is not a neighbor of \(H\). The positive reduced coupling supplies an original path from \(v\) to \(t\) given by a direct spring or by a path through a single massless component. That component is different from \(H\). The path therefore meets \(G_H\) only at \(v\), and from \(t\) it continues outside the disk. This proves the facial assertion for each neighbor separately.
+
+For two or more marks in \(R_H\), the exterior face thus supplies a circular planar embedding with all these marks on its boundary. More explicitly, each marked vertex occurs once in the exterior face walk. A repeated occurrence in the face walk of a connected plane graph (apart from the repeated start/end in writing the walk linearly) would separate the incident edges into distinct components after deleting that vertex. In \(G_H-v\), the connected interior \(H\) and all other neighboring marks remain connected. A marked leaf has a single occurrence as well. Take the exterior boundary of a sufficiently thin regular neighborhood of \(G_H\), and bring it to each mark within its exterior corner in disjoint small neighborhoods. This gives a simple boundary curve through all marks in their face order with the rest of the graph inside. A one-mark region has zero static response.
+
+By the circular planar static synthesis theorem used in Appendix C.5, the response of each region with \(b\) marks has a circular planar realization with at most \(\binom b2\) springs in its face order. The local replacements can be embedded simultaneously. In each original region choose a tree spanning its marks as leaves, using one spring at each mark and a tree in \(H\) connecting the chosen neighbors. In the disk bounded by the preceding curve, the order of these leaves along a thin neighborhood of the tree agrees with their cyclic boundary order up to reversal. Indeed, disjoint terminal branches meet the same outer face and may be extended a short distance to that boundary; taking its boundary traversal gives the same perimeter traversal around the tree. Choose the neighborhoods of the trees in the original embedding disjoint except at shared marks, tapering to a point along their selected incident springs. Each replacement fits in its tree neighborhood in the required order. Direct springs between marks can use their original arcs.
+
+The static reduced Laplacian on the \(k\) marks is the sum of the response matrices of the separate regions, extended by zero at the other marks, and the Laplacians of the direct marked-to-mark springs. These matrices lie in the \(d=\binom k2\) dimensional space of symmetric zero-row-sum matrices. Conic Carathéodory retains and positively rescales at most \(d\) terms with the same sum. Scaling a region's spring constants scales its entire static response. The retained regions can therefore be replaced as just proved, and each uses at most \(d\) springs. The total is at most \(d^2\le d_*^2\).
+
+The common static Laplacian on the marks is connected. All retained terms meet a mark, so the new spring graph is connected as well and has at most \(1+d_*^2\) vertices. Restore the original point masses at the marks. Eliminating the remaining massless vertices leaves exactly the same matrix pencil on all marks, so subsequent elimination of the marked interior masses gives the same \(W(z)\) for every positive \(z\). Fixed-graph real algebraic feasibility over the finite list of disk-embeddable graphs within the bound now decides the input and provides an algebraic witness when feasible. ∎
+
+### N.3. A connected family with arbitrarily many visible poles
+
+For every integer \(m\ge1\), take \(n=3m\) terminals partitioned into consecutive triples in their circular order. Put a unit interior mass near each triple and give it a unit spring to each of its three terminals. Join consecutive masses by a path of unit springs on the inward side of these terminal branches. This graph embeds in the disk, and its terminal masses are zero.
+
+Here \(A=I_n\), \(K=3I_m+L_{\rm path}\), and \(B\) has the \(m\) different standard basis columns, each repeated three times. In particular \(B\) has full row rank. Every eigenvalue of \(K\) is visible, and the path tridiagonal has simple eigenvalues: the first coordinate of an eigenvector determines every other coordinate by its recurrence, and a zero first coordinate forces the eigenvector to vanish. Thus the rational response has exactly \(m\) poles.
+
+One may take \((\Lambda,C)=(K,B)\) in (E.8). Every \(y\in P\) has \(y^{\mathsf T}B\ge0\). It has at least one positive entry since \(B\) spans the state space and \(h^{\mathsf T}y=1\). Its positive entry is repeated on a whole triple. The entire terminal set is independent in \(G_A\), so (N.1) holds. The example with \(m=3\) has nine terminals and the three rates \(3,4,6\).
