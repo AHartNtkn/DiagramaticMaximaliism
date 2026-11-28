@@ -95,3 +95,7 @@ The [full proof](bundle-41feb8d/Q15-resolution.md) and [exhaustive verifier](bun
 ## Bundle 596f8a4
 
 - [Q16-request-01](../../archive/Q16-request-01.md) · [three-state example checker](bundle-596f8a4/q16_tau_counterexample.py) · [replay and scope](../../addressed/Q16.md#review-of-q16-request-01)
+
+## Bundle ccef628
+
+- [Q18-request-01](../../archive/Q18-request-01.md) · [partial results with eight embedded checks](bundle-ccef628/Q18-analysis.md) · [review and project implications](../../addressed/Q18.md) · [follow-up on general rejection](../../open/Q18-request-02.md)
