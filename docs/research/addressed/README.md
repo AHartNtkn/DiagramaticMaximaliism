@@ -2,6 +2,7 @@
 
 ## Newly reviewed rounds
 
+- [Hughes cut quotient: reachability settled, reported global collapse awaiting the strict reduction proof](Q05.md)
 - [Continuous local motion presents finite branching port-graph rewrite categories](Q12.md)
 - [Native dependent normalization has a copying strategy and local η test. Bounded implementation remains under review.](Q06.md)
 

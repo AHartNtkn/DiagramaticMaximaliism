@@ -30,6 +30,7 @@ The archived files preserve the historical wording, including their original hea
 | [Q06-request-03](Q06-request-03.md) | [Response](../responses/incorporated/bundle-0771a40/Q06R3.md) | [Finite presentation addressed](../addressed/Q06.md). [Direct normalization request](Q06-request-04.md). |
 | [Q06-request-04](Q06-request-04.md) | [Native normalization strategy](../responses/incorporated/bundle-75f854c/Q06R4.md) | [Partial on deposited evidence](../addressed/Q06.md). [Local implementation obligation](../open/Q06-request-05.md). |
 | [Q12-request-04](Q12-request-04.md) | [Response](../responses/incorporated/bundle-75f854c/Q12R4.md) · [full proof](../responses/incorporated/bundle-75f854c/Q12-port-graph-realization.md) | [Full rooted port-graph endpoint addressed](../addressed/Q12.md). |
+| [Q05-request-04](Q05-request-04.md) | [Global collapse argument](../responses/incorporated/bundle-d5da0db/Q05R4.md) | [Reachability settled](../addressed/Q05.md). [Verify the proposed strict reductions](../open/Q05-request-05.md). |
 
 ## Requests superseded when the endpoint was broadened
 
@@ -38,7 +39,7 @@ Credit incoming replies to their original request number and assess what they es
 | Earlier request | Disposition | Current request |
 | --- | --- | --- |
 | [Q02-request-04](Q02-request-04.md) | Addressed for dimension four | [Q02-request-05](Q02-request-05.md) · Is faithful molecular comparison decidable uniformly in dimension? |
-| [Q05-request-03](Q05-request-03.md) | Superseded in scope | [Q05-request-04](../open/Q05-request-04.md) · Which classical proof distinctions survive the universal cut quotient? |
+| [Q05-request-03](Q05-request-03.md) | Superseded in scope | [Q05-request-04](Q05-request-04.md) · Which classical proof distinctions survive the universal cut quotient? |
 | [Q06-request-02](Q06-request-02.md) | Superseded in scope | [Q06-request-03](Q06-request-03.md) · Is there a finite geometric calculus for the free dependent product theory? |
 | [Q08-request-03](Q08-request-03.md) | Cyclic family settled by round 04 | [Q08-request-04](Q08-request-04.md) · Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
 | [Q12-request-02](Q12-request-02.md) | Superseded in scope | [Q12-request-03](Q12-request-03.md) · Which local rewrite histories can be realized by continuous local motion? |
