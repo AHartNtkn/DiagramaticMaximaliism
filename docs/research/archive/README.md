@@ -47,6 +47,7 @@ The archived files preserve the historical wording, including their original hea
 | [Q19-request-01](Q19-request-01.md) | [Response](../responses/incorporated/bundle-8291487/Q19R.md) · [full proof](../responses/incorporated/bundle-8291487/Q19-resolution.md) · [verification package](../responses/incorporated/bundle-8291487/Q19-verification.zip) | [Joint partial-display classification settled](../addressed/Q19.md). |
 | [Q16-request-01](Q16-request-01.md) | [Proof](../responses/incorporated/bundle-df4c392/Q16-analysis.md) · [companion checker](../responses/incorporated/bundle-596f8a4/q16_tau_counterexample.py) | [Decidable with a selector and a bound on every positive instance. Q16 closed.](../addressed/Q16.md) |
 | [Q18-request-01](Q18-request-01.md) | [Partial results and exact checks](../responses/incorporated/bundle-ccef628/Q18-analysis.md) | [Finite verification and restricted synthesis incorporated](../addressed/Q18.md). [Successor Q18-request-02](../open/Q18-request-02.md) asks for recognition of all negative instances. |
+| [Q24-request-01](Q24-request-01.md) | [General proof](../responses/incorporated/bundle-e218308/Q24-analysis.md) · [supporting results and checks](../responses/incorporated/README.md#bundle-404b659) | [Sharp disk budget decidable by near unanimity. Q24 closed.](../addressed/Q24.md) |
 
 ## Requests superseded when the endpoint was broadened
 
