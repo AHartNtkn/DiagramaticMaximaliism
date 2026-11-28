@@ -39,6 +39,8 @@ When several finite table models specify the mathematics, first decide which wir
 
 A junction, a bend and a copy impose different equations even on the same set of process symbols. If the operations are absent from the input, ask for their source terms and for translations both ways. [Junction discovery](../research/open/Q32-request-01.md) · [Duality discovery](../research/open/Q33-request-01.md) · [Cartesian discovery](../research/open/Q34-request-01.md)
 
+Detached scalar components can remain visible, be erased, or satisfy other equations. If translations between the proposed boxes and the source are supplied, a finite test determines whether scalar laws alone suffice and returns them. [Scalar test](../research/addressed/structural-wires.md#discovering-scalar-equations-once-the-translations-are-proposed) · [Simultaneous discovery](../research/open/Q38-request-01.md)
+
 ## 3. Reason and normalize
 
 Finite function tables let a user test a particular equation. Generating finitely many complete local rules for all diagrams is undecidable in general even for one such model, with explicit operations for sharing and discarding. [Finite-basis reduction](../research/addressed/macro-boxes.md#can-finite-model-tables-generate-a-finite-complete-equational-wiring-calculus)
@@ -59,7 +61,7 @@ When the skill is reuse of a deduction, check whether the learner used one share
 
 Specify a partial state p, what each commitment fixes, and the set C(p) of correct completions. Ask whether a proposed edit leaves C(p) nonempty, whether every correct result is reachable by the allowed construction moves, and what evidence can be shown when completion fails. For an explanation based on choices, require a subset of the current commitments that already has no completion with the same background diagram. For finite relational boxes drawn in a disk, the least arity of a table-preserving near-unanimity operation gives the sharp bound on pins by subtracting one, for domains with at least two values. Absence of such an operation means unbounded conflicts. Spatial extent and time to find a conflict are separate design costs. [Q24](../research/addressed/Q24.md) Correctness of a finished proof answers a different query. The compact linear model that would optimize every additive link cost over all completions has a superpolynomial size obstruction even for tensor-only proof forests. [Q21](../research/addressed/Q21.md)
 
-For a pinned planar relation-table puzzle, decide whether pruning assignments on at most k wires detects every impossible drawing for some fixed k. Boolean tables have an exact test by AND, OR or majority preservation. Libraries sharing a Mal’tsev operation have an exact majority test. On arbitrary domains the decision remains open after these and the ordinary bounded-width test. [Established cases](../research/addressed/Q28.md) · [Remaining request](../research/open/Q28-request-01.md)
+For a pinned planar relation-table puzzle, test whether pruning assignments on at most k wires detects every impossible drawing for some fixed k. Complete cases include Boolean, Mal’tsev and the stated small-list and unary regimes. Affine and Latin obstructions and unary-sublibrary tests give additional decisions. [Established cases and hypotheses](../research/addressed/Q28.md) · [Arbitrary-domain request](../research/open/Q28-request-01.md)
 
 ## 6. Choose observations
 
@@ -93,6 +95,8 @@ For a single finite domain with distinct object sorts, one can test whether the 
 
 For a compositional cross-sort judgment, ask whether every proof can be built by joining already valid pairs. Presburger judgments closed under multiset sum have a finite primitive kit precisely when their indecomposable elements are bounded. For two sequenced strip languages the analogous problem must handle independent cuts. For read-only word panes with incompatible pairs excluded, test the two partial specifications against a common separator. [Additive proof construction](../research/addressed/independent-word-labels.md#mixed-proofs-with-independently-additive-diagrams) · [Strip proof kit](../research/open/Q35-request-01.md) · [Compatible pairs](../research/open/Q36-request-01.md)
 
+If one step changes granularity across panes, use an asynchronous specification. If both calculi allow internal moves, specify which independently preserve a true judgment. Reversible bridges described by a finite automaton have a constructive subgroup basis. With one-way steps and internal exchanges, Q37 asks when a finite proof kit exists. Serial and tensor closure alone do not justify identifying boundary ports. [Bridge laws and construction](../research/addressed/bridge-operations.md) · [Asynchronous request](../research/open/Q37-request-01.md)
+
 ## 8. Specify the gestures
 
 Individual edits can support exact local undo while a designer still needs to decide path independence. For full word views the first promise has a terminating least-radius algorithm. [Single-edge transport](../research/addressed/reversible-edge-edits.md)
@@ -115,7 +119,11 @@ On a positive frequency band, exact synthesis and the ability to meet every tole
 
 **Scope of the network results.** Q18 asks for exact synthesis and Q25 for uniform approximation from the terminal response of a disk network with pencil L+zM. L is a positive-weight graph Laplacian and M is diagonal and nonnegative. Scalar springs and masses give one realization. Resistors with capacitors to a common reference give the same matrix for Laplace parameter z>0 and zero initial conditions. Lumped heat conduction with heat capacities gives it for temperatures and heat flows. The cyclic terminal order and admissible planar wiring must agree in each interpretation. All three applications use the same elimination of hidden scalar variables. A resolution would classify that model. The project already has a witness separating exact realization from approximation, and has identified no general theorem about diagrammatic representations whose outcome depends on the remaining classification. Both requests are retired. [Q18 results](../research/addressed/Q18.md) · [Q25 results](../research/addressed/Q25.md)
 
+For a compact semialgebraic control map with finite fibres, a covering test decides continuous online lifting and supplies local charts. [Finite-fibre and graph cases](../research/addressed/dragging.md#constructing-online-lifts-for-finite-fibres-and-graph-controls)
+
 ## 11. Compare feasible designs
+
+Specify what is charged and how two displays represent the same mathematical input. Exact finite-menu repaint tradeoffs, shortest-proof comparison under local translations, and geometric realization of a specified face duality have different tests. [Repaint menu](../research/addressed/reversible-edge-edits.md#exact-repaint-tradeoffs-for-a-menu-of-complementary-panes) · [Proof size](../research/addressed/macro-boxes.md#comparing-shortest-derivations-across-complete-calculi) · [Convex duality](../research/addressed/Q19.md#deriving-geometric-duality-from-finite-incidence-data)
 
 For finite transitive symmetry actions one can synthesize convex panes minimizing their largest dimension. For continuous control maps, distinguish lifting a prescribed path from requiring a single causal rule continuous in path and initial assembly. Open compact polyhedral maps already rule out a general decision for the second promise. [Convex synthesis](../research/addressed/Q19.md#generating-convex-panes-for-an-arbitrary-finite-symmetry-action) · [Online lifting](../research/addressed/dragging.md#continuous-online-lifting-for-a-supplied-control-map)
 

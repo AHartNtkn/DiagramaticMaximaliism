@@ -11,7 +11,7 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
 1. **Derive junctions and boxes from the source mathematics.** Q32 asks when joining ports and fusing junctions can absorb precisely the source equations. Success generates the geometry and inverse translations. An impossibility theorem would identify a limit even with decidable equality. [Q32-request-01](open/Q32-request-01.md)
-2. **Generate proofs between two languages.** Q35 asks when every valid cross-sort judgment can be assembled from finitely many valid pieces in the two native composition orders. Success supplies a proof kit and a negative answer explains when extra intermediate judgments are needed for this form of composition. [Q35-request-01](open/Q35-request-01.md)
+2. **Generate proofs across different diagram languages.** Q37 seeks a finite kit of valid bridge pieces when the two sides advance at different rates and each permits its own internal exchanges. A positive construction produces usable axioms; a negative result delineates the limits of this proof language. [Q37-request-01](open/Q37-request-01.md)
 3. **Determine when copying and erasure can be native.** Q34 would synthesize the diagonals, deletions and independent operations for an exact term calculus with sharing, or establish the limits of that discovery. [Q34-request-01](open/Q34-request-01.md)
 
 ## Current frontier
@@ -21,18 +21,22 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | Request | Mathematical decision and project consequence |
 | --- | --- |
 | [Q32-request-01](open/Q32-request-01.md) | Generate or rule out a hypergraph language with free junctions realizing exactly the source equations. |
-| [Q35-request-01](open/Q35-request-01.md) | Synthesize native, composable proof pieces for a judgment on two independently ordered diagram sorts. |
+| [Q37-request-01](open/Q37-request-01.md) | Generate composable bridge axioms from an asynchronous judgment modulo each language’s native exchanges. |
 | [Q34-request-01](open/Q34-request-01.md) | Recognize free cartesian term structure with variable copying and deletion from an ordinary process presentation. |
+| [Q38-request-01](open/Q38-request-01.md) | Discover both the graphical primitives and which pure detached scalars their source identifies. |
 | [Q33-request-01](open/Q33-request-01.md) | Discover cups, caps and process boxes for a compact closed drawing language with genuine scalar loops. |
+| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A general obstruction for asynchronous inputs need not settle this restricted input. |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q36-request-01](open/Q36-request-01.md) | Decide whether a partly specified cross-view judgment has any finite independent regular label scheme. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
 
+- [Follow-up review, priority changes and mathematical dispositions](coverage.md#follow-up-on-geometry-and-cross-language-proofs). [Shared structural lemma and scalar test](addressed/structural-wires.md) · [Mixed proofs and boundary identification](addressed/bridge-operations.md)
+
 - [Second independent review and dispositions](coverage.md#second-independent-review), including constructive finite convex displays, continuous online lifting and equational bases from models.
 
-- [Q28 settles bounded propagation for Boolean and Mal’tsev libraries and supplies obstruction transfers with an explicit width loss](addressed/Q28.md).
+- [Q28’s working classifications include Boolean, Mal’tsev, small-list, slot and unary cases, with further affine and Latin obstructions and a binary-sublibrary test for obtaining unary lists](addressed/Q28.md). The arbitrary-domain decision remains open.
 - [Independent finite labels for synchronized word judgments can be decided, minimized and synthesized](addressed/independent-word-labels.md).
 
 - [Q31 settles existence and minimization for relational wire alphabets, with exact synthesis when shared variables and existential hiding are native](addressed/Q31.md).

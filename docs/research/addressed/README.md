@@ -2,6 +2,10 @@
 
 ## Results established during frontier review
 
+- [What a bridge must preserve under gluing, and how to generate reversible bridges](bridge-operations.md)
+- [Structural junction and bend maps, and an exact test for additional scalar laws](structural-wires.md)
+- [Proof-size comparison](macro-boxes.md#comparing-shortest-derivations-across-complete-calculi) · [Repaint tradeoffs](reversible-edge-edits.md#exact-repaint-tradeoffs-for-a-menu-of-complementary-panes) · [Constructive online lifting](dragging.md#constructing-online-lifts-for-finite-fibres-and-graph-controls) · [Geometric duality](Q19.md#deriving-geometric-duality-from-finite-incidence-data)
+
 - [Least repaint radius for reversible single edits and a limit on shape-changing synchronization](reversible-edge-edits.md)
 - [General finite convex display synthesis](Q19.md#generating-convex-panes-for-an-arbitrary-finite-symmetry-action) · [Continuous online lifting](dragging.md#continuous-online-lifting-for-a-supplied-control-map) · [Finite wiring bases from finite model tables](macro-boxes.md#can-finite-model-tables-generate-a-finite-complete-equational-wiring-calculus)
 
