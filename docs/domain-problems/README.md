@@ -11,6 +11,8 @@ A domain can be a theory with contexts, terms and judgments, or a family of math
 
 Once a design is settled, turn it into a skill by naming a starting state, a user action and a success condition observable in the interface. For wire composition, give the user two boundary matchings to join. Accept an answer precisely when tracing every input wire reaches the output of the composite permutation. If the lesson is about joining wires, checking only the final permutation also accepts an answer built by a different method. Decide whether the action sequence is part of the skill before choosing the checker.
 
+A finite incidence table can itself yield an additional kind of object, with two membership views and a lattice diagram. For a quotient kind, test whether the view can depict it using only finitely many of the subject's elements in a way that respects renamings. For continuous maps from a common configuration, test whether the source can have one mesh that makes both maps readable on vertices. For pairwise compatibility, interval boxes encode the group judgment by common intersection, and the required number of axes measures the cost across instances. [Concept construction](instance-views.md#deriving-a-new-object-kind-from-incidence) · [Intrinsic quotient pictures](../research/open/Q42-request-01.md) · [Simultaneous meshes](../research/open/Q41-request-01.md) · [Interval budgets](../research/open/Q43-request-01.md)
+
 ## Which problem fits the task?
 
 | What the user should be able to do | Start with |

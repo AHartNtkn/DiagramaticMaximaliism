@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive complementary graphical views.** A theory can project onto several diagram languages while each forgets a different distinction. Q40 asks for views that jointly recover equality, with a usable calculus in each pane. Two commuting unary operations already need two panes in the stated media. A construction would discover the projections; an obstruction would bound what the toolkit can infer automatically. [Q40-request-01](open/Q40-request-01.md)
-2. **Infer an object view that works across a family.** Q39 asks whether one rule can draw every supplied state as an order of its parts. Success constructs a uniform view; failure distinguishes individual drawings from a design that works across sizes. [Q39-request-01](open/Q39-request-01.md)
-3. **Generate compositional proofs for synchronized word judgments.** Q35 asks whether a designer can recover all necessary bridge pieces for two free word languages given a synchronized specification. Q37's obstruction uses an extra independent stream and asynchronous input. An answer here would either supply the construction or extend the obstruction to this simpler setting. [Q35-request-01](open/Q35-request-01.md)
+1. **Draw related objects and the maps between them.** From two exact maps out of a configuration space, Q41 asks for one mesh of configurations on which both maps can be read vertex by vertex. Individual drawings can succeed even when coupling them is impossible. A solution would construct compatible views or establish the limits of deriving them from equations and inequalities. [Q41-request-01](open/Q41-request-01.md)
+2. **Derive complementary graphical views.** A theory can project onto several diagram languages while each forgets a different distinction. Q40 asks for views that jointly recover equality, with a usable calculus in each pane. Two commuting unary operations already need two panes in the stated media. A construction would discover the projections; an obstruction would bound what the toolkit can infer automatically. [Q40-request-01](open/Q40-request-01.md)
+3. **Decide when a derived object has an intrinsic finite depiction.** Q42 asks when a subject specified by its allowed finite relational structures guarantees a finite picture for every definable quotient kind. A construction would produce the picture from its equality rule. A counterexample would identify an object kind for which displaying finitely many original elements requires an extra choice. [Q42-request-01](open/Q42-request-01.md)
 
 ## Current frontier
 
@@ -20,13 +20,18 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
+| [Q41-request-01](open/Q41-request-01.md) | Recognize and construct simultaneous simplicial drawings for two semialgebraic maps sharing a source. |
 | [Q40-request-01](open/Q40-request-01.md) | Synthesize a finite family of graphical quotients whose combined readings distinguish all unequal parallel processes. |
+| [Q42-request-01](open/Q42-request-01.md) | Recognize homogeneous relational subjects that admit intrinsic pictures built from finite sets of tuples for all definable quotient kinds. |
 | [Q39-request-01](open/Q39-request-01.md) | Discover one order diagram constructor for a family promised to have faithful adjacent-swap displays at each size. |
+| [Q43-request-01](open/Q43-request-01.md) | Infer whether a fixed number of interval axes suffices for every permitted compatibility graph and compute the optimal uniform budget. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. The Q37 reduction uses different hypotheses. |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Why three independent questions survived the review](coverage.md#what-falls-outside-complementary-process-views) · [When an endpoint can supply a history](../domain-problems/instance-views.md#when-can-an-endpoint-supply-a-history) · [Deriving another object kind from a table](../domain-problems/instance-views.md#deriving-a-new-object-kind-from-incidence).
 
 - [Q32 decides strict junction recognition](addressed/Q32.md) · [Q38 decides recognition with arbitrary detached scalar laws](addressed/Q38.md) · [Q37 rules out a general finite bridge-kit recognizer](addressed/Q37.md).
 - [When several pairwise links need a common witness](../domain-problems/instance-views.md#when-several-links-need-the-same-witness).
