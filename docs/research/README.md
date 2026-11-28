@@ -8,7 +8,7 @@ Ranked by how much a resolution would change the next mathematical decision. The
 
 1. **Can we combine two calculi without changing either one's equations?** A decision procedure would check whether a component remains safe to reuse after gluing. Undecidability would establish a limit even for components with terminating normal forms and faithful interface maps. [Q08-request-05](open/Q08-request-05.md)
 2. **Which combinations of views let a user express every required query?** A synthesis procedure would return the minimal sufficient choices and the queries that justify them. An obstruction would delimit what a general view-selection tool can promise. [Q11-request-02](open/Q11-request-02.md)
-3. **Which correct proof diagrams can a user reach by changing a few links at a time?** A reachability test would tell an editor when a sequence of validity-preserving gestures exists. A hardness theorem would bound the feasibility of giving that guidance even when both endpoint proofs are supplied. [Q15-request-01](open/Q15-request-01.md)
+3. **Can a synchronized display absorb a one-site edit with bounded changes?** Synthesis would produce a stable display policy for every compatible path length. Undecidability would rule out a general editor-design test even on paths. [Q16-request-01](open/Q16-request-01.md)
 
 ## Current frontier
 
@@ -18,13 +18,13 @@ Each file is independently assignable now. Priority orders attention. Literature
 | --- | --- |
 | [Q08-request-05](open/Q08-request-05.md) | Decide whether gluing two convergent monoid presentations over an embedded interface preserves equality in both components. |
 | [Q11-request-02](open/Q11-request-02.md) | Synthesize minimal menus of unary and binary word views supporting first-order definitions of all requested tasks. |
-| [Q15-request-01](open/Q15-request-01.md) | Classify bounded-edit reachability between correct unit-free multiplicative proof nets, for guidance between completed proofs. |
 | [Q16-request-01](open/Q16-request-01.md) | Synthesize a regular synchronized display whose response to a one-site edit has bounded size, or establish the algorithmic limit. |
 | [Q17-request-01](open/Q17-request-01.md) | Characterize swap systems admitting an exact convex display, so every edge corresponds to one legal edit. |
 | [Q18-request-01](open/Q18-request-01.md) | Decide which terminal dynamics a planar scalar mass–spring diagram can realize and synthesize a network on positive inputs. |
 
 ## Recent decisions
 
+- [Bounded-edit reachability among correct unit-free proof nets is PSPACE-complete for every fixed budget of at least two](addressed/Q15.md)
 - [Finite-basis existence for equality of directed histories is undecidable, even under termination and confluence](addressed/Q14.md)
 - [The Hughes cut quotient has exactly one arrow for every classical entailment](addressed/Q05.md)
 - [Branching rooted port-graph presentations admit an exact local PL realization](addressed/Q12.md)

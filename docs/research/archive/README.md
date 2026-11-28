@@ -34,6 +34,7 @@ The archived files preserve the historical wording, including their original hea
 | [Q05-request-04](Q05-request-04.md) | [Global collapse argument](../responses/incorporated/bundle-d5da0db/Q05R4.md) | [Classification established](../addressed/Q05.md) after [round 05 verification](Q05-request-05.md). |
 | [Q05-request-05](Q05-request-05.md) | [Full proof supplied for request 04](../responses/incorporated/bundle-bd755a3/Q05-request-04.md) | [All parallel paths coincide. Q05 closed.](../addressed/Q05.md) |
 | [Q14-request-01](Q14-request-01.md) | [Response](../responses/incorporated/bundle-e85cdf5/Q14R.md) · [full proof](../responses/incorporated/bundle-e85cdf5/Q14-resolution.md) | [Finite-basis existence is undecidable. Q14 closed.](../addressed/Q14.md) |
+| [Q15-request-01](Q15-request-01.md) | [Response and proof](../responses/incorporated/bundle-9d7fadb/Q15R.md) | [PSPACE-complete for every fixed k ≥ 2 and for binary k](../addressed/Q15.md). |
 
 ## Requests superseded when the endpoint was broadened
 
