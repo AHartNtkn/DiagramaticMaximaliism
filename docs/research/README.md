@@ -2,12 +2,15 @@
 
 The project asks when mathematical structure, proof identity and transformation can be realized by geometry. A wiring diagram of a permutation is one motivating example. Joining wires computes composition, and other views of the same permutation can expose different operations. The programme seeks general theorems explaining when such presentations exist, how they combine and where their limits lie.
 
+For a particular theory or lesson, start with the [domain problem catalogue](../domain-problems/README.md). Its worked briefs use the results below to make concrete interface decisions.
+
 ## Highest priorities
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
 1. **Can a finite relation library eliminate wire crossings?** A decision test would identify which libraries can compile every wiring diagram into the disk with the same boundary behavior. Undecidability would rule out a general compiler that also recognizes when compilation is impossible. [Q20-request-01](open/Q20-request-01.md)
-2. **Which terminal dynamics admit a planar mass–spring realization?** A synthesis procedure would turn a prescribed boundary response into a mechanical diagram when feasible. An impossibility result would limit automatic synthesis even for this fixed library. [Q18-request-01](open/Q18-request-01.md)
+2. **Can a rejection always be explained with a bounded number of the user’s choices?** A library test would tell a planar editor when it can promise a bounded conflict report for every diagram. A negative library needs explanations that can grow with the task. [Q24-request-01](open/Q24-request-01.md)
+3. **How many continuous modes does a role assignment require?** An exact criterion would tell an interface designer the minimum number of modes for each group of interchangeable roles, including when partial naming saves a mode. [Q23-request-01](open/Q23-request-01.md)
 
 ## Current frontier
 
@@ -16,6 +19,8 @@ Each file is independently assignable now. Priority orders attention. Literature
 | Request | Mathematical decision and project consequence |
 | --- | --- |
 | [Q20-request-01](open/Q20-request-01.md) | Decide whether the library admits a planar crossover gadget and construct one whenever it does. |
+| [Q24-request-01](open/Q24-request-01.md) | Decide which planar component libraries admit uniformly bounded explanations of infeasible terminal pins. |
+| [Q23-request-01](open/Q23-request-01.md) | Determine the minimum number of continuous modes for assigning roles to interchangeable moving points from their current positions alone. |
 | [Q18-request-01](open/Q18-request-01.md) | Decide which terminal dynamics a planar scalar mass–spring diagram can realize and synthesize a network on positive inputs. |
 
 The owner reports partial progress on Q18. Its uniform network synthesis decision remains open.

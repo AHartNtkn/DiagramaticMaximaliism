@@ -2,6 +2,19 @@
 
 The [frontier](README.md#current-frontier) lists every assignment identified as ready. The shortlist ranks the active requests by project impact. The original catalogue numbers below refer to the 26 domain tasks in the initial conversation; Q numbers refer to repository questions. The same mathematical decision can serve several tasks. [Domain tasks](../InitialDump/FirstConvo.md#L831) · [Twelve foundational proposals and their intended priorities](../InitialDump/FirstConvo.md#L1601)
 
+## Questions raised by designing a fixed-domain interface
+
+The [domain catalogue](../domain-problems/README.md) turns the original domain tasks into reusable problem statements. Working the [examples](../domain-problems/examples.md) exposed two decisions for which the existing frontier gave no general answer.
+
+| Design choice | Evidence and disposition |
+| --- | --- |
+| How many continuous naming modes must a stateless interface expose? | **Open Q23.** Two modes suffice to distinguish an unordered pair. More generally, retaining only the parity of an ordering also takes exactly two. A specified group of interchangeable roles gives a whole family of intermediate coverings. The minimum number of open sets carrying continuous assignments measures precisely what the designer must supply. Finite discrete update rules and tracking from a saved ordering answer different questions. [Request](open/Q23-request-01.md) |
+| How many of a user's choices must an editor point to when no completion exists? | **Open Q24.** Two pins suffice for equality wiring, while OR trees have arbitrarily large minimal conflicts. A near-unanimity operation on the component values gives a uniform bound. The converse test for unrestricted wiring can require crossings. Q20 concerns which libraries can eliminate crossings; Q24 also covers libraries unable to do so. [Request](open/Q24-request-01.md) |
+| Does naming require new research whenever an object can move? | For tracking from a supplied ordering of distinct planar points, the covering path-lifting theorem already gives unique tracking. The domain owner must specify what a loop or reload should do. Q23 is justified when role assignment depends only on the current visible configuration. [Worked pair](../domain-problems/examples.md#naming-moving-points) |
+| Must each fixed domain commission its own view-selection, translation or proof-completion theorem? | Apply Q11 first for a finite aligned word-view menu and Q16 for bounded-change choice from a supplied total synchronous compatibility relation. Q22 already obstructs a uniform regular translator for arbitrary two-way word displays. For a single finite proof forest, enumeration answers completion exactly, and Q21 rules out the proposed compact exact linear representation across all forests. A new assignment needs a different mathematical obligation. [Q11](addressed/Q11.md) · [Q21](addressed/Q21.md) · [Q22](addressed/Q22.md) |
+
+Priorities favor Q20 and Q24 because they decide promises across whole component libraries. Q23 follows for the minimum number of interface modes across groups of interchangeable roles. Q18 addresses an independent mechanical realization problem. The broader unresolved choices about cross-logic proof identity and cross-dimensional translations still depend on the observables a particular task must preserve.
+
 ## Decisions from the frontier audit
 
 | Project decision | Disposition |
