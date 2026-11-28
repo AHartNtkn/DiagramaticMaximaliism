@@ -70,3 +70,7 @@ The [full proof for Q06-request-04](bundle-1cf30a4/Q06-request-04.md) accompanie
 ## Bundle 9d7fadb
 
 - [Q15-request-01](../../archive/Q15-request-01.md) · [response and proof](bundle-9d7fadb/Q15R.md) · [decision](../../addressed/Q15.md)
+
+## Bundle 41feb8d
+
+The [full proof](bundle-41feb8d/Q15-resolution.md) and [exhaustive verifier](bundle-41feb8d/Q15-verify.py) accompany the [original Q15 response](bundle-9d7fadb/Q15R.md). [Request](../../archive/Q15-request-01.md) · [Decision and replay result](../../addressed/Q15.md)
