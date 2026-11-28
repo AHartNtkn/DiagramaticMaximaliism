@@ -132,3 +132,5 @@ The files preserve their contents at 809b60c. Their original paths, including re
 [Q25 multirate supplement, commit 1758e01](Q25-analysis.md) continues the [first response](bundle-4b6fe12/Q25-analysis.md) and addresses [Q25-request-02](../../archive/Q25-request-02.md) in part. [Round 02 disposition](../../addressed/Q25.md#round-02--multirate-closure)
 
 [Q25 final supplement, commit eeef792](bundle-eeef792/Q25-analysis.md) is credited to [Q25-request-02](../../archive/Q25-request-02.md). [Review and scope decision](../../addressed/Q25.md#final-supplement-to-round-02) · [Original version and relative references](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/eeef792/docs/research/responses/pending/Q25-analysis.md)
+
+[Terminal-support supplement, commit d58e983](bundle-d58e983/Q25-analysis.md) concerns the archived [Q25-request-02](../../archive/Q25-request-02.md). The [incorporation record](../../addressed/Q25.md#final-supplement-to-round-02) preserves its restricted decision and the scope disposition.

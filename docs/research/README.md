@@ -1,6 +1,6 @@
 # Diagrammatic maximalism research
 
-The project asks when mathematical structure, proof identity and transformation can be realized by geometry. A wiring diagram of a permutation is one motivating example. Joining wires computes composition, and other views of the same permutation can expose different operations. The programme seeks general theorems explaining when such presentations exist, how they combine and where their limits lie.
+The project asks how to take a mathematical subject specified unambiguously and derive, generate or objectively judge diagrams for it. The specification may be symbolic, model-based or given another precise way. Which structures deserve diagrams and which relationships to express depend on the subject. A useful theorem produces a representation, certifies what its geometry makes available, compares alternatives, or explains why the input cannot determine such an answer.
 
 For a particular theory or lesson, start with the [domain problem catalogue](../domain-problems/README.md). Its worked briefs use the results below to make concrete interface decisions.
 
@@ -8,10 +8,11 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 ## Highest priorities
 
-Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
+Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Can a user edit a partial view locally and recover every hidden choice on undo?** A decision would synthesize coherent updates for arbitrarily long rows or establish a limit on certifying them. This affects every lesson using this kind of hidden state. [Q27-request-01](open/Q27-request-01.md)
-2. **Can propagation detect every impossible planar puzzle made from a given library?** A positive test certifies a polynomial-time completion method for the whole library. An impossibility result would limit what an author can infer from finite component tables. [Q28-request-01](open/Q28-request-01.md)
+1. **Generate a calculus whose wiring carries the equalities of the source.** Q29 would recover independent graphical primitives and translations in both directions, or establish a limit on discovery even with decidable equality. It also applies to compositional proof systems once proof identity is specified. [Q29-request-01](open/Q29-request-01.md)
+2. **Generate the information a diagram is missing.** Q30 would start with an object class, existing visible structure and mathematical observations, and synthesize the least extra unary marking making every observation readable by the specified logic. It can also show why added marks cannot suffice. [Q30-request-01](open/Q30-request-01.md)
+3. **Generate one diagram semantics directly from models.** Q31 would determine whether all distinctions made by a supplied collection of models can be captured by one finite set of wire values and local tables, and at what minimum cost. An obstruction explains when this medium cannot consolidate the models. [Q31-request-01](open/Q31-request-01.md)
 
 ## Current frontier
 
@@ -19,6 +20,9 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
+| [Q29-request-01](open/Q29-request-01.md) | Synthesize graphical primitives up to exact equality by port-graph isomorphism, allowing the primitive vocabulary to change. |
+| [Q30-request-01](open/Q30-request-01.md) | Discover a least-cost augmentation for joint observations over a regular object class, or certify its impossibility. |
+| [Q31-request-01](open/Q31-request-01.md) | Synthesize one smallest finite relational wire semantics for the joint equational theory of finite models. |
 | [Q27-request-01](open/Q27-request-01.md) | Recognize regular reversible editing policies with bounded repaint distance and exact recovery of hidden state. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide whether bounded local consistency suffices on every pinned disk diagram over a finite library. |
 
