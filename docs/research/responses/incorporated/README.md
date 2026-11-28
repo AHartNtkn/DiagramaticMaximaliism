@@ -98,7 +98,7 @@ The [full proof](bundle-41feb8d/Q15-resolution.md) and [exhaustive verifier](bun
 
 ## Bundle ccef628
 
-- [Q18-request-01](../../archive/Q18-request-01.md) · [partial results with eight embedded checks](bundle-ccef628/Q18-analysis.md) · [review and project implications](../../addressed/Q18.md) · [follow-up on general rejection](../../open/Q18-request-02.md)
+- [Q18-request-01](../../archive/Q18-request-01.md) · [partial results with eight embedded checks](bundle-ccef628/Q18-analysis.md) · [review and project implications](../../addressed/Q18.md) · [follow-up on general rejection](../../archive/Q18-request-02.md)
 
 ## Bundle d557aec
 
@@ -114,7 +114,7 @@ Supporting material for [Q24-request-01](../../archive/Q24-request-01.md) includ
 
 ## Bundle 809b60c
 
-- [Q18-request-02](../../open/Q18-request-02.md) · [second-round partial report](bundle-809b60c/Q18-analysis-02.md) · [review, checks and surviving exact decision](../../addressed/Q18.md#round-02-partial-result)
+- [Q18-request-02](../../archive/Q18-request-02.md) · [second-round partial report](bundle-809b60c/Q18-analysis-02.md) · [review, checks and surviving exact decision](../../addressed/Q18.md#round-02-partial-result)
 - [Q23-request-01](../../archive/Q23-request-01.md) · [partial report on assignment modes](bundle-809b60c/Q23-analysis.md) · [companion proof](bundle-809b60c/Q23-results-and-remaining-gap.md) · [five-point verifier](bundle-809b60c/verify_genus5_squarezero.py) · [six-point verifier](bundle-809b60c/verify_genus6.py) · [review, checks and remaining mode threshold](../../addressed/Q23.md)
 
 The files preserve their contents at 809b60c. Their original paths, including relative references as submitted, can be viewed in the [source snapshot](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/809b60c541d59f85097194ef0fc804a68f8ca3d9/docs/research/responses/pending).
@@ -129,4 +129,6 @@ The files preserve their contents at 809b60c. Their original paths, including re
 - [Q07-request-02](../../archive/Q07-request-02.md), commit 938ded1. [Response](bundle-938ded1/Q07R2.md) · [Proof](bundle-938ded1/Q07-request-02.md) · [Checker](bundle-938ded1/q07_lr_reduction.py) · [Decision](../../addressed/Q07.md)
 - [Q25-request-01](../../archive/Q25-request-01.md), originally supplied in 202b9e9 and expanded in 4b6fe12. [Complete submitted version, including executable checks](bundle-4b6fe12/Q25-analysis.md) · [Partial result and disposition](../../addressed/Q25.md)
 
-[Q25 multirate supplement, commit 1758e01](Q25-analysis.md) continues the [first response](bundle-4b6fe12/Q25-analysis.md) and addresses [Q25-request-02](../../open/Q25-request-02.md) in part. [Round 02 disposition](../../addressed/Q25.md#round-02--multirate-closure)
+[Q25 multirate supplement, commit 1758e01](Q25-analysis.md) continues the [first response](bundle-4b6fe12/Q25-analysis.md) and addresses [Q25-request-02](../../archive/Q25-request-02.md) in part. [Round 02 disposition](../../addressed/Q25.md#round-02--multirate-closure)
+
+[Q25 final supplement, commit eeef792](bundle-eeef792/Q25-analysis.md) is credited to [Q25-request-02](../../archive/Q25-request-02.md). [Review and scope decision](../../addressed/Q25.md#final-supplement-to-round-02) · [Original version and relative references](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/eeef792/docs/research/responses/pending/Q25-analysis.md)
