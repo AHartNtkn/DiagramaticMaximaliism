@@ -6,8 +6,8 @@ The project asks when mathematical structure, proof identity and transformation 
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **When can local equations identify every edit history with the same endpoints?** The continuous realization theorem takes the path equations as input. An algorithm finding a finite complete list, or recognizing its absence, would let a designer decide whether a finite interaction library can enforce endpoint equality for a given convergent rewrite system with its rules fixed. Undecidability would rule out that general design procedure. [Q14-request-01](open/Q14-request-01.md)
-2. **Which correct proof diagrams can a user reach by changing a few links at a time?** A reachability test would tell an editor when a sequence of validity-preserving gestures exists. A hardness theorem would bound the feasibility of giving that guidance even when both endpoint proofs are supplied. [Q15-request-01](open/Q15-request-01.md)
+1. **Which correct proof diagrams can a user reach by changing a few links at a time?** A reachability test would tell an editor when a sequence of validity-preserving gestures exists. A hardness theorem would bound the feasibility of giving that guidance even when both endpoint proofs are supplied. [Q15-request-01](open/Q15-request-01.md)
+2. **Can a synchronized display absorb a one-site edit with bounded changes?** A synthesis theorem would tell an editor how to choose a consistent display that updates a bounded number of labels at every input length. Undecidability would preclude a general design test even for two labelled paths. [Q16-request-01](open/Q16-request-01.md)
 
 ## Current frontier
 
@@ -15,11 +15,12 @@ These requests can proceed independently. Literature-wide novelty is unverified.
 
 | Request | Current mathematical obligation |
 | --- | --- |
-| [Q14-request-01](open/Q14-request-01.md) | Decide existence of a finite basis for equality of parallel forward paths in a terminating, confluent port-graph calculus, and construct one on positive inputs. |
 | [Q15-request-01](open/Q15-request-01.md) | Classify the complexity of bounded-edit reachability between correct unit-free multiplicative proof nets at a fixed sequent. |
+| [Q16-request-01](open/Q16-request-01.md) | Decide whether a synchronous regular relation admits a regular choice of display with bounded Hamming change per one-site edit. |
 
 ## Recent decisions
 
+- [Finite-basis existence for equality of directed histories is undecidable, even under termination and confluence](addressed/Q14.md)
 - [The Hughes cut quotient has exactly one arrow for every classical entailment](addressed/Q05.md)
 - [Branching rooted port-graph presentations admit an exact local PL realization](addressed/Q12.md)
 - [Bounded native graph rewrites decide conversion for dependent products](addressed/Q06.md)

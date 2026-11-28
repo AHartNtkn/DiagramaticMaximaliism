@@ -2,6 +2,7 @@
 
 ## Newly reviewed rounds
 
+- [Finite directed path-equation bases are undecidable for convergent rooted port-graph systems](Q14.md)
 - [All parallel Hughes proofs coincide under the specified cut equations](Q05.md)
 - [Continuous local motion presents finite branching port-graph rewrite categories](Q12.md)
 - [Native binder-graph normalization decides equality for the dependent-product fragment](Q06.md)

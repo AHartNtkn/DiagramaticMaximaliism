@@ -62,3 +62,7 @@ The [full proof for Q05-request-04](bundle-bd755a3/Q05-request-04.md) accompanie
 ## Bundle 1cf30a4
 
 The [full proof for Q06-request-04](bundle-1cf30a4/Q06-request-04.md) accompanies the [original response](bundle-75f854c/Q06R4.md) and resolves the [round 05 verification request](../../archive/Q06-request-05.md). [Decision](../../addressed/Q06.md)
+
+## Bundle e85cdf5
+
+- [Q14-request-01](../../archive/Q14-request-01.md) · [response](bundle-e85cdf5/Q14R.md) · [full proof](bundle-e85cdf5/Q14-resolution.md) · [decision](../../addressed/Q14.md)
