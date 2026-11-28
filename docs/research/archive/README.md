@@ -15,6 +15,7 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
+| [Q31-request-01](Q31-request-01.md) | [Proof and both solvers](../responses/incorporated/bundle-1095954/Q31-analysis.md) | [Closed](../addressed/Q31.md). Existence and minimum both undecidable in the requested medium. No successor. |
 | [Q29-request-01](Q29-request-01.md) | [Response](../responses/incorporated/bundle-4fa949a/Q29R.md) and [proof](../responses/incorporated/bundle-4fa949a/Q29-resolution.md) | [Closed with decision and synthesis](../addressed/Q29.md). No successor. |
 | [Q30-request-01](Q30-request-01.md) | [Response](../responses/incorporated/bundle-4fa949a/Q30R.md) and [proof](../responses/incorporated/bundle-4fa949a/Q30-resolution.md) | [Exact minimization settled negatively](../addressed/Q30.md). [Request 02](../open/Q30-request-02.md) asks for finite feasibility at any cost. |
 | [Q26-request-01](Q26-request-01.md) | [General decision and synthesis proof, §7](../responses/incorporated/bundle-fe25c11/Q26-analysis.md#7-deciding-the-existence-of-a-uniform-radius) | [Q26 closed](../addressed/Q26.md). The least feasible radius is computable on every positive instance. |

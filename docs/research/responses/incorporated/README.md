@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle 1095954
+
+[Q31-request-01](../../archive/Q31-request-01.md) is [closed with a finite obstruction and two undecidability results](../../addressed/Q31.md). The [proof](bundle-1095954/Q31-analysis.md), [singleton solver](bundle-1095954/q31_singleton.py) and [unary and scalar solver](bundle-1095954/q31_unary.py) are archived together.
+
 ## Bundle 4fa949a
 
 | Submitted files | Request and disposition |

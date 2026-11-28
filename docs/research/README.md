@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Generate a diagram semantics from models.** Q31 asks when one finite wire alphabet and local tables can realize exactly the joint equations of supplied models. Success gives a smallest such representation. A negative result identifies distinctions that this medium cannot consolidate. [Q31-request-01](open/Q31-request-01.md)
-2. **Decide when a view needs a different geometry.** Q30 asks whether *any* finite marking can expose the required relations. A decision would let a designer keep the existing drawing whenever enrichment suffices. Undecidability would limit this choice even when cost is irrelevant. [Q30-request-02](open/Q30-request-02.md)
-3. **Determine whether a partial view admits local, reversible edits.** Q27 would construct a single policy that restores hidden choices on undo and bounds repaint distance, or establish a limit on recognizing such views. [Q27-request-01](open/Q27-request-01.md)
+1. **Decide when a view needs a different geometry.** Q30 asks whether *any* finite marking can expose the required relations. A decision would let a designer keep the existing drawing whenever enrichment suffices. Undecidability would limit this choice even when cost is irrelevant. [Q30-request-02](open/Q30-request-02.md)
+2. **Determine whether a partial view admits local, reversible edits.** Q27 would construct a single policy that restores hidden choices on undo and bounds repaint distance, or establish a limit on recognizing such views. [Q27-request-01](open/Q27-request-01.md)
+3. **Determine whether local reasoning suffices throughout a diagram language.** Q28 asks which planar component libraries let a bounded consistency test decide every partial construction. A positive test would certify this method for the whole library. A negative witness family would explain where it misses contradictions. [Q28-request-01](open/Q28-request-01.md)
 
 ## Current frontier
 
@@ -20,12 +20,13 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q31-request-01](open/Q31-request-01.md) | Synthesize one smallest finite relational wire semantics for the joint equational theory of finite models. |
 | [Q30-request-02](open/Q30-request-02.md) | Decide whether any finite unary enrichment makes the target relations readable throughout the object class. |
 | [Q27-request-01](open/Q27-request-01.md) | Recognize regular reversible editing policies with bounded repaint distance and exact recovery of hidden state. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide whether bounded local consistency suffices on every pinned disk diagram over a finite library. |
 
 ## Recent decisions
+
+- [Q31 settles existence and minimization for relational wire alphabets, with exact synthesis when shared variables and existential hiding are native](addressed/Q31.md).
 
 - [Q29 decides and synthesizes exact free wiring presentations under the source equality promise](addressed/Q29.md).
 - [Q30 settles exact mark minimization negatively and synthesizes marks for bounded reader rank and budget](addressed/Q30.md).
