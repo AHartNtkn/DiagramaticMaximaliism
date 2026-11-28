@@ -8,6 +8,7 @@
 
 ## Newly reviewed rounds
 
+- [Sharp bounds on explanations for incompatible terminal settings](Q24.md)
 - [Q18 partial results for planar mass–spring synthesis, with the unrestricted decision still open](Q18.md)
 
 - [Deciding and synthesizing bounded-sensitivity synchronized displays](Q16.md)

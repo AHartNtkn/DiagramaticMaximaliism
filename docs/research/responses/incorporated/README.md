@@ -103,3 +103,11 @@ The [full proof](bundle-41feb8d/Q15-resolution.md) and [exhaustive verifier](bun
 ## Bundle d557aec
 
 - [Q20-request-01](../../archive/Q20-request-01.md) · [group-triviality reduction and executable bounded-width checks](bundle-d557aec/Q20-analysis.md) · [decision and independent replay](../../addressed/Q20.md#review-of-q20-request-01)
+
+## Bundle e218308
+
+- [Q24-request-01](../../archive/Q24-request-01.md) · [general proof](bundle-e218308/Q24-analysis.md) · [decision](../../addressed/Q24.md)
+
+## Bundle 404b659
+
+Supporting material for [Q24-request-01](../../archive/Q24-request-01.md) includes the [earlier special cases](bundle-404b659/Q24-verified-results.md), [finite-width ceiling](bundle-404b659/Q24-planar-width-bound.md), [Boolean classifier](bundle-404b659/q24_boolean.py), [tree audit](bundle-404b659/q24_tree_audit.py) and [five-value disk checker](bundle-404b659/q24_verify.py). [Review and replay](../../addressed/Q24.md)

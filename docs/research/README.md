@@ -8,9 +8,8 @@ For a particular theory or lesson, start with the [domain problem catalogue](../
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Can a rejection always be explained with a bounded number of the user’s choices?** A library test would tell a planar editor when it can promise a bounded conflict report for every diagram. A negative library needs explanations that can grow with the task. [Q24-request-01](open/Q24-request-01.md)
-2. **How many continuous modes does a role assignment require?** An exact criterion would tell an interface designer the minimum number of modes for each group of interchangeable roles, including when partial naming saves a mode. [Q23-request-01](open/Q23-request-01.md)
-3. **Can every impossible planar mass–spring response be recognized?** A rejection test completes the existing search for realizations. An undecidability proof would rule out a general editor that decides every target. [Q18-request-02](open/Q18-request-02.md)
+1. **How many continuous modes does a role assignment require?** An exact criterion would tell an interface designer the minimum number of modes for each group of interchangeable roles, including when partial naming saves a mode. [Q23-request-01](open/Q23-request-01.md)
+2. **Can every impossible planar mass–spring response be recognized?** A rejection test completes the existing search for realizations. An undecidability proof would rule out a general editor that decides every target. [Q18-request-02](open/Q18-request-02.md)
 
 ## Current frontier
 
@@ -18,7 +17,6 @@ Each file is independently assignable now. Priority orders attention. Literature
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q24-request-01](open/Q24-request-01.md) | Decide which planar component libraries admit uniformly bounded explanations of infeasible terminal pins. |
 | [Q23-request-01](open/Q23-request-01.md) | Determine the minimum number of continuous modes for assigning roles to interchangeable moving points from their current positions alone. |
 | [Q18-request-02](open/Q18-request-02.md) | Decide whether all impossible boundary responses can be recognized with unrestricted hidden wiring. Together with positive enumeration this would give total synthesis. |
 
@@ -26,6 +24,7 @@ Q18 now has exact verification and several synthesis theorems, including for tre
 
 ## Recent decisions
 
+- [The smallest sufficient pin budget is computable for any finite planar component library](addressed/Q24.md)
 - [Planar mass–spring responses admit finite exact verification and synthesis on specified classes](addressed/Q18.md)
 - [Planar crossover existence is undecidable for finite relational libraries](addressed/Q20.md)
 - [Bounded-sensitivity regular display synthesis is decidable for all total synchronized word relations](addressed/Q16.md)
