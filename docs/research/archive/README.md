@@ -67,7 +67,11 @@ Credit incoming replies to their original request number and assess what they es
 | Prior decision | Subsequent request and disposition |
 | --- | --- |
 | [Q02-request-05](Q02-request-05.md) decided the intersection-check class. | [Q02-request-06](Q02-request-06.md) closed. [Proof](../responses/incorporated/bundle-9bf548e/Q02_request06_resolved.md) · [Undecidable in dimension four](../addressed/Q02.md). |
-| [Q07-request-01](Q07-request-01.md) addressed atomic factors of aperiodic action theories. | [Q07-request-02](../open/Q07-request-02.md) asks when a change of primitive operations separates linear operations from copying and discarding. |
+| [Q07-request-01](Q07-request-01.md) addressed atomic factors of aperiodic action theories. | [Q07-request-02](Q07-request-02.md) settled the unrestricted change-of-primitives decision negatively. [Proof](../responses/incorporated/bundle-938ded1/Q07-request-02.md) · [Review](../addressed/Q07.md). |
+
+## Disk approximation
+
+[Q25-request-01](Q25-request-01.md) received [partial results](../addressed/Q25.md) in [the full analysis](../responses/incorporated/bundle-4b6fe12/Q25-analysis.md). [Q25-request-02](../open/Q25-request-02.md) asks for the remaining normalized multirate decision.
 
 ## Requests with incorporated partial results
 

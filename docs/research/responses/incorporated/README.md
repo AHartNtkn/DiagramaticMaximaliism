@@ -123,3 +123,8 @@ The files preserve their contents at 809b60c. Their original paths, including re
 
 - [Q02-request-06](../../archive/Q02-request-06.md), submitted in 9bf548e. [Response](bundle-9bf548e/Q02R6.md) · [Full proof](bundle-9bf548e/Q02_request06_resolved.md) · [Verifier](bundle-9bf548e/reuse_gate_verify.py) · [Replay record](bundle-9bf548e/Q02_request06_verification.json) · [Decision](../../addressed/Q02.md)
 - [Q26-request-01](../../archive/Q26-request-01.md), submitted in fe25c11. [Full proof](bundle-fe25c11/Q26-analysis.md) · [Decision](../../addressed/Q26.md)
+
+## Change of operations and disk approximation
+
+- [Q07-request-02](../../archive/Q07-request-02.md), commit 938ded1. [Response](bundle-938ded1/Q07R2.md) · [Proof](bundle-938ded1/Q07-request-02.md) · [Checker](bundle-938ded1/q07_lr_reduction.py) · [Decision](../../addressed/Q07.md)
+- [Q25-request-01](../../archive/Q25-request-01.md), originally supplied in 202b9e9 and expanded in 4b6fe12. [Complete submitted version, including executable checks](bundle-4b6fe12/Q25-analysis.md) · [Partial result and disposition](../../addressed/Q25.md)

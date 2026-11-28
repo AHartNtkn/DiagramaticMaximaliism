@@ -1,0 +1,21 @@
+# Q25-request-02 · Decide simultaneous approximation by a planar mass–spring network at multiple rates
+
+A diagram author specifies terminal forces as functions of a parameter and wants to promise a finite physical diagram at every requested precision. The same diagram and component values must work across the entire parameter band at each precision. The following normalized decision is sufficient to settle that promise for every rational input.
+
+**Physical model.** Fix n ≥ 2 labelled terminals in cyclic order. A diagram is a finite connected graph embedded in a closed disk meeting the rim only at these terminals. Each edge has positive spring stiffness and each vertex a nonnegative point mass. All vertices have one scalar displacement. With weighted graph Laplacian L, diagonal mass matrix M and interior vertex set I, the response V(z) is the Schur complement of the interior block of L+zM, or L+zM itself if I is empty. Arbitrary hidden wiring, sizes and component values are allowed within these rules.
+
+**Input.** A symmetric matrix W of rational functions over the rationals, of the form
+
+$$W(z)=B+\sum_{j=1}^s\frac{zR_j}{\lambda_j(z+\lambda_j)}.$$
+
+B is a connected weighted Laplacian (zero row sums, nonpositive off-diagonals, rank n−1), and the distinct positive real algebraic rates have nonzero positive semidefinite coefficient matrices. Assume s ≥ 2 and the sum of the coefficient matrices has rank at least two. The check on the rational input and its partial fractions is effective. The band can be fixed to [1,2].
+
+**Requested result.** Give a total algorithm deciding whether, for every integer k ≥ 0, some allowed diagram satisfies
+
+$$\sup_{1\le z\le 2}\|W(z)-V(z)\|_{\rm op}<2^{-k},$$
+
+or prove undecidability on these inputs. On acceptance give a procedure producing a diagram for each k. Graph enumeration and real quantifier elimination already supply that procedure once membership is known. An equivalent decision on simultaneous closure at 2s+3 distinct sample points in the band suffices. A reduction proving impossibility must exclude every sequence of allowed disks on negative instances.
+
+**What remains.** Removing constant grounding and terminal slope, passing to noncrossing connected static blocks, and changing positive bands preserve the original membership decision with the preprocessing checks in §§2–5 and 14. One pole at any terminal count, one common terminal direction at any pole count, and two poles on at most three terminals have decisions. For triangle-free proper interactions (edge uv when some coefficient has nonzero uv entry), §21 also decides the stated sign-pattern classes, including two poles. For a supplied vertex bound, §6 characterizes closure using pinned vertices. The input here supplies no such bound. A uniform reduction to bounded witnesses needs to prove the bound or an equivalent stopping criterion on negative instances. Exact synthesis and closure agree on some normalized classes. Their agreement on every remaining input would itself require proof. [Prior analysis, especially §§3, 6 and 14–21](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/4b6fe12ef17d9c151c71b9de1c708c252622a1f8/docs/research/responses/pending/Q25-analysis.md)
+
+**Controls.** On a positive instance, two hidden leaves of distinct masses and stiffnesses attached to different terminals of a connected rim path can yield two rates and two independent diagonal coefficients. The synthesis procedure must admit these. For a negative instance take six rim terminals in order. Set the off-diagonals of R to 4/15 within each triple {1,2,3} and {4,5,6} and 1/15 across triples. Set each diagonal to the sum of its row’s off-diagonals. Use W(z)=diag(R·1)−R/(1+z)+z·diag(1,0,0,0,0,0)/(2+z). Its static matrix is a connected Laplacian. Section 15 shows that alternating diagonals would have to share a single star at the first rate, forcing R₁₃R₄₆=R₁₄R₃₆. The products are 16/225 and 1/225. The second pole preserves the obstruction. A different planar fit at each frequency, or a joint fit allowing crossings, does not establish disk closure. [First-residue control and multirate extension](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/4b6fe12ef17d9c151c71b9de1c708c252622a1f8/docs/research/responses/pending/Q25-analysis.md#15-a-planar-factorization-forced-at-the-first-pole)
