@@ -21,9 +21,10 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | [Q26-request-01](open/Q26-request-01.md) | Decide existence of *some* uniform edit radius on branching ordered trees and synthesize a compatible display. [Decisions for words and prescribed tree radii](addressed/streaming-and-locality.md) |
 | [Q25-request-01](open/Q25-request-01.md) | Decide whether one disk for each requested tolerance can approximate a prescribed terminal response uniformly on a band. |
 | [Q18-request-02](open/Q18-request-02.md) | Decide whether one finite disk realizes the prescribed response exactly, with arbitrary hidden wiring. [Partial results, both rounds](addressed/Q18.md) |
-| [Q23-request-01](open/Q23-request-01.md) | Determine the optimal mode budget for every group of interchangeable roles. A constructible cover within one mode is available on every input. The outstanding distinction matters when the editor has precisely the smaller budget, for example three modes for the transitive six-point actions of A₅ and S₅. [Partial result and verifiers](addressed/Q23.md) |
 
 ## Recent decisions
+
+- [Q23 supplies stateless role assignments within one mode of optimal for every input. The remaining exact classification is deferred.](deferred/Q23.md)
 
 - [One-way word translation and spatially local word updates](addressed/streaming-and-locality.md)
 - [Reversible dragging across partial views and singular configurations](addressed/dragging.md)

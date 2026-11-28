@@ -61,9 +61,9 @@ Credit incoming replies to their original request number and assess what they es
 | [Q08-request-03](Q08-request-03.md) | Cyclic family settled by round 04 | [Q08-request-04](Q08-request-04.md) · Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
 | [Q12-request-02](Q12-request-02.md) | Superseded in scope | [Q12-request-03](Q12-request-03.md) · Which local rewrite histories can be realized by continuous local motion? |
 
-## Active requests with incorporated partial results
+## Requests with incorporated partial results
 
 | Request | Reviewed response | Decision |
 | --- | --- | --- |
 | [Q18-request-02](../open/Q18-request-02.md) | [Disk obstructions and positive constructions](../responses/incorporated/bundle-809b60c/Q18-analysis-02.md) | [Keep open for exact finite attainment](../addressed/Q18.md#round-02-partial-result). |
-| [Q23-request-01](../open/Q23-request-01.md) | [Sharper mode bounds and exact cases](../responses/incorporated/bundle-809b60c/Q23-analysis.md) | [Keep open for the optimal budget for every subgroup](../addressed/Q23.md). |
+| [Q23-request-01](Q23-request-01.md) | [Sharper mode bounds and exact cases](../responses/incorporated/bundle-809b60c/Q23-analysis.md) | [One-mode guarantee established](../addressed/Q23.md). [Exact residual deferred](../deferred/Q23.md). |
