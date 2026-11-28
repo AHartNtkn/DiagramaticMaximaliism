@@ -36,7 +36,7 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 - [Second independent review and dispositions](coverage.md#second-independent-review), including constructive finite convex displays, continuous online lifting and equational bases from models.
 
-- [Q28’s working classifications include Boolean, Mal’tsev, small-list, slot and unary cases, with further affine and Latin obstructions and a binary-sublibrary test for obtaining unary lists](addressed/Q28.md). The arbitrary-domain decision remains open.
+- Q28 has effective tests for restricted libraries. The arbitrary-domain decision remains open. [Current classifications and working reports](addressed/Q28.md)
 - [Independent finite labels for synchronized word judgments can be decided, minimized and synthesized](addressed/independent-word-labels.md).
 
 - [Q31 settles existence and minimization for relational wire alphabets, with exact synthesis when shared variables and existential hiding are native](addressed/Q31.md).
