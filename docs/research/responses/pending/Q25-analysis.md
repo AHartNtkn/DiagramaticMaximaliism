@@ -16,9 +16,11 @@ The proved results are:
 7. The entire terminal slope can be extracted from a disk limit. Frequency shifts preserve normalized closure up to the first measured pole, including shifts past small physical rates of the approximants (§14).
 8. The first residue factors into simultaneously drawable stars. This decides the one-pole class with rim-supported constant mutual couplings (§15).
 9. A single common terminal direction, with arbitrary pole count and static coupling, reduces to finite static synthesis with one interior mark (§16).
-10. The one-pole class with strictly positive static mutual conductances has a total decision at arbitrary residue rank (§17).
+10. Every one-pole target has a total closure decision, for arbitrary static couplings and residue rank. Sections 17–19 prove that its normalized connected blocks have finite exact disks whenever they belong to closure. The proof includes exact static attainment for marked limits with uncoupled interior marks.
 
-Section 11 gives the unrestricted obligation. After §§14–17 the surviving input can be taken floating, connected and of zero slope, with at least two terminal directions. For one pole, the unclassified case has both a missing static pair and a non-rim constant mutual coupling. The request and its cited analyses are listed in §12.
+11. Two-pole targets on at most three terminals admit a total decision (§20). The triangle-free interaction tests also survive closure, giving decisions at arbitrary terminal counts for the pole patterns in §21.
+
+Section 11 gives the unrestricted obligation. After §§14–19 the surviving input can be taken floating, connected and of zero slope, with at least two distinct poles and at least two terminal directions. The request and its cited analyses are listed in §12.
 
 ## 1. Model and conventions
 
@@ -871,7 +873,7 @@ The proofs above derive the analytic normalization, grounding equivalence, block
 
 ## 13. Runnable identity checks
 
-The following complete Python program was executed with SymPy. It checks the two request controls, the response identities, the Taylor defect of the negative shift, the six-terminal separation, and selective grounding coupled to a static interior mark.
+The following complete Python program was executed with SymPy. It checks the two request controls, the response identities, the Taylor defect of the negative shift, the six-terminal separation, selective grounding, the random static edge update, and restoration of two interior masses at isolated profiles.
 
 ```python
 """Exact algebra checks accompanying Q25-analysis.md.
@@ -1105,6 +1107,57 @@ def check_selective_grounding():
     assert sp.factor(3*load / (3+load) - f) == 0
 
 
+def check_random_static_update():
+    edges, _ = example_graph()
+    n = 5
+    zero = [0] * n
+    old = laplacian(n, edges)
+    old_response = response(old, zero, 3, 0)
+    green = old[3:, 3:].inv()
+    harmonic = sp.eye(3).col_join(-green * old[3:, :3])
+    for i, j, w in edges:
+        incidence = sp.eye(n)[:, i] - sp.eye(n)[:, j]
+        free = incidence[3:, :]
+        leverage = (w * free.T * green * free)[0]
+        drop = incidence.T * harmonic
+        energy = w * drop.T * drop
+        if leverage <= sp.Rational(1, 2):
+            changes = [-1 / (1 - leverage), 1 / (1 + leverage)]
+            ratios = [-1, 1]
+        else:
+            changes = [1 / leverage, -1 / (2 - leverage)]
+            ratios = [sp.oo, -sp.Rational(1, 2)]
+        chance = changes[1] / (changes[1] - changes[0])
+        assert chance >= sp.Rational(1, 4)
+        assert chance * changes[0] + (1 - chance) * changes[1] == 0
+        for u, multiplier in zip(ratios, changes):
+            factor = sp.Symbol("u", positive=True) if u == sp.oo else u
+            altered = response(old + factor*w*incidence*incidence.T, zero, 3, 0)
+            if u == sp.oo:
+                altered = altered.applyfunc(lambda entry: sp.limit(entry, factor, sp.oo))
+            assert_zero_matrix(altered - old_response - multiplier * energy, "edge update")
+
+
+def check_marked_green_and_restoration():
+    # Two positive centers on the triangles 123 and 134, sharing a diagonal.
+    profiles = sp.Matrix([[1, 1, 1, 0], [1, 0, 1, 1]]) / 3
+    masses = sp.diag(2, 5)
+    rate = sp.Integer(3)
+    leads = rate * masses * profiles
+    marked = sp.diag(*list(leads.T * sp.ones(2, 1))).row_join(-leads.T)
+    marked = marked.col_join((-leads).row_join(rate*masses))
+    z = sp.symbols("z", positive=True)
+    actual = response(marked, [0, 0, 0, 0, 2, 5], 4, z)
+    static = actual.subs(z, 0)
+    residue = rate**2 * profiles.T * masses * profiles
+    assert_zero_matrix(actual-static-z*residue/(rate*(rate+z)), "isolated profiles")
+    assert static[1, 3] == 0 and static[0, 2] < 0
+    green = marked[4:, 4:].inv()
+    h = -green * marked[4:, :4]
+    assert_zero_matrix(h - profiles, "marked harmonic rows")
+    assert_zero_matrix(green - (rate*masses).inv(), "isolated Green diagonals")
+
+
 def main():
     checks = [
         check_acceptance_control,
@@ -1116,6 +1169,8 @@ def main():
         check_shift_defect,
         check_six_port_obstruction,
         check_selective_grounding,
+        check_random_static_update,
+        check_marked_green_and_restoration,
     ]
     for check in checks:
         check()
@@ -1249,7 +1304,7 @@ is a disk response with that mark retained. Components may initially be disconne
 \[
                    q(z)=\frac{d f_0(z)}{d-f_0(z)} .
 \]
-To verify its synthesis, $h=d-f_0$ is a positive sum of simple fractions $r_j/(z+\theta_j)$ with $r_j>0$ and $\theta_j>0$. Its derivative is negative on each real pole-free interval. There is exactly one zero between successive poles by the endpoint signs, accounting for all zeros by the degree. Thus $q=d^2/h-d$ has only simple negative poles with negative residues, nonnegative linear slope at infinity, and $q(0)=0$. This is exactly the scalar leaf construction (20) with optional mass at the mark. Eliminating the mark gives $F$ because $dq/(d+q)=f_0$. For a connected exact network the inverse shift $T_{-t}$ is physical by [R2, “Changing the frequency origin”]. Indeed every interior component's lowest physical rate is visible by inverse positivity and the Perron eigenvector, so the shifted pencil remains positive definite on the interior and its uniform-drive extension is positive. The same argument applies separately to each terminal-bearing component. Every component here meets an original terminal since the mark has nonzero coupling $dp$. The recovered response is $W$ and its static rank forces connectedness. The synthesis for the original input restores its grounding, slope and blocks as in §§4–5 and 14.
+To verify its synthesis, $h=d-f_0$ is a positive sum of simple fractions $r_j/(z+\theta_j)$ with $r_j>0$ and $\theta_j>0$. Its derivative is strictly negative on each real pole-free interval. There is exactly one zero between successive poles by the endpoint signs, accounting for all zeros by the degree. Thus $q=d^2/h-d$ has only simple negative poles with negative residues, nonnegative linear slope at infinity, and $q(0)=0$. This is exactly the scalar leaf construction (20) with optional mass at the mark. Eliminating the mark gives $F$ because $dq/(d+q)=f_0$. For a connected exact network the inverse shift $T_{-t}$ is physical by [R2, “Changing the frequency origin”]. Indeed every interior component's lowest physical rate is visible by inverse positivity and the Perron eigenvector, so the shifted pencil remains positive definite on the interior and its uniform-drive extension is positive. The same argument applies separately to each terminal-bearing component. Every component here meets an original terminal since the mark has nonzero coupling $dp$. The recovered response is $W$ and its static rank forces connectedness. The synthesis for the original input restores its grounding, slope and blocks as in §§4–5 and 14.
 
 **Necessity for two terminals.** For $n=2$, the off-diagonal of the upper block in (36) is nonpositive since it is the high-frequency off-diagonal of $F$. Its row sums are $dp$. A direct terminal spring for that off-diagonal and the two leads $dp_i$ to the mark realize (36). This also works for three terminals with all three direct pairs on the rim.
 
@@ -1297,7 +1352,7 @@ Thus $X^{\mathsf T}P^h X\to g^{h+2}R$ for $h=0,1,2$, where $g=1/\lambda$, by con
                  \frac{H_{iu}(-F_{j,av}(0))}
                       {H_{ia}(-F_{j,uv}(0))}.
 \]
-The same bound holds with $b$ in place of $a$. Both tend to zero by the choice of site and $-L_{uv}>0$. This contradiction also applies with $u,v$ exchanged. Thus a support of size two is a rim pair. If a proper support contains at least three vertices, take a missing vertex $u$ in a boundary gap between consecutive support vertices $a,b$. Any other support vertex $v$ then alternates with $u$ across $ab$, again impossible. Two distinct full-support profiles would have simultaneously embeddable stars to the same three terminals. Adding an exterior vertex adjacent to those terminals would give a planar $K_{3,3}$. Thus the support consists of singleton and rim-pair profiles and at most one full-support point. We may assume $n\ge3$, since §15 decides the two-terminal case.
+The same bound holds with $b$ in place of $a$. Both tend to zero by the choice of site and $-L_{uv}>0$. This contradiction also applies with $u,v$ exchanged. Thus a support of size two is a rim pair. If a proper support contains at least three vertices, take a missing vertex $u$ in a boundary gap between consecutive support vertices $a,b$. Any other support vertex $v$ then alternates with $u$ across $ab$, again impossible. Two distinct full-support profiles would have simultaneously embeddable stars to the same three terminals. Adding an exterior vertex adjacent to those terminals would give a planar $K_{3,3}$. Thus the support consists of singleton and rim-pair profiles and at most one full-support point. We may assume $n\ge3$, since §15 decides the two-terminal one-pole case.
 
 **Separating the masses.** If there is a full-support point, let $B$ be a small open ball containing it whose closure misses all singleton and rim-pair profiles. Take $B$ empty if there is no such point. Let $J$ be the diagonal indicator on sites outside $B$. We claim
 \[
@@ -1329,3 +1384,144 @@ It is floating. Sections 5 and 16 give an exact, possibly disconnected realizati
 The matrix $R_s$ is a finite sum of nonnegative rank-one factors on singleton or rim-pair supports by conic Carathéodory on their compact union. The stars of §15 for these factors fit in an outer collar of the core, using successive parallel paths at a shared rim pair. Their total response is $\operatorname{diag}(R_s\mathbf1)/\lambda-R_s/(\lambda+z)$. Adding it restores $F$ exactly. Every retained component meets a terminal, and its static rank makes the union connected. The exact inverse shift from §16 restores $W$ after normalization.
 
 For a terminating algorithm apply the one-pole finite exact synthesis bound of [R1, Appendix C] to the normalized target, at most $1+n^2(n(n-1)+1)$ vertices. The preceding argument proves that closure implies success of that finite search on the declared class. Restore grounding and slope for each requested refinement. In particular the requirement of positive static mutual conductance here is on the zero-frequency **target** after analytic continuation. It does not constrain the sizes, graphs or parameters of the trial disks.
+
+## 18. Preserving zero entries in a static marked limit
+
+Consider static disk networks with a fixed set of marked vertices, including the ordered rim terminals and any finite number of prescribed interior marks. Let $S$ be a finite matrix in their response closure. For every $\epsilon>0$ there is a marked disk with response within $\epsilon$ of $S$ for which **all the zero off-diagonals of $S$ vanish exactly**. The approximating network may have multiple components. If the off-diagonal block between distinct interior marks of $S$ vanishes, there is a finite marked disk with response **exactly** $S$.
+
+Here the marked data can be real. The proof of the first assertion requires a joint guarantee on the tiny mutual conductances and the absolute error on the full matrix. A relative quadratic-form estimate alone can change a tiny off-diagonal by an amount comparable to the error on the full matrix. The following edge updates are related to the minor sparsification of Li and Schild [S2].
+
+**A bounded-size random network.** Let $S_0$ be a trial's response and suppose $\operatorname{tr}S_0\le B$ for a fixed $B>0$. Omit components without a mark. At the current graph, with response $Y$, the contribution of an edge of stiffness $w$ to the minimized static quadratic form is $T=wdd^{\mathsf T}$, where $d^{\mathsf T}x$ is its voltage drop in the harmonic extension of marked values $x$. Thus $\sum_e T_e=Y$. Let $b$ be its oriented incidence vector, $I$ the unmarked vertices and $\ell=w b_I^{\mathsf T}L_{II}^{-1}b_I\in[0,1]$. The upper bound follows from $L_{II}\succeq w b_I b_I^{\mathsf T}$. Changing $w$ to $w(1+u)$ changes $Y$ by
+\[
+                            \frac{u}{1+u\ell}\,T.                         \tag{40}
+\]
+Indeed allowing a correction $v$ to the old minimizing interior displacement adds $v^{\mathsf T}L_{II}v+uw(d^{\mathsf T}x+b_I^{\mathsf T}v)^2$ to the old energy. Minimizing this expression proves (40), including by limit for contraction when $\ell>0$.
+
+With $m$ edges choose an edge of minimum $\operatorname{tr}T\le\operatorname{tr}Y/m$. For $\ell\le1/2$ choose between deletion and doubling the stiffness. The two multipliers in (40) are $-1/(1-\ell)$ and $1/(1+\ell)$. For $\ell>1/2$ choose between contraction and halving the stiffness, giving multipliers $1/\ell$ and $-1/(2-\ell)$. In both cases choose probabilities to give multiplier of mean zero. All absolute multipliers are at most two and the probability of reducing the edge count is at least $1/4$. A deletion pivot has $1-\ell>0$. A contraction cannot identify two marked vertices since their edge has $b_I=0$. Contractions toward a rim terminal can be performed locally in the disk. Loops can be discarded and parallel springs combined.
+
+Stop when $m\le N$ or $\operatorname{tr}Y>2B$. The matrix process is a martingale. Before stopping each step has squared Frobenius change at most $16B^2/m^2$. The expected number of steps spent at any $m>N$ is at most four, since each step there leaves that count with conditional probability at least $1/4$. The stopping time is finite almost surely, as the initial graph is finite. Orthogonality of martingale increments, first for deterministic truncations and then by passage to the limit, gives for the stopped value $Y_{\rm end}$
+\[
+ \mathbb E\|Y_{\rm end}-S_0\|_{\rm F}^2
+          \le64 B^2\sum_{m>N}m^{-2}\le64 B^2/N,\qquad
+                   \mathbb E Y_{\rm end}=S_0 .                            \tag{41}
+\]
+The truncated variables are uniformly bounded since the last increment is bounded and the trace before stopping is at most $2B$. This also justifies passage of the means.
+
+**Exact zeros at prescribed accuracy.** Apply (41) to a sequence $S_j\to S$ with bounded traces. Take $N$ large enough that with probability at least $3/4$ the response error from $S_j$ is less than $\min(\epsilon/3,B/(2\sqrt h))$, where $h$ counts the marks. On that event the trace stop could not have fired, so the result has at most $N$ edges. For the finite list of missing pairs let $v_j$ be the sum of their mutual conductances in $S_j$. All corresponding stopped conductances are nonnegative and their expected sum is $v_j$ by (41). With probability tending to one this sum is at most $\sqrt{v_j}$, including almost surely zero if $v_j=0$. Pick one graph satisfying both conditions along the tail. At fixed $\epsilon$ their sizes are uniformly bounded. Extract a limit of their static marked matrices and apply the bounded-graph compactification of §16, now keeping every mark distinct. Finiteness of the limiting matrix rules out contractions between marked vertices. This gives an actual marked disk with the required zeros and with error below $\epsilon$.
+
+**Finite attainment with uncoupled interior marks.** In any one of the last disks, a connected component left after all marks are removed has strictly positive effective mutual conductance between each two distinct marks it touches. This follows from the strictly positive interior Dirichlet inverse on that component. Hence it touches at most one interior mark under the stated zero pattern. Separate these components with their contacts, and count direct marked springs as additional pieces. Every piece has all its terminal contacts on the rim and at most one further mark. It can be replaced with uniformly bounded size by the circular planar or single-interior-mark static theorem of §16. To preserve placement, use a thin tree neighborhood inside the piece joining all its rim contacts, with the possible interior mark reached inside the neighborhood. The connected unmarked component supplies such a tree with one incident edge per contact. The neighborhood has the inherited rim order and fits the old sectors, so these replacements coexist. An interior mark shared with other pieces may be left at the boundary of this neighborhood: in that case it is cofacial with the rim contacts in the stand-alone piece if the rest connects it to a rim contact without using the piece. Cut to the rim along that rest path to apply ordinary circular synthesis in the inherited order. If there is no such rest path, all other attachments there are one-vertex attachments and may be placed back in a sector after the one-mark replacement. This is the placement argument of [R1, Appendix AX]. Pieces with at most one contact contribute zero.
+
+The full marked matrix is the sum of the piece matrices. Conic Carathéodory preserves that sum with at most $\binom h2$ original pieces and positive rescalings, using the off-diagonals as coordinates. Keeping a subset preserves the simultaneous embedding. Thus there is a size bound depending on $h$ alone after imposing the zeros. Apply static compactification again as $\epsilon\downarrow0$. The result realizes $S$ exactly.
+
+## 19. Complete decision for one measured pole
+
+For arbitrary terminal count, residue rank, static matrix and positive band, closure for a single measured pole is decidable. After normalization by §§4–5 and 14, every statically connected accepted block has an exact disk. The search bound is the one-pole exact bound at the end of §17. Together with §7 this decides every input with at most one measured pole.
+
+**Separation of profiles.** Use the shifted trials of §17, with $t>0$ and shifted rate $\lambda$. Positivity of every static mutual conductance is no longer assumed. Simultaneous star embeddability still holds on the support of $\mu$. Call the support points with at least three positive coordinates $p_1,\ldots,p_k$. They are finite: two distinct points cannot both see the same triple, by the $K_{3,3}$ argument. Their coordinate supports are pairwise incomparable by inclusion. Each is isolated from the other points of $\operatorname{supp}\mu$, because the rest lie on the closed union of the simplex edges. Write $m_r=\mu(\{p_r\})>0$ and
+\[
+ R_b=\lambda^2\sum_r m_r p_rp_r^{\mathsf T},\qquad R_s=R-R_b.
+\]
+For $n=2$ use §15. Take disjoint balls $B_r$ about these points, separated from the singleton and pair profiles. The proof of (39) works for each ball's indicator $J_r$ and for the complementary indicator $J_s$. Hence the selective grounding calculation works with any bounded nonnegative scalar load chosen separately on each class. More explicitly, when the loads are $q_\ell$, its limiting response is $L+\sum_\ell q_\ell X_\ell^{\mathsf T}X_\ell/(1+q_\ell/\lambda)$, where $X_\ell^{\mathsf T}X_\ell$ denotes $\int_\ell pp^{\mathsf T}d\mu$. Only this integral is required. Take the $s$-class load constant $s$, and take the loads on the balls to be mass terms. Perform the static ground-state correction of §17. Let $s$ tend to infinity along a diagonal sequence of trials. This yields physical approximants to the core
+\[
+ L_c+\frac{zR_b}{\lambda(\lambda+z)},\qquad
+ L_c=L+\frac{R_s-\operatorname{diag}(R_s\mathbf1)}{\lambda}.
+\]
+
+We need two properties of these particular approximants. First, the mass in class $r$ converges to $m_r$ and concentrates at static harmonic row $p_r$. Indeed with $Q=sJ_s$ the loaded static extension in mass-normalized coordinates is $(I+PQ)^{-1}X$. At fixed $s$ it differs in Frobenius norm from $(I+gQ)^{-1}X$ by $o(1)$ by (39). Here $(I+PQ)^{-1}=I-PQ^{1/2}(I+Q^{1/2}PQ^{1/2})^{-1}Q^{1/2}$ is bounded at fixed $s$, since $\|P\|\le1/t$. On each $B_r$ the latter extension equals $X$. The physical ground-state correction multiplies each mass by $h_i^2$ and divides the loaded row by $h_i$, where $h_i$ is its loaded row sum before mass normalization. Thus the mass-normalized rows and their sums on each ball converge in the indicated norm to their original values, which proves the concentration assertion. Second, if all masses except class $r$ are set to zero, the responses converge to $L_c+z\lambda m_r p_rp_r^{\mathsf T}/(\lambda+z)$ by the same selective-load calculation. The static ground-state correction is common to all these trials because it uses the zero-frequency extension. Both properties and convergence on compact positive bands hold along a single diagonal sequence, by imposing finitely many bounds at each step. If $k=0$, the core is static and already has finite synthesis.
+
+**Putting one mark at each isolated profile.** Apply the harmonic triangulation and neighborhood contraction of §16 simultaneously at $\pi(p_r)$. These positions are distinct by (37) applied to trial sites converging to the selected profiles. They are strictly inside the polygon because each profile sees at least three vertices. Perturb each finite graph in the triangulation step sufficiently little to preserve the two properties just proved, including the trials using one class alone. Choose independently shrinking, pairwise disjoint convex neighborhoods capturing all but $o(1)$ of the corresponding mass. Their harmonic rows are uniformly $p_r+o(1)$ in neighborhood $r$ by (37). Denote by $L'$ the free static response after contraction, by $p'_r$ its harmonic rows at the marks, and by $G'$ the Green matrix restricted to these marks with the original terminals grounded. It is positive definite, since the contracted trial graph is connected.
+
+For a fixed generic drive $x$, flatten the old static potential near each $p_r^{\mathsf T}x$ as in §16. These real numbers can be taken distinct from each other and every $x_i$, since the profiles are distinct and are not terminal vertices. One piecewise linear scalar function fixes all $x_i$, has the required constant values on the disjoint shrinking intervals and has Lipschitz constant $1+o(1)$. Consequently, $L'\to L_c$. The excess energy when all marks are held to $p_r^{\mathsf T}x$ tends to zero. Holding just mark $r$ there costs $(p_r^{\mathsf T}x-p_r^{\prime\mathsf T}x)^2/G'_{rr}$ above the free energy, so this quantity also tends to zero.
+
+For uniform terminal values one and mark $r$ pinned at zero with the others free, the contracted static energy is $1/G'_{rr}$. Test this minimizer back on the trial that retains only the class-$r$ masses, whose mass outside the pinned neighborhood is $o(1)$. At any fixed $z>0$ this gives
+\[
+ \liminf 1/G'_{rr}\ \ge\ z\lambda m_r/(\lambda+z).
+\]
+Thus $\limsup G'_{rr}\le1/(\lambda m_r)$, and $p'_r\to p_r$ by the excess-energy estimate on generic spanning drives.
+
+For two different marks the harmonic transfer satisfies
+\[
+          (p'_r)_i\ \ge\ (G'_{ru}/G'_{uu})(p'_u)_i
+                    \qquad\text{for every terminal }i.
+\]
+Indeed the fraction is the value at $r$ for a unit voltage at $u$ with the terminals grounded. Grounding $u$ in the original drive to terminal $i$ leaves a nonnegative extension, giving the inequality by superposition. Choose $i$ in the support of $p_u$ and outside the support of $p_r$. The diagonal bound and convergence of the rows show $G'_{ru}\to0$.
+
+At each mark add a marked leaf in series, making the old mark free, if the resistance $\max(0,1/(\lambda m_r)-G'_{rr})$ is positive. This adds precisely that number to its Green diagonal and leaves the other Green entries, the free static response and the harmonic rows unchanged. Indeed for prescribed currents from the new leaves all those currents reach their original attachment vertices, with only the additional voltage drops on the respective leads. The new Green matrix converges to $\operatorname{diag}(1/(\lambda m_r))$. With $H'$ the matrix of the marked rows, the full marked quadratic form is
+\[
+                x^{\mathsf T}L'x+(y-H'x)^{\mathsf T}(G')^{-1}(y-H'x)
+\]
+using the updated Green matrix. It converges to a finite static marked matrix whose interior block is diagonal with entries $\lambda m_r$. Section 18 realizes that limit exactly. Put mass $m_r$ at its mark $r$. Minimization in $y$ adds $\sum_r z\lambda m_r(p_r^{\mathsf T}x)^2/(\lambda+z)$ to the free form $x^{\mathsf T}L_c x$. This is the exact core.
+
+**Restoring the pair contributions without crossing the core.** Factor $R_s$ by conic Carathéodory using actual singleton and pair profiles in the compact support outside the balls. A selected two-terminal support $a,b$ supplies a chord. No two such chords with distinct endpoints alternate, by simultaneous star embeddability. Also, for any $u,v$ alternating with $a,b$, the original shifted static entry $L_{uv}$ is zero. Otherwise the single-probe argument of §17 applies with a selected profile supported on $a,b$, which has zero $u$-coordinate. By (18), the shifted response has identically zero $uv$ entry. In particular $R_{uv}=0$; the two factors $R_s,R_b$ are both entrywise nonnegative, so their $uv$ entries vanish as well. It follows that $(L_c)_{uv}=0$.
+
+Take the finite core and separate its direct terminal springs and its components after all terminals are removed, retaining their incident leads. The attachment set of any such component forms a clique of strictly positive static mutual conductances, by the positive Dirichlet inverse. Hence none of these attachment sets has a pair crossing a selected chord. Cut the terminal polygon by the selected chords. Each core piece has its attachments in one closed polygonal cell: the convex hull of its attachments cannot cross any cut, and a hull lying along a cut can be assigned to either incident cell. A singleton at a cut endpoint may likewise be assigned to an incident cell. For each cell take the union of its assigned pieces as a subgraph of the original core disk. Its induced orders agree with those of the cell. It can be drawn in a disk occupying that cell with the same attachment order, avoiding the other cell vertices except at attachments. Direct edges and pieces with two attachments on a cut are included in the same construction. Embed the extra two-port stars along the cuts, for example in narrow collars reserved on one side of the cell boundaries, and the singleton stars in terminal sectors. This gives a simultaneous disk embedding.
+
+These added stars have response $\operatorname{diag}(R_s\mathbf1)/\lambda-R_s/(\lambda+z)$, restoring $F$. If its static response has more than one component, the exact inverse shift is made component by component as in §16. The recovered target has connected static support in the normalized block, so after omission of terminal-free pieces the recovered disk is connected. This proves that finite exact enumeration at the one-pole bound is a total closure decision after normalization. It covers the two controls of the request as special cases of the affine and one-pole decisions.
+
+## 20. Separating slow and fast contributions at two poles
+
+Let $R_1,R_2$ be the positive semidefinite proper coefficients at $0<\alpha<\beta$. Normalize to zero slope and floating connected static response. For at most three terminals disk closure is equivalent to **exact** disk synthesis. Appendix D of [R1] gives the finite test for two terminals (at most six vertices), and Appendix AD.2 gives it for three (at most 24). No bound on the physical rates or sizes of the approaching disks is assumed. The separation argument below also gives finite arbitrary-wiring attainment for the proper coefficients of any two-pole disk limit.
+
+For two terminals, (32) gives $(R_1)_{12}\ge0$, and $z^2 W'_{12}(z)\ge0$ gives $(R_1+R_2)_{12}\ge0$ on passage to infinity. The remaining conditions of [R1, D.1] are exactly the spectral, static and slope conditions already obtained and $A_{12}\le0$ at infinity. This settles that case.
+
+**Using the gap between the two rates.** Work now with arbitrary $n$. For $\epsilon\downarrow0$ shift the target by $-\alpha+\epsilon^2$ using §14. Its new rates are $\epsilon^2$ and $\beta-\alpha+\epsilon^2$, with proper coefficients unchanged. At fixed $\epsilon$ take approximants to this shifted target, write $K,C$ for the normalized physical matrices, and put $J=1/\epsilon$ for $\epsilon<1$. Select the nonnegative matrices
+\[
+ X=(J-\epsilon)(K+JI)^{-1}C,\qquad
+ P=\epsilon(K+\epsilon I)^{-1},\qquad Y=PX .
+\]
+The entries of $P$ are nonnegative and $\|P\|\le1$. The identity
+\[
+ Y=\epsilon\big[(K+\epsilon I)^{-1}-(K+JI)^{-1}\big]C
+\]
+bounds $Y$ entrywise above by $\epsilon$ times the mass-normalized harmonic extension at $\epsilon$. As the graph limit is taken first at each $\epsilon$, followed by $\epsilon\downarrow0$, the following limits hold:
+\[
+ X^{\mathsf T}X\to R_1+R_2,\qquad
+ X^{\mathsf T}P^jX\to R_1\quad (1\le j\le4).                            \tag{42}
+\]
+Indeed integrate $\theta(1+\theta)(J-\epsilon)^2/(\theta+J)^2$ times $(\epsilon/(\theta+\epsilon))^j$ against the proper measure of (6). At fixed $\epsilon$ the multipliers extend continuously at both endpoints, vanish at rate zero, and the limiting slope endpoint has zero weight. At the two target rates the $X$ filter tends to one, whereas the $P$ filter tends respectively to one and zero. Take a diagonal sequence realizing (42), with $\epsilon\,|V_{uv}(\epsilon)|$ uniformly bounded for $u\ne v$: the corresponding shifted target off-diagonals are $O(1/\epsilon)$ at $\epsilon$. The frequency shifts may change the diagonal static terms substantially without affecting this bound.
+
+**Profiles seen by the slow coefficient.** Write $a=Y\mathbf1$, $p_i=Y_{i:}^{\mathsf T}/a_i$. Every positive site has $a_i>0$ by inverse positivity. By (42), $PY-Y\to0$ in Frobenius norm, as does $P^2Y-Y$ by contraction. The proof of (34) therefore gives vanishing weighted squared profile differences for both $P$ and $P^2$, with site weights $a_i$. The supports of any finite set of distinct profiles in the limiting measure $\sum a_i^2\delta_{p_i}$ admit simultaneously embedded stars. Indeed use the weak probe construction at frequency $\epsilon$. Bound its switched path product by
+\[
+     \frac{(-V_{uv}(\epsilon))\,\epsilon\,P_{ij}}{Y_{iu}Y_{jv}},
+\]
+using the upper bound on $Y$ and the definition of $P$. The terminal factor is uniformly bounded, so the random selection in (35) applies unchanged. In particular at most one slow profile contains any fixed triple of terminals.
+
+**Which faster columns can accompany a slow profile.** Put $\sigma_i=\sum_t(X_{it}+Y_{it})$ and record the nonnegative columns $\xi_i=X_{i:}^{\mathsf T}/\sigma_i$ and $y_i=Y_{i:}^{\mathsf T}/\sigma_i$. The measures with weights $\sigma_i^2$ on the compact simplex of $(\xi,y)$ have bounded total mass by (42). Pass to a weak limit $\nu$. Write $v=\mathbf1^{\mathsf T}y$ and $p=y/v$ where $v>0$. The marginal of $v^2\,d\nu$ under $p$ is the slow profile measure just used, since $v^2\phi(y/v)$ extends continuously by zero at $v=0$ for continuous $\phi$.
+
+For every Lipschitz scalar $\phi$ on the profile simplex, the proof of (39) applied to $P,P^2$ now gives $\|(I-P)(a_i\phi(p_i))_i\|\to0$. Since $Y=PX$ and $\|X\|_{\rm F}$ stays bounded, taking inner products with columns of $X$ yields
+\[
+             \int_{v>0} v\,\phi(p)\,(\xi-y)\,d\nu=0 .                    \tag{43}
+\]
+The integrand extends continuously by zero at $v=0$. Lipschitz tests determine finite measures on the simplex, so (43) also holds for every bounded Borel $\phi$. In particular $\xi_t=0$ almost everywhere on $\{v>0,\ p_t=0\}$, by testing its coordinate with the indicator of $\{p_t=0\}$. For any Borel group $E$ of slow profiles define
+\[
+ P_E=\int_{v>0,\ p\in E} yy^{\mathsf T}\,d\nu,\qquad
+ S_E=\int_{v>0,\ p\in E}\xi\xi^{\mathsf T}\,d\nu .
+\]
+Then $S_E-P_E=\int_{v>0,\ p\in E}(\xi-y)(\xi-y)^{\mathsf T}d\nu\succeq0$, by (43) with $\phi(p)=p_u\mathbf1_E(p)$. Both $P_E$ and $S_E$ are entrywise nonnegative. Also $\int yy^{\mathsf T}d\nu=R_1$ and $\int \xi\xi^{\mathsf T}d\nu=R_1+R_2$ by (42). The part $S_d$ of the latter integral on $v=0$ is completely positive and has zero slow coefficient.
+
+**Three-terminal assembly.** Group profiles with two positive coordinates by their terminal pair, allocating singleton profiles to any incident pair. By (43) each group's two coefficient matrices $P_E$ and $Q_E=S_E-P_E$ are positive semidefinite and supported on that pair, and $P_E,P_E+Q_E$ are entrywise nonnegative. If there is a full-support slow point, its contribution has $P_*=bb^{\mathsf T}$ with $b>0$ because that point is unique and isolated from the pair supports. Allocate all of $S_d$ to its faster coefficient, giving $Q_*\succeq0$ and $P_*+Q_*\ge0$ entrywise. If there is no such slow point, factor $S_d$ by the nonnegative triangular factorization for three terminals in [R1, D.3]. This gives at most one full-support fast-only star and remaining factors on singletons or pairs. These are exactly the feasibility alternatives in [R1, AD.2]. That construction uses a disk for the full-support part, puts the other parts along the three sides, and supplies the prescribed constant mutual conductances with rim springs. It proves finite exact attainment and therefore the claimed decision. Neither a separate fit at each pole nor a separate drawing of each Gram factor was assumed.
+
+For general $n$, (43) also gives a finite moment witness if crossings are allowed. On each $v>0$ level of $p$ take the conditional law under $v^2d\nu$ of $x=\xi/v$. Identity (43) gives its conditional mean $p$, with conditional second moment $T$ finite almost everywhere. The pair $(p,T)$ is an expectation of $(x,xx^{\mathsf T})$ for nonnegative $x$, hence has a finite moment representation. For clarity, the expectation of an integrable random vector in finite dimension belongs to the convex hull of its values on a full-measure set: it lies in the closed convex hull by separation, and if on a relative boundary, a supporting hyperplane contains the random vector almost surely. Reduce dimension until the mean is in the relative interior, which is contained in the convex hull, and apply Carathéodory. Apply the same argument to the integrable pair $(pp^{\mathsf T},T)$ under the normalized profile marginal. Conditional laws exist on these Euclidean Borel spaces, and the normalization's total mass is restored in the conic coefficients. This selects finitely many slow blocks with the required first and second moments in each. The construction [R1, L.1] with $K'=\beta I-(\beta-\alpha)uu^{\mathsf T}$ realizes each block from those moments. Completely positive factors of $S_d$ give fast-only stars. Direct terminal springs and masses restore the specified polynomial part by the row-sum identity. This last unrestricted-wiring deduction does not ensure that the blocks can be embedded together for general $n$.
+
+## 21. Terminal pairs with sparse proper interactions at any pole count
+
+Write the normalized target as $A-\sum_\ell R_\ell/(z+\lambda_\ell)$. Its proper interaction graph has an edge $uv$ if some $(R_\ell)_{uv}\ne0$ for $u\ne v$. If this graph is triangle-free, all three exact-network necessity tests in [R1, Appendix S] hold for **every disk limit**, even with unbounded trial spectra.
+
+1. Distinct edges do not alternate in the terminal order.
+2. The Laplacian with off-diagonals $A_{uv}$ is circular planar. A pair with $A_{uv}<0$ cannot alternate with a proper edge.
+3. For every $\ell$, the matrix with diagonal $(R_\ell)_{uu}$ and off-diagonals $-|(R_\ell)_{uv}|$ is positive semidefinite.
+
+**Common positive profile bounds for every residue.** Use the physical shifts $F_j=T_tV_j$, $t>0$, and the matrices $P,X$ of §17. In this paragraph the shifted rates need not coincide. Choose $0<\delta<t$ and set
+\[
+ Z=(I-\delta P)^{-1}X,\quad a=Z\mathbf1,\quad
+                  P_-=(I-\delta P)^{-1}P.
+\]
+These matrices are nonnegative, from the convergent Neumann series and $\|P\|\le1/t$. Work on positive sites, omitting zero mass rows. The matrix $Z$ gives the mass-normalized extension at shifted argument $-\delta$, $P_-$ the corresponding mass-normalized Green matrix. Both can also be read in the physical disk shifted back by $\delta$ using the positive uniform extension as in §14. Indeed its new mass root acquires the factor $h_i$ that cancels the division of each extension row by $h_i$, and the congruence factors similarly cancel in its normalized Green matrix. In particular the probe tests at this argument are physical. The terminal off-diagonals there converge to those of $W(t-\delta)$.
+
+Let $g_\ell=(t+\lambda_\ell)^{-1}$ and for each $\ell$ take its Lagrange polynomial $l_\ell$ on the distinct nodes $g_q$, with $l_\ell(g_q)=\mathbf1_{\ell=q}$. Put $U_\ell=l_\ell(P)X$. Expanding the transfer at zero as in §17 gives $X^{\mathsf T}P^hX\to\sum_\ell g_\ell^{h+2}R_\ell$ for every integer $h\ge0$. Terminal masses vanish in the limit after slope removal. In particular $U_\ell^{\mathsf T}U_\ell\to g_\ell^2R_\ell$. Positivity of the Neumann series gives $P^hX\le\delta^{-h}Z$ entrywise, so $|(U_\ell)_{iu}|\le c_\ell Z_{iu}$ for finite graph-independent constants.
+
+Give each site weight $a_i^2$ and record its probability column $p_i=Z_{i:}^{\mathsf T}/a_i$ and all bounded columns $(U_\ell)_{i:}^{\mathsf T}/a_i$. Total weight stays bounded by the derivative Gram at $t-\delta$. Pass to a weak limit on this compact coordinate space. Each recorded column is supported within the support of $p$. The Gram of $p$ is $W'(t-\delta)$ and the Grams of the other columns give $g_\ell^2R_\ell$. If a pair is missing from the proper graph, its derivative vanishes identically, so no support point sees both its endpoints. Conversely if no support point sees two given terminals, the other Gram identities force every residue to vanish there. Thus the proper graph is exactly the union of the cliques on these supports. Under triangle-freeness, each residue splits into positive semidefinite blocks supported on individual pairs or singletons, by integration over the finitely many supports. Group each pair before replacing the off-diagonal of its two-by-two block by minus its absolute value. This preserves positive semidefiniteness and proves test 3.
+
+**Geometry of the pairs.** Each proper edge has a support point seeing both endpoints. For distinct edges choose one point for each. Their supports have a missing pair between them, since their union is not a clique. More precisely choose $u$ in the first support and $v$ in the second with no proper edge $uv$. Small neighborhoods of the selected points have their corresponding coordinates bounded below, and have total weight with positive lower limit. The sum of $(P_-)_{ij}a_i a_j$ between the two neighborhoods tends to zero: it is bounded above by a fixed multiple of $Z_{:u}^{\mathsf T}P_- Z_{:v}$, which tends to $-W''_{uv}(t-\delta)/2=0$ by the differentiated Schur formula. Now (35) at this shifted argument gives simultaneous star embeddability for the chosen profiles by the same sampling proof. Each pair star contains a path between its ends, giving test 1. If a static pair $u,v$ with $A_{uv}<0$ alternates with a dynamic edge $a,b$, we have $W_{uv}(t-\delta)\le A_{uv}<0$ by monotonicity and the limit at infinity. The single-probe argument of §17 then excludes a profile supported exactly on $a,b$. The circular minors for $A$ itself follow by taking $z\to\infty$ in the static minors of $W(z)$ with its diagonal row sums subtracted. This proves test 2.
+
+**Decision consequence.** Use the sufficient constructions of [R1, Appendix S] whenever, on each edge separately, the cross coefficients in increasing rate order either have all prefix sums nonnegative or give a positive constant numerator over the product of their nonzero-coefficient pole factors. The three tests and the basic normalized conditions then decide closure, with finite exact synthesis on acceptance. This also decides all triangle-free inputs where every edge changes cross-coefficient sign at most once after zeros are omitted, in particular all triangle-free two-pole inputs. For this last statement a disk limit must have nonnegative first nonzero cross coefficient and nonnegative sum on each edge. Indeed $C^{\mathsf T}e^{-uK}C$ is entrywise nonnegative for each positive time $u$. Its limiting entries equal those of $\sum_\ell e^{-u\lambda_\ell}R_\ell$ by (6), since $\theta(1+\theta)e^{-u\theta}$ vanishes at both rate endpoints. Sending $u\to\infty$ after rescaling by the first contributing exponential, and separately $u\downarrow0$, gives the two signs. Together they force the prefix sums in the one-change case. Normalization and refinement for the original target follow §§4–5 and 14.
