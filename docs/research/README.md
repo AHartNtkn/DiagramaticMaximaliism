@@ -23,13 +23,14 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | [Q41-request-01](open/Q41-request-01.md) | Recognize and construct simultaneous simplicial drawings for two semialgebraic maps sharing a source. |
 | [Q40-request-01](open/Q40-request-01.md) | Synthesize a finite family of graphical quotients whose combined readings distinguish all unequal parallel processes. |
 | [Q42-request-01](open/Q42-request-01.md) | Recognize homogeneous relational subjects that admit intrinsic pictures built from finite sets of tuples for all definable quotient kinds. |
-| [Q39-request-01](open/Q39-request-01.md) | Discover one order diagram constructor for a family promised to have faithful adjacent-swap displays at each size. |
 | [Q43-request-01](open/Q43-request-01.md) | Infer whether a fixed number of interval axes suffices for every permitted compatibility graph and compute the optimal uniform budget. |
-| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. The Q37 reduction uses different hypotheses. |
+| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. [Partial analysis, §§2–3](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/c816190/docs/research/responses/pending/Q35-analysis.md) |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q39 closes the uniform token-order question](addressed/Q39.md). Every promised size can be rendered by finite search. Existence of a finite-state rule for the whole family is undecidable.
 
 - [Why three independent questions survived the review](coverage.md#what-falls-outside-complementary-process-views) · [When an endpoint can supply a history](../domain-problems/instance-views.md#when-can-an-endpoint-supply-a-history) · [Deriving another object kind from a table](../domain-problems/instance-views.md#deriving-a-new-object-kind-from-incidence).
 

@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q39 · What can be synthesized for a family of token-order views](Q39.md)
+
 - [Q32 · Discovering strict junction diagrams](Q32.md) · [Q38 · Synthesis with unrestricted detached scalar laws](Q38.md) · [Q37 · Finite bridge generation is undecidable](Q37.md)
 
 - [Discovering a smallest metric-preserving token-order view](order-views.md)
