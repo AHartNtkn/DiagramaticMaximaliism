@@ -2,6 +2,9 @@
 
 ## Newly reviewed rounds
 
+- [Undecidability of faithful monoid amalgamation](Q08.md)
+- [Effective minimal view selection on ordered words](Q11.md)
+- [Exact convex permutation displays are permutohedra for path swap systems](Q17.md)
 - [Bounded-edit proof-net reachability is PSPACE-complete](Q15.md)
 - [Finite directed path-equation bases are undecidable for convergent rooted port-graph systems](Q14.md)
 - [All parallel Hughes proofs coincide under the specified cut equations](Q05.md)
