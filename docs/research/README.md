@@ -10,9 +10,8 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Can copying and discarding be separated from the mathematical operations?** When a lesson can change its primitive boxes, a positive answer supplies equivalent presentations and translations in both directions. A negative decision would establish when the separation is impossible, even if the editor already decides all term equalities. [Q07-request-02](open/Q07-request-02.md)
-2. **Can a planar spring diagram meet every requested precision?** A decision would let an editor promise successive refinements over the specified parameter band. An undecidability proof would limit that promise even when each individual diagram can be checked. [Q25-request-01](open/Q25-request-01.md)
-3. **Can one finite planar spring diagram realize the exact response?** A decision would settle finite exact synthesis with arbitrary hidden wiring. Rational verification of a supplied diagram already works. [Q18-request-02](open/Q18-request-02.md)
+1. **Can a planar spring diagram meet every requested precision?** A decision would let an editor promise successive refinements over the specified parameter band. An undecidability proof would limit that promise even when each individual diagram can be checked. [Q25-request-02](open/Q25-request-02.md)
+2. **Can one finite planar spring diagram realize the exact response?** A decision would settle finite exact synthesis with arbitrary hidden wiring. Rational verification of a supplied diagram already works. [Q18-request-02](open/Q18-request-02.md)
 
 ## Current frontier
 
@@ -20,11 +19,13 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q07-request-02](open/Q07-request-02.md) | Recognize and synthesize a presentation that separates copying and discarding, while allowing the editor to redefine primitive operations. |
-| [Q25-request-01](open/Q25-request-01.md) | Decide whether one disk for each requested tolerance can approximate a prescribed terminal response uniformly on a band. |
+| [Q25-request-02](open/Q25-request-02.md) | Decide simultaneous disk approximation on the normalized multirate class, with arbitrary hidden wiring. [Cases settled in round 01](addressed/Q25.md) |
 | [Q18-request-02](open/Q18-request-02.md) | Decide whether one finite disk realizes the prescribed response exactly, with arbitrary hidden wiring. [Partial results, both rounds](addressed/Q18.md) |
 
 ## Recent decisions
+
+- [Q07 rules out general recognition after a change of operations, even with decidable equality.](addressed/Q07.md)
+- [Q25 settles closure for all one-pole responses and several multirate classes.](addressed/Q25.md)
 
 - [Faithfulness under unrestricted reuse of a palette is undecidable in dimension four.](addressed/Q02.md)
 
@@ -70,7 +71,7 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 ## Broader proposals
 
-The [deferral audit](coverage.md#deferral-decisions) tests each earlier proposal against a concrete design choice. Q02's unrestricted decision is settled. Q07 has an active change-of-primitives request. Q23's exact optimum remains deferred. The individual records preserve the historical conjectures alongside the results and the conditions that would justify another request. [Proposal records](deferred/) · [Addressed research](addressed/README.md)
+The [deferral audit](coverage.md#deferral-decisions) tests each earlier proposal against a concrete design choice. Q02's unrestricted decision is settled. Q07's change-of-primitives decision is also settled. Q23's exact optimum remains deferred. The individual records preserve the historical conjectures alongside the results and the conditions that would justify another request. [Proposal records](deferred/) · [Addressed research](addressed/README.md)
 
 ## Responses and decisions
 
