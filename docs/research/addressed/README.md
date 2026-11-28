@@ -2,6 +2,9 @@
 
 ## Results established during frontier review
 
+- [Surface representation and the cost of one sheet for a multiplicative proof](proof-surfaces.md)
+- [Decisions across the deferred lines, with their proofs and surviving obligations](../coverage.md#deferral-decisions)
+
 - [Spatially local regular word displays, one-way translations and the fixed-radius tree test](streaming-and-locality.md)
 - [Reversible editing across panes and finite memory through singular controls](dragging.md)
 - [When finite equations for opaque boxes and ordered PROP composition can be certified](macro-boxes.md)

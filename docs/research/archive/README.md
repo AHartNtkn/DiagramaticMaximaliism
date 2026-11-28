@@ -61,6 +61,13 @@ Credit incoming replies to their original request number and assess what they es
 | [Q08-request-03](Q08-request-03.md) | Cyclic family settled by round 04 | [Q08-request-04](Q08-request-04.md) · Which equivariant wire quotients admit symmetry-preserving canonical diagrams? |
 | [Q12-request-02](Q12-request-02.md) | Superseded in scope | [Q12-request-03](Q12-request-03.md) · Which local rewrite histories can be realized by continuous local motion? |
 
+## Assignments arising from the deferral audit
+
+| Prior decision | Active request |
+| --- | --- |
+| [Q02-request-05](Q02-request-05.md) decided the intersection-check class. | [Q02-request-06](../open/Q02-request-06.md) asks about unrestricted reuse on a finite palette. |
+| [Q07-request-01](Q07-request-01.md) addressed atomic factors of aperiodic action theories. | [Q07-request-02](../open/Q07-request-02.md) asks when a change of primitive operations separates linear operations from copying and discarding. |
+
 ## Requests with incorporated partial results
 
 | Request | Reviewed response | Decision |

@@ -8,9 +8,9 @@ For a particular theory or lesson, start with the [domain problem catalogue](../
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **Can an edit stay local on a branching expression diagram?** A decision would let an editor synthesize a policy with a finite repaint radius whenever its annotation rules allow one, or identify specifications for which that promise is impossible. A designer who already has a specific radius can test it today. [Q26-request-01](open/Q26-request-01.md)
-2. **Can a planar mechanism meet every requested precision?** A positive verdict would let an editor offer refinements on an entire frequency band even when no finite mechanism attains the target exactly. An undecidability result would limit which targets an editor could certify in advance. [Q25-request-01](open/Q25-request-01.md)
-3. **Can every impossible exact mass–spring response be recognized?** Exact realizations can already be found by search. A negative test would complete synthesis for unrestricted wiring in a disk. The new tests for specified annular templates still need information a user giving only a terminal response does not supply. [Q18-request-02](open/Q18-request-02.md)
+1. **Can a reusable palette faithfully represent every pasting?** A decision would let the author certify a palette before users start composing cells. An undecidability theorem would put a limit on that certification even with well-typed inputs. The old test already excludes a valid two-edge cycle. [Q02-request-06](open/Q02-request-06.md)
+2. **Can copying and discarding be separated from the mathematical operations?** When a lesson can change its primitive boxes, a positive answer supplies equivalent presentations and translations in both directions. A negative decision would establish when the separation is impossible, even if the editor already decides all term equalities. [Q07-request-02](open/Q07-request-02.md)
+3. **Can an edit stay local on a branching expression diagram?** A decision would synthesize a policy with a finite repaint radius whenever one exists. A proof of undecidability would limit what an editor can certify beyond testing a prescribed radius. [Q26-request-01](open/Q26-request-01.md)
 
 ## Current frontier
 
@@ -18,6 +18,8 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
+| [Q02-request-06](open/Q02-request-06.md) | Certify that freely composed recipes and labelled molecular diagrams agree at every boundary when users can reuse generators without limit. |
+| [Q07-request-02](open/Q07-request-02.md) | Recognize and synthesize a presentation that separates copying and discarding, while allowing the editor to redefine primitive operations. |
 | [Q26-request-01](open/Q26-request-01.md) | Decide existence of *some* uniform edit radius on branching ordered trees and synthesize a compatible display. [Decisions for words and prescribed tree radii](addressed/streaming-and-locality.md) |
 | [Q25-request-01](open/Q25-request-01.md) | Decide whether one disk for each requested tolerance can approximate a prescribed terminal response uniformly on a band. |
 | [Q18-request-02](open/Q18-request-02.md) | Decide whether one finite disk realizes the prescribed response exactly, with arbitrary hidden wiring. [Partial results, both rounds](addressed/Q18.md) |
@@ -64,7 +66,7 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 ## Broader proposals
 
-Q03 still needs a cross-dimensional encoding and resource model. Q04 still needs a common proof equivalence and structural checking language across logics. Q10 settles the permutation power-cycle benchmark negatively. The general basis proposal still requires a specified universe of views and generation operations. The factors of finite monoid actions are covered by Q07; a wider factorization request needs a class beyond these actions. Q09 supplies the duplicate-tuple obstruction and its reflector for ternary relations; portwise generalization to another fixed arity uses the same argument. [Initial proposals](deferred/) · [Earlier decisions](addressed/README.md)
+The [deferral audit](coverage.md#deferral-decisions) tests each earlier proposal against a concrete design choice. Q02 and Q07 now have further assignable work. Q23's exact optimum remains deferred. The individual records preserve the historical conjectures alongside the results and the conditions that would justify another request. [Proposal records](deferred/) · [Addressed research](addressed/README.md)
 
 ## Responses and decisions
 
