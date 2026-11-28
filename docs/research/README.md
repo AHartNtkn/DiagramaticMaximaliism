@@ -10,9 +10,8 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Decide when a view needs a different geometry.** Q30 asks whether *any* finite marking can expose the required relations. A decision would let a designer keep the existing drawing whenever enrichment suffices. Undecidability would limit this choice even when cost is irrelevant. [Q30-request-02](open/Q30-request-02.md)
-2. **Determine whether a partial view admits local, reversible edits.** Q27 would construct a single policy that restores hidden choices on undo and bounds repaint distance, or establish a limit on recognizing such views. [Q27-request-01](open/Q27-request-01.md)
-3. **Determine whether local reasoning suffices throughout a diagram language.** Q28 asks which planar component libraries let a bounded consistency test decide every partial construction. A positive test would certify this method for the whole library. A negative witness family would explain where it misses contradictions. [Q28-request-01](open/Q28-request-01.md)
+1. **Determine whether a partial view admits local, reversible edits.** Q27 would construct a single policy that restores hidden choices on undo and bounds repaint distance, or establish a limit on recognizing such views. [Q27-request-01](open/Q27-request-01.md)
+2. **Determine whether local reasoning suffices for a component library.** Q28 now has complete Boolean and Mal’tsev classifications. A general decision would certify when bounded propagation suffices on every disk drawing, or identify a limit on making that promise for a new library. [Q28-request-01](open/Q28-request-01.md)
 
 ## Current frontier
 
@@ -20,16 +19,18 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q30-request-02](open/Q30-request-02.md) | Decide whether any finite unary enrichment makes the target relations readable throughout the object class. |
 | [Q27-request-01](open/Q27-request-01.md) | Recognize regular reversible editing policies with bounded repaint distance and exact recovery of hidden state. |
-| [Q28-request-01](open/Q28-request-01.md) | Decide whether bounded local consistency suffices on every pinned disk diagram over a finite library. |
+| [Q28-request-01](open/Q28-request-01.md) | Decide bounded planar propagation on the remaining finite libraries after the effective algebraic tests. |
 
 ## Recent decisions
+
+- [Q28 settles bounded propagation for Boolean and Mal’tsev libraries and supplies obstruction transfers with an explicit width loss](addressed/Q28.md).
+- [Independent finite labels for synchronized word judgments can be decided, minimized and synthesized](addressed/independent-word-labels.md).
 
 - [Q31 settles existence and minimization for relational wire alphabets, with exact synthesis when shared variables and existential hiding are native](addressed/Q31.md).
 
 - [Q29 decides and synthesizes exact free wiring presentations under the source equality promise](addressed/Q29.md).
-- [Q30 settles exact mark minimization negatively and synthesizes marks for bounded reader rank and budget](addressed/Q30.md).
+- [Q30 closes with undecidability of finite marking existence, even under a two-marks-or-impossible promise](addressed/Q30.md#round-02--existence-at-any-finite-cost).
 - [For one finite model, orbit calculations identify definable distinctions and test whether a single design can be selected equivariantly](addressed/finite-model-choices.md).
 
 - Q18 and Q25 are retired as standing requests. Their unresolved classifications concern one passive scalar network model. The exact-versus-approximate distinction and the known obstructions remain available in the [domain catalogue](../domain-problems/README.md#10-realize-a-behavior-or-objective).

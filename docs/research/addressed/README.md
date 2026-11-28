@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Synthesizing the smallest independent word labels for a synchronized judgment](independent-word-labels.md)
+
 - [Which distinctions and design choices a finite model determines](finite-model-choices.md)
 
 - [Surface representation and the cost of one sheet for a multiplicative proof](proof-surfaces.md)
@@ -18,10 +20,12 @@
 
 ## Newly reviewed rounds
 
+- [Q28 · Complete Boolean and Mal’tsev classifications, partial on arbitrary libraries](Q28.md)
+
 - [Q31 · When a collection of finite models admits one exact wire alphabet](Q31.md)
 
 - [Q29 · Recognizing and generating free symmetric monoidal diagrams](Q29.md)
-- [Q30 · Uncomputability of exact mark minimization and bounded synthesis](Q30.md)
+- [Q30 · Uncomputability of finite marking existence and exact minimization, with bounded synthesis](Q30.md)
 
 - [Changing all operation boxes to separate copying and discarding is undecidable](Q07.md)
 - [Disk approximation decisions for one pole and several multirate classes](Q25.md)
