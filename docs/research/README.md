@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive junction geometry together with its scalar laws.** A two-value relational model already gives exact junction diagrams while forgetting every detached vertex. Q38 asks which conventions the source supports and constructs the geometry and translations on success. Undecidability would limit this discovery even with decidable source equality. [Q38-request-01](open/Q38-request-01.md)
-2. **Generate proofs across different diagram languages.** Q37 seeks finite bridge pieces for a specified asynchronous judgment with native exchanges inside each language. A construction gives usable proof rules; an undecidability result would establish a limit on automatically choosing such rules. [Q37-request-01](open/Q37-request-01.md)
-3. **Infer an object view that works across a family.** Q39 asks whether the supplied objects and their edits admit one rule drawing each state as an order of its parts. A positive answer builds the order and its associated permutation views; an obstruction would separate instance-by-instance drawings from a uniform design. [Q39-request-01](open/Q39-request-01.md)
+1. **Derive complementary graphical views.** A theory can project onto several diagram languages while each forgets a different distinction. Q40 asks for views that jointly recover equality, with a usable calculus in each pane. Two commuting unary operations already need two panes in the stated media. A construction would discover the projections; an obstruction would bound what the toolkit can infer automatically. [Q40-request-01](open/Q40-request-01.md)
+2. **Infer an object view that works across a family.** Q39 asks whether one rule can draw every supplied state as an order of its parts. Success constructs a uniform view; failure distinguishes individual drawings from a design that works across sizes. [Q39-request-01](open/Q39-request-01.md)
+3. **Generate compositional proofs for synchronized word judgments.** Q35 asks whether a designer can recover all necessary bridge pieces for two free word languages given a synchronized specification. Q37's obstruction uses an extra independent stream and asynchronous input. An answer here would either supply the construction or extend the obstruction to this simpler setting. [Q35-request-01](open/Q35-request-01.md)
 
 ## Current frontier
 
@@ -20,15 +20,16 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q38-request-01](open/Q38-request-01.md) | Discover both the graphical primitives and which pure detached scalars their source identifies. |
-| [Q37-request-01](open/Q37-request-01.md) | Generate composable bridge axioms from an asynchronous judgment modulo each language’s native exchanges. |
+| [Q40-request-01](open/Q40-request-01.md) | Synthesize a finite family of graphical quotients whose combined readings distinguish all unequal parallel processes. |
 | [Q39-request-01](open/Q39-request-01.md) | Discover one order diagram constructor for a family promised to have faithful adjacent-swap displays at each size. |
-| [Q32-request-02](open/Q32-request-02.md) | Generate or rule out a hypergraph language with free junctions realizing exactly the source equations. |
-| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A general obstruction for asynchronous inputs need not settle this restricted input. |
+| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. The Q37 reduction uses different hypotheses. |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q32 decides strict junction recognition](addressed/Q32.md) · [Q38 decides recognition with arbitrary detached scalar laws](addressed/Q38.md) · [Q37 rules out a general finite bridge-kit recognizer](addressed/Q37.md).
+- [When several pairwise links need a common witness](../domain-problems/instance-views.md#when-several-links-need-the-same-witness).
 
 - [Views of a history and its endpoint permutation](../domain-problems/instance-views.md) · [Exact discovery of a smallest token-order display from a finite move graph](addressed/order-views.md)
 

@@ -15,7 +15,10 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
-| [Q32-request-01](Q32-request-01.md) | [Finite forward search transferred from Q33](../addressed/structural-wires.md#finite-forward-search-for-strict-junctions) | Superseded after manager review. [Q32-request-02](../open/Q32-request-02.md) retains the full decision and supplies the finite forward search. |
+| [Q32-request-01](Q32-request-01.md) | [Finite forward search transferred from Q33](../addressed/structural-wires.md#finite-forward-search-for-strict-junctions) | Superseded after manager review. [Q32-request-02](Q32-request-02.md) retained the full decision and supplies the finite forward search. |
+| [Q32-request-02](Q32-request-02.md) | [Full proof](../responses/incorporated/bundle-4c8501b/Q32-resolution.md) | [Closed with terminating synthesis](../addressed/Q32.md). Also settles the first round. |
+| [Q37-request-01](Q37-request-01.md) | [Proof](../responses/incorporated/bundle-4c8501b/Q37-resolution.md) and [verifier](../responses/incorporated/bundle-4c8501b/Q37-check.py) | [Closed with undecidability](../addressed/Q37.md). The synchronous Q35 remains independent. |
+| [Q38-request-01](Q38-request-01.md) | [Response](../responses/incorporated/bundle-d3cd1ff/Q38R.md), [full proof](../responses/incorporated/bundle-d3cd1ff/Q38-analysis.md) and [evaluator](../responses/incorporated/bundle-d3cd1ff/Q38-counterexample-check.py) | [Closed with total recognition and synthesis](../addressed/Q38.md). No successor. |
 | [Q33-request-01](Q33-request-01.md) | [Response](../responses/incorporated/bundle-37aa1b2/Q33R.md) and [proof](../responses/incorporated/bundle-37aa1b2/Q33-resolution.md) | [Closed](../addressed/Q33.md). Compact recognition and synthesis. No successor. |
 | [Q34-request-01](Q34-request-01.md) | [Response](../responses/incorporated/bundle-37aa1b2/Q34R.md) and [proof](../responses/incorporated/bundle-37aa1b2/Q34-resolution.md) | [Closed](../addressed/Q34.md). Cartesian recognition and synthesis. No successor. |
 | [Q36-request-01](Q36-request-01.md) | [Response](../responses/incorporated/bundle-37aa1b2/Q36R.md) and [proof](../responses/incorporated/bundle-37aa1b2/Q36-resolution.md) | [Closed](../addressed/Q36.md). Unrestricted label existence RE-complete. No successor. |

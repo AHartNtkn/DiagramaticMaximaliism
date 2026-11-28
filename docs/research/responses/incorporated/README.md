@@ -16,6 +16,15 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle d3cd1ff
+
+- [Q38-request-01](../../archive/Q38-request-01.md) · [response](bundle-d3cd1ff/Q38R.md) · [proof](bundle-d3cd1ff/Q38-analysis.md) · [counterexample evaluator](bundle-d3cd1ff/Q38-counterexample-check.py) · [decision and replay](../../addressed/Q38.md).
+
+## Bundle 4c8501b
+
+- [Q32-request-02](../../archive/Q32-request-02.md) · [submitted proof](bundle-4c8501b/Q32-resolution.md) · [decision and review](../../addressed/Q32.md). The same document also resolves the superseded first request.
+- [Q37-request-01](../../archive/Q37-request-01.md) · [submitted proof](bundle-4c8501b/Q37-resolution.md) · [verifier](bundle-4c8501b/Q37-check.py) · [decision and replay](../../addressed/Q37.md).
+
 ## Bundle 37aa1b2
 
 - [Q33-request-01](../../archive/Q33-request-01.md) · [response](bundle-37aa1b2/Q33R.md) · [proof](bundle-37aa1b2/Q33-resolution.md) · [closed, review and disposition](../../addressed/Q33.md)

@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q32 · Discovering strict junction diagrams](Q32.md) · [Q38 · Synthesis with unrestricted detached scalar laws](Q38.md) · [Q37 · Finite bridge generation is undecidable](Q37.md)
+
 - [Discovering a smallest metric-preserving token-order view](order-views.md)
 - [Q33 · Exact compact diagrams](Q33.md) · [Q34 · Free cartesian terms](Q34.md) · [Q36 · Limits of independent regular labels](Q36.md)
 
