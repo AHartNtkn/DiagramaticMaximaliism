@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Generate a calculus whose wiring carries the equalities of the source.** Q29 would recover independent graphical primitives and translations in both directions, or establish a limit on discovery even with decidable equality. It also applies to compositional proof systems once proof identity is specified. [Q29-request-01](open/Q29-request-01.md)
-2. **Generate the information a diagram is missing.** Q30 would start with an object class, existing visible structure and mathematical observations, and synthesize the least extra unary marking making every observation readable by the specified logic. It can also show why added marks cannot suffice. [Q30-request-01](open/Q30-request-01.md)
-3. **Generate one diagram semantics directly from models.** Q31 would determine whether all distinctions made by a supplied collection of models can be captured by one finite set of wire values and local tables, and at what minimum cost. An obstruction explains when this medium cannot consolidate the models. [Q31-request-01](open/Q31-request-01.md)
+1. **Generate a diagram semantics from models.** Q31 asks when one finite wire alphabet and local tables can realize exactly the joint equations of supplied models. Success gives a smallest such representation. A negative result identifies distinctions that this medium cannot consolidate. [Q31-request-01](open/Q31-request-01.md)
+2. **Decide when a view needs a different geometry.** Q30 asks whether *any* finite marking can expose the required relations. A decision would let a designer keep the existing drawing whenever enrichment suffices. Undecidability would limit this choice even when cost is irrelevant. [Q30-request-02](open/Q30-request-02.md)
+3. **Determine whether a partial view admits local, reversible edits.** Q27 would construct a single policy that restores hidden choices on undo and bounds repaint distance, or establish a limit on recognizing such views. [Q27-request-01](open/Q27-request-01.md)
 
 ## Current frontier
 
@@ -20,13 +20,16 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q29-request-01](open/Q29-request-01.md) | Synthesize graphical primitives up to exact equality by port-graph isomorphism, allowing the primitive vocabulary to change. |
-| [Q30-request-01](open/Q30-request-01.md) | Discover a least-cost augmentation for joint observations over a regular object class, or certify its impossibility. |
 | [Q31-request-01](open/Q31-request-01.md) | Synthesize one smallest finite relational wire semantics for the joint equational theory of finite models. |
+| [Q30-request-02](open/Q30-request-02.md) | Decide whether any finite unary enrichment makes the target relations readable throughout the object class. |
 | [Q27-request-01](open/Q27-request-01.md) | Recognize regular reversible editing policies with bounded repaint distance and exact recovery of hidden state. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide whether bounded local consistency suffices on every pinned disk diagram over a finite library. |
 
 ## Recent decisions
+
+- [Q29 decides and synthesizes exact free wiring presentations under the source equality promise](addressed/Q29.md).
+- [Q30 settles exact mark minimization negatively and synthesizes marks for bounded reader rank and budget](addressed/Q30.md).
+- [For one finite model, orbit calculations identify definable distinctions and test whether a single design can be selected equivariantly](addressed/finite-model-choices.md).
 
 - Q18 and Q25 are retired as standing requests. Their unresolved classifications concern one passive scalar network model. The exact-versus-approximate distinction and the known obstructions remain available in the [domain catalogue](../domain-problems/README.md#10-realize-a-behavior-or-objective).
 

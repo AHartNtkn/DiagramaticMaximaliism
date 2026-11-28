@@ -31,6 +31,8 @@ A macro used in a lesson may be easy to expand yet admit no finite complete set 
 
 ## 2. Compute by geometry
 
+When the domain specifies a finite typed symmetric monoidal presentation with an equality decider, ask whether bare wiring can carry every identification. The independent boxes need not be supplied. A finite algorithm recovers a signature and translations in both directions or certifies that no free acyclic wiring language on the same sorts works. [Q29 construction](../research/addressed/Q29.md)
+
 Fix a class of diagrams with typed boundaries and an independent list of operations such as gluing, tracing wires or taking a quotient. For each constructor f of T ask for diagrams representing all its admissible inputs and a native operation F satisfying ⟦F(d)⟧ = f(⟦d⟧), uniformly under substitution. Specify which geometric equivalences preserve denotation and whether equality of denotation must imply geometric equivalence. For a universal construction, require its mapping property at the designated interface as well. Test identities, repeated inputs and a nontrivial composite. Wire composition passes a gluing test that composing two serialized permutation lists can fail. For relational data, specify whether two faces with the same ports become identical after a quotient. Marked incidence patterns with duplicate removal can encode any finite relational signature and preserve its induced substructures, products and quotients. [Q01](../research/addressed/Q01.md) · [Q09](../research/addressed/Q09.md)
 
 ## 3. Reason and normalize
@@ -54,6 +56,10 @@ Specify a partial state p, what each commitment fixes, and the set C(p) of corre
 If the learner solves a relation-table puzzle by pruning assignments on at most k wires at a time, ask whether that procedure detects every unsatisfiable drawing. Counting how many pins suffice to explain a rejection assumes that feasibility can already be checked. Boolean parity on a planar grid separates the two algorithmic questions. [Propagation request](../research/open/Q28-request-01.md)
 
 ## 6. Choose observations
+
+For one finite model, enumerating its automorphisms gives the tuple orbits. Every parameter-free first-order distinction is a union of these orbits. Use the symmetries preserving the given task data to check whether they fix any acceptable choice of depiction. If they exchange all choices, their orbit still gives a family one can return. [Finite-model test](../research/addressed/finite-model-choices.md)
+
+For a regular class of ordered trees, one can synthesize unary marks exposing specified relations at a bounded mark budget and first-order reader rank. Even a designer holding a working marking cannot generally compute its unrestricted minimum. Deciding whether the existing visible relations can support the task with any finite marking is a separate design decision. [Q30 result](../research/addressed/Q30.md) · [Finite-feasibility request](../research/open/Q30-request-02.md)
 
 Fix the state set X, the tasks to be read from a display and the language available to its reader. Seek views vᵢ such that each required task has an allowed expression on the visible data. If the task needs the whole state, require the joint map x ↦ (vᵢ(x)) to distinguish the intended state classes. Test a pair identified by a candidate view and a property that requires an unavailable operation even when the view is injective. Ordered-word views have a minimal-menu theorem under specific query and alignment assumptions. Permutation power-cycle views supply an infinite family with no finite first-order basis. [Q11](../research/addressed/Q11.md) · [Q10](../research/addressed/Q10.md)
 

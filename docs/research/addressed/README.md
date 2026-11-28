@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Which distinctions and design choices a finite model determines](finite-model-choices.md)
+
 - [Surface representation and the cost of one sheet for a multiplicative proof](proof-surfaces.md)
 - [Decisions across the deferred lines, with their proofs and surviving obligations](../coverage.md#deferral-decisions)
 
@@ -15,6 +17,9 @@
 - [Synthesis of regular word-view translations is undecidable even for a one-bit target](Q22.md)
 
 ## Newly reviewed rounds
+
+- [Q29 · Recognizing and generating free symmetric monoidal diagrams](Q29.md)
+- [Q30 · Uncomputability of exact mark minimization and bounded synthesis](Q30.md)
 
 - [Changing all operation boxes to separate copying and discarding is undecidable](Q07.md)
 - [Disk approximation decisions for one pole and several multirate classes](Q25.md)
