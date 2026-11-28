@@ -111,3 +111,10 @@ The [full proof](bundle-41feb8d/Q15-resolution.md) and [exhaustive verifier](bun
 ## Bundle 404b659
 
 Supporting material for [Q24-request-01](../../archive/Q24-request-01.md) includes the [earlier special cases](bundle-404b659/Q24-verified-results.md), [finite-width ceiling](bundle-404b659/Q24-planar-width-bound.md), [Boolean classifier](bundle-404b659/q24_boolean.py), [tree audit](bundle-404b659/q24_tree_audit.py) and [five-value disk checker](bundle-404b659/q24_verify.py). [Review and replay](../../addressed/Q24.md)
+
+## Bundle 809b60c
+
+- [Q18-request-02](../../open/Q18-request-02.md) · [second-round partial report](bundle-809b60c/Q18-analysis-02.md) · [review, checks and surviving exact decision](../../addressed/Q18.md#round-02-partial-result)
+- [Q23-request-01](../../open/Q23-request-01.md) · [partial report on assignment modes](bundle-809b60c/Q23-analysis.md) · [companion proof](bundle-809b60c/Q23-results-and-remaining-gap.md) · [five-point verifier](bundle-809b60c/verify_genus5_squarezero.py) · [six-point verifier](bundle-809b60c/verify_genus6.py) · [review, checks and remaining mode threshold](../../addressed/Q23.md)
+
+The files preserve their contents at 809b60c. Their original paths, including relative references as submitted, can be viewed in the [source snapshot](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/809b60c541d59f85097194ef0fc804a68f8ca3d9/docs/research/responses/pending).

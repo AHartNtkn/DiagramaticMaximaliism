@@ -2,11 +2,18 @@
 
 ## Results established during frontier review
 
+- [Spatially local regular word displays, one-way translations and the fixed-radius tree test](streaming-and-locality.md)
+- [Reversible editing across panes and finite memory through singular controls](dragging.md)
+- [When finite equations for opaque boxes and ordered PROP composition can be certified](macro-boxes.md)
+- [The complexity of extending freely pinned links in a proof with a known solution](partial-proof-editing.md)
+
 - [Planar crossover existence for finite relational libraries is undecidable](Q20.md)
 - [Exact linear formulations of proof completions have a traveling salesman polytope obstruction](Q21.md)
 - [Synthesis of regular word-view translations is undecidable even for a one-bit target](Q22.md)
 
 ## Newly reviewed rounds
+
+- [Q23 partial decision on exact mode budgets for stateless role assignment](Q23.md)
 
 - [Sharp bounds on explanations for incompatible terminal settings](Q24.md)
 - [Q18 partial results for planar mass–spring synthesis, with the unrestricted decision still open](Q18.md)

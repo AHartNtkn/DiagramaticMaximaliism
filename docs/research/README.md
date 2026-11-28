@@ -8,21 +8,27 @@ For a particular theory or lesson, start with the [domain problem catalogue](../
 
 Ranked by how much a resolution would change the next mathematical decision. The full frontier below can proceed in parallel.
 
-1. **How many continuous modes does a role assignment require?** An exact criterion would tell an interface designer the minimum number of modes for each group of interchangeable roles, including when partial naming saves a mode. [Q23-request-01](open/Q23-request-01.md)
-2. **Can every impossible planar mass–spring response be recognized?** A rejection test completes the existing search for realizations. An undecidability proof would rule out a general editor that decides every target. [Q18-request-02](open/Q18-request-02.md)
+1. **Can an edit stay local on a branching expression diagram?** A decision would let an editor synthesize a policy with a finite repaint radius whenever its annotation rules allow one, or identify specifications for which that promise is impossible. A designer who already has a specific radius can test it today. [Q26-request-01](open/Q26-request-01.md)
+2. **Can a planar mechanism meet every requested precision?** A positive verdict would let an editor offer refinements on an entire frequency band even when no finite mechanism attains the target exactly. An undecidability result would limit which targets an editor could certify in advance. [Q25-request-01](open/Q25-request-01.md)
+3. **Can every impossible exact mass–spring response be recognized?** Exact realizations can already be found by search. A negative test would complete synthesis for unrestricted wiring in a disk. The new tests for specified annular templates still need information a user giving only a terminal response does not supply. [Q18-request-02](open/Q18-request-02.md)
 
 ## Current frontier
 
-Each file is independently assignable now. Priority orders attention. Literature-wide novelty is unverified. The [goal coverage review](coverage.md) records how these assignments relate to the original proposals and why other items are covered or deferred.
+Each file is independently assignable. The [goal coverage review](coverage.md) records the decisions already explained by existing results and the conditions for reopening the deferred proposals. The requests identify project obligations. Literature-wide novelty is unverified.
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q23-request-01](open/Q23-request-01.md) | Determine the minimum number of continuous modes for assigning roles to interchangeable moving points from their current positions alone. |
-| [Q18-request-02](open/Q18-request-02.md) | Decide whether all impossible boundary responses can be recognized with unrestricted hidden wiring. Together with positive enumeration this would give total synthesis. |
-
-Q18 now has exact verification and several synthesis theorems, including for trees. Its remaining decision matters when users may specify a target without choosing a component budget. [Round 01 results](addressed/Q18.md)
+| [Q26-request-01](open/Q26-request-01.md) | Decide existence of *some* uniform edit radius on branching ordered trees and synthesize a compatible display. [Decisions for words and prescribed tree radii](addressed/streaming-and-locality.md) |
+| [Q25-request-01](open/Q25-request-01.md) | Decide whether one disk for each requested tolerance can approximate a prescribed terminal response uniformly on a band. |
+| [Q18-request-02](open/Q18-request-02.md) | Decide whether one finite disk realizes the prescribed response exactly, with arbitrary hidden wiring. [Partial results, both rounds](addressed/Q18.md) |
+| [Q23-request-01](open/Q23-request-01.md) | Determine the optimal mode budget for every group of interchangeable roles. A constructible cover within one mode is available on every input. The outstanding distinction matters when the editor has precisely the smaller budget, for example three modes for the transitive six-point actions of A₅ and S₅. [Partial result and verifiers](addressed/Q23.md) |
 
 ## Recent decisions
+
+- [One-way word translation and spatially local word updates](addressed/streaming-and-locality.md)
+- [Reversible dragging across partial views and singular configurations](addressed/dragging.md)
+- [Finite opaque rewrite menus and ordered composition of calculi](addressed/macro-boxes.md)
+- [Free proof-link editing with a correct reference proof](addressed/partial-proof-editing.md)
 
 - [The smallest sufficient pin budget is computable for any finite planar component library](addressed/Q24.md)
 - [Planar mass–spring responses admit finite exact verification and synthesis on specified classes](addressed/Q18.md)
