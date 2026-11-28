@@ -118,3 +118,8 @@ Supporting material for [Q24-request-01](../../archive/Q24-request-01.md) includ
 - [Q23-request-01](../../archive/Q23-request-01.md) · [partial report on assignment modes](bundle-809b60c/Q23-analysis.md) · [companion proof](bundle-809b60c/Q23-results-and-remaining-gap.md) · [five-point verifier](bundle-809b60c/verify_genus5_squarezero.py) · [six-point verifier](bundle-809b60c/verify_genus6.py) · [review, checks and remaining mode threshold](../../addressed/Q23.md)
 
 The files preserve their contents at 809b60c. Their original paths, including relative references as submitted, can be viewed in the [source snapshot](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/809b60c541d59f85097194ef0fc804a68f8ca3d9/docs/research/responses/pending).
+
+## Unrestricted pasting and tree repaint radius
+
+- [Q02-request-06](../../archive/Q02-request-06.md), submitted in 9bf548e. [Response](bundle-9bf548e/Q02R6.md) · [Full proof](bundle-9bf548e/Q02_request06_resolved.md) · [Verifier](bundle-9bf548e/reuse_gate_verify.py) · [Replay record](bundle-9bf548e/Q02_request06_verification.json) · [Decision](../../addressed/Q02.md)
+- [Q26-request-01](../../archive/Q26-request-01.md), submitted in fe25c11. [Full proof](bundle-fe25c11/Q26-analysis.md) · [Decision](../../addressed/Q26.md)
