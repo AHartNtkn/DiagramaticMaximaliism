@@ -15,7 +15,7 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
-| [Q20-request-01](Q20-request-01.md) | [Undecidability reduction and constructive positive search](../responses/pending/Q20-analysis.md) | [Q20 closed](../addressed/Q20.md). The requested uniform decision is undecidable. |
+| [Q20-request-01](Q20-request-01.md) | [Undecidability reduction and constructive positive search](../responses/incorporated/bundle-d557aec/Q20-analysis.md) | [Q20 closed](../addressed/Q20.md). The requested uniform decision is undecidable. |
 
 ## Incorporated requests
 
