@@ -18,6 +18,8 @@
 
 ## Newly reviewed rounds
 
+- [Q31 · When a collection of finite models admits one exact wire alphabet](Q31.md)
+
 - [Q29 · Recognizing and generating free symmetric monoidal diagrams](Q29.md)
 - [Q30 · Uncomputability of exact mark minimization and bounded synthesis](Q30.md)
 
