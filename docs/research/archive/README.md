@@ -11,11 +11,11 @@ Q02 tracks molecular comparison through arbitrary finite dimension. The request 
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
 
-## Completed requests with a proof in the pending inbox
+## Completed requests with incorporated proofs
 
 | Request | Response | Disposition |
 | --- | --- | --- |
-| [Q26-request-01](Q26-request-01.md) | [General decision and synthesis proof, §7](../responses/pending/Q26-analysis.md#7-deciding-the-existence-of-a-uniform-radius) | [Q26 closed](../addressed/Q26.md). The least feasible radius is computable on every positive instance. |
+| [Q26-request-01](Q26-request-01.md) | [General decision and synthesis proof, §7](../responses/incorporated/bundle-fe25c11/Q26-analysis.md#7-deciding-the-existence-of-a-uniform-radius) | [Q26 closed](../addressed/Q26.md). The least feasible radius is computable on every positive instance. |
 | [Q20-request-01](Q20-request-01.md) | [Undecidability reduction and constructive positive search](../responses/incorporated/bundle-d557aec/Q20-analysis.md) | [Q20 closed](../addressed/Q20.md). The requested uniform decision is undecidable. |
 
 ## Incorporated requests
@@ -64,9 +64,9 @@ Credit incoming replies to their original request number and assess what they es
 
 ## Assignments arising from the deferral audit
 
-| Prior decision | Active request |
+| Prior decision | Subsequent request and disposition |
 | --- | --- |
-| [Q02-request-05](Q02-request-05.md) decided the intersection-check class. | [Q02-request-06](../open/Q02-request-06.md) asks about unrestricted reuse on a finite palette. |
+| [Q02-request-05](Q02-request-05.md) decided the intersection-check class. | [Q02-request-06](Q02-request-06.md) closed. [Proof](../responses/incorporated/bundle-9bf548e/Q02_request06_resolved.md) · [Undecidable in dimension four](../addressed/Q02.md). |
 | [Q07-request-01](Q07-request-01.md) addressed atomic factors of aperiodic action theories. | [Q07-request-02](../open/Q07-request-02.md) asks when a change of primitive operations separates linear operations from copying and discarding. |
 
 ## Requests with incorporated partial results

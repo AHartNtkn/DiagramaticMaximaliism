@@ -16,6 +16,7 @@
 
 ## Newly reviewed rounds
 
+- [Unrestricted molecular comparison is undecidable in dimension four](Q02.md)
 - [Deciding and synthesizing the least uniform repaint radius on ordered trees](Q26.md)
 
 - [Q23 partial decision on exact mode budgets for stateless role assignment](Q23.md)
@@ -23,6 +24,7 @@
 - [Sharp bounds on explanations for incompatible terminal settings](Q24.md)
 - [Q18 partial results for planar mass–spring synthesis, with the unrestricted decision still open](Q18.md)
 
+- [Unrestricted molecular comparison is undecidable in dimension four](Q02.md)
 - [Deciding and synthesizing bounded-sensitivity synchronized displays](Q16.md)
 - [Classification of jointly faithful partial convex permutation displays](Q19.md)
 - [Undecidability of faithful monoid amalgamation](Q08.md)
