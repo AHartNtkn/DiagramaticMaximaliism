@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle 40592e3
+
+[Submission index, exact requests, decisions and verification](bundle-40592e3/README.md). Q50 is fully incorporated and closed. Q28, Q35, Q43, Q45, Q47 and Q51 are partial incorporations. Q51 includes its finite-table program.
+
 ## Q27 submission
 
 [Q27-request-01](../../archive/Q27-request-01.md) · [Full response including the verifier, as submitted at fb11b43](bundle-fb11b43/Q27-analysis.md) · [Acceptance and replay results](../../addressed/Q27.md#incorporation-review).

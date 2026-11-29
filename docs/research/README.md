@@ -12,9 +12,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive a state view from the task.** Q50 starts with actions and readings. A construction would discover coordinates that identify exactly the experimentally indistinguishable states and support polynomial updates. A rejection would establish when these native updates require a richer medium. [Q50-request-01](open/Q50-request-01.md)
-2. **Derive a diagram language from operation tables.** Q51 asks which measurements and local incidences suffice to recover every state in every finite system built from a model. A solution would synthesize that vocabulary or delimit when any finite vocabulary misses impossible readings. [Q51-request-01](open/Q51-request-01.md)
-3. **Derive the shared language of existing views.** Q45 asks what is readable in both aligned panes. A finite basis makes their overlap a third view; failure explains when individual shared readings need separate treatment. [Q45-request-01](open/Q45-request-01.md)
+1. **Derive an incidence language from a model.** Q51 now needs only one binary operation table as input. A decision would let a designer determine when finitely many local relationships suffice to rule out every impossible global state labelling, and recover the language on success. [Q51-request-02](open/Q51-request-02.md)
+2. **Derive the full overlap of two views.** Q45 reduces to a common graph with correlated unary readings. A positive answer yields a third view expressing all shared facts; an obstruction would identify when that vocabulary cannot be finitely generated or found. [Q45-request-02](open/Q45-request-02.md)
+3. **Decide when a finite assembly language fails.** Q47 already supplies a grammar and parser on every bounded input. A complementary failure test would decide in advance whether a designer can offer assembly with a common finite label budget across the domain. [Q47-request-02](open/Q47-request-02.md)
 
 ## Current frontier
 
@@ -22,14 +22,15 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q50-request-01](open/Q50-request-01.md) | Generate polynomial coordinates for exactly the distinctions future readings can expose. |
-| [Q51-request-01](open/Q51-request-01.md) | Generate measurement marks and a finite complete incidence vocabulary from the source operations. |
-| [Q45-request-01](open/Q45-request-01.md) | Find a finite basis for every first-order reading shared by two homogeneous views on aligned marks. |
-| [Q47-request-01](open/Q47-request-01.md) | Recognize when a finite assembly grammar in the specified operations covers every permitted graph. |
-| [Q35-request-01](open/Q35-request-01.md) | Derive a finite kit of proof pieces for a specified cross-view judgment under native concatenation. |
-| [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded local propagation for a given planar puzzle interface. |
+| [Q51-request-02](open/Q51-request-02.md) | Decide finite incidence vocabulary existence and extract a successful bound from one binary operation table. |
+| [Q45-request-02](open/Q45-request-02.md) | Decide finite shared vocabulary on the equivalent common-graph inputs with correlated unary readings. |
+| [Q47-request-02](open/Q47-request-02.md) | Recognize failure of every assembly budget on actual finite forbidden lists or prove general recognition impossible. |
+| [Q35-request-01](open/Q35-request-01.md) | Decide existence of a finite proof kit without a supplied kit-size bound. |
+| [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded local propagation outside the classified planar libraries. |
 
 ## Recent decisions
+
+- [Q50 · Polynomial state-view recognition is undecidable; positive synthesis and the semialgebraic state view are effective](addressed/Q50.md) · [Six partial submissions and the remaining obligations](responses/incorporated/bundle-40592e3/README.md).
 
 - [Method discovery and the revised dispatch list](coverage.md#what-the-method-discovery-standard-changes) · [Scope decisions for interval boxes, dissections and prescribed pairings](archive/README.md#requests-parked-after-the-method-discovery-review).
 
