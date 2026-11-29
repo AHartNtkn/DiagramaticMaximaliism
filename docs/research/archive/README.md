@@ -15,6 +15,7 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
+| [Q39-request-01](Q39-request-01.md) | [Submitted proof](../responses/incorporated/bundle-306b0a2/Q39-resolution.md) and [verifier](../responses/incorporated/bundle-306b0a2/Q39-verify.py) | [Closed](../addressed/Q39.md). Uniform finite-state existence is recursively enumerable complete under the per-size promise. |
 | [Q32-request-01](Q32-request-01.md) | [Finite forward search transferred from Q33](../addressed/structural-wires.md#finite-forward-search-for-strict-junctions) | Superseded after manager review. [Q32-request-02](Q32-request-02.md) retained the full decision and supplies the finite forward search. |
 | [Q32-request-02](Q32-request-02.md) | [Full proof](../responses/incorporated/bundle-4c8501b/Q32-resolution.md) | [Closed with terminating synthesis](../addressed/Q32.md). Also settles the first round. |
 | [Q37-request-01](Q37-request-01.md) | [Proof](../responses/incorporated/bundle-4c8501b/Q37-resolution.md) and [verifier](../responses/incorporated/bundle-4c8501b/Q37-check.py) | [Closed with undecidability](../addressed/Q37.md). The synchronous Q35 remains independent. |
