@@ -2,7 +2,7 @@
 
 ## Status
 
-**The general decision-and-extraction endpoint is unresolved in this answer.** The requested property is exactly finite-type natural dualizability of a finite algebra. The strongest applicable decision-theoretic source located explicitly poses this finite-vocabulary problem as open. Section 11.1 proves that Moore’s specific machine tables fail the incidence requirement even when the machine halts. Section 12 decides the unary case. Section 13.1 reduces both general obligations to a fixed binary–unary signature while preserving the least successful arity. Section 14.1 proves halting-hardness for a presentation by a program for compatible relations and identifies precisely why that presentation differs from finite operation tables. The results below therefore do not constitute a general decision procedure or a proof that no such procedure exists. [1, §9; 2, Theorem 3.4 and Corollary 3.5]
+**The general decision-and-extraction endpoint is unresolved in this answer.** The requested property is exactly finite-type natural dualizability of a finite algebra. The strongest applicable decision-theoretic source located explicitly poses this finite-vocabulary problem as open. Section 11.1 proves that Moore’s specific machine tables fail the incidence requirement even when the machine halts. Section 12 decides the unary case. Section 13.2 reduces both general obligations to one binary operation and preserves every successful arity bound of at least two. Section 14.1 proves halting-hardness for a presentation by a program for compatible relations and identifies precisely why that presentation differs from finite operation tables. The results below therefore do not constitute a general decision procedure or a proof that no such procedure exists. [1, §9; 2, Theorem 3.4 and Corollary 3.5]
 
 The last explicit open-status statement verified for the exact finite-vocabulary problem is from 2019. Searches for later work did not locate a resolution. Search-engine crawl dates have not been treated as publication dates.
 
@@ -21,7 +21,7 @@ What is established here:
 | Decide existence and extract on congruence-distributive varieties | Complete using the near-unanimity decision (§9.1) |
 | Decide existence and extract on every one- or two-element input | Complete from the supplied tables, including the least sufficient arity (§9.2) |
 | Decide whether unary incidences suffice | Complete finite test on the three-generator free system (§12) |
-| Normalize the input signature for the full decision and extraction problems | One binary and one unary operation suffice, preserving the exact least arity (§13.1) |
+| Normalize the input signature for the full decision and extraction problems | One binary operation suffices for both problems (§13.2). A binary and a unary operation preserve even the unary bound (§13.1) |
 | Verify a proposed arity bound | Many-one equivalent to binary verification on finite tables (§13) |
 | Bound successful arity by carrier size | Impossible even on two elements (§14). Positive and negative tables can agree on every queried relation up to any prescribed arity (§14.1) |
 | Decide existence for every finite input, or prove undecidability for these inputs | Unresolved |
@@ -734,6 +734,40 @@ Comparing column \(j\) in \(hu=uh\) says exactly that \(f\) preserves \(f_j\), i
 **Local tests and global states.** Under the mark bijection, a \(B\)-labelling is a list of \(d\) labellings of \(\operatorname{Hom}(T,M)\). A set of marks has a common interpolant in \(T^d\) exactly when each of the \(d\) labellings has an interpolant on that set in \(T\): the interpolating states are the independently chosen columns. This applies both to sets of at most \(k\) marks and to the full mark set. A counterexample over \(M\) lifts by repeating its labelling in every column. A counterexample over \(B\) has a column which is already a counterexample over \(M\). This proves the claimed equivalence. Given a successful vocabulary, take its maximum arity (at least one by convention) and enumerate all compatible relations through that arity for the other algebra as in §6.
 
 This operation encoding differs from the ordinary direct power in §13. In the ordinary power a measurement is a block of independently chosen measurements. Here preservation of \(b\) forces all columns of a measurement to use the *same* map. Composing the two reductions in order, first forming the ordinary power for the binary verification test and then encoding its source operations, reduces verification of an arbitrary proposed bound to binary verification for a fixed binary–unary source signature.
+
+### 13.2. One binary operation suffices for the general decision and extraction problems
+
+For any finite input algebra there is a computable finite groupoid \(G\) (one total binary operation) with exactly the same successful arity bounds \(k\ge2\). Thus both existence and extraction reduce to groupoids. To obtain the least arity of the original input, check arity one separately by §12.
+
+Use §13.1 to obtain \(R=(D;b,u)\) with one binary and one unary operation. Take the eight tags \(C=\mathbb Z/8\mathbb Z\). Write \(\sigma(t)=t+1\), let \(\pi\) exchange 0 and 1, and let \(e\) send 2 to 1 and fix every other tag. The groupoid has carrier \(D\times C\) and operation
+\[
+ (x,t)*(y,s)=\bigl(d_{t,s}(x,y),\tau(t,s)\bigr).
+\]
+The tag table has four specified diagonals, with all tag arithmetic modulo eight:
+\[
+ \tau(t,t)=\sigma(t),\quad \tau(t,t+1)=0,\quad
+ \tau(t,t+2)=\sigma(\pi(t)),\quad \tau(t,t+3)=\sigma^3(e(t)).
+\]
+Set the remaining entries of row zero to \(\tau(0,s)=\pi(s)\) and every still unspecified entry to zero. The four specified entries in row zero already agree with \(\pi(s)\). The data operation is first projection except at three pairs:
+\[
+ d_{1,5}(x,y)=b(x,y),\qquad d_{1,6}(x,y)=u(x),\qquad d_{2,7}(x,y)=y.
+\]
+
+**Terms that handle tags.** Squaring rotates the tag by \(\sigma\) and keeps the data. Write \(\hat\sigma\) for this unary term. In \(z*\hat\sigma^i(z)\), for offsets \(i=1,2,3\), the data remains unchanged and the tag becomes respectively \(0,\sigma(\pi(t)),\sigma^3(e(t))\). Thus there are data-preserving unary terms for any constant tag, for \(\pi\), and for \(e\). There is one for every unary tag function. The cycle and the adjacent transposition generate all permutations, and their conjugates of \(e\) can send any one tag to any other while fixing the rest. Given any function, first collapse each fibre onto one representative, then permute the representatives to their target values.
+
+Write \(P_0(z)\) for pinning the tag to zero. Applying the data-preserving \(\pi\) to \(P_0(z)*w\) gives data from \(z\) and tag from \(w\), by the definition of row zero. Denote this term by \(L(z,w)\). On the tag carrier alone, \(\tau\) generates the full clone. Its terms include every unary function. Its row zero is bijective and depends on the second variable. Its values at \((0,2)\) and \((2,2)\) differ, so it also depends on the first. Słupecki's completeness criterion applies to this surjective, essentially binary operation and the unary functions. [Statement (S1), p. 443](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CC7C4E632ACE61CC1A3BEAEA5224A6F2/S1446788700029979a.pdf/simple_surjective_algebras_having_no_proper_subalgebras.pdf)
+
+**Systems.** Consider any nonempty \(U\le G^I\) on a nonempty finite coordinate set \(I\). Its data and tag projections are sets \(P,S\), and the term \(L\) gives \(U=P\times S\). Define coordinates to be in the same block if no element of \(S\) distinguishes them. Write \(J\) for the set of blocks. Then \(S\) consists of all tag assignments constant on each block. Indeed, list every element of \(S\) as a row. The columns distinguish the blocks, and every assignment on the resulting distinct columns extends to a total function on \(C^{|S|}\). Its term under \(\tau\) produces the required row in \(S\). Thus \(S\cong C^J\).
+
+Constant input tags \((1,5)\) and \((1,6)\) show that \(P\) is closed under \(b,u\). Fix the second input tag to 7 and use first tag 1 on a chosen union of blocks and 2 on the rest. The resulting data comes from the first input on the chosen union and from the second input elsewhere. These independent replacements give \(P=\prod_{j\in J}T_j\), where \(T_j\le R^{I_j}\) is its projection on block \(I_j\). Conversely every such partition and collection of nonempty systems gives a subgroupoid of \(G^I\). Within a block the two input tags are constant, and each data operation preserves that block's system.
+
+**Measurements.** Preservation of \(L\) forces every mark to have the form \(h(p,s)=(g(p),v(s))\). Indeed \(L((p,s'),(p',s))=(p,s)\), so the output data is independent of \(s\) and the output tag independent of \(p\). The map \(v:C^J\to C\) preserves \(\tau\), hence all operations on \(C\). It is a coordinate projection. To see this, list the elements of \(C^J\) as rows. If the vector of \(v\)-values differed from every column, a total operation on the column vectors could take value zero on all columns and one on the \(v\)-vector. Preservation would force \(v\) of the constant-zero row to be one, contrary to preservation of the constant unary tag map. The selected block \(j\) is unique.
+
+Splice \(p\) on \(j\) with \(p'\) off \(j\) using the tags \(1,2\) against 7. The splice has image \(g(p)\), since the first input tag read by \(v\) is 1. If \(p_j=p'_j\), the splice equals \(p'\) and the two data images agree. Consequently \(g\) factors through block \(j\). The fixed tag pairs for \(b,u\) show that its factor \(g_j:T_j\to R\) preserves both operations. Conversely each such source mark gives a groupoid mark \((p,s)\mapsto(g_j(p_j),s_j)\), as is verified in each entry of the data table. The full mark set is the disjoint union of the source mark sets on the blocks.
+
+**Local and global readings.** Two marks on the same block always read the same tag at a state. For \(k\ge2\), a \(k\)-locally evaluational labelling therefore prescribes a common tag on that block. Every block has a mark from a coordinate restriction. The data labelling on its marks is \(k\)-locally evaluational in \(T_j\). Conversely these conditions suffice. For any set of at most \(k\) marks, choose a realizing state independently on each block for its portion of the marks and use the prescribed tags. The same argument on the full mark set characterizes global agreement. Hence \(\operatorname{Good}(R,k)\) implies \(\operatorname{Good}(G,k)\). For the reverse use one block with an arbitrary source system \(T\) and give every mark tag zero. A source counterexample remains a groupoid counterexample.
+
+From a successful groupoid vocabulary of maximum arity \(k\) (take \(k=1\) for an empty vocabulary), enumerate the original compatible relations through \(\max(2,k)\). Apply §7 to minimize this bound if desired. The reverse reduction is inclusion of inputs. Composing this construction after the ordinary-power test of §13 also reduces verification of *any specified arity* to verification of arity two for one groupoid. The groupoid has \(8|D|\) elements and requires only the two finite tables of \(R\).
 
 ## 14. No bound depending only on carrier size
 
