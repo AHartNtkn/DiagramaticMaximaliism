@@ -19,6 +19,8 @@ The following results are proved below. Results invoking the supplied finite-rad
 
 Section 17 proves the fixed-budget lower bound by reducing machine acceptance versus rejection. Its spacing argument needs the budget in advance.
 
+Section 18 gives a matching test that changes at most 37 visible body letters per computational edge, at every tape length.
+
 The examples in Sections 4, 8, and 13 separate the required conditions. Even the conjunction of equal fibre sizes, reversible radius-zero edge maps, a local section through every state, and a rational fractional partition does not imply a coherent local partition. Sections 11–15 record the additional reformulation and the failed general synthesis routes from the subsequent analysis.
 
 The starting problem is [Q27-request-01.md](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/2750850bc707a92c249e0d7121af460961918a88/docs/research/open/Q27-request-01.md). Mathematical claims developed here are accompanied by proofs. The external results used are listed with primary or supplied sources.
@@ -1308,6 +1310,51 @@ For a given \(r\), replace every physical site of the zero-radius instance by a 
 As a finite check on the encoding, take a one-cell vertex with bits \(x,s_0,s_1\), let the first involution flip \(x,s_0\), let the second flip \(s_1\), and pin the vertices with \(x=0\) to \(s_0\oplus s_1\). Enumeration over all 27 body queries and both values of each anchor control and output verified the data multiplicities, the noise bijections onto their syndrome classes, and disjointness of the two endpoint images at each edge query.
 
 The block size here depends on the prescribed budget. For one constructed instance, a policy using a larger radius can read several sites of a diagnostic triple. The step identifying a single vertex from its three tables then needs a new argument. The theorem leaves the existential-radius decision in Q27-request-01 unresolved.
+
+## 18. Testing one matching with a bounded number of substitutions
+
+Section 17 uses a constant query on the entire body to test an edge. The same machine reduction admits an experiment in which the number of visible substitutions for each edge is bounded independently of the tape length. This localizes the remaining geometric question to the neighbourhoods of the selected sites.
+
+### Data at a neutral query
+
+Use the two involutions and pins of Section 17. Write the unlifted tape configuration as an ordinary word, including its history track, and prepend a key cell carrying the two lift bits. Denote this injective code by \(U(c)\). Only the key carries the lift bits. There is a constant \(D\) such that \(U(c)\) and \(U(T_k c)\) differ in at most \(D\) letters. A genuine step edits the old and new head cells and the history append cell. A dummy matching step preserves the unlifted word. In either case one key bit changes, so \(D=4\) suffices for this tape convention.
+
+At each logical position \(j\), give three possible answers. All are effective synchronous functions of the pointed vertex word.
+
+* At the neutral query \(N\), return \(U_j(c)\) and two fields. Field \(k\) is \(s_k(c)\) if \(U_j(c)\ne U_j(T_k c)\), and a blank otherwise.
+* At query \(k\in\{0,1\}\), return the common lift bit \(s_{1-k}(c)\) and the ordered pair of raw letters of this edge at \(j\). Order the endpoints by their \(s_k\) bits.
+
+Write \(E_j(c,b)\) for these answers. As in Section 17, make three physical copies per logical position. Write \(D_q(c)\) for the concatenated answers at a body profile \(q\). For any fixed \(q\), the data word \(D_q(c)\) has either one preimage or exactly the two endpoints of a single matching edge.
+
+Indeed, once the lift bits are given, every raw letter is read directly at a neutral site or from the corresponding entry of an ordered pair. The complete raw word determines the vertex. At the all-neutral query the key gives both bits. If queries of both matching types occur, the two common-bit fields give both bits. In the remaining case only one matching type \(k\) occurs among the nonneutral queries. A second preimage must have the opposite \(s_k\) bit. At every queried \(k\)-site its raw letter must then be the letter of \(T_k c\). At a neutral site, equality of data excludes a nonblank field \(k\), since that field would reveal the differing bit. Hence \(U_j(c)=U_j(T_k c)\) there. Combining these readings identifies the second vertex as \(T_k c\). This argument includes profiles that use different queries at different copies of one logical position.
+
+### Regular fibres of constant cardinality
+
+Append a final replica of the logical key after all triples. Use two syndrome tracks for each matching and two for the pin, with the recurrence of Section 17. For matching \(k\), the gate at physical site \(i\) in logical position \(j\) is
+\[
+ b_i=[E_j(c,q_i)=E_j(T_k c,q_i)].
+\]
+All its gates are one precisely when that edge collapses to one data word. For the pin use \(b_i=[c\in I\cup J][q_i=N]\). The pin is active at the all-neutral query on a pinned vertex. The key distinguishes all vertices there. The data lemma implies at most one pair is active.
+
+Require syndrome zero on inactive tracks and use the anchor and pin constraints of Section 17 on active tracks. The terminal key ensures that the legal noise sets agree for the two representatives of a collapsed edge. Indeed at a collapse of type \(k\) its terminal query must be \(k\), since both other queries at the key reveal \(s_k\). Thus the final gates of the other matching and pin are zero. Their zero-syndrome conditions prescribe zero last letters regardless of all preceding gates. For the active pair all gates are one at either endpoint. This terminal condition is needed because earlier inactive gates can depend on the endpoint. Membership is synchronous regular by guessing the vertex, verifying its two partners, and running the six finite syndrome computations.
+
+At fixed anchor output and fixed data the number of noise words is \(N_L=2^{6(L-1)}\) at a singleton, and \(2N_L\) at an edge, for physical body length \(L\). For an active pin the prescribed difference of syndromes fixes the second bit once the first is known (or conversely). At a collapsed edge the two syndrome differences occur equally often. Thus the projection is onto with equal fibres. Unused lengths have the trivial copy as before.
+
+On an accepting machine use the regular colouring of Section 17. For each vertex and noise index use the same local encoding \(w_i=z_i\oplus b_i z_{i-1}\). Even if an earlier inactive gate depends on the endpoint, each endpoint bijectively covers the entire inactive noise set at a collapsed edge, by the final-gate rule. The active syndrome difference chooses its unique endpoint. At a singleton the anchor and the track inverses recover the whole index. This gives a synchronous regular radius-zero policy.
+
+### The finite experiment on a rejecting computation
+
+At radius zero the three copies identify each section's entire data table by the diagnostic profile that reads \(N,0,1\) on each triple. The extra terminal key has the same data table as the logical key copies, because using identical queries at these sites requires equal answers. It can be set neutral in the diagnostic. Each section consequently has one vertex at every query. At the neutral base there are \(N_L\) sections over each vertex with anchor output zero at control zero. Their anchor bits at control one define the count \(H(c)\) of Section 17.
+
+To test the edge \(d=T_k c\), query \(k\) at all copies of the logical sites where \(E_j(c,N)\ne E_j(d,N)\), and at the final key. All other body queries stay neutral. At every neutral site the two responses agree, and every type-\(k\) response agrees by construction. Exactly \(c,d\) collide. The only sites that can have different neutral responses belong to the union of the raw difference supports for
+\[
+ (c,d),\qquad(c,T_{1-k}c),\qquad(d,T_{1-k}d).
+\]
+Outside that union both vertices have the same raw letter and blank discrepancy fields. Thus at most \(9D+1\) physical substitutions suffice, including the terminal key. Changing only the anchor on this profile shows \(H(c)+H(d)=N_L\). At the all-neutral profile the pin pair gives \(H(c)=N_L t(c)\) for pinned vertices. The finite rejecting path again contradicts the terminal pin.
+
+A finite check used all 100 ordered pairs of involutions on a four-vertex set, lifted by two bits. It tested all 81 profiles on the key, two raw binary sites and the terminal key. All 8,100 combinations had the stated singleton or two-endpoint data classes. Each targeted sparse query collapsed precisely its specified edge. Direct enumeration of the six-track building block also checked all 16 four-site gate patterns for both boundary seeds.
+
+For a positive spatial budget, a section's stored letters outside the union of the selected neighbourhoods are still fixed throughout this edge test. The bound counts neighbourhoods, while their widths depend on the proposed policy. Proving that the complete set of sections over the two endpoints contributes to this same edge at arbitrary widths is the remaining step for this construction.
 
 ## Appendix A. Complete finite verification for Section 13
 
