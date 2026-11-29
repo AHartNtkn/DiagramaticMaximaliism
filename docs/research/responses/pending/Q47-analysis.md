@@ -4,7 +4,7 @@
 
 **This does not fully resolve Q47.** The remaining obligation is a total decision procedure for bounded clique-width of classes specified by arbitrary finite lists of forbidden induced subgraphs, or an undecidability reduction producing such lists. Neither is established here.
 
-Sections 6.1–6.4 give terminating tests on sparse classes and bounded-degree flips, a test for dense array witnesses, and a reduction of the outstanding decision to monadically dependent classes. For arbitrary input the positive synthesis result is as follows.
+Section 6 gives terminating tests for several families of unbounded-width witnesses, including all powers of cycles. It also reduces the outstanding decision to monadically dependent classes and proves an obstruction to passing to finite forbidden cross-part matrices. For arbitrary input the positive synthesis result is as follows.
 
 > Given a finite forbidden list, there is an algorithm that terminates exactly when the permitted class has bounded clique-width. Whenever it terminates, it returns a sufficient label budget, an exact finite tree grammar, and a terminating parser for every permitted finite graph.
 
@@ -548,6 +548,41 @@ Let $m\ge1$ bound the total number of rows and columns of each forbidden matrix 
 
 This obstruction applies even if the putative translation only seeks a bounded-width **upper** approximation for a positive input. A matrix encoding that also records the within-part graphs or restricts the choice of partitions has a different proof obligation.
 
+### 6.6 An arithmetic test for powers of cycles and their irrational limits
+
+Write $P(n,d)$ for the graph on $\mathbb Z/n$ in which distinct points at cyclic distance at most $d$ are adjacent. The noncomplete cycle powers have $n\ge3$ and $1\le d$ with $2d+1<n$. Complete graphs have bounded width and may be set aside. For $0<a<1/2$ let $\mathcal A_a$ be the finite graphs obtained from distinct points of the circle $\mathbb R/\mathbb Z$, with adjacency at circular distance less than $a$. Require every pairwise distance to differ from $a$ so that every configuration persists under sufficiently small perturbations.
+
+**Theorem 8.** For every finite ordinary forbidden list $F$ the following are equivalent and decidable.
+
+1. The permitted powers of cycles have unbounded clique-width.
+2. For some irrational $a\in(0,1/2)$, $\mathcal A_a\subseteq\mathcal C_F$.
+
+On success one can return an algebraic irrational $a$ and a permitted power exceeding each requested budget. On failure one can compute a width bound for all permitted powers. Moreover, for each fixed irrational $a$, every proper hereditary subclass of $\mathcal A_a$ has bounded clique-width.
+
+**The two graph steps that witness unbounded width.** Suppose $n\to\infty$ and $d/n\to a$ irrational in $(0,1/2)$. From $P(n,d)$ a fixed first-order interpretation on the same vertices recovers the graph with steps $\pm1,\pm d$ for all sufficiently large $n$. The closed neighbourhood of each vertex is a cyclic interval of $2d+1$ points. For vertices at cyclic distance $h$, the symmetric difference of their intervals has size $2\min(h,2d+1,n-2d-1)$, by counting the overlap of an interval and its translate (or their complements). Eventually both interval and complement have at least two points. Symmetric difference of size two therefore defines the unit step. Among vertices of the closed interval around $x$, precisely its two endpoints have a unit-step neighbour outside that interval. This defines the steps from $x$ to $x\pm d$.
+
+For each fixed $t$, $(i,j)\mapsto i+jd\bmod n$ embeds the $t\times t$ grid as a subgraph of this interpreted graph for all sufficiently large $n$. Otherwise some fixed nonzero pair $(u,v)$ with $|u|,|v|<t$ would satisfy $u+vd\equiv0\bmod n$ infinitely often. If $v=0$ this is impossible for $n>|u|$. Otherwise the bounded integers $(u+vd)/n$ would have a constant subsequence converging to $va$, a contradiction. The interpreted graphs have maximum degree four and unbounded treewidth by the grid lower bound in Section 5.2. Hence [GW] gives unbounded clique-width. Fixed first-order interpretations preserve bounded clique-width by [CO], so the original powers also have unbounded width. For (2) take $d=\lfloor na\rfloor$. Regular $n$-gons are admissible configurations because their distances are rational. Enumerate these powers and compute rank-width until it exceeds the proposed budget.
+
+**Decision and the converse.** Occurrence of any $H\in F$ in the circle model is described by strict rational linear inequalities after choosing a cyclic ordering of its vertices and choosing which way around the circle each adjacent pair has distance less than $a$. For a nonedge both directed distances must exceed $a$. One point may be fixed at zero. Project out the point coordinates and take the union over choices of orders and arcs. This computes the permitted slopes for (2) as the complement in $(0,1/2)$ of a finite union of open intervals with rational endpoints. Empty and singleton patterns have their usual vacuous pair tests. An irrational is available exactly when the permitted set contains an interval of positive length.
+
+To verify that this test detects *all* unbounded families of permitted powers, let $S$ be the set of permitted integer pairs $(n,d)$ in the noncomplete range. It is Presburger-definable. For each forbidden $H$ quantify distinct integer positions in $[0,n-1]$ and test each pair by its absolute difference $h$: adjacency is $h\le d$ or $n-h\le d$. Negate the occurrence formulas. Thus $S$ is effectively a finite union of sets $b+\sum_i\mathbb N v_i$ with nonnegative integer period vectors. For effectivity one can also enumerate semilinear descriptions and check equivalence to the formula by Presburger arithmetic until one succeeds. [Ginsburg and Spanier, *Semigroups, Presburger formulas, and languages*](https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf)
+
+If a component has two nonproportional periods, their first coordinates are positive since $2d+1<n$. Their slopes enclose an irrational $a$. Positive combinations of the periods give a sequence in $S$ with $n\to\infty$ and $d/n\to a$, by rounding coefficients along a ray of slope $a$ in the interior of their cone. Every configuration in $\mathcal A_a$ embeds in the powers along this sequence eventually: round its positions to the nearest $n$-gon vertices and use the positive minimum margin from the threshold and between distinct points. Since every power on the sequence is permitted, $\mathcal A_a\subseteq\mathcal C_F$.
+
+Otherwise each infinite component lies on a line $qd=pn+c$ with fixed integers $q\ge1,p,c$ computable from its periods and base point. The following bound also treats rational limiting slopes $0$ and $1/2$. For a vertex $x\in[0,n-1]$ put $qx=b_x n+r_x$ with $0\le b_x<q$, $0\le r_x<n$. Order vertices by $r_x$, breaking ties arbitrarily. At a nontrivial prefix cut write $s$ for the largest residue on the left and $D=|c|$. For a left vertex with $D<r_x<s-D$ and any right vertex $y$, the difference $r_y-r_x$ belongs to $(D,n-D)$. Adjacency amounts to
+\[
+  |(b_y-b_x)n+(r_y-r_x)-jqn|\le pn+c
+\]
+for some integer $j$, by cyclic distance. All thresholds for the difference have the form $\ell n\pm c$. None lies inside $(D,n-D)$, so these rows depend only on $b_x$. The exceptional left residues lie in $[0,D]$ or $[s-D,s]$, with at most $q$ vertices per residue. Each prefix cut therefore has binary rank at most $q+2q(D+1)$. The caterpillar decomposition adds only singleton cuts. This computes a width bound by [OS]. Singleton components are finite and can be tested directly. Taking a maximum proves (1) implies (2) and supplies the promised bound on failure.
+
+**Why one omitted configuration bounds an entire irrational-slope subclass.** Fix irrational $a$ and $H\in\mathcal A_a$. A realization of $H$ has disjoint small open arcs about its points such that taking one point from each arc always gives $H$. It follows that any $H$-free configuration has an empty arc of a fixed positive length. The empty pattern leaves the subclass empty. For any other $H$, choose a smaller length $\epsilon$ than the length of each test arc and than both $a$ and $1-2a$. By rotating the configuration one can assume a fixed open interval $I$ of length $\epsilon$ is empty.
+
+Let $R(x)=x+a\bmod 1$. Every orbit hits $I$ in bounded forward time, uniformly in its starting point: the backward translates of $I$ form an open cover by density of irrational rotation, and the circle is compact. The same holds in reverse time. Partition $I$ into intervals $J$ of constant first positive return time $h_J$. There are finitely many since return time is bounded by some $N$ and the relevant cutpoints are among translates of the two endpoints of $I$ through at most $N$ steps. The intervals $J,RJ,\ldots,R^{h_J-1}J$ over these bases partition the circle up to finitely many endpoints: for a point outside $I$, trace its orbit backwards to the most recent visit to $I$. Distinct levels have disjoint interiors. Endpoint vertices can be set aside and restored using the one-vertex bound in Section 2.
+
+Only levels outside $I$ carry vertices. Write $x=R^j u$ in one such level, $u\in J$. The two boundaries of the adjacency arc of $x$ are $R^{-1}x$ and $Rx$. Each is either inside the empty interval or on an adjacent level of this same base at base coordinate $u$. Thus between any two occupied levels adjacency is constant or determined by comparing their base coordinates. Indeed the threshold cannot change on a pair of intervals unless one of those two boundaries is crossed, and on consecutive levels its location is exactly the translate of $u$. Within a level the points form a clique since its length is at most $\epsilon<a$. Order vertices by base coordinate on $I$. Keep one label per occupied level and use another set of labels for the current group of equal coordinates, which has at most one vertex per level. The comparison rule determines every join from this group to earlier labels and within the group. Merge its labels into the level labels and continue. This bounds clique-width uniformly for all configurations omitting $H$. Every proper hereditary subclass omits some such $H$, proving minimality. ∎
+
+The cycle test and the degree-three control detect different witnesses. In maximum degree three the only noncomplete powers of cycles have $d=1$, and hence bounded width. The ambient class still contains the walls of Section 5.2. Theorem 8 does not supply a completeness result for arbitrary permitted graphs.
+
 ## 7. Exact remaining obligation
 
 | Requirement from Q47 | Status established here |
@@ -564,6 +599,7 @@ This obstruction applies even if the putative translation only seeks a bounded-w
 | Boundedness after a fixed number of colour groups and a fixed degree bound | Decided in Section 6.3 |
 | Unboundedness on every monadically independent input | Finite certificate found by Section 6.4 |
 | Finite forbidden-matrix upper approximation of all cross-part graphs preserving bounded width | Ruled out in Section 6.5 |
+| Unboundedness witnessed by permitted powers of cycles, with unrestricted length and power | Decided in Section 6.6, equivalently by an irrational circle threshold |
 | Total recognition for arbitrary finite \(F\) | **Not established** |
 | Undecidability reduction producing the actual finite \(F\) | **Not established** |
 
