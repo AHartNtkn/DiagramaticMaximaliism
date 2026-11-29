@@ -8,6 +8,7 @@ Use the entries relevant to a single mathematical task. A useful opening sentenc
 | State and equality | Objects or proofs, partial states, boundaries and labels, observable equivalence, symmetries and the distinctions the task must retain. |
 | Admissible geometry | Carriers, components, local operations, allowed deformations and hidden information. Define these independently of the construction being sought. |
 | Observation or command | What the reader can compute, what the user can change, what counts as one move, what happens elsewhere, and any required undo or continuity law. |
+| Visual proof, when relevant | Which construction makes the conclusion follow, what geometric inference can the reader use, and how does it apply throughout the hypotheses? Say whether the construction is supplied or must be discovered. [Proof examples](visual-proofs.md) |
 | Diagram quality | Which features will stand out, which readings do they support, and what must a reader look past? Compare another adequate depiction on a stated task. Give a counterfactual change, an observable cost or a limit on what can be concluded. [Worked proof](diagram-quality.md) |
 | Target and scope | Write the correspondence or equation, its quantifiers, obligations on legal inputs and invalid commands, and the cost model if a budget matters. |
 | Discriminating tests | Give a construction that passes and a failure or contrasting specification. Explain what would go wrong in the interface if the distinction were ignored. |
