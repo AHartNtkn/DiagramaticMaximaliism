@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Comparing incidental visual features over whole domains](visual-cue-comparison.md) · [Constructive comparisons for finite and geometric briefs](../../domain-problems/diagram-quality.md)
+
 - [Q46 · Constructing least-dimensional coordinate views from metrics and observations](Q46.md) · [Admissible and intrinsic alignments of finite marks](finite-model-choices.md#aligning-marks-across-two-finite-object-kinds)
 
 - [Deriving a complete concept catalogue from homogeneous incidence](concepts-from-incidence.md) · [Elementary token-net synthesis for finite move graphs](../../domain-problems/instance-views.md#drawing-places-and-transitions-from-a-state-change-graph)

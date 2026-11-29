@@ -129,6 +129,8 @@ For a compact semialgebraic control map with finite fibres, a covering test deci
 
 ## 11. Compare feasible designs
 
+A faithful diagram can still suggest a special assumption or make its intended proof difficult to pick out. Compare the cues the pictures make salient, the claims those cues warrant, and the work of reading or ignoring them. A square dissection gives exact tests for optional congruence, distracting decoration and helpful repetition. [Judging diagram quality](diagram-quality.md)
+
 Specify what is charged and how two displays represent the same mathematical input. Exact finite-menu repaint tradeoffs, shortest-proof comparison under local translations, and geometric realization of a specified face duality have different tests. [Repaint menu](../research/addressed/reversible-edge-edits.md#exact-repaint-tradeoffs-for-a-menu-of-complementary-panes) · [Proof size](../research/addressed/macro-boxes.md#comparing-shortest-derivations-across-complete-calculi) · [Convex duality](../research/addressed/Q19.md#deriving-geometric-duality-from-finite-incidence-data)
 
 For finite transitive symmetry actions one can synthesize convex panes minimizing their largest dimension. For continuous control maps, distinguish lifting a prescribed path from requiring a single causal rule continuous in path and initial assembly. Open compact polyhedral maps already rule out a general decision for the second promise. [Convex synthesis](../research/addressed/Q19.md#generating-convex-panes-for-an-arbitrary-finite-symmetry-action) · [Online lifting](../research/addressed/dragging.md#continuous-online-lifting-for-a-supplied-control-map)
