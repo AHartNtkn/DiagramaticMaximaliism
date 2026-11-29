@@ -15,6 +15,8 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
+| [Q40-request-01](Q40-request-01.md) | [Response](../responses/incorporated/bundle-d8d8f19/Q40R.md), [proof](../responses/incorporated/bundle-d8d8f19/Q40-resolution.md) and [verifier](../responses/incorporated/bundle-d8d8f19/Q40-verifier.py) | [Closed](../addressed/Q40.md). Global feasibility has no complete positive recognizer. Q44 addresses finite observation briefs. |
+| [Q41-request-01](Q41-request-01.md) | [Response](../responses/incorporated/bundle-d8d8f19/Q41R.md) and [proof](../responses/incorporated/bundle-d8d8f19/Q41-resolution.md) | [Closed](../addressed/Q41.md). Simultaneous simplicial recognition is undecidable. A positive search constructs witnesses. |
 | [Q39-request-01](Q39-request-01.md) | [Submitted proof](../responses/incorporated/bundle-306b0a2/Q39-resolution.md) and [verifier](../responses/incorporated/bundle-306b0a2/Q39-verify.py) | [Closed](../addressed/Q39.md). Uniform finite-state existence is recursively enumerable complete under the per-size promise. |
 | [Q32-request-01](Q32-request-01.md) | [Finite forward search transferred from Q33](../addressed/structural-wires.md#finite-forward-search-for-strict-junctions) | Superseded after manager review. [Q32-request-02](Q32-request-02.md) retained the full decision and supplies the finite forward search. |
 | [Q32-request-02](Q32-request-02.md) | [Full proof](../responses/incorporated/bundle-4c8501b/Q32-resolution.md) | [Closed with terminating synthesis](../addressed/Q32.md). Also settles the first round. |

@@ -16,6 +16,11 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle d8d8f19
+
+- [Q40-request-01](../../archive/Q40-request-01.md) · [Response](bundle-d8d8f19/Q40R.md) · [proof](bundle-d8d8f19/Q40-resolution.md) · [verifier](bundle-d8d8f19/Q40-verifier.py) · [decision and replay](../../addressed/Q40.md).
+- [Q41-request-01](../../archive/Q41-request-01.md) · [Response](bundle-d8d8f19/Q41R.md) · [proof](bundle-d8d8f19/Q41-resolution.md) · [decision](../../addressed/Q41.md).
+
 ## Q39 submission
 
 [Q39-request-01](../../archive/Q39-request-01.md) · [proof from 89f6a57](bundle-306b0a2/Q39-resolution.md) · [verifier from 306b0a2](bundle-306b0a2/Q39-verify.py) · [decision and replay](../../addressed/Q39.md).
