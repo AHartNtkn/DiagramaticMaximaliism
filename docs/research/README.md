@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Draw related objects and the maps between them.** From two exact maps out of a configuration space, Q41 asks for one mesh of configurations on which both maps can be read vertex by vertex. Individual drawings can succeed even when coupling them is impossible. A solution would construct compatible views or establish the limits of deriving them from equations and inequalities. [Q41-request-01](open/Q41-request-01.md)
-2. **Derive complementary graphical views.** A theory can project onto several diagram languages while each forgets a different distinction. Q40 asks for views that jointly recover equality, with a usable calculus in each pane. Two commuting unary operations already need two panes in the stated media. A construction would discover the projections; an obstruction would bound what the toolkit can infer automatically. [Q40-request-01](open/Q40-request-01.md)
-3. **Decide when a derived object has an intrinsic finite depiction.** Q42 asks when a subject specified by its allowed finite relational structures guarantees a finite picture for every definable quotient kind. A construction would produce the picture from its equality rule. A counterexample would identify an object kind for which displaying finitely many original elements requires an extra choice. [Q42-request-01](open/Q42-request-01.md)
+1. **Decide when a derived object has an intrinsic finite depiction.** Q42 asks when a subject specified by its allowed finite relational structures guarantees a finite picture for every definable quotient kind. A construction would produce the picture from its equality rule. A counterexample would identify an object kind for which displaying finitely many original elements requires an extra choice. [Q42-request-01](open/Q42-request-01.md)
+2. **Derive diagrams for the distinctions a designer specifies.** Q44 asks which finite observation briefs admit a menu of complete graphical calculi and how many panes suffice. Successful candidates can be verified and the one-sort unary case is decidable. A total solution would synthesize or reject a menu from the brief; an obstruction would identify which promises even finite requirements put out of reach. [Q44-request-01](open/Q44-request-01.md)
+3. **Infer the dimension of a compatibility drawing before seeing the instance.** Q43 asks whether a fixed number of interval axes works for every finite graph a domain permits. A finite optimum would give a reusable display budget; unboundedness would force a different medium or an instance-dependent layout. [Q43-request-01](open/Q43-request-01.md)
 
 ## Current frontier
 
@@ -20,15 +20,16 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q41-request-01](open/Q41-request-01.md) | Recognize and construct simultaneous simplicial drawings for two semialgebraic maps sharing a source. |
-| [Q40-request-01](open/Q40-request-01.md) | Synthesize a finite family of graphical quotients whose combined readings distinguish all unequal parallel processes. |
 | [Q42-request-01](open/Q42-request-01.md) | Recognize homogeneous relational subjects that admit intrinsic pictures built from finite sets of tuples for all definable quotient kinds. |
+| [Q44-request-01](open/Q44-request-01.md) | Construct a smallest menu satisfying specified identifications and distinctions, or establish the limits of deciding feasibility or optimality. |
 | [Q43-request-01](open/Q43-request-01.md) | Infer whether a fixed number of interval axes suffices for every permitted compatibility graph and compute the optimal uniform budget. |
-| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. [Partial analysis, §§2–3](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/c816190/docs/research/responses/pending/Q35-analysis.md) |
+| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q40 · No positive recognizer for globally faithful menus](addressed/Q40.md) · [Q41 · Common meshes are searchable on success and undecidable in general](addressed/Q41.md) · [What changes when a vertex can land inside a face](addressed/affine-views.md).
 
 - [Q39 closes the uniform token-order question](addressed/Q39.md). Every promised size can be rendered by finite search. Existence of a finite-state rule for the whole family is undecidable.
 

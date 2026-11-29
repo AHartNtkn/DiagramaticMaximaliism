@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q40 · Limits of complementary graphical calculi](Q40.md) · [Q41 · Simultaneous geometry of two maps](Q41.md) · [Exact affine interpolation across two views](affine-views.md)
+
 - [Q39 · What can be synthesized for a family of token-order views](Q39.md)
 
 - [Q32 · Discovering strict junction diagrams](Q32.md) · [Q38 · Synthesis with unrestricted detached scalar laws](Q38.md) · [Q37 · Finite bridge generation is undecidable](Q37.md)
