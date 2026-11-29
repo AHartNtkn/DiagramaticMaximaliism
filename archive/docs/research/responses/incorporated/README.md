@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle a79d0d9
+
+[Q51 round-02 interpolation supplement and review](bundle-a79d0d9/README.md)
+
 ## Bundle f314567
 
 [Q52 closure and additional Q51 round-02 results](bundle-f314567/README.md)

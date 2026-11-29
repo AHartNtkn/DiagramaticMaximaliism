@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mixtures of symmetries</title>
+<style>
+*{box-sizing:border-box}body{font-family:"Source Sans 3",system-ui,sans-serif;color:#182e35;background:#f8faf9;margin:0}
+main{max-width:1000px;margin:auto;padding:2rem 1rem}h1,h2{line-height:1.15}h1{margin:0;font-size:2.15rem}h2{font-size:1.15rem;margin:.4rem 0}
+section,details{background:white;border:1px solid #cad6d6;border-radius:.6rem;padding:1rem;margin:.75rem 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem}
+canvas{width:100%;aspect-ratio:1;display:block;touch-action:manipulation}input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:.4rem;border:1px solid #93a6a6;border-radius:.25rem}textarea{font-family:monospace}
+button{padding:.45rem .65rem;margin:.4rem .3rem 0 0;color:#164649;background:#edf6f4;border:1px solid #71928d;border-radius:.3rem;cursor:pointer}
+label{display:block;margin:.6rem 0 .15rem}summary{cursor:pointer;font-weight:600}
+#points{font-family:monospace;overflow-wrap:anywhere}#status{min-height:2.7em;color:#164649;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}}
+</style>
+<main>
+<h1>Mixtures of symmetries</h1>
+<p>Can these transformed states be mixed to reach the target? Prove reachability with weights, or prove failure with a separating direction.</p>
+<details><summary>Change the mathematical input</summary>
+<label for="seed">Starting point [x,y]</label><input id="seed" value="[3,1]">
+<label for="group">Full matrix group, each matrix in row-major order</label>
+<textarea id="group" rows="3">[[1,0,0,1],[0,-1,1,0],[-1,0,0,-1],[0,1,-1,0]]</textarea>
+<button id="load">Apply model</button></details>
+<div class="grid"><section><h2>Reachable states</h2>
+<canvas id="plot" width="640" height="640" aria-label="Convex hull of the labelled orbit points and the current target"></canvas>
+<p>The orange ring marks the target. Click to place it on the half-unit grid, or enter its exact coordinates.</p>
+<label for="target">Target [x numerator, y numerator, common denominator]</label><input id="target" value="1,1,2">
+<button id="setTarget">Set target</button></section>
+<section><h2>Check a witness</h2><p id="points"></p>
+<label for="weights">Mixture weights in point order (whole counts)</label><input id="weights" value="">
+<button id="testMix">Check mixture</button><button id="useMix">Use mixture as target</button>
+<label for="normal">Separating direction [a,b]</label><input id="normal" value="1,0">
+<button id="testNormal">Check direction</button>
+<p>For separation, the target's projection must exceed the projection of every orbit point.</p>
+<button id="solve">Find a certificate</button>
+<p role="status" aria-live="polite" id="status"></p></section></div></main>
+<script>
+// Coordinates and matrix entries in the supplied finite model are bounded integers.
+// Targets and barycentric certificates use homogeneous BigInt coordinates.
+function buildOrbit(matrices, seed) {
+  const whole = x => Number.isInteger(x) && Math.abs(x) <= 20;
+  if (!Array.isArray(seed) || seed.length !== 2 || !seed.every(whole))
+    throw Error("Give the starting point as two integers between −20 and 20.");
+  if (!Array.isArray(matrices) || !matrices.length || !matrices.every(m =>
+    Array.isArray(m) && m.length === 4 && m.every(whole)))
+    throw Error("Give each matrix as four row-major integers between −20 and 20.");
+  const keys = new Set(matrices.map(m => m.join(",")));
+  if (!keys.has("1,0,0,1")) throw Error("Include the identity in the full group table.");
+  for (const [a,b,c,d] of matrices) {
+    if (Math.abs(a*d-b*c) !== 1) throw Error("Each matrix must be invertible over the integer lattice.");
+    for (const [e,f,g,h] of matrices)
+      if (!keys.has([a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h].join(",")))
+        throw Error("The supplied matrices must be closed under multiplication.");
+  }
+  const points = new Map();
+  for (const [a,b,c,d] of matrices) {
+    const p = [a*seed[0]+b*seed[1], c*seed[0]+d*seed[1]];
+    points.set(p.join(","),p);
+  }
+  return [...points.values()].sort((p,q) => p[0]-q[0] || p[1]-q[1]);
+}
+
+function hull(points) {
+  if (points.length === 1) return points.slice();
+  function chain(seq) {
+    const result = [];
+    for (const p of seq) {
+      while (result.length >= 2) {
+        const a=result.at(-2), b=result.at(-1);
+        if ((b[0]-a[0])*(p[1]-a[1]) > (b[1]-a[1])*(p[0]-a[0])) break;
+        result.pop();
+      }
+      result.push(p);
+    }
+    result.pop();
+    return result;
+  }
+  return chain(points).concat(chain(points.slice().reverse()));
+}
+
+function mixture(points, weights) {
+  if (weights.length !== points.length || weights.some(w => w < 0n)) throw Error("Use one nonnegative weight per point.");
+  const total = weights.reduce((a,b) => a+b,0n);
+  if (!total) throw Error("At least one weight must be positive.");
+  return [0,1].map(k => points.reduce((v,p,i) => v + BigInt(p[k])*weights[i],0n)).concat(total);
+}
+
+function samePoint([x,y,d],[u,v,e]) { return x*e===u*d && y*e===v*d; }
+
+function separates(points,[x,y,d],[a,b]) {
+  return points.every(p => a*x+b*y > d*(a*BigInt(p[0])+b*BigInt(p[1])));
+}
+
+function certificate(points,target) {
+  const [x,y,d]=target;
+  const directions=[[1,0],[-1,0],[0,1],[0,-1]];
+  const boundary=hull(points);
+  for (let i=0;i<boundary.length;i++) {
+    const p=boundary[i], q=boundary[(i+1)%boundary.length];
+    directions.push([q[1]-p[1],p[0]-q[0]]);
+  }
+  for (const direction of directions) {
+    const normal=direction.map(BigInt);
+    if (separates(points,target,normal)) return {normal};
+  }
+  // A singleton, a segment or a triangle supplies a witness, including on the boundary.
+  const weights=Array(points.length).fill(0n);
+  for (const [i,p] of points.entries())
+    if (samePoint([BigInt(p[0]),BigInt(p[1]),1n],target)) {
+      weights[i]=1n; return {weights};
+    }
+  const offset=(p,k) => target[k]-d*BigInt(p[k]);
+  for (let i=0;i<points.length;i++) for (let j=i+1;j<points.length;j++) {
+    const p=points[i], q=points[j], axis=p[0]===q[0]?1:0;
+    let den=d*BigInt(q[axis]-p[axis]), num=offset(p,axis);
+    if (den<0n) { den=-den; num=-num; }
+    if (num<0n || num>den) continue;
+    weights[i]=den-num; weights[j]=num;
+    if (samePoint(mixture(points,weights),target)) return {weights};
+    weights[i]=0n; weights[j]=0n;
+  }
+  for (let i=1;i+1<boundary.length;i++) {
+    const tri=[boundary[0],boundary[i],boundary[i+1]];
+    const areas=tri.map((_,j) => {
+      const p=tri[(j+1)%3],q=tri[(j+2)%3];
+      return BigInt(q[0]-p[0])*offset(p,1)-BigInt(q[1]-p[1])*offset(p,0);
+    });
+    if (areas.every(a=>a>=0n)) {
+      tri.forEach((p,j)=>{ weights[points.indexOf(p)]=areas[j]; });
+      return {weights};
+    }
+  }
+  throw Error("No geometric certificate found.");
+}
+</script>
+<script>
+const byId=id=>document.getElementById(id);
+let points, current, extent, witness;
+let appliedModel;
+function modelText() { return [byId("group").value, byId("seed").value]; }
+function ensureModel() {
+  if (!appliedModel || modelText().some((value,i)=>value!==appliedModel[i]))
+    throw Error("Apply the edited model before checking this task.");
+}
+function parseModelPart(text) {
+  if (!/^[\s\[\],0-9-]+$/.test(text)) throw Error("Use arrays of decimal integers for the model.");
+  return JSON.parse(text);
+}
+function fraction(n,d) {
+  let a=n<0n?-n:n, b=d;
+  while (b) [a,b]=[b,a%b];
+  const num=n/a, den=d/a;
+  return den===1n?String(num):num+"/"+den;
+}
+function integers(id,n) {
+  const vals=byId(id).value.split(",").map(t=>t.trim());
+  if(vals.length!==n || vals.some(t=>!/^[-+]?\d+$/.test(t) || (id==="target" && t.replace(/^[-+]/,"").length>40))) throw Error("Enter "+n+" comma-separated integers. Exact target entries allow up to 40 digits.");
+  return vals.map(BigInt);
+}
+function setTarget(t) {
+  if(t[2]<=0n) throw Error("The common denominator must be positive.");
+  current=t; witness=null; byId("target").value=t.join(","); draw();
+}
+function readTarget() {
+  ensureModel();
+  if (byId("target").value!==current.join(",")) setTarget(integers("target",3));
+}
+function draw(){
+  const canvas=byId("plot"), c=canvas.getContext("2d"), size=canvas.width;
+  const xy=current.slice(0,2).map(n=>Number(n*1000000000000n/current[2])/1e12);
+  extent=Math.max(2,...points.flat().map(Math.abs),...xy.map(Math.abs))*1.45;
+  const px=x=>size/2+x*size/(2*extent), py=y=>size/2-y*size/(2*extent);
+  c.clearRect(0,0,size,size); c.strokeStyle="#b9c7c6"; c.lineWidth=1;
+  c.beginPath();c.moveTo(0,py(0));c.lineTo(size,py(0));c.moveTo(px(0),0);c.lineTo(px(0),size);c.stroke();
+  c.fillStyle="#43585a";c.font="18px system-ui";c.fillText("x",size-18,py(0)-6);c.fillText("y",px(0)+6,19);
+  const boundary=hull(points); c.beginPath();
+  boundary.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));
+  c.closePath();c.fillStyle="#dbeee8";c.fill();c.strokeStyle="#197363";c.lineWidth=3;c.stroke();
+  if (witness) {
+    c.save(); c.strokeStyle="#3553a2"; c.lineWidth=4; c.setLineDash([10,7]);
+    if (witness.normal) {
+      const [a,b]=witness.normal, values=points.map(([x,y])=>a*BigInt(x)+b*BigInt(y));
+      const max=values.reduce((v,w)=>v>w?v:w), contact=points[values.indexOf(max)];
+      const abs=n=>n<0n?-n:n, scale=abs(a)>abs(b)?abs(a):abs(b);
+      const tx=Number(-b*1000000000000n/scale)/1e12, ty=Number(a*1000000000000n/scale)/1e12;
+      c.beginPath(); c.moveTo(px(contact[0]-4*extent*tx),py(contact[1]-4*extent*ty));
+      c.lineTo(px(contact[0]+4*extent*tx),py(contact[1]+4*extent*ty)); c.stroke();
+    } else {
+      const support=points.filter((_,i)=>witness.weights[i]>0n);
+      const outline=hull(support);
+      c.beginPath(); outline.forEach(([x,y],i)=>i?c.lineTo(px(x),py(y)):c.moveTo(px(x),py(y)));
+      c.closePath(); c.stroke(); c.setLineDash([]);
+      support.forEach(([x,y])=>c.strokeRect(px(x)-7,py(y)-7,14,14));
+    }
+    c.restore();
+  }
+  points.forEach(([x,y],i)=>{c.beginPath();c.arc(px(x),py(y),5,0,Math.PI*2);c.fillStyle="#165749";c.fill();c.fillText("P"+i,px(x)+8,py(y)-8);});
+  c.strokeStyle="#933913";c.lineWidth=3;c.beginPath();c.arc(px(xy[0]),py(xy[1]),8,0,Math.PI*2);c.stroke();
+}
+function report(fn) {
+  witness=null;
+  try { byId("status").textContent=fn(); }
+  catch (e) { byId("status").textContent=e.message; }
+  if(points && current) draw();
+}
+function load(){
+  const inputs=modelText();
+  const next=buildOrbit(...inputs.map(parseModelPart));
+  appliedModel=inputs;
+  points=next; byId("points").textContent=points.map((p,i)=>"P"+i+" ("+p.join(", ")+")").join(" · ");
+  byId("weights").value=points.map(()=>1).join(","); setTarget(current||[1n,1n,2n]);return "Model loaded with "+points.length+" distinct transformed states.";
+}
+function weights(){return integers("weights",points.length);}
+byId("load").onclick=()=>report(load);
+byId("setTarget").onclick=()=>report(()=>{readTarget();return "Target updated.";});
+byId("plot").onclick=e=>report(()=>{
+  ensureModel();
+  const box=e.currentTarget.getBoundingClientRect();
+  const x=(2*(e.clientX-box.left)/box.width-1)*extent, y=(1-2*(e.clientY-box.top)/box.height)*extent;
+  if(![x,y].every(v=>Number.isSafeInteger(Math.round(2*v)))) throw Error("Use the exact target fields at this scale.");
+  setTarget([BigInt(Math.round(2*x)),BigInt(Math.round(2*y)),2n]);return "Target updated.";
+});
+function checkMix(w) {
+  if (!samePoint(mixture(points,w),current)) return "These weights give a different mean.";
+  witness={weights:w}; return "Valid mixture. The marked orbit points with these weights have the target as their mean.";
+}
+function checkDirection(n) {
+  if (!separates(points,current,n)) return "This direction fails the strict separation test.";
+  const [a,b]=n;
+  const max=points.map(([x,y])=>a*BigInt(x)+b*BigInt(y)).reduce((v,w)=>v>w?v:w);
+  witness={normal:n};
+  return "Valid separator. Target projection "+fraction(a*current[0]+b*current[1],current[2])+
+         " exceeds the orbit maximum "+max+". The dashed line is the supporting line.";
+}
+byId("testMix").onclick=()=>report(()=>{readTarget();return checkMix(weights());});
+byId("useMix").onclick=()=>report(()=>{ensureModel();const w=weights();setTarget(mixture(points,w));return checkMix(w);});
+byId("testNormal").onclick=()=>report(()=>{readTarget();return checkDirection(integers("normal",2));});
+byId("solve").onclick=()=>report(()=>{
+  readTarget(); const proof=certificate(points,current);
+  if(proof.normal){byId("normal").value=proof.normal.join(",");return checkDirection(proof.normal);}
+  byId("weights").value=proof.weights.join(",");return checkMix(proof.weights);
+});
+for (const id of ["group","seed","target","weights","normal"])
+  byId(id).oninput=()=>{
+    witness=null; if (points && current) draw();
+    byId("status").textContent=id==="group"||id==="seed"?"Apply the edited model to use it.":"";
+  };
+report(load);
+</script>
+</html>

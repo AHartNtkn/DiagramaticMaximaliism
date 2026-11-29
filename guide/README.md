@@ -1,15 +1,15 @@
-# Diagrammatic Maximalism: PDF Guide
+# Diagrammatic Maximalism
 
-This folder contains the compiled textbook-style PDF guide organizing the repository's mathematical results into a single self-contained exposition, along with its Typst sources and vector figure generator.
+[Read the PDF guide](Diagrammatic_Maximalism_Guide.pdf) for the mathematical constructions, worked examples, and limits of diagram synthesis. Chapter 2 treats visual evidence and incidental structure. Chapter 3 derives feasible mixture diagrams and complementary views of permutations. Chapter 10 maps design questions to the constructions they require.
 
-- **Compiled PDF:** [`Diagrammatic_Maximalism_Guide.pdf`](Diagrammatic_Maximalism_Guide.pdf)
-- **Typst sources:** [`src/`](src/)
-- **Vector figures:** [`figures/`](figures/)
+Try the [interactive mixing example](../docs/domain-problems/mixing/README.md) to construct a state or give a certificate of unreachability. The [finite analysis tools](../tools/README.md) derive state measurements, bound Boolean pin conflicts and compare wire models. For the precise statements of the open mathematical problems, see the [research index](../docs/research/README.md).
 
-## Rebuilding the PDF
+## Build the guide
 
-Requires Python 3 and the `typst` Python package (`pip install typst`):
+Install the Python package `typst` and the Inter font family. Run the following command from the repository root to generate the figures and compile the PDF.
 
 ```bash
 python3 guide/build.py
 ```
+
+[Typst sources](src/) · [Figure generator](figures/generate_figures.py)

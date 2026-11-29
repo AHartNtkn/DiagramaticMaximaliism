@@ -19,7 +19,7 @@ This reference table summarizes every major construction, classification, comput
     ([Endpoint-to-history synthesis], pill-yes(label: "Decidable"), [Equivariant history via stabilizer-fixed edges; literal edge-by-edge extension iff reachable graph is a rooted out-tree.], [Ch. 1]),
     ([Sum-of-products area dissection proofs], pill-yes(label: "Constructive"), [Slice rectangles along cumulative summands and match unordered variable pairs; symmetry axes derive AM–GM vs. RMS loci.], [Ch. 2]),
     ([Visual cue quality (fixed budget vs. relative)], pill-no(label: "Mixed / Undec."), [Fixed incidental-mark budget (with layout choice) is decidable; global relative comparison of two renderers is undecidable (PFA).], [Ch. 2]),
-    ([Single affine-symmetric convex swap display], pill-yes(label: "Classified"), [Exists iff swap graph $H$ is a path (the $(n-1)$-D permutohedron); flat crossing-free arcs work iff $H$ is a path of length $<= 4$.], [Ch. 3]),
+    ([Single affine-symmetric convex swap display], pill-yes(label: "Classified"), [Exists iff swap graph $H$ is a path (the $(n-1)$-D permutohedron); flat crossing-free arcs work iff $H$ is a path on at most four vertices.], [Ch. 3]),
     ([Jointly faithful partial convex swap panes], pill-yes(label: "Classified"), [Exists iff admissible ordered partitions cover all edges & separate all positions (trees = paths & stars); max pane dim $= n - 1$.], [Ch. 3]),
     ([Token-order display from a raw move graph], pill-yes(label: "Decidable"), [Exact isometric swap display iff partial cube (Eppstein distance cuts); uniform finite-state comparator across sizes is $Sigma^0_1$-complete.], [Ch. 3]),
     ([Single finite model symmetries & views], pill-yes(label: "Decidable"), [Orbits = definable queries; fixed points = equivariant design; $"Aut"(V) <= "Aut"(W)$ = dominance; Hall/orbit matchings = alignment.], [Ch. 4]),
@@ -71,6 +71,6 @@ This reference table summarizes every major construction, classification, comput
     ([Continuous dragging, branch memory & modes], pill-no(label: "Mixed / +1 Opt."), [Offline lift decidable (universal iff open); surface branch-cover ILP vs. torus undecidability; online lift = covering maps on finite fibres (undecidable on cones); stateless modes constructive within $+1$.], [Ch. 8]),
     ([Planar crossovers vs. pin-conflict budgets], pill-yes(label: "Mixed / Dec."), [Planar crossover recognition is undecidable, yet sharp planar pin-conflict budget = (least near-unanimity arity) $minus 1$ is completely decidable.], [Ch. 9]),
     ([Planar mass--spring synthesis & closure], pill-semi(label: "Mixed / Sep."), [Static circular-minor test exact; $2s+3$ dynamic samples verify; hidden rates cancel; approximation strictly separates from exact attainment.], [Ch. 9]),
-    ([Five open frontier problems], pill-open(label: "Open"), [(1) Binary-table incidence language (natural duality), (2) Rado-graph shared FO basis, (3) Unbounded clique-width rejection, (4) Synchronous bridge kits, (5) Arbitrary-domain planar $k$-consistency.], [Ch. 10]),
+    ([Six open problems], pill-open(label: "Open"), [(1) Comparison panels across resolutions, (2) binary-table incidence languages, (3) shared first-order readings, (4) planar local consistency, (5) finite word-pair proof kits, (6) unbounded graph assembly budgets.], [Ch. 10]),
   ),
 )

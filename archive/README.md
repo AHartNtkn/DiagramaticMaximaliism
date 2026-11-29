@@ -1,0 +1,25 @@
+# Research archive
+
+| Find | Location |
+| --- | --- |
+| The outside reviews, the response to each criticism, and the research priorities they affect | [Feedback and frontier decisions](decisions/feedback-and-frontier.md) |
+| The proposed test domains as submitted | [Test-domain submission](decisions/test-domains-submission.md) |
+| A response, proof, program, or dataset supplied by a researcher | [Incorporated submissions](docs/research/responses/incorporated/README.md) |
+| A request as issued and its disposition | [Request history](docs/research/archive/README.md) · [Issued copies of active requests](docs/research/open/) |
+| A mathematical proof review by question number | [Reviewed results](docs/research/addressed/README.md) |
+| Why a proposal was deferred and what could reopen it | [Deferral decisions](docs/research/coverage.md#deferral-decisions) · [Individual proposals](docs/research/deferred/) |
+| Project origins, planning and earlier terminology | [Initial documents](docs/InitialDump/) · [Goal audits](docs/research/coverage.md) · [Work log](docs/research/plan.md) · [Management charter](management-charter.md) |
+
+## Following citations in a submission
+
+Researchers often cited nearby files while their own report was in the pending folder. To follow those relative links, open the report at its intake commit. The same filename can refer to several distinct reports.
+
+| Subject | Reports in their original locations |
+| --- | --- |
+| Q18 | [Initial analysis](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/ccef628/docs/research/responses/pending/Q18-analysis.md) · [Second request](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/809b60c/docs/research/responses/pending/Q18-analysis-02.md) |
+| Q25 | [Multirate supplement](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/1758e01/docs/research/responses/pending/Q25-analysis.md) · [Two-mass disk supplement](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/eeef792/docs/research/responses/pending/Q25-analysis.md) · [Terminal-support supplement](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/d58e983/docs/research/responses/pending/Q25-analysis.md) |
+| Q51 | [Multiplication and quotient tests](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/f314567/docs/research/responses/pending/Q51-analysis.md) · [Finite interpolation targets](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/a79d0d9/docs/research/responses/pending/Q51-analysis.md) |
+
+For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
+
+[Use the toolkit](../README.md) · [Send a response to a current request](../docs/research/responses/pending/)

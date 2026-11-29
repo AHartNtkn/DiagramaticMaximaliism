@@ -1,3 +1,5 @@
-# Pending responses
+# Submit a research response
 
-Add incoming replies and their supporting files here. Include the exact request ID and preserve the original text. A filename such as `Q02-request-04-response-01.md` identifies both the request and reply. Files stay here until their findings and disposition are recorded in the research tracker.
+Add the response and any proof, verifier, or data it cites to this directory. Include the exact request ID from the [open list](../../README.md#current-frontier) and preserve the supplied filenames when possible. For example, `Q53-request-01-response-01.md` identifies the question, dispatch, and reply. Use public links for sources a researcher needs to consult.
+
+[Incorporated submissions](../../../../archive/docs/research/responses/incorporated/README.md)

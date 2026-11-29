@@ -3,7 +3,7 @@
 #part-page(
   "V",
   "Constraint Puzzles, Physical Networks, and the Open Frontier",
-  "Planar wiring, finite constraint tables, and scalar mass–spring networks reveal unexpected bridges between topology, universal algebra, and real analysis. We close with five central open problems and a practical field guide for domain designers.",
+  "Planar wiring, finite constraint tables, and scalar mass–spring networks reveal unexpected bridges between topology, universal algebra, and real analysis. The field guide relates six open problems to the choices a domain designer must make.",
   (
     ("Chapter 9", "Planar Constraints, Conflict Explanations, and Physical Networks"),
     ("Chapter 10", "The Open Frontier and the Designer's Field Guide"),

@@ -19,6 +19,14 @@
   You have $n$ named positions connected by a simple graph $H$ of allowed token swaps. A state assigns $n$ distinct labels to those positions; each legal gesture swaps the labels at the two ends of an edge of $H$. You want a single convex polytope whose vertices are the $n!$ states, whose edges are _precisely_ the legal swaps, and on which renaming the labels acts by an affine transformation. When $H$ is the 4-position path `1–2–3–4`, the truncated octahedron works like magic. Now rearrange those exact same three edges into a 4-position _star_ (one center connected to three leaves). Suddenly _no_ single convex polytope works---and not even a crossing-free drawing of bent arcs on a flat screen works. Why? And what rescues the star?
 ]
 
+== Draw What a Mixture Can Attain
+
+Suppose a state is a planar vector $x$, a finite group $G$ gives its allowed linear transformations, and a randomized choice of outputs is observed through its mean. The possible observations form the convex hull of the points $g x$. Every allowed random choice gives a convex combination. Conversely any convex combination supplies probabilities of transformations attaining that mean. Repeating the operations stays inside this hull because the group permutes the orbit points and the hull is convex.
+
+For an attainable target, show the orbit points and mixing weights. Three points suffice in the plane. For an unreachable target, show a direction in which the target projects strictly beyond every orbit point. The same inequality holds for all mixtures. This works for polygons, segments and singletons.
+
+Try the four quarter-turns of $(3,1)$. Two different opposite pairs with equal weights both reach the origin. Recovering the learner's choice from the endpoint alone is impossible. The target $(4,0)$ is unreachable because the largest first coordinate among the orbit points is three. The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/main/docs/domain-problems/mixing")[mixing interface] checks both kinds of witness with exact arithmetic. Changing the transformations changes the figure produced by the same construction.
+
 == Paths Alone Admit a Single Convex Swap Polytope
 
 Let us inspect the 4-position path $P_4$ vs. the 4-position star $K_(1,3)$ side by side before stating the general theorem. On $P_4$, swapping positions `1–2` and swapping positions `3–4` touch disjoint positions, so doing them in either order reaches the same permutation, weaving neat *4-cycles* into the 24-vertex, 36-edge state graph (the skeleton of the 3-dimensional truncated octahedron).

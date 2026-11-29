@@ -94,6 +94,12 @@ What if you try to compare two diagram renderers _across an infinite domain_ (sa
   - *Exact global relative comparison* ("View 1 never uses more incidental marks than View 2 on any object"): *Undecidable*, even when every object has a unique layout and both views share the same faithful core.
 ]
 
+=== Select an Adequate Display with Minimum Burden
+
+In a synchronized regular display, each position supplies an inspectable symbol. An occurrence is charged if it is conspicuous and belongs to no inclusion-minimal short certificate of any required answer. Agreement is tested against all legal cases with the same length and query. A constant crossing can then be charged even if the two wires themselves are indispensable. Either of two independently sufficient copies of a reading can earn credit.
+
+If every object admits an adequate display, we can decide whether a single synchronous regular policy attains minimum burden on every object. On success we can recognize every tied optimum and select one. Compute a charge bit for each site, then let a min-plus automaton choose a legal adequate display and add those bits. The existence of a policy is equivalent to the minimum-value function admitting an unambiguous weighted automaton. Subtract its unique run weight from each original labelled display run. Accepting paths have nonnegative cost, and the zero-cost paths give precisely the optimal displays. Shortest-path potentials make those paths recognizable by a finite automaton. The decision uses #link("https://doi.org/10.4230/LIPIcs.ICALP.2026.159")[Almagor, Arbel and Sheinvald's unambiguisability theorem]. The policy chooses among displays for a specified reading task and salience convention.
+
 #takeaway-box(title: "Separating Mathematics, Reader Model, and Empirical Evidence")[
   Three grounds for judging diagram quality must never be blurred: (1) _what follows from the mathematics_ (optional vs. forced geometric coincidences, checked by perturbation or real quantifier elimination), (2) _what follows from a stated reader model_ (exact inspection trees, fixed cue budgets), and (3) _what requires empirical testing on human viewers_ (attention weights and visual distraction in practice). Never blame a notation for a cost that a better layout removes.
 ]

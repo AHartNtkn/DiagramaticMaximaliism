@@ -863,7 +863,7 @@ def fig14_decidability_landscape() -> None:
             "Minimum Euclidean metric axes",
             "Finite-model menus &amp; concepts",
         ]),
-        ("POSITIVE SEARCH ONLY", COBALT, COBALT_SOFT, [
+        ("POSITIVE SEARCH", COBALT, COBALT_SOFT, [
             "4D cell reuse badness (r.e.-c)",
             "Primitive-change linear-reg.",
             "Unbounded planar mass–springs",
@@ -876,9 +876,9 @@ def fig14_decidability_landscape() -> None:
             "Finite observation briefs (Σ⁰₁-c)",
             "Bounded graph assembly grammar",
             "All-polynomial state coordinates",
-            "Every feasible input yields a",
-            "verified diagram, but no total",
-            "refutation algorithm exists.",
+            "On feasible inputs the search",
+            "terminates. Failure recognition",
+            "is a separate decision.",
         ]),
         ("NO POS. SEARCH / OBSTRUCTED", SIENNA, SIENNA_SOFT, [
             "Classical Hughes cut collapse",
@@ -897,22 +897,22 @@ def fig14_decidability_landscape() -> None:
             "General online continuous drag",
             "Relative visual-cue dominance",
         ]),
-        ("FIVE OPEN PROBLEMS", AMBER, AMBER_SOFT, [
-            "1. Complete incidence language",
+        ("SIX OPEN PROBLEMS", AMBER, AMBER_SOFT, [
+            "1. Bounded panel width",
+            "   across spatial resolutions",
+            "",
+            "2. Complete incidence language",
             "   from one binary operation table",
-            "   (finite-type natural duality)",
+            "3. Shared first-order readings",
+            "   on a common graph",
             "",
-            "2. Finite shared FO vocabulary",
-            "   on a graph + correlated unary",
+            "4. Planar local consistency",
+            "   on arbitrary finite domains",
+            "5. Finite word-pair proof kits",
+            "   under independent cuts",
             "",
-            "3. Negative recognition for",
-            "   unbounded graph clique-width",
-            "",
-            "4. Finite bridge-axiom kits for",
-            "   synchronous word submonoids",
-            "",
-            "5. Planar k-consistency on",
-            "   arbitrary finite domains",
+            "6. Recognize unbounded",
+            "   graph assembly budgets",
         ]),
     ]
     cw = 170
@@ -928,8 +928,8 @@ def fig14_decidability_landscape() -> None:
             if not line:
                 continue
             ly = y + 39 + i * 14.3
-            is_bold = line.startswith(("1.", "2.", "3.", "4.", "5."))
-            is_italic = line.startswith(("Every feasible", "verified diagram", "refutation"))
+            is_bold = line.startswith(("1.", "2.", "3.", "4.", "5.", "6."))
+            is_italic = line.startswith(("On feasible", "terminates. Failure", "is a separate"))
             fw = "700" if is_bold else "500"
             fs = "italic" if is_italic else "normal"
             fill_c = col if is_bold else (MUTED if is_italic else INK)
