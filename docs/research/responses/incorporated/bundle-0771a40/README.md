@@ -14,3 +14,5 @@ gzip -dc uniform_decision_results.json.gz > uniform_decision_results.json
 python3 -IB uniform_decision.py --verify uniform_decision_results.json
 python3 -IB uniform_decision.py --self-test
 ```
+
+The later [full Q06 round-03 manuscript](Q06-request-03.md), including the checking kernel in Appendix A, is archived alongside the original response. [Submission at intake](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/98a5c85/docs/research/responses/pending/Q06-request-03.md) · [Reviewed decision](../../../addressed/Q06.md#request-03--finite-port-graph-presentation-at-arbitrary-product-depth)

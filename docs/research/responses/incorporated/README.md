@@ -117,7 +117,7 @@ The report identifies the finite systems in which coherent choices of states in 
 
 ## Bundle 0771a40
 
-[Q02 uniform decision, executable and compressed certificate, and Q06 port-graph construction](bundle-0771a40/README.md)
+[Q02 uniform decision, executable and compressed certificate, and Q06 port-graph construction](bundle-0771a40/README.md) · [Q06 round-03 full proof with Appendix A](bundle-0771a40/Q06-request-03.md)
 
 ## Bundle 75f854c
 

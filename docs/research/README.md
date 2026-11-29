@@ -33,6 +33,8 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 ## Recent decisions
 
+- The source audit confirmed the cited theorem statements for [Q31](addressed/Q31.md), [Q44](addressed/Q44.md), [Q46](addressed/Q46.md), [Q50](addressed/Q50.md) and [Q52](addressed/Q52.md). The [Q06 round-03 review](addressed/Q06.md#request-03--finite-port-graph-presentation-at-arbitrary-product-depth) now includes the full proof and Appendix A.
+
 - [Q52 · Decide whether one finite policy can select a least-burden display on every object and construct it on success](addressed/Q52.md) · [Q51 supplement and reviewed submissions](responses/incorporated/bundle-f314567/README.md).
 
 - [Why quality changes the priorities](coverage.md#what-diagram-quality-changes-in-the-dispatch-order) · [Q51 partial result on proper quotients](responses/incorporated/README.md#q51-round-02).
