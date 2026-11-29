@@ -1,0 +1,836 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finite maps: generated source and quotient edit views</title><style>
+:root { color-scheme: light; --ink:#17324d; --muted:#52687d; --blue:#2868b2; --teal:#087e72; --amber:#ba6500; }
+* { box-sizing:border-box; }
+body { margin:0; background:#edf2f7; color:var(--ink); font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif; }
+main { max-width:1320px; margin:auto; padding:32px 28px 64px; }
+h1 { font-size:30px; line-height:1.25; margin:0 0 12px; overflow-wrap:anywhere; }
+h2 { font-size:21px; margin:0 0 12px; }
+h3 { font-size:16px; margin:0 0 8px; }
+p { margin:8px 0; }
+.eyebrow { color:var(--teal); font:700 11px/1.4 system-ui,sans-serif; letter-spacing:.15em; margin-bottom:9px; }
+.intro { max-width:1000px; color:var(--muted); margin-bottom:22px; }
+.card { background:white; border:1px solid #d6e0ea; border-radius:14px; padding:22px; margin:20px 0; box-shadow:0 3px 14px #15304b05; }
+.scroll { overflow:auto; max-width:100%; }
+.plot-svg { display:block; }
+.controls { display:flex; flex-wrap:wrap; align-items:end; gap:12px; padding:14px; background:#f4f8fc; border:1px solid #d8e3ed; border-radius:9px; }
+label { display:grid; gap:4px; font-size:12px; font-weight:650; }
+select,button { font:inherit; border:1px solid #a9bccc; border-radius:6px; background:white; color:var(--ink); padding:8px 12px; }
+button { cursor:pointer; }
+button:hover { border-color:var(--teal); background:#ecf8f5; }
+button:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid #74a9e4; outline-offset:3px; }
+button:disabled { cursor:not-allowed; opacity:.5; background:#f0f2f4; }
+.primary { background:var(--teal); color:white; border-color:var(--teal); font-weight:600; }
+.primary:hover { background:#066c62; color:white; }
+.status { padding:12px 4px 6px; min-height:48px; overflow-wrap:anywhere; }
+.status strong { color:var(--teal); }
+.view-grid { display:grid; grid-template-columns:repeat(2,minmax(470px,1fr)); gap:16px; align-items:start; }
+.pane { border:1px solid #d4dfe9; border-radius:10px; background:white; padding:12px; }
+.pane svg { display:block; width:100%; height:auto; }
+.node[role=button] { cursor:pointer; }
+.node[role=button]:hover .node-box,.node[role=button]:focus .node-box { stroke:#2868b2; stroke-width:3; }
+.node.selected .node-box { stroke:#2868b2; stroke-width:3.5; fill:#eaf3ff; }
+.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.witness .node-box { stroke:#7b4bb2; stroke-width:4; }
+.operation-path { fill:none; stroke:#8fa7bd; stroke-width:1.8; opacity:.42; pointer-events:none; }
+.operation-path.active { stroke:#087e72; stroke-width:3.5; opacity:1; }
+.outcome-path { fill:none; stroke:#ba6500; stroke-width:3; cursor:pointer; opacity:.9; pointer-events:stroke; }
+.outcome-path:hover,.outcome-path:focus { stroke:#7b4bb2; stroke-width:5; outline:none; }
+.outcome-hit { fill:none; stroke:transparent; stroke-width:18; cursor:pointer; pointer-events:stroke; }
+.edge-number { fill:white; stroke:#ba6500; stroke-width:1.5; pointer-events:none; }
+.edge-number-text { font:700 11px system-ui,sans-serif; fill:#985300; text-anchor:middle; pointer-events:none; }
+.outcome-buttons { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0; }
+.outcome-buttons button { border-color:#d4a86c; background:#fff8ef; text-align:left; }
+.outcome-buttons button.active { border-color:#7b4bb2; background:#f5edff; }
+.legend { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--muted); margin:10px 0; }
+.key { display:inline-block; width:12px; height:12px; border:3px solid; border-radius:3px; vertical-align:-2px; margin-right:5px; }
+.key.blue { border-color:#2868b2; }.key.green { border-color:#087e72; border-style:dashed; }.key.orange { border-color:#ba6500; }.key.purple { border-color:#7b4bb2; }
+.pulse .node-box { animation:pulse 1s ease-out 2; }
+@keyframes pulse { 0%,100% { filter:none; } 45% { filter:drop-shadow(0 0 6px #0c9b88); } }
+@media(prefers-reduced-motion:reduce) { .pulse .node-box { animation:none; } }
+details { margin:12px 0 0; border-top:1px solid #e4ebf1; padding-top:10px; }
+summary { cursor:pointer; font-weight:600; }
+ul { padding-left:24px; } li { margin:5px 0; overflow-wrap:anywhere; }
+.equation { font:14px/1.7 ui-monospace,'DejaVu Sans Mono',monospace; white-space:pre-wrap; overflow-wrap:anywhere; padding:10px 12px; background:#f5f8fb; border-radius:6px; }
+.empty { color:var(--muted); font-style:italic; }
+noscript { display:block; background:#fff4dd; padding:12px; border-radius:7px; }
+@media(max-width:700px) { main { padding:20px 12px 40px; } .card { padding:14px; } h1 { font-size:25px; } }
+</style></head><body><main><div class="eyebrow">Q54 · GENERATED CONSTRUCTION</div><h1>Finite maps: generated source and quotient edit views</h1><p class="intro">Exact labels identify the mathematical values. Rank charts preserve order and equality; equal visual gaps do not assert equal numerical differences. Hover over a mark or inspect its full member list below.</p><section class="card" id="interactive-view"><h2>Inspect an object and preview an edit</h2><p>Choose a source node to inspect its exact step. Choose a related node to draw every possible outcome. Select an outcome arrow or button to reveal a source witness.</p><div class="controls"><label>Named operation<select id="operation-select" aria-label="Named operation"></select></label><button class="primary" id="apply-edit" type="button">Apply edit</button><button id="reset-view" type="button">Reset selection</button></div><div class="status" id="step-status" role="status" aria-live="polite"></div><div class="legend"><span><i class="key blue"></i>Selected source and its image</span><span><i class="key green"></i>Exact edit preview</span><span><i class="key orange"></i>Related-view possibilities</span><span><i class="key purple"></i>Revealed witness</span></div><div class="scroll"><div class="view-grid"><section class="pane"><svg xmlns="http://www.w3.org/2000/svg" width="560" height="1078" viewBox="0 0 560 1078" role="img" data-view-id="source" aria-label="Source: each distinct state"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="16" y="31" class="section-title"><tspan x="16" dy="0">Source: each distinct state</tspan></text><rect class="group-box" x="14" y="58" width="532" height="170" rx="12"/><text x="30" y="84" class="body"><tspan x="30" dy="0">π = 0</tspan></text><rect class="group-box" x="14" y="250" width="532" height="296" rx="12"/><text x="30" y="276" class="body"><tspan x="30" dy="0">π = 1</tspan></text><rect class="group-box" x="14" y="568" width="532" height="296" rx="12"/><text x="30" y="594" class="body"><tspan x="30" dy="0">π = 2</tspan></text><rect class="group-box" x="14" y="886" width="532" height="170" rx="12"/><text x="30" y="912" class="body"><tspan x="30" dy="0">π = 3</tspan></text><defs><marker id="arrow-83ccea5787cddf83" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#91a3b7"/></marker><marker id="arrow-83ccea5787cddf83-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e72"/></marker><marker id="arrow-83ccea5787cddf83-outcome" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ba6500"/></marker></defs><g class="dynamic-edges"></g><g class="node" id="node-a1992f353594d812" data-node-id="s0" data-x="30" data-y="126" data-width="220" data-height="72" aria-label="{}" ><title>{}: π({}) = 0</title><rect class="node-box" x="30" y="126" width="220" height="72" rx="9"/><text x="42" y="152" class="node-label"><tspan x="42" dy="0">{}</tspan></text><text x="42" y="175" class="node-meta"><tspan x="42" dy="0">π({}) = 0</tspan></text></g><g class="node" id="node-f24bf5c7c899a85c" data-node-id="s1" data-x="30" data-y="318" data-width="220" data-height="72" aria-label="{1}" ><title>{1}: π({1}) = 1</title><rect class="node-box" x="30" y="318" width="220" height="72" rx="9"/><text x="42" y="344" class="node-label"><tspan x="42" dy="0">{1}</tspan></text><text x="42" y="367" class="node-meta"><tspan x="42" dy="0">π({1}) = 1</tspan></text></g><g class="node" id="node-de41074f3356bfaa" data-node-id="s2" data-x="278" data-y="318" data-width="220" data-height="72" aria-label="{2}" ><title>{2}: π({2}) = 1</title><rect class="node-box" x="278" y="318" width="220" height="72" rx="9"/><text x="290" y="344" class="node-label"><tspan x="290" dy="0">{2}</tspan></text><text x="290" y="367" class="node-meta"><tspan x="290" dy="0">π({2}) = 1</tspan></text></g><g class="node" id="node-b9eb4bb13e0c6ddf" data-node-id="s4" data-x="30" data-y="444" data-width="220" data-height="72" aria-label="{3}" ><title>{3}: π({3}) = 1</title><rect class="node-box" x="30" y="444" width="220" height="72" rx="9"/><text x="42" y="470" class="node-label"><tspan x="42" dy="0">{3}</tspan></text><text x="42" y="493" class="node-meta"><tspan x="42" dy="0">π({3}) = 1</tspan></text></g><g class="node" id="node-8b164bbdf30ffd47" data-node-id="s3" data-x="30" data-y="636" data-width="220" data-height="72" aria-label="{1,2}" ><title>{1,2}: π({1,2}) = 2</title><rect class="node-box" x="30" y="636" width="220" height="72" rx="9"/><text x="42" y="662" class="node-label"><tspan x="42" dy="0">{1,2}</tspan></text><text x="42" y="685" class="node-meta"><tspan x="42" dy="0">π({1,2}) = 2</tspan></text></g><g class="node" id="node-2a16213d8c7a5b9d" data-node-id="s5" data-x="278" data-y="636" data-width="220" data-height="72" aria-label="{1,3}" ><title>{1,3}: π({1,3}) = 2</title><rect class="node-box" x="278" y="636" width="220" height="72" rx="9"/><text x="290" y="662" class="node-label"><tspan x="290" dy="0">{1,3}</tspan></text><text x="290" y="685" class="node-meta"><tspan x="290" dy="0">π({1,3}) = 2</tspan></text></g><g class="node" id="node-b38a436bf9b704c5" data-node-id="s6" data-x="30" data-y="762" data-width="220" data-height="72" aria-label="{2,3}" ><title>{2,3}: π({2,3}) = 2</title><rect class="node-box" x="30" y="762" width="220" height="72" rx="9"/><text x="42" y="788" class="node-label"><tspan x="42" dy="0">{2,3}</tspan></text><text x="42" y="811" class="node-meta"><tspan x="42" dy="0">π({2,3}) = 2</tspan></text></g><g class="node" id="node-51fa6aefe354ba4f" data-node-id="s7" data-x="30" data-y="954" data-width="220" data-height="72" aria-label="{1,2,3}" ><title>{1,2,3}: π({1,2,3}) = 3</title><rect class="node-box" x="30" y="954" width="220" height="72" rx="9"/><text x="42" y="980" class="node-label"><tspan x="42" dy="0">{1,2,3}</tspan></text><text x="42" y="1003" class="node-meta"><tspan x="42" dy="0">π({1,2,3}) = 3</tspan></text></g><g class="dynamic-overlays"></g></svg></section><section class="pane"><svg xmlns="http://www.w3.org/2000/svg" width="560" height="512" viewBox="0 0 560 512" role="img" data-view-id="target" aria-label="Related view: exact alternatives"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="16" y="31" class="section-title"><tspan x="16" dy="0">Related view: exact alternatives</tspan></text><rect class="group-box" x="14" y="58" width="532" height="432" rx="12"/><text x="30" y="84" class="body"><tspan x="30" dy="0">Projected states and the separate disabled outcome</tspan></text><defs><marker id="arrow-74f9dc6bd1d52968" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#91a3b7"/></marker><marker id="arrow-74f9dc6bd1d52968-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#087e72"/></marker><marker id="arrow-74f9dc6bd1d52968-outcome" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ba6500"/></marker></defs><g class="dynamic-edges"></g><g class="node" id="node-79c3f101d521a8a3" data-node-id="t0" data-x="30" data-y="126" data-width="220" data-height="72" aria-label="0" ><title>0: projection fiber</title><rect class="node-box" x="30" y="126" width="220" height="72" rx="9"/><text x="42" y="152" class="node-label"><tspan x="42" dy="0">0</tspan></text><text x="42" y="175" class="node-meta"><tspan x="42" dy="0">projection fiber</tspan></text></g><g class="node" id="node-bb1d0d55b02af9da" data-node-id="t1" data-x="278" data-y="126" data-width="220" data-height="72" aria-label="1" ><title>1: projection fiber</title><rect class="node-box" x="278" y="126" width="220" height="72" rx="9"/><text x="290" y="152" class="node-label"><tspan x="290" dy="0">1</tspan></text><text x="290" y="175" class="node-meta"><tspan x="290" dy="0">projection fiber</tspan></text></g><g class="node" id="node-0fef4900771b94d8" data-node-id="t2" data-x="30" data-y="252" data-width="220" data-height="72" aria-label="2" ><title>2: projection fiber</title><rect class="node-box" x="30" y="252" width="220" height="72" rx="9"/><text x="42" y="278" class="node-label"><tspan x="42" dy="0">2</tspan></text><text x="42" y="301" class="node-meta"><tspan x="42" dy="0">projection fiber</tspan></text></g><g class="node" id="node-183b1dec2c077a86" data-node-id="t3" data-x="278" data-y="252" data-width="220" data-height="72" aria-label="3" ><title>3: projection fiber</title><rect class="node-box" x="278" y="252" width="220" height="72" rx="9"/><text x="290" y="278" class="node-label"><tspan x="290" dy="0">3</tspan></text><text x="290" y="301" class="node-meta"><tspan x="290" dy="0">projection fiber</tspan></text></g><g class="node disabled-node" id="node-75c97b0271af0b2d" data-node-id="bottom" data-x="30" data-y="378" data-width="220" data-height="82" aria-label="disabled (no edit)" data-outcome-kind="disabled"><title>disabled (no edit): Tagged outcome, never a member of T</title><rect class="node-box" x="30" y="378" width="220" height="82" rx="9"/><text x="42" y="404" class="node-label"><tspan x="42" dy="0">disabled (no edit)</tspan></text><text x="42" y="427" class="node-meta"><tspan x="42" dy="0">Tagged outcome, never a member</tspan><tspan x="42" dy="14">of T</tspan></text><rect x="223" y="389" width="18" height="18" rx="4" class="disabled-glyph"/><path d="M 228 394 L 236 402 M 228 402 L 236 394" class="disabled-cross"/></g><g class="dynamic-overlays"></g></svg></section></div></div><h3>Outcomes for the selected related node</h3><div id="outcome-status" aria-live="polite"></div><div class="outcome-buttons" id="outcome-buttons"></div><noscript>JavaScript is required for selection and edit controls. The exact scene labels and geometric plots below remain available.</noscript></section><section class="card"><h2>Exact relations</h2><div class="equation">A target pin is a projection class. Distinct source pins remain distinct.</div><div class="equation">An edit path starts at the selected source and ends at its exact successor.</div><div class="equation">At a target, every displayed alternative has a source witness; selecting it reveals that witness.</div><div class="equation">The disabled cross is a tagged outcome, not a target state and not an unchanged enabled edit.</div></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation0-fiber0-part0" aria-label="insert_1 at 0 / split 1"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">insert_1 at 0 / split 1</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation0-fiber0-part0-m0" data-x="100" data-y="230"><title>operation0-fiber0-part0-m0; coordinates (0, 0); 7 members: s1, s2, s3, s4, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation0-fiber0-</tspan><tspan x="113" dy="15">part0-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s1, s2, s3; +4 more</tspan></text></g><g data-mark-id="operation0-fiber0-part0-m1" data-x="100" data-y="130"><title>operation0-fiber0-part0-m1; coordinates (0, 1); 1 members: s0</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation0-fiber0-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s0</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation0-fiber0-part0-m0</strong> — coordinates (0, 0) — 7 members: s1, s2, s3, s4, s5, s6, s7</li><li><strong>operation0-fiber0-part0-m1</strong> — coordinates (0, 1) — 1 members: s0</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation0-fiber1-part0" aria-label="insert_1 at 1 / split 2"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">insert_1 at 1 / split 2</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="0" data-tick-value="1"><line x1="254" y1="112" x2="254" y2="248" class="grid-line"/><text x="254" y="273" class="tick" text-anchor="middle"><tspan x="254" dy="0">1</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation0-fiber1-part0-m0" data-x="100" data-y="230"><title>operation0-fiber1-part0-m0; coordinates (0, 0); 5 members: s0, s3, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation0-fiber1-</tspan><tspan x="113" dy="15">part0-m0 · n=5</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s3, s5; +2 more</tspan></text></g><g data-mark-id="operation0-fiber1-part0-m1" data-x="100" data-y="130"><title>operation0-fiber1-part0-m1; coordinates (0, 1); 2 members: s2, s4</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation0-fiber1-</tspan><tspan x="113" dy="15">part0-m1 · n=2</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s2, s4</tspan></text></g><g data-mark-id="operation0-fiber1-part0-m2" data-x="254" data-y="230"><title>operation0-fiber1-part0-m2; coordinates (1, 0); 1 members: s1</title><circle cx="254" cy="230" r="8" class="mark-circle"/><text x="267" y="217" class="small"><tspan x="267" dy="0">operation0-fiber1-</tspan><tspan x="267" dy="15">part0-m2 · n=1</tspan></text><text x="267" y="241" class="small"><tspan x="267" dy="0">s1</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation0-fiber1-part0-m0</strong> — coordinates (0, 0) — 5 members: s0, s3, s5, s6, s7</li><li><strong>operation0-fiber1-part0-m1</strong> — coordinates (0, 1) — 2 members: s2, s4</li><li><strong>operation0-fiber1-part0-m2</strong> — coordinates (1, 0) — 1 members: s1</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation0-fiber1-part1" aria-label="insert_1 at 1 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">insert_1 at 1 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation0-fiber1-part1-m0" data-x="100" data-y="230"><title>operation0-fiber1-part1-m0; coordinates (0, 0); 7 members: s0, s2, s3, s4, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation0-fiber1-</tspan><tspan x="113" dy="15">part1-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s2, s3; +4 more</tspan></text></g><g data-mark-id="operation0-fiber1-part1-m1" data-x="100" data-y="130"><title>operation0-fiber1-part1-m1; coordinates (0, 1); 1 members: s1</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation0-fiber1-</tspan><tspan x="113" dy="15">part1-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s1</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation0-fiber1-part1-m0</strong> — coordinates (0, 0) — 7 members: s0, s2, s3, s4, s5, s6, s7</li><li><strong>operation0-fiber1-part1-m1</strong> — coordinates (0, 1) — 1 members: s1</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation0-fiber2-part0" aria-label="insert_1 at 2 / split 3"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">insert_1 at 2 / split 3</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="0" data-tick-value="1"><line x1="254" y1="112" x2="254" y2="248" class="grid-line"/><text x="254" y="273" class="tick" text-anchor="middle"><tspan x="254" dy="0">1</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation0-fiber2-part0-m0" data-x="100" data-y="230"><title>operation0-fiber2-part0-m0; coordinates (0, 0); 5 members: s0, s1, s2, s4, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation0-fiber2-</tspan><tspan x="113" dy="15">part0-m0 · n=5</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +2 more</tspan></text></g><g data-mark-id="operation0-fiber2-part0-m1" data-x="100" data-y="130"><title>operation0-fiber2-part0-m1; coordinates (0, 1); 1 members: s6</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation0-fiber2-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s6</tspan></text></g><g data-mark-id="operation0-fiber2-part0-m2" data-x="254" data-y="230"><title>operation0-fiber2-part0-m2; coordinates (1, 0); 2 members: s3, s5</title><circle cx="254" cy="230" r="8" class="mark-circle"/><text x="267" y="217" class="small"><tspan x="267" dy="0">operation0-fiber2-</tspan><tspan x="267" dy="15">part0-m2 · n=2</tspan></text><text x="267" y="241" class="small"><tspan x="267" dy="0">s3, s5</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation0-fiber2-part0-m0</strong> — coordinates (0, 0) — 5 members: s0, s1, s2, s4, s7</li><li><strong>operation0-fiber2-part0-m1</strong> — coordinates (0, 1) — 1 members: s6</li><li><strong>operation0-fiber2-part0-m2</strong> — coordinates (1, 0) — 2 members: s3, s5</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation0-fiber2-part1" aria-label="insert_1 at 2 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">insert_1 at 2 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation0-fiber2-part1-m0" data-x="100" data-y="230"><title>operation0-fiber2-part1-m0; coordinates (0, 0); 6 members: s0, s1, s2, s4, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation0-fiber2-</tspan><tspan x="113" dy="15">part1-m0 · n=6</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +3 more</tspan></text></g><g data-mark-id="operation0-fiber2-part1-m1" data-x="100" data-y="130"><title>operation0-fiber2-part1-m1; coordinates (0, 1); 2 members: s3, s5</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation0-fiber2-</tspan><tspan x="113" dy="15">part1-m1 · n=2</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s3, s5</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation0-fiber2-part1-m0</strong> — coordinates (0, 0) — 6 members: s0, s1, s2, s4, s6, s7</li><li><strong>operation0-fiber2-part1-m1</strong> — coordinates (0, 1) — 2 members: s3, s5</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation0-fiber3-part0" aria-label="insert_1 at 3 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">insert_1 at 3 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation0-fiber3-part0-m0" data-x="100" data-y="230"><title>operation0-fiber3-part0-m0; coordinates (0, 0); 7 members: s0, s1, s2, s3, s4, s5, s6</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation0-fiber3-</tspan><tspan x="113" dy="15">part0-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +4 more</tspan></text></g><g data-mark-id="operation0-fiber3-part0-m1" data-x="100" data-y="130"><title>operation0-fiber3-part0-m1; coordinates (0, 1); 1 members: s7</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation0-fiber3-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s7</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation0-fiber3-part0-m0</strong> — coordinates (0, 0) — 7 members: s0, s1, s2, s3, s4, s5, s6</li><li><strong>operation0-fiber3-part0-m1</strong> — coordinates (0, 1) — 1 members: s7</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation1-fiber0-part0" aria-label="remove_1 at 0 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">remove_1 at 0 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation1-fiber0-part0-m0" data-x="100" data-y="230"><title>operation1-fiber0-part0-m0; coordinates (0, 0); 7 members: s1, s2, s3, s4, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation1-fiber0-</tspan><tspan x="113" dy="15">part0-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s1, s2, s3; +4 more</tspan></text></g><g data-mark-id="operation1-fiber0-part0-m1" data-x="100" data-y="130"><title>operation1-fiber0-part0-m1; coordinates (0, 1); 1 members: s0</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation1-fiber0-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s0</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation1-fiber0-part0-m0</strong> — coordinates (0, 0) — 7 members: s1, s2, s3, s4, s5, s6, s7</li><li><strong>operation1-fiber0-part0-m1</strong> — coordinates (0, 1) — 1 members: s0</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation1-fiber1-part0" aria-label="remove_1 at 1 / split 0"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">remove_1 at 1 / split 0</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="0" data-tick-value="1"><line x1="254" y1="112" x2="254" y2="248" class="grid-line"/><text x="254" y="273" class="tick" text-anchor="middle"><tspan x="254" dy="0">1</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation1-fiber1-part0-m0" data-x="100" data-y="230"><title>operation1-fiber1-part0-m0; coordinates (0, 0); 5 members: s0, s3, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation1-fiber1-</tspan><tspan x="113" dy="15">part0-m0 · n=5</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s3, s5; +2 more</tspan></text></g><g data-mark-id="operation1-fiber1-part0-m1" data-x="100" data-y="130"><title>operation1-fiber1-part0-m1; coordinates (0, 1); 1 members: s1</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation1-fiber1-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s1</tspan></text></g><g data-mark-id="operation1-fiber1-part0-m2" data-x="254" data-y="230"><title>operation1-fiber1-part0-m2; coordinates (1, 0); 2 members: s2, s4</title><circle cx="254" cy="230" r="8" class="mark-circle"/><text x="267" y="217" class="small"><tspan x="267" dy="0">operation1-fiber1-</tspan><tspan x="267" dy="15">part0-m2 · n=2</tspan></text><text x="267" y="241" class="small"><tspan x="267" dy="0">s2, s4</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation1-fiber1-part0-m0</strong> — coordinates (0, 0) — 5 members: s0, s3, s5, s6, s7</li><li><strong>operation1-fiber1-part0-m1</strong> — coordinates (0, 1) — 1 members: s1</li><li><strong>operation1-fiber1-part0-m2</strong> — coordinates (1, 0) — 2 members: s2, s4</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation1-fiber1-part1" aria-label="remove_1 at 1 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">remove_1 at 1 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation1-fiber1-part1-m0" data-x="100" data-y="230"><title>operation1-fiber1-part1-m0; coordinates (0, 0); 6 members: s0, s1, s3, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation1-fiber1-</tspan><tspan x="113" dy="15">part1-m0 · n=6</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s3; +3 more</tspan></text></g><g data-mark-id="operation1-fiber1-part1-m1" data-x="100" data-y="130"><title>operation1-fiber1-part1-m1; coordinates (0, 1); 2 members: s2, s4</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation1-fiber1-</tspan><tspan x="113" dy="15">part1-m1 · n=2</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s2, s4</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation1-fiber1-part1-m0</strong> — coordinates (0, 0) — 6 members: s0, s1, s3, s5, s6, s7</li><li><strong>operation1-fiber1-part1-m1</strong> — coordinates (0, 1) — 2 members: s2, s4</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation1-fiber2-part0" aria-label="remove_1 at 2 / split 1"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">remove_1 at 2 / split 1</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="0" data-tick-value="1"><line x1="254" y1="112" x2="254" y2="248" class="grid-line"/><text x="254" y="273" class="tick" text-anchor="middle"><tspan x="254" dy="0">1</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation1-fiber2-part0-m0" data-x="100" data-y="230"><title>operation1-fiber2-part0-m0; coordinates (0, 0); 5 members: s0, s1, s2, s4, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation1-fiber2-</tspan><tspan x="113" dy="15">part0-m0 · n=5</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +2 more</tspan></text></g><g data-mark-id="operation1-fiber2-part0-m1" data-x="100" data-y="130"><title>operation1-fiber2-part0-m1; coordinates (0, 1); 2 members: s3, s5</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation1-fiber2-</tspan><tspan x="113" dy="15">part0-m1 · n=2</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s3, s5</tspan></text></g><g data-mark-id="operation1-fiber2-part0-m2" data-x="254" data-y="230"><title>operation1-fiber2-part0-m2; coordinates (1, 0); 1 members: s6</title><circle cx="254" cy="230" r="8" class="mark-circle"/><text x="267" y="217" class="small"><tspan x="267" dy="0">operation1-fiber2-</tspan><tspan x="267" dy="15">part0-m2 · n=1</tspan></text><text x="267" y="241" class="small"><tspan x="267" dy="0">s6</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation1-fiber2-part0-m0</strong> — coordinates (0, 0) — 5 members: s0, s1, s2, s4, s7</li><li><strong>operation1-fiber2-part0-m1</strong> — coordinates (0, 1) — 2 members: s3, s5</li><li><strong>operation1-fiber2-part0-m2</strong> — coordinates (1, 0) — 1 members: s6</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation1-fiber2-part1" aria-label="remove_1 at 2 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">remove_1 at 2 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation1-fiber2-part1-m0" data-x="100" data-y="230"><title>operation1-fiber2-part1-m0; coordinates (0, 0); 7 members: s0, s1, s2, s3, s4, s5, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation1-fiber2-</tspan><tspan x="113" dy="15">part1-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +4 more</tspan></text></g><g data-mark-id="operation1-fiber2-part1-m1" data-x="100" data-y="130"><title>operation1-fiber2-part1-m1; coordinates (0, 1); 1 members: s6</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation1-fiber2-</tspan><tspan x="113" dy="15">part1-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s6</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation1-fiber2-part1-m0</strong> — coordinates (0, 0) — 7 members: s0, s1, s2, s3, s4, s5, s7</li><li><strong>operation1-fiber2-part1-m1</strong> — coordinates (0, 1) — 1 members: s6</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation1-fiber3-part0" aria-label="remove_1 at 3 / split 2"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">remove_1 at 3 / split 2</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation1-fiber3-part0-m0" data-x="100" data-y="230"><title>operation1-fiber3-part0-m0; coordinates (0, 0); 7 members: s0, s1, s2, s3, s4, s5, s6</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation1-fiber3-</tspan><tspan x="113" dy="15">part0-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +4 more</tspan></text></g><g data-mark-id="operation1-fiber3-part0-m1" data-x="100" data-y="130"><title>operation1-fiber3-part0-m1; coordinates (0, 1); 1 members: s7</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation1-fiber3-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s7</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation1-fiber3-part0-m0</strong> — coordinates (0, 0) — 7 members: s0, s1, s2, s3, s4, s5, s6</li><li><strong>operation1-fiber3-part0-m1</strong> — coordinates (0, 1) — 1 members: s7</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation2-fiber0-part0" aria-label="toggle_1_when_2_present at 0 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">toggle_1_when_2_present at 0 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation2-fiber0-part0-m0" data-x="100" data-y="230"><title>operation2-fiber0-part0-m0; coordinates (0, 0); 7 members: s1, s2, s3, s4, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation2-fiber0-</tspan><tspan x="113" dy="15">part0-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s1, s2, s3; +4 more</tspan></text></g><g data-mark-id="operation2-fiber0-part0-m1" data-x="100" data-y="130"><title>operation2-fiber0-part0-m1; coordinates (0, 1); 1 members: s0</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation2-fiber0-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s0</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation2-fiber0-part0-m0</strong> — coordinates (0, 0) — 7 members: s1, s2, s3, s4, s5, s6, s7</li><li><strong>operation2-fiber0-part0-m1</strong> — coordinates (0, 1) — 1 members: s0</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation2-fiber1-part0" aria-label="toggle_1_when_2_present at 1 / split 2"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">toggle_1_when_2_present at 1 / split 2</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="0" data-tick-value="1"><line x1="254" y1="112" x2="254" y2="248" class="grid-line"/><text x="254" y="273" class="tick" text-anchor="middle"><tspan x="254" dy="0">1</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation2-fiber1-part0-m0" data-x="100" data-y="230"><title>operation2-fiber1-part0-m0; coordinates (0, 0); 5 members: s0, s3, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation2-fiber1-</tspan><tspan x="113" dy="15">part0-m0 · n=5</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s3, s5; +2 more</tspan></text></g><g data-mark-id="operation2-fiber1-part0-m1" data-x="100" data-y="130"><title>operation2-fiber1-part0-m1; coordinates (0, 1); 1 members: s2</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation2-fiber1-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s2</tspan></text></g><g data-mark-id="operation2-fiber1-part0-m2" data-x="254" data-y="230"><title>operation2-fiber1-part0-m2; coordinates (1, 0); 2 members: s1, s4</title><circle cx="254" cy="230" r="8" class="mark-circle"/><text x="267" y="217" class="small"><tspan x="267" dy="0">operation2-fiber1-</tspan><tspan x="267" dy="15">part0-m2 · n=2</tspan></text><text x="267" y="241" class="small"><tspan x="267" dy="0">s1, s4</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation2-fiber1-part0-m0</strong> — coordinates (0, 0) — 5 members: s0, s3, s5, s6, s7</li><li><strong>operation2-fiber1-part0-m1</strong> — coordinates (0, 1) — 1 members: s2</li><li><strong>operation2-fiber1-part0-m2</strong> — coordinates (1, 0) — 2 members: s1, s4</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation2-fiber1-part1" aria-label="toggle_1_when_2_present at 1 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">toggle_1_when_2_present at 1 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation2-fiber1-part1-m0" data-x="100" data-y="230"><title>operation2-fiber1-part1-m0; coordinates (0, 0); 6 members: s0, s2, s3, s5, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation2-fiber1-</tspan><tspan x="113" dy="15">part1-m0 · n=6</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s2, s3; +3 more</tspan></text></g><g data-mark-id="operation2-fiber1-part1-m1" data-x="100" data-y="130"><title>operation2-fiber1-part1-m1; coordinates (0, 1); 2 members: s1, s4</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation2-fiber1-</tspan><tspan x="113" dy="15">part1-m1 · n=2</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s1, s4</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation2-fiber1-part1-m0</strong> — coordinates (0, 0) — 6 members: s0, s2, s3, s5, s6, s7</li><li><strong>operation2-fiber1-part1-m1</strong> — coordinates (0, 1) — 2 members: s1, s4</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation2-fiber2-part0" aria-label="toggle_1_when_2_present at 2 / split 1"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">toggle_1_when_2_present at 2 / split 1</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="0" data-tick-value="1"><line x1="254" y1="112" x2="254" y2="248" class="grid-line"/><text x="254" y="273" class="tick" text-anchor="middle"><tspan x="254" dy="0">1</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation2-fiber2-part0-m0" data-x="100" data-y="230"><title>operation2-fiber2-part0-m0; coordinates (0, 0); 5 members: s0, s1, s2, s4, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation2-fiber2-</tspan><tspan x="113" dy="15">part0-m0 · n=5</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +2 more</tspan></text></g><g data-mark-id="operation2-fiber2-part0-m1" data-x="100" data-y="130"><title>operation2-fiber2-part0-m1; coordinates (0, 1); 1 members: s3</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation2-fiber2-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s3</tspan></text></g><g data-mark-id="operation2-fiber2-part0-m2" data-x="254" data-y="230"><title>operation2-fiber2-part0-m2; coordinates (1, 0); 2 members: s5, s6</title><circle cx="254" cy="230" r="8" class="mark-circle"/><text x="267" y="217" class="small"><tspan x="267" dy="0">operation2-fiber2-</tspan><tspan x="267" dy="15">part0-m2 · n=2</tspan></text><text x="267" y="241" class="small"><tspan x="267" dy="0">s5, s6</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation2-fiber2-part0-m0</strong> — coordinates (0, 0) — 5 members: s0, s1, s2, s4, s7</li><li><strong>operation2-fiber2-part0-m1</strong> — coordinates (0, 1) — 1 members: s3</li><li><strong>operation2-fiber2-part0-m2</strong> — coordinates (1, 0) — 2 members: s5, s6</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation2-fiber2-part1" aria-label="toggle_1_when_2_present at 2 / split 3"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">toggle_1_when_2_present at 2 / split 3</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="0" data-tick-value="1"><line x1="254" y1="112" x2="254" y2="248" class="grid-line"/><text x="254" y="273" class="tick" text-anchor="middle"><tspan x="254" dy="0">1</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation2-fiber2-part1-m0" data-x="100" data-y="230"><title>operation2-fiber2-part1-m0; coordinates (0, 0); 6 members: s0, s1, s2, s3, s4, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation2-fiber2-</tspan><tspan x="113" dy="15">part1-m0 · n=6</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +3 more</tspan></text></g><g data-mark-id="operation2-fiber2-part1-m1" data-x="100" data-y="130"><title>operation2-fiber2-part1-m1; coordinates (0, 1); 1 members: s6</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation2-fiber2-</tspan><tspan x="113" dy="15">part1-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s6</tspan></text></g><g data-mark-id="operation2-fiber2-part1-m2" data-x="254" data-y="230"><title>operation2-fiber2-part1-m2; coordinates (1, 0); 1 members: s5</title><circle cx="254" cy="230" r="8" class="mark-circle"/><text x="267" y="217" class="small"><tspan x="267" dy="0">operation2-fiber2-</tspan><tspan x="267" dy="15">part1-m2 · n=1</tspan></text><text x="267" y="241" class="small"><tspan x="267" dy="0">s5</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation2-fiber2-part1-m0</strong> — coordinates (0, 0) — 6 members: s0, s1, s2, s3, s4, s7</li><li><strong>operation2-fiber2-part1-m1</strong> — coordinates (0, 1) — 1 members: s6</li><li><strong>operation2-fiber2-part1-m2</strong> — coordinates (1, 0) — 1 members: s5</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation2-fiber2-part2" aria-label="toggle_1_when_2_present at 2 / split disabled (tag)"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">toggle_1_when_2_present at 2 / split disabled (tag)</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation2-fiber2-part2-m0" data-x="100" data-y="230"><title>operation2-fiber2-part2-m0; coordinates (0, 0); 7 members: s0, s1, s2, s3, s4, s6, s7</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation2-fiber2-</tspan><tspan x="113" dy="15">part2-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +4 more</tspan></text></g><g data-mark-id="operation2-fiber2-part2-m1" data-x="100" data-y="130"><title>operation2-fiber2-part2-m1; coordinates (0, 1); 1 members: s5</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation2-fiber2-</tspan><tspan x="113" dy="15">part2-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s5</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation2-fiber2-part2-m0</strong> — coordinates (0, 0) — 7 members: s0, s1, s2, s3, s4, s6, s7</li><li><strong>operation2-fiber2-part2-m1</strong> — coordinates (0, 1) — 1 members: s5</li></ul></details></section><section class="card"><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" width="1040" height="355" viewBox="0 0 1040 355" role="img" class="plot-svg" data-plot-id="operation2-fiber3-part0" aria-label="toggle_1_when_2_present at 3 / split 2"><style>
+text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #17324d; }
+.title { font-size: 28px; font-weight: 700; }
+.section-title { font-size: 21px; font-weight: 650; }
+.body { font-size: 14px; }
+.small { font-size: 12px; fill: #4b6278; }
+.mono { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.tick { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 13px; }
+.grid-line { stroke: #dbe3eb; stroke-width: 1; }
+.zero-line { stroke: #294a68; stroke-width: 2.5; }
+.mark-circle { fill: #0b796e; stroke: white; stroke-width: 2.5; }
+.group-box { fill: #f5f8fb; stroke: #d4dfe9; stroke-width: 1.2; }
+.node-box { fill: white; stroke: #9dafc1; stroke-width: 1.4; }
+.node { outline: none; }
+.node-label { font-size: 15px; font-weight: 600; }
+.node-meta { font-size: 11px; fill: #53697e; }
+.static-edge { fill: none; stroke: #91a3b7; stroke-width: 1.5; }
+.node.selected .node-box,.node.projected .node-box { stroke:#2868b2; stroke-width:3; fill:#eaf3ff; }
+.node.preview .node-box { stroke:#087e72; stroke-width:3; stroke-dasharray:7 4; fill:#e9f7f2; }
+.node.ambiguous .node-box { stroke:#ba6500; stroke-width:3; }
+.node.outcome .node-box { fill:#fff6e9; }
+.node.disabled-node .node-box { stroke-dasharray:4 3; }
+.disabled-glyph { fill:#fff2ee; stroke:#b94327; stroke-width:2; }
+.disabled-cross { stroke:#b94327; stroke-width:2; }
+.static-edge.active { stroke:#087e72; stroke-width:3; }
+.static-edge.outcome-edge { stroke:#ba6500; stroke-width:3; }
+</style><text x="24" y="34" class="section-title"><tspan x="24" dy="0">toggle_1_when_2_present at 3 / split 2</tspan></text><text x="24" y="62" class="body"><tspan x="24" dy="0">Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become</tspan><tspan x="24" dy="20">outcomes; no interior point is an outcome.</tspan></text><rect x="100" y="112" width="180" height="118" fill="#edf8f2"/><g data-axis="0" data-tick-value="0"><line x1="100" y1="112" x2="100" y2="248" class="zero-line"/><text x="100" y="273" class="tick" text-anchor="middle"><tspan x="100" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="0"><line x1="82" y1="230" x2="280" y2="230" class="zero-line"/><text x="75" y="235" class="tick" text-anchor="end"><tspan x="75" dy="0">0</tspan></text></g><g data-axis="1" data-tick-value="1"><line x1="82" y1="130" x2="280" y2="130" class="grid-line"/><text x="75" y="135" class="tick" text-anchor="end"><tspan x="75" dy="0">1</tspan></text></g><text x="100" y="307" class="body"><tspan x="100" dy="0">remaining fiber indicator →</tspan></text><text x="24" y="100" class="body"><tspan x="24" dy="0">↑ selected outcome indicator</tspan></text><g data-mark-id="operation2-fiber3-part0-m0" data-x="100" data-y="230"><title>operation2-fiber3-part0-m0; coordinates (0, 0); 7 members: s0, s1, s2, s3, s4, s5, s6</title><circle cx="100" cy="230" r="8" class="mark-circle"/><text x="113" y="217" class="small"><tspan x="113" dy="0">operation2-fiber3-</tspan><tspan x="113" dy="15">part0-m0 · n=7</tspan></text><text x="113" y="241" class="small"><tspan x="113" dy="0">s0, s1, s2; +4 more</tspan></text></g><g data-mark-id="operation2-fiber3-part0-m1" data-x="100" data-y="130"><title>operation2-fiber3-part0-m1; coordinates (0, 1); 1 members: s7</title><circle cx="100" cy="130" r="8" class="mark-circle"/><text x="113" y="117" class="small"><tspan x="113" dy="0">operation2-fiber3-</tspan><tspan x="113" dy="15">part0-m1 · n=1</tspan></text><text x="113" y="141" class="small"><tspan x="113" dy="0">s7</tspan></text></g><text x="24" y="340" class="small"><tspan x="24" dy="0">Right/up of 0: positive. On 0: zero. Equal gaps encode rank, not magnitude.</tspan></text></svg></div><details><summary>Exact mark coordinates and all members</summary><ul><li><strong>operation2-fiber3-part0-m0</strong> — coordinates (0, 0) — 7 members: s0, s1, s2, s3, s4, s5, s6</li><li><strong>operation2-fiber3-part0-m1</strong> — coordinates (0, 1) — 1 members: s7</li></ul></details></section></main><script id="bundle-data" type="application/json">{"version":"q54-refine-1","kind":"system","input_digest":"e074162de4fcc44e8be09d6cc517e03cdf94e472f9e34b9c2a01d0ecd7277b49","title":"Finite maps: generated source and quotient edit views","algebra":{"projection":[0,1,1,2,1,2,2,3],"operations":[{"name":"insert_1","steps":[1,null,3,null,5,null,7,null],"outcome_codes":[1,4,2,4,2,4,3,4],"fibers":[{"target":0,"selection":["0","1","1","1","1","1","1","1"],"zero_face_id":"n1","groups":[{"code":1,"members":[0],"witness":0}],"splits":[{"refine_id":"n4","plot_id":"operation0-fiber0-part0"}]},{"target":1,"selection":["1","0","0","1","0","1","1","1"],"zero_face_id":"n8","groups":[{"code":2,"members":[2,4],"witness":2},{"code":4,"members":[1],"witness":1}],"splits":[{"refine_id":"n11","plot_id":"operation0-fiber1-part0"},{"refine_id":"n17","plot_id":"operation0-fiber1-part1"}]},{"target":2,"selection":["1","1","1","0","1","0","0","1"],"zero_face_id":"n21","groups":[{"code":3,"members":[6],"witness":6},{"code":4,"members":[3,5],"witness":3}],"splits":[{"refine_id":"n24","plot_id":"operation0-fiber2-part0"},{"refine_id":"n30","plot_id":"operation0-fiber2-part1"}]},{"target":3,"selection":["1","1","1","1","1","1","1","0"],"zero_face_id":"n34","groups":[{"code":4,"members":[7],"witness":7}],"splits":[{"refine_id":"n37","plot_id":"operation0-fiber3-part0"}]}]},{"name":"remove_1","steps":[null,0,null,2,null,4,null,6],"outcome_codes":[4,0,4,1,4,1,4,2],"fibers":[{"target":0,"selection":["0","1","1","1","1","1","1","1"],"zero_face_id":"n42","groups":[{"code":4,"members":[0],"witness":0}],"splits":[{"refine_id":"n45","plot_id":"operation1-fiber0-part0"}]},{"target":1,"selection":["1","0","0","1","0","1","1","1"],"zero_face_id":"n49","groups":[{"code":0,"members":[1],"witness":1},{"code":4,"members":[2,4],"witness":2}],"splits":[{"refine_id":"n52","plot_id":"operation1-fiber1-part0"},{"refine_id":"n58","plot_id":"operation1-fiber1-part1"}]},{"target":2,"selection":["1","1","1","0","1","0","0","1"],"zero_face_id":"n62","groups":[{"code":1,"members":[3,5],"witness":3},{"code":4,"members":[6],"witness":6}],"splits":[{"refine_id":"n65","plot_id":"operation1-fiber2-part0"},{"refine_id":"n71","plot_id":"operation1-fiber2-part1"}]},{"target":3,"selection":["1","1","1","1","1","1","1","0"],"zero_face_id":"n75","groups":[{"code":2,"members":[7],"witness":7}],"splits":[{"refine_id":"n78","plot_id":"operation1-fiber3-part0"}]}]},{"name":"toggle_1_when_2_present","steps":[null,null,3,2,null,null,7,6],"outcome_codes":[4,4,2,1,4,4,3,2],"fibers":[{"target":0,"selection":["0","1","1","1","1","1","1","1"],"zero_face_id":"n83","groups":[{"code":4,"members":[0],"witness":0}],"splits":[{"refine_id":"n86","plot_id":"operation2-fiber0-part0"}]},{"target":1,"selection":["1","0","0","1","0","1","1","1"],"zero_face_id":"n90","groups":[{"code":2,"members":[2],"witness":2},{"code":4,"members":[1,4],"witness":1}],"splits":[{"refine_id":"n93","plot_id":"operation2-fiber1-part0"},{"refine_id":"n99","plot_id":"operation2-fiber1-part1"}]},{"target":2,"selection":["1","1","1","0","1","0","0","1"],"zero_face_id":"n103","groups":[{"code":1,"members":[3],"witness":3},{"code":3,"members":[6],"witness":6},{"code":4,"members":[5],"witness":5}],"splits":[{"refine_id":"n106","plot_id":"operation2-fiber2-part0"},{"refine_id":"n112","plot_id":"operation2-fiber2-part1"},{"refine_id":"n118","plot_id":"operation2-fiber2-part2"}]},{"target":3,"selection":["1","1","1","1","1","1","1","0"],"zero_face_id":"n122","groups":[{"code":2,"members":[7],"witness":7}],"splits":[{"refine_id":"n125","plot_id":"operation2-fiber3-part0"}]}]}]},"plots":[{"id":"operation0-fiber0-part0","title":"insert_1 at 0 / split 1","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation0-fiber0-part0-m0","coords":["0","0"],"members":["s1","s2","s3","s4","s5","s6","s7"]},{"id":"operation0-fiber0-part0-m1","coords":["0","1"],"members":["s0"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n6"},{"id":"operation0-fiber1-part0","title":"insert_1 at 1 / split 2","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation0-fiber1-part0-m0","coords":["0","0"],"members":["s0","s3","s5","s6","s7"]},{"id":"operation0-fiber1-part0-m1","coords":["0","1"],"members":["s2","s4"]},{"id":"operation0-fiber1-part0-m2","coords":["1","0"],"members":["s1"]}],"ticks":[["0","1"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n13"},{"id":"operation0-fiber1-part1","title":"insert_1 at 1 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation0-fiber1-part1-m0","coords":["0","0"],"members":["s0","s2","s3","s4","s5","s6","s7"]},{"id":"operation0-fiber1-part1-m1","coords":["0","1"],"members":["s1"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n19"},{"id":"operation0-fiber2-part0","title":"insert_1 at 2 / split 3","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation0-fiber2-part0-m0","coords":["0","0"],"members":["s0","s1","s2","s4","s7"]},{"id":"operation0-fiber2-part0-m1","coords":["0","1"],"members":["s6"]},{"id":"operation0-fiber2-part0-m2","coords":["1","0"],"members":["s3","s5"]}],"ticks":[["0","1"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n26"},{"id":"operation0-fiber2-part1","title":"insert_1 at 2 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation0-fiber2-part1-m0","coords":["0","0"],"members":["s0","s1","s2","s4","s6","s7"]},{"id":"operation0-fiber2-part1-m1","coords":["0","1"],"members":["s3","s5"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n32"},{"id":"operation0-fiber3-part0","title":"insert_1 at 3 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation0-fiber3-part0-m0","coords":["0","0"],"members":["s0","s1","s2","s3","s4","s5","s6"]},{"id":"operation0-fiber3-part0-m1","coords":["0","1"],"members":["s7"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n39"},{"id":"operation1-fiber0-part0","title":"remove_1 at 0 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation1-fiber0-part0-m0","coords":["0","0"],"members":["s1","s2","s3","s4","s5","s6","s7"]},{"id":"operation1-fiber0-part0-m1","coords":["0","1"],"members":["s0"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n47"},{"id":"operation1-fiber1-part0","title":"remove_1 at 1 / split 0","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation1-fiber1-part0-m0","coords":["0","0"],"members":["s0","s3","s5","s6","s7"]},{"id":"operation1-fiber1-part0-m1","coords":["0","1"],"members":["s1"]},{"id":"operation1-fiber1-part0-m2","coords":["1","0"],"members":["s2","s4"]}],"ticks":[["0","1"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n54"},{"id":"operation1-fiber1-part1","title":"remove_1 at 1 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation1-fiber1-part1-m0","coords":["0","0"],"members":["s0","s1","s3","s5","s6","s7"]},{"id":"operation1-fiber1-part1-m1","coords":["0","1"],"members":["s2","s4"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n60"},{"id":"operation1-fiber2-part0","title":"remove_1 at 2 / split 1","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation1-fiber2-part0-m0","coords":["0","0"],"members":["s0","s1","s2","s4","s7"]},{"id":"operation1-fiber2-part0-m1","coords":["0","1"],"members":["s3","s5"]},{"id":"operation1-fiber2-part0-m2","coords":["1","0"],"members":["s6"]}],"ticks":[["0","1"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n67"},{"id":"operation1-fiber2-part1","title":"remove_1 at 2 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation1-fiber2-part1-m0","coords":["0","0"],"members":["s0","s1","s2","s3","s4","s5","s7"]},{"id":"operation1-fiber2-part1-m1","coords":["0","1"],"members":["s6"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n73"},{"id":"operation1-fiber3-part0","title":"remove_1 at 3 / split 2","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation1-fiber3-part0-m0","coords":["0","0"],"members":["s0","s1","s2","s3","s4","s5","s6"]},{"id":"operation1-fiber3-part0-m1","coords":["0","1"],"members":["s7"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n80"},{"id":"operation2-fiber0-part0","title":"toggle_1_when_2_present at 0 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation2-fiber0-part0-m0","coords":["0","0"],"members":["s1","s2","s3","s4","s5","s6","s7"]},{"id":"operation2-fiber0-part0-m1","coords":["0","1"],"members":["s0"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n88"},{"id":"operation2-fiber1-part0","title":"toggle_1_when_2_present at 1 / split 2","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation2-fiber1-part0-m0","coords":["0","0"],"members":["s0","s3","s5","s6","s7"]},{"id":"operation2-fiber1-part0-m1","coords":["0","1"],"members":["s2"]},{"id":"operation2-fiber1-part0-m2","coords":["1","0"],"members":["s1","s4"]}],"ticks":[["0","1"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n95"},{"id":"operation2-fiber1-part1","title":"toggle_1_when_2_present at 1 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation2-fiber1-part1-m0","coords":["0","0"],"members":["s0","s2","s3","s5","s6","s7"]},{"id":"operation2-fiber1-part1-m1","coords":["0","1"],"members":["s1","s4"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n101"},{"id":"operation2-fiber2-part0","title":"toggle_1_when_2_present at 2 / split 1","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation2-fiber2-part0-m0","coords":["0","0"],"members":["s0","s1","s2","s4","s7"]},{"id":"operation2-fiber2-part0-m1","coords":["0","1"],"members":["s3"]},{"id":"operation2-fiber2-part0-m2","coords":["1","0"],"members":["s5","s6"]}],"ticks":[["0","1"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n108"},{"id":"operation2-fiber2-part1","title":"toggle_1_when_2_present at 2 / split 3","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation2-fiber2-part1-m0","coords":["0","0"],"members":["s0","s1","s2","s3","s4","s7"]},{"id":"operation2-fiber2-part1-m1","coords":["0","1"],"members":["s6"]},{"id":"operation2-fiber2-part1-m2","coords":["1","0"],"members":["s5"]}],"ticks":[["0","1"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n114"},{"id":"operation2-fiber2-part2","title":"toggle_1_when_2_present at 2 / split disabled (tag)","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation2-fiber2-part2-m0","coords":["0","0"],"members":["s0","s1","s2","s3","s4","s6","s7"]},{"id":"operation2-fiber2-part2-m1","coords":["0","1"],"members":["s5"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n120"},{"id":"operation2-fiber3-part0","title":"toggle_1_when_2_present at 3 / split 2","axes":["remaining fiber indicator","selected outcome indicator"],"marks":[{"id":"operation2-fiber3-part0-m0","coords":["0","0"],"members":["s0","s1","s2","s3","s4","s5","s6"]},{"id":"operation2-fiber3-part0-m1","coords":["0","1"],"members":["s7"]}],"ticks":[["0"],["0","1"]],"explanation":"Refining a fiber indicator partitions its source witnesses. Only nonempty projected atom classes become outcomes; no interior point is an outcome.","quotient_id":"n127"}],"trace":[{"rule":"TOTALIZE_COMPOSE","id":"n0","operation":"insert_1","steps":[1,null,3,null,5,null,7,null],"projection":[0,1,1,2,1,2,2,3],"outcomes":[1,4,2,4,2,4,3,4],"disabled_tag":4,"reason":"apply the operation, then projection; undefined has a disjoint tag"},{"rule":"ZERO_FACE","id":"n1","coefficients":["0","1","1","1","1","1","1","1"],"zero":[0],"positive":[1,2,3,4,5,6,7]},{"rule":"ZERO_FACE","id":"n2","coefficients":["1","0","0","0","0","0","0","0"],"zero":[1,2,3,4,5,6,7],"positive":[0]},{"rule":"SEARCH","id":"n3","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[1],"part":["1","0","0","0","0","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n4","sort":"vector","total":["1","0","0","0","0","0","0","0"],"part":["1","0","0","0","0","0","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":1},{"rule":"ZERO_FACE","id":"n5","coefficients":["1","0","0","0","0","0","0","0"],"zero":[1,2,3,4,5,6,7],"positive":[0]},{"rule":"QUOTIENT","id":"n6","columns":[["0","1"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[1,2,3,4,5,6,7]},{"coords":["0","1"],"members":[0]}]},{"rule":"EMBED","id":"n7","plot":"operation0-fiber0-part0","quotient":"n6","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n8","coefficients":["1","0","0","1","0","1","1","1"],"zero":[1,2,4],"positive":[0,3,5,6,7]},{"rule":"ZERO_FACE","id":"n9","coefficients":["0","1","1","0","1","0","0","0"],"zero":[0,3,5,6,7],"positive":[1,2,4]},{"rule":"SEARCH","id":"n10","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[2],"part":["0","0","1","0","1","0","0","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","1","0","0","0","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n11","sort":"vector","total":["0","1","1","0","1","0","0","0"],"part":["0","0","1","0","1","0","0","0"],"remainder":["0","1","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":2},{"rule":"ZERO_FACE","id":"n12","coefficients":["0","0","1","0","1","0","0","0"],"zero":[0,1,3,5,6,7],"positive":[2,4]},{"rule":"QUOTIENT","id":"n13","columns":[["0","0"],["1","0"],["0","1"],["0","0"],["0","1"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,3,5,6,7]},{"coords":["0","1"],"members":[2,4]},{"coords":["1","0"],"members":[1]}]},{"rule":"EMBED","id":"n14","plot":"operation0-fiber1-part0","quotient":"n13","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n15","coefficients":["0","1","0","0","0","0","0","0"],"zero":[0,2,3,4,5,6,7],"positive":[1]},{"rule":"SEARCH","id":"n16","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","1","0","0","0","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n17","sort":"vector","total":["0","1","0","0","0","0","0","0"],"part":["0","1","0","0","0","0","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n18","coefficients":["0","1","0","0","0","0","0","0"],"zero":[0,2,3,4,5,6,7],"positive":[1]},{"rule":"QUOTIENT","id":"n19","columns":[["0","0"],["0","1"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,2,3,4,5,6,7]},{"coords":["0","1"],"members":[1]}]},{"rule":"EMBED","id":"n20","plot":"operation0-fiber1-part1","quotient":"n19","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n21","coefficients":["1","1","1","0","1","0","0","1"],"zero":[3,5,6],"positive":[0,1,2,4,7]},{"rule":"ZERO_FACE","id":"n22","coefficients":["0","0","0","1","0","1","1","0"],"zero":[0,1,2,4,7],"positive":[3,5,6]},{"rule":"SEARCH","id":"n23","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[3],"part":["0","0","0","0","0","0","1","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","1","0","1","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n24","sort":"vector","total":["0","0","0","1","0","1","1","0"],"part":["0","0","0","0","0","0","1","0"],"remainder":["0","0","0","1","0","1","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":3},{"rule":"ZERO_FACE","id":"n25","coefficients":["0","0","0","0","0","0","1","0"],"zero":[0,1,2,3,4,5,7],"positive":[6]},{"rule":"QUOTIENT","id":"n26","columns":[["0","0"],["0","0"],["0","0"],["1","0"],["0","0"],["1","0"],["0","1"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,2,4,7]},{"coords":["0","1"],"members":[6]},{"coords":["1","0"],"members":[3,5]}]},{"rule":"EMBED","id":"n27","plot":"operation0-fiber2-part0","quotient":"n26","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n28","coefficients":["0","0","0","1","0","1","0","0"],"zero":[0,1,2,4,6,7],"positive":[3,5]},{"rule":"SEARCH","id":"n29","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","1","0","1","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n30","sort":"vector","total":["0","0","0","1","0","1","0","0"],"part":["0","0","0","1","0","1","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n31","coefficients":["0","0","0","1","0","1","0","0"],"zero":[0,1,2,4,6,7],"positive":[3,5]},{"rule":"QUOTIENT","id":"n32","columns":[["0","0"],["0","0"],["0","0"],["0","1"],["0","0"],["0","1"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,2,4,6,7]},{"coords":["0","1"],"members":[3,5]}]},{"rule":"EMBED","id":"n33","plot":"operation0-fiber2-part1","quotient":"n32","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n34","coefficients":["1","1","1","1","1","1","1","0"],"zero":[7],"positive":[0,1,2,3,4,5,6]},{"rule":"ZERO_FACE","id":"n35","coefficients":["0","0","0","0","0","0","0","1"],"zero":[0,1,2,3,4,5,6],"positive":[7]},{"rule":"SEARCH","id":"n36","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","0","0","0","0","1"]}],"chosen":0},{"rule":"REFINE","id":"n37","sort":"vector","total":["0","0","0","0","0","0","0","1"],"part":["0","0","0","0","0","0","0","1"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n38","coefficients":["0","0","0","0","0","0","0","1"],"zero":[0,1,2,3,4,5,6],"positive":[7]},{"rule":"QUOTIENT","id":"n39","columns":[["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","1"]],"groups":[{"coords":["0","0"],"members":[0,1,2,3,4,5,6]},{"coords":["0","1"],"members":[7]}]},{"rule":"EMBED","id":"n40","plot":"operation0-fiber3-part0","quotient":"n39","convention":"rational rank on each axis, zero included"},{"rule":"TOTALIZE_COMPOSE","id":"n41","operation":"remove_1","steps":[null,0,null,2,null,4,null,6],"projection":[0,1,1,2,1,2,2,3],"outcomes":[4,0,4,1,4,1,4,2],"disabled_tag":4,"reason":"apply the operation, then projection; undefined has a disjoint tag"},{"rule":"ZERO_FACE","id":"n42","coefficients":["0","1","1","1","1","1","1","1"],"zero":[0],"positive":[1,2,3,4,5,6,7]},{"rule":"ZERO_FACE","id":"n43","coefficients":["1","0","0","0","0","0","0","0"],"zero":[1,2,3,4,5,6,7],"positive":[0]},{"rule":"SEARCH","id":"n44","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["1","0","0","0","0","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n45","sort":"vector","total":["1","0","0","0","0","0","0","0"],"part":["1","0","0","0","0","0","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n46","coefficients":["1","0","0","0","0","0","0","0"],"zero":[1,2,3,4,5,6,7],"positive":[0]},{"rule":"QUOTIENT","id":"n47","columns":[["0","1"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[1,2,3,4,5,6,7]},{"coords":["0","1"],"members":[0]}]},{"rule":"EMBED","id":"n48","plot":"operation1-fiber0-part0","quotient":"n47","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n49","coefficients":["1","0","0","1","0","1","1","1"],"zero":[1,2,4],"positive":[0,3,5,6,7]},{"rule":"ZERO_FACE","id":"n50","coefficients":["0","1","1","0","1","0","0","0"],"zero":[0,3,5,6,7],"positive":[1,2,4]},{"rule":"SEARCH","id":"n51","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[0],"part":["0","1","0","0","0","0","0","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","1","0","1","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n52","sort":"vector","total":["0","1","1","0","1","0","0","0"],"part":["0","1","0","0","0","0","0","0"],"remainder":["0","0","1","0","1","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":0},{"rule":"ZERO_FACE","id":"n53","coefficients":["0","1","0","0","0","0","0","0"],"zero":[0,2,3,4,5,6,7],"positive":[1]},{"rule":"QUOTIENT","id":"n54","columns":[["0","0"],["0","1"],["1","0"],["0","0"],["1","0"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,3,5,6,7]},{"coords":["0","1"],"members":[1]},{"coords":["1","0"],"members":[2,4]}]},{"rule":"EMBED","id":"n55","plot":"operation1-fiber1-part0","quotient":"n54","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n56","coefficients":["0","0","1","0","1","0","0","0"],"zero":[0,1,3,5,6,7],"positive":[2,4]},{"rule":"SEARCH","id":"n57","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","1","0","1","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n58","sort":"vector","total":["0","0","1","0","1","0","0","0"],"part":["0","0","1","0","1","0","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n59","coefficients":["0","0","1","0","1","0","0","0"],"zero":[0,1,3,5,6,7],"positive":[2,4]},{"rule":"QUOTIENT","id":"n60","columns":[["0","0"],["0","0"],["0","1"],["0","0"],["0","1"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,3,5,6,7]},{"coords":["0","1"],"members":[2,4]}]},{"rule":"EMBED","id":"n61","plot":"operation1-fiber1-part1","quotient":"n60","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n62","coefficients":["1","1","1","0","1","0","0","1"],"zero":[3,5,6],"positive":[0,1,2,4,7]},{"rule":"ZERO_FACE","id":"n63","coefficients":["0","0","0","1","0","1","1","0"],"zero":[0,1,2,4,7],"positive":[3,5,6]},{"rule":"SEARCH","id":"n64","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[1],"part":["0","0","0","1","0","1","0","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","0","0","0","1","0"]}],"chosen":0},{"rule":"REFINE","id":"n65","sort":"vector","total":["0","0","0","1","0","1","1","0"],"part":["0","0","0","1","0","1","0","0"],"remainder":["0","0","0","0","0","0","1","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":1},{"rule":"ZERO_FACE","id":"n66","coefficients":["0","0","0","1","0","1","0","0"],"zero":[0,1,2,4,6,7],"positive":[3,5]},{"rule":"QUOTIENT","id":"n67","columns":[["0","0"],["0","0"],["0","0"],["0","1"],["0","0"],["0","1"],["1","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,2,4,7]},{"coords":["0","1"],"members":[3,5]},{"coords":["1","0"],"members":[6]}]},{"rule":"EMBED","id":"n68","plot":"operation1-fiber2-part0","quotient":"n67","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n69","coefficients":["0","0","0","0","0","0","1","0"],"zero":[0,1,2,3,4,5,7],"positive":[6]},{"rule":"SEARCH","id":"n70","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","0","0","0","1","0"]}],"chosen":0},{"rule":"REFINE","id":"n71","sort":"vector","total":["0","0","0","0","0","0","1","0"],"part":["0","0","0","0","0","0","1","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n72","coefficients":["0","0","0","0","0","0","1","0"],"zero":[0,1,2,3,4,5,7],"positive":[6]},{"rule":"QUOTIENT","id":"n73","columns":[["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","1"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,2,3,4,5,7]},{"coords":["0","1"],"members":[6]}]},{"rule":"EMBED","id":"n74","plot":"operation1-fiber2-part1","quotient":"n73","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n75","coefficients":["1","1","1","1","1","1","1","0"],"zero":[7],"positive":[0,1,2,3,4,5,6]},{"rule":"ZERO_FACE","id":"n76","coefficients":["0","0","0","0","0","0","0","1"],"zero":[0,1,2,3,4,5,6],"positive":[7]},{"rule":"SEARCH","id":"n77","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[2],"part":["0","0","0","0","0","0","0","1"]}],"chosen":0},{"rule":"REFINE","id":"n78","sort":"vector","total":["0","0","0","0","0","0","0","1"],"part":["0","0","0","0","0","0","0","1"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":2},{"rule":"ZERO_FACE","id":"n79","coefficients":["0","0","0","0","0","0","0","1"],"zero":[0,1,2,3,4,5,6],"positive":[7]},{"rule":"QUOTIENT","id":"n80","columns":[["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","1"]],"groups":[{"coords":["0","0"],"members":[0,1,2,3,4,5,6]},{"coords":["0","1"],"members":[7]}]},{"rule":"EMBED","id":"n81","plot":"operation1-fiber3-part0","quotient":"n80","convention":"rational rank on each axis, zero included"},{"rule":"TOTALIZE_COMPOSE","id":"n82","operation":"toggle_1_when_2_present","steps":[null,null,3,2,null,null,7,6],"projection":[0,1,1,2,1,2,2,3],"outcomes":[4,4,2,1,4,4,3,2],"disabled_tag":4,"reason":"apply the operation, then projection; undefined has a disjoint tag"},{"rule":"ZERO_FACE","id":"n83","coefficients":["0","1","1","1","1","1","1","1"],"zero":[0],"positive":[1,2,3,4,5,6,7]},{"rule":"ZERO_FACE","id":"n84","coefficients":["1","0","0","0","0","0","0","0"],"zero":[1,2,3,4,5,6,7],"positive":[0]},{"rule":"SEARCH","id":"n85","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["1","0","0","0","0","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n86","sort":"vector","total":["1","0","0","0","0","0","0","0"],"part":["1","0","0","0","0","0","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n87","coefficients":["1","0","0","0","0","0","0","0"],"zero":[1,2,3,4,5,6,7],"positive":[0]},{"rule":"QUOTIENT","id":"n88","columns":[["0","1"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[1,2,3,4,5,6,7]},{"coords":["0","1"],"members":[0]}]},{"rule":"EMBED","id":"n89","plot":"operation2-fiber0-part0","quotient":"n88","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n90","coefficients":["1","0","0","1","0","1","1","1"],"zero":[1,2,4],"positive":[0,3,5,6,7]},{"rule":"ZERO_FACE","id":"n91","coefficients":["0","1","1","0","1","0","0","0"],"zero":[0,3,5,6,7],"positive":[1,2,4]},{"rule":"SEARCH","id":"n92","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[2],"part":["0","0","1","0","0","0","0","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","1","0","0","1","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n93","sort":"vector","total":["0","1","1","0","1","0","0","0"],"part":["0","0","1","0","0","0","0","0"],"remainder":["0","1","0","0","1","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":2},{"rule":"ZERO_FACE","id":"n94","coefficients":["0","0","1","0","0","0","0","0"],"zero":[0,1,3,4,5,6,7],"positive":[2]},{"rule":"QUOTIENT","id":"n95","columns":[["0","0"],["1","0"],["0","1"],["0","0"],["1","0"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,3,5,6,7]},{"coords":["0","1"],"members":[2]},{"coords":["1","0"],"members":[1,4]}]},{"rule":"EMBED","id":"n96","plot":"operation2-fiber1-part0","quotient":"n95","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n97","coefficients":["0","1","0","0","1","0","0","0"],"zero":[0,2,3,5,6,7],"positive":[1,4]},{"rule":"SEARCH","id":"n98","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","1","0","0","1","0","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n99","sort":"vector","total":["0","1","0","0","1","0","0","0"],"part":["0","1","0","0","1","0","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n100","coefficients":["0","1","0","0","1","0","0","0"],"zero":[0,2,3,5,6,7],"positive":[1,4]},{"rule":"QUOTIENT","id":"n101","columns":[["0","0"],["0","1"],["0","0"],["0","0"],["0","1"],["0","0"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,2,3,5,6,7]},{"coords":["0","1"],"members":[1,4]}]},{"rule":"EMBED","id":"n102","plot":"operation2-fiber1-part1","quotient":"n101","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n103","coefficients":["1","1","1","0","1","0","0","1"],"zero":[3,5,6],"positive":[0,1,2,4,7]},{"rule":"ZERO_FACE","id":"n104","coefficients":["0","0","0","1","0","1","1","0"],"zero":[0,1,2,4,7],"positive":[3,5,6]},{"rule":"SEARCH","id":"n105","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[1],"part":["0","0","0","1","0","0","0","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[3],"part":["0","0","0","0","0","0","1","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","0","0","1","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n106","sort":"vector","total":["0","0","0","1","0","1","1","0"],"part":["0","0","0","1","0","0","0","0"],"remainder":["0","0","0","0","0","1","1","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":1},{"rule":"ZERO_FACE","id":"n107","coefficients":["0","0","0","1","0","0","0","0"],"zero":[0,1,2,4,5,6,7],"positive":[3]},{"rule":"QUOTIENT","id":"n108","columns":[["0","0"],["0","0"],["0","0"],["0","1"],["0","0"],["1","0"],["1","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,2,4,7]},{"coords":["0","1"],"members":[3]},{"coords":["1","0"],"members":[5,6]}]},{"rule":"EMBED","id":"n109","plot":"operation2-fiber2-part0","quotient":"n108","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n110","coefficients":["0","0","0","0","0","1","1","0"],"zero":[0,1,2,3,4,7],"positive":[5,6]},{"rule":"SEARCH","id":"n111","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[3],"part":["0","0","0","0","0","0","1","0"]},{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","0","0","1","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n112","sort":"vector","total":["0","0","0","0","0","1","1","0"],"part":["0","0","0","0","0","0","1","0"],"remainder":["0","0","0","0","0","1","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":3},{"rule":"ZERO_FACE","id":"n113","coefficients":["0","0","0","0","0","0","1","0"],"zero":[0,1,2,3,4,5,7],"positive":[6]},{"rule":"QUOTIENT","id":"n114","columns":[["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["1","0"],["0","1"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,2,3,4,7]},{"coords":["0","1"],"members":[6]},{"coords":["1","0"],"members":[5]}]},{"rule":"EMBED","id":"n115","plot":"operation2-fiber2-part1","quotient":"n114","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n116","coefficients":["0","0","0","0","0","1","0","0"],"zero":[0,1,2,3,4,6,7],"positive":[5]},{"rule":"SEARCH","id":"n117","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[4],"part":["0","0","0","0","0","1","0","0"]}],"chosen":0},{"rule":"REFINE","id":"n118","sort":"vector","total":["0","0","0","0","0","1","0","0"],"part":["0","0","0","0","0","1","0","0"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":4},{"rule":"ZERO_FACE","id":"n119","coefficients":["0","0","0","0","0","1","0","0"],"zero":[0,1,2,3,4,6,7],"positive":[5]},{"rule":"QUOTIENT","id":"n120","columns":[["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","1"],["0","0"],["0","0"]],"groups":[{"coords":["0","0"],"members":[0,1,2,3,4,6,7]},{"coords":["0","1"],"members":[5]}]},{"rule":"EMBED","id":"n121","plot":"operation2-fiber2-part2","quotient":"n120","convention":"rational rank on each axis, zero included"},{"rule":"ZERO_FACE","id":"n122","coefficients":["1","1","1","1","1","1","1","0"],"zero":[7],"positive":[0,1,2,3,4,5,6]},{"rule":"ZERO_FACE","id":"n123","coefficients":["0","0","0","0","0","0","0","1"],"zero":[0,1,2,3,4,5,6],"positive":[7]},{"rule":"SEARCH","id":"n124","candidates":[{"reason":"intersection with an equality indicator of a finite-valued observable","cost":[2],"part":["0","0","0","0","0","0","0","1"]}],"chosen":0},{"rule":"REFINE","id":"n125","sort":"vector","total":["0","0","0","0","0","0","0","1"],"part":["0","0","0","0","0","0","0","1"],"remainder":["0","0","0","0","0","0","0","0"],"reason":"intersection with an equality indicator of a finite-valued observable","feature_value":2},{"rule":"ZERO_FACE","id":"n126","coefficients":["0","0","0","0","0","0","0","1"],"zero":[0,1,2,3,4,5,6],"positive":[7]},{"rule":"QUOTIENT","id":"n127","columns":[["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","0"],["0","1"]],"groups":[{"coords":["0","0"],"members":[0,1,2,3,4,5,6]},{"coords":["0","1"],"members":[7]}]},{"rule":"EMBED","id":"n128","plot":"operation2-fiber3-part0","quotient":"n127","convention":"rational rank on each axis, zero included"}],"equations":["A target pin is a projection class. Distinct source pins remain distinct.","An edit path starts at the selected source and ends at its exact successor.","At a target, every displayed alternative has a source witness; selecting it reveals that witness.","The disabled cross is a tagged outcome, not a target state and not an unchanged enabled edit."],"views":[{"id":"source","title":"Source: each distinct state","groups":[{"id":"t0","label":"\u03c0 = 0"},{"id":"t1","label":"\u03c0 = 1"},{"id":"t2","label":"\u03c0 = 2"},{"id":"t3","label":"\u03c0 = 3"}],"nodes":[{"id":"s0","label":"{}","group":"t0","meta":"\u03c0({}) = 0"},{"id":"s1","label":"{1}","group":"t1","meta":"\u03c0({1}) = 1"},{"id":"s2","label":"{2}","group":"t1","meta":"\u03c0({2}) = 1"},{"id":"s3","label":"{1,2}","group":"t2","meta":"\u03c0({1,2}) = 2"},{"id":"s4","label":"{3}","group":"t1","meta":"\u03c0({3}) = 1"},{"id":"s5","label":"{1,3}","group":"t2","meta":"\u03c0({1,3}) = 2"},{"id":"s6","label":"{2,3}","group":"t2","meta":"\u03c0({2,3}) = 2"},{"id":"s7","label":"{1,2,3}","group":"t3","meta":"\u03c0({1,2,3}) = 3"}]},{"id":"target","title":"Related view: exact alternatives","groups":[{"id":"targets","label":"Projected states and the separate disabled outcome"}],"nodes":[{"id":"t0","label":"0","group":"targets","meta":"projection fiber"},{"id":"t1","label":"1","group":"targets","meta":"projection fiber"},{"id":"t2","label":"2","group":"targets","meta":"projection fiber"},{"id":"t3","label":"3","group":"targets","meta":"projection fiber"},{"id":"bottom","label":"disabled (no edit)","group":"targets","meta":"Tagged outcome, never a member of T"}]}],"interaction":{"source_view":"source","target_view":"target","projection":{"s0":"t0","s1":"t1","s2":"t1","s3":"t2","s4":"t1","s5":"t2","s6":"t2","s7":"t3"},"operations":[{"name":"insert_1","steps":{"s0":"s1","s1":null,"s2":"s3","s3":null,"s4":"s5","s5":null,"s6":"s7","s7":null},"outcomes":{"t0":[{"node":"t1","witness":"s0"}],"t1":[{"node":"t2","witness":"s2"},{"node":"bottom","witness":"s1"}],"t2":[{"node":"t3","witness":"s6"},{"node":"bottom","witness":"s3"}],"t3":[{"node":"bottom","witness":"s7"}]}},{"name":"remove_1","steps":{"s0":null,"s1":"s0","s2":null,"s3":"s2","s4":null,"s5":"s4","s6":null,"s7":"s6"},"outcomes":{"t0":[{"node":"bottom","witness":"s0"}],"t1":[{"node":"t0","witness":"s1"},{"node":"bottom","witness":"s2"}],"t2":[{"node":"t1","witness":"s3"},{"node":"bottom","witness":"s6"}],"t3":[{"node":"t2","witness":"s7"}]}},{"name":"toggle_1_when_2_present","steps":{"s0":null,"s1":null,"s2":"s3","s3":"s2","s4":null,"s5":null,"s6":"s7","s7":"s6"},"outcomes":{"t0":[{"node":"bottom","witness":"s0"}],"t1":[{"node":"t2","witness":"s2"},{"node":"bottom","witness":"s1"}],"t2":[{"node":"t1","witness":"s3"},{"node":"t3","witness":"s6"},{"node":"bottom","witness":"s5"}],"t3":[{"node":"t2","witness":"s7"}]}}],"initial_source":"s0","initial_target":"t0"}}</script><script>/* Generic map-driven interaction for the Q54 scene grammar. No family dispatch. */
+(function (root) {
+  "use strict";
+
+  function makeModel(bundle) {
+    const data = bundle.interaction;
+    if (!data || !Array.isArray(data.operations) || !data.operations.length) {
+      throw new Error("Interaction needs at least one operation");
+    }
+    const views = new Map(bundle.views.map(view => [view.id, view]));
+    const sourceNodes = new Map(views.get(data.source_view).nodes.map(node => [node.id, node]));
+    const targetNodes = new Map(views.get(data.target_view).nodes.map(node => [node.id, node]));
+    let source = data.initial_source;
+    let target = data.initial_target;
+    let operation = 0;
+    let witness = null;
+    let chosenOutcome = null;
+    if (!sourceNodes.has(source) || !targetNodes.has(target)) throw new Error("Unknown initial node");
+    function selectedOperation() { return data.operations[operation]; }
+    function stepAt(node) {
+      const steps = selectedOperation().steps;
+      return Object.prototype.hasOwnProperty.call(steps, node) ? steps[node] : null;
+    }
+    function snapshot() {
+      const preview = stepAt(source);
+      return {
+        source, target, operation, witness, chosenOutcome,
+        operationName: selectedOperation().name,
+        projected: data.projection[source], preview,
+        previewTarget: preview === null ? "bottom" : data.projection[preview],
+        outcomes: (selectedOperation().outcomes[target] || []).map(outcome => ({...outcome})),
+        steps: {...selectedOperation().steps}
+      };
+    }
+    return {
+      snapshot,
+      sourceLabel: id => sourceNodes.has(id) ? String(sourceNodes.get(id).label) : String(id),
+      targetLabel: id => targetNodes.has(id) ? String(targetNodes.get(id).label) : String(id),
+      selectSource(id) {
+        if (!sourceNodes.has(id)) throw new Error("Unknown source node");
+        source = id; target = data.projection[id]; witness = null; chosenOutcome = null;
+      },
+      selectTarget(id) {
+        if (!targetNodes.has(id)) throw new Error("Unknown related node");
+        target = id; witness = null; chosenOutcome = null;
+      },
+      selectOperation(index) {
+        if (!Number.isInteger(index) || index < 0 || index >= data.operations.length) throw new Error("Unknown operation");
+        operation = index; witness = null; chosenOutcome = null;
+      },
+      selectOutcome(index) {
+        const outcomes = selectedOperation().outcomes[target] || [];
+        if (!Number.isInteger(index) || index < 0 || index >= outcomes.length) throw new Error("Unknown outcome");
+        const outcome = outcomes[index];
+        if (!sourceNodes.has(outcome.witness)) throw new Error("Unknown witness source");
+        source = outcome.witness; witness = source; chosenOutcome = index;
+      },
+      apply() {
+        const next = stepAt(source);
+        if (next === null) return false;
+        if (!sourceNodes.has(next)) throw new Error("Edit destination is not a source node");
+        source = next; target = data.projection[source]; witness = null; chosenOutcome = null;
+        return true;
+      },
+      reset() {
+        source = data.initial_source; target = data.initial_target; operation = 0;
+        witness = null; chosenOutcome = null;
+      }
+    };
+  }
+
+  function mount(bundle, doc) {
+    if (!bundle.interaction) return null;
+    const data = bundle.interaction;
+    const model = makeModel(bundle);
+    const svgs = new Map(Array.from(doc.querySelectorAll("svg[data-view-id]")).map(svg => [svg.dataset.viewId, svg]));
+    const sourceSVG = svgs.get(data.source_view), targetSVG = svgs.get(data.target_view);
+    const sourceEls = new Map(Array.from(sourceSVG.querySelectorAll(".node")).map(node => [node.dataset.nodeId, node]));
+    const targetEls = new Map(Array.from(targetSVG.querySelectorAll(".node")).map(node => [node.dataset.nodeId, node]));
+    const select = doc.getElementById("operation-select");
+    const apply = doc.getElementById("apply-edit");
+    const status = doc.getElementById("step-status");
+    const outcomeStatus = doc.getElementById("outcome-status");
+    const outcomeButtons = doc.getElementById("outcome-buttons");
+    const NS = "http://www.w3.org/2000/svg";
+    const ids = new Map([[sourceSVG,"q54-source-arrow"],[targetSVG,"q54-target-arrow"]]);
+
+    function svgElement(name, attrs, text) {
+      const element = doc.createElementNS(NS, name);
+      Object.entries(attrs || {}).forEach(([key, value]) => element.setAttribute(key, String(value)));
+      if (text !== undefined) element.textContent = String(text);
+      return element;
+    }
+    function attachMarkers(svg, color) {
+      const defs = svgElement("defs");
+      const marker = svgElement("marker",{id:ids.get(svg),viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"});
+      marker.append(svgElement("path",{d:"M 0 0 L 10 5 L 0 10 z",fill:color}));
+      defs.append(marker); svg.prepend(defs);
+    }
+    attachMarkers(sourceSVG,"#087e72"); attachMarkers(targetSVG,"#ba6500");
+    function bounds(element) {
+      return {x:Number(element.dataset.x),y:Number(element.dataset.y),w:Number(element.dataset.width),h:Number(element.dataset.height)};
+    }
+    function route(from, to, ordinal) {
+      const a = bounds(from), b = bounds(to);
+      if (from === to) {
+        const cx = a.x+a.w/2;
+        return {d:`M ${cx-20} ${a.y} C ${cx-65} ${a.y-43}, ${cx+65} ${a.y-43}, ${cx+20} ${a.y}`,
+                x:cx,y:a.y-32};
+      }
+      if (Math.abs(a.y-b.y)<10) {
+        const sy=a.y, ty=b.y, ax=a.x+a.w/2, bx=b.x+b.w/2;
+        const apex = Math.min(sy,ty)-34-7*(ordinal%2);
+        return {d:`M ${ax} ${sy} C ${ax} ${apex}, ${bx} ${apex}, ${bx} ${ty}`,x:(ax+bx)/2,y:apex+3};
+      }
+      const side=Math.max(a.x+a.w,b.x+b.w)+18+6*(ordinal%3);
+      const ay=a.y+a.h/2, by=b.y+b.h/2;
+      return {d:`M ${a.x+a.w} ${ay} C ${side} ${ay}, ${side} ${by}, ${b.x+b.w} ${by}`,x:side-4,y:(ay+by)/2};
+    }
+    function activate(element, action) {
+      element.setAttribute("role","button"); element.setAttribute("tabindex","0");
+      element.addEventListener("click",action);
+      element.addEventListener("keydown",event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); action(); }
+      });
+    }
+    function clearClasses() {
+      for (const element of [...sourceEls.values(),...targetEls.values()]) {
+        element.classList.remove("selected","projected","preview","ambiguous","outcome","witness","pulse");
+        element.setAttribute("aria-pressed","false");
+      }
+    }
+    function flag(map,id,cls) {
+      const node=map.get(id); if(node) node.classList.add(cls);
+    }
+    function reason(index) {
+      model.selectOutcome(index); redraw();
+      const node=sourceEls.get(model.snapshot().source);
+      node.classList.add("pulse");
+      node.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+    }
+    function drawSource(state) {
+      const layer=sourceSVG.querySelector(".dynamic-edges"); layer.replaceChildren();
+      let ordinal=0;
+      for (const [from,to] of Object.entries(state.steps)) {
+        if(to===null) continue;
+        const a=sourceEls.get(from), b=sourceEls.get(to); if(!a || !b) continue;
+        const points=route(a,b,ordinal++);
+        const path=svgElement("path",{d:points.d,class:"operation-path"+(from===state.source?" active":""),
+          "data-edge-id":`step-${from}`,"data-from":from,"data-to":to,"marker-end":`url(#${ids.get(sourceSVG)})`});
+        path.append(svgElement("title",{},`${state.operationName}: ${model.sourceLabel(from)} → ${model.sourceLabel(to)}`));
+        layer.append(path);
+      }
+    }
+    function drawOutcomes(state) {
+      const layer=targetSVG.querySelector(".dynamic-edges");
+      const overlays=targetSVG.querySelector(".dynamic-overlays");
+      layer.replaceChildren(); overlays.replaceChildren(); outcomeButtons.replaceChildren();
+      state.outcomes.forEach((outcome,index) => {
+        const from=targetEls.get(state.target),to=targetEls.get(outcome.node);
+        if(!from || !to) throw new Error("An outcome does not name a supplied target node");
+        flag(targetEls,outcome.node,"outcome");
+        const geometry=route(from,to,index);
+        const title=`Outcome ${index+1}: ${model.targetLabel(outcome.node)}. Reveal witness ${model.sourceLabel(outcome.witness)}.`;
+        const attributes={d:geometry.d,"data-from":state.target,"data-to":outcome.node,"data-witness":outcome.witness,
+          "data-outcome-index":index,"aria-label":title};
+        const hit=svgElement("path",{...attributes,class:"outcome-hit"});
+        hit.addEventListener("click",()=>reason(index)); layer.append(hit);
+        const path=svgElement("path",{...attributes,class:"outcome-path","data-edge-id":`outcome-${index}`,
+          "marker-end":`url(#${ids.get(targetSVG)})`});
+        path.append(svgElement("title",{},title)); activate(path,()=>reason(index)); layer.append(path);
+        overlays.append(svgElement("circle",{cx:geometry.x,cy:geometry.y,r:10,class:"edge-number"}));
+        overlays.append(svgElement("text",{x:geometry.x,y:geometry.y+4,class:"edge-number-text"},index+1));
+        const button=doc.createElement("button"); button.type="button";
+        button.dataset.outcomeIndex=String(index); button.dataset.targetId=outcome.node; button.dataset.witness=outcome.witness;
+        button.textContent=`${index+1}. ${model.targetLabel(outcome.node)} · reveal witness`;
+        button.setAttribute("aria-label",title);
+        if(state.chosenOutcome===index) button.classList.add("active");
+        button.addEventListener("click",()=>reason(index)); outcomeButtons.append(button);
+      });
+    }
+    function redraw() {
+      const state=model.snapshot(); clearClasses(); select.value=String(state.operation);
+      flag(sourceEls,state.source,"selected"); flag(targetEls,state.projected,"projected");
+      flag(targetEls,state.target,"ambiguous");
+      if(state.preview!==null) flag(sourceEls,state.preview,"preview");
+      flag(targetEls,state.previewTarget,"preview");
+      if(state.witness!==null) flag(sourceEls,state.witness,"witness");
+      sourceEls.get(state.source).setAttribute("aria-pressed","true");
+      if(targetEls.has(state.target)) targetEls.get(state.target).setAttribute("aria-pressed","true");
+      apply.disabled=state.preview===null;
+      apply.textContent=state.preview===null?"Edit disabled":"Apply edit";
+      const exact=state.preview===null
+        ? `The edit is disabled at ${model.sourceLabel(state.source)}. No source transition is available.`
+        : `${state.operationName}: ${model.sourceLabel(state.source)} → ${model.sourceLabel(state.preview)}; image ${model.targetLabel(state.projected)} → ${model.targetLabel(state.previewTarget)}.`;
+      const witnessText=state.witness===null?"":` Witness revealed: ${model.sourceLabel(state.witness)}. `;
+      status.textContent=`Selected source: ${model.sourceLabel(state.source)}; related node: ${model.targetLabel(state.projected)}. ${exact}${witnessText}`;
+      outcomeStatus.textContent=`Selected related node: ${model.targetLabel(state.target)}. ${state.outcomes.length} possible outcome${state.outcomes.length===1?"":"s"}${state.outcomes.length?"; each arrow ends at its actual outcome node.":"; this tagged node has no source fiber."}`;
+      drawSource(state); drawOutcomes(state);
+      return state;
+    }
+    data.operations.forEach((operation,index)=>{
+      const option=doc.createElement("option"); option.value=String(index); option.textContent=operation.name; select.append(option);
+    });
+    for(const [id,node] of sourceEls) activate(node,()=>{model.selectSource(id);redraw();});
+    for(const [id,node] of targetEls) activate(node,()=>{model.selectTarget(id);redraw();});
+    select.addEventListener("change",()=>{model.selectOperation(Number(select.value));redraw();});
+    apply.addEventListener("click",()=>{
+      if(model.apply()) {const state=redraw();flag(sourceEls,state.source,"pulse");flag(targetEls,state.projected,"pulse");}
+    });
+    doc.getElementById("reset-view").addEventListener("click",()=>{model.reset();redraw();});
+    redraw();
+    return {model,redraw};
+  }
+
+  const api={makeModel,mount};
+  if(typeof module!=="undefined" && module.exports) module.exports=api;
+  root.Q54Viewer=api;
+  if(typeof document!=="undefined") {
+    const element=document.getElementById("bundle-data");
+    if(element) {
+      try { root.q54Viewer=mount(JSON.parse(element.textContent),document); }
+      catch(error) {
+        const status=document.getElementById("step-status");
+        if(status) status.textContent="The interaction data is invalid: "+error.message;
+        throw error;
+      }
+    }
+  }
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script></body></html>
