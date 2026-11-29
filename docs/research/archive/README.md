@@ -13,7 +13,7 @@ The archived files preserve the historical wording, including their original hea
 
 ## Completed request Q27-request-01
 
-[Issued request](Q27-request-01.md) · [Proof in the requested working report](../responses/pending/Q27-analysis.md#19-undecidability-when-the-policy-chooses-its-own-radius) · [Decision](../addressed/Q27.md). Existence at some finite radius is undecidable. The request is closed with no successor.
+[Issued request](Q27-request-01.md) · [Incorporated full proof, §19](../responses/incorporated/bundle-fb11b43/Q27-analysis.md#19-undecidability-when-the-policy-chooses-its-own-radius) · [Decision](../addressed/Q27.md). Existence at some finite radius is undecidable. The request is closed with no successor.
 
 ## Requests parked after the method-discovery review
 
