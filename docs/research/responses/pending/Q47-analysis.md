@@ -1,0 +1,540 @@
+# Q47-request-01 · Effective assembly synthesis and tests for unbounded width
+
+## Status
+
+**This does not fully resolve Q47.** The remaining obligation is a total decision procedure for bounded clique-width of classes specified by arbitrary finite lists of forbidden induced subgraphs, or an undecidability reduction producing such lists. Neither is established here.
+
+Sections 6.1–6.4 give terminating tests on sparse classes and bounded-degree flips, a test for dense array witnesses, and a reduction of the outstanding decision to monadically dependent classes. For arbitrary input the positive synthesis result is as follows.
+
+> Given a finite forbidden list, there is an algorithm that terminates exactly when the permitted class has bounded clique-width. Whenever it terminates, it returns a sufficient label budget, an exact finite tree grammar, and a terminating parser for every permitted finite graph.
+
+In particular, the proposed possibility that existence is decidable but a sufficient budget cannot be extracted is ruled out. The proof uses a decidable test for each proposed **rank-width** bound. It does not assert a decision procedure for each exact clique-width bound.
+
+All deductions below are proved from the stated definitions and the cited theorems. The literature checks did not identify an applicable total recognition theorem or a finite-forbidden-list undecidability reduction. That search result is not a proof of undecidability, nor a proof that no resolution exists in the literature.
+
+## 1. Precise decision problem
+
+All graphs are finite, simple, and undirected. Write
+
+\[
+\mathcal C_F=\{G: \text{no }H\in F\text{ is isomorphic to an induced subgraph of }G\}.
+\]
+
+The empty graph is an induced subgraph of every graph, including itself. Label budgets are positive integers; choose clique-width zero for the empty graph, which does not affect any boundedness statement.
+
+Define
+
+\[
+B(F)\iff \exists k\ge1\ \forall G\in\mathcal C_F\quad
+\operatorname{cw}(G)\le k.
+\]
+
+### Proposition 1
+
+An assembly grammar satisfying the request exists if and only if \(B(F)\) holds.
+
+**Proof.** Every term over the prescribed \(k\)-label operations evaluates to a graph of clique-width at most \(k\). Coverage therefore implies \(B(F)\). Conversely, if \(k\) bounds the class, the finite automaton constructed in Section 4 accepts exactly the \(k\)-expressions evaluating to members of \(\mathcal C_F\), and every graph in that class has such an expression. The parser in Section 4 terminates by this coverage. ∎
+
+The nontrivial effective question is whether one can decide \(B(F)\) from \(F\), with termination on every input.
+
+## 2. A proposed rank-width bound is decidable
+
+For \(r\ge1\), define
+
+\[
+R(F,r)\iff
+\forall G\in\mathcal C_F\quad\operatorname{rw}(G)\le r.
+\]
+
+### Theorem 2
+
+There is a terminating algorithm, uniform in \(F\) and \(r\), deciding \(R(F,r)\). If the answer is false, it also returns a permitted graph \(H\), with an explicit expression using at most \(2^{r+2}-1\) labels, such that \(\operatorname{rw}(H)>r\).
+
+### 2.1 The imported results and their effectivity
+
+The proof uses three results.
+
+1. **Width comparison.** For every graph \(G\),
+   \[
+   \operatorname{rw}(G)\le\operatorname{cw}(G)
+   \le2^{\operatorname{rw}(G)+1}-1.
+   \]
+   This is Oum–Seymour, Proposition 6.3 [OS].
+
+2. **An explicit obstruction bound.** Every excluded vertex-minor for rank-width at most \(r\), with \(r\ge1\), has at most
+   \[
+   N_r=\frac{6^{r+1}-1}{5}
+   \]
+   vertices. Rank-width does not increase under vertex-minors. These are results of Oum; the size bound is Theorem 5.4 [O].
+
+3. **Effective logic and automata.** For a given finite graph \(J\), one can construct a \(C_2\mathrm{MSO}_1\) sentence asserting that \(J\) is isomorphic to a vertex-minor. Given a label budget and a counting monadic second-order sentence, one can construct a finite tree automaton for expressions whose evaluated graphs satisfy the sentence. See Courcelle–Oum, Theorem 6.5(2) and the automaton construction in the proof of Lemma 6.9 [CO].
+
+Here \(C_2\mathrm{MSO}_1\) permits quantification over vertices and sets of vertices, together with the predicate that a vertex set has even cardinality. A vertex-minor is obtained by vertex deletions and local complementations; local complementation at \(v\) toggles adjacency between each two distinct neighbours of \(v\).
+
+The following argument derives Theorem 2 from these results; it is not a claim that one of the cited papers directly states Theorem 2.
+
+### 2.2 A counterexample of bounded width suffices
+
+We first prove the one-vertex extension inequality
+
+\[
+\operatorname{rw}(G)\le\operatorname{rw}(G-v)+1.\tag{1}
+\]
+
+For a subset \(X\subseteq V(G)\), its cut rank is the rank over \(\mathbb F_2\) of the adjacency matrix with rows indexed by \(X\) and columns indexed by \(V(G)\setminus X\). A rank-decomposition is a subcubic tree whose leaves are bijectively indexed by the vertices. Each tree edge partitions the leaves and thus defines a cut rank; the width is the maximum cut rank. Rank-width is the minimum width over these trees. For graphs of order at most one, it is zero [OS, Section 6].
+
+Take a rank-decomposition of \(G-v\), subdivide one tree edge, and attach a leaf indexed by \(v\) at the new subdivision vertex. For an old cut, the new adjacency matrix has at most one additional row or column, so its rank rises by at most one. Each cut replacing the subdivided edge has the same property. The new cut separating \(v\) has rank at most one. Graphs of order at most two can be checked directly. This proves (1).
+
+Suppose \(R(F,r)\) is false. Choose \(H\in\mathcal C_F\) with \(\operatorname{rw}(H)>r\) and minimum vertex count. The class \(\mathcal C_F\) is closed under deleting vertices, so
+
+\[
+\operatorname{rw}(H-v)\le r
+\qquad(v\in V(H)).
+\]
+
+By (1),
+
+\[
+r<\operatorname{rw}(H)\le r+1.
+\]
+
+Consequently [OS],
+
+\[
+\operatorname{cw}(H)\le K_r:=2^{r+2}-1.
+\]
+
+We have proved the equivalence
+
+\[
+\neg R(F,r)
+\iff
+\exists H\left[
+H\in\mathcal C_F\ \land\
+\operatorname{rw}(H)>r\ \land\
+\operatorname{cw}(H)\le K_r
+\right].\tag{2}
+\]
+
+The reverse implication is immediate. Heredity is essential to the forward implication.
+
+### 2.3 Constructing the sentence uniformly
+
+For each finite graph \(J\), let \(\operatorname{Ind}_J\) be the first-order sentence saying that some distinct vertices induce \(J\): use one variable per vertex of \(J\), assert pairwise distinctness, assert adjacency for every edge of \(J\), and assert nonadjacency for every distinct nonedge. For the empty graph, this sentence is true.
+
+Construct
+
+\[
+\varphi_F=\bigwedge_{J\in F}\neg\operatorname{Ind}_J.
+\]
+
+An empty conjunction is true. Thus \(G\models\varphi_F\) exactly when \(G\in\mathcal C_F\).
+
+Next enumerate all graphs on at most \(N_r\) vertices and retain precisely those of rank-width greater than \(r\). Call this finite list \(\mathcal O_r\). This step is effective: for each finite graph, enumerate the finitely many leaf-indexed cubic trees after suppressing degree-two vertices, compute their cut ranks by binary Gaussian elimination, and minimize their widths. Small orders are handled by the convention above.
+
+There is no need to determine which members of \(\mathcal O_r\) are minimal obstructions. Oum's theorem and vertex-minor monotonicity give
+
+\[
+\operatorname{rw}(G)>r
+\iff
+\exists J\in\mathcal O_r\quad J\le_{\mathrm{vm}}G.\tag{3}
+\]
+
+For the forward direction, choose a vertex-minor \(J\) of \(G\) of minimum vertex count subject to \(\operatorname{rw}(J)>r\). Every vertex-minor of \(J\) with fewer vertices has rank-width at most \(r\), so \(J\) is an excluded vertex-minor in the sense of [O] and has the required size. For the reverse direction, use monotonicity. This minimum is taken by vertex count; local complementation alone can change the isomorphism type without changing the vertex count.
+
+Let \(\operatorname{VM}_J\) be the sentence from [CO, Theorem 6.5(2)]. Its construction is uniform in \(J\): write the first-order sentence specifying \(J\) up to isomorphism and translate it backwards through the fixed vertex-minor transduction of Theorem 6.5(1).
+
+The effectively constructed sentence
+
+\[
+\theta_{F,r}
+=\varphi_F\land
+\bigvee_{J\in\mathcal O_r}\operatorname{VM}_J
+\]
+
+therefore defines exactly the \(F\)-free graphs of rank-width greater than \(r\).
+
+### 2.4 The terminating test
+
+Compile \(\theta_{F,r}\) to a finite tree automaton over \(K_r\)-expressions, using [CO]. Test whether its language is empty.
+
+- If the language is empty, (2) proves \(R(F,r)\).
+- If it is nonempty, extract an accepted term and evaluate it. Its graph is a witness to \(\neg R(F,r)\).
+
+For completeness, tree-automaton emptiness is a finite reachability computation. Initially mark the states attainable at nullary symbols. Repeatedly mark a transition's output when every input state has been marked. Stop when no additional state is marked. The language is nonempty exactly when an accepting state is marked. Store a witnessing term when a state is first marked to obtain an accepted term in the nonempty case.
+
+All enumerations and computations in this test are finite. The bound \(N_r\) establishes uniform effectivity; a non-effective appeal to the existence of finite obstruction sets would not suffice. This proves Theorem 2. ∎
+
+**Caution.** Testing only whether a graph in \(\mathcal O_r\) is itself \(F\)-free would be incorrect. The class \(\mathcal C_F\) need not be closed under local complementation. The proof instead uses an induced-minimal counterexample to obtain the width budget, and then tests the full sentence over expressions of that budget.
+
+## 3. What this settles about recognition and extraction
+
+### 3.1 A synthesis procedure terminating on every positive instance
+
+Given \(F\), run the test for \(R(F,r)\) at \(r=1,2,3,\ldots\). At the first true result, return
+
+\[
+k=2^{r+1}-1
+\]
+
+and the automaton and parser of Section 4.
+
+If \(B(F)\) holds with some clique-width bound \(c\), then rank-width is at most \(c\) [OS], so the search terminates no later than the test at \(r=\max(1,c)\). Conversely, any terminating run has proved a rank-width bound, which gives the returned clique-width bound [OS].
+
+Thus the procedure terminates **exactly** on the positive instances of Q47. In computability terminology, \(B\) is computably enumerable, giving the upper bound
+
+\[
+B\in\Sigma^0_1.
+\]
+
+This does not assert \(\Sigma^0_1\)-completeness or undecidability. Merely writing \(B(F)\) as an existential width quantifier followed by a universal graph quantifier would give a weaker upper bound and would miss Theorem 2.
+
+The two relevant budgets differ:
+
+| Use | Label budget |
+|---|---:|
+| Search for a counterexample to rank-width at most \(r\) | \(2^{r+2}-1\) |
+| Output after proving rank-width at most \(r\) | \(2^{r+1}-1\) |
+
+### 3.2 Recognition cannot be decidable while sufficient-budget extraction is impossible
+
+Suppose a total decider for \(B\) is available. On a positive answer, run the preceding search. Its termination is guaranteed, and it produces all the positive outputs required in the request.
+
+On a negative answer, for each requested budget \(k\), use Theorem 2 with \(r=k\). Since unbounded clique-width is equivalent to unbounded rank-width [OS], the test produces a permitted graph \(G_k\) satisfying
+
+\[
+\operatorname{cw}(G_k)\ge\operatorname{rw}(G_k)>k.
+\]
+
+This gives a terminating witness procedure for every budget, with its totality justified by the negative answer and the decider's correctness theorem. Conversely, a total solver meeting Q47's endpoint decides \(B\). Therefore the total endpoint and boundedness recognition have the same decidability status.
+
+If “recognizable” means only that positive instances can be detected by a procedure permitted to run forever otherwise, that weaker property is already proved, together with budget extraction. Under either reading, no separate inability to extract a sufficient budget remains.
+
+### 3.3 A stream of counterexamples does not decide the negative case
+
+The positive search can output the graph returned by every false test before proceeding to the next \(r\). On an unbounded class, it produces graphs of increasing lower bounds on clique-width indefinitely. On a bounded class, it eventually stops and returns a grammar.
+
+This is a uniform, productive procedure, but it does not return a finite negative answer on an unbounded class. The procedure gives no rule for concluding from a finite initial segment that all future tests will fail. Particular forbidden lists can still have independent finite proofs of unboundedness, as Section 5.2 demonstrates.
+
+Because the positive instances are computably enumerable, a semidecision procedure for all negative instances would suffice to decide the problem: run the two searches in parallel and return the first answer. No such negative semidecision procedure is supplied here.
+
+### 3.4 An equivalent formulation using total computable bounds
+
+The following statements are equivalent:
+
+1. \(B\) is decidable.
+2. There is a total computable function \(h(F)\ge1\) such that whenever \(B(F)\) is true, every graph in \(\mathcal C_F\) has clique-width at most \(h(F)\).
+3. There is a total computable function \(b(m)\ge1\) bounding the clique-width of every bounded class whose forbidden graphs all have at most \(m\) vertices.
+
+**Proof.** For 1 ⇒ 2, use the positive synthesis procedure after a positive decision, and return 1 after a negative decision. For 2 ⇒ 1, decide \(R(F,h(F))\). If \(B(F)\) is true, the guarantee for \(h\) and \(\operatorname{rw}\le\operatorname{cw}\) make this test true. If this test is true, the rank-width/clique-width inequality implies \(B(F)\).
+
+For 1 ⇒ 3, enumerate all subsets of the finite set of isomorphism types of graphs of order at most \(m\), including order zero. Decide \(B\) for each subset, compute a sufficient bound for each positive subset, and take their maximum together with 1. These subsets include an isomorphic version of every forbidden list in question; duplicate entries in a list have no effect. Finally, 3 ⇒ 2 follows by taking \(m=\max(\{1\}\cup\{|V(H)|:H\in F\})\). ∎
+
+A finite maximum in statement 3 exists for each fixed \(m\), simply because there are finitely many lists up to redundancy and isomorphism. That existence argument does not establish that the maxima are bounded by a computable function of \(m\). This is another precise form of the unresolved total-recognition obligation.
+
+## 4. Exact grammar and parser once a budget is obtained
+
+This section completes the synthesis outputs and verifies the edge cases already identified in the request.
+
+Fix \(k\ge1\), and let
+
+\[
+m=\max\bigl(\{1\}\cup\{|V(H)|:H\in F\}\bigr).
+\]
+
+Let \(T_{k,m}\) be the finite set of label-preserving isomorphism classes of graphs on at most \(m\) vertices, with labels in \([k]\). It includes the empty graph type \(\epsilon\). For a labelled graph \(G\), define
+
+\[
+\tau(G)=\{[G[U]]:\ U\subseteq V(G),\ |U|\le m\}.
+\]
+
+An automaton state is a subset of \(T_{k,m}\). A crude finite bound is
+
+\[
+|T_{k,m}|\le\sum_{s=0}^{m}k^s2^{\binom{s}{2}},
+\qquad
+|Q|\le2^{|T_{k,m}|}.
+\]
+
+Enumerate labelled adjacency matrices and quotient by label-preserving isomorphism to construct these states explicitly. The transitions are:
+
+| Operation | Output state |
+|---|---|
+| Empty graph | \(\{\epsilon\}\) |
+| One vertex with label \(i\) | \(\{\epsilon,[v_i]\}\) |
+| Disjoint union, states \(S,T\) | \(\{[A\oplus B]:[A]\in S,[B]\in T,\ |V(A)|+|V(B)|\le m\}\) |
+| Relabel \(i\to j\), state \(S\) | \(\{[\rho_{i\to j}(A)]:[A]\in S\}\) |
+| Add edges between labels \(i\ne j\), state \(S\) | \(\{[\eta_{i,j}(A)]:[A]\in S\}\) |
+
+In the union transition, choose disjoint vertex sets for \(A\) and \(B\) before taking their disjoint union. Different choices give the same labelled isomorphism class.
+
+**Invariant.** The state at every term node is \(\tau(G)\), where \(G\) is that node's evaluated labelled graph.
+
+The nullary cases are immediate. A subset of vertices of a disjoint union is uniquely the union of its subsets from the two child graphs. Conversely, any two such subsets can be selected simultaneously because the child vertex sets are disjoint. Relabelling and adding all edges between two labels commute with restriction to an induced vertex set. These facts prove the invariant by induction on the term.
+
+A state is accepting precisely when none of its types becomes isomorphic to a graph in \(F\) after forgetting labels. Therefore
+
+\[
+t\text{ is accepted}
+\iff
+\operatorname{val}(t)\in\mathcal C_F.
+\]
+
+This establishes soundness for any \(k\); the width bound obtained in Section 3 establishes coverage.
+
+### Parsing and drawing
+
+Given a finite input graph \(G\), first decide whether \(G\in\mathcal C_F\) by enumerating injections from each forbidden graph's vertex set to \(V(G)\) and testing all adjacencies and nonadjacencies. If the test fails, return a forbidden induced subgraph witness.
+
+Otherwise enumerate the finite operation trees in increasing size, retaining accepted trees. Evaluate each retained tree and test whether its unlabelled graph is isomorphic to \(G\), by enumerating vertex bijections when the vertex counts match. Return the first matching tree together with a matching bijection. Under the established width bound this terminates.
+
+The returned syntax tree is itself the assembly diagram. Each creation leaf corresponds to one output vertex; no operation identifies two vertices. A concrete layout is obtained by giving the leaves consecutive horizontal coordinates, assigning each internal node the average coordinate of its descendant leaves, and using depth as its vertical coordinate. Label each node with its operation and draw parent–child segments.
+
+The evaluated graph can also be drawn with finite rational data. Enumerate its vertices as \(v_1,\ldots,v_n\), place \(v_j\) at
+
+\[
+\left(\frac{2j}{1+j^2},\frac{1-j^2}{1+j^2}\right),
+\]
+
+and draw exactly the evaluated edges as straight segments. These points are distinct and lie on the unit circle. Crossings do not create vertices. For \(n=0\), draw no vertices or segments. The matching bijection identifies this drawing's vertices with those of the supplied graph. No claim of planarity or geometric intersection semantics is needed for this assembly drawing.
+
+### Empty specifications and empty graphs
+
+- If \(F\) includes the empty graph, \(\mathcal C_F\) is empty. Budget 1 and an automaton with no accepting states solve the positive synthesis task vacuously. The type construction also rejects every expression because \(\epsilon\) belongs to every reachable state.
+- If \(F\) is empty, every graph is permitted. The subcubic family in Section 5.2 proves that no uniform budget exists.
+- If \(F=\{K_1\}\), only the empty graph is permitted; the grammar consisting of the empty term suffices.
+
+## 5. The separating controls, with explicit witnesses
+
+### 5.1 Two labels can coexist with arbitrarily many interval axes
+
+For \(F=\{P_4\}\), the permitted graphs are the cographs, generated by disjoint union and complete join [DJP, Section 2]. An explicit regular tree grammar, written with finite right-hand-side trees, is
+
+\[
+S\to\epsilon\mid v_1\mid S\oplus S\mid
+\rho_{2\to1}\!\left(
+\eta_{1,2}\bigl(S\oplus\rho_{1\to2}(S)\bigr)
+\right).
+\]
+
+Every expansion ends with all vertices labelled 1. The last production assigns label 2 to the vertices of its second child, joins the two label classes, and restores label 1. Thus it evaluates to complete join. The production trees are finite, so introducing auxiliary states for their proper subtrees converts them to an ordinary finite bottom-up tree automaton. Soundness and coverage follow from the cograph characterization [DJP].
+
+For \(n\ge1\), define
+
+\[
+C_n=K_{2n}-\{a_ib_i:1\le i\le n\}.
+\]
+
+This is the complete join of \(n\) edgeless two-vertex graphs and hence has clique-width at most 2. Its boxicity is exactly \(n\), as the following direct argument shows.
+
+Suppose vertices are assigned products of intervals, with intersection equivalent to graph adjacency. In a given coordinate, suppose the intervals for \(a_i\) and \(b_i\) are disjoint. For every \(j\ne i\), each interval for \(a_j\) or \(b_j\) must intersect both of those disjoint intervals, because the corresponding cross pairs are edges. Both intervals therefore span the gap and intersect each other. This coordinate can separate at most one of the missing pairs. The \(n\) missing pairs consequently require at least \(n\) coordinates.
+
+For an explicit construction in \(n\) coordinates, in coordinate \(i\) assign \([0,1]\) to \(a_i\), \([2,3]\) to \(b_i\), and \([0,3]\) to every other vertex. The products of these intervals have exactly the required intersections. Thus \(\operatorname{box}(C_n)=n\).
+
+### 5.2 Three interval axes can coexist with unbounded assembly width
+
+Define the actual finite forbidden list
+
+\[
+F_3=\{K_1\vee H:\ H\text{ has vertex set }\{1,2,3,4\}\}.
+\]
+
+Here \(\vee\) adds every edge between the two disjoint vertex sets. An explicit finite enumeration of this list is: enumerate the 64 subsets of
+
+\[
+\{12,13,14,23,24,34\},
+\]
+
+and for each subset use that edge set on vertices 1–4, add vertex 0, and add edges \(01,02,03,04\). Duplicate isomorphism types can be retained.
+
+A graph with a vertex of degree at least four induces a member of this list on that vertex and four neighbours. Conversely, a graph inducing any member of the list has a vertex of degree at least four. Therefore
+
+\[
+\mathcal C_{F_3}=\{G:\Delta(G)\le3\}.
+\]
+
+Adiga–Chandran prove that every graph of maximum degree at most three has boxicity at most three, with a linear-time construction [AC].
+
+For an explicit sequence of permitted graphs, let
+
+\[
+V(W_n)=\{(i,j,d):1\le i,j\le n,\ d\in\{N,E,S,W\}\}.
+\]
+
+Add the four cycle edges \(NE,ES,SW,WN\) for each fixed pair \((i,j)\). Also add
+
+\[
+(i,j,E)(i,j+1,W)\quad(j<n),
+\qquad
+(i,j,S)(i+1,j,N)\quad(i<n).
+\]
+
+Every vertex has two cycle neighbours and at most one additional neighbour, so \(W_n\in\mathcal C_{F_3}\). Contracting each four-cycle yields the \(n\times n\) grid \(Q_n\).
+
+We give the necessary treewidth lower bound explicitly. In \(Q_n\), the connected vertex sets \(R_i\cup C_j\), formed from row \(i\) and column \(j\), pairwise intersect. Any vertex set of size less than \(n\) misses a row and a column and therefore misses one of these unions. In a tree decomposition, the bag indices meeting any connected vertex set form a subtree. These subtrees pairwise intersect, so the Helly property for subtrees of a tree gives a bag meeting every union. That bag has at least \(n\) vertices. Thus \(\operatorname{tw}(Q_n)\ge n-1\).
+
+For the Helly property used here, root the indexing tree and choose a subtree whose root-most vertex has greatest depth. Pairwise intersection implies that this vertex belongs to every other subtree: the two root-most vertices lie on the path from the root to any intersection vertex, and the chosen one lies between the other root-most vertex and that intersection vertex.
+
+Treewidth cannot increase under the contractions above: in a tree decomposition replace both endpoints of each contracted edge by the new vertex; their sets of bag indices intersect at a bag for that edge, so the new vertex's bag indices remain connected. Hence
+
+\[
+\operatorname{tw}(W_n)\ge\operatorname{tw}(Q_n)\ge n-1.
+\]
+
+Gurski–Wanke prove that a graph with no \(K_{t,t}\) subgraph satisfies
+
+\[
+\operatorname{tw}(G)\le3\operatorname{cw}(G)(t-1)-1
+\qquad(t>1).
+\]
+
+See [GW]. Since \(\Delta(W_n)\le3\), it has no \(K_{4,4}\) subgraph. Consequently
+
+\[
+n-1\le9\operatorname{cw}(W_n)-1,
+\qquad
+\operatorname{cw}(W_n)\ge n/9.
+\]
+
+For each budget \(k\ge1\), the graph \(W_{9k+1}\) is therefore an explicitly specified permitted graph with clique-width greater than \(k\). This proves the required quantified failure statement for the particular finite list \(F_3\).
+
+## 6. Partial decisions for unbounded width
+
+### Scope of related results
+
+The following distinctions matter to the unresolved obligation.
+
+**A fixed graph is not a graph class.** An algorithm computing or approximating the clique-width of one finite graph does not decide whether a finite forbidden list admits graphs of arbitrarily large width. Theorem 2 supplies more than individual recognition, but only for a specified rank-width threshold.
+
+**Restricted forbidden-list classifications are not arbitrary-list recognition.** The survey cited in the request is correctly titled *Clique-Width for Hereditary Graph Classes*, by Dąbrowski, Johnson, and Paulusma [DJP]. Its classifications do not supply the requested uniform algorithm. A list of unresolved special cases in an older survey is also not, by itself, evidence that the uniform decision problem has been proved undecidable or remains open today.
+
+**A supplied tree interpretation already gives the missing kind of presentation.** Dumas–Lopez's 2026 decision result for labelled well-quasi-ordering takes an MSO interpretation from finite trees as input [DL, Theorem 4]. It does not construct such an interpretation from arbitrary \(F\). Their concluding section explicitly identifies the bounded-clique-width assumption as a limitation.
+
+**Other undecidable properties of finite-forbidden classes do not transfer automatically.** Braunfeld proves undecidability of the joint embedding property from finite forbidden induced-subgraph lists [B, Theorem 1.2]. That decision predicate is not \(B(F)\). A reduction to Q47 would still have to construct a finite list and prove the required equivalence for its width, including a uniform bound for every permitted graph in the bounded branch.
+
+**Arbitrarily large permitted graphs do not imply unbounded width.** If no forbidden graph is complete, all complete graphs survive; if no forbidden graph is edgeless, all edgeless graphs survive. Conversely, forbidding a clique \(K_s\) and an edgeless graph on \(t\) vertices bounds graph order by the finite Ramsey theorem. The latter finiteness can be proved by the recurrence \(R(s,t)\le R(s-1,t)+R(s,t-1)\), with \(R(1,t)=R(s,1)=1\): partition a vertex's remaining vertices into neighbours and nonneighbours and apply induction. Thus even infinitude of a finite-forbidden class has a direct decision test; a computation encoding must specifically control width. Handle an empty forbidden graph first, since it makes the class empty.
+
+### 6.1 Deciding whether sparse graphs witness unbounded width
+
+Call a forest a *tripod forest* if each component has at most three leaves. Let
+$\mathcal S$ consist of these forests and $\mathcal T$ of their line graphs.
+Both families are hereditary. In a line graph, restricting to selected vertices
+amounts to retaining the corresponding edges of the original forest.
+
+**Proposition 3.** For an arbitrary finite $F$, the following are equivalent.
+
+1. For some $t\ge2$, the graphs in $\mathcal C_F$ with no $K_{t,t}$ subgraph have unbounded clique-width.
+2. $F\cap\mathcal S=\varnothing$ or $F\cap\mathcal T=\varnothing$.
+3. The graphs in $\mathcal C_F$ with maximum degree at most four have unbounded clique-width.
+
+**Proof.** Fix $t\ge2$ and add to $F$ every graph on $2t$ vertices that contains a spanning $K_{t,t}$ as a subgraph. Call the resulting list $F_t$. Its class is exactly the slice in (1) for this $t$. It forbids both a clique and a complete bipartite graph. On this slice bounded clique-width implies bounded treewidth by [GW]. Bounded treewidth implies bounded clique-width by the standard width comparison. Lozin and Razgon's Theorem 4 therefore makes boundedness equivalent to $F_t$ containing both a tripod forest and the line graph of a tripod forest. In particular, if $F$ already contains both, (1) fails for every $t$. [Lozin and Razgon, *Tree-width dichotomy*](https://wrap.warwick.ac.uk/id/eprint/163199/1/WRAP-Tree-width-dichotomy-2022.pdf) · [Corneil and Rotics, *On the relationship between clique-width and treewidth*](https://doi.org/10.1137/S0097539701385351)
+
+For (2) implies (3), instead add the finite list $D$ of graphs on six vertices with a universal vertex. This restricts the class to maximum degree four. Every member of $\mathcal S$ has maximum degree at most three, and every member of $\mathcal T$ has maximum degree at most four since each endpoint of an edge has at most two other incident edges. Thus $D$ contributes no member of either family. If (2) holds, Lozin and Razgon give unbounded treewidth for $\mathcal C_{F\cup D}$. Its degree bound excludes $K_{5,5}$, so [GW] gives unbounded clique-width. This also proves (3) implies (1) with $t=5$. ∎
+
+The criterion is effective directly on $F$. For a candidate line graph on $h$ vertices one need only enumerate forests with $h$ edges and no isolated vertices. Their order is at most $2h$. The empty root forest covers $h=0$. When (2) holds, Theorem 2 applied to $F\cup D$ at $r=k$ returns a degree-at-most-four counterexample to budget $k$.
+
+One can also recognize exactly when the *entire* class excludes some $K_{t,t}$ as a subgraph. Test whether $F$ contains a clique and a graph induced in a complete bipartite graph, allowing one part of size zero. Necessity follows by testing large cliques and large balanced complete bipartite graphs. For sufficiency, a forbidden clique $K_p$ rules out a clique of size $p$ on either side of a biclique. If the second forbidden graph embeds in $K_{s,s}$, Ramsey's theorem gives independent $s$-sets on both sides of every $K_{R(p,s),R(p,s)}$ subgraph of a $K_p$-free graph. They induce $K_{s,s}$, a contradiction. The empty forbidden graph is immediate. On every input passing this recognition test, Proposition 3 decides Q47 with both outcomes. Complementing every graph in $F$ gives a second such test since the cut matrices of a graph and its complement differ by an all-ones matrix, of rank at most one. The same rank-decomposition bounds their rank-widths within one of each other. Positive outputs for the original $F$ then come from Section 3.
+
+### 6.2 Recognizing infinite families of dense witnesses
+
+There is a separate decision test for forbidden lists admitting a Brignall–Cocks array. The following version allows the relation between distant columns to be given by a monadic second-order formula on a word. In particular it searches all four-letter arrays with empty bond relation in one finite computation.
+
+Use columns $i\in\mathbb N$ and rows $a\in\mathbb N$. A word on a finite alphabet supplies a link type $\alpha_i\in\{0,1,2,3\}$ and a bit $\gamma_i$ at each column. Within column $i$ every pair of distinct vertices is adjacent if $\gamma_i=1$, and none is adjacent otherwise. Between $(i,a)$ and $(i+1,b)$ the four link types test respectively $a=b$, $a\ne b$, $a\ge b$ and $a<b$. Between nonconsecutive columns adjacency depends only on the bond predicate $\beta(i,j)$. Write $\mathcal G^\delta$ for all finite induced subgraphs of this array, with $\delta=(\alpha,\beta,\gamma)$. Brignall and Cocks characterize unbounded clique-width of $\mathcal G^\delta$ by the number of distinct first-row neighbourhoods in the second row on finite initial intervals of columns. [Brignall and Cocks, *A framework for minimal hereditary classes of graphs of unbounded clique-width*, §§2–3 and Theorem 3.16 in the author manuscript](https://www.rbrignall.org.uk/papers/cw-framework.pdf)
+
+**Proposition 4.** Given $F$, a finite column alphabet with the two letter maps above, and an MSO formula for the bonds on the ordered column word, one can decide whether **some** infinite word defines an unbounded-width $\mathcal G^\delta\subseteq\mathcal C_F$. On success one can return an ultimately periodic word and, for each budget, a finite permitted graph exceeding it. The bond formula is evaluated on the smaller and larger column in that order, so the resulting adjacency is symmetric.
+
+**Proof.** For a forbidden graph $H$ on $h$ vertices, enumerate all weak orders of the $h$ row indices, including ties. For each weak order, existentially quantify $h$ column positions in the word. Require distinct columns for vertices tied in row. Test each pair for the edge or nonedge prescribed by $H$. Equality of columns, succession of columns and the bond formula are word predicates. Every comparison of rows needed at that pair has already been fixed by the weak order. The disjunction expresses an induced copy of $H$. Indeed the row order of any actual copy occurs in the disjunction, and each guessed weak order can be realized by consecutive row numbers starting with 1. The empty graph gives the true sentence. Negating these occurrence formulas and taking their conjunction expresses $\mathcal G^\delta\subseteq\mathcal C_F$.
+
+Let $A(x,z)$ be adjacency from row 1 in column $x$ to row 2 in column $z$. This too is a word formula. Require an infinite set $X$ of columns satisfying
+\[
+ \forall x,y\in X\quad x\ne y\ \Longrightarrow\
+ \exists z\ \big(A(x,z)\mathbin{\mathrm{xor}} A(y,z)\big).
+\]
+Infinitude of $X$ says that it contains a position above every given position. For any $d$ members of such a set, one initial interval contains those $d$ columns and a distinguishing column for each pair. The two-row parameter on this interval is at least $d$. Conversely, if there were only finitely many distinct infinite neighbourhoods, restricting them to any initial interval would give at most that many. With infinitely many neighbourhoods choose the least representative of each. Thus the sentence expresses exactly the unboundedness condition of the cited theorem.
+
+Conjoin both conditions and compile to a Büchi word automaton. Nonemptiness is equivalent to a reachable accepting state on a nonempty directed cycle. Reading a path to that state and then repeating the cycle produces the required word. On this word, every entry of a finite rectangle is computable by evaluating the bond formula with two marked positions, again by the word-automaton construction. Enumerate square prefixes and compute their rank-width as in Section 2. Every finite induced subgraph of the array lies in some square prefix. By monotonicity and the width inequalities some prefix has rank-width greater than any specified $k$. Return that ordinary graph. [Büchi's theorem and effective translation on infinite words](https://www.cs.toronto.edu/~wehr/buchis_theorem_relating_finite_automata_on_streams_and_S1S.pdf) ∎
+
+One may enumerate all choices of finite alphabet, letter maps and bond formulas. This gives a negative semidecision procedure on the inputs admitting at least one witness of this form. The success certificate is finite even when the first word considered as a possible witness was aperiodic. Exhaustiveness for arbitrary unbounded classes would require a further structural implication. For example, bounded-degree classes admit no unbounded array of this form. A clique column, a nonempty bond or a nonmatching link yields finite induced subgraphs having a vertex of arbitrarily large degree. If all links are matchings and all columns and bonds are edgeless, each row is a path and the whole age has bounded clique-width. Proposition 3 detects the degree-three control by a different argument.
+
+### 6.3 A terminating test after a bounded number of adjacency changes between groups
+
+Fix integers $q\ge1$ and $d\ge0$. Give each vertex one of $q$ colours, and choose a symmetric $q\times q$ bit matrix $M$. An *$M$-flip* toggles adjacency of distinct $x,y$ when $M_{c(x),c(y)}=1$. Write $\mathcal D_{q,d}(F)$ for the members of $\mathcal C_F$ obtainable by such a flip from a graph of maximum degree at most $d$. Colours and $M$ may differ between instances.
+
+**Theorem 5.** Bounded clique-width of $\mathcal D_{q,d}(F)$ is decidable uniformly in $F,q,d$. For an unbounded slice the algorithm supplies a finite certificate and permitted graphs exceeding each label budget. In particular each fixed pair $q,d$ yields a terminating search for negative witnesses for Q47.
+
+**The bounded case.** The class is hereditary by restricting its colouring. It has an effective $\mathrm{MSO}_1$ sentence: disjoin over the finitely many tables $M$, guess the colour sets forming a partition, and forbid a vertex with $d+1$ distinct neighbours in the flipped adjacency relation. Include $\varphi_F$. The proof of Theorem 2 uses only heredity and an effective $C_2\mathrm{MSO}_1$ sentence for the class. Thus Section 3 semidecides boundedness on this slice and extracts the assembly budget. Compiling the membership sentence at that budget gives a grammar for the slice.
+
+**Working before the flip.** Fix $M$. For every $H\in F$ and every assignment of $q$ colours to $V(H)$, flip that coloured graph and place the result in a finite coloured list $P$. A coloured graph $G$ avoids $P$ as colour-preserving induced subgraphs exactly when its flip avoids $F$, since flipping is an involution and commutes with restriction. Across a cut the matrix of toggles factors through the $q$ colour indicators on each side, so has binary rank at most $q$. Cut rank, and hence rank-width, changes by at most $q$ in either direction. Since there are finitely many $M$, the slice has unbounded clique-width exactly when for one such list $P$ the underlying graphs of its degree-at-most-$d$ coloured models have unbounded clique-width.
+
+Set $m=\max(\{1\}\cup\{|V(H)|:H\in F\})$. A *theta* consists of three internally disjoint paths between the same two poles, with all paths of length at least two. Search all finite thetas $T$ of girth greater than $2m+6$. Take $B=T$ or $B=L(T)$ and try all $q$-colourings of $B$. The certificate test is finite for each candidate: require $\Delta(B)\le d$ and require the disjoint union of $m$ identically coloured copies of $B$ to avoid $P$.
+
+**Why a certificate suffices.** For $n\ge3$ take a cover of $T$ with sheets indexed by $(i,j)\in(\mathbb Z/n)^2$. Lift its three pole-to-pole paths so that they connect the left pole on sheet $s$ to the right pole on sheets $s$, $s+(1,0)$ and $s+(0,1)$ respectively. Use a separate path interior for each lift. At every vertex, projection is a bijection on incident edges. Contracting the lifted first paths and suppressing the other path interiors gives the toroidal square grid. Its treewidth is at least $n-1$ by Section 5.2. Write $T_n$ for this cover and use $B_n=T_n$ or $B_n=L(T_n)$ according to the certificate, pulling colours back from $B$. The line-graph case also has unbounded treewidth: replace each edge-vertex in a bag of a decomposition of $L(T_n)$ by both its endpoints. Bags containing a given original vertex form a connected set, since its incident edges form a clique in the line graph. The resulting decomposition gives $\operatorname{tw}(T_n)+1\le2(\operatorname{tw}(L(T_n))+1)$.
+
+Every connected induced subgraph on at most $m$ vertices in $B_n$ embeds, colours included, in $B$. For the vertex case its vertices lie in a radius-$m$ ball. For the line-graph case the endpoints of its edges lie in a radius-$(m+1)$ ball of $T_n$. Balls of this radius project isomorphically to the corresponding balls in $T$: the girth assumption makes the base ball a tree, and lifting the unique paths from its centre identifies its copy around the chosen lift. Incidence of selected edges is therefore preserved in both directions. For any set of at most $m$ vertices in $B_n$, put its different connected components into different copies of $B$. This realizes its entire induced coloured type, including the nonedges between components. The certificate thus implies $P$-avoidance of every $B_n$. Local isomorphism also preserves the degree bound. By [GW] and bounded degree, their clique-width is unbounded. The bound of $q$ on the change in cut rank gives unbounded width after flipping as well. To output a graph for budget $k$, compute rank-width on the successive finite flipped graphs until it exceeds $k$.
+
+**Why the search finds a certificate.** Suppose permitted coloured graphs of degree at most $d$ have unbounded clique-width before the flip. Their treewidth is unbounded. Korhonen's induced grid theorem and wall corollary yield in these graphs induced subdivisions of arbitrarily large walls or line graphs of such subdivisions. Retain the colours on their vertices. [Korhonen, *Grid Induced Minor Theorem for Graphs of Small Degree*](https://arxiv.org/abs/2203.13233)
+
+For any $b$, a sufficiently large such wall contains $b$ pairwise anticomplete induced thetas of girth greater than $2m+6$. Here is a direct construction in the interior of the elementary brick wall, with all horizontal edges and vertical edges from $(x,y)$ to $(x,y+1)$ whenever $x+y$ is even. Use the vertical zigzags on the strips $x\in\{-1,0\}$ and $x\in\{L,L+1\}$ between heights $0$ and $2h$, trimmed to endpoints on $x=0$ and $x=L$, respectively. Connect them by horizontal paths at heights $0,h,2h$. Take $h\ge3$ and $L>2m+6$. The two middle contacts are the poles. The three routes between them are induced and internally disjoint. There are no edges between path interiors since the horizontal rows are separated and only their end columns touch the strips. Translate copies of the rectangle with gaps of at least two columns and the same brick parity. Subdividing wall edges only lengthens the chosen paths. In a line graph of a subdivided wall, select the edge-vertices of each such theta to obtain pairwise anticomplete induced $L(T)$ patches.
+
+There are finitely many possible sets of connected coloured induced types on at most $m$ vertices. Taking $b$ sufficiently large gives $m$ patches of the same type set. Choose one patch as $B$. Every induced type on at most $m$ vertices occurring in $m$ disjoint copies of $B$ occurs in the original permitted graph: assign each connected component to a distinct one of the selected patches and use equality of their type sets. Therefore $m$ copies of $B$ avoid $P$, and $B$ inherits the degree bound. This is a certificate in the enumeration. Running this search for all $M$ alongside the bounded-case search decides the slice. ∎
+
+**Limit of this test.** The finite list
+\[
+ F_{\rm bi}=\{C_3,C_5,C_7,P_7,C_6,3K_2\}
+\]
+defines the bichain graphs. They have unbounded clique-width and every proper hereditary subclass has bounded clique-width. They include every half-graph, with cross edges $a_i b_j$ for $i\le j$ and no edges within either side. [Atminas, Brignall, Lozin and Stacho, *Minimal classes of graphs of unbounded clique-width defined by finitely many forbidden induced subgraphs*](https://www.rbrignall.org.uk/papers/bichain-min.pdf)
+
+Fix $q,d$ and take a half-graph of order $2q^2(d+2)$. In every colouring some $d+2$ indices have the same ordered pair of colours $(c(a_i),c(b_i))$. The table acts uniformly on cross pairs from these indices. Without a cross toggle, the earliest selected $a_i$ has at least $d+2$ neighbours. With a cross toggle, the latest selected $a_i$ has at least $d+1$. Thus the half-graph lies outside $\mathcal D_{q,d}(F_{\rm bi})$. This slice is a proper hereditary subclass and hence has bounded width. Searching over all $q,d$ in Theorem 5 cannot certify unboundedness for this one finite input. The bichain array in Table 1 of Brignall and Cocks uses alternating link types and bonds specified by order and parity, so Proposition 4 does certify this input.
+
+### 6.4 Reducing the general decision to monadically dependent classes
+
+A graph class is *monadically independent* if one first-order transduction, using finitely many freely chosen unary colours, can produce every finite graph from members of the class. Otherwise it is *monadically dependent*. Bounded clique-width implies monadic dependence. Indeed bounded clique-width classes are contained in MSO transductions of trees, and the image of trees under such a transduction has bounded clique-width. Compose with the proposed first-order transduction and use unbounded clique-width of the subcubic examples in Section 5.2. [Courcelle and Oum, §§5–6](https://www.labri.fr/perso/courcell/Textes1/BC-Oum%282007%29.pdf)
+
+**Proposition 6.** For a finite forbidden list, monadic independence is semidecidable, with a finite certificate of unbounded clique-width. Consequently a decision procedure for Q47 under the sole promise that $\mathcal C_F$ is monadically dependent would give a decision procedure on all inputs.
+
+**Proof.** Use the induced-subgraph characterization by Dreier, Mählmann and Toruńczyk in its formulation with flips between entire layers. A hereditary class is monadically independent precisely when for some $r\ge1$, at every order $n$ it contains a flipped star, clique or half-graph $r$-crossing, or a comparability grid. For fixed $r$ there are only three crossing types and finitely many symmetric flip tables on their $r+2$ layers. The comparability grid has no table. Each fixed choice at order $n$ embeds inducedly at every greater order. Thus one choice works for all orders whenever their union works for all orders. [Dreier, Mählmann and Toruńczyk, *Flip-Breakability*](https://arxiv.org/abs/2403.15201) · [Layer definitions and the layerwise statement, §§2.2 and 7.3](https://media.suub.uni-bremen.de/bitstream/elib/8304/3/maehlmann-thesis.pdf)
+
+For a fixed choice, a *single order* $m=\max(\{1\}\cup\{|V(H)|:H\in F\})$ tests all orders. The two sets of crossing roots have one coordinate each, $a_i$ or $b_j$. Each of the $r$ interior layers has a vertex $(i,j)$ for every pair of indices. In a star crossing these layers are the interiors of the subdivided $a_i b_j$ paths. The clique version completes each root's first or last neighbours to a clique. The half-graph version uses comparisons $i\le i'$ and $j\le j'$ for root-to-end adjacencies. For all three, an increasing renumbering of the first indices and an independent increasing renumbering of the second indices preserve all pair types when layers are kept fixed. Layerwise flips preserve this invariance. The same argument works for the comparability grid, where adjacency is comparability in the coordinatewise order on pairs. Any induced copy of $H$ uses at most $m$ distinct first coordinates and at most $m$ distinct second coordinates. Compress each list in its own order into $[m]$. This yields the same copy at order $m$. Thus the finite graph at order $m$ is permitted exactly when all orders are permitted.
+
+Enumerate $r$ and the choices at that $r$, and test the graphs at order $m$. A success certifies the full infinite family, hence independence and unbounded clique-width. Every independent input eventually succeeds. For any proposed budget Theorem 2 now finds a permitted counterexample.
+
+For the last assertion run three searches concurrently: positive synthesis from Section 3, the independence search, and the proposed promise algorithm. Return a positive decision only upon successful synthesis. Return a negative decision upon a certificate of independence or a negative answer from the promise algorithm. A false negative is impossible because every bounded input satisfies the promise. An unbounded dependent input receives its negative answer from the promise algorithm. An independent input receives its certificate even if the promise algorithm gives an arbitrary answer or fails to halt there. The reverse reduction is restriction of a total solver to the promise. ∎
+
+The narrower promise still admits both outcomes. Cographs supply the bounded case. Classes of fixed maximum degree are monadically dependent (indeed nowhere dense classes are monadically stable), and the degree-three control has unbounded width. Proposition 3 handles that example. No proof here covers every monadically dependent unbounded class by the certificates in Sections 6.1–6.3. [Mählmann, *Monadically stable and monadically dependent graph classes*, introduction and §2](https://media.suub.uni-bremen.de/bitstream/elib/8304/3/maehlmann-thesis.pdf)
+
+## 7. Exact remaining obligation
+
+| Requirement from Q47 | Status established here |
+|---|---|
+| Equivalence of successful grammar and bounded clique-width | Proved |
+| Exact grammar at any supplied sufficient budget | Constructed and proved |
+| Terminating parser for every permitted graph after success | Constructed and proved |
+| Effective sufficient-budget extraction on every positive input | Proved by Theorem 2 and the increasing-rank-width search |
+| Possibility of decidable existence but impossible extraction | Ruled out |
+| Counterexample for every budget on a class already proved unbounded | Uniform procedure given; explicit family also given for \(F_3\) |
+| Separation from a uniform bound on interval axes | Proved in both directions |
+| Recognition on classes excluding a biclique subgraph, or their complements | Decided in Section 6.1 |
+| Existence of an unbounded array with specified MSO bond rule and arbitrary column word | Decided in Section 6.2 |
+| Boundedness after a fixed number of colour groups and a fixed degree bound | Decided in Section 6.3 |
+| Unboundedness on every monadically independent input | Finite certificate found by Section 6.4 |
+| Total recognition for arbitrary finite \(F\) | **Not established** |
+| Undecidability reduction producing the actual finite \(F\) | **Not established** |
+
+The one unresolved decision predicate is
+
+\[
+\boxed{\text{Given finite }F,\text{ decide whether }\exists r\ge1\ R(F,r).}
+\]
+
+Each test \(R(F,r)\) terminates. The positive search extracts the required outputs. A terminating negative branch, or a proof that no total decision algorithm exists, is still required to fully resolve Q47.
+
+## References
+
+- **[OS]** Sang-il Oum and Paul Seymour, *Approximating clique-width and branch-width*, Journal of Combinatorial Theory, Series B 96 (2006), 514–528. [Author PDF](https://web.math.princeton.edu/~pds/papers/rankwidth/paper.pdf). Proposition 6.3 is the width comparison.
+- **[O]** Sang-il Oum, *Rank-width and vertex-minors*, Journal of Combinatorial Theory, Series B 95 (2005), 79–100. [Author preprint](https://mathsci.kaist.ac.kr/~sangil/pdf/vminor1.pdf), [2009 corrigendum](https://mathsci.kaist.ac.kr/~sangil/pdf/vertexminor-corrigendum.pdf). Theorem 5.4 gives the explicit obstruction-size bound; the corrigendum repairs an inequality in the proof of Lemma 5.3 without changing this bound.
+- **[CO]** Bruno Courcelle and Sang-il Oum, *Vertex-minors, monadic second-order logic, and a conjecture by Seese*, Journal of Combinatorial Theory, Series B 97 (2007), 91–126. [Published paper](https://www.labri.fr/perso/courcell/Textes1/BC-Oum%282007%29.pdf), [DOI](https://doi.org/10.1016/j.jctb.2006.04.003). Theorem 6.5(2) gives the vertex-minor sentence; the proof of Lemma 6.9 explicitly constructs the automaton from the integer budget and the sentence.
+- **[DJP]** Konrad K. Dąbrowski, Matthew Johnson, and Daniël Paulusma, *Clique-Width for Hereditary Graph Classes*, Surveys in Combinatorics 2019, 1–56. [arXiv:1901.00335](https://arxiv.org/abs/1901.00335), [DOI](https://doi.org/10.1017/9781108649094.002).
+- **[GW]** Frank Gurski and Egon Wanke, *The Tree-Width of Clique-Width Bounded Graphs without \(K_{n,n}\)*, WG 2000, LNCS 1928, 196–205. [Publisher page and theorem in abstract](https://link.springer.com/chapter/10.1007/3-540-40064-8_19).
+- **[AC]** Abhijin Adiga and L. Sunil Chandran, *Representing a cubic graph as the intersection graph of axis-parallel boxes in three dimensions*, SIAM Journal on Discrete Mathematics 28(3) (2014), 1515–1539. [arXiv:1108.5635](https://arxiv.org/abs/1108.5635), [DOI](https://doi.org/10.1137/120861795).
+- **[DL]** Maël Dumas and Aliaume Lopez, *Well-Quasi-Ordered Classes of Bounded Clique-Width*, LICS 2026, LIPIcs 380, Article 38. [Full conference text](https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/html/LIPIcs.LICS.2026.38/LIPIcs.LICS.2026.38.html).
+- **[B]** Samuel Braunfeld, *The undecidability of joint embedding and joint homomorphism for hereditary graph classes*, Discrete Mathematics and Theoretical Computer Science 21:2 (2019), Article 9. [Paper](https://dmtcs.episciences.org/articles/5923/download).
