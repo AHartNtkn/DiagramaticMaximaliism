@@ -64,7 +64,11 @@ These three panels expose three distinct quality phenomena:
 - *Unassigned visual burden (panel b):* Keeping $a = 2, b = 3$ and adding four prominent center dots or four loud textures asserts nothing false, yet forces the reader to look past four salient marks that do zero mathematical work. Erasing them leaves every reading intact.
 - *Warranted cue alignment (panel c):* Giving the two $a b$ rectangles a matching soft tint *does* add ink, yet earns its keep if the task asks the reader to locate the paired terms in one glance. Notice the sharp distinction between *locating* the pair (where shared tint helps) and *justifying* why their areas agree (which still rests on the side lengths $a$ and $b$).
 
-The same lens clarifies classic notation tradeoffs outside geometry: a wire crossing in an incidence graph forces the eye through an event that asserts *no* incidence, whereas in a permutation swap-history diagram that very crossing *is* the mathematical event. Likewise, drawing an unordered decomposition left-to-right can falsely suggest a sibling order, yet a stable order can still speed up finding a named part.
+=== Comparing Two Views of a Relation
+
+Place A above B on one line and Y above X on another. Draw the two incidences A–X and B–Y as straight wires. Both wires carry information. Their intersection adds a visible event that carries none. Exchanging X and Y removes it if the display order is free. Now draw all four possible incidences. In every ordering the two diagonals cross once. That cost belongs to straight two-column wiring for this relation. A two-by-two matrix exposes the same four answers by cell lookup and has no routes to trace. A full matrix also reserves space for every possible pair, which matters on a sparse relation.
+
+The crossing count follows from endpoint order. Its effect on a person's reading speed calls for evidence about the task and the reader. In a swap history the crossing itself can record the required event. In the square proof an accidental equality of lengths can attract attention even with no wires at all. In each case, ask which visible relationships the reader can use and which they must look past.
 
 === What a Quality Toolkit Can Already Compute
 
