@@ -15,7 +15,7 @@ The results below establish:
 5. An explicit promised automatic input whose indecomposable relation is not automatic.
 6. A finitely generated recognizable counterexample to bounding the remaining length differences after removing unilateral factors from both ends.
 
-Sections 6.5–6.6 give an obstruction using unilateral factors and a total decision for unary interval fibres under the stated projection hypotheses. Section 7.1 gives a decision for bounded word expressions and proves undecidability of testing atoms in an arbitrary automatic region. The remaining obligation is stated precisely in Section 10. The absence of a solution in this analysis is not a claim that the problem is open in the literature.
+Section 5 gives a finite-band test and a gap criterion for one-sided differences. Sections 6.5–6.8 give additional decisions and obstructions using unilateral words, unary costs and finite monoids. Section 7.1 gives a decision for bounded word expressions and proves undecidability of testing atoms in an arbitrary automatic region. The remaining obligation is stated precisely in Section 10. The absence of a solution in this analysis is not a claim that the problem is open in the literature.
 
 ## 1. Definitions
 
@@ -228,6 +228,20 @@ A finite \(C_D\) need not equal the atom set at that particular \(D\); the pruni
 
 Equation (5) is a reduction to an unbounded existence question over a computable family of regular languages. It does not by itself decide that existence question.
 
+### A finite band that detects a bound on first-factor differences
+
+Write \(\delta(u,v)=|u|-|v|\). Complete and determinize the input automaton. On each unilateral alphabet its transitions generate a finite monoid of state transformations. Choose \(h\ge1\) bounding the lengths of shortest nonempty representatives for all transformations realized by nonempty words on either tape. This includes the identity whenever a nonempty word realizes it. The bound is effective by breadth-first search from the identity, recording whether any letter has been read.
+
+**Lemma.** Fix \(D\ge0\) and any set \(F\subseteq R_+\) with \(|\delta(f)|\le D\) for every \(f\in F\). If every nonidentity member of \(R\) of difference at most \(D+h\) in absolute value lies in \(FR\), then \(R_+\subseteq FR\). In particular Section 3's finite-kit test can use that finite band of differences, even though the paired part of a word in the band can be arbitrarily long.
+
+**Proof.** Consider a positive-difference pair \((xz,v)\in R\) with \(|x|=|v|\) and \(|z|>D+h\). Write \(z=pq\) with \(|p|=D\). Replace the nonempty \(q\) by a nonempty word \(t\) of length at most \(h\) with the same first-tape padding transformation on every state. Then \((xpt,v)\) is valid and nonidentity. The band hypothesis supplies a first factor \(f=(a,b)\in F\) with valid remainder. The first word \(a\) ends at or before position \(|v|+D\), since \(|a|=|b|+\delta(f)\le |v|+D\). Thus \(f\) is a prefix pair of the original as well. In checking the remainder, the paired columns end at first-word position \(|a|+|v|-|b|=|v|+\delta(f)\), at or before the start of \(t\). Everything after \(xp\) therefore acts by a unilateral transformation, and replacing \(t\) by \(q\) preserves acceptance of the remainder. This gives the same first factor for \((xz,v)\).
+
+The case with the second tape longer exchanges the tapes. \(\square\)
+
+**Corollary for one-sided differences.** Suppose every valid pair has \(\delta\ge0\), and use the preceding bound \(h\). If no atom has grade \(\delta\) in \(\{D+1,\ldots,D+h\}\), all atoms have grade at most \(D\). Indeed, every nonidentity pair in the band factors into atoms, whose nonnegative grades add to at most \(D+h\). Its first atom consequently has grade at most \(D\). Apply the lemma with \(F\) the atoms of grades at most \(D\). An atom in \(FR\) must itself lie in \(F\).
+
+Every individual grade \(g\) has an effective regular atom language. A nontrivial factorization of a grade-\(g\) pair has first-factor grade at most \(g\), so intersecting \(C_g\) from (4) with that grade gives the exact atoms. Hence the gap premise is decidable for each proposed \(D\). Once a gap is found, testing the finitely many remaining grades decides finite generation, including the possibility of infinitely many atoms in one grade. If atomic grades are unbounded, every window of \(h\) consecutive positive grades contains an atom. This gives a bound on gaps between occupied grades. Deciding whether any empty window exists still requires a termination argument.
+
 ## 6. Total decisions on specified subclasses
 
 ### 6.1 Every valid pair has equal coordinate lengths
@@ -371,6 +385,23 @@ For a candidate \((w,b^{c_j(w)})\ne e\), a nontrivial factorization must use the
 Test finiteness of the complementary languages of words giving indecomposable minima in each of the finitely many residues. An infinite language gives infinitely many atoms. If all are finite, enumerate their pairs and add \((\varepsilon,b^m)\). Every remaining nonminimal pair is a minimum times copies of this last piece. Every decomposable minimum factors into shorter minima by total length, so induction proves generation. Checking the enumerated pieces by Section 2 yields the minimal kit, including the correct treatment of unilateral pairs over \(w=\varepsilon\). \(\square\)
 
 In particular, a unary second tape *longer* on at least one valid pair gives a total decision. With trivial \(K_B\), Section 6.3 rules out finite generation. Otherwise the theorem applies. This leaves the nonnegative differences \(|w|-k\) as the case to investigate for arbitrary unary fibres.
+
+### 6.8 When powers can be generated by unilateral pieces
+
+Let \(U=K_A\times K_B\). This recognizable submonoid is contained in \(R\) because its two unilateral halves can be composed. Consider the condition
+\[
+ \forall r\in R\ \exists n\ge1\quad r^n\in U.
+\]
+
+**Proposition.** The condition is decidable. On the inputs satisfying it, Q35 has a total decision with synthesis.
+
+**Proof.** Let \(\phi\) take a pair to the two transition-monoid elements of its words in deterministic automata for \(K_A,K_B\), and let \(T\) be the resulting finite product monoid. Membership in \(U\) depends only on \(\phi\). For each element of \(T\), compute its positive powers and test whether one is accepting. Its preimage is a rectangle of regular languages, so intersection with \(R\) tests whether the element actually occurs. This decides the displayed condition. In particular, every idempotent occurring in \(\phi(R)\) has its whole preimage in \(U\).
+
+Suppose \(R=F^*\) with finite \(F\). In descriptions of a pair allow factors from \(U\) and from \(F\), and minimize the number \(k\) of factors from \(F\setminus U\). Group each of those \(k\) factors with the \(U\)-factor following it, inserting identities as needed. Up to one leading \(U\)-factor this gives a sequence of \(k\) blocks. Color each edge \(i<j\) between the \(k+1\) block boundaries by the \(\phi\)-image of the intervening product. For \(k+1\) at least the finite Ramsey number for a monochromatic triangle with \(|T|\) colors, three boundaries give a triangle of one color \(t\). Multiplicativity gives \(t^2=t\). The intervening product is in \(R\), so the segment with this image belongs to \(U\). Replacing that nonempty sequence of blocks by one \(U\)-factor contradicts minimality. Thus \(k\) is uniformly bounded.
+
+Consequently \(R\) is a finite union of products \(U f_1 U\cdots f_k U\) of bounded length with \(f_i\in F\). Every such product is recognizable by Section 6.2. Recognizability of a supplied automatic relation is decidable. If it fails, the preceding implication rules out finite generation. If it holds, Section 6.2 decides and synthesizes the kit. [Monadic decomposability of regular relations](https://doi.org/10.4230/LIPIcs.ICALP.2019.103) \(\square\)
+
+The hypothesis is substantive. In the request's example \(m\ge n\) the mixed element \((a,b)\) has no positive power in \(U\), even though the kit is finite.
 
 ## 7. Atoms need not be automatic under the promise
 
@@ -589,6 +620,30 @@ Therefore \(r_n\) has no nonidentity unilateral factor at either end, but
 \]
 
 is unbounded. The relation nevertheless has the seven generators in \(F\). A test that treats unbounded differences after unilateral end removal as a negative certificate is unsound.
+
+### 8.1 Both signs of length difference can retain an unbounded comparison
+
+The power hypothesis of Section 6.8 cannot be replaced by the existence of positive and negative differences. There is a finite kit over two binary tapes whose automatic relation disagrees with every recognizable relation even on the region \(|u|>|v|+D\), for each fixed \(D\).
+
+Let \(\Sigma=\{a,b\}\), \(H=\{a,ab,bb,bbb\}\) and \(z=ba\). Use the words of \(H\) as unilateral generators on each tape and include all sixteen pairs in \(\Sigma^2\times\Sigma^2\) as mixed generators. Let \(K(w)\) be the set of possible numbers of mixed pieces in a single-tape parsing of \(w\), where a mixed piece may be any bigram. Then
+\[
+ (u,v)\in R\quad\Longleftrightarrow\quad K(u)\cap K(v)\ne\varnothing .
+\]
+Indeed matched bigrams can be paired in order, because all sixteen pairs are available. All intervening unilateral pieces can be used independently.
+
+To compute \(K(w)\), first observe that
+\[
+ H^*=\{\varepsilon\}\cup a\Sigma^*\cup bb\Sigma^* .
+\]
+In a word starting with \(a\) or \(bb\), each maximal run of at least two \(b\)'s splits into words of lengths two and three. A singleton run can use its preceding \(a\) to make \(ab\). The remaining \(a\)'s are generators. Conversely, every nonempty product starts with \(a\) or \(bb\). In particular the nonempty part is a right ideal, and every even-length prefix of a word in \(H^*\) belongs to \(H^*\).
+
+Write \(w=z^k p\) with \(k\) maximal. The initial \(k\) bigrams are forced to be mixed because no \(H\)-word can begin a parsing at \(ba\). The remainder is empty, belongs to \(H^*\), or is the single letter \(b\). The last case has no parsing. For even \(|p|\), every even prefix of \(p\) parses unilaterally, and its complement parses in mixed bigrams. Thus \(K(w)=[k,|w|/2]\).
+
+For odd \(|p|\) with \(p\in H^*\), let \(s\) be the smallest length of an odd \(H\)-word occurring in \(p\) after an even-length prefix. The first odd piece in any parsing starts at such a position, so an occurrence exists and any parsing has at most \((|p|-s)/2\) mixed pieces in \(p\). Take a shortest occurrence and write \(p=xhy\) there, with \(x,y\) both even in length. One may parse any even prefix of \(x\) unilaterally and the rest in mixed bigrams. One may also absorb any even prefix of \(y\) into the unilateral parsing that begins with \(h\), since \(H^*\setminus\{\varepsilon\}\) is a right ideal. Parse the rest of \(y\) in mixed bigrams. These choices realize all counts from zero to \((|p|-s)/2\). Therefore \(K(w)=[k,(|w|-s)/2]\). With \(s=0\) in the even case, all nonempty intervals have the same formula and \(s\in\{0,1,3\}\).
+
+These formulae give a convolution automaton. The end of the maximal initial \(z^k\) and the value of \(s\) have regular one-tape tests, including the parity check at a candidate occurrence in \(p\). Interval intersection asks whether \(2k(u)+s(v)\le |v|\) and \(2k(v)+s(u)\le|u|\). Each compares a marked prefix on one tape with the length of the other tape up to an offset of at most three.
+
+For \(u_k=z^k a^{2k}\) and \(v_m=a^{2m}\) the respective intervals are \([k,2k]\) and \([0,m]\). Thus \((u_k,v_m)\in R\) exactly when \(k\le m\). For \(D<k<l\), testing both \(u_k\) and \(u_l\) against \(v_k\) gives different answers and both pairs have first word longer by more than \(D\). Any relation agreeing on that region must consequently have infinitely many distinct rows. A finite union of rectangles has only finitely many rows, since the set of rectangles whose first component contains a given word determines its entire row. This proves the claim.
 
 ## 9. The controls in the request
 
