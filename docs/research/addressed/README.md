@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q52 · Construct an optimal rendering policy and recognize every tied display on positive inputs](Q52.md)
+
 - [Q50 · State coordinates constructible on success, recognition undecidable](Q50.md) · [Partial classifications and tools reviewed alongside Q50](../responses/incorporated/bundle-40592e3/README.md)
 
 - [Q27 · Undecidability of coherent editing with any finite repaint radius](Q27.md)

@@ -131,7 +131,7 @@ For a compact semialgebraic control map with finite fibres, a covering test deci
 
 ## 11. Compare feasible designs
 
-Compare what each view makes conspicuous with what a reader needs to recover. For a finite relation, test which wire crossings can be removed by reordering endpoints and what changes when a matrix replaces tracing with cell lookup. For a proof, test whether apparent congruence survives variation of the hypotheses and whether shared fill helps locate the pieces needed for an inference. [Judging diagram quality](diagram-quality.md)
+Compare what each view makes conspicuous with what a reader needs to recover. For a finite relation, test which wire crossings can be removed by reordering endpoints and what changes when a matrix replaces tracing with cell lookup. For a proof, test whether apparent congruence survives variation of the hypotheses and whether shared fill helps locate the pieces needed for an inference. [Judging diagram quality](diagram-quality.md) · [Optimal policies across a domain](../research/addressed/Q52.md) · [Finding and justifying a reading](diagram-quality.md#finding-evidence-and-justifying-an-answer)
 
 Specify what is charged and how two displays represent the same mathematical input. Exact finite-menu repaint tradeoffs, shortest-proof comparison under local translations, and geometric realization of a specified face duality have different tests. [Repaint menu](../research/addressed/reversible-edge-edits.md#exact-repaint-tradeoffs-for-a-menu-of-complementary-panes) · [Proof size](../research/addressed/macro-boxes.md#comparing-shortest-derivations-across-complete-calculi) · [Convex duality](../research/addressed/Q19.md#deriving-geometric-duality-from-finite-incidence-data)
 

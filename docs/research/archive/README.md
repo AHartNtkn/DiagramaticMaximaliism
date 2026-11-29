@@ -4,6 +4,7 @@ Q02 tracks molecular comparison through arbitrary finite dimension. The request 
 
 | Request | Status and purpose | Response or disposition |
 | --- | --- | --- |
+| [Q52-request-01](Q52-request-01.md) | Closed. Uniform selection of minimum-burden displays is decidable for synchronized finite-state presentations. | [Decision and synthesis](../addressed/Q52.md) · [Submissions](../responses/incorporated/bundle-f314567/README.md) |
 | [Q02-request-01](Q02-request-01.md) | Original sufficient-condition and benchmark assignment. The same assignment later received [public reference links](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/5dbd7e2/docs/research/open/Q02.md). | [Proposed criterion and example calculations](../responses/incorporated/Q02R.md). The comparison proof required review. |
 | [Q02-request-02](Q02-request-02.md) | Follow-up requesting the missing example data, verifier and proof checks. | [Verifier](../responses/incorporated/Q02_verify.py) supplied and both examples reproduced. The outstanding proof obligations passed to request 03. |
 | [Q02-request-03](Q02-request-03.md) | Proof review completed. | [Response](../responses/incorporated/Q02-request-03R.md) and [full proof](../responses/incorporated/Q02_1_resolved.md) accepted for all three obligations. [Decision](../addressed/Q02.md). |
