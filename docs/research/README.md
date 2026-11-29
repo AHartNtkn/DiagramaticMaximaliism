@@ -14,9 +14,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive an incidence language from a model.** Q51 now needs only one binary operation table as input. A decision would let a designer determine when finitely many local relationships suffice to rule out every impossible global state labelling, and recover the language on success. [Q51-request-02](open/Q51-request-02.md)
-2. **Derive the full overlap of two views.** Q45 reduces to a common graph with correlated unary readings. A positive answer yields a third view expressing all shared facts; an obstruction would identify when that vocabulary cannot be finitely generated or found. [Q45-request-02](open/Q45-request-02.md)
-3. **Decide when a finite assembly language fails.** Q47 already supplies a grammar and parser on every bounded input. A complementary failure test would decide in advance whether a designer can offer assembly with a common finite label budget across the domain. [Q47-request-02](open/Q47-request-02.md)
+1. **Choose a task-adequate display with the least incidental structure.** Q52 derives which conspicuous occurrences can contribute to a short proof of a required reading, given the raw display and the task. It asks when one reusable rule can select a best layout or notation for every object. A negative recognition result would still leave exact individual choices and a test of proposed rules. [Q52-request-01](open/Q52-request-01.md)
+2. **Derive an incidence language from a model.** Q51 now needs only one binary operation table as input. A decision would let a designer determine when finitely many local relationships suffice to rule out every impossible global state labelling, and recover the language on success. [Q51-request-02](open/Q51-request-02.md)
+3. **Derive the full overlap of two views.** Q45 reduces to a common graph with correlated unary readings. A positive answer yields a third view expressing all shared facts; an obstruction would identify when that vocabulary cannot be finitely generated or found. [Q45-request-02](open/Q45-request-02.md)
 
 ## Current frontier
 
@@ -24,6 +24,7 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
+| [Q52-request-01](open/Q52-request-01.md) | Recognize and construct a uniform optimal rendering policy for a task and a specified display medium. |
 | [Q51-request-02](open/Q51-request-02.md) | Decide finite incidence vocabulary existence and extract a successful bound from one binary operation table. |
 | [Q45-request-02](open/Q45-request-02.md) | Decide finite shared vocabulary on the equivalent common-graph inputs with correlated unary readings. |
 | [Q47-request-02](open/Q47-request-02.md) | Recognize failure of every assembly budget on actual finite forbidden lists or prove general recognition impossible. |
@@ -31,6 +32,8 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded local propagation outside the classified planar libraries. |
 
 ## Recent decisions
+
+- [Why quality changes the priorities](coverage.md#what-diagram-quality-changes-in-the-dispatch-order) · [Q51 partial result on proper quotients](responses/incorporated/README.md#q51-round-02).
 
 - [Q50 · Polynomial state-view recognition is undecidable; positive synthesis and the semialgebraic state view are effective](addressed/Q50.md) · [Six partial submissions and the remaining obligations](responses/incorporated/bundle-40592e3/README.md).
 

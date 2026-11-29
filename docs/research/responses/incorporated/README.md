@@ -16,6 +16,12 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Q51 round 02
+
+[Submission](Q51-analysis.md) · [Issued request](../../open/Q51-request-02.md) · [Original committed copy](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/9607115/docs/research/responses/pending/Q51-analysis.md). Partial result. The endpoint and request number stand.
+
+The report identifies the finite systems in which coherent choices of states in all proper permitted quotients have no common representative. Membership of a given finite table in that class is decidable by enumeration. I checked the central equivalence. If k marks cannot separate such a system, every joint kernel of up to k marks is proper in the sense of identifying some distinct elements. Its chosen quotient state then interpolates their readings. A global interpolant would represent the entire incompatible family because marks separate on every permitted quotient. Conversely, inducting on system size constructs coherent states in the proper quotients of any locally consistent labelling. Once the exceptional systems have bounded embedding dimension D, they themselves pass the (D+1)-mark test by adjoining one arbitrary mark to a separating set. This yields a sufficient bound max(2,D+1). In a binary vector plane the three nonzero readings can each be pinned to one and agree in pairs, giving D=2 and least arity three. The report also treats changes of measurement algebra and tests on free systems. A finite exception class exists precisely on positive tables. A procedure deciding finiteness of this class or extracting its bound on arbitrary positive tables is still missing. The criterion concerns the correctness of state labels and leaves their presentation open.
+
 ## Bundle 40592e3
 
 [Submission index, exact requests, decisions and verification](bundle-40592e3/README.md). Q50 is fully incorporated and closed. Q28, Q35, Q43, Q45, Q47 and Q51 are partial incorporations. Q51 includes its finite-table program.
