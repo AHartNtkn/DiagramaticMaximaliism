@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q44 · Limits of synthesis for finite briefs](Q44.md) · [Construction from finite models](finite-model-menus.md)
+
 - [Q42 · Intrinsic pictures for a specified quotient](Q42.md)
 
 - [Q43 · Uncomputability of the optimal uniform axis count, exact classes and a single-axis decision](Q43.md)

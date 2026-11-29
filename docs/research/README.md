@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive diagrams for the distinctions a designer specifies.** Q44 asks which finite observation briefs admit a menu of complete graphical calculi and how many panes suffice. Successful candidates can be verified and the one-sort unary case is decidable. A total solution would synthesize or reject a menu from the brief; an obstruction would identify which promises even finite requirements put out of reach. [Q44-request-01](open/Q44-request-01.md)
-2. **Decide whether one fixed display budget can serve a compatibility domain.** Q43 settled the impossibility of computing the least sufficient axis count. Its reduction gives a safe budget in both cases. The remaining question decides whether an author can commit to a fixed-dimensional medium at all, and whether a safe budget can be extracted on success. [Q43-request-02](open/Q43-request-02.md)
-3. **Derive a finite proof calculus across two word views.** Q35 would decide whether synchronized judgments can all be built from finitely many concrete bridge pieces. A supplied piece budget is decidable; a general verdict would tell the designer when a complete finite vocabulary is possible without that budget. [Q35-request-01](open/Q35-request-01.md)
+1. **Decide whether one fixed display budget can serve a compatibility domain.** Q43 settled the impossibility of computing the least sufficient axis count. Its reduction gives a safe budget in both cases. The remaining question decides whether an author can commit to a fixed-dimensional medium at all, and whether a safe budget can be extracted on success. [Q43-request-02](open/Q43-request-02.md)
+2. **Derive a finite proof calculus across two word views.** Q35 would decide whether synchronized judgments can all be built from finitely many concrete bridge pieces. A supplied piece budget is decidable; a general verdict would tell the designer when a complete finite vocabulary is possible without that budget. [Q35-request-01](open/Q35-request-01.md)
+3. **Recover hidden choices across a sequence of visible edits.** Q27 asks for a policy that keeps changes spatially local and restores the original hidden state whenever the visible edits return to their starting point. A construction would support reversible editing without retaining an edit log. An obstruction would identify a limit beyond single-edit undo. [Q27-request-01](open/Q27-request-01.md)
 
 ## Current frontier
 
@@ -20,13 +20,14 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q44-request-01](open/Q44-request-01.md) | Construct a smallest menu satisfying specified identifications and distinctions, or establish the limits of deciding feasibility or optimality. |
 | [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q44 · Feasibility is undecidable even with one distinction](addressed/Q44.md) · [Smallest menus from finite operation tables, including global separation](addressed/finite-model-menus.md).
 
 - [Q42 · Intrinsic pictures can be synthesized or ruled out for each specified quotient](addressed/Q42.md). The guarantee for a whole subject is undecidable.
 

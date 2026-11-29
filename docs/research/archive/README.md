@@ -15,6 +15,7 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
+| [Q44-request-01](Q44-request-01.md) | [Response](../responses/incorporated/bundle-f210bb4/Q44R.md) and [full proof](../responses/incorporated/bundle-f210bb4/Q44-resolution.md) | [Closed](../addressed/Q44.md). Feasibility is undecidable. The finite operation-table input has a [terminating optimizer](../addressed/finite-model-menus.md). |
 | [Q42-request-01](Q42-request-01.md) | [Proof and construction](../responses/incorporated/bundle-d806041/Q42-analysis.md) | [Closed](../addressed/Q42.md). Each quotient is decidable and the subject-wide property is co-r.e.-complete. |
 | [Q43-request-01](Q43-request-01.md) | [Proof and classifications](../responses/incorporated/bundle-b5758a8/Q43-analysis.md) | [Optimization settled negatively](../addressed/Q43.md). [Q43-request-02](../open/Q43-request-02.md) isolates boundedness. |
 | [Q40-request-01](Q40-request-01.md) | [Response](../responses/incorporated/bundle-d8d8f19/Q40R.md), [proof](../responses/incorporated/bundle-d8d8f19/Q40-resolution.md) and [verifier](../responses/incorporated/bundle-d8d8f19/Q40-verifier.py) | [Closed](../addressed/Q40.md). Global feasibility has no complete positive recognizer. Q44 addresses finite observation briefs. |
