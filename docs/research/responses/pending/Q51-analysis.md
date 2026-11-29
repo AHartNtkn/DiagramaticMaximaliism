@@ -620,6 +620,32 @@ As a finite check on the measurement argument, at \(n=3\) there are seven genera
 
 The distinction in Moore's result is now visible within its own machine family. On halting inputs there is a common bound on finite free systems, while the dot-free systems above defeat every bound for Q51. A reduction from halting to the full question therefore needs a different table construction or a different use of a decision oracle.
 
+### 11.2. Enlarging the measurement algebra in the same signature
+
+The machine obstruction persists if \(\mathbf A(T)\) embeds into a finite positive power of a finite same-signature algebra \(L\) and the designer uses **all maps into \(L\)** as marks. This matters because extra marks can in general detect a spurious labelling. A counterexample involving only the old marks would not justify this conclusion.
+
+Retain the systems \(U\), words \(g_v\), and masks \(z_E\) from §11.1. For a homomorphism \(h:U\to L\) define
+\[
+ \mathcal F_h=\{E\subseteq[n]:h(z_E)=h(z)\}.
+\]
+This is a filter for every \(h\). The map \(E\mapsto h(z_E)\) takes intersections to meets in the semilattice **image of the masks** and takes \([n]\) to its top. Thus \(\mathcal F_h\) has a least member \(J_h\). This uses no special form for any element of \(L\).
+
+For \(E=\{j:v_j=w_j\}\), equality of \(h(g_v)\) and \(h(g_w)\) implies \(E\in\mathcal F_h\), by applying \(h\) to the mask equation in §11.1 and to \(I(z,g_v)=z\). For the converse, use Moore's unary term \(z_0(x)\), which outputs \((0,0)\) on ordinary contents and \((0,\times)\) otherwise (Lemma 5.3(4)). Define the term
+\[
+ p(a,x)=N_0(z_0(a),x,x).
+\]
+In \(U\), \(p(z,g_v)=g_v\). The tuple \(p(z_E,g_v)\) keeps \(g_v\) on \(E\) and has cross content and machine state 1 elsewhere. Consequently \(p(z_E,g_v)=p(z_E,g_w)\). If \(h(z_E)=h(z)\), applying \(h\) gives \(h(g_v)=h(g_w)\). All computations used these terms only on \(U\), so their values on the rest of \(L\) are immaterial. [Moore, §4 and Lemma 5.3](https://arxiv.org/pdf/1811.05056)
+
+It follows that equality of the images of two generators is exactly agreement on \(J_h\). At least \(2^{|J_h|}-1\) different restrictions occur, because only one word is forbidden. Therefore
+\[
+ |J_h|\leq b=\lfloor\log_2(|L|+1)\rfloor .
+\]
+Choose \(n>\max(2b,kb,2)\). All \(h(e_j)\) with \(j\notin J_h\) agree. This defines a majority labelling on the entire set \(\operatorname{Hom}(U,L)\), and any \(k\) marks have a common interpolant outside the union of their \(J_h\)'s.
+
+Finally, fix separating maps \(s_\ell:\mathbf A(T)\to L\) from the given embedding. The system \(U\) embeds into a positive power of \(L\) by flattening. At the marks \(s_\ell\pi_j\) the majority reading is \(s_\ell(1,\mathtt A)\). A global state would therefore have value \((1,\mathtt A)\) in every coordinate, since the \(s_\ell\) separate the machine algebra. Section 11.1 proves that this state is absent. This establishes failure at every finite arity for every such \(L\).
+
+In particular there is no transformation from Moore's machine tables to positive halting instances simply by placing the machine algebra in the finite subpowers of a larger algebra of the same signature. An expansion by new source operations changes the systems and the marks and requires a separate proof.
+
 ## 12. A complete unary decision from ternary term tables
 
 For each carrier element \(v\), form the ternary table
