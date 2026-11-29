@@ -518,6 +518,36 @@ For the last assertion run three searches concurrently: positive synthesis from 
 
 The narrower promise still admits both outcomes. Cographs supply the bounded case. Classes of fixed maximum degree are monadically dependent (indeed nowhere dense classes are monadically stable), and the degree-three control has unbounded width. Proposition 3 handles that example. No proof here covers every monadically dependent unbounded class by the certificates in Sections 6.1–6.3. [Mählmann, *Monadically stable and monadically dependent graph classes*, introduction and §2](https://media.suub.uni-bremen.de/bitstream/elib/8304/3/maehlmann-thesis.pdf)
 
+### 6.5 Forgetting the edges within each side of a partition
+
+For a hereditary class $\mathcal C$, let $M(\mathcal C)$ consist of the matrices $A_G[X,Y]$ for all $G\in\mathcal C$ and all disjoint vertex sets $X,Y$. The rows and columns may be ordered arbitrarily. Measure the width of a matrix by the clique-width of its bipartite incidence graph, with one vertex per row and column. A submatrix is obtained by deleting rows and columns. The question here is whether one could pass from an ordinary finite forbidden list to finite forbidden submatrices, keeping all possible cross-part adjacencies and preserving the bounded-width verdict.
+
+**Proposition 7.** There is an effectively specified finite list $F_*$ of ordinary graphs with $\operatorname{cw}(G)\le31$ for all $G\in\mathcal C_{F_*}$ such that **every** class defined by finitely many forbidden submatrices and containing $M(\mathcal C_{F_*})$ has unbounded width. This holds for order-preserving submatrix tests as well as tests up to independent row and column permutations.
+
+**Width of the actual matrices.** For any graph of clique-width at most $k$, each cross-part graph has clique-width at most $2k$. Restrict first to $X\cup Y$, then carry the side as a second coordinate of each temporary label. Translate a join of labels $i,j$ into the two joins $(i,X),(j,Y)$ and $(i,Y),(j,X)$, and translate each relabelling on both sides. Thus the actual matrices in the example have bounded width as well.
+
+**An ordinary finite list.** Let $\mathcal K$ consist of graphs with a partition into a clique $A$ and an independent set $B$ for which at most one vertex has three or more neighbours on the opposite side. Restricting a passing partition proves heredity. We first show that every graph outside $\mathcal K$ has an induced subgraph outside $\mathcal K$ on at most $L=8(1+8+8^2)=584$ vertices.
+
+A nonsplit graph already has one on at most five vertices by the split graph characterization. Otherwise fix one split partition $(A,B)$. Any other split partition moves at most one vertex out of $A$ and at most one out of $B$, since two vertices making either move would have to be both adjacent and nonadjacent. This also holds for split partitions of an induced subgraph relative to the restricted reference partition. [Földes and Hammer, Theorem 1](https://doi.org/10.4153/CJM-1977-069-1)
+
+Starting with no moves, form a tree of trials. At a node use precisely the moves recorded there. The resulting partition fails. Record either two vertices violating the clique or independent-set condition, or two vertices each with three opposite-side neighbours together with those neighbours. In either case the witness has size at most eight. Branch on each witness vertex that can still be moved in an unused direction, adding that move permanently. The depth is at most two. Let $S$ be the union of the recorded witnesses, of size at most $L$. If $G[S]$ had a passing partition, follow its moves down this tree. At each node consistent with its moves, it must move one more witness vertex since the recorded failure persists on $S$. This cannot continue beyond depth two. Thus $G[S]\notin\mathcal K$.
+
+Use the following finite list:
+
+\[
+ F_*=\{H:\ V(H)=[s],\ 1\le s\le3L,\ H\text{ connected},\ H\notin\mathcal K\}.
+\]
+
+This specifies an edge-set enumeration with a terminating partition test on each graph. Its avoidance class consists exactly of graphs whose connected components belong to $\mathcal K$. Indeed, a connected component outside $\mathcal K$ either contains an induced $P_5$ (itself outside $\mathcal K$ because it contains $2K_2$), or has diameter at most three. In the latter case choose a bad induced subgraph on at most $L$ vertices and connect its vertices to one of them by shortest paths. The resulting vertex set has size at most $3L$ and induces a connected graph still outside $\mathcal K$. The converse follows from connectedness of every forbidden graph and heredity of $\mathcal K$.
+
+For a member of $\mathcal K$, first retain only the edges across a passing partition. After omitting the exceptional vertex, if present, the result is a disjoint union of paths, cycles and isolated vertices. Its rank-width is at most two: order each component along its path or cycle and concatenate the orders. The matrix across each prefix has rank at most two, and the singleton cuts of the corresponding caterpillar decomposition have rank at most one. Restoring one vertex increases rank-width by at most one (Section 2). Completing $A$ to a clique adds on each cut a binary matrix of rank at most one, the outer product of the indicators of $A$ on its two sides. Rank-width is therefore at most four. The width comparison [OS] gives clique-width at most $2^5-1=31$, and disjoint union preserves that bound.
+
+**What every finite approximation admits.** Consider any bipartite forest $T$ of maximum degree three with at most one degree-three vertex per component. Choose either bipartition on each component and any row and column orders. Complete the row vertices to a clique separately in each component. Each resulting component belongs to $\mathcal K$ with the displayed partition, so the chosen matrix of $T$ lies in $M(\mathcal C_{F_*})$.
+
+Let $m\ge1$ bound the total number of rows and columns of each forbidden matrix of a proposed superclass. In the subcubic graph $W_n$ of Section 5.2 replace each edge by a path of even length greater than $m$, with distinct fresh interiors. The resulting graph $U_n$ is bipartite, has girth greater than $m$, and distinct degree-three vertices are at distance greater than $m$. Every induced subgraph on at most $m$ vertices is therefore one of the forests just treated, with its inherited sides and orders. Consequently the matrix of $U_n$ avoids every proposed forbidden submatrix. Contracting the subdivided paths gives $W_n$ as a minor. As in Section 5.2, $\operatorname{tw}(U_n)\ge n-1$ and the degree bound gives $\operatorname{cw}(U_n)\ge n/9$. Taking $n$ arbitrarily large proves the proposition. ∎
+
+This obstruction applies even if the putative translation only seeks a bounded-width **upper** approximation for a positive input. A matrix encoding that also records the within-part graphs or restricts the choice of partitions has a different proof obligation.
+
 ## 7. Exact remaining obligation
 
 | Requirement from Q47 | Status established here |
@@ -533,6 +563,7 @@ The narrower promise still admits both outcomes. Cographs supply the bounded cas
 | Existence of an unbounded array with specified MSO bond rule and arbitrary column word | Decided in Section 6.2 |
 | Boundedness after a fixed number of colour groups and a fixed degree bound | Decided in Section 6.3 |
 | Unboundedness on every monadically independent input | Finite certificate found by Section 6.4 |
+| Finite forbidden-matrix upper approximation of all cross-part graphs preserving bounded width | Ruled out in Section 6.5 |
 | Total recognition for arbitrary finite \(F\) | **Not established** |
 | Undecidability reduction producing the actual finite \(F\) | **Not established** |
 
