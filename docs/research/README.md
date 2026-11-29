@@ -25,10 +25,11 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | [Q47-request-01](open/Q47-request-01.md) | Decide whether a finite grammar with bounded temporary labels can assemble all permitted instances, and extract it. |
 | [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |
-| [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q27 · Existence of coherent editing with any finite repaint radius is undecidable](addressed/Q27.md). Positive instances admit effective witness search.
 
 - [Diagram quality when visible structure exceeds what the task needs](../domain-problems/diagram-quality.md) · [Fixed budgets and a limit on exact domain-wide comparison](addressed/visual-cue-comparison.md).
 

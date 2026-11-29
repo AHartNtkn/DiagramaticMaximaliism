@@ -1,12 +1,12 @@
-# Q27 · Partial analysis and the remaining decision problem
+# Q27-request-01 · Coherent editing with a uniform repaint radius
 
-**Status: not resolved.** This report does not establish a decision procedure or an undecidability proof for Q27 under its full stated promises. In particular, it does not provide a terminating negative procedure for arbitrary regular fibres. The exact-cover equivalence below is a reformulation, not a decision algorithm.
+**Resolved.** Existence of a synchronous regular policy with some finite repaint radius is undecidable, even for a letter projection with equal fibre sizes. Section 19 gives the reduction. Section 9 gives an effective search returning a policy and radius on every positive input.
 
 The following results are proved below. Results invoking the supplied finite-radius selector theorem are identified explicitly.
 
 | Question | Result established here |
 |---|---|
-| Full Q27: regularity, all three laws, and some uniform finite radius | Not settled |
+| Full Q27: regularity, all three laws, and some uniform finite radius | Undecidable (Section 19) |
 | A prescribed radius \(R\), with no bound on the policy automaton | Undecidable for each prescribed radius, including zero (Section 17) |
 | All three laws, with the radius requirement removed | Decidable: equal fibre cardinalities at every length are necessary and sufficient |
 | Uniformly local, mutually inverse repairs for individual edits, without PutPut | Decidable by rational linear algebra; a finite radius cutoff is proved |
@@ -744,11 +744,11 @@ If a coherent policy had radius \(R\), choose \(n-1>R\) and fix the interior vis
 
 This example rules out replacing the exact-cover condition by the assertion that every stored state extends to some local section.
 
-## 9. The exact remaining obligation
+## 9. The exact decision problem
 
 For each fixed \(R\), Section 1 effectively constructs a finite table alphabet \(T_R\), a regular valid-section language \(C_R\), and a regular evaluation relation \(E_R\).
 
-What remains unproved is a decision for
+The decision problem in these coordinates is
 
 \[
 \exists R\ge0\ \exists\text{ regular }K\subseteq C_R:
@@ -1230,13 +1230,9 @@ This also explains the failure of the aggregate-count invariant. In a chosen two
 Long degree-two bridges and a distant anchor do not by themselves force a component-wide colour orientation. A proof using that conclusion is invalid. Additional pin modes or rigidity constraints would need to forbid these view-dependent private-head swaps; the argument above does not claim that every such additional constraint can be bypassed.
 
 
-## 16. Outstanding decision step
+## 16. Scope of the preceding reductions
 
-The additional results exclude specific insufficient arguments. They do not supply the missing general synthesis theorem. The remaining task is still to decide whether there exists a finite radius \(R\) and a regular language \(K\subseteq C_R\) whose evaluation is bijective on every visible fibre, or to prove this existence problem undecidable while preserving all of Q27's promises.
-
-No computable radius cutoff, automaton-state bound, or complete undecidability reduction is established here. In particular, failure of the proposed normalizations is not a proof that every normalization fails, and failure of the proposed reductions is not evidence of decidability.
-
-**Final status: Q27 is not resolved by this report.** This describes the result of this analysis; it does not assert that Q27 is known to be open in the literature.
+Sections 11–15 exclude several candidate normalizations and reductions. Section 17 settles prescribed budgets, and Section 19 treats the existential quantifier over all budgets.
 
 ## 17. Undecidability at every prescribed repaint radius
 
@@ -1309,7 +1305,7 @@ For a given \(r\), replace every physical site of the zero-radius instance by a 
 
 As a finite check on the encoding, take a one-cell vertex with bits \(x,s_0,s_1\), let the first involution flip \(x,s_0\), let the second flip \(s_1\), and pin the vertices with \(x=0\) to \(s_0\oplus s_1\). Enumeration over all 27 body queries and both values of each anchor control and output verified the data multiplicities, the noise bijections onto their syndrome classes, and disjointness of the two endpoint images at each edge query.
 
-The block size here depends on the prescribed budget. For one constructed instance, a policy using a larger radius can read several sites of a diagnostic triple. The step identifying a single vertex from its three tables then needs a new argument. The theorem leaves the existential-radius decision in Q27-request-01 unresolved.
+The block size here depends on the prescribed budget. For one constructed instance, a policy using a larger radius can read several sites of a diagnostic triple. The step identifying a single vertex from its three tables then needs a new argument. Section 19 uses a different construction for the existential-radius decision.
 
 ## 18. Testing one matching with a bounded number of substitutions
 
@@ -1355,6 +1351,86 @@ Outside that union both vertices have the same raw letter and blank discrepancy 
 A finite check used all 100 ordered pairs of involutions on a four-vertex set, lifted by two bits. It tested all 81 profiles on the key, two raw binary sites and the terminal key. All 8,100 combinations had the stated singleton or two-endpoint data classes. Each targeted sparse query collapsed precisely its specified edge. Direct enumeration of the six-track building block also checked all 16 four-site gate patterns for both boundary seeds.
 
 For a positive spatial budget, a section's stored letters outside the union of the selected neighbourhoods are still fixed throughout this edge test. The bound counts neighbourhoods, while their widths depend on the proposed policy. Proving that the complete set of sections over the two endpoints contributes to this same edge at arbitrary widths is the remaining step for this construction.
+
+## 19. Undecidability when the policy chooses its own radius
+
+**Theorem.** There is no algorithm deciding Q27-request-01. This holds for a letter projection with equal-sized fibres at each length. On one side of the reduction there is a synchronous regular policy with a finite radius. On the other side every family of sections violates every proposed uniform finite radius, even without a regularity condition.
+
+The proof uses two experiments on the same body word. A reference experiment measures the fraction of sections carrying a particular bit at the left anchor. A second experiment forces that bit on a regular subset of the stored body words. An edit at the right end switches experiments while leaving the bit at the left unchanged. Constructing a policy in the positive case requires more than the resulting counting inequality. We prove that the forced words can be assigned to sections by permuting a bounded prefix, with all gates farther away preserved.
+
+### Two streams read from one finite input
+
+Given a deterministic machine on a specified input, effectively construct a total deterministic finite-state transducer on an alphabet of power-of-two size \(m\ge2\). Each transition appends a nonempty word to each of two output streams. A regular language \(E\) marks eligible finite inputs. The construction has these properties.
+
+1. If the machine accepts, no eligible input gives equal streams, and no infinite input gives identical infinite streams.
+2. If it rejects, arbitrarily long eligible inputs give equal streams.
+
+Here are details of the computation-history construction. Use a one-tape machine with a left end, representing a configuration as a nonempty finite tape segment with one marked head and state. Start with a fixed segment containing the input. Append one blank cell at the right of the represented segment at each ordinary step, allowing a head move into that cell. An accepting configuration has no successor. At rejection enter a deterministic cleanup relation which changes the word to a fixed terminal configuration \(C_*\). For example, first relabel each cell by a cleanup symbol, with a distinguished first cell. In cleanup mode truncate one final cell per step down to the distinguished singleton \(C_*\). The ordinary successor, relabelling and truncation relations are synchronous regular on end-padded pairs. A finite automaton checks an ordinary transition by its bounded head window and copies elsewhere. Consecutive lengths differ by at most one throughout.
+
+Use a start token emitting \((\#,\#C_0\#)\). A block for a successor pair \((C,D)\) emits \((C\#,D\#)\). Encode the cells by tokens emitting one symbol on each side, except that the last cell token on the longer side can emit two symbols while its partner emits one. Use a separate delimiter token. Such complete blocks form a regular language: expand the last cell token to the aligned pair and the one possible padded pair and run the successor test. Ordinary symbol tokens exclude the delimiter. Also allow a closing token at a block boundary emitting \((C_*\#e,e)\), followed by any number of tokens emitting \((e,e)\), where \(e\) is fresh. Eligibility means a start, zero or more complete blocks, the close and zero or more of these padding tokens. Its prefix language is regular. On the first token leaving the prefix language, output two fresh distinct poison symbols, one exclusive to each stream, and continue in that sink. Extra alphabet letters can lead to this sink. Thus all transitions emit between one and a fixed \(L\) symbols per side.
+
+In an infinite equal pair of streams the first top configuration must be \(C_0\), since its delimiter position is already fixed on the bottom. A block cannot remain unfinished forever: its non-delimiter tokens keep extending the top past that fixed delimiter. Inductively each completed top configuration equals the previously emitted bottom configuration, and the block supplies its actual successor. A close can match only at \(C_*\). The same delimiter comparison applies to finite equal eligible streams. These facts prove both properties, since a rejecting computation reaches the singleton and padding preserves equality. This uses the computation-history shift of the Post correspondence reduction. The nonempty emissions, infinite-input assertion and eligible padding are included here because ordinary finite correspondence alone would not give the required gap. [Computation histories and correspondence](https://www.cis.upenn.edu/~cis2620/notes/tcbook-u-comp.pdf)
+
+Code the output alphabet by distinct positive digits in \(\{1,\ldots,D\}\) and choose a power of two \(b>2D+2\) with \(b\ge 2m\). For an input prefix of length \(k\), let \(X_k,Y_k\) be the two finite base-\(b\) fractions, read most significant digit first, and put \(F_k=-(X_k-Y_k)^2\), with \(F_0=0\). In the accepting case there are constants \(J\) and \(\eta>0\) with \(F_k\le-\eta\) on every word of length \(k\ge J\). Indeed, prefixes on which the streams still agree up to the shorter length form a finitely branching prefix tree. Unbounded depth would give an infinite branch, and nonempty emissions would give equal infinite streams. Hence every length-\(J\) input already has differing digits at some position \(h\le LJ\). With missing digits counted as zero, the difference there dominates all later digits by at least \(b^{-h}(1-D/(b-1))\). At any finite length \(n\), unequal stream words also satisfy \(|X_n-Y_n|\ge b^{-Ln}\) by the denominator bound and the positive final digits.
+
+### A regular test on a uniformly counted seed word
+
+For each query word \(w\) of length \(n\ge1\), consider a seed word \(z\) of that length over a finite product alphabet. All counts below are fractions under uniform independent coordinates. Read both words in logical order, starting at the end of the physical row where experiments are switched. Put \(t=2m\) and \(\theta=1/[2(t-1)]\). A seed carries a fair stop bit and a uniform guessed query letter at each site. Let \(k\) be the first stop, if any. Define a test \(A(w,z)\) by these rules.
+
+* If the first stop is at \(k\), require agreement with the guessed query at all sites through \(k\). In addition require a latent coin test on the guessed prefix with success probability
+  \[
+  \tfrac12+\lambda t^k(F_k-F_{k-1}).
+  \]
+* If there is no stop, require agreement with the guessed query everywhere. In this case the latent test succeeds with probability \(\theta+(1-\theta)\rho^n\mathbf1_E(w)\). Use an independent die of success probability \(\theta\) at the first site. On its failure require eligibility of the guessed word and independent successes of probability \(\rho\) at all sites.
+
+Here \(\lambda>0\) is a sufficiently small fixed dyadic rational, and \(\rho>0\) a dyadic rational chosen with \(\rho/t<\min(1,\lambda)b^{-2L}\). All the tests have deterministic finite automata on the seed. We detail the first coin, since an arbitrary computable prefix probability would be insufficient.
+
+For side \(U\) write \(P_U=b^{-\ell_U}\) for the place value after the first \(k-1\) emissions and \(r_U\) for the fraction encoded by the last emission. The increment is \(I_U=P_U r_U\), and likewise for side \(V\). Expand
+\[
+ F_k-F_{k-1}
+ =-2(X_{k-1}-Y_{k-1})(I_U-I_V)-(I_U-I_V)^2 .
+\]
+Each product in the expansion has at least one increment. To realize \(t^k\) times the product, put the constant \(t\) in its coefficient and multiply one increment by \(t^{k-1}\). That scaled increment is a success probability: at each earlier transition of emission length \(l\) require an independent success of probability \(t b^{-l}\le1\), then accept with probability \(r_U\) (or \(r_V\)) at the stop. The unscaled increment uses \(b^{-l}\) instead. A factor \(X_{k-1}\) is itself a finite-state success probability. Compare independent uniform base-\(b\) digits with each emitted digit until the first difference, accepting just when the random digits are smaller and rejecting a tie at the end of the prefix. One can pack \(L\) random digits into each seed letter. Use independent coordinates for distinct factors. The transducer state on the guessed word supplies every emission. Thus the scaled expansion is a fixed signed sum \(\sum c_j p_j\) of finite-state success probabilities with integer coefficients. Choose dyadic \(\lambda\) with \(\lambda\sum |c_j|\le1/2\). Choose test \(j\) with probability \(\lambda|c_j|\), complement its answer for a negative coefficient, and allocate an unconditional success mass \(1/2-\lambda\sum_{c_j<0}|c_j|\); the remaining mass fails. These are nonnegative dyadic choices. This realizes the stated coin with finitely many seed coordinates. Dice of denominator \(2(t-1)\) are uniform finite alphabets as well.
+
+A stop at \(k\) and the required guess have joint probability \(t^{-k}\); no stop and a correct whole guess have probability \(t^{-n}\). Summing the disjoint cases telescopes. In particular
+\[
+ \Pr_z A(w,z)=\theta+\lambda F_n
+             +(1-\theta)(\rho/t)^n\mathbf1_E(w).                 \tag{1}
+\]
+The baseline identity is \(\frac12\sum_{k=1}^n t^{-k}=\theta(1-t^{-n})\). For an accepting machine (1) is at most \(\theta\) for every word: an eligible word has unequal streams and the bonus is smaller than \(\lambda b^{-2Ln}\). For a rejecting machine (1) exceeds \(\theta\) on arbitrarily long words.
+
+### The row, the experiments and the count forced by locality
+
+Use a visible alphabet with a binary control and an independent query-letter component at every site. Store the visible word verbatim. At length at least four use the following hidden layout: a left anchor at site one, an arbitrary plain gap, a unique separator, a nonempty body, and a right control at the last site. Allow every such separator position. All gap and separator letters have a unique encoding given their role and visible letter. Shorter lengths have the plain copy. The anchor uses its visible control \(a\) and stores a bit \(u\). The right control selects reference or test mode. Only the query components in the body affect the experiments. Number body sites \(1,\ldots,n\) **from right to left**, so site 1 is adjacent to the mode control. Each stores a seed letter and four noise bits. Add to the seed an independent die at site 1 defining a reference bit \(T(z)\) with \(\Pr[T(z)=1]=\theta\).
+
+There are two pairs of noise tracks, each pair indexed by \(j=0,1\). For a pair with gates \(b_i\) use the same gates on both tracks. Its syndrome on track \(j\) starts at zero and updates by \(s_i^j=y_i^j\oplus b_i s_{i-1}^j\), where \(y_i^j\) is the stored noise bit. Call the pair active when every gate is one. The reference pair has all gates one except that its first gate requires reference mode. For the test pair, the gate at each site through the first stop (or all sites if there is no stop) requires the local query to equal the local guess. Later sites have gate one. The first gate additionally requires test mode and the latent coin test to succeed. This last test uses only the seed, including its guess. Thus the test pair is active precisely in test mode with \(A(w,z)\).
+
+For an inactive pair require both final syndromes zero. For an active pair require \(s_n^a=u\) and \(s_n^0\oplus s_n^1=T(z)\) in the reference experiment or \(s_n^0\oplus s_n^1=1\) in the test experiment. These are regular constraints: one may guess and verify the initial latent-test flag and read the body in reverse. Reversal, projection and intersection preserve regularity. The construction of the legal language and of its letter projection is effective. For any fixed layout, visible word, \(u\) and \(z\), the four required final syndromes are uniquely specified. Any choices of the first \(n-1\) noise bits on each track extend uniquely by the four last bits. There are exactly \(N=2^{4(n-1)}\) choices. This proves the input promises and equal fibre sizes.
+
+Suppose a policy has radius \(R\). On a rejecting computation choose a word from (1) with \(n>R+1\) and put the separator more than \(R\) sites from the left anchor. Fix the visible row except for the two controls. Evaluation of sections is a bijection onto each visible fibre. The sections with this separator at one corner of the four control settings have it at every corner: either single control change leaves that stored site fixed, and there is exactly one separator. Within those sections retain the ones with \(u=0\) at \(a=0\). Their membership and their bit at \(a=1\) are independent of mode, because changing mode preserves the anchor. Let \(H\) be the fraction of retained sections whose bit at \(a=1\) is one.
+
+Changing \(a\) preserves the entire body and its syndromes. At \(a=0\) each seed occurs exactly \(N\) times among retained sections in each mode. In reference mode every section therefore has bit \(T(z)\) at \(a=1\), giving \(H=\theta\). In test mode the same bit must be one whenever \(A(w,z)\) holds. Hence \(H\ge\Pr_z A(w,z)>\theta\), a contradiction. Only the two controls were edited. A policy can inspect the whole row and can use arbitrary hidden choices in the gap without changing this count.
+
+### One bounded regular policy in the accepting case
+
+Fix an accepting machine. We construct a chart index consisting of the layout, a raw seed \(z^0\), a bit \(d\), and four independent strings of \(n-1\) bits. Set \(f=T(z^0)\). We need a bijection from raw seeds to displayed seeds \(z\) for each query and mode such that reference mode has \(T(z)=f\) and test mode has \(A(w,z)\Rightarrow f=1\). We also need the gates and displayed seeds to change locally.
+
+Use the identity in reference mode. Choose \(K\ge J\) so large that \(m^{-K}\le\theta\) and \(\theta 2^{-K}<\lambda\eta\). For \(n\le K\), (1) shows that in test mode a permutation of all seeds can place every forced seed in the image of raw seeds with \(f=1\). For \(n>K\), keep the suffix after \(K\) fixed. Split length-\(K\) seed prefixes according as a stop has occurred or all \(K\) sites continue. Preserve this split. In each part the fraction of raw prefixes with \(f=1\) is \(\theta\), independently of every suffix. For the part with a stop, the *unconditional* fraction of prefixes already forced is exactly
+\[
+ \theta(1-t^{-K})+\lambda F_K
+ \ \le\ \theta-\lambda\eta\ <\ \theta(1-2^{-K}).
+\]
+This follows by summing just the stopped cases through \(K\). The part itself has mass \(1-2^{-K}\), and its forced prefixes are determined by the first \(K\) query letters. In the all-continue part, reserve every prefix with all \(K\) guesses correct, whether or not it eventually qualifies. Its conditional fraction is \(m^{-K}\le\theta\). Thus for each part one prefix permutation places the required set in the image of the \(f=1\) prefixes. Complete the permutation by any bijection of the remaining equally numerous elements. There are finitely many query prefixes, so fix a table for them, independent of the suffix. Use this permutation in test mode. All long words and short words now satisfy the required implication.
+
+On a chart put \(u=d\oplus af\). On each noise pair use boundary bits \(h_0^0=d,\ h_0^1=d\oplus f\), the independent chart bits \(h_i^j\) for \(1\le i<n\), and \(h_n^j=0\). Encode
+\[
+                 y_i^j=h_i^j\oplus b_i h_{i-1}^j.
+\]
+Substitution into the syndrome recurrence gives \(s_n^j=(\prod_i b_i)h_0^j\). The seed permutation therefore enforces every active constraint, and both inactive syndromes vanish. Conversely at a fixed view and layout the displayed seed gives the raw seed and \(f\); the anchor gives \(d\). Inverting the recurrence recovers the interior chart bits, with terminal zero exactly because the prescribed syndromes hold. Hence evaluation is bijective onto the fibre. Decode the chart from the stored row and evaluate it at the requested view. This gives all three laws and a synchronous regular graph by the finite tables, finite-state recurrences and projection over chart indices.
+
+For locality consider an edit at one body site with a fixed chart. Outside the first \(K\) sites the displayed seed is fixed. A change inside the prefix, or a mode switch, preserves whether a stop occurred by \(K\). Consequently every later gate uses exactly the same rule as before: either all are one, or they test local agreement up to the first stop of the fixed suffix. The latent coin result can affect only gate 1. For an edit *outside* the prefix, the displayed seed and latent coin stay fixed and only the edited site's local agreement can change. The noise encoding uses the gate at its own site and fixed chart bits. The anchor depends only on its own control. These observations give, for example, radius \(K+1\) on all layouts, including short bodies. Preserving the stop split is what permits changing the prefix without repainting a long suffix.
+
+A decider for Q27 would therefore accept every constructed input from an accepting machine and reject every one from a rejecting machine. Such a total separator is impossible: apply it to the description of a machine on its own code, and make a diagonal machine halt with the opposite answer. The construction is effective without knowing which machines halt or the value of \(K\). Together with the candidate enumeration in the request, this gives semidecision and witness extraction on positive inputs and excludes a total decision algorithm. It settles the existential-radius question independently of the fixed-budget construction in Sections 17–18.
 
 ## Appendix A. Complete finite verification for Section 13
 

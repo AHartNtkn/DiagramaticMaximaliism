@@ -87,7 +87,7 @@ For a read-only translation from v to w, specify the translator class and requir
 
 One-way functional word views admit a rational translator under semantic determinacy. Subsequentiality and bounded length lag have effective tests. For synchronized word displays the existence of a uniform spatial edit radius is decidable. For a total regular annotation rule on a branching ordered tree, the author can decide whether same-rank label edits have a uniform repaint radius and synthesize a display attaining the least such radius. The policy may use the whole shape at load time. [Word constructions](../research/addressed/streaming-and-locality.md) · [Tree decision and proof](../research/addressed/Q26.md)
 
-When a partial row view is editable, require idle edits and complete undo to preserve the stored row, including the hidden track. Also specify how far a visible substitution may change the stored row. Prefix-XOR has a unique underlying row, yet flipping the first visible bit changes the entire suffix. [Coherent local editing request](../research/open/Q27-request-01.md)
+When a partial row view is editable, require idle edits and complete undo to preserve the stored row, including the hidden track. Also specify how far a visible substitution may change the stored row. Prefix-XOR has a unique underlying row, yet flipping the first visible bit changes the entire suffix. A proposed regular policy and bound can be verified. Deciding whether any pair exists is undecidable, even for a letter projection with equal fibres. [Coherent local editing theorem](../research/addressed/Q27.md)
 
 ### Reasoning across diagrammatic languages
 

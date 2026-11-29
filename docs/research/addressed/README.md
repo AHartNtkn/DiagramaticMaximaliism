@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q27 · Undecidability of coherent editing with any finite repaint radius](Q27.md)
+
 - [Comparing incidental visual features over whole domains](visual-cue-comparison.md) · [Constructive comparisons for finite and geometric briefs](../../domain-problems/diagram-quality.md)
 
 - [Q46 · Constructing least-dimensional coordinate views from metrics and observations](Q46.md) · [Admissible and intrinsic alignments of finite marks](finite-model-choices.md#aligning-marks-across-two-finite-object-kinds)

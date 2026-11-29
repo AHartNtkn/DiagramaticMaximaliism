@@ -11,6 +11,10 @@ Q02 tracks molecular comparison through arbitrary finite dimension. The request 
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
 
+## Completed request Q27-request-01
+
+[Issued request](Q27-request-01.md) · [Proof in the requested working report](../responses/pending/Q27-analysis.md#19-undecidability-when-the-policy-chooses-its-own-radius) · [Decision](../addressed/Q27.md). Existence at some finite radius is undecidable. The request is closed with no successor.
+
 ## Completed requests with incorporated proofs
 
 | Request | Response | Disposition |
