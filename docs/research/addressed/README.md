@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Deriving a complete concept catalogue from homogeneous incidence](concepts-from-incidence.md) · [Elementary token-net synthesis for finite move graphs](../../domain-problems/instance-views.md#drawing-places-and-transitions-from-a-state-change-graph)
+
 - [Q44 · Limits of synthesis for finite briefs](Q44.md) · [Construction from finite models](finite-model-menus.md)
 
 - [Q42 · Intrinsic pictures for a specified quotient](Q42.md)

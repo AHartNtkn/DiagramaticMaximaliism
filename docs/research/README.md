@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Decide whether one fixed display budget can serve a compatibility domain.** Q43 settled the impossibility of computing the least sufficient axis count. Its reduction gives a safe budget in both cases. The remaining question decides whether an author can commit to a fixed-dimensional medium at all, and whether a safe budget can be extracted on success. [Q43-request-02](open/Q43-request-02.md)
-2. **Derive a finite proof calculus across two word views.** Q35 would decide whether synchronized judgments can all be built from finitely many concrete bridge pieces. A supplied piece budget is decidable; a general verdict would tell the designer when a complete finite vocabulary is possible without that budget. [Q35-request-01](open/Q35-request-01.md)
-3. **Recover hidden choices across a sequence of visible edits.** Q27 asks for a policy that keeps changes spatially local and restores the original hidden state whenever the visible edits return to their starting point. A construction would support reversible editing without retaining an edit log. An obstruction would identify a limit beyond single-edit undo. [Q27-request-01](open/Q27-request-01.md)
+1. **Derive coordinates for states and their observations.** Q46 starts with distances and possibly information-losing maps. It asks which axes can be recovered and shared across views, with exact readings on every object. A decision would construct the smallest exact drawing or locate a limit on inferring one from the subject. [Q46-request-01](open/Q46-request-01.md)
+2. **Derive a common language for two drawings.** Q45 asks which relationships between aligned marks can be read in either pane, without supplying a query list. A finite basis would make the overlap a reusable third view. An obstruction would delimit when one must work query by query. [Q45-request-01](open/Q45-request-01.md)
+3. **Derive an assembly language for a whole domain.** Q47 asks when forbidden configurations entail a finite grammar for constructing every permitted graph with a fixed set of temporary labels. Its output gives the designer both an instance drawing and a construction tree. Unbounded width means any fixed label palette omits instances. [Q47-request-01](open/Q47-request-01.md)
 
 ## Current frontier
 
@@ -20,12 +20,17 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
+| [Q46-request-01](open/Q46-request-01.md) | Synthesize exact Euclidean coordinates realizing several observations as overlapping coordinate projections. |
+| [Q45-request-01](open/Q45-request-01.md) | Find a finite basis for every first-order reading shared by two homogeneous views on aligned marks. |
+| [Q47-request-01](open/Q47-request-01.md) | Decide whether a finite grammar with bounded temporary labels can assemble all permitted instances, and extract it. |
 | [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Audit of omissions from the four-request queue](coverage.md#what-the-four-request-queue-missed) · [Deriving concept kinds without a proposed quotient](addressed/concepts-from-incidence.md) · [Constructing a token diagram from transitions](../domain-problems/instance-views.md#drawing-places-and-transitions-from-a-state-change-graph).
 
 - [Q44 · Feasibility is undecidable even with one distinction](addressed/Q44.md) · [Smallest menus from finite operation tables, including global separation](addressed/finite-model-menus.md).
 
