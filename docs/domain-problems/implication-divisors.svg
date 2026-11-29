@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 414" width="800" height="414"
+     role="img" aria-labelledby="title description">
+  <title id="title">Two predicate-face diagrams for the divisors of six</title>
+  <desc id="description">Numbered dots represent the objects 1, 2, 3 and 6. In the square, the solid right edge contains 2 and 6, the long-dashed top edge contains 3 and 6, and a ring marks their common endpoint 6. In the triangle, 2 and 3 are the base endpoints, 1 is the midpoint of the base, and 6 is the apex. The sloping sides represent the same two predicates and meet at 6. The dotted base also represents the predicate true of 1, 2 and 3.</desc>
+  <style>
+    text {font-family: "Source Sans 3", "DejaVu Sans", sans-serif; fill: #20343e}
+    .heading {font-size: 20px; font-weight: 650; text-anchor: middle}
+    .object {fill: #20343e; stroke: #fff; stroke-width: 1.5}
+    .number {font-size: 20px; font-weight: 650; text-anchor: middle}
+    .boundary {fill: #f6f8fa; stroke: #8c9ba5; stroke-width: 2}
+    .two {fill: none; stroke: #0b7066; stroke-width: 6}
+    .three {fill: none; stroke: #a0441e; stroke-width: 6; stroke-dasharray: 11 5}
+    .six {fill: none; stroke: #56428d; stroke-width: 3}
+    .complement {fill: none; stroke: #205880; stroke-width: 5; stroke-dasharray: 1 9; stroke-linecap: round}
+    .legend {font-size: 17px}
+    .key {font-family: "DejaVu Sans Mono", monospace; font-size: 16px; fill: #384f5d}
+  </style>
+  <rect width="800" height="414" fill="#fff"/>
+  <text class="heading" x="196" y="33">Divisibility by 2, 3 and 6</text>
+  <text class="heading" x="592" y="33">Add the complement of the 6 face</text>
+  <path d="M 400 62 V 287" stroke="#d8e0e5"/>
+
+  <g aria-label="Divisors on a square">
+    <path class="boundary" d="M 104 259 V 75 H 288 V 259 Z"/>
+    <path class="two" d="M 288 259 V 75"/>
+    <path class="three" d="M 104 75 H 288"/>
+    <circle class="six" cx="288" cy="75" r="12"/>
+    <g class="object">
+      <circle cx="104" cy="259" r="5.7"/><circle cx="288" cy="259" r="5.7"/>
+      <circle cx="104" cy="75" r="5.7"/><circle cx="288" cy="75" r="5.7"/>
+    </g>
+    <g class="number">
+      <text x="87" y="277">1</text><text x="305" y="277">2</text>
+      <text x="85" y="80">3</text><text x="313" y="80">6</text>
+    </g>
+  </g>
+
+  <g aria-label="Divisors on a triangle">
+    <path class="boundary" d="M 468 259 L 592 75 L 716 259 Z"/>
+    <path class="two" d="M 468 259 L 592 75"/>
+    <path class="three" d="M 716 259 L 592 75"/>
+    <path class="complement" d="M 468 259 H 716"/>
+    <circle class="six" cx="592" cy="75" r="12"/>
+    <g class="object">
+      <circle cx="468" cy="259" r="5.7"/><circle cx="592" cy="259" r="5.7"/>
+      <circle cx="716" cy="259" r="5.7"/><circle cx="592" cy="75" r="5.7"/>
+    </g>
+    <g class="number">
+      <text x="468" y="285">2</text><text x="592" y="285">1</text>
+      <text x="716" y="285">3</text><text x="617" y="80">6</text>
+    </g>
+  </g>
+
+  <path d="M 26 305 H 774" stroke="#d8e0e5"/>
+  <g aria-label="Legend. Braces list the objects satisfying each predicate.">
+    <path class="two" d="M 35 336 H 75"/>
+    <text class="legend" x="89" y="342">Divisible by 2</text><text class="key" x="258" y="342">{2, 6}</text>
+    <path class="three" d="M 424 336 H 464"/>
+    <text class="legend" x="478" y="342">Divisible by 3</text><text class="key" x="672" y="342">{3, 6}</text>
+    <circle class="six" cx="55" cy="376" r="10"/>
+    <text class="legend" x="89" y="382">Divisible by 6</text><text class="key" x="258" y="382">{6}</text>
+    <path class="complement" d="M 424 376 H 464"/>
+    <text class="legend" x="478" y="382">Not divisible by 6</text><text class="key" x="672" y="382">{1, 2, 3}</text>
+  </g>
+</svg>

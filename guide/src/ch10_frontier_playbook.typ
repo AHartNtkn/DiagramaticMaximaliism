@@ -5,8 +5,8 @@
 // =========================================================================
 = The Open Frontier and the Designer's Field Guide
 
-#opening-puzzle(title: "Comparing Two States")[
-  A figure shows that one target can be obtained by mixing the symmetry images of a starting state. Can the designer give *each* state its own panel and compare any two states to a requested spatial resolution? If the learner zooms in, must the number of readings grow?
+#opening-puzzle(title: "Where Does the Picture Come From?")[
+  A learner may transform a vector and mix the outcomes. What in those rules suggests drawing a hull? Once the hull is visible, what can the learner prove with a single line? How much of that derivation can a designer repeat when the subject or the task changes?
 ]
 
 == The Computational Landscape at a Glance
@@ -15,16 +15,24 @@
 
 #guide-figure(
   "../figures/fig14_decidability_landscape.svg",
-  [Examples of constructive synthesis, positive search and obstructions. The final column lists the six design problems studied below.],
+  [Examples of constructive synthesis, positive search and obstructions. The final column lists the seven design problems studied below.],
   full: true,
   label-name: "fig-landscape",
 )
 
-== Six Open Problems
+== Seven Open Problems
 
 The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/research/README.md")[research index] links to the full mathematical statement of each problem.
 
-=== 1. Bound the Number of Readings as Resolution Increases
+=== 1. Derive a Diagram and Its Geometric Inference
+
+Given a formal subject or model and a family of claims or learner tasks, can a reusable procedure generate both a diagram and a valid way of reasoning from its geometry? The procedure must choose the visual method.
+
+Give a generator, explain what its marks denote and why the visible inference holds, and provide a way to check its output. Apply the same procedure to changed inputs and show which changes in the subject or task account for the resulting diagrams.
+
+In the mixing example of Chapter 3 the vector coordinates are supplied. The allowed transformations determine the orbit points, and taking means determines their convex hull. A line separating the target from those points rules out every possible mixture. This derives a boundary and an inference for a family with given linear and probabilistic structure. It leaves open how to discover methods for other families. The comparison-panel problem below specifies how the learner will use the display. They read scalars and compare them coordinate by coordinate. It asks what can be achieved within that method.
+
+=== 2. Bound the Number of Readings as Resolution Increases
 
 Let a compact semialgebraic space $X$ describe the states of a system. Each state $x$ determines a compact convex attainable set $D(x)$ that contains $x$, varies continuously in Hausdorff distance and contains $D(y)$ whenever $y in D(x)$. For a fixed direction $u$, the maximum of $u dot z$ over $z in D(x)$ gives a continuous scalar reading. If the attainable sets are semialgebraically specified, so is this reading. The readings for all directions together test inclusion of the sets, hence attainability. An exact panel with finitely many continuous semialgebraic readings can fail to exist.
 
@@ -36,31 +44,31 @@ Suppose a designer requests resolution $epsilon > 0$. Every truly attainable tar
 
 If every finite sample admits a common bound on the number of exact readings, does some fixed number suffice at *all* positive resolutions, using continuous semialgebraic readings that may change with the resolution? Construct such panels from the relation or exhibit one family for which the required number grows without bound.
 
-=== 2. Derive a Complete Incidence Language from One Binary Table
+=== 3. Derive a Complete Incidence Language from One Binary Table
 
 Let $M$ carry a single binary operation given by its table. On each nonempty subalgebra $A$ of a finite positive power of $M$, the marks are homomorphisms $f: A arrow.r M$. State $a$ assigns mark $f$ its value $f(a)$. Can we decide from the table whether some $k$ guarantees that any labelling agreeing with a state on each group of at most $k$ marks comes from one state globally? On success, extract a sufficient $k$ and enumerate the compatible incidence types.
 
 This is finite-type natural dualizability. Finite multi-operation tables reduce to binary tables while preserving sufficient bounds of at least two. A table of size $m$ admits the bound $max(4,m+1)$ on its *full powers*. In a proper subalgebra the coordinate values of an otherwise consistent labelling may form a tuple outside the subalgebra. On the three-element table with $a dot a = b$ and all other products zero, finite systems defeat every bound. To compute the marks and test a proposed labelling on one given system, try the #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/main/tools#derive-and-check-state-measurements")[finite measurement tool].
 
-=== 3. Derive the Full Overlap of Two Views
+=== 4. Derive the Full Overlap of Two Views
 
 Two homogeneous relational views read the same marks in a finitely bounded homogeneous structure. Can a finite vocabulary express exactly the relations of every arity that both views define without parameters? Construct its primitives in each view and give the translations when possible.
 
 At fixed arity, connected components of the graph of atomic diagrams compute the shared relations. A sufficient arity bound makes extraction effective. The general problem reduces to two views of a common Rado graph with a correlated unary predicate in each view, up to first-order interdefinition. Treating these marks as freely assignable discards the hard cases.
 
-=== 4. Certify Completion in a Planar Constraint Library
+=== 5. Certify Completion in a Planar Constraint Library
 
 Fix a finite value domain and a list of constraint tables with specified clockwise port orders. Singleton pins on variables are allowed. The reader checks partial assignments on every set of up to $k$ variables, deleting assignments that violate constraints, lack surviving restrictions or fail a one-variable extension. Can the designer extract one $k$ for which this test detects every inconsistent pinned diagram in the legal disk embedding, or establish an obstruction to that decision?
 
 Unrestricted bounded width suffices. An expressible planar crossover lets unrestricted instances be tested inside disks. For Boolean libraries a bound exists precisely when AND, OR or majority preserves every table. For Mal'tsev libraries the criterion is preservation by a majority operation. The general case needs inconsistent instances whose embeddings respect the port orders and whose local assignments survive.
 
-=== 5. Synthesize Finite Proof Kits for Word Pairs
+=== 6. Synthesize Finite Proof Kits for Word Pairs
 
 The input automaton recognizes the right-padded convolution of pairs in a submonoid $R subset.eq A^* times B^*$. To expose a native composition step, both pieces must themselves be valid judgments. Does $R$ have a finite generating kit for componentwise concatenation with independent cuts? Return the kit on success.
 
 The indecomposable nonidentity pairs form the unique minimal kit. Candidate kits can be tested, and a shortest pair missing a first factor forces an additional atom. This decides every prescribed bound on kit size and constructs the kit on every finitely generated input. The unrestricted decision must also handle inputs with infinitely many atoms.
 
-=== 6. Recognize Failure of a Finite Graph Assembly Budget
+=== 7. Recognize Failure of a Finite Graph Assembly Budget
 
 The allowed graphs exclude a given finite list of induced subgraphs. An assembly uses labelled vertex creation, disjoint union, whole-label relabelling and complete join between distinct labels. A fixed label budget across the class is equivalent to bounded clique-width.
 

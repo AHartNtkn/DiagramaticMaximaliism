@@ -4,6 +4,7 @@
 
 | Design decision | Use |
 | --- | --- |
+| How can a task determine what to draw? | [Recover distinctions from legal edits](discovering-structure.md) · [Turn a predicate table into a figure that proves implications](implication-geometry.md) |
 | What can be derived from the operations, equalities and proof rules? | [Representations and calculi](structure.md) |
 | Which objects belong on screen and how do they relate? | [Constructing views](views.md) · [Individual objects and their views](instance-views.md) |
 | Can a picture establish the claim across the stated hypotheses? | [Deriving a visual proof](visual-proofs.md) |
@@ -13,6 +14,6 @@
 | How do I connect these decisions in an interface? | [Mixtures of symmetries](mixing/README.md) |
 | How do I test a proposed method on another subject? | [Six domain trials with concrete judgments and failure cases](TestDomains.md) |
 
-For each proposed view, give the interpretation of its marks, a valid instance, an instance that distinguishes it from a competitor, and a check the learner can perform. A theorem can derive a family of views while leaving scale, salience or gesture choice to the designer. Keep those choices explicit. [Methods by input and output](../methods.md)
+Try the edit-graph construction on a path, then join its endpoints. The task asks the reader to account for every step of a shortest route. Which readings change when a single edit becomes legal? For a proof task, derive a figure from the claim and identify the feature that warrants the conclusion. [Edit coordinates](discovering-structure.md) · [Visual proofs](visual-proofs.md)
 
-To evaluate a method on a different subject, choose a task with a specified input, a judgment the reader can check, and a change of input that should change the diagram. [Candidate test domains](TestDomains.md)
+For each proposed view, give the interpretation of its marks, a valid instance, an instance that distinguishes it from a competitor, and a check the learner can perform. A theorem can derive a family of views while leaving scale, salience or gesture choice to the designer. Keep those choices explicit. [Methods by input and output](../methods.md)

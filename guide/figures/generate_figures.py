@@ -897,21 +897,20 @@ def fig14_decidability_landscape() -> None:
             "General online continuous drag",
             "Relative visual-cue dominance",
         ]),
-        ("SIX OPEN PROBLEMS", AMBER, AMBER_SOFT, [
-            "1. Bounded panel width",
+        ("SEVEN OPEN PROBLEMS", AMBER, AMBER_SOFT, [
+            "1. Derive a diagram and",
+            "   its geometric inference",
+            "2. Bounded panel width",
             "   across spatial resolutions",
-            "",
-            "2. Complete incidence language",
+            "3. Complete incidence language",
             "   from one binary operation table",
-            "3. Shared first-order readings",
+            "4. Shared first-order readings",
             "   on a common graph",
-            "",
-            "4. Planar local consistency",
+            "5. Planar local consistency",
             "   on arbitrary finite domains",
-            "5. Finite word-pair proof kits",
+            "6. Finite word-pair proof kits",
             "   under independent cuts",
-            "",
-            "6. Recognize unbounded",
+            "7. Recognize unbounded",
             "   graph assembly budgets",
         ]),
     ]
@@ -928,7 +927,7 @@ def fig14_decidability_landscape() -> None:
             if not line:
                 continue
             ly = y + 39 + i * 14.3
-            is_bold = line.startswith(("1.", "2.", "3.", "4.", "5.", "6."))
+            is_bold = line.startswith(("1.", "2.", "3.", "4.", "5.", "6.", "7."))
             is_italic = line.startswith(("On feasible", "terminates. Failure", "is a separate"))
             fw = "700" if is_bold else "500"
             fs = "italic" if is_italic else "normal"

@@ -4,6 +4,12 @@ A picture can establish a claim by the way its parts fit, by an invariant under 
 
 Start with the hypotheses and conclusion. Give each relevant part of the picture its mathematical meaning. Identify the inference a reader can make from the geometry and the assumptions licensing it. Show why an arbitrary admissible instance has the advertised configuration, including the cases where pieces vanish or a chosen orientation changes. If a picture represents only one case, specify how the other cases are covered. An author can use this account to check an existing picture. Generating a picture from the claim also requires finding the configuration, the correspondence or the invariant that carries the argument.
 
+## What did the designer have to invent?
+
+For each construction, distinguish the mathematical input, the feature the construction derives, and the geometric observation a reader is entitled to use. In the mean inequalities below, exchange of inputs singles out two linear directions and the equations determine the locus. Someone still chose to plot these quantities in a Euclidean plane. In the finite implication construction, the table determines which objects must lie together and whether a square can carry the requested evidence. Someone still proposed using containment of faces to express implication. Both are usable generators within their stated conventions. [Implication figures](implication-geometry.md) · [Signed incidence for two separately supplied inputs](separate-inputs.md)
+
+For a discovery brief, withhold the proposed visual method from the input. Require the generator to explain how it arrived at the auxiliary construction *and* what licenses the reader’s inference. Try the same mechanism on another subject and on a changed claim. Independently checking a solution and drawing a picture of its answer would leave the discovery task open. [Diagram and inference generation](../research/open/Q54-request-01.md)
+
 ## How an auxiliary figure can emerge from the claim
 
 Start with two positive real quantities a,b and the task of explaining why their geometric mean h=√(ab) cannot exceed their arithmetic mean m=(a+b)/2. Exchanging the inputs preserves both quantities. On linear coordinates the exchange has two eigendirections: the sum is fixed and the difference changes sign. Choose d=(a−b)/2, so a=m+d and b=m−d. Substitution gives h²=m²−d². This already gives one reading: the shortfall in **squared** means is exactly d², and it vanishes precisely when the inputs coincide.
