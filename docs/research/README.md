@@ -30,6 +30,8 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 ## Recent decisions
 
+- [Diagram quality when visible structure exceeds what the task needs](../domain-problems/diagram-quality.md) · [Fixed budgets and a limit on exact domain-wide comparison](addressed/visual-cue-comparison.md).
+
 - [Q46 · Construct minimum-axis diagrams for states and their metric observations](addressed/Q46.md) · [Which pairings between two finite object kinds can a diagram show intrinsically?](addressed/finite-model-choices.md#aligning-marks-across-two-finite-object-kinds)
 
 - [Audit of omissions from the four-request queue](coverage.md#what-the-four-request-queue-missed) · [Deriving concept kinds without a proposed quotient](addressed/concepts-from-incidence.md) · [Constructing a token diagram from transitions](../domain-problems/instance-views.md#drawing-places-and-transitions-from-a-state-change-graph).
