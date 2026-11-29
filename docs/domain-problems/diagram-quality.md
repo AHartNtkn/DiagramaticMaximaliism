@@ -4,6 +4,8 @@ A drawing makes some relationships conspicuous simply by putting marks on a page
 
 ## A visual proof with no wires
 
+The same identity can serve two briefs. One asks how to discover a partition that proves it. The other asks which visible cues help a reader use that partition. [Deriving the proof](visual-proofs.md)
+
 Divide a square of side a+b by splitting both sides into lengths a and b, for positive a and b. The four pieces have areas a², ab, ab and b². The partition and the pairing of the equal-area rectangles carry the proof of (a+b)² = a²+2ab+b².
 
 - Draw the proof at a=b. All four pieces now look congruent. This is true of the displayed instance. It does not follow from the hypotheses of the identity. A reader could take that congruence as a reason the dissection works. Drawing the *same proof* at a=2, b=3 preserves every area step and breaks that extra congruence. If the depicted object is itself a specified square subdivided into four congruent squares, that change would depict a different object. The scope of the claim decides which comparison is legitimate.
