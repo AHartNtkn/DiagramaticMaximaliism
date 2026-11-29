@@ -12,7 +12,7 @@ Ranked by how much a resolution advances the passage from specified mathematics 
 
 1. **Decide when a derived object has an intrinsic finite depiction.** Q42 asks when a subject specified by its allowed finite relational structures guarantees a finite picture for every definable quotient kind. A construction would produce the picture from its equality rule. A counterexample would identify an object kind for which displaying finitely many original elements requires an extra choice. [Q42-request-01](open/Q42-request-01.md)
 2. **Derive diagrams for the distinctions a designer specifies.** Q44 asks which finite observation briefs admit a menu of complete graphical calculi and how many panes suffice. Successful candidates can be verified and the one-sort unary case is decidable. A total solution would synthesize or reject a menu from the brief; an obstruction would identify which promises even finite requirements put out of reach. [Q44-request-01](open/Q44-request-01.md)
-3. **Infer the dimension of a compatibility drawing before seeing the instance.** Q43 asks whether a fixed number of interval axes works for every finite graph a domain permits. A finite optimum would give a reusable display budget; unboundedness would force a different medium or an instance-dependent layout. [Q43-request-01](open/Q43-request-01.md)
+3. **Decide whether one fixed display budget can serve a compatibility domain.** Q43 settled the impossibility of computing the least sufficient axis count. Its reduction gives a safe budget in both cases. The remaining question decides whether an author can commit to a fixed-dimensional medium at all, and whether a safe budget can be extracted on success. [Q43-request-02](open/Q43-request-02.md)
 
 ## Current frontier
 
@@ -22,12 +22,14 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | --- | --- |
 | [Q42-request-01](open/Q42-request-01.md) | Recognize homogeneous relational subjects that admit intrinsic pictures built from finite sets of tuples for all definable quotient kinds. |
 | [Q44-request-01](open/Q44-request-01.md) | Construct a smallest menu satisfying specified identifications and distinctions, or establish the limits of deciding feasibility or optimality. |
-| [Q43-request-01](open/Q43-request-01.md) | Infer whether a fixed number of interval axes suffices for every permitted compatibility graph and compute the optimal uniform budget. |
+| [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |
 | [Q27-request-01](open/Q27-request-01.md) | Synthesize bounded repaint with path-independent hidden-state recovery. The individual-edge undo problem now has an exact algorithm. |
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q43 · The least safe axis count is uncomputable, even with a supplied upper bound](addressed/Q43.md) · [The one-axis decision](addressed/Q43.md#deciding-whether-one-axis-suffices-for-an-arbitrary-list).
 
 - [Q40 · No positive recognizer for globally faithful menus](addressed/Q40.md) · [Q41 · Common meshes are searchable on success and undecidable in general](addressed/Q41.md) · [What changes when a vertex can land inside a face](addressed/affine-views.md).
 

@@ -15,6 +15,7 @@ The archived files preserve the historical wording, including their original hea
 
 | Request | Response | Disposition |
 | --- | --- | --- |
+| [Q43-request-01](Q43-request-01.md) | [Proof and classifications](../responses/incorporated/bundle-b5758a8/Q43-analysis.md) | [Optimization settled negatively](../addressed/Q43.md). [Q43-request-02](../open/Q43-request-02.md) isolates boundedness. |
 | [Q40-request-01](Q40-request-01.md) | [Response](../responses/incorporated/bundle-d8d8f19/Q40R.md), [proof](../responses/incorporated/bundle-d8d8f19/Q40-resolution.md) and [verifier](../responses/incorporated/bundle-d8d8f19/Q40-verifier.py) | [Closed](../addressed/Q40.md). Global feasibility has no complete positive recognizer. Q44 addresses finite observation briefs. |
 | [Q41-request-01](Q41-request-01.md) | [Response](../responses/incorporated/bundle-d8d8f19/Q41R.md) and [proof](../responses/incorporated/bundle-d8d8f19/Q41-resolution.md) | [Closed](../addressed/Q41.md). Simultaneous simplicial recognition is undecidable. A positive search constructs witnesses. |
 | [Q39-request-01](Q39-request-01.md) | [Submitted proof](../responses/incorporated/bundle-306b0a2/Q39-resolution.md) and [verifier](../responses/incorporated/bundle-306b0a2/Q39-verify.py) | [Closed](../addressed/Q39.md). Uniform finite-state existence is recursively enumerable complete under the per-size promise. |
