@@ -4,6 +4,8 @@ The project asks how to take a mathematical subject specified unambiguously and 
 
 For method discovery, success includes deriving the interpretation that makes a drawing useful. For example, the symmetry and equations of two means determine a locus a designer can use to explain their comparison. The coordinate display is a deliberate choice and the shape of the locus is a consequence. [Worked derivation](../domain-problems/visual-proofs.md#how-an-auxiliary-figure-can-emerge-from-the-claim)
 
+A generated view also needs a quality comparison. Two necessary incidence wires can cross without expressing another fact, just as necessary parts of a proof figure can line up and suggest an extra hypothesis. The [quality brief](../domain-problems/diagram-quality.md) compares what a change of layout removes, what a change of notation buys, and which readings each preserves.
+
 For a particular theory or lesson, start with the [domain problem catalogue](../domain-problems/README.md). The [instance-view guide](../domain-problems/instance-views.md) derives displays for two related objects, a swap history and the permutation it evaluates to. The catalogue links worked briefs to the results below.
 
 The [research plan](plan.md) gives the next manager actions, their review checkpoints and the conditions for resolving each deferral.
