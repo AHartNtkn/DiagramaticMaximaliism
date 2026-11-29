@@ -1,12 +1,12 @@
 # Formulating a problem for a fixed domain
 
-Use the entries relevant to a single mathematical task. A useful opening sentence is “For every ___, can a user ___ by ___ while preserving ___?” Specify who chooses each item in the blanks. A geometry supplied with the input, a geometry synthesized once for all inputs, and one chosen anew for each input give different questions.
+For a discovery brief, begin with “Given this subject, what should someone be able to see, infer, or do?” State the mathematical success condition before specifying how a picture might meet it. Ask for a construction of a representation and an account of why it works. A previously unseen method can meet the brief. If the lesson itself prescribes a medium or gesture, record that as input and identify the design choices still to be made.
 
 | Specify | What to write in the request |
 | --- | --- |
 | Domain and use | Theory or structure family, encodings and promises, size parameter, mathematical task and what a user would do on one concrete instance. |
 | State and equality | Objects or proofs, partial states, boundaries and labels, observable equivalence, symmetries and the distinctions the task must retain. |
-| Admissible geometry | Carriers, components, local operations, allowed deformations and hidden information. Define these independently of the construction being sought. |
+| Geometry and interpretation | Which constraints come from the task or the available display? Which kinds of marks, arrangements, movements and meanings should the toolkit derive? Identify the source of each consequential choice in the result. |
 | Observation or command | What the reader can compute, what the user can change, what counts as one move, what happens elsewhere, and any required undo or continuity law. |
 | Visual proof, when relevant | Which construction makes the conclusion follow, what geometric inference can the reader use, and how does it apply throughout the hypotheses? Say whether the construction is supplied or must be discovered. [Proof examples](visual-proofs.md) |
 | Diagram quality | Which features will stand out, which readings do they support, and what must a reader look past? Compare another adequate depiction on a stated task. Give a counterfactual change, an observable cost or a limit on what can be concluded. [Worked proof](diagram-quality.md) |

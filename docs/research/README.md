@@ -2,6 +2,8 @@
 
 The project asks how to take a mathematical subject specified unambiguously and derive, generate or objectively judge diagrams for it. The specification may be symbolic, model-based or given another precise way. Which structures deserve diagrams and which relationships to express depend on the subject. A useful theorem produces a representation, certifies what its geometry makes available, compares alternatives, or explains why the input cannot determine such an answer.
 
+For method discovery, success includes deriving the interpretation that makes a drawing useful. For example, the symmetry and equations of two means determine a locus a designer can use to explain their comparison. The coordinate display is a deliberate choice and the shape of the locus is a consequence. [Worked derivation](../domain-problems/visual-proofs.md#how-an-auxiliary-figure-can-emerge-from-the-claim)
+
 For a particular theory or lesson, start with the [domain problem catalogue](../domain-problems/README.md). The [instance-view guide](../domain-problems/instance-views.md) derives displays for two related objects, a swap history and the permutation it evaluates to. The catalogue links worked briefs to the results below.
 
 The [research plan](plan.md) gives the next manager actions, their review checkpoints and the conditions for resolving each deferral.
@@ -10,9 +12,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Generate visual proofs of area identities.** Decide whether one bounded dissection scheme works across the hypotheses and construct it when possible. Failure would show why a family of individually provable instances can demand increasingly complex pictures. [Q48-request-01](open/Q48-request-01.md)
+1. **Find the cuts for a specified polygonal area interpretation.** Decide whether one bounded dissection scheme works across the hypotheses and construct it when possible. Failure would show why a family of individually provable instances can demand increasingly complex pictures. [Q48-request-01](open/Q48-request-01.md)
 2. **Derive a common language for two drawings.** Q45 asks which relationships between aligned marks can be read in either pane, without supplying a query list. A finite basis would make the overlap a reusable third view. An obstruction would delimit when one must work query by query. [Q45-request-01](open/Q45-request-01.md)
-3. **Generate visual proofs of counting identities.** Decide whether one readable pairing rule works at every size. Even a unique pairing in each instance can elude the chosen reader. [Q49-request-01](open/Q49-request-01.md)
+3. **Find a uniform rule among admissible pairings for two counts.** Decide whether one readable pairing rule works at every size. Even a unique pairing in each instance can elude the chosen reader. [Q49-request-01](open/Q49-request-01.md)
 
 ## Current frontier
 
