@@ -2,7 +2,7 @@
 
 ## Status
 
-**The general decision-and-extraction endpoint is unresolved in this answer.** The requested property is exactly finite-type natural dualizability of a finite algebra. The strongest applicable decision-theoretic source located explicitly poses this finite-vocabulary problem as open. Section 11.1 proves that Moore’s specific machine tables fail the incidence requirement even when the machine halts. Section 12 gives a complete decision for unary vocabularies, and §13 reduces verification of any specified arity to binary verification. The results below therefore do not constitute a general decision procedure or a proof that no such procedure exists. [1, §9; 2, Theorem 3.4 and Corollary 3.5]
+**The general decision-and-extraction endpoint is unresolved in this answer.** The requested property is exactly finite-type natural dualizability of a finite algebra. The strongest applicable decision-theoretic source located explicitly poses this finite-vocabulary problem as open. Section 11.1 proves that Moore’s specific machine tables fail the incidence requirement even when the machine halts. Section 12 decides the unary case. Section 13.1 reduces both general obligations to a fixed binary–unary signature while preserving the least successful arity. Section 14.1 proves halting-hardness for a presentation by a program for compatible relations and identifies precisely why that presentation differs from finite operation tables. The results below therefore do not constitute a general decision procedure or a proof that no such procedure exists. [1, §9; 2, Theorem 3.4 and Corollary 3.5]
 
 The last explicit open-status statement verified for the exact finite-vocabulary problem is from 2019. Searches for later work did not locate a resolution. Search-engine crawl dates have not been treated as publication dates.
 
@@ -20,8 +20,9 @@ What is established here:
 | Determine Q51 on Moore's machine family | Every table fails, independently of halting (§11.1) |
 | Decide existence and extract on congruence-distributive varieties | Complete using the near-unanimity decision (§9.1) |
 | Decide whether unary incidences suffice | Complete finite test on the three-generator free system (§12) |
+| Normalize the input signature for the full decision and extraction problems | One binary and one unary operation suffice, preserving the exact least arity (§13.1) |
 | Verify a proposed arity bound | Many-one equivalent to binary verification on finite tables (§13) |
-| Bound successful arity by carrier size | Impossible even on two elements (§14) |
+| Bound successful arity by carrier size | Impossible even on two elements (§14). Positive and negative tables can agree on every queried relation up to any prescribed arity (§14.1) |
 | Decide existence for every finite input, or prove undecidability for these inputs | Unresolved |
 | Uniformly extract a vocabulary on every positive input without a supplied witness | Unresolved here; distinct from an existence answer |
 
@@ -680,6 +681,41 @@ There are two computational consequences.
 
 Without a promise, existence itself is equivalent to \(\exists d\geq1\ \operatorname{Good}(M^d,2)\). This gives a concrete family on which binary verification would suffice for positive search. A terminating negative decision still requires control of every exponent.
 
+### 13.1. Reducing the general question to one binary and one unary operation
+
+There is a uniform transformation of finite tables \(M\mapsto B\) with a fixed two-operation signature such that
+\[
+                 \operatorname{Good}(B,k)=\operatorname{Good}(M,k)
+                 \qquad(k\geq1).
+\]
+This also reduces vocabulary extraction: a vocabulary for either algebra yields one for the other at the same arity bound. In particular, a decision-and-extraction algorithm for this restricted input signature would solve Q51 in full.
+
+**The tables.** Number the source operations \(f_0,\ldots,f_{s-1}\), with respective arities \(a_j\). Let \(d\) be the maximum of \(2,s\) and all \(a_j\). The new carrier is \(M^d\), with indices \(0,\ldots,d-1\). Write \(\rho\) for left cyclic shift and \(w(x,y)=(x_0,y_1,\ldots,y_{d-1})\). The one binary operation is
+\[
+                b(x,y)=\rho(w(x,y)).
+\]
+The unary operation \(u\) evaluates all the original tables in their assigned slots:
+\[
+ u(x)_j=
+ \begin{cases}
+ f_j(x_0,\ldots,x_{a_j-1}) & j<s,\\
+ x_0 & j\geq s.
+ \end{cases}
+\]
+A nullary \(f_j\) writes its value regardless of \(x\). These formulas compute both total tables, including for the empty source signature.
+
+**All finite systems.** Take any nonempty \(U\le B^m\), \(m\geq1\), and transpose coordinates to regard its elements as \(d\) columns in \(M^m\). The terms \(b(x,x)\) and \(\rho^{d-1}b(x,y)\) give \(\rho(x)\) and \(w(x,y)\), respectively. Conjugating \(w\) by shifts lets one replace any chosen column of one element by the same column of another. Shift makes the column projections of \(U\) all the same set \(T\). Independent replacements now give \(U=T^d\). For each \(j<s\), supply any \(a_j\) columns from \(T\) in the argument positions and read column \(j\) of \(u\). It belongs to \(T\). If \(a_j=0\), this puts the constant column in \(T\) as well. Hence \(T\le M^m\). Conversely every nonempty \(T\le M^m\) gives precisely such a system \(T^d\le B^m\).
+
+**All measurements.** Let \(h:T^d\to B\) preserve the two new operations. For \(t\in T\), the diagonal block \(\Delta t=(t,\ldots,t)\) is fixed by \(\rho\), so \(h(\Delta t)=\Delta f(t)\) for a unique function \(f:T\to M\). The block \((t_0,\ldots,t_{d-1})\) can be assembled from the \(\Delta t_j\) by the column replacements just constructed. Preservation of those terms gives
+\[
+       h(t_0,\ldots,t_{d-1})=(f(t_0),\ldots,f(t_{d-1})).
+\]
+Comparing column \(j\) in \(hu=uh\) says exactly that \(f\) preserves \(f_j\), including the constants. Conversely any source measurement gives this block map. The same argument for maps into another system identifies composition with composition of the corresponding source maps. With abstract finite system tables one can recover \(T\) as the fixed points of \(\rho\), represented by diagonal blocks. Assemble diagonal arguments in the input slots of \(u\), read the desired output slot and repeat it in every position using shifts and replacements. This computes each source operation on those fixed points. Unused input slots may be filled with any fixed point.
+
+**Local tests and global states.** Under the mark bijection, a \(B\)-labelling is a list of \(d\) labellings of \(\operatorname{Hom}(T,M)\). A set of marks has a common interpolant in \(T^d\) exactly when each of the \(d\) labellings has an interpolant on that set in \(T\): the interpolating states are the independently chosen columns. This applies both to sets of at most \(k\) marks and to the full mark set. A counterexample over \(M\) lifts by repeating its labelling in every column. A counterexample over \(B\) has a column which is already a counterexample over \(M\). This proves the claimed equivalence. Given a successful vocabulary, take its maximum arity (at least one by convention) and enumerate all compatible relations through that arity for the other algebra as in §6.
+
+This operation encoding differs from the ordinary direct power in §13. In the ordinary power a measurement is a block of independently chosen measurements. Here preservation of \(b\) forces all columns of a measurement to use the *same* map. Composing the two reductions in order, first forming the ordinary power for the binary verification test and then encoding its source operations, reduces verification of an arbitrary proposed bound to binary verification for a fixed binary–unary source signature.
+
 ## 14. No bound depending only on carrier size
 
 For each \(d\geq2\), the following **two-element** table signature has least sufficient arity exactly \(d\). Include Boolean meet and the \((d+1)\)-ary threshold operation \(t\) which returns one exactly when at least \(d\) arguments are one. This is a near-unanimity operation, giving the upper bound \(d\) by §9.
@@ -689,6 +725,37 @@ Take as states the proper subsets of \([d]\), inside the \(d\)-th power. Meet is
 The marks are the two constant maps and the membership tests at individual coordinates. To prove exhaustiveness, the sets mapped to one by a meet homomorphism form an upward-closed, intersection-closed family within this finite meet semilattice. If nonempty, it is the principal filter of a proper subset \(U\). The empty filter and \(U=\varnothing\) give the constants, and singleton \(U\) gives a coordinate. If \(i,j\in U\) are distinct, apply \(t\) to \(U\setminus\{i\},U\setminus\{j\}\) and \(d-1\) copies of \(U\). The output is \(U\) whereas the threshold of their filter readings is zero. This excludes all remaining filters.
 
 Label constants by their constant value and every membership test by one. Any set of at most \(d-1\) marks is realized by the proper subset consisting of the coordinates it tests. No state realizes the full labelling. Together with the upper bound this proves exactness, even at \(d=2\). The table arity grows with \(d\), as the input specification permits. Thus the carrier cardinality alone cannot bound a successful vocabulary's arity. A computable bound using the entire input is a different question.
+
+### 14.1. A negative table indistinguishable from positive ones by any finite prefix of compatible relations
+
+Let \(N\) have carrier \(\{0,1\}\) and the one operation \(p(x,y,z)=x\wedge(y\vee z)\). Write \(M_d\) for the positive algebra of §14. For every \(d\ge2\),
+\[
+                 \mathcal C_d(N)=\mathcal C_d(M_d),
+                 \qquad \neg\exists k\ \operatorname{Good}(N,k).
+\]
+Thus even adaptive finite inspection of the compatible-relation tables, with an unbounded requested arity at each step, cannot certify a negative existence answer for this particular \(N\).
+
+To see the failure of a vocabulary, take all proper subsets of \([n]\), \(n\ge2\), a system closed under \(p\) since the output lies inside its first argument. Meet is the term \(p(x,y,y)\), so every measurement once again has a principal filter of ones or the empty filter. If that filter has least member \(U\) with distinct \(i,j\in U\), the operation \(p(U,U\setminus\{i\},U\setminus\{j\})=U\) violates preservation. The two constant maps and the \(n\) membership tests are exactly the marks. Labelling as in §14 gives local agreement on \(n-1\) marks and no global state.
+
+For equality of the relation tables, \(p\) is a term of \(M_d\): meet \(x\) with \(t(x,\ldots,x,y,z)\), using \(d-1\) copies of \(x\) inside the threshold. Thus every \(M_d\)-compatible relation is \(N\)-compatible. Conversely, consider any \(r\le d\) rows on which to interpolate the threshold by an \(N\)-term. Each row with threshold output one has at most one zero. At most \(d\) argument positions in total are zero in such a row, so there is a position \(i\) which is one on every positive row. The monotone Boolean function \(x_i\wedge t(\mathbf x)\) is an \(N\)-term. Indeed, take the disjunction over all \(d\)-element subsets of arguments of the conjunction of that subset. Conjoin each disjunct with \(x_i\) by the meet term, and combine the guarded disjuncts using \(p(x_i,-,-)\). This term equals the threshold on the chosen rows. Applied to columns of any \(N\)-compatible relation of arity \(r\), it shows that the threshold preserves that relation. Meet already belongs to both clones. This proves the equality.
+
+**Exact input distinction.** Consider the alternative presentation in which a program correctly decides, for each proposed finite relation, whether it is compatible, and is promised to describe *some* finite-signature algebra on the stated finite carrier. Existence for this input is halting-hard even with carrier \(\{0,1\}\). For a machine \(e\) and a query of arity \(r\), simulate \(e\) for \(r\) steps. If a halt at step \(t\) is observed, test compatibility using the finite tables of \(M_{\max(2,t)}\). Otherwise use \(N\). Every query terminates. In a later-halting case the early answers are correct for the eventual algebra by the equality just proved. Hence the program describes \(N\) on nonhalting and \(M_{\max(2,t)}\) on halting. This reduces halting to the alternative presentation; it does not produce the finite operation tables that Q51 requires.
+
+One can pinpoint the missing information in that reduction. Given such a relation program, a finite carrier of size \(m\), and a **known upper bound \(s\ge1\)** on the arities in some generating operation signature, one can recover finite operation tables for Q51. Enumerate all \(s\)-ary operations on the carrier, retaining those that preserve every compatible relation of arity at most \(m^s\), using the program. These retained operations are exactly the \(s\)-ary term functions: use the table algebra \(F_s\le M^{m^s}\) of §11, whose projection columns generate it. Preservation sends these columns to the candidate's truth table in \(F_s\). Conversely terms preserve all compatible relations. Every positive-arity generator of arity at most \(s\) occurs by padding with dummy arguments and then identifying variables. Any nullary generator is represented by its constant \(s\)-ary table, which enforces the same closure and homomorphism condition on the nonempty systems used here. Thus the resulting finite list realizes the same Q51 input up to equivalence. Finite tables supply such a bound directly.
+
+For this family the gap in generator arity is explicit. Every \(M_d\)-term preserves the relation of proper subsets of \([d]\) from §14. For a term function \(g\) of arity \(1\le l\le d\), this forces some argument to be one on every input where \(g\) is one. Otherwise choose, for each of the \(l\) argument positions, a positive input zero in that position. Repeat rows to obtain \(d\) positive inputs. Each argument column is a proper subset of \([d]\), while the output column is the full set, a contradiction. All \(M_d\)-terms are monotone and send the all-one and all-zero assignments to one and zero respectively. The guarded disjunction construction therefore expresses \(g\) in \(N\) (use its monotone disjunctive normal form). But the threshold \(t\) has no argument one on every positive row, whereas every \(N\)-term does, by induction on the first argument of \(p\). Hence the clone of \(M_d\) cannot be generated in arity at most \(d\). The displayed \((d+1)\)-ary generator and meet attain the lower bound. A computable bound on the source arity in the machine-index construction would decide halting simply by simulating to that bound. Section 13.1's fixed-signature encoding requires the actual operations as input and does not provide that missing bound for a relation program.
+
+### 14.2. What the residual-bound reduction would still have to prove
+
+McKenzie gives a different computable family of finite tables \(B(T)\), for machines with two designated halting states. Halting in \(\mu_{-1}\) gives a residually large generated variety. Halting in \(\mu_0\) gives a finite upper bound on the cardinalities of its subdirectly irreducible algebras. Clark, Davey, Pitkethly and Rifqui explain that the tables are flat semilattice-based and that the first conclusion implies inherent nondualisability. Thus the first outcome implies a negative Q51 answer. If every \(\mu_0\) outcome admitted a finite successful vocabulary, a Q51 decider on \(B(T)\) would separate the two halting outcomes. Such a recursive separator is impossible: on input a program index \(i\), construct a machine which simulates program \(i\) on \(i\) and takes the corresponding designated exit on binary output. A total separator would give a total binary function agreeing with every such defined diagonal output. A program returning the complement of that total function disagrees at its own index. Divergent machines need no prescribed Q51 answer in this argument. [McKenzie's construction](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/recursive-inseparability-for-residual-bounds-of-finite-algebras/A7D767490F1CA19B804D268C08E7BACF), [Clark et al., introduction](https://doi.org/10.1007/s00012-010-0080-5)
+
+**The positive implication requires information about the particular tables.** In fact \(N\) and every \(M_d\) of §14.1 have a flat meet term and the *same* maximum cardinality of a subdirectly irreducible algebra in their generated varieties, namely two. To prove this, all of them have the term \(p\) from §14.1. The following five terms witness Jónsson's congruence-distributivity criterion:
+\[
+ x,\qquad p(x,y,z),\qquad x\wedge z,\qquad p(z,x,y),\qquad z.
+\]
+Every term gives \(x\) at \((x,y,x)\). Consecutive pairs at indices \(0,2\) agree at \((x,x,z)\), with respective values \(x,x\wedge z\). Pairs at indices \(1,3\) agree at \((x,z,z)\), with values \(x\wedge z,z\). Jónsson's lemma therefore places each subdirectly irreducible in the homomorphic images of subalgebras of ultrapowers of the generating algebra. Each ultrapower of a fixed two-element algebra is isomorphic to it, since exactly one of the two value classes of any representative belongs to the ultrafilter. The generator itself is simple and attains size two. One may include meet as a fundamental operation in \(N\), since \(p(x,y,y)\) already defines it. Its two-element semilattice is flat. [Jónsson's theorem and lemma](https://doi.org/10.7146/math.scand.a-10850)
+
+Consequently even an exact common residual bound of two, a flat meet, and agreement through any prescribed finite prefix of compatible relations allow both Q51 answers. This strengthens the promise in the program-input reduction of §14.1. For actual tables \(B(T)\) the remaining implication is specifically finite-type dualisability on the \(\mu_0\) branch. Neither the residual-bound theorem nor the counterexample \(N\) determines that implication.
 
 ## 15. Deliverable scope and remaining obligation
 
