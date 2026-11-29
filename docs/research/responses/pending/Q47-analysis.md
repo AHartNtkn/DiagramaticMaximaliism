@@ -410,7 +410,9 @@ The following distinctions matter to the unresolved obligation.
 
 **A supplied tree interpretation already gives the missing kind of presentation.** Dumas–Lopez's 2026 decision result for labelled well-quasi-ordering takes an MSO interpretation from finite trees as input [DL, Theorem 4]. It does not construct such an interpretation from arbitrary \(F\). Their concluding section explicitly identifies the bounded-clique-width assumption as a limitation.
 
-**Other undecidable properties of finite-forbidden classes do not transfer automatically.** Braunfeld proves undecidability of the joint embedding property from finite forbidden induced-subgraph lists [B, Theorem 1.2]. That decision predicate is not \(B(F)\). A reduction to Q47 would still have to construct a finite list and prove the required equivalence for its width, including a uniform bound for every permitted graph in the bounded branch.
+**What happens to width in the joint embedding reduction.** Braunfeld proves undecidability of the joint embedding property from finite forbidden induced-subgraph lists [B, Theorem 1.2]. In fact every output of that construction has unbounded clique-width. The canonical structure $A^*$ from [B, §§3.3 and 3.6] contains coordinate vertices $p_i$ and, for each ordered pair $(i,j)$, a vertex $g_{i,j}$ connected to $p_i$ and $p_j$ by two length-two projection paths with separate coding vertices. Given any finite simple graph $J$, assign its vertices distinct coordinate indices. For each edge with indices $i<j$ retain $g_{i,j}$ and the two projection coding vertices. Retain the chosen coordinates. The induced graph is precisely $J$ with each edge replaced by a path of length four: the successor relation uses other coding vertices, and the model has no other edges on the chosen set. These finite pieces of $A^*$ are required for *every* tile set. The ordinary graph encoding in [B, Definition 4.4 and Theorem 4.17] retains the original graph induced on the wheel basepoints.
+
+Taking $J=W_n$ from Section 5.2 gives permitted subcubic graphs of treewidth at least $n-1$ and clique-width at least $n/9$ on both outcomes of the tiling problem. This persists for any hereditary strengthening that still admits all the finite canonical coordinate diagrams. Thus restricting the choices of tiles or changing the wheel markers, while retaining those diagrams as induced graphs, cannot yield a bounded branch. [Braunfeld, *The undecidability of joint embedding and joint homomorphism for hereditary graph classes*](https://dmtcs.episciences.org/articles/5923/download)
 
 **Arbitrarily large permitted graphs do not imply unbounded width.** If no forbidden graph is complete, all complete graphs survive; if no forbidden graph is edgeless, all edgeless graphs survive. Conversely, forbidding a clique \(K_s\) and an edgeless graph on \(t\) vertices bounds graph order by the finite Ramsey theorem. The latter finiteness can be proved by the recurrence \(R(s,t)\le R(s-1,t)+R(s,t-1)\), with \(R(1,t)=R(s,1)=1\): partition a vertex's remaining vertices into neighbours and nonneighbours and apply induction. Thus even infinitude of a finite-forbidden class has a direct decision test; a computation encoding must specifically control width. Handle an empty forbidden graph first, since it makes the class empty.
 
@@ -583,6 +585,29 @@ Only levels outside $I$ carry vertices. Write $x=R^j u$ in one such level, $u\in
 
 The cycle test and the degree-three control detect different witnesses. In maximum degree three the only noncomplete powers of cycles have $d=1$, and hence bounded width. The ambient class still contains the walls of Section 5.2. Theorem 8 does not supply a completeness result for arbitrary permitted graphs.
 
+### 6.7 Compiling forbidden patterns on coloured bipartite graphs into an ordinary list
+
+A possible source problem for an undecidability reduction uses a bipartite graph with row colours $1,\ldots,p$ and column colours $1,\ldots,q$, where $p,q\ge1$ are finite input parameters. A pattern specifies its sides, the colour of every vertex and all its cross adjacencies. An occurrence is an induced copy respecting sides and colours. Vertex orders and implicit cells carrying extra data are outside this specification. Width means the clique-width of the bipartite graph; requiring the colours in its final labels changes boundedness by at most a fixed label factor.
+
+**Theorem 9.** From any finite list $D$ of these patterns one can compute a finite list $F_D$ of ordinary simple graphs such that bounded clique-width of the $D$-avoiding coloured bipartite graphs is equivalent to $B(F_D)$. The algorithm enumerates ordinary edge sets up to an explicit order bound. In particular a reduction using this source language need only prove its two width implications for *all* the permitted coloured matrices. This goes in the opposite direction to the obstruction in Section 6.5.
+
+**Encoding.** For each matrix, keep every cross edge. Put an edge between two rows exactly when their colours agree, and between two columns exactly when their colours differ. Let $\mathcal K_D$ consist of all resulting ordinary graphs of permitted matrices. It is hereditary. For any displayed encoding, the change to a cut matrix has rank at most $p+q$. Each row-colour clique contributes an outer product. The column-side change is a sum over the $q$ colours of the left indicator of that colour times the right indicator of the other column colours. Thus rank-width changes by at most $p+q$ in either direction on the same vertex set. Every permitted matrix has an encoding, and every graph in $\mathcal K_D$ has a permitted decoding. The width comparison [OS] gives the asserted equivalence even when the decoding is ambiguous.
+
+**Failure with the two sides fixed.** A proposed row side must be a disjoint union of at most $p$ cliques. Failure is witnessed by an induced $P_3$ or $p+1$ pairwise nonadjacent vertices. Indeed a connected nonclique has an induced $P_3$ on a shortest path. The complement of the proposed column side must pass the analogous test with $q$. If both pass, the row components and the components of the column complement are exactly the nonempty colour classes on their respective sides. They can be assigned distinct names in at most $p!q!$ ways. If every naming fails, take one occurrence of a pattern of $D$ for each naming and take their union. Any naming on the union extends to a naming of the components on the full sides: a surviving part of a component is still a clique in its corresponding graph, and distinct components stay distinct. Therefore the union is already a witness of failure with these sides fixed. In all cases the witness has size at most
+\[
+ w=\max(3,p+1,q+1,m\,p!q!),\qquad m=\max(\{1\}\cup\{|V(H)|:H\in D\}).
+\]
+
+**Allowing the sides to vary.** Let $G$ be a nonempty induced-minimal graph outside $\mathcal K_D$. Pick $v$ and take sides from a passing decoding of $G-v$, provisionally placing $v$ on the row side. In any passing decoding of *any restriction* of $G$, at most $pq$ vertices of $G-v$ can move from reference rows to new columns: each of $p$ reference cliques meets each of $q$ new independent sets in at most one vertex. At most $pq$ move the other way by the same argument. Counting $v$, at most $L=2pq+1$ side changes are possible on a restriction with a passing decoding.
+
+Form a tree starting with the reference sides on $G$. At each node make precisely the changes chosen on its path. Record a fixed-side witness of size at most $w$ as above, since $G$ has no passing decoding. Before depth $L$, branch on each witness vertex that has not already been moved, permanently changing its side. Let $S$ be the union of all recorded witnesses. A passing decoding of $G[S]$ would have to change at least one vertex of the root witness. At a node following its changes, it must change a further witness vertex, since the recorded failure depends only on the sides on that witness. At depth $L$ this would exceed the proved bound. Hence $G[S]$ fails, and by minimality $V(G)=S$. Set
+\[
+ N=w\sum_{j=0}^{L}w^j .
+\]
+Output every graph on $[s]$, $0\le s\le N$, for which exhaustive assignment of row and column colours finds no passing decoding. This includes the empty obstruction if applicable. Heredity and the minimal-obstruction bound give $\mathcal C_{F_D}=\mathcal K_D$. ∎
+
+For instance, if some row/column colour pair permits all bipartite graphs on those two colours alone, its typed class already contains all bipartite walls. The encoding preserves unbounded width on that pair regardless of constraints involving further colours. This is an immediate test of whether a proposed computation leaves unconstrained data when its other vertices are absent.
+
 ## 7. Exact remaining obligation
 
 | Requirement from Q47 | Status established here |
@@ -600,6 +625,7 @@ The cycle test and the degree-three control detect different witnesses. In maxim
 | Unboundedness on every monadically independent input | Finite certificate found by Section 6.4 |
 | Finite forbidden-matrix upper approximation of all cross-part graphs preserving bounded width | Ruled out in Section 6.5 |
 | Unboundedness witnessed by permitted powers of cycles, with unrestricted length and power | Decided in Section 6.6, equivalently by an irrational circle threshold |
+| Translation of finitely many colour-preserving bipartite patterns to an ordinary width-equivalent input | Constructed with an explicit finite bound in Section 6.7 |
 | Total recognition for arbitrary finite \(F\) | **Not established** |
 | Undecidability reduction producing the actual finite \(F\) | **Not established** |
 
