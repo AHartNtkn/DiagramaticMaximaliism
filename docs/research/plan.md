@@ -6,7 +6,7 @@ The [frontier](README.md#current-frontier) contains the requests ready for resea
 
 ## Why these questions lead
 
-Q42 leads on deriving intrinsic pictures of quotient objects from a model specification. Q44 asks for diagram languages realizing a designer's finite observation brief. Q43 now asks whether a finite uniform dimension exists and whether any safe budget can be extracted. Computing the optimum is impossible even given an upper bound. Q35, Q27 and Q28 concern proof generation, coherent edits and propagation. The Q40 and Q41 decisions and the affine interpolation result supply separate limits on inferring globally faithful views and common geometry. [Coverage review](coverage.md#after-the-global-quotient-and-shared-mesh-decisions) · [Ranked frontier](README.md#highest-priorities)
+Q42 now supplies a decision and code construction for every specified quotient. Q44 leads and asks for diagram languages realizing a designer's finite observation brief. Q43 now asks whether a finite uniform dimension exists and whether any safe budget can be extracted. Computing the optimum is impossible even given an upper bound. Q35, Q27 and Q28 concern proof generation, coherent edits and propagation. The Q40 and Q41 decisions and the affine interpolation result supply separate limits on inferring globally faithful views and common geometry. [Coverage review](coverage.md#after-the-global-quotient-and-shared-mesh-decisions) · [Ranked frontier](README.md#highest-priorities)
 
 Q33 and Q34 now give complete synthesis for their respective presentation inputs. Q36 settles the unrestricted label question negatively, with effective synthesis on feasible inputs. [Bends](addressed/Q33.md) · [Sharing](addressed/Q34.md) · [Labels](addressed/Q36.md)
 

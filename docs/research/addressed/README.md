@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q42 · Intrinsic pictures for a specified quotient](Q42.md)
+
 - [Q43 · Uncomputability of the optimal uniform axis count, exact classes and a single-axis decision](Q43.md)
 
 - [Q40 · Limits of complementary graphical calculi](Q40.md) · [Q41 · Simultaneous geometry of two maps](Q41.md) · [Exact affine interpolation across two views](affine-views.md)

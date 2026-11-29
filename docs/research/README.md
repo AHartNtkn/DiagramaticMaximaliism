@@ -10,9 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Decide when a derived object has an intrinsic finite depiction.** Q42 asks when a subject specified by its allowed finite relational structures guarantees a finite picture for every definable quotient kind. A construction would produce the picture from its equality rule. A counterexample would identify an object kind for which displaying finitely many original elements requires an extra choice. [Q42-request-01](open/Q42-request-01.md)
-2. **Derive diagrams for the distinctions a designer specifies.** Q44 asks which finite observation briefs admit a menu of complete graphical calculi and how many panes suffice. Successful candidates can be verified and the one-sort unary case is decidable. A total solution would synthesize or reject a menu from the brief; an obstruction would identify which promises even finite requirements put out of reach. [Q44-request-01](open/Q44-request-01.md)
-3. **Decide whether one fixed display budget can serve a compatibility domain.** Q43 settled the impossibility of computing the least sufficient axis count. Its reduction gives a safe budget in both cases. The remaining question decides whether an author can commit to a fixed-dimensional medium at all, and whether a safe budget can be extracted on success. [Q43-request-02](open/Q43-request-02.md)
+1. **Derive diagrams for the distinctions a designer specifies.** Q44 asks which finite observation briefs admit a menu of complete graphical calculi and how many panes suffice. Successful candidates can be verified and the one-sort unary case is decidable. A total solution would synthesize or reject a menu from the brief; an obstruction would identify which promises even finite requirements put out of reach. [Q44-request-01](open/Q44-request-01.md)
+2. **Decide whether one fixed display budget can serve a compatibility domain.** Q43 settled the impossibility of computing the least sufficient axis count. Its reduction gives a safe budget in both cases. The remaining question decides whether an author can commit to a fixed-dimensional medium at all, and whether a safe budget can be extracted on success. [Q43-request-02](open/Q43-request-02.md)
+3. **Derive a finite proof calculus across two word views.** Q35 would decide whether synchronized judgments can all be built from finitely many concrete bridge pieces. A supplied piece budget is decidable; a general verdict would tell the designer when a complete finite vocabulary is possible without that budget. [Q35-request-01](open/Q35-request-01.md)
 
 ## Current frontier
 
@@ -20,7 +20,6 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q42-request-01](open/Q42-request-01.md) | Recognize homogeneous relational subjects that admit intrinsic pictures built from finite sets of tuples for all definable quotient kinds. |
 | [Q44-request-01](open/Q44-request-01.md) | Construct a smallest menu satisfying specified identifications and distinctions, or establish the limits of deciding feasibility or optimality. |
 | [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |
@@ -28,6 +27,8 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q42 · Intrinsic pictures can be synthesized or ruled out for each specified quotient](addressed/Q42.md). The guarantee for a whole subject is undecidable.
 
 - [Q43 · The least safe axis count is uncomputable, even with a supplied upper bound](addressed/Q43.md) · [The one-axis decision](addressed/Q43.md#deciding-whether-one-axis-suffices-for-an-arbitrary-list).
 
