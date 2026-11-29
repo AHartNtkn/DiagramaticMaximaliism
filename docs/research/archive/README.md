@@ -11,6 +11,17 @@ Q02 tracks molecular comparison through arbitrary finite dimension. The request 
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
 
+## State-view and partial-response review at 40592e3
+
+| Issued request | Response and disposition |
+| --- | --- |
+| [Q50 round 01](Q50-request-01.md) | [Proof](../responses/incorporated/bundle-40592e3/Q50-analysis.md) · [Closed, with synthesis on all positive inputs](../addressed/Q50.md). |
+| [Q51 round 01](Q51-request-01.md) | [Analysis](../responses/incorporated/bundle-40592e3/Q51-analysis.md) and [tool](../responses/incorporated/bundle-40592e3/Q51-tools.py). [Round 02](../open/Q51-request-02.md) isolates the single binary table. |
+| [Q45 round 01](Q45-request-01.md) | [Analysis](../responses/incorporated/bundle-40592e3/Q45-analysis.md). [Round 02](../open/Q45-request-02.md) isolates the common graph and correlated predicates. |
+| [Q47 round 01](Q47-request-01.md) | [Analysis](../responses/incorporated/bundle-40592e3/Q47-analysis.md). [Round 02](../open/Q47-request-02.md) isolates negative recognition. |
+
+[Q28, Q35 and parked Q43 replies in the same review](../responses/incorporated/bundle-40592e3/README.md)
+
 ## Completed request Q27-request-01
 
 [Issued request](Q27-request-01.md) · [Incorporated full proof, §19](../responses/incorporated/bundle-fb11b43/Q27-analysis.md#19-undecidability-when-the-policy-chooses-its-own-radius) · [Decision](../addressed/Q27.md). Existence at some finite radius is undecidable. The request is closed with no successor.
@@ -19,7 +30,7 @@ The archived files preserve the historical wording, including their original hea
 
 | Issued request | Mathematical status and condition for another dispatch |
 | --- | --- |
-| [Q43-request-02](Q43-request-02.md) | Domain-wide boundedness remains unresolved in the [working analysis](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/2e8ff01/docs/research/responses/pending/Q43-analysis.md). Revisit for a brief independently requiring ordered interval controls across a family outside the classified cases. [Round 01 result](../addressed/Q43.md) |
+| [Q43-request-02](Q43-request-02.md) | Domain-wide boundedness remains unresolved in the [incorporated partial analysis](../responses/incorporated/bundle-40592e3/Q43-analysis.md). Revisit for a brief independently requiring ordered interval controls across a family outside the classified cases. [Round 01 result](../addressed/Q43.md) |
 | [Q48-request-01](Q48-request-01.md) | Parked on scope grounds. A brief requiring a bounded rigid-piece proof across a polygonal family could justify reactivation. |
 | [Q49-request-01](Q49-request-01.md) | Parked on scope grounds. A brief requiring a readable bijection among supplied partners at all sizes could justify reactivation. |
 
