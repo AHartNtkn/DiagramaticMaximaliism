@@ -1,0 +1,95 @@
+#import "theme.typ": *
+
+// =========================================================================
+// CHAPTER 2
+// =========================================================================
+= Visual Proofs and Objective Diagram Quality
+
+#opening-puzzle(title: "Opening Puzzle · Two Pictures, One Proof, Three Traps")[
+  Everyone has seen the classic square dissection proving $(a + b)^2 = a^2 + 2 a b + b^2$, and the semicircle altitude proving $sqrt(a b) <= (a + b) / 2$. Now ask two uncomfortable questions. First: *where did the semicircle come from?* If you hand a toolkit the algebraic inequality instead of a textbook hint, could it actually derive the semicircle---and would the same derivation produce a *different* curve if you swap the geometric mean for the quadratic mean? Second: suppose you draw the square dissection at $a = b$. Every piece is mathematically accurate, yet the picture silently lies to the reader. How can we measure and compare *diagram quality* on objective mathematical grounds?
+]
+
+== Deriving an Auxiliary Proof Figure from a Claim
+
+In traditional mathematics, a "proof without words" feels like a stroke of lightning: someone clever remembers a semicircle or a clever dissection, draws it, and the audience nods. Diagrammatic maximalism asks a deeper question: *can the algebraic structure of the claim itself derive the figure, its geometric inference, and its equality cases?*
+
+Watch how this works on the arithmetic--geometric mean inequality for positive reals $a, b > 0$, comparing $h = sqrt(a b)$ against $m = (a + b)/2$ (`visual-proofs.md`).
+
+#idea-box(title: "Letting Symmetry Choose the Coordinates")[
+  Notice that swapping $a$ and $b$ leaves both $m$ and $h$ unchanged. On linear coordinates $(a, b)$, the swap operator has two natural eigendirections: the fixed sum $m = (a + b)/2$ and the sign-flipping half-difference $d = (a - b)/2$. Write $a = m + d$ and $b = m - d$, and substitute into $h^2 = a b$. Instantly we get $h^2 = m^2 - d^2$, or equivalently:
+  $ d^2 + h^2 = m^2, quad h > 0. $
+  Now hold $m$ fixed and plot the attainable pairs $(d, h)$ in orthogonal coordinates with a shared scale. Out pops the *upper semicircle* of radius $m$, missing its two endpoints (where $a$ or $b$ would hit zero)! The vertical height $h$ cannot exceed the radius $m$, attaining equality precisely at the center $d = 0$ (meaning $a = b$).
+]
+
+Is this derivation genuinely discovering geometry, or just disguising our memory of the semicircle? The research manager's acid test is *change the mathematics and run the exact same recipe again*. Replace the geometric mean by the *quadratic (RMS) mean* $h = sqrt((a^2 + b^2)/2)$. Plugging $a = m + d$ and $b = m - d$ into the identical coordinates yields
+$ h^2 = m^2 + d^2, quad -m < d < m. $
+Holding $m$ fixed and plotting $(d, h)$ now traces a *branch of a hyperbola* sitting entirely above the horizontal line $h = m$, attaining its *minimum* at $d = 0$! More generally, any symmetric quadratic form $h^2 = alpha (a^2 + b^2) + beta a b$ transforms cleanly into $h^2 = (2 alpha + beta) m^2 + (2 alpha - beta) d^2$. The choice of orthogonal axes and shared scale is a deliberate display convention; the curve's shape (semicircle vs. hyperbola), its missing endpoints, and the direction of the inequality all emerge directly from the algebra.
+
+#guide-figure(
+  "../figures/fig05_amgm_vs_rms.svg",
+  [The same symmetry-eigendirection recipe ($a = m + d$, $b = m - d$) derives two opposite visual proofs (`visual-proofs.md`). Left: for $h = sqrt(a b)$, fixing $m$ traces an upper semicircle proving $h <= m$. Right: for $h = sqrt((a^2 + b^2)/2)$, fixing $m$ traces a hyperbola segment above $h = m$, proving $h >= m$. Both attain equality uniquely at $d = 0$.],
+  full: true,
+  label-name: "fig-amgm-rms",
+)
+
+=== Three Proof Conventions---and When Motion Breaks a Caption
+
+Beyond auxiliary loci, the programme distinguishes three concrete ways a static picture carries a full argument (`visual-proofs.md`):
+
+1. *Constructive area dissections:* Suppose both sides of an identity are sums of rectangle areas whose side lengths are nonempty sums of independent positive length variables. Simply slice every rectangle along its cumulative summand lengths horizontally and vertically. Every resulting tile has dimensions $x_i times x_j$. Because polynomial equality on positive reals equals coefficient equality, grouping tiles by unordered pairs $\{x_i, x_j\}$ (allowing quarter turns) pairs left tiles bijectively with right tiles. This completely automates visual proofs for this fragment. Extending uniform bounded-piece dissections to general semialgebraic polygon families was formulated as #qid("Q48") (later parked after the method-discovery review because dissection is already prescribed as the medium; thin rectangles already show why single-instance Bolyai--Gerwien congruence does not yield uniform bounded cuts).
+2. *Growing bijective pictures:* On an $n times n$ grid, group each cell $(i, j)$ by $k = max(i, j)$. Layer $k$ is the L-shaped border expanding a $(k-1)$-square to a $k$-square, containing $(k-1) + k = 2k - 1$ cells---proving $sum_(k=1)^n (2k - 1) = n^2$ with a constant-size visual rule as $n$ grows. Finding a single finite-state pairing rule across all sizes from supplied counts and allowable pairs was framed as #qid("Q49") (likewise parked once the programme prioritized discovering the visual method itself).
+3. *Classical geometric configurations:* Splitting a diameter into segments $a$ and $b$ and erecting the perpendicular to the semicircle yields two similar right triangles whose altitude satisfies $h^2 = a b$ while staying $<= (a + b)/2$.
+
+#sidenote(title: "Topological snag")[
+  Even a tiny caption placement can hit algebraic topology! Asking a moving diagram to highlight "the nearer end" of an unoriented diameter without ever allowing a tie asks for a continuous section of the circle double cover $S^1 arrow.r bb(R)P^1$.
+]
+
+Watch what happens when a static visual proof is made *interactive*. Suppose a symmetric diagram determines an unoriented diameter and its two unit endpoints, and the author wants a continuous caption that always sits closer to one end without ever tying. For any single static drawing, picking either end works fine. Now rotate the diameter smoothly through half a turn ($180 degree$). The unoriented line returns to its exact starting state, yet any continuous choice of endpoint lands on the *opposite* end! Formally, a tie-free continuous caption induces a section of the circle double cover, forcing an integer degree $d$ satisfying $2 d = 1$---impossible. Thus a continuously varying proof diagram must either allow ties, jump discontinuously, remember an orientation in hidden memory, or label both ends symmetrically.
+
+== Objective Diagram Quality: Salience, Counterfactuals, and Reading Cost
+
+A diagram can be 100% mathematically faithful---preserving every equation, every proof step, and minimal dimension---and still be *bad*. Why? Because simply putting ink on a page makes geometric coincidences *salient* to the eye: equal lengths, parallel lines, shared colors, centered dots, or left-to-right ordering. Diagrammatic maximalism turns "diagram quality" from vague aesthetics into an auditable mathematical test (`diagram-quality.md`).
+
+Look at three mathematically valid drawings of the exact same proof of $(a + b)^2 = a^2 + 2 a b + b^2$ in @fig-quality.
+
+#guide-figure(
+  "../figures/fig06_quality_dissection.svg",
+  [Three mathematically valid drawings of the exact same square dissection (`diagram-quality.md`). *(a)* Drawing at $a = b$ introduces an unwarranted four-way congruence. *(b)* Adding four bold center dots and four distinct fills adds salient visual structure with no mathematical job. *(c)* Generic $a eq.not b$ with matching soft shading on the two $a b$ rectangles aligns visual salience with the mathematical task.],
+  full: true,
+  label-name: "fig-quality",
+)
+
+These three panels expose three distinct quality phenomena:
+- *Unsupported specialization (panel a):* At $a = b$, all four regions look congruent. Perturbing the instance to $a = 2, b = 3$ preserves every step of the proof while shattering the four-way congruence---proving mathematically that the congruence was an *optional artifact* of the chosen instance, not a consequence of the theorem. (If the subject *were* specifically "a square divided into four congruent quarters," that perturbation would be illegal; the brief's scope decides which counterfactuals are allowed.)
+- *Unassigned visual burden (panel b):* Keeping $a = 2, b = 3$ and adding four prominent center dots or four loud textures asserts nothing false, yet forces the reader to look past four salient marks that do zero mathematical work. Erasing them leaves every reading intact.
+- *Warranted cue alignment (panel c):* Giving the two $a b$ rectangles a matching soft tint *does* add ink, yet earns its keep if the task asks the reader to locate the paired terms in one glance. Notice the sharp distinction between *locating* the pair (where shared tint helps) and *justifying* why their areas agree (which still rests on the side lengths $a$ and $b$).
+
+The same lens clarifies classic notation tradeoffs outside geometry: a wire crossing in an incidence graph forces the eye through an event that asserts *no* incidence, whereas in a permutation swap-history diagram that very crossing *is* the mathematical event. Likewise, drawing an unordered decomposition left-to-right can falsely suggest a sibling order, yet a stable order can still speed up finding a named part.
+
+=== What a Quality Toolkit Can Already Compute
+
+When the candidate layouts, salient cue predicates, and task semantics are specified explicitly, `diagram-quality.md` provides three concrete decision procedures:
+
+1. *Finite Pareto filtering:* Evaluate each candidate on the declared cost vector (e.g., unsupported cues, reading inspections, space), discard strictly dominated layouts, and preserve incomparable Pareto-optimal options whenever the brief supplies no exchange rate.
+2. *Exact worst-case reading effort on finite tables:* Model admissible `(object, layout)` pairs as states and permitted cue inspections as unit-cost queries. Recursively split the set of remaining cases by every informative inspection, taking $1 + max_"outcome" "cost"$ and minimizing over inspections (cost $0$ once all remaining cases share the same answer). Deleting one inspection and recomputing reveals whether a cue is indispensable. Importantly, this measures *deliberate inspection cost*; an irrelevant distraction an ideal reader can ignore must be tracked separately as visual burden.
+3. *Continuous geometric proofs via real quantifier elimination:* When parameters, layout constraints, correctness conditions, and salient-event predicates (even with a perceptual tolerance like $|a - b| <= epsilon (a + b)$) are rational semialgebraic, Tarski real quantifier elimination decides exactly which Boolean combinations of salient cues can occur, tests whether any apparent equality is forced by all admissible hypotheses, and extracts algebraic sample layouts attaining every nondominated cue pattern!
+
+=== The Limit of Domain-Wide Automated Comparison
+
+What if you try to compare two diagram renderers *across an infinite domain* (say, all words in a regular language), asking whether View 1 always introduces at most as many incidental decorative marks as View 2? Here `visual-cue-comparison.md` uncovers a striking decidability wall.
+
+#idea-box(title: "Fixed Budget vs. Relative Dominance Across an Infinite Domain")[
+  Consider regular word domains where each view displays the word faithfully plus a synchronous-automaton-specified panel of identical incidental marks on addressable sites of length $n + 1$. Checking whether View 1 stays below a *fixed absolute budget* $k$ is easy: guess $k + 1$ distinct occupied sites in parallel and check automaton emptiness! Even choosing the best layout from a regular family per object stays decidable.
+  
+  Asking whether View 1 has *fewer or equal marks than View 2 on every word* is a different beast: using an alphabet of size $D$, a deterministic site-word can simulate the random coin flips of a rational probabilistic finite automaton (PFA), so View 1 has exactly $D^(n+1) dot Pr["accept"(w)]$ marks while View 2 marks half the sites ($D^(n+1)/2$). Deciding whether View 1 ever exceeds View 2 becomes *strict cutpoint emptiness at $1/2$ for PFAs*---a classic undecidable problem!
+]
+
+#theorem-box(title: "Domain-Wide Visual-Cue Comparison Dichotomy", kind: "Key Result")[
+  For regular domains with synchronous-automaton-specified incidental marks (`visual-cue-comparison.md`):
+  - *Fixed budget $k$ (with or without regular layout selection):* *Decidable*, with constructive layout extraction on each object.
+  - *Exact global relative comparison* ("View 1 never uses more incidental marks than View 2 on any object"): *Undecidable*, even when every object has a unique layout and both views share the same faithful core.
+]
+
+#takeaway-box(title: "Separating Mathematics, Reader Model, and Empirical Evidence")[
+  Three grounds for judging diagram quality must never be blurred: (1) *what follows from the mathematics* (optional vs. forced geometric coincidences, checked by perturbation or real QE), (2) *what follows from a stated reader model* (exact inspection trees, fixed cue budgets), and (3) *what requires empirical testing on human viewers* (attention weights and visual distraction in practice). Never blame a notation for a cost that a better layout removes.
+]
