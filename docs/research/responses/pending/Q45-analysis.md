@@ -1,0 +1,655 @@
+# Q45 — checked results and the unresolved general problem
+
+**Q45-request-01 remains open.** Section 3 constructs a common basis for unary ambient structures. Section 9 gives a finite certificate when a point stabilizer preserves one reader and exhibits an empty-basis instance with unbounded reader path lengths. Section 10 characterizes basis existence for linear changes of signs and gives a terminating construction over binary free amalgamation bases. For arbitrary promised reader pairs, a decision procedure or a promise-preserving impossibility theorem is still needed.
+
+Throughout, definability means parameter-free first-order definability on the original, aligned domain $X$. Equality is available. A basis need not give a homogeneous structure. No new elements, parameters, quotient domain, or order on $X$ are introduced into the output.
+
+## 1. The effective information available at every fixed arity
+
+Write $L$ for the finite signature of $M$, and $\mathcal F$ for its supplied finite set of forbidden induced structures. Let $D_n$ be the finite set of realized complete atomic $L$-diagrams on an ordered $n$-tuple, including all equality and inequality assertions.
+
+One computes $D_n$ by enumerating finite $L$-structures of size at most $n$, rejecting every structure admitting an induced embedding of a member of $\mathcal F$, and enumerating surjections from the tuple positions onto the remaining structures. The age promise makes the resulting diagrams precisely the realized ones. Repeated diagrams are discarded.
+
+For $\tau\in D_n$, evaluate every instance of every displayed primitive of $A$, with arguments drawn from the $n$ positions, allowing repetition. This gives the complete atomic $A$-diagram $a_n(\tau)$. Define $b_n(\tau)$ in the same way.
+
+Form the finite graph with vertex set $D_n$ and an edge between $\tau,\sigma$ whenever
+
+\[
+a_n(\tau)=a_n(\sigma)
+\quad\text{or}\quad
+b_n(\tau)=b_n(\sigma).
+\]
+
+Let $\mathcal O_n$ denote its connected components, interpreted as subsets of $X^n$.
+
+### Proposition 1.1 — exact fixed-arity computation
+
+The common $n$-ary definable relations are exactly the unions of members of $\mathcal O_n$. Each member has effectively computable quantifier-free definitions in both readers.
+
+**Proof.** Two tuples with the same atomic $A$-diagram induce a finite partial isomorphism of $A$, which extends to an automorphism by the promised homogeneity of $A$. Thus a relation definable in $A$ must take the same value on those tuples. The corresponding statement holds for $B$. A common relation is therefore constant on every connected component.
+
+Conversely, a component is a union of entire fibers of $a_n$, and separately a union of entire fibers of $b_n$. The disjunction of the complete reader diagrams of those fibers is a quantifier-free definition in that reader. There are finitely many fibers, so this is a finite formula. Unions of components are handled by an additional finite disjunction. ∎
+
+Here a complete reader diagram specifies the truth value of every reader atom on the tuple positions, including equality. It is not merely a list of positive facts.
+
+### Effective evaluation of formulas in $M$
+
+The same finite diagrams give an explicit decision procedure for formula equivalence in $M$. Evaluate atomic formulas and Boolean connectives on diagrams. For existential quantification, use
+
+\[
+\tau\models\exists y\,\varphi(\bar x,y)
+\quad\Longleftrightarrow\quad
+\text{some }\sigma\in D_{n+1}
+\text{ restricts to }\tau
+\text{ and satisfies }\varphi.
+\]
+
+Every admissible extension diagram is realized over every tuple with diagram $\tau$: realize the extension somewhere in $M$, and use homogeneity to move its initial tuple to the given tuple. This proves the displayed equivalence. Universal quantifiers are handled by negation. A recursion on the finite syntax tree terminates.
+
+Consequently, a query supplied in either reader can be translated into the signature of $M$, evaluated on $D_n$, and tested for commonness by checking constancy on the computed components. This decides commonness for each supplied query; it does not decide whether all common queries have a finite basis.
+
+## 2. The precise finite-basis criterion
+
+Set
+
+\[
+G_A=\operatorname{Aut}(A),\qquad
+G_B=\operatorname{Aut}(B),\qquad
+H=\overline{\langle G_A,G_B\rangle}.
+\]
+
+The closure is in the pointwise convergence topology on permutations of $X$. A permutation in this closure agrees on every specified finite tuple with some finite product of elements of $G_A\cup G_B$. Thus closure does not change tuple orbits. The path-lifting argument in Proposition 1.1 shows that $\mathcal O_n$ is exactly the set of $H$-orbits on $X^n$.
+
+The group $\operatorname{Aut}(M)$ is a subgroup of $H$. It has finitely many tuple orbits at each arity because atomic diagrams determine its orbits. Hence $H$ is oligomorphic too. For countable structures with oligomorphic automorphism groups, invariant finitary relations are exactly the parameter-free first-order definable relations; see [1, Theorem 3.1.1 and Corollary 3.1.7].
+
+For $k\ge1$, define the finite-signature structure
+
+\[
+C_k=(X;O\mid O\in\mathcal O_n,\ 1\le n\le k),
+\qquad H_k=\operatorname{Aut}(C_k).
+\]
+
+### Theorem 2.1 — stabilization is equivalent to a finite basis
+
+\[
+H\le H_{k+1}\le H_k,
+\qquad
+\bigcap_{k\ge1}H_k=H,
+\]
+
+and
+
+\[
+\boxed{\text{A finite first-order basis exists}
+\quad\Longleftrightarrow\quad
+\exists k\ H_k=H.}
+\]
+
+**Proof.** Each relation named in $C_k$ is $H$-invariant, giving the inclusions. If a permutation preserves every $H$-orbit, then on each finite tuple it agrees with an element of $H$; it belongs to the closure of $H$, which equals $H$. This proves the intersection identity.
+
+Suppose $R_1,\ldots,R_s$ is a finite basis, and let $k\ge1$ bound their arities. Each $R_i$ is a union of $H$-orbits of its arity, so it is quantifier-free definable in $C_k$. Hence
+
+\[
+H_k\le\operatorname{Aut}(X;R_1,\ldots,R_s)=H.
+\]
+
+The equality on the right follows because the basis defines every common orbit and every basis relation is common. Together with $H\le H_k$, this proves $H_k=H$.
+
+Conversely, if $H_k=H$, the oligomorphic invariant-definability theorem implies that every $H$-invariant relation is first-order definable in $C_k$. Its finitely many primitives are therefore a basis. ∎
+
+Two distinctions are necessary:
+
+1. An equality $H_k=H_{k+1}$ does not imply eventual stabilization. Section 4 gives arbitrarily long plateaus followed by a strict decrease.
+2. $H_k=H$ does not require that all common relations be quantifier-free definable in $C_k$. Section 5 gives an instance with a finite first-order basis and no finite homogeneous presentation at all.
+
+### Translation once a correct basis is available
+
+Given a finite basis with definitions in the two readers, substitute those definitions into each enumerated formula in the basis signature. Test equivalence in $M$ with the supplied shared query. Enumeration by formula length eventually reaches a definition, and the equivalence procedure identifies it. The output is an ordinary finite formula on the original marks.
+
+An empty basis is permitted: equality, Boolean connectives, and quantification remain available. Nullary queries are just truth or falsity in the fixed structure and cause no extra requirement.
+
+## 3. An unconditional effective solution for every unary ambient structure
+
+### Theorem 3.1 — computable bound for unary $M$
+
+Suppose every symbol in $L$ is unary. Let $t$ be the number of realized unary atomic types of $M$. For every promised pair $A,B$, a finite basis exists, and all common orbit predicates through arity
+
+\[
+\boxed{\max(2,t-1)}
+\]
+
+form such a basis. Therefore Q45 has a terminating constructive solution on this subclass.
+
+The displayed signatures of $A,B$ may have higher arity. Their assumed homogeneity is used to compute the common orbits as in Section 1.
+
+**Proof.** Let $H$ be as above. Define a binary relation on $X$ by
+
+\[
+x\sim y
+\quad\Longleftrightarrow\quad
+x=y\ \text{or the transposition }(x\ y)\text{ belongs to }H.
+\]
+
+This is an equivalence relation. The only nontrivial point is transitivity: for distinct $x,y,z$, if $(x\ y),(y\ z)\in H$, then
+
+\[
+(x\ y)(y\ z)(x\ y)=(x\ z)\in H.
+\]
+
+It is $H$-invariant because conjugating $(x\ y)$ by $h\in H$ gives $(h(x)\ h(y))$.
+
+Each realized unary type defines a set on which $\operatorname{Aut}(M)$ permits every permutation. All its transpositions belong to $H$, so that set lies in a single $\sim$-class. There are therefore $s\le t$ equivalence classes, say $D_1,\ldots,D_s$.
+
+Every transposition of two elements of one $D_i$ belongs to $H$. Finite products give every permutation with finite support in that class. Such permutations approximate every permutation of the class on every finite subset. Because $H$ is closed, it follows that
+
+\[
+K=\prod_{i=1}^{s}\operatorname{Sym}(D_i)\le H.
+\]
+
+If $s=1$, the inclusion $K\le H$ already gives $H=\operatorname{Sym}(X)$, so the empty basis suffices. Suppose now $s\ge2$. Choose $d_i\in D_i$ for $1\le i<s$, and let $O=H(d_1,\ldots,d_{s-1})\subseteq X^{s-1}$. This choice is used only in the proof; it introduces no parameter into the relation, which is an entire $H$-orbit.
+
+I claim
+
+\[
+H=\operatorname{Aut}(X;\sim,O).
+\]
+
+One inclusion is immediate from invariance. For the other, let $g$ preserve $\sim$ and $O$. Since $g(d_1,\ldots,d_{s-1})\in O$, some $h\in H$ agrees with $g$ on these $s-1$ points. Both permutations preserve $\sim$, so they induce the same permutation on $s-1$ of its classes. They must also send the single remaining class to the same class. Hence $h^{-1}g\in K\le H$, and $g\in H$.
+
+Both $\sim$ and $O$ are common relations, of arities $2$ and $s-1\le t-1$. They are unions of the common orbit relations named by $C_{\max(2,t-1)}$. That structure consequently has automorphism group exactly $H$, and Theorem 2.1 applies. ∎
+
+### Actual algorithm
+
+1. Enumerate the allowed one-element $L$-structures to obtain $t$.
+2. Compute all common orbit predicates through arity $\max(2,t-1)$.
+3. Return their reader definitions from Proposition 1.1.
+4. Use the terminating translation procedure from Section 2 for subsequent shared queries.
+
+This algorithm never needs to determine the transposition relation $\sim$ or to choose the proof tuple $d_1,\ldots,d_{s-1}$.
+
+### The control in the request
+
+For the four infinite $P,Q$-types, the exact common basis can be reduced to
+
+\[
+E(x,y)\equiv(P(x)\leftrightarrow P(y)).
+\]
+
+This is its definition in $A$, and $E$ is already a primitive in $B$. The group of $A$ permits every permutation within each $P$-class. The group of $B$ supplies a permutation exchanging those two classes, since both have infinitely many $Q$-points and infinitely many non-$Q$-points. Together they give every permutation preserving the unnamed two-class equivalence relation $E$.
+
+Every finite partial isomorphism of $(X;E)$ extends: extend the induced partial permutation of its two classes, then extend the finite bijections within the infinite classes. Thus each shared query can be translated directly into a disjunction of equality-and-$E$ diagrams. There is no nonconstant common unary predicate, since this group is transitive.
+
+## 4. Binary readers can require arbitrarily high primitive arity
+
+The following family satisfies every input promise, has no finite singleton exception to its domain, and gives an exact lower bound.
+
+### Theorem 4.1
+
+For every odd $m\ge5$, there is an instance with unary $M$, forbidden structures of size one, and readers of maximum arity two, whose least possible maximum basis arity is exactly $m-1$.
+
+**Construction of $M$.** Let
+
+\[
+X=\{0,\ldots,m-1\}\times\mathbb N,
+\qquad P_i=\{i\}\times\mathbb N.
+\]
+
+The relation symbols of $M$ are $P_0,\ldots,P_{m-1}$. Its age consists of all finite sets partitioned by these predicates. A finite forbidden list is obtained by forbidding each one-element unary structure whose point satisfies either none or more than one of the $P_i$. Homogeneity follows by extending partial bijections independently within the infinite $P_i$.
+
+Write $c(x)=i$ when $x\in P_i$. This is notation in the proof, not a function symbol available to either reader.
+
+**Reader $A$.** For $j=0,\ldots,m-1$, display
+
+\[
+S_j(x,y)\ \Longleftrightarrow
+c(y)-c(x)\equiv j\pmod m.
+\]
+
+In the supplied syntax this is the quantifier-free formula
+
+\[
+\bigvee_{i=0}^{m-1}\bigl(P_i(x)\wedge P_{i+j\bmod m}(y)\bigr).
+\]
+
+In particular $S_0$ is the equivalence relation $E$ of belonging to the same $P_i$. Preserving all the $S_j$ permits precisely cyclic shifts of the $m$ classes, together with arbitrary bijections within them. A nonempty finite partial isomorphism chooses one shift through the image of any one point; the binary relations force the same shift for every other point. It therefore extends. Hence $A$ is homogeneous.
+
+**Reader $B$.** Display $E$, the unary predicate $P_0\vee P_1\vee P_2$, the individual predicates $P_i$ for $3\le i<m$, and the binary relation
+
+\[
+T(x,y)\ \Longleftrightarrow
+(P_0(x)\wedge P_1(y))\vee
+(P_1(x)\wedge P_2(y))\vee
+(P_2(x)\wedge P_0(y)).
+\]
+
+Its class permutations are precisely the powers of the 3-cycle $(0\ 1\ 2)$, fixing the other classes. A finite partial isomorphism must preserve the named fixed classes. On the three remaining classes, its restriction is a partial rotation: a choice on one class fixes the rotation, and $E,T$ force every further choice to agree. Bijections within the classes extend independently. Thus $B$ is homogeneous as well.
+
+**Generated group.** Let $K=\prod_i\operatorname{Sym}(P_i)$. The quotient actions of the two reader groups are generated by
+
+\[
+c=(0\ 1\ \cdots\ m-1),\qquad d=(0\ 1\ 2).
+\]
+
+Both are even because $m$ is odd. Conjugating $d$ by powers of $c$ gives every adjacent 3-cycle $(i\ i+1\ i+2)$. These generate $\operatorname{Alt}(m)$: induct on the number of letters; conjugation by the alternating group on the previous letters supplies the 3-cycles involving the new letter, starting with the directly checked cases on three and four letters. Every even permutation is a product of 3-cycles.
+
+Consequently
+
+\[
+H=K\rtimes\operatorname{Alt}(m).
+\]
+
+The group on the right is closed: it is the preimage of a subgroup of the finite quotient permuting the $E$-classes. In fact the algebraically generated group already equals it.
+
+**Lower bound.** Let $W=K\rtimes\operatorname{Sym}(m)$. A tuple of length at most $m-2$ uses at most $m-2$ classes. Any odd class permutation can be corrected to an even one by composing with a transposition of two unused source classes; this leaves its action on the tuple unchanged. Therefore $H$ and $W$ have the same tuple orbits through arity $m-2$.
+
+Every common relation of one of these arities is preserved by $W$. Every first-order formula using any collection of these relations is preserved by $W$ too. Such formulas cannot define a relation that distinguishes an even class permutation from an odd one. Thus no basis with maximum arity at most $m-2$ can suffice, regardless of quantifier depth or formula length.
+
+**Matching upper bound.** Define $R\subseteq X^{m-1}$ by requiring that the arguments lie in distinct classes and that the list of their class indices, followed by the unique omitted index, is an even permutation of $(0,\ldots,m-1)$. This is an $H$-orbit. A permutation preserving $E$ and $R$ induces an even permutation of the classes, so
+
+\[
+\operatorname{Aut}(X;E,R)=H.
+\]
+
+Both relations are common; the component algorithm computes their definitions in either reader. Theorem 2.1 gives a basis with maximum arity $m-1$. Together with the lower bound, this proves the exact value. The bound in Theorem 3.1 is therefore attained when $t=m$ is odd and at least five. ∎
+
+In this family,
+
+\[
+H_2=H_3=\cdots=H_{m-2}=W,
+\qquad H_{m-1}=H\ne W.
+\]
+
+For completeness, $E$ is a union of binary $H$-orbits, so $H_2\le\operatorname{Aut}(X;E)=W$. Agreement of the low-arity orbits gives $W\le H_k$ for $2\le k\le m-2$, proving the displayed plateau. Thus neither maximum input arity, maximum forbidden size, nor a fixed number of successive equalities supplies a stopping criterion. The example does **not** exclude a bound computable from the entire input: Theorem 3.1 supplies one for this very family.
+
+## 5. A finite first-order basis need not admit finite homogeneity
+
+### Theorem 5.1
+
+There is a promised instance whose common language has a basis with one binary and one ternary relation, but is not interdefinable with any homogeneous structure in a finite relational signature.
+
+**Ambient structure and readers.** Let $M=(X;U,E,N)$ be the countable homogeneous limit of all finite structures in which $U$ is unary, $E,N$ are symmetric irreflexive binary relations, and $N\subseteq E$. Think of $N$ as assigning sign 1 to an edge, with sign 0 assigned to the other edges.
+
+This is an admissible finite presentation: all violations of symmetry, irreflexivity, or $N\subseteq E$ have witnesses of size at most two. The class freely amalgamates by putting no edges between the two new parts of an amalgam. Its limit permits a new vertex with any specified unary bit and any specified absent/positive/negative edge to each member of a finite set.
+
+Let
+
+\[
+A=(X;E,N),\qquad B=(X;E,N'),
+\]
+
+where
+
+\[
+N'(x,y)\ \Longleftrightarrow
+E(x,y)\wedge\bigl(N(x,y)\oplus U(x)\oplus U(y)\bigr).
+\]
+
+Here $\oplus$ denotes exclusive-or, expressible with Boolean connectives. Forgetting $U$ gives the generic signed graph, so $A$ is homogeneous. Changing $N$ to $N'$, while retaining $U,E$, is an involution on the finite structures that commutes with induced embeddings. The transformed limit has the same extension property, and $B$ is also the generic signed graph. Both readers have binary signatures.
+
+**Exact common orbits.** On a tuple of distinct vertices, record its finite graph $F$, its edge signs $s:E(F)\to\mathbb F_2$, and its vertex bits $u:V(F)\to\mathbb F_2$. An $A$-step can change $u$ arbitrarily while leaving $F,s$ fixed. A $B$-step leaves $F$ and $s(xy)+u(x)+u(y)$ fixed.
+
+Given any vertex assignment $w$, first use an $A$-step to set the bits to $w$, and then a $B$-step to set them to zero. This changes the signs to
+
+\[
+s+\delta w,\qquad (\delta w)(xy)=w(x)+w(y).
+\]
+
+An $A$-step can then set any desired final unary bits. Conversely, every step changes signs by such a vertex difference. Therefore two sign assignments on the same labelled finite graph give the same common orbit exactly when their difference is $\delta w$ for some $w$.
+
+Equivalently, their sign sums agree on every cycle. Necessity follows because each vertex of a cycle contributes twice. For sufficiency, choose a spanning forest, choose a root in each tree, and assign a vertex bit by summing the sign differences along the path from its root. This gives the required difference on each forest edge. Each remaining edge completes a cycle with its forest path, and the zero cycle sum gives the required difference on that edge too.
+
+**Finite basis.** In addition to $E$, use the ternary relation
+
+\[
+\begin{aligned}
+T(x,y,z)\ \Longleftrightarrow\;&x,y,z\text{ are pairwise distinct},\\
+&E(x,y)\wedge E(y,z)\wedge E(z,x),\\
+&N(x,y)\oplus N(y,z)\oplus N(z,x)=1.
+\end{aligned}
+\]
+
+Replacing $N$ by $N'$ gives the same relation, since each unary bit is added twice. These are the required definitions in the two readers.
+
+There is a direct translation of every common orbit using only one additional quantified vertex. Fix a labelled finite signed graph $F,s_0$ on $1,\ldots,n$. Let $\operatorname{Edge}_F(\bar x)$ assert pairwise distinctness and the complete edge/nonedge diagram of $F$. Its common orbit is defined by
+
+\[
+\operatorname{Edge}_F(\bar x)\ \wedge
+\exists z\left[
+\bigwedge_i(z\ne x_i\wedge E(z,x_i))\ \wedge
+\bigwedge_{\{i,j\}\in E(F)}
+T(z,x_i,x_j)^{s_0(ij)}
+\right],
+\]
+
+where $\theta^1=\theta$ and $\theta^0=\neg\theta$.
+
+To verify the formula, let $s$ be the actual signs on the tuple and let $w(i)=N(z,x_i)$. The triangle predicate has value
+
+\[
+T(z,x_i,x_j)=s(ij)+w(i)+w(j).
+\]
+
+Thus a witness $z$ implies $s+s_0=\delta w$. Conversely, if such $w$ exists, the one-point extension property supplies a vertex $z$ adjacent to all the $x_i$ with precisely those spoke signs. The formula holds exactly on the required common orbit. Equality patterns for repeated tuple entries are added by first choosing one position from each equality class. Finite disjunctions give all common relations.
+
+**Failure of every finite homogeneous presentation.** Suppose a finite common vocabulary of maximum arity $k$ defined the entire common language and made the resulting structure homogeneous. Choose $m>\max(k,3)$. Realize two induced chordless $m$-cycles, with signs agreeing except on one edge. Their cycle sign sums differ, so their ordered tuples lie in different common orbits.
+
+Every proper induced subgraph of a chordless cycle is a forest. On a forest, any two sign assignments differ by a vertex assignment $\delta w$. Consequently corresponding subtuples of length at most $k$, including repeated coordinates, lie in the same common orbit. The vertex correspondence around the two cycles therefore preserves every primitive of the proposed finite vocabulary. It is an isomorphism between finite induced substructures.
+
+Homogeneity would extend this correspondence to an automorphism. Since the proposed vocabulary defines the entire common language, that automorphism would have to preserve the cycle parity, a contradiction. ∎
+
+This construction explains why a test requiring higher-arity components to be determined by lower-arity atomic diagrams would reject a valid first-order basis. The extra quantified vertex in the displayed translation supplies information unavailable on the original tuple alone.
+
+## 6. What the finite presentation implies about computability
+
+There is an arithmetical upper bound for the exact finite-basis problem. It is not a decision procedure without an oracle.
+
+Let $I$ encode an input. For integers $k,n,s\ge1$, define $D(I,k,n,s)$ to mean that every common $n$-orbit has a definition in $C_k$ whose formula code is at most $s$. This predicate is computable: there are finitely many orbit predicates and finitely many candidate formula codes; substitute their known $M$-definitions and use the equivalence procedure from Section 1.
+
+On promised inputs,
+
+\[
+\operatorname{Basis}(I)
+\quad\Longleftrightarrow\quad
+\exists k\,\forall n\,\exists s\,D(I,k,n,s).
+\]
+
+For fixed $k$, this is a $\Pi^0_2$ condition. Existence of a finite basis is therefore $\Sigma^0_3$ on the promised class. The third Turing jump can decide it; on a positive instance the second jump can find a suitable $k$ by testing successive $\Pi^0_2$ conditions. These are upper bounds, with no completeness or undecidability claim.
+
+In particular, enumerating definitions provides a witness for each individual orbit once one is found. It does not give a finite witness that every arity will eventually succeed.
+
+## 7. What a finite reduct classification would provide
+
+Thomas's conjecture asserts that a countable homogeneous structure in a finite relational signature has only finitely many first-order reducts up to interdefinability, equivalently finitely many closed overgroups of its automorphism group [1, Conjecture 8.1; 3, Section 1.3]. The finite-signature assertion for individual reducts is explicitly distinguished from finite homogeneity in [2, introduction].
+
+### Proposition 7.1 — conditional existence
+
+If $M$, $A$, or $B$ has only finitely many reducts up to interdefinability, the requested finite common basis exists.
+
+**Proof.** Every $H_k$ is a closed overgroup of each of the three automorphism groups. In a finite overgroup lattice, the descending sequence $H_1\ge H_2\ge\cdots$ eventually becomes constant. Its intersection is $H$, so some $H_k=H$. Apply Theorem 2.1. ∎
+
+Consequently a genuine negative Q45 instance would refute Thomas's conjecture for each of $M,A,B$. This is a one-way implication. No reduction from arbitrary reducts to Q45's special join of two homogeneous readers has been established here.
+
+For a fixed structure with finitely many reducts, there is even a single finite arity bound covering every such join: choose a finite basis for each of its finitely many reducts and take the largest arity. This is a nonuniform existence argument. It provides no procedure for recovering that bound from the forbidden-structure presentation.
+
+### Proposition 7.2 — effective construction from a supplied complete catalog
+
+Suppose one additionally has a finite, complete catalog of representatives of all reducts of $M$ up to aligned interdefinability, each given by finitely many $M$-formulas. Then the basis can be computed.
+
+**Proof and algorithm.** Test every catalog primitive for commonness using Proposition 1.1, and retain all those that pass. The common structure naming every common orbit is itself a reduct of $M$. Some catalog representative is interdefinable with it, so all that representative's primitives pass and are retained. They already define every common relation. All the other retained primitives are common as well. The returned finite list is therefore exact. For each retained primitive, disjoin its accepted complete reader diagrams to give its definitions in both readers. Section 2 supplies query translations. ∎
+
+The original input includes neither such a catalog nor a certified arity bound.
+
+## 8. Why related published results do not finish the task
+
+Feller and Pinsker's LICS 2026 paper states that deciding first-order interdefinability of arbitrary finite-signature reducts of a finitely bounded homogeneous Ramsey structure remains open [4, Section 1.1, following Theorem 2]. Q45 assumes homogeneous readers and does not assume a Ramsey background. For these two readers, their own interdefinability can be tested directly, primitive by primitive, using their atomic diagrams. Thus the cited open problem is context, not a reduction proving Q45 open or undecidable.
+
+Rydval's homogenizability reduction also has different promises. In Theorem 1.10, its negative case excludes the age of any omega-categorical structure. Every Q45 common structure is omega-categorical, because its automorphism group contains the oligomorphic group of $M$. The paper's reduct-containment result retaining free amalgamation gives a complexity lower bound, not the required impossibility of general recognition [5, Theorems 1.4 and 1.10]. No reduction preserving Q45's promises follows from these statements alone.
+
+The exact remaining requirement is a general method that, on each allowed input, either returns a finite basis with proof that it defines all common arities, or proves that no finite basis exists; alternatively, a theorem that no such recognition method exists, with a reduction retaining all promises. None of those conclusions has been established in this document.
+
+## 9. A finite certificate from a point stabilizer
+
+Let $D$ be either reader, let $r$ be the maximum of 1 and its primitive arities, and write $H_{(a)}$ for the subgroup of $H$ fixing the entries of a tuple $a$ individually. For every $s$ and every realized ambient diagram $p$ of length $s$, one can decide whether a realization $a$ satisfies
+
+$$H_{(a)}\ \le\ \operatorname{Aut}(D).$$
+
+For each $j$-ary primitive of $D$, take the already computed components on $s+j$ positions. In each component restrict attention to diagrams whose prefix has ambient diagram $p$. Check that the primitive has a constant truth value on the last $j$ positions of the surviving diagrams. Homogeneity of $M$ lets us realize each such diagram with prefix equal to the *same* tuple $a$. Two such realizations in one component are related by an element of $H$ fixing $a$. Thus variation within a restricted component witnesses failure, and any element of $H_{(a)}$ violating a primitive gives such a variation.
+
+**Proposition 9.1.** If the test succeeds, the common orbits through arity $s+r$ form a basis.
+
+**Proof.** For $g\in H_{s+r}$, choose $h\in H$ with $h(a)=g(a)$, using the orbit of $a$. For $s=0$ take $h=1$. Put $f=h^{-1}g$. For every primitive tuple $x$ of $D$, the orbit of $(a,x)$ is named in $C_{s+r}$. Hence some element of $H$ agrees with $f$ on $(a,x)$. It fixes $a$, so the test implies that it preserves the primitive on $x$. This holds for every primitive tuple, giving $f\in\operatorname{Aut}(D)\le H$ and $g\in H$. Theorem 2.1 applies. ∎
+
+Enumerating the diagrams $p$ therefore gives a terminating construction whenever either reader group is open in $H$ in the pointwise convergence topology. A successful computation returns parameter-free orbit definitions. The tuple $a$ only certifies the arity at which to stop.
+
+Even a positive input can fall outside this test. Let $M$ carry two independent generic simple graphs, one displayed in each reader. On any injective tuple we can realize the first graph diagram of one tuple together with the second graph diagram of any other. Two reader steps therefore connect all injective tuples of that length. The empty basis suffices. For every finite $a$, a permutation fixing $a$ can send an edge outside $a$ to a nonedge of the same graph. Neither reader group contains this point stabilizer of $H=\operatorname{Sym}(X)$.
+
+### Why a bounded number of reader steps does not certify all positive instances
+
+Take $M$ to be a dense linear order without endpoints consisting of four consecutive named convex blocks $I_0<I_1<I_2<I_3$, each a copy of the rational order. Its finite age is given by a linear order and a partition whose block labels are nondecreasing. These conditions have witnesses of failure on at most three points. Partial isomorphisms extend inside each block. Reader $A$ displays the order, and reader $B$ displays the order with the blocks arranged as $I_0,I_2,I_1,I_3$, keeping each internal order. The second order is quantifier-free in $M$. Both readers are homogeneous dense linear orders without endpoints.
+
+On a finite tuple of distinct marks choose two adjacent entries in its $A$-ordering. An $A$-step can place the preceding entries in $I_0$, the two selected entries in $I_1,I_2$ respectively, and all following entries in $I_3$. A $B$-step can move the entire tuple into $I_0$ in its current $B$-ordering. The resulting $A$-ordering has just the chosen adjacent pair exchanged. Adjacent exchanges generate all finite orders, and one last $A$-step reaches any tuple with the resulting order. It follows that $H=\operatorname{Sym}(X)$, so the empty list is a basis.
+
+Nevertheless there is no bound on the number of reader steps that suffices simultaneously at all arities. Passing between the two orders on a tuple exchanges two adjacent blocks of entries. One $B$-step keeps the $B$-ordering fixed, so its effect on the $A$-ordering costs at most two adjacent block exchanges. Each exchange destroys at most three of the current oriented consecutive pairs, at its three cuts. An $A$-step destroys none. Reversing an $n$-tuple destroys all $n-1$ of its original oriented consecutive pairs. This requires at least $(n-1)/6$ steps from $B$. In particular a global reversal of the ambient order belongs to the closure and cannot be a finite product of reader automorphisms. Adding auxiliary tuple positions to a path with a fixed step bound preserves the same bound after projection. Thus even with auxiliary positions such a bound would miss this positive instance.
+
+### What an exhaustive search for positive certificates would imply
+
+On promised inputs, a sound partial algorithm that outputs a basis on every positive input exists if and only if the pairs $(I,k)$ satisfying $H_k=H$ are computably enumerable on the promise. Given such an enumeration, wait for any bound for $I$ and output $C_k$. Conversely, run the proposed partial algorithm. Once it returns a basis, search for definitions of *each of its finitely many primitives* in the particular $C_k$ under test. Section 1 verifies each proposed definition. This search succeeds exactly when $C_k$ itself is a basis.
+
+Even that partial algorithm would decide on **every promised input** whether equality gives the full common language. Run two searches in parallel. One looks for two injective diagrams of the same length in different common components. Such diagrams witness that equality is insufficient. The other runs the partial algorithm and, if it returns, checks whether each output primitive is constant on each equality pattern. This is a finite test at its specified arity. When equality suffices the input is positive and the second search succeeds. In every other case the first search eventually finds a witness, since tuples with repeated entries are determined by a listing of their distinct entries and their repetition pattern. This locates a possible target for a reduction without assuming the existence of a negative Q45 instance. The decision problem is whether two given reader groups generate a dense subgroup of the full symmetric group. The four-block example decides one input of that problem.
+
+## 10. A promise-preserving reduction from generation of linear dependencies
+
+The following construction uses the switching principle of Section 5 on ordered tuples. It identifies exactly what a full Q45 solver would have to decide on a family of inputs with signs. In particular it tests the effect of *all* first-order quantifiers on the proposed arity bound.
+
+Let $S$ be a finitely bounded homogeneous structure on the countable set $X$. Assume its age has **strong amalgamation**, meaning that an amalgam can keep the points outside its common substructure disjoint. Fix sets of ordered tuples $Z\subseteq X^d$ and $Y\subseteq X^e$ given by quantifier-free formulas, with $d,e\ge1$. For each $z\in Z$, specify a set $P(z)\subseteq Y$ by quantifier-free conditions on coordinate selections from $z$. Thus every $y\in P(z)$ uses only entries of $z$, and the rule commutes with embeddings. Work over $\mathbb F_2$. The linear map
+
+$$\partial:\mathbb F_2^{(Z)}\longrightarrow\mathbb F_2^{(Y)},\qquad
+  [z]\longmapsto\sum_{y\in P(z)}[y]$$
+
+acts on vectors of **finite support**. Write $K=\ker\partial$. A dependency $v\in K$ uses the points appearing in the tuples with nonzero coefficient. Let $K_{\le k}$ be the linear span, inside the whole structure, of all dependencies using at most $k$ points. Linear combinations here can use intermediate points outside the support of their sum.
+
+**Theorem 10.1.** There is an effective Q45 input for which, for every $k\ge1$ at least as large as each primitive arity of $S$,
+
+$$H_k=H\quad\Longleftrightarrow\quad K_{\le k}=K.$$
+
+In particular it has a finite first-order basis exactly when $K$ is spanned by finitely many $\operatorname{Aut}(S)$-orbits of vectors. Each solution can be converted effectively into the other, including a negative decision.
+
+**Construction.** Expand the age of $S$ by arbitrary bits $s(z)$ on $Z$ and $u(y)$ on $Y$, setting each new predicate false outside its indicated set. Lift the old bounds by listing their finitely many expansions and forbid violations of the two support conditions on at most $\max(d,e)$ points. A strong amalgam in the base carries both old assignments consistently, and fresh tuples can take arbitrary bits. This gives a strong amalgamation class with arbitrarily large members. Its homogeneous limit is the ambient $M$. The readers both display $S$. In addition $A$ displays $s$, and $B$ displays the bit
+$$s'(z)=s(z)+\sum_{y\in P(z)}u(y)$$
+on $Z$, false elsewhere. This is a quantifier-free rule, since the list of coordinate selections is finite and repetitions can be tested by equality. Forgetting $u$ gives the generic expansion by $s$, as every finite extension of the displayed structure lifts over any old $u$. Replacing $s$ by $s'$ while keeping $u$ is an involution on the ambient age commuting with restrictions. Consequently both readers are homogeneous. The whole construction uses the original marks $X$.
+
+**Common tuple orbits.** On a finite tuple with point set $F$, keep its complete $S$-diagram and consider the matrix $\partial_F$ restricted to the $Z$-columns and $Y$-rows on $F$. Each column has all its rows there. With the base diagram fixed, an $A$-step can change the $u$ bits freely. A $B$-step from $u=w$ to $u=0$ adds $\partial_F^{\mathsf T}w$ to $s$. A final $A$-step can realize any desired $u$. Conversely each step changes $s$ by an element of $\operatorname{im}\partial_F^{\mathsf T}$. Finite-dimensional linear algebra identifies this image with $(\ker\partial_F)^\perp$. Thus the orbit records exactly the base diagram and the parities $\langle s,v\rangle$ for dependencies on $F$. The argument also applies to a tuple listing points with repetitions.
+
+**Sufficiency.** Every $g\in H_k$ preserves $S$ since its primitives are common and have arity at most $k$. Define $t_g(z)=s(gz)+s(z)$. Applying the tuple-orbit calculation to a listing of the points of a small dependency shows that $t_g$ vanishes on $K_{\le k}$ under the natural pairing. If $K_{\le k}=K$, the parity calculation for an arbitrary finite tuple puts its image under $g$ in its own common orbit. Hence $g\in H$.
+
+**Necessity, including quantified definitions.** Suppose $v\in K\setminus K_{\le k}$. A linear functional on $\mathbb F_2^{(Z)}$ can vanish on $K_{\le k}$ and take value 1 on $v$, by extending a basis. Its values on the column vectors give a possibly infinitely supported assignment $t:Z\to\mathbb F_2$. To refute definability we construct a *single permutation* implementing this assignment on signs.
+
+Fix the base copy $S$. In the product space of bit assignments on $Z$, a comeagre set of assignments $b$ gives the generic signed expansion $(S,b)$. Here is the extension argument. For each finite base copy and each one-point signed extension, require that either the old signs disagree with the prescribed ones or the extension has a witness. This requirement is open. Given a finite partial assignment, strong amalgamation and the extension property of $S$ give a realization of the new point outside its support and the old base copy. We can first complete the old signs, and, if they agree, prescribe the required bits on new tuples involving this fresh point. Hence the requirement is dense. The countably many requirements give exactly the needed extension property. Addition of a fixed $t$ is a homeomorphism, so by the Baire category theorem some $b$ makes *both* $(S,b)$ and $(S,b+t)$ generic. They are isomorphic by back-and-forth. Take an isomorphism $g$ from the latter to the former, so $g\in\operatorname{Aut}(S)$ and $b(gz)=b(z)+t(z)$ for all $z$.
+
+Use the copy of the promised input with $s=b$. Such a copy exists by transporting $u$ along an isomorphism of the generic signed reducts. The tuple-orbit calculation places $g$ in $H_k$, since $t$ annihilates every small dependency. It places $g$ outside $H$ on a tuple listing the points of $v$. Every first-order formula in $C_k$ is invariant under this very permutation, irrespective of quantifier depth. This proves necessity.
+
+**Conversion.** There are finitely many orbits of dependencies on at most $k$ points. Enumerate the realized $S$-diagrams of those sizes and compute the finite kernels by Gaussian elimination. If Q45 returns a basis, take the maximum of 1, its primitive arities and the primitive arities of the base, then the enumerated vectors orbit-span $K$ by the theorem. Conversely, given a finite list of orbit generators, use the maximum of 1, their point counts and the primitive arities of the base in Section 1 to return reader definitions and use Section 2 for translation. These implications also prove the asserted equivalence for existence. ∎
+
+**A terminating construction for binary free amalgamation bases.** Suppose the base is given as the limit of a free amalgamation class in a finite unary and binary signature, optionally with a generic order. A binary diagonal can be recorded as a unary predicate. In the unordered case adjoin a generic order for the following calculation. It exists by freely interleaving the orders on each amalgam, and its reduct realizes the original base extension property. The ordered diagrams are computable by listing all orders on the finite base diagrams. Write $G$ for the automorphism group of the ordered base. Generators under $G$ also suffice under the original group, since the kernel is invariant under both.
+
+For a set of tuple columns, its permutation module is the direct sum, over its finitely many $G$-orbits, of the modules of the individual orbits. Sorting a tuple and identifying equal entries identifies its orbit equivariantly with an orbit of strictly increasing $j$-tuples. Each such module has composition length $2^j$. Consequently we can compute the exact composition length $L$ of $\mathbb F_2^{(Z)}$ by summation. We can also decide membership of a finite vector in the span of finitely many orbits of finite vectors. For this test, index the translates of each proposed generator by tuples listing its point support with its specified diagram. Their columns and the test vector are exactly the orbit-finite span problem of Section 8.5 of the cited paper. The local coefficient sums there are finite calculations on the realized ordered diagrams. [Yang, Bojańczyk and Klin, Corollary 8.16 and Section 8.5](https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/html/LIPIcs.LICS.2026.82/LIPIcs.LICS.2026.82.html)
+
+Enumerate finite lists of kernel vectors $v_1,\ldots,v_p$ and lists of images $\partial w_1,\ldots,\partial w_q$ with $p+q=L$. Within each list require every vector to lie outside the $G$-span of its predecessors. The tests just described decide this condition. Enumeration can run on finite diagrams of the combined supports. Such lists exist. In a composition series of the kernel, choose one vector representing a nonzero element of each successive simple quotient. It generates that quotient as a $G$-module. Do the same in the image and choose preimages. The two lengths sum to $L$ by additivity of composition length. Conversely, any passing lists give strict chains of lengths $p,q$ in those two modules. If the first list failed to generate the kernel, appending a vector would increase the sum beyond $L$. Thus the first passing list supplies the required generators and the Q45 basis. Empty kernels and empty images allow empty lists.
+
+The reduction identifies a necessary algorithmic capability for Q45. It applies to readers related by the displayed linear change of bits. Arbitrary pairs of homogeneous readers have no such change of bits specified. Section 9 of the cited paper also distinguishes general ascending-chain and finite-length questions from its free amalgamation theorems. A reduction in the reverse direction, from arbitrary Q45 inputs to the displayed kernels, would require a further argument.
+
+## 11. Status of the requested obligations
+
+| Obligation | Result established here |
+|---|---|
+| Compute common relations at a specified arity | Exact terminating procedure, Section 1 |
+| Give definitions in both readers for computed orbit predicates | Exact quantifier-free definitions, Section 1 |
+| Translate arbitrary shared queries after a correct finite basis is given | Terminating formula search, Section 2 |
+| Prove finite-basis existence and recover it for unary $M$ | Yes, with bound $\max(2,t-1)$, Section 3 |
+| Compute a basis when one reader group is open in the common group | Finite certificate and terminating search on this subclass, Section 9 |
+| Recognize dependencies in views related by linear switches | Exact kernel criterion and effective binary free amalgamation construction, Section 10 |
+| Resolve the supplied control | Basis $\{E\}$, Section 3 |
+| Justify stopping at the maximum input arity or after a fixed plateau | Ruled out by Section 4 |
+| Replace the requested basis by a finite homogeneous presentation | Ruled out by Section 5 |
+| Prove existence on the entire promised class | Not established |
+| Decide existence uniformly on the entire promised class | Not established |
+| Produce a negative promised instance excluding all finite bases | Not established |
+| Prove promise-preserving impossibility of general recognition | Not established |
+
+## References
+
+1. Manuel Bodirsky, *Automorphism Groups*, lecture notes. Theorem 3.1.1, Corollary 3.1.7, and Conjecture 8.1. <https://wwwpub.zih.tu-dresden.de/~bodirsky/Automorphism-Groups.pdf>
+2. Manuel Bodirsky, David Bradley-Williams, Michael Pinsker, and András Pongrácz, *The universal homogeneous binary tree*, author manuscript, September 7, 2014, introduction, page 3. <https://www.dmg.tuwien.ac.at/pinsker/papers/semilinear/pinsker_semilinear.pdf>
+3. *Structures with not too fast unlabelled growth*, *The Journal of Symbolic Logic*, Section 1.3. <https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/structures-with-not-too-fast-unlabelled-growth/F96E4D6688BE25AA1DFF82321B12AA49>
+4. Roman Feller and Michael Pinsker, *Decidability of Interpretability*, LICS 2026, Section 1.1, following Theorem 2. <https://drops.dagstuhl.de/storage/00lipics/lipics-vol380-lics2026/html/LIPIcs.LICS.2026.42/LIPIcs.LICS.2026.42.html>
+5. Jakub Rydval, *Finitely Bounded Homogeneity Turned Inside-Out*, author manuscript, Theorems 1.4 and 1.10. <https://arxiv.org/pdf/2108.00452>
+
+## Appendix — finite verification of the constructions
+
+The following Python 3 program uses only the standard library. It verifies the finite quotient actions used in Section 4 for $m=5,7$, including every quotient partial map for the two readers; checks switching equivalence against cycle sums for all graphs on at most five vertices and every edge signing; and checks the cone parity identity and the chordless-cycle obstruction in the stated finite ranges. The general results are proved above; finite computations do not assert the unresolved universal conclusion.
+
+Running it produced:
+
+```text
+m=5: group order 60, first parity split at arity 4; 1546 quotient partial maps checked
+m=7: group order 2520, first parity split at arity 6; 130922 quotient partial maps checked
+switching classes: 1099 graphs and 59809 signings checked against all cycle sums
+cone parity identity: 21824 assignments checked; opposite cycle signs agree up to switching on every proper vertex subset for cycle lengths 4 through 8
+All finite checks passed.
+```
+
+```python
+"""Finite checks for the explicit constructions in Q45-analysis.md.
+
+Run with Python 3. No third-party packages are needed.
+These checks supplement, rather than replace, the general proofs.
+"""
+
+from collections import deque
+from itertools import combinations, permutations
+from math import factorial
+
+
+def compose(p, q):
+    return tuple(p[q[i]] for i in range(len(p)))
+
+
+def generated_group(generators):
+    identity = tuple(range(len(generators[0])))
+    seen = {identity}
+    pending = deque([identity])
+    while pending:
+        p = pending.popleft()
+        for g in generators:
+            q = compose(g, p)
+            if q not in seen:
+                seen.add(q)
+                pending.append(q)
+    return seen
+
+
+def parity(p):
+    return sum(p[i] > p[j] for i in range(len(p))
+               for j in range(i + 1, len(p))) % 2
+
+
+def cyclic_reader_partial_iso(source, target, m):
+    return all((source[j] - source[i]) % m
+               == (target[j] - target[i]) % m
+               for i in range(len(source)) for j in range(len(source)))
+
+
+def triple_reader_partial_iso(source, target):
+    def unary_type(i):
+        return 0 if i < 3 else i
+
+    def arrow(i, j):
+        return i < 3 and j < 3 and (j - i) % 3 == 1
+
+    return (all(unary_type(x) == unary_type(y)
+                for x, y in zip(source, target))
+            and all(arrow(source[i], source[j]) == arrow(target[i], target[j])
+                    for i in range(len(source)) for j in range(len(source))))
+
+
+def check_alternating_examples():
+    for m in (5, 7):
+        cycle = tuple((i + 1) % m for i in range(m))
+        triple = tuple((i + 1) % 3 if i < 3 else i for i in range(m))
+        ga = generated_group([cycle])
+        gb = generated_group([triple])
+        group = generated_group([cycle, triple])
+        assert len(group) == factorial(m) // 2
+        assert all(parity(p) == 0 for p in group)
+        for arity in range(1, m - 1):
+            orbit = {p[:arity] for p in group}
+            assert len(orbit) == factorial(m) // factorial(m - arity)
+        assert len({p[:m - 1] for p in group}) == factorial(m) // 2
+        partial_maps = 0
+        for size in range(m + 1):
+            for source in combinations(range(m), size):
+                a_extensions = {tuple(p[i] for i in source) for p in ga}
+                b_extensions = {tuple(p[i] for i in source) for p in gb}
+                for target in permutations(range(m), size):
+                    assert (cyclic_reader_partial_iso(source, target, m)
+                            == (target in a_extensions))
+                    assert (triple_reader_partial_iso(source, target)
+                            == (target in b_extensions))
+                    partial_maps += 1
+        print(f"m={m}: group order {len(group)}, first parity split at "
+              f"arity {m - 1}; {partial_maps} quotient partial maps checked")
+
+
+def edge_mask(bits, edges):
+    return sum((((bits >> u) ^ (bits >> v)) & 1) << j
+               for j, (u, v) in enumerate(edges))
+
+
+def cycle_masks(n, edges):
+    result = []
+    for mask in range(1 << len(edges)):
+        degrees = [0] * n
+        for j, (u, v) in enumerate(edges):
+            if mask & (1 << j):
+                degrees[u] ^= 1
+                degrees[v] ^= 1
+        if not any(degrees):
+            result.append(mask)
+    return result
+
+
+def check_switching_classes():
+    graph_count = 0
+    sign_count = 0
+    for n in range(1, 6):
+        pairs = list(combinations(range(n), 2))
+        for graph in range(1 << len(pairs)):
+            edges = [edge for j, edge in enumerate(pairs) if graph & (1 << j)]
+            cuts = {edge_mask(bits, edges) for bits in range(1 << n)}
+            cycles = cycle_masks(n, edges)
+            signatures = {}
+            cosets = {}
+            for signs in range(1 << len(edges)):
+                canonical = min(signs ^ cut for cut in cuts)
+                signature = tuple((signs & cycle).bit_count() % 2
+                                  for cycle in cycles)
+                assert signatures.setdefault(signature, canonical) == canonical
+                assert cosets.setdefault(canonical, signature) == signature
+                sign_count += 1
+            graph_count += 1
+    print(f"switching classes: {graph_count} graphs and {sign_count} signings "
+          "checked against all cycle sums")
+
+
+def check_cone_identity_and_local_failure():
+    cone_cases = 0
+    for n in range(3, 8):
+        for signs in range(1 << n):
+            for spokes in range(1 << n):
+                triangle_sum = 0
+                for i in range(n):
+                    triangle_sum ^= ((signs >> i) ^ (spokes >> i)
+                                     ^ (spokes >> ((i + 1) % n))) & 1
+                assert triangle_sum == signs.bit_count() % 2
+                cone_cases += 1
+    for n in range(4, 9):
+        edges = [(i, (i + 1) % n) for i in range(n)]
+        assert 1 not in {edge_mask(bits, edges) for bits in range(1 << n)}
+        for vertices in range((1 << n) - 1):
+            restricted = [(j, edge) for j, edge in enumerate(edges)
+                          if all(vertices & (1 << v) for v in edge)]
+            local_edges = [edge for _, edge in restricted]
+            difference = sum((j == 0) << k for k, (j, _) in enumerate(restricted))
+            assert difference in {edge_mask(bits, local_edges)
+                                  for bits in range(1 << n)}
+    print(f"cone parity identity: {cone_cases} assignments checked; "
+          "opposite cycle signs agree up to switching on every proper "
+          "vertex subset for cycle lengths 4 through 8")
+
+
+if __name__ == "__main__":
+    check_alternating_examples()
+    check_switching_classes()
+    check_cone_identity_and_local_failure()
+    print("All finite checks passed.")
+```
