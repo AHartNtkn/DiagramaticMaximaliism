@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle f314567
+
+[Q52 closure and additional Q51 round-02 results](bundle-f314567/README.md)
+
 ## Q51 round 02
 
 [Submission](Q51-analysis.md) · [Issued request](../../open/Q51-request-02.md) · [Original committed copy](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/9607115/docs/research/responses/pending/Q51-analysis.md). Partial result. The endpoint and request number stand.
