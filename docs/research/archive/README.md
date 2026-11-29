@@ -15,6 +15,16 @@ The archived files preserve the historical wording, including their original hea
 
 [Issued request](Q27-request-01.md) · [Proof in the requested working report](../responses/pending/Q27-analysis.md#19-undecidability-when-the-policy-chooses-its-own-radius) · [Decision](../addressed/Q27.md). Existence at some finite radius is undecidable. The request is closed with no successor.
 
+## Requests parked after the method-discovery review
+
+| Issued request | Mathematical status and condition for another dispatch |
+| --- | --- |
+| [Q43-request-02](Q43-request-02.md) | Domain-wide boundedness remains unresolved in the [working analysis](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/2e8ff01/docs/research/responses/pending/Q43-analysis.md). Revisit for a brief independently requiring ordered interval controls across a family outside the classified cases. [Round 01 result](../addressed/Q43.md) |
+| [Q48-request-01](Q48-request-01.md) | Parked on scope grounds. A brief requiring a bounded rigid-piece proof across a polygonal family could justify reactivation. |
+| [Q49-request-01](Q49-request-01.md) | Parked on scope grounds. A brief requiring a readable bijection among supplied partners at all sizes could justify reactivation. |
+
+The mathematical controls remain available in the original requests. [Portfolio review](../coverage.md#what-the-method-discovery-standard-changes)
+
 ## Completed requests with incorporated proofs
 
 | Request | Response | Disposition |
@@ -22,7 +32,7 @@ The archived files preserve the historical wording, including their original hea
 | [Q46-request-01](Q46-request-01.md) | [Full response](../responses/incorporated/bundle-472465c/Q46-resolution.md) | [Closed](../addressed/Q46.md). Existence, minimum dimension and construction are decidable. |
 | [Q44-request-01](Q44-request-01.md) | [Response](../responses/incorporated/bundle-f210bb4/Q44R.md) and [full proof](../responses/incorporated/bundle-f210bb4/Q44-resolution.md) | [Closed](../addressed/Q44.md). Feasibility is undecidable. The finite operation-table input has a [terminating optimizer](../addressed/finite-model-menus.md). |
 | [Q42-request-01](Q42-request-01.md) | [Proof and construction](../responses/incorporated/bundle-d806041/Q42-analysis.md) | [Closed](../addressed/Q42.md). Each quotient is decidable and the subject-wide property is co-r.e.-complete. |
-| [Q43-request-01](Q43-request-01.md) | [Proof and classifications](../responses/incorporated/bundle-b5758a8/Q43-analysis.md) | [Optimization settled negatively](../addressed/Q43.md). [Q43-request-02](../open/Q43-request-02.md) isolates boundedness. |
+| [Q43-request-01](Q43-request-01.md) | [Proof and classifications](../responses/incorporated/bundle-b5758a8/Q43-analysis.md) | [Optimization settled negatively](../addressed/Q43.md). [Q43-request-02](../archive/Q43-request-02.md) isolates boundedness. |
 | [Q40-request-01](Q40-request-01.md) | [Response](../responses/incorporated/bundle-d8d8f19/Q40R.md), [proof](../responses/incorporated/bundle-d8d8f19/Q40-resolution.md) and [verifier](../responses/incorporated/bundle-d8d8f19/Q40-verifier.py) | [Closed](../addressed/Q40.md). Global feasibility has no complete positive recognizer. Q44 addresses finite observation briefs. |
 | [Q41-request-01](Q41-request-01.md) | [Response](../responses/incorporated/bundle-d8d8f19/Q41R.md) and [proof](../responses/incorporated/bundle-d8d8f19/Q41-resolution.md) | [Closed](../addressed/Q41.md). Simultaneous simplicial recognition is undecidable. A positive search constructs witnesses. |
 | [Q39-request-01](Q39-request-01.md) | [Submitted proof](../responses/incorporated/bundle-306b0a2/Q39-resolution.md) and [verifier](../responses/incorporated/bundle-306b0a2/Q39-verify.py) | [Closed](../addressed/Q39.md). Uniform finite-state existence is recursively enumerable complete under the per-size promise. |

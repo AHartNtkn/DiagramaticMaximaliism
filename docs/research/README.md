@@ -12,9 +12,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Find the cuts for a specified polygonal area interpretation.** Decide whether one bounded dissection scheme works across the hypotheses and construct it when possible. Failure would show why a family of individually provable instances can demand increasingly complex pictures. [Q48-request-01](open/Q48-request-01.md)
-2. **Derive a common language for two drawings.** Q45 asks which relationships between aligned marks can be read in either pane, without supplying a query list. A finite basis would make the overlap a reusable third view. An obstruction would delimit when one must work query by query. [Q45-request-01](open/Q45-request-01.md)
-3. **Find a uniform rule among admissible pairings for two counts.** Decide whether one readable pairing rule works at every size. Even a unique pairing in each instance can elude the chosen reader. [Q49-request-01](open/Q49-request-01.md)
+1. **Derive a state view from the task.** Q50 starts with actions and readings. A construction would discover coordinates that identify exactly the experimentally indistinguishable states and support polynomial updates. A rejection would establish when these native updates require a richer medium. [Q50-request-01](open/Q50-request-01.md)
+2. **Derive a diagram language from operation tables.** Q51 asks which measurements and local incidences suffice to recover every state in every finite system built from a model. A solution would synthesize that vocabulary or delimit when any finite vocabulary misses impossible readings. [Q51-request-01](open/Q51-request-01.md)
+3. **Derive the shared language of existing views.** Q45 asks what is readable in both aligned panes. A finite basis makes their overlap a third view; failure explains when individual shared readings need separate treatment. [Q45-request-01](open/Q45-request-01.md)
 
 ## Current frontier
 
@@ -22,15 +22,16 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q48-request-01](open/Q48-request-01.md) | Recognize and construct bounded dissection proofs for whole families of polygonal area identities. |
+| [Q50-request-01](open/Q50-request-01.md) | Generate polynomial coordinates for exactly the distinctions future readings can expose. |
+| [Q51-request-01](open/Q51-request-01.md) | Generate measurement marks and a finite complete incidence vocabulary from the source operations. |
 | [Q45-request-01](open/Q45-request-01.md) | Find a finite basis for every first-order reading shared by two homogeneous views on aligned marks. |
-| [Q49-request-01](open/Q49-request-01.md) | Recognize and construct one definable pairing proof for two counts at every size. |
-| [Q47-request-01](open/Q47-request-01.md) | Decide whether a finite grammar with bounded temporary labels can assemble all permitted instances, and extract it. |
-| [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
-| [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |
-| [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
+| [Q47-request-01](open/Q47-request-01.md) | Recognize when a finite assembly grammar in the specified operations covers every permitted graph. |
+| [Q35-request-01](open/Q35-request-01.md) | Derive a finite kit of proof pieces for a specified cross-view judgment under native concatenation. |
+| [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded local propagation for a given planar puzzle interface. |
 
 ## Recent decisions
+
+- [Method discovery and the revised dispatch list](coverage.md#what-the-method-discovery-standard-changes) · [Scope decisions for interval boxes, dissections and prescribed pairings](archive/README.md#requests-parked-after-the-method-discovery-review).
 
 - [Q27 · Existence of coherent editing with any finite repaint radius is undecidable](addressed/Q27.md). Positive instances admit effective witness search.
 
