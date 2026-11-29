@@ -261,6 +261,22 @@ H_2=H_3=\cdots=H_{m-2}=W,
 
 For completeness, $E$ is a union of binary $H$-orbits, so $H_2\le\operatorname{Aut}(X;E)=W$. Agreement of the low-arity orbits gives $W\le H_k$ for $2\le k\le m-2$, proving the displayed plateau. Thus neither maximum input arity, maximum forbidden size, nor a fixed number of successive equalities supplies a stopping criterion. The example does **not** exclude a bound computable from the entire input: Theorem 3.1 supplies one for this very family.
 
+### A lower bound in the size of the supplied input
+
+**Corollary 4.2.** Positive instances of Q45 can require a maximum primitive arity larger than any polynomial in the length of the complete input. This already holds for unary ambient signatures, a single forbidden one-point structure, and binary readers. In the ordinary formula syntax requested for the output, the same lower bound applies to the total length of the returned primitive definitions.
+
+**Proof.** For $d\ge3$ set $m=2^d-1$. Present the $m$ infinite classes of Theorem 4.1 by $d$ unary bit predicates, forbidding just a point with all bits 1. The class index $c(x)$ is its binary value in $\{0,\ldots,m-1\}$. We give polynomial-size quantifier-free definitions for readers with exactly the partial isomorphisms of Section 4.
+
+Reader $A$ displays the $d$ bits of $c(y)-c(x)\bmod m$ as binary predicates. Write $x_i,y_i$ for the $i$th bits, with bit 0 least significant. Let $b_i$ say that the low $i$ bits of $y$ have smaller unsigned value than those of $x$. A disjunction over $j<i$ says that $x_j=1,y_j=0$ and all positions strictly between $j$ and $i$ agree. This defines $b_i$ with $O(d^2)$ bit occurrences, including false for $b_0$. Set $u_i=y_i\mathbin\oplus x_i\mathbin\oplus b_i$. These are the bits of the difference modulo $2^d$. If $b_d$ holds, one must subtract 1 from this value to obtain the residue modulo $m$. Thus the reader displays the formulas
+$$
+ u_i\mathbin\oplus\left(b_d\land\bigwedge_{j<i}\neg u_j\right),\qquad 0\le i<d.
+$$
+Here each occurrence of exclusive-or has bounded fan-in and the nesting depth of exclusive-ors is bounded independently of $d$. Expanding all abbreviations and Boolean connectives gives $O(d^4)$ bit occurrences across the list. The $m$ individual gap relations of Theorem 4.1 and this binary representation determine each other quantifier-free.
+
+Reader $B$ displays equality of bit vectors, the unary predicate for membership in $\{0,1,2\}$, the directed 3-cycle on those classes, and the $d$ bits masked to be false on those three classes. Equality with any of the three designated bit patterns takes $O(d)$ symbols apart from the lengths of bit names. On the other classes the masked bits recover their individual labels. This reader too is quantifier-free interdefinable with the corresponding reader in Theorem 4.1, so both homogeneity promises hold. Including the forbidden diagram, the complete input has length $O(d^4\log d)$ with binary identifiers.
+
+Theorem 4.1 gives least maximum primitive arity $m-1=2^d-2$. Also, if every returned definition in one reader used fewer than $m-1$ distinct free variables, each primitive would depend on a projection onto fewer than $m-1$ coordinates. Its relation on those coordinates would still be common, by existentially quantifying the unused coordinates in the other reader on this nonempty domain. Every such relation is preserved by all permutations of the classes, contradicting the orientation. At least one explicit definition therefore needs $m-1$ distinct free variable occurrences. This proves the claimed output-length bound even when the integer giving a primitive's nominal arity can be written succinctly. ∎
+
 ## 5. A finite first-order basis need not admit finite homogeneity
 
 ### Theorem 5.1
@@ -356,6 +372,38 @@ On promised inputs,
 For fixed $k$, this is a $\Pi^0_2$ condition. Existence of a finite basis is therefore $\Sigma^0_3$ on the promised class. The third Turing jump can decide it; on a positive instance the second jump can find a suitable $k$ by testing successive $\Pi^0_2$ conditions. These are upper bounds, with no completeness or undecidability claim.
 
 In particular, enumerating definitions provides a witness for each individual orbit once one is found. It does not give a finite witness that every arity will eventually succeed.
+
+### How much information the finite forbidden list supplies
+
+**Theorem 6.1.** Replace the supplied finite forbidden list by an algorithm deciding membership in the age, retaining the promise that a finite forbidden list exists. On this modified input there is no algorithm returning a basis on all positive instances. This holds for a single fixed ambient signature, two fixed binary reader definitions, strongly amalgamating ages, and instances that *all have* a finite basis. The obstruction persists if one also supplies an enumeration promised to print only finitely many forbidden structures. The enumeration here has no signal indicating its last output.
+
+**The fixed readers.** Let $I$ be either $\{0,\ldots,n-1\}$ for $n\ge3$, or $\mathbb N$. The marks are $X=I\times I\times\mathbb N$. Display two equivalences $R,C$ for agreement of the row and column, respectively. Add four unary predicates $U_0,U_1,V_0,V_1$ naming rows 0 and 1 and columns 0 and 1. Write $E=R\cap C$. Each cell of the grid is an infinite $E$-class.
+
+The age on finite marks requires the two equivalences, disjoint labels on each axis, and the condition that each individual label, when present, names exactly one represented class of its equivalence. For finite $n$, require at most $n-2$ unmarked classes on each axis. These conditions suffice: assign the represented classes to the permitted indices, then inject the marks in each cell into its infinite fiber. The equivalence and label conditions have witnesses on at most three points. Excess unmarked classes have a witness of size $n-1$. Thus a completed finite forbidden list is computable from a specified finite $n$, and also for the separately specified infinite grid. A partial isomorphism extends by permuting row and column indices while fixing the named indices, then extending the fiber bijections. Strong amalgamation follows by aligning row and column labels of both sides over the common part and keeping all additional marks distinct in each resulting cell; row or column indices may coincide across the sides.
+
+Reader $A$ shows $R,C$. Reader $B$ shows the two equivalences transported by a swap of the cells $(0,0)$ and $(1,1)$, using the same third coordinate. The formulas are fixed for every $I$. For example put
+$$
+ U'_0=(U_0\land\neg V_0)\lor(U_1\land V_1),\qquad
+ U'_1=(U_1\land\neg V_1)\lor(U_0\land V_0).
+$$
+Two marks have the same transported row if they both satisfy $U'_0$, both satisfy $U'_1$, or both are in unmarked rows and satisfy $R$ together. Exchange the roles of rows and columns for the other formula. These descriptions use no parameters. The row and column extension argument proves homogeneity of $A$, and the cell swap gives an isomorphism from $A$ to $B$.
+
+**The common action.** Both reader groups contain all permutations acting separately inside cells. On the cell set $I^2$ their respective actions are $D=\operatorname{Sym}(I)\times\operatorname{Sym}(I)$ in its coordinate action and $fDf$, where $f=((0,0)\ (1,1))$. The graph joining cells different in both coordinates is connected: a third cell can avoid two prescribed rows and columns. The $D$-conjugates of $f$ are all the edge transpositions of this graph. For each such transposition $s=gfg^{-1}$, the generated group contains $fs=(fgf)g^{-1}$. Consequently it contains $s_1s_2$ for every two edge transpositions. Along finite paths the edge transpositions generate all transpositions. Hence every even permutation of finite support is in the generated group.
+
+For finite even $n$, every row or column transposition acts as a product of $n$ transpositions of cells. Both reader actions are therefore even, and the generated cell group is exactly $\operatorname{Alt}(n^2)$. For finite odd $n$ a row transposition gives an odd permutation, so the action is $\operatorname{Sym}(n^2)$. For infinite $I$, finite even permutations can realize every prescribed finite partial bijection of cells: first extend it to a finite permutation and adjust parity on two unused cells if necessary. The full fiberwise group then adjusts any finite listing of actual marks inside its target cells. This proves the following exact outcomes.
+
+| Grid | Full common basis and least maximum primitive arity |
+|---|---|
+| Finite even $n$ | $E$ and an orientation of $n^2-1$ distinct cells, of least maximum arity $n^2-1$ |
+| Finite odd $n$, or infinite $I$ | $E$, of least maximum arity 2 |
+
+For the even case the orientation and its lower bound are as in Section 4 with $m=n^2$: an odd permutation agrees with some even one on any listing missing two cells, and a listing omitting just one cell determines parity. This argument works for both parities of $m$. Section 1 provides definitions of the orientation in both readers. In the other cases every tuple orbit is determined by mark equality and $E$. Unary invariants are constant by transitivity, so cannot define $E$.
+
+**The reduction.** Given a machine, choose the infinite grid if it never halts and the finite grid of side $n=2(t+3)$ if it first halts at step $t$. The following uniform age algorithm makes this choice without a halting oracle. On a structure of size $s$, first check the infinite-grid conditions. Simulate the machine for $s$ steps. If it halts, apply the finite side bound for its halting time. Otherwise accept every diagram passing the first check. Any later halting time would give $n-2>s$, so this answer is already correct. One can concurrently enumerate the fixed infinite-grid bounds and add the finite side bounds if the machine halts. This produces a finite enumeration in either case. The age algorithm also gives uniform evaluation of first-order formulas by the diagram method of Section 1.
+
+Apply a hypothetical extractor to this presentation. For each output primitive, use its reader definition and the age algorithm to test whether it is constant on each realized equality-and-$E$ diagram of its arity. All tests pass in the infinite grid. In the finite even grid at least one must fail, since otherwise all primitives would be preserved by every permutation of the cells, including odd permutations. This decides halting. Even an extractor returning just a valid arity bound would suffice, by performing the same check on the common orbits through that bound. ∎
+
+For the original Q45 input the finished list gives an upper bound on the size of a forbidden structure. Conversely, a decidable age and any such bound recover a finished presentation by listing all forbidden diagrams up to the bound. In the grid family Theorem 9.2 can then decide whether the row equivalence has finite index and compute the finite side length. Thus the reduction proves that age decidability, even together with semantic finite boundedness and effective reader homogeneity, cannot by itself support uniform synthesis. It leaves open whether the extra finite bound suffices for arbitrary Q45 inputs.
 
 ## 7. What a finite reduct classification would provide
 
@@ -632,6 +680,7 @@ If $J$ has bound $k\ge1$, then $2k$ is a bound for $L$. For $g\notin L$, each of
 | Compute common relations at a specified arity | Exact terminating procedure, Section 1 |
 | Give definitions in both readers for computed orbit predicates | Exact quantifier-free definitions, Section 1 |
 | Translate arbitrary shared queries after a correct finite basis is given | Terminating formula search, Section 2 |
+| Recover a basis from a decidable age with finite boundedness only promised | Uniform synthesis is impossible even for fixed binary readers with a finite basis on every instance, Theorem 6.1 |
 | Prove finite-basis existence and recover it for unary $M$ | Yes, with bound $\max(2,t-1)$, Section 3 |
 | Recognize monadic stability of either reader or the ambient structure | Decidable, and a positive test gives an effective homogeneous orbit basis for all shared queries, Theorem 7.3 |
 | Compute a basis when one reader group is open in the common group | Finite certificate and terminating search on this subclass, Section 9 |
@@ -643,6 +692,7 @@ If $J$ has bound $k\ge1$, then $2k$ is a bound for $L$. For $g\notin L$, each of
 | Reduce the unrestricted decision and synthesis problem | Strong amalgamation and any fixed degree of transitivity suffice for an equivalent problem, Section 11 |
 | Recognize the full frontier from two isomorphic readers | Equivalent to unrestricted Q45, also equivalent to adjoining one specified fixed-point-free involution, Theorem 11.3 |
 | Resolve the supplied control | Basis $\{E\}$, Section 3 |
+| Bound the size of explicit positive output by a polynomial in the completed input | Impossible even with one forbidden singleton and unary ambient predicates, Corollary 4.2 |
 | Justify stopping at the maximum input arity or after a fixed plateau | Ruled out by Section 4 |
 | Replace the requested basis by a finite homogeneous presentation | Ruled out by Section 5 |
 | Prove existence on the entire promised class | Not established |
