@@ -10,10 +10,9 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive a common language for two drawings.** Q45 asks which relationships between aligned marks can be read in either pane, without supplying a query list. A finite basis would make the overlap a reusable third view. An obstruction would delimit when one must work query by query. [Q45-request-01](open/Q45-request-01.md)
-2. **Derive an assembly language for a whole domain.** Q47 asks when forbidden configurations entail a finite grammar for constructing every permitted graph with a fixed set of temporary labels. Its output gives the designer both an instance drawing and a construction tree. Unbounded width means any fixed label palette omits instances. [Q47-request-01](open/Q47-request-01.md)
-
-3. **Recognize domains with a fixed interval-axis budget.** Q43 asks whether every permitted instance can depict group compatibility by common intersection of boxes in a fixed dimension. A positive recognition theorem would decide when a single display convention covers the domain. An undecidability result would establish that this choice needs further restrictions even when an optimal budget is unnecessary. [Q43-request-02](open/Q43-request-02.md)
+1. **Generate visual proofs of area identities.** Decide whether one bounded dissection scheme works across the hypotheses and construct it when possible. Failure would show why a family of individually provable instances can demand increasingly complex pictures. [Q48-request-01](open/Q48-request-01.md)
+2. **Derive a common language for two drawings.** Q45 asks which relationships between aligned marks can be read in either pane, without supplying a query list. A finite basis would make the overlap a reusable third view. An obstruction would delimit when one must work query by query. [Q45-request-01](open/Q45-request-01.md)
+3. **Generate visual proofs of counting identities.** Decide whether one readable pairing rule works at every size. Even a unique pairing in each instance can elude the chosen reader. [Q49-request-01](open/Q49-request-01.md)
 
 ## Current frontier
 
@@ -21,7 +20,9 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
+| [Q48-request-01](open/Q48-request-01.md) | Recognize and construct bounded dissection proofs for whole families of polygonal area identities. |
 | [Q45-request-01](open/Q45-request-01.md) | Find a finite basis for every first-order reading shared by two homogeneous views on aligned marks. |
+| [Q49-request-01](open/Q49-request-01.md) | Recognize and construct one definable pairing proof for two counts at every size. |
 | [Q47-request-01](open/Q47-request-01.md) | Decide whether a finite grammar with bounded temporary labels can assemble all permitted instances, and extract it. |
 | [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
 | [Q35-request-01](open/Q35-request-01.md) | Decide finite bridge generation in the synchronous free-word case. A proposed finite kit can be checked, and exhaustive search finds a minimal kit on positive inputs. Deciding failure remains open. The working report also gives tests for prescribed kit sizes. [Partial analysis, §§3–4](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/15a1d6d/docs/research/responses/pending/Q35-analysis.md) |

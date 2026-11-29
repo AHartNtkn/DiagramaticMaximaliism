@@ -47,6 +47,8 @@ Detached scalar components can remain visible, be erased, or satisfy other equat
 
 ## 3. Reason and normalize
 
+Given a claim, seek a picture whose construction establishes it throughout the hypotheses. An area partition, a bijection visible on an array and an altitude bounding a geometric mean exhibit three different ways geometry can supply the inference. [Deriving visual proofs](visual-proofs.md)
+
 Finite function tables let a user test a particular equation. Generating finitely many complete local rules for all diagrams is undecidable in general even for one such model, with explicit operations for sharing and discarding. [Finite-basis reduction](../research/addressed/macro-boxes.md#can-finite-model-tables-generate-a-finite-complete-equational-wiring-calculus)
 
 Fix which equations count as deformation and which judgments require an explicit directed or reversible rule. Seek a finite local presentation that derives exactly the designated consequences in every context. If the interface promises a normal form, require an effective terminating strategy and prove that equal terms give equivalent outputs. Charge for intermediate diagrams and copying under binders. If the user compares histories, specify which parallel histories should coincide and check that separately. Native normalization is possible for the dependent-product fragment. Even terminating, confluent systems can have no general decision procedure for existence of a finite basis identifying all parallel directed histories. [Q02](../research/addressed/Q02.md) · [Q06](../research/addressed/Q06.md) · [Q14](../research/addressed/Q14.md)
