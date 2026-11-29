@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Q27 submission
+
+[Q27-request-01](../../archive/Q27-request-01.md) · [Full response including the verifier, as submitted at fb11b43](bundle-fb11b43/Q27-analysis.md) · [Acceptance and replay results](../../addressed/Q27.md#incorporation-review).
+
 ## Q46 submission
 
 [Q46-request-01](../../archive/Q46-request-01.md) · [Full proof as submitted at 472465c](bundle-472465c/Q46-resolution.md) · [Decision and independent controls](../../addressed/Q46.md).
@@ -30,7 +34,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 ## Q43 submission
 
-[Q43-request-01](../../archive/Q43-request-01.md) · [Analysis and theorem 7](bundle-b5758a8/Q43-analysis.md) · [Disposition](../../addressed/Q43.md) · [Boundedness request](../../open/Q43-request-02.md).
+[Q43-request-01](../../archive/Q43-request-01.md) · [Analysis and theorem 7](bundle-b5758a8/Q43-analysis.md) · [Disposition](../../addressed/Q43.md) · [Archived boundedness request](../../archive/Q43-request-02.md).
 
 ## Bundle d8d8f19
 

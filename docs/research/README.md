@@ -33,7 +33,7 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 - [Method discovery and the revised dispatch list](coverage.md#what-the-method-discovery-standard-changes) · [Scope decisions for interval boxes, dissections and prescribed pairings](archive/README.md#requests-parked-after-the-method-discovery-review).
 
-- [Q27 · Existence of coherent editing with any finite repaint radius is undecidable](addressed/Q27.md). Positive instances admit effective witness search.
+- [Q27 · Existence of coherent editing with any finite repaint radius is undecidable](addressed/Q27.md). Positive instances admit effective witness search. [Incorporated proof and verifier replay](addressed/Q27.md#incorporation-review).
 
 - [Diagram quality when visible structure exceeds what the task needs](../domain-problems/diagram-quality.md) · [Fixed budgets and a limit on exact domain-wide comparison](addressed/visual-cue-comparison.md).
 
