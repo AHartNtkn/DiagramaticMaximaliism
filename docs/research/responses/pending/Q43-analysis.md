@@ -361,6 +361,26 @@ Thus $H_{4d-1}$ is an explicit member of $\operatorname{Forb}_{\mathrm{ind}}(F_{
 
 The split example excludes every thick split crown of order at least six, since selecting any three matched index pairs in such a crown gives $S_3$. Excluding the first such crown therefore does not repair the insufficient criterion stated in the request.
 
+### 4.5 Which finite lists admit the chordal bipartite witness sequence?
+
+Fix the vertices at odd depth as rows and the vertices at even depth (including the root) as columns of $G_k$. For each side fix independently whether to make it a clique or leave it independent. The following test works for each of the four choices, including $G_k$ itself.
+
+**Proposition 4.5.** Let $p$ be the maximum of one and the orders of the graphs in the forbidden list $F$. The full witness graphs of the chosen type have unbounded boxicity among the permitted graphs exactly when the graph at $k=2p+1$ is permitted. In that case every odd $k\ge1$ is permitted. On the other outcome every permitted full witness has $k<2p+1$, so its maximum budget is computable by finite endpoint-order search, with budget one if there is none.
+
+To see why a single index suffices, consider a rectangle with $u$ rows and $v$ columns. It occurs on the specified sides of some $G_k$ exactly when it has the form
+$$
+ B(i,j)=[s_i<t_j]\ \lor\ [a_i=b_j].
+$$
+Here the $s_i,t_j$ are positions in one total order and $a_i,b_j$ are labels in one finite set. For necessity the first term is the cross-arm depth-sum test of §4.2, a Ferrers relation. The second term tests equality of arm labels. The root can be given a fresh label and a position after every row. Ties in the Ferrers threshold can be broken to give distinct positions while retaining its entries.
+
+Conversely, rank all the positions from $1$ to $u+v$. For **every** odd $k\ge 2(u+v)+1$, use a distinct arm per label, placing row $i$ at depth $2s_i-1$ and column $j$ at depth $k+1-2t_j$ on their respective arms. These are valid positive depths of the required parity. At most $u+v$ arms are needed and $((k+1)/2)!+1$ are available. Distinct same-side positions give distinct vertices. On distinct arms the depth sum is $k+2(s_i-t_j)$, which is at most $k$ exactly when $s_i<t_j$. On a common arm the two depths differ by at most $k$ and have opposite parity, so the vertices are adjacent. This proves the rectangle assertion, including the empty rectangle by restriction.
+
+For an ordinary forbidden graph enumerate its ordered vertex partitions into the two prescribed side types and apply the rectangle assertion to the cross entries. Equivalently one may enumerate all orders and all label partitions on these vertices, without constructing the factorial-size host. A forbidden graph occurring at any index thus occurs at every odd index at least $2p+1$. This proves the cutoff on both outcomes. On the all-permitted outcome (10) and the two one-sided interval extensions give unbounded boxicity for each choice of side types.
+
+**What the interval orders detect.** The reflexive interval-order rectangles $\mathcal I$ in §5 are exactly the same formula when each label is used at most once on each side. Indeed the equality term then contributes a matching to the Ferrers relation. Conversely a matching of added entries can be assigned shared labels, with private labels for all other vertices. It follows that whenever a finite list permits the entire full witness sequence, it also permits every corresponding completion of these interval-order rectangles. They already have unbounded boxicity: their Ferrers dimensions are unbounded by the interval-order theorem in §5, and any completed graph with $d$ axes gives at most $2d$ Ferrers factors for its cross matrix.
+
+The converse fails even for bipartite witnesses. Take the single forbidden graph $C_4+C_4$. Its matrix on any independent bipartition consists, up to permutations, of two full $2$ by $2$ diagonal blocks with zero off-blocks. This rectangle occurs with two arm labels and an empty threshold relation. It cannot belong to $\mathcal I$: after deleting any matching of ones, every row still has a one, and rows from different blocks have disjoint supports, contradicting nestedness. Thus every sufficiently large full $G_k$ is excluded, while its permitted induced subgraphs still have unbounded boxicity as $k$ varies. In fact every bipartite interval-order witness embeds by the depth construction and avoids $C_4+C_4$ by the block argument. The cutoff decides the question for full members of the sequence. Boundedness over all permitted induced subgraphs involves a different quantifier.
+
 ## 5. A decidable case with arbitrary ordinary forbidden subgraphs
 
 There is a boundedness decision and safe-budget algorithm when the input class is closed under edge deletion as well as induced subgraphs. This condition on the **induced** input list is itself decidable. For each $H\in F$, check that no permitted graph on $V(H)$ contains all the edges of $H$. If a permitted supergraph exists, deleting edges gives the forbidden $H$. Conversely, any edge deletion that leaves the class has such a witness on the vertices of a newly induced forbidden graph. When the check passes, avoidance of $F$ as ordinary subgraphs and as induced subgraphs define the same class.
