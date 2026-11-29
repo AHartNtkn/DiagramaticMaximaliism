@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Q46 submission
+
+[Q46-request-01](../../archive/Q46-request-01.md) · [Full proof as submitted at 472465c](bundle-472465c/Q46-resolution.md) · [Decision and independent controls](../../addressed/Q46.md).
+
 ## Q44 submission
 
 [Q44-request-01](../../archive/Q44-request-01.md) · [Response](bundle-f210bb4/Q44R.md) · [Full proof](bundle-f210bb4/Q44-resolution.md) · [Decision](../../addressed/Q44.md).

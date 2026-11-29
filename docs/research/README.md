@@ -10,9 +10,10 @@ The [research plan](plan.md) gives the next manager actions, their review checkp
 
 Ranked by how much a resolution advances the passage from specified mathematics to justified diagrammatic representations. Each request can proceed independently.
 
-1. **Derive coordinates for states and their observations.** Q46 starts with distances and possibly information-losing maps. It asks which axes can be recovered and shared across views, with exact readings on every object. A decision would construct the smallest exact drawing or locate a limit on inferring one from the subject. [Q46-request-01](open/Q46-request-01.md)
-2. **Derive a common language for two drawings.** Q45 asks which relationships between aligned marks can be read in either pane, without supplying a query list. A finite basis would make the overlap a reusable third view. An obstruction would delimit when one must work query by query. [Q45-request-01](open/Q45-request-01.md)
-3. **Derive an assembly language for a whole domain.** Q47 asks when forbidden configurations entail a finite grammar for constructing every permitted graph with a fixed set of temporary labels. Its output gives the designer both an instance drawing and a construction tree. Unbounded width means any fixed label palette omits instances. [Q47-request-01](open/Q47-request-01.md)
+1. **Derive a common language for two drawings.** Q45 asks which relationships between aligned marks can be read in either pane, without supplying a query list. A finite basis would make the overlap a reusable third view. An obstruction would delimit when one must work query by query. [Q45-request-01](open/Q45-request-01.md)
+2. **Derive an assembly language for a whole domain.** Q47 asks when forbidden configurations entail a finite grammar for constructing every permitted graph with a fixed set of temporary labels. Its output gives the designer both an instance drawing and a construction tree. Unbounded width means any fixed label palette omits instances. [Q47-request-01](open/Q47-request-01.md)
+
+3. **Recognize domains with a fixed interval-axis budget.** Q43 asks whether every permitted instance can depict group compatibility by common intersection of boxes in a fixed dimension. A positive recognition theorem would decide when a single display convention covers the domain. An undecidability result would establish that this choice needs further restrictions even when an optimal budget is unnecessary. [Q43-request-02](open/Q43-request-02.md)
 
 ## Current frontier
 
@@ -20,7 +21,6 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 
 | Request | Mathematical decision and project consequence |
 | --- | --- |
-| [Q46-request-01](open/Q46-request-01.md) | Synthesize exact Euclidean coordinates realizing several observations as overlapping coordinate projections. |
 | [Q45-request-01](open/Q45-request-01.md) | Find a finite basis for every first-order reading shared by two homogeneous views on aligned marks. |
 | [Q47-request-01](open/Q47-request-01.md) | Decide whether a finite grammar with bounded temporary labels can assemble all permitted instances, and extract it. |
 | [Q43-request-02](open/Q43-request-02.md) | Decide whether all permitted graphs fit in some fixed number of interval axes. The [optimization obstruction](addressed/Q43.md) leaves that verdict open. |
@@ -29,6 +29,8 @@ Each file is independently assignable. The [goal coverage review](coverage.md) r
 | [Q28-request-01](open/Q28-request-01.md) | Decide completeness of bounded-variable propagation on planar libraries outside the classified cases. |
 
 ## Recent decisions
+
+- [Q46 · Construct minimum-axis diagrams for states and their metric observations](addressed/Q46.md) · [Which pairings between two finite object kinds can a diagram show intrinsically?](addressed/finite-model-choices.md#aligning-marks-across-two-finite-object-kinds)
 
 - [Audit of omissions from the four-request queue](coverage.md#what-the-four-request-queue-missed) · [Deriving concept kinds without a proposed quotient](addressed/concepts-from-incidence.md) · [Constructing a token diagram from transitions](../domain-problems/instance-views.md#drawing-places-and-transitions-from-a-state-change-graph).
 
