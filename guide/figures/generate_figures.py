@@ -898,7 +898,7 @@ def fig14_decidability_landscape() -> None:
             "General online continuous drag",
             "Relative visual-cue dominance",
         ]),
-        ("FIVE OPEN PROBLEMS", AMBER, AMBER_SOFT, [
+        ("FOUR OPEN PROBLEMS", AMBER, AMBER_SOFT, [
             "1. Law absorption &amp; intrinsic",
             "   diagrammaticity (Q56)",
             "2. Continuous views &amp; proofs",
@@ -907,12 +907,11 @@ def fig14_decidability_landscape() -> None:
             "   substrate discovery (Q55)",
             "4. Parallel spatial quality",
             "   &amp; dynamic invariants (Q58)",
-            "5. Bounded panel width",
-            "   across resolutions (Q53)",
             "",
-            "On feasible inputs, five earlier",
-            "computability lines are parked",
-            "with constructive baselines.",
+            "Six earlier lines (including",
+            "Q53 mixed-rank gauge traces)",
+            "are parked with constructive",
+            "baselines already in place.",
         ]),
     ]
     cw = 170

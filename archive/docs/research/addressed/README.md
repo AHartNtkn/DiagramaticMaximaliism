@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q53 · Continuous comparison panels across spatial resolutions (sharp radial balls, exact semilinear panels, constant-rank existence, and semialgebraicity obstruction)](Q53.md) · [Submission bundle](../responses/incorporated/bundle-fa045a1/README.md) · [Parked residual](../deferred/Q53.md)
+
 - [Q54 · Generating diagrams and certified geometric inferences by residual refinement](Q54.md) · [Submission bundle](../responses/incorporated/bundle-60d1fa9/README.md)
 
 - [Q52 · Construct an optimal rendering policy and recognize every tied display on positive inputs](Q52.md)

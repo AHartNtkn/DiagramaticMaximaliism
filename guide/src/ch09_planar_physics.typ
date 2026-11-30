@@ -3,7 +3,7 @@
 #part-page(
   "V",
   "Constraint Puzzles, Physical Networks, and the Open Frontier",
-  "Planar wiring, finite constraint tables, and scalar mass–spring networks reveal unexpected bridges between topology, universal algebra, and real analysis. The field guide relates five foundational open problems to the four viewpoints of diagrammatic maximalism.",
+  "Planar wiring, finite constraint tables, and scalar mass–spring networks reveal unexpected bridges between topology, universal algebra, and real analysis. The field guide relates four foundational open problems to the four viewpoints of diagrammatic maximalism.",
   (
     ("Chapter 9", "Planar Constraints, Conflict Explanations, and Physical Networks"),
     ("Chapter 10", "The Open Frontier and the Designer's Field Guide"),

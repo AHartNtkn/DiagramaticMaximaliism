@@ -15,12 +15,12 @@
 
 #guide-figure(
   "../figures/fig14_decidability_landscape.svg",
-  [Examples of constructive synthesis, positive search, obstructions, and the five foundational open problems spanning discrete and continuous geometry.],
+  [Examples of constructive synthesis, positive search, obstructions, and the four foundational open problems spanning discrete and continuous geometry.],
   full: true,
   label-name: "fig-landscape",
 )
 
-== Five Foundational Open Problems
+== Four Foundational Open Problems
 
 The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/research/README.md")[research index] links to the standalone specification of each active problem, organized across the four viewpoints of the #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/framework.md")[conceptual framework] (Structural, Ambient Geometric / Law Absorption, Dynamic / Manipulative, and Perceptual / Epistemic Quality).
 
@@ -42,14 +42,12 @@ Given *one uniform declarative specification* of a finite multi-sorted structure
 
 Sequential cell-by-cell inspection trees and unassigned symbol counts miss how geometric diagrams work in parallel for a mind and under live manipulation. Formalize a *parallel geometric reader model* parameterized by constant-cost spatial primitives (containment, convexity, symmetry, collinearity, connectivity, crossing detection) together with an automated counterfactual warrant test across all legal instances, plus a formal *manipulative invariant model* capturing degrees of freedom, conserved relations under legal drags, and qualitative singularities. Prove sharp ranking inversions against sequential cell lookup across combinatorial, topological, and continuous diagram pairs, establish decidability/complexity boundaries, and supply an executable analyzer.
 
-=== 5. Bound Continuous Comparison Panels Across Spatial Resolutions
+#theorem-box(title: "Continuous Comparison Panels Across Resolutions (Q53 Constructive Picture)")[
+  For compact semialgebraic convex reachability models $x mapsto D(x)$ (Hausdorff-continuous, reflexive, transitive), exact finite continuous panels can fail even on the radial disk $D(x) = [0, x]$ by continuity at the origin. Yet across every positive Euclidean resolution $epsilon in (0, 1]$, the exact sharp count on the unit $m$-ball $B^m$ is *$m + 1$* (three explicit continuous semialgebraic gauges on the disk, matching the Borsuk--Ulam / IVT lower bound). Furthermore, every 1D domain admits an exact 2-gauge panel, *every rational semilinear (polyhedral) domain* of arbitrary mixed rank admits an exact computable continuous piecewise-affine panel with no sample-dimension promise, and every constant-rank / full-ambient-rank domain with sample dimension $d$ has a common count at most $(q + 1)(d + 1)$. Conversely, even bounded-count domains can force growing formula complexity (no exact or jointly semialgebraic family), and dropping semialgebraicity refutes the uniform-count conjecture already in $bb(R)^3$ with rank-$<= 1$ convex ideals and sample dimension $<= 5$.
+]
 
-Let a compact semialgebraic space $X$ describe the states of a system. Each state $x$ determines a compact convex attainable set $D(x)$ that contains $x$, varies continuously in Hausdorff distance and contains $D(y)$ whenever $y in D(x)$. Even when every finite sample admits two exact coordinatewise readings---as on the radial-contraction disk $D(x) = [0, x]$---a single exact finite *continuous* panel can fail by continuity at the origin. Yet at any positive Euclidean resolution $epsilon > 0$, five continuous semialgebraic readings ($r$ and $min(1, r / epsilon)(1 plus.minus u_j)$ for $j = 1, 2$, zero at the origin) suffice uniformly on that disk.
-
-In general, if every finite sample admits a common bound on the number of exact readings, does some fixed number of continuous semialgebraic readings (allowed to depend on $epsilon$) suffice across *all* positive resolutions? Construct such panels from the specification or exhibit one rational semialgebraic domain whose required gauge count grows without bound as $epsilon arrow.r 0$.
-
-#sidenote(title: "Parked computability frontiers")[
-  Five earlier open problems---planar local consistency on arbitrary libraries, finite word-pair proof kits under independent cuts, finite first-order overlap bases on Rado-graph expansions, unbounded clique-width recognition for $F$-free graphs, and finite-type natural dualizability from a binary table---are parked in the repository archive. Their constructive procedures on positive, bounded, or finite inputs remain available whenever a concrete design calls for them.
+#sidenote(title: "Parked computability & residual frontiers")[
+  Six earlier open problems---nonlinear mixed-rank discontinuous traces & oracle-free bound extraction for continuous comparison panels (Q53), planar local consistency on arbitrary libraries (Q28), finite word-pair proof kits under independent cuts (Q35), finite first-order overlap bases on Rado-graph expansions (Q45), unbounded clique-width recognition for $F$-free graphs (Q47), and finite-type natural dualizability from a binary table (Q51)---are parked in the repository archive. Their constructive procedures on positive, bounded, semilinear, constant-rank, or finite inputs remain available whenever a concrete design calls for them.
 ]
 
 == When a Question Needs One More Design Choice
