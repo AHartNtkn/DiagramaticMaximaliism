@@ -16,13 +16,13 @@ use an empty relation. Equality junctions of degrees 1, 2, and 3 are implicit.
 All certificate port numbers and relation numbers are ONE-BASED.
 
 Commands:
-  python boolean_pin_conflicts.py library.json
-  python boolean_pin_conflicts.py --example equality
-  python boolean_pin_conflicts.py --example C4_positive
-  python boolean_pin_conflicts.py --example OR_negative --pump 5
-  python boolean_pin_conflicts.py --example mixed_forbidden --pump 3
-  python boolean_pin_conflicts.py --example-input C4_positive
-  python boolean_pin_conflicts.py --self-test
+  python3 tools/boolean_pin_conflicts.py library.json
+  python3 tools/boolean_pin_conflicts.py --example equality
+  python3 tools/boolean_pin_conflicts.py --example C4_positive
+  python3 tools/boolean_pin_conflicts.py --example OR_negative --pump 5
+  python3 tools/boolean_pin_conflicts.py --example mixed_forbidden --pump 3
+  python3 tools/boolean_pin_conflicts.py --example-input C4_positive
+  python3 tools/boolean_pin_conflicts.py --self-test
 
 Positive output gives the sharp bound, an explicit threshold NU operation,
 an exact preservation check, and a sharpness witness. Negative output gives

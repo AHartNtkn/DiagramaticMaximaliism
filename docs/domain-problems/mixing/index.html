@@ -145,18 +145,27 @@ function ensureModel() {
 }
 function parseModelPart(text) {
   if (!/^[\s\[\],0-9-]+$/.test(text)) throw Error("Use arrays of decimal integers for the model.");
-  return JSON.parse(text);
+  try { return JSON.parse(text); }
+  catch { throw Error("Enter valid JSON arrays of integers for the model."); }
+}
+function gcd(a,b) {
+  a=a<0n?-a:a; b=b<0n?-b:b;
+  while (b) [a,b]=[b,a%b];
+  return a;
 }
 function fraction(n,d) {
-  let a=n<0n?-n:n, b=d;
-  while (b) [a,b]=[b,a%b];
-  const num=n/a, den=d/a;
+  const a=gcd(n,d), num=n/a, den=d/a;
   return den===1n?String(num):num+"/"+den;
 }
 function integers(id,n) {
   const vals=byId(id).value.split(",").map(t=>t.trim());
-  if(vals.length!==n || vals.some(t=>!/^[-+]?\d+$/.test(t) || (id==="target" && t.replace(/^[-+]/,"").length>40))) throw Error("Enter "+n+" comma-separated integers. Exact target entries allow up to 40 digits.");
+  if(vals.length!==n || vals.some(t=>!/^[-+]?\d+$/.test(t) || t.replace(/^[-+]/,"").length>40)) throw Error("Enter "+n+" comma-separated integers of at most 40 digits.");
   return vals.map(BigInt);
+}
+function reduceTarget([x,y,d]) {
+  const g=gcd(gcd(x,y),d), reduced=[x/g,y/g,d/g];
+  if (reduced.some(v=>(v<0n?-v:v).toString().length>40)) throw Error("The resulting reduced target exceeds 40 digits; use smaller weights.");
+  return reduced;
 }
 function setTarget(t) {
   if(t[2]<=0n) throw Error("The common denominator must be positive.");
@@ -207,9 +216,22 @@ function report(fn) {
 function load(){
   const inputs=modelText();
   const next=buildOrbit(...inputs.map(parseModelPart));
+  let nextTarget=current||[1n,1n,2n], targetWarning="";
+  if (current && byId("target").value!==current.join(",")) {
+    try {
+      const parsed=integers("target",3);
+      if (parsed[2]<=0n) throw Error("The common denominator must be positive.");
+      nextTarget=parsed;
+    } catch (e) {
+      targetWarning=" Target input was not applied ("+e.message+")";
+    }
+  }
   appliedModel=inputs;
   points=next; byId("points").textContent=points.map((p,i)=>"P"+i+" ("+p.join(", ")+")").join(" · ");
-  byId("weights").value=points.map(()=>1).join(","); setTarget(current||[1n,1n,2n]);return "Model loaded with "+points.length+" distinct transformed states.";
+  byId("weights").value=points.map(()=>1).join(",");
+  if (targetWarning) { witness=null; draw(); }
+  else setTarget(nextTarget);
+  return "Model loaded with "+points.length+" distinct transformed states."+targetWarning;
 }
 function weights(){return integers("weights",points.length);}
 byId("load").onclick=()=>report(load);
@@ -234,7 +256,7 @@ function checkDirection(n) {
          " exceeds the orbit maximum "+max+". The dashed line is the supporting line.";
 }
 byId("testMix").onclick=()=>report(()=>{readTarget();return checkMix(weights());});
-byId("useMix").onclick=()=>report(()=>{ensureModel();const w=weights();setTarget(mixture(points,w));return checkMix(w);});
+byId("useMix").onclick=()=>report(()=>{ensureModel();const w=weights();setTarget(reduceTarget(mixture(points,w)));return checkMix(w);});
 byId("testNormal").onclick=()=>report(()=>{readTarget();return checkDirection(integers("normal",2));});
 byId("solve").onclick=()=>report(()=>{
   readTarget(); const proof=certificate(points,current);

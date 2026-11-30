@@ -1,5 +1,7 @@
 # Derive representations, operations and proof rules
 
+*Part 1 of 3 of the 11-task domain design guide (Tasks 1–4).* Next: [Tasks 5–7 · Instances and views](views.md) · [Tasks 8–11 · Interaction and quality](interaction.md) · [Domain design index](README.md)
+
 Start with the operations a learner needs. Choose the parts they should be able to assemble, the equations they can read from the resulting diagram, and the distinctions between derivations that a rewrite must preserve.
 
 ## 1. Decompose the domain

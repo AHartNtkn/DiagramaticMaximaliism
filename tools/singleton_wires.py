@@ -2,9 +2,10 @@
 """Decide whether singleton wire models have one common faithful interpretation.
 
 Usage:
-    python singleton_wires.py input.json
-    python singleton_wires.py < input.json
-    python singleton_wires.py --self-test
+    python3 tools/singleton_wires.py input.json
+    python3 tools/singleton_wires.py - < input.json
+    python3 tools/singleton_wires.py < input.json
+    python3 tools/singleton_wires.py --self-test
 
 Input JSON:
     {
@@ -321,11 +322,26 @@ class SingletonSolverTests(unittest.TestCase):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 solve_instance(data)
 
+    def test_cli_stdin_and_dash_alias(self) -> None:
+        from pathlib import Path
+        import subprocess
+        data = {"signature": {"f": [1, 1], "g": [1, 1]},
+                "models": [{"f": True, "g": False}, {"f": False, "g": True}]}
+        script = str(Path(__file__).resolve())
+        for extra_args in (["-"], []):
+            with self.subTest(args=extra_args):
+                run = subprocess.run(
+                    [sys.executable, script, *extra_args],
+                    input=json.dumps(data), text=True, capture_output=True, check=False,
+                )
+                self.assertEqual(run.returncode, 0, run.stderr)
+                self.check_certificate(data, json.loads(run.stdout))
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("input", nargs="?", help="input JSON file; omit to read standard input")
+    parser.add_argument("input", nargs="?", help="input JSON file; use '-' or omit to read standard input")
     parser.add_argument("--self-test", action="store_true", help="run the built-in verification suite")
     arguments = parser.parse_args(argv)
     if arguments.self_test:
@@ -335,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
         result = unittest.TextTestRunner(verbosity=2).run(suite)
         return 0 if result.wasSuccessful() else 1
     try:
-        if arguments.input:
+        if arguments.input and arguments.input != "-":
             with open(arguments.input, encoding="utf-8") as stream:
                 data = json.load(stream)
         else:

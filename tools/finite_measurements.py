@@ -10,15 +10,16 @@ Vocabulary JSON is a list such as
 Labels are JSON lists indexed by the diagram's ordered marks.
 
 Commands (all results are JSON on stdout):
-  python finite_measurements.py hom MODEL.json SYSTEM.json
-  python finite_measurements.py relations MODEL.json K
-  python finite_measurements.py diagram MODEL.json SYSTEM.json VOCABULARY.json
-  python finite_measurements.py check MODEL.json SYSTEM.json VOCABULARY.json LABEL.json
-  python finite_measurements.py search MODEL.json K --max-power N
-  python finite_measurements.py search MODEL.json K --unbounded
-  python finite_measurements.py plane --q 2 --with-homs
-  python finite_measurements.py plane --k 100
-  python finite_measurements.py selftest
+  python3 tools/finite_measurements.py hom MODEL.json SYSTEM.json
+  python3 tools/finite_measurements.py relations MODEL.json K
+  python3 tools/finite_measurements.py diagram MODEL.json SYSTEM.json VOCABULARY.json
+  python3 tools/finite_measurements.py check MODEL.json SYSTEM.json VOCABULARY.json LABEL.json
+  python3 tools/finite_measurements.py search MODEL.json K --max-power N
+  python3 tools/finite_measurements.py search MODEL.json K --unbounded
+  python3 tools/finite_measurements.py plane --q 2 --with-homs
+  python3 tools/finite_measurements.py plane --k 100
+  python3 tools/finite_measurements.py --self-test
+  python3 tools/finite_measurements.py selftest
 
 Search is exhaustive but can be extremely expensive. A bounded search without
 a counterexample is INCONCLUSIVE. An unbounded search may never terminate.
@@ -374,10 +375,12 @@ def selftest():
             "fano_label_passes_through_arity": 6}
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    commands = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument("--self-test", action="store_true",
+                        help="run the built-in verification suite")
+    commands = parser.add_subparsers(dest="command")
     for name in ("hom", "relations", "diagram", "check", "search"):
         sub = commands.add_parser(name)
         sub.add_argument("model")
@@ -400,7 +403,13 @@ def main():
     sub.add_argument("--with-homs", action="store_true",
                      help="enumerate every mark; exponential in the number of plane lines")
     commands.add_parser("selftest")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.self_test:
+        if args.command:
+            parser.error("--self-test cannot be combined with a subcommand")
+        return selftest()
+    if not args.command:
+        parser.error("choose a subcommand or --self-test")
     def read(path):
         with open(path, encoding="utf-8") as stream:
             return json.load(stream)

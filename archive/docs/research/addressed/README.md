@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q54 · Generating diagrams and certified geometric inferences by residual refinement](Q54.md) · [Submission bundle](../responses/incorporated/bundle-60d1fa9/README.md)
+
 - [Q52 · Construct an optimal rendering policy and recognize every tied display on positive inputs](Q52.md)
 
 - [Q50 · State coordinates constructible on success, recognition undecidable](Q50.md) · [Partial classifications and tools reviewed alongside Q50](../responses/incorporated/bundle-40592e3/README.md)

@@ -1,5 +1,7 @@
 # Construct instances and relate their views
 
+*Part 2 of 3 of the 11-task domain design guide (Tasks 5–7).* Previous: [Tasks 1–4 · Representations and calculi](structure.md) · Next: [Tasks 8–11 · Interaction and quality](interaction.md) · [Domain design index](README.md)
+
 Identify the objects a view depicts and the questions a user should be able to answer. For several views, specify the relation between their objects and whether a user must recover a shared witness or update hidden data. [Worked instance views](instance-views.md)
 
 ## 5. Complete partial constructions

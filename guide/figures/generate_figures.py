@@ -840,7 +840,7 @@ def fig13_planar_springs_and_pins() -> None:
 # Figure 14: Grand Map of the Decidability & Open Frontier (pure topic names)
 # ---------------------------------------------------------------------------
 def fig14_decidability_landscape() -> None:
-    w, h = 720, 310
+    w, h = 720, 324
     parts = [
         f'<text x="360" y="20" text-anchor="middle" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="{SLATE}">THE COMPUTATIONAL LANDSCAPE OF DIAGRAMMATIC MAXIMALISM</text>',
         f'<text x="360" y="35" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.4" fill="{MUTED}">Where exact synthesis succeeds, where only positive search survives, where sharp walls stand, and what remains open</text>',
@@ -862,6 +862,7 @@ def fig14_decidability_landscape() -> None:
             "Per-quotient intrinsic codes",
             "Minimum Euclidean metric axes",
             "Finite-model menus &amp; concepts",
+            "Residual-refinement proof gen.",
         ]),
         ("POSITIVE SEARCH", COBALT, COBALT_SOFT, [
             "4D cell reuse badness (r.e.-c)",
@@ -898,8 +899,8 @@ def fig14_decidability_landscape() -> None:
             "Relative visual-cue dominance",
         ]),
         ("SEVEN OPEN PROBLEMS", AMBER, AMBER_SOFT, [
-            "1. Derive a diagram and",
-            "   its geometric inference",
+            "1. Uniform cross-theory",
+            "   substrate discovery &amp; compare",
             "2. Bounded panel width",
             "   across spatial resolutions",
             "3. Complete incidence language",
@@ -918,7 +919,7 @@ def fig14_decidability_landscape() -> None:
     for idx, (hdr, col, bg, items) in enumerate(cols):
         x = 8 + idx * 178
         y = 48
-        ch = 252
+        ch = 266
         parts.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="5" fill="{bg}" stroke="{col}" stroke-width="1.2"/>')
         parts.append(f'<rect x="{x}" y="{y}" width="{cw}" height="24" rx="5" fill="{col}"/>')
         parts.append(f'<rect x="{x}" y="{y+18}" width="{cw}" height="6" fill="{col}"/>')

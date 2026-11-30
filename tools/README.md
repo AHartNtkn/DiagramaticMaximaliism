@@ -1,13 +1,47 @@
 # Run a diagram analysis
 
-Use Python 3.10 or later and run these commands from the repository root. Each program accepts finite mathematical data and prints JSON. All four use the Python standard library.
+Use Python 3.10 or later and run these commands from the repository root. Every tool uses the Python standard library only (Node.js is optional and used only for JavaScript viewer and prototype tests). All CLI solvers print JSON to stdout and support `--self-test`.
 
 | What do you have? | What do you want to find? | Program |
 | --- | --- | --- |
+| A finite Boolean table, a rational symmetric matrix, or a finite surjection with partial edits | Generate a diagram, exact auxiliary construction, SVG/HTML views and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
+| A finite edit graph, legal configuration table, operation table, incidence table, transition graph, or relational structure | Derive partial-cube edit cuts, independent coordinate factors, coarsest operation-compatible congruences, formal concept lattices, minimal elementary Petri nets, or automorphism orbits | [Finite structure discovery](#discover-structure-in-finite-models) |
 | Operation tables for a model and a system | Which measurements distinguish states and which proposed readings can coexist? | [Finite measurements](#derive-and-check-state-measurements) |
 | Finite Boolean relations with a clockwise port order | How many pinned terminals can a user need to explain an impossible setting? | [Pin conflicts](#bound-the-size-of-a-conflict-explanation) |
 | Relations on wires with unary boxes or scalars | What is the smallest wire alphabet that preserves the family's diagram equalities? | [Unary wire models](#minimize-a-wire-alphabet) |
 | One-value wire models with boxes of arbitrary arity | Can one model express exactly the common equations? | [Singleton wire models](#compare-singleton-wire-models) |
+
+## Generate certified refinement diagrams
+
+A shared residual-refinement engine (`REFINE`, `ZERO_FACE`, `QUOTIENT`, `EMBED`) generates diagrams, traces, elementary coordinate-vs-zero observations, standalone SVGs and interactive HTML across three exact input schemas: finite Boolean implications (`kind: "finite"`), universal nonnegativity of rational symmetric quadratic forms (`kind: "quadratic"`), and linked source/quotient edit views (`kind: "system"`). An isolated checker verifies every certificate with answer labels, equations and explanations removed.
+
+```sh
+python3 tools/refinement_diagrams/generator.py tools/refinement_diagrams/examples/quadratic_singular.json --out /tmp/refinement-demo
+python3 -I tools/refinement_diagrams/checker.py /tmp/refinement-demo/input.json /tmp/refinement-demo/construction.json /tmp/refinement-demo/observations.json
+python3 -m unittest discover -s tools/refinement_diagrams -v
+```
+
+See the [refinement diagrams guide](refinement_diagrams/README.md) for all three JSON schemas, rule-ablation flags (`--disable REFINE`), and provenance linking the untouched frozen Q54 submission archive.
+
+## Discover structure in finite models
+
+Run six proved finite structural-discovery constructions directly on JSON tables (pass `-` to read from stdin):
+
+```sh
+python3 tools/structure_discovery.py edit-cuts tools/examples/square_edits.json
+python3 tools/structure_discovery.py concepts tools/examples/sierpinski_topology.json
+python3 tools/structure_discovery.py congruence tools/examples/z4_ring.json
+python3 tools/structure_discovery.py petri-regions tools/examples/diamond_transitions.json
+```
+
+- `edit-cuts` computes Djoković distance cuts for a simple undirected edit graph, returning minimal binary edit coordinates on partial cubes or an exact tie/distance-mismatch witness (`docs/domain-problems/discovering-structure.md`).
+- `independent-cuts` computes the Boolean algebra of legal coordinate cuts on a table of legal joint configurations, returning the unique finest independent partition and optional move locality (`docs/domain-problems/instance-views.md`).
+- `congruence` computes the coarsest operation-compatible refinement of a visible partition on a finite algebra, recording concrete witnessing operation contexts for each split (`docs/domain-problems/instance-views.md`).
+- `concepts` derives the formal concept lattice `(extent, intent)`, Hasse cover edges, and object/attribute concept maps from an incidence table—for instance, recovering the Alexandrov specialization order from a finite topology's open-set table (`tools/examples/sierpinski_topology.json`).
+- `petri-regions` enumerates pure elementary-net 0/1 regions on a labelled transition graph, tests state separation and disabled-event exclusion, and synthesizes a minimum-place net or returns the exact obstruction.
+- `symmetries` computes the automorphism group, element/pair orbits, and intrinsicness checks of a finite relational or algebraic structure (`tools/examples/z6_ring.json`).
+
+[Program and input formats](structure_discovery.py)
 
 ## Derive and check state measurements
 
@@ -21,10 +55,11 @@ python3 tools/finite_measurements.py check tools/examples/bit.json tools/example
 
 The first command returns four measurements in order: zero, the first bit, the second bit, and their sum. The second returns a labelled incidence diagram as JSON. Each triple lists three measurement indices whose readings always satisfy the supplied sum relation. The third tests readings `[0,1,1,1]`. It reports `attainable: false` and identifies the violated sum at marks 1, 2, and 3. For a vocabulary that misses a constraint, a label can respect every listed relation and still be unattainable. The checker reports both outcomes.
 
-To use another model, give its carrier size and one output table per named operation. Elements are numbered from zero. Table entries follow lexicographic argument order. The system uses the same operation names and arities. The `relations` command generates compatible relations through a supplied arity bound, and `search` tests that bound on subalgebras of finite powers. For example, the following command finds a counterexample in the second power. An exhausted bounded search returns `inconclusive`. [Program and input formats](finite_measurements.py)
+To use another model, give its carrier size and one output table per named operation. Elements are numbered from zero. Table entries follow lexicographic argument order. The system uses the same operation names and arities. The `relations` command generates compatible relations through a supplied arity bound, `search` tests that bound on subalgebras of finite powers (an exhausted bounded search returns `inconclusive`), and `plane` constructs finite projective-plane witness systems (`--q`, `--k`, `--with-homs`) that defeat arbitrary fixed arity bounds on the three-element zero-product control. [Program and input formats](finite_measurements.py)
 
 ```sh
 python3 tools/finite_measurements.py search tools/examples/bit.json 2 --max-power 2
+python3 tools/finite_measurements.py plane --q 2 --with-homs
 ```
 
 ## Bound the size of a conflict explanation
@@ -36,11 +71,11 @@ python3 tools/boolean_pin_conflicts.py --example equality
 python3 tools/boolean_pin_conflicts.py --example OR_negative --pump 3
 ```
 
-Equality has sharp bound two. An OR output pinned to one above leaves pinned to zero can require every pin in the explanation. The second command constructs a concrete conflict, checks infeasibility, and checks that deleting each individual pin restores a solution. Supply a JSON file in place of `--example` to classify your own library. List allowed rows of each relation in its clockwise port order. [Program and input format](boolean_pin_conflicts.py)
+Equality has sharp bound two. An OR output pinned to one above leaves pinned to zero can require every pin in the explanation. The second command constructs a concrete conflict, checks infeasibility, and checks that deleting each individual pin restores a solution. Supply a JSON file (or `-` / stdin) in place of `--example` to classify your own library. List allowed rows of each relation in its clockwise port order. [Program and input format](boolean_pin_conflicts.py)
 
 ## Minimize a wire alphabet
 
-Specify a family of models interpreting the same unary boxes as binary relations, and scalar boxes as truth values. Two wirings are equivalent in the family if they have equal interpretations in every model. A proposed palette must preserve this equivalence at all boundaries.
+Specify a family of models interpreting the same unary boxes as binary relations, and scalar boxes as truth values. Unary tables may be supplied either as lists of `[input, output]` pairs or as nonnegative integer bitmasks (bit `input * size + output`). Two wirings are equivalent in the family if they have equal interpretations in every model. A proposed palette must preserve this equivalence at all boundaries.
 
 ```sh
 python3 tools/unary_wires.py verify tools/examples/flip.json
@@ -51,10 +86,20 @@ The example model swaps two wire values. Its one-value candidate equates the swa
 
 ## Compare singleton wire models
 
-Each source model supplies a Boolean value for every box, indicating whether its one possible boundary tuple is allowed. Give each box's input and output arities. The solver checks whether one interpretation captures all common equalities. A negative result supplies distinguishing diagrams encoded as repeated generator applications.
+Each source model supplies a Boolean value for every box, indicating whether its one possible boundary tuple is allowed. Give each box's input and output arities. The solver checks whether one interpretation captures all common equalities. A negative result supplies distinguishing diagrams encoded as repeated generator applications. Pass a JSON file, `-`, or pipe on stdin.
 
 ```sh
-printf '%s\n' '{"signature":{"red":[1,1],"blue":[1,1]},"models":[{"red":true,"blue":false},{"red":false,"blue":true}]}' | python3 tools/singleton_wires.py
+printf '%s\n' '{"signature":{"red":[1,1],"blue":[1,1]},"models":[{"red":true,"blue":false},{"red":false,"blue":true}]}' | python3 tools/singleton_wires.py -
 ```
 
 The result is `exists: false`. The identity wire, the red box, and the blue box give three distinct pairs of truth values across the two models, while any one-value interpretation has only two unary relation tables. [Program and input format](singleton_wires.py)
+
+## Self-tests and repository verification
+
+Every top-level solver supports `--self-test` (`finite_measurements.py` also keeps the `selftest` subcommand alias). To verify all tool self-tests, documented CLI examples, `tools/refinement_diagrams/`, `docs/domain-problems/mixing/index.html`, live Markdown links/anchors, research-frontier invariants and guide SVG reproducibility in one command, run:
+
+```sh
+python3 scripts/verify_repo.py
+```
+
+Pass `--fast` to skip the slower exhaustive `unary_wires.py --self-test` suite during quick local checks.

@@ -1,5 +1,7 @@
 # Specify interactions and compare feasible designs
 
+*Part 3 of 3 of the 11-task domain design guide (Tasks 8–11).* Previous: [Tasks 5–7 · Instances and views](views.md) · [Tasks 1–4 · Representations and calculi](structure.md) · [Domain design index](README.md)
+
 Give each gesture a start state, an allowed change and an observable end condition. Test what happens to hidden information after an undo, a closed drag or a switch between views. Then compare feasible designs on the reading or manipulation the user must perform.
 
 ## 8. Specify the gestures

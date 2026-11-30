@@ -23,9 +23,9 @@ a negative capped search returns exists=None, never a false nonexistence claim.
 
 Command line
 ------------
-python unary_wires.py --self-test
-python unary_wires.py verify input.json
-python unary_wires.py minimize input.json
+python3 tools/unary_wires.py --self-test
+python3 tools/unary_wires.py verify input.json
+python3 tools/unary_wires.py minimize input.json
 
 JSON uses {"models": [...], "candidate": {...}} for verification and
 {"models": [...]} for minimization.  A model is, for example,
@@ -95,12 +95,16 @@ EQUAL_STATUSES = frozenset((0, 3))
 
 def relation_mask(size: int, table: int | Iterable[tuple[int, int]]) -> int:
     """Validate and encode a binary relation using row-major bit positions."""
-    if isinstance(table, int):
+    if type(table) is int:
         if table < 0 or table >= 1 << (size * size):
             raise ValueError(f"relation bit mask must lie in [0, 2**{size * size})")
         return int(table)
+    try:
+        pairs = iter(table)
+    except TypeError as error:
+        raise ValueError("unary table must be an integer bit mask or an iterable of pairs") from error
     answer = 0
-    for pair in table:
+    for pair in pairs:
         try:
             x, y = pair
         except (TypeError, ValueError) as error:
@@ -877,6 +881,10 @@ def _run_self_tests() -> bool:
                 UnaryModel(2, {"f": [(0, 2)]})
             with self.assertRaises(ValueError):
                 UnaryModel(2, {"f": 16})
+            with self.assertRaises(ValueError):
+                UnaryModel(2, {"f": True})
+            with self.assertRaises(ValueError):
+                UnaryModel(2, {"f": False})
             with self.assertRaises(ValueError):
                 UnaryModel(2, {"f": []}, {"f": True})
             with self.assertRaises(ValueError):
