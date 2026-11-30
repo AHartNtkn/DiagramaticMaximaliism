@@ -2,7 +2,7 @@
 
 **Question ID:** `Q61`  
 **Dispatch ID:** `Q61-request-01`  
-**Status:** Open  
+**Status:** Open (Tier 1 · Top Priority)  
 **Context (commit-pinned):** [Conceptual framework](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/docs/framework.md) · [Q56 law-absorption review](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/archive/docs/research/addressed/Q56.md) · [Q57 continuous synthesis review](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/archive/docs/research/addressed/Q57.md) · [Q58 parallel quality & manipulative invariants review](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/archive/docs/research/addressed/Q58.md) · [Cross-domain probes](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/docs/domain-problems/cross-domain-probes.md) · [Interactive mixing prototype](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/docs/domain-problems/mixing/README.md)
 
 ---

@@ -44,18 +44,25 @@ The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/re
   For compact semialgebraic convex reachability models $x mapsto D(x)$ (Hausdorff-continuous, reflexive, transitive), exact finite continuous panels can fail even on the radial disk $D(x) = [0, x]$ by continuity at the origin. Yet across every positive Euclidean resolution $epsilon in (0, 1]$, the exact sharp count on the unit $m$-ball $B^m$ is *$m + 1$* (three explicit continuous semialgebraic gauges on the disk, matching the Borsuk--Ulam / IVT lower bound). Furthermore, every 1D domain admits an exact 2-gauge panel, *every rational semilinear (polyhedral) domain* of arbitrary mixed rank admits an exact computable continuous piecewise-affine panel with no sample-dimension promise, and every constant-rank / full-ambient-rank domain with sample dimension $d$ has a common count at most $(q + 1)(d + 1)$. Conversely, even bounded-count domains can force growing formula complexity (no exact or jointly semialgebraic family), and dropping semialgebraicity refutes the uniform-count conjecture already in $bb(R)^3$ with rank-$<= 1$ convex ideals and sample dimension $<= 5$.
 ]
 
-=== Active Open Frontier (Q59--Q66)
+=== Tier 1 · Top Priorities (Core Mission — Work on These First)
 
-Building on the four closed pillars above, eight standalone problems are open in `docs/research/open/`:
+Building on the four closed pillars above, five standalone problems in `docs/research/open/` target the central unsolved bottlenecks of diagrammatic maximalism:
 
-1. *Compositional carrier synthesis beyond fixed catalogs (Q59):* Compose primitive geometric/combinatorial combinators guided by Q56 law-absorption ledgers and Q58 parallel metrics, resolving partial heterogeneous categories and quandle self-distributivity.
-2. *Nonlinear continuous certification & bifurcations (Q60):* Extend Q57 past linear elimination via ideal/SOS/CAD equilibrium completeness, polar symmetry discovery, Hopf & Lotka--Volterra limit cycles, Legendre--Fenchel / evolute caustics, and multi-parameter $Delta_7$ fibers.
+1. *Inverse law absorption & universal geometric substrates (Q67):* Invert Q56---given a theory and ambient geometry class, establish universal/minimal-dimension substrate existence, sharp cross-domain realization/obstruction theorems, and multi-pane splitting theorems.
+2. *Compositional carrier synthesis beyond fixed catalogs (Q59):* Replace flat authored menus with a compositional algebra of primitive combinators guided by Q56 law-absorption ledgers and Q58 parallel metrics, resolving partial heterogeneous categories and quandles.
 3. *Certified live draggable multi-view interfaces (Q61):* Unify Q56, Q57, and Q58 to derive synchronized draggable panes, dynamic law-survival certificates, exact qualitative jump strata $Sigma_cal(G)$, and artifact-exposure witnesses.
 4. *Automated auxiliary-construction discovery for visual proofs (Q62):* Derive auxiliary circles, eigenbases, dissection cuts, dual hyperplanes, or bijective rules directly from unlabelled claims with provenance traces and rule ablations.
-5. *Semantic vs. incidental crossings, curvature & ambient topology (Q63):* Separate semantic crossings/curvature (braids/knots) from forced Sylvester--Gallai (Fano plane) and genus obstructions vs. eliminable layout defects across competing media.
-6. *Coupled multi-object dualities & Galois correspondences (Q64):* Derive synchronized dual views and intrinsic/symmetry-invariance absorption across small Galois extensions ($V_4, S_3$), finite character duality ($S_3, D_4$ Frobenius reciprocity), and Alexandrov topology.
-7. *Manipulable proof-net correctness, cut elimination & sharing (Q65):* Make MLL Danos--Regnier switching witnesses, step-by-step cut-elimination traces, sharing-sensitive $lambda$-term graphs, and confluence critical-pair diamonds directly geometric and interactive.
-8. *Linked tree--polytope synthesis & strategic game bifurcations (Q66):* Synchronize extensive-form trees, best-response upper envelopes, and correlated-equilibrium polytopes with exact rational payoff-perturbation jump strata $Sigma_cal(G)$.
+5. *Parametric schematic diagrams & hierarchical zooming (Q68):* Break the "$n <= 8$" tiny-instance trap with certified finite schematics valid for all $n >= n_0$ (rejecting small-$n$ deceptions) and multi-scale quotient/fiber zooming preserving law absorption and visual warrant.
+
+=== Tier 2 · Valuable Expansions & Stress Tests (When Bandwidth Allows)
+
+Five additional standalone problems in `docs/research/open/` fix conceptual blind spots and stress-test the framework across rich mathematical worlds without diluting Tier 1 focus:
+
+- *Semantic vs. incidental crossings, curvature & ambient topology (Q63):* Separate semantic crossings/isotopy (braids/knots) from forced Sylvester--Gallai curvature (Fano plane) and genus obstructions vs. eliminable layout crossings.
+- *Nonlinear continuous certification & bifurcations (Q60):* Extend Q57 past linear elimination via ideal/SOS/CAD equilibrium completeness, polar symmetry discovery, Hopf & Lotka--Volterra limit cycles, Legendre--Fenchel / evolute caustics, and multi-parameter $Delta_7$ fibers.
+- *Coupled multi-object dualities & Galois correspondences (Q64):* Derive synchronized dual views and intrinsic/symmetry-invariance absorption across small Galois extensions ($V_4, S_3$), finite character duality ($S_3, D_4$ Frobenius reciprocity), and Alexandrov topology.
+- *Manipulable proof-net correctness, cut elimination & sharing (Q65):* Make MLL Danos--Regnier switching witnesses, step-by-step cut-elimination traces, sharing-sensitive $lambda$-term graphs, and confluence critical-pair diamonds directly geometric and interactive.
+- *Linked tree--polytope synthesis & strategic game bifurcations (Q66):* Synchronize extensive-form trees, best-response upper envelopes, and correlated-equilibrium polytopes with exact rational payoff-perturbation jump strata $Sigma_cal(G)$.
 
 #sidenote(title: "Parked computability & residual frontiers")[
   Six earlier open problems---nonlinear mixed-rank discontinuous traces & oracle-free bound extraction for continuous comparison panels (Q53), planar local consistency on arbitrary libraries (Q28), finite word-pair proof kits under independent cuts (Q35), finite first-order overlap bases on Rado-graph expansions (Q45), unbounded clique-width recognition for $F$-free graphs (Q47), and finite-type natural dualizability from a binary table (Q51)---are parked in the repository archive. Their constructive procedures on positive, bounded, semilinear, constant-rank, or finite inputs remain available whenever a concrete design calls for them.

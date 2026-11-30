@@ -2,7 +2,7 @@
 
 **Question ID:** `Q59`  
 **Dispatch ID:** `Q59-request-01`  
-**Status:** Open  
+**Status:** Open (Tier 1 · Top Priority)  
 **Context (commit-pinned):** [Conceptual framework](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/docs/framework.md) · [Q55 Round 02 review](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/archive/docs/research/addressed/Q55.md) · [Q56 law-absorption review](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/archive/docs/research/addressed/Q56.md) · [Q58 spatial-quality review](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/archive/docs/research/addressed/Q58.md) · [Promoted Q55 Round 02 synthesizer](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/tools/substrate_synthesizer/README.md) · [Q55 schema](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/tools/substrate_synthesizer/SCHEMA.md) · [Q55 universal carrier proofs](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/b228ca4/tools/substrate_synthesizer/PROOFS.md)
 
 ---
