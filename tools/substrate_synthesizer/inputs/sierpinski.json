@@ -1,0 +1,123 @@
+{
+  "sorts": [
+    {
+      "id": "aa00",
+      "elements": [
+        "aa10",
+        "aa11"
+      ]
+    },
+    {
+      "id": "aa01",
+      "elements": [
+        "ab00",
+        "ab01",
+        "ab02"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "ad00",
+      "sorts": [
+        "aa00",
+        "aa01"
+      ],
+      "tuples": [
+        [
+          "aa10",
+          "ab02"
+        ],
+        [
+          "aa11",
+          "ab01"
+        ],
+        [
+          "aa11",
+          "ab02"
+        ]
+      ]
+    }
+  ],
+  "operations": [],
+  "tasks": [
+    {
+      "id": "ae00",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af01",
+          "sort": "aa01"
+        }
+      ],
+      "expression": {
+        "rel": {
+          "symbol": "ad00",
+          "args": [
+            {
+              "var": "af00"
+            },
+            {
+              "var": "af01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ae01",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af01",
+          "sort": "aa00"
+        }
+      ],
+      "expression": {
+        "row_leq": {
+          "symbol": "ad00",
+          "args": [
+            {
+              "var": "af00"
+            },
+            {
+              "var": "af01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ae02",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af02",
+          "subsets": "aa00"
+        }
+      ],
+      "expression": {
+        "adherence": {
+          "symbol": "ad00",
+          "args": [
+            {
+              "var": "af00"
+            },
+            {
+              "var": "af02"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

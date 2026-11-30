@@ -4,12 +4,25 @@ Use Python 3.10 or later and run these commands from the repository root. Every 
 
 | What do you have? | What do you want to find? | Program |
 | --- | --- | --- |
+| Any tag-free finite multi-sorted structure (opaque sorts, relations, operations, formal tasks) | Discover congruences, products, formal concepts/topologies, or partial-cube cuts; synthesize competing SVG/JSON substrates; compare Pareto costs with an isolated checker | [Uniform multi-substrate synthesizer](#synthesize-competing-substrates-from-one-uniform-schema) |
 | A finite Boolean table, a rational symmetric matrix, or a finite surjection with partial edits | Generate a diagram, exact auxiliary construction, SVG/HTML views and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
 | A finite edit graph, legal configuration table, operation table, incidence table, transition graph, or relational structure | Derive partial-cube edit cuts, independent coordinate factors, coarsest operation-compatible congruences, formal concept lattices, minimal elementary Petri nets, or automorphism orbits | [Finite structure discovery](#discover-structure-in-finite-models) |
 | Operation tables for a model and a system | Which measurements distinguish states and which proposed readings can coexist? | [Finite measurements](#derive-and-check-state-measurements) |
 | Finite Boolean relations with a clockwise port order | How many pinned terminals can a user need to explain an impossible setting? | [Pin conflicts](#bound-the-size-of-a-conflict-explanation) |
 | Relations on wires with unary boxes or scalars | What is the smallest wire alphabet that preserves the family's diagram equalities? | [Unary wire models](#minimize-a-wire-alphabet) |
 | One-value wire models with boxes of arbitrary arity | Can one model express exactly the common equations? | [Singleton wire models](#compare-singleton-wire-models) |
+
+## Synthesize competing substrates from one uniform schema
+
+A tag-free uniform synthesizer (`tools/substrate_synthesizer/`, promoted from [Q55 round 01](../archive/docs/research/addressed/Q55.md)) accepts raw finite multi-sorted tables (`sorts`, `relations`, `operations`, `tasks`, up to 8 elements per sort), canonicalizes identifiers over all permutations, exhaustively discovers congruences/direct products, formal concepts/topologies, and Djoković partial-cube cuts (or exact obstructions), lowers them into nine authored scene grammars with 8-coordinate Pareto comparisons, and verifies every certificate with an isolated `-I checker.py`.
+
+```sh
+python3 tools/substrate_synthesizer/synth.py tools/substrate_synthesizer/inputs/z6.json /tmp/q55-z6
+python3 -I tools/substrate_synthesizer/checker.py tools/substrate_synthesizer/inputs/z6.json /tmp/q55-z6/certificate.json tools/substrate_synthesizer/observations.json
+python3 -m unittest discover -s tools/substrate_synthesizer -v
+```
+
+See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), contract (`CONTRACT.md`), frozen 10-input reproduction, and blind `S3` transfer verification.
 
 ## Generate certified refinement diagrams
 

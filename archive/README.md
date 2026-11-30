@@ -22,6 +22,9 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q51 | [Multiplication and quotient tests](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/f314567/docs/research/responses/pending/Q51-analysis.md) · [Finite interpolation targets](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/a79d0d9/docs/research/responses/pending/Q51-analysis.md) |
 | Q53 | [Partial analysis of continuous comparison panels across resolutions](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/fa045a1/docs/research/responses/pending/Q53-analysis.md) |
 | Q54 | [Executable refinement generator, resolution report and interactive artifacts](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/60d1fa9/docs/research/responses/pending) |
+| Q55 | [Uniform multi-substrate synthesizer, resolution report and offline gallery (Round 01)](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/a91129d/docs/research/responses/pending/Q55-resolution.md) |
+| Q56 | [Law absorption, native operations and illegal-state exclusion (report and verifier)](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/a91129d/docs/research/responses/pending/Q56-resolution.md) |
+| Q58 | [Parallel spatial reading and manipulative invariant exposure (report and analyzer)](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/a91129d/docs/research/responses/pending/Q58-resolution.md) |
 
 For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
 

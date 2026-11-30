@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle a91129d
+
+[Q56 closure (law absorption & verifier), Q58 closure (parallel spatial quality & analyzer), and Q55 round-01 uniform synthesizer resolution](bundle-a91129d/README.md)
+
 ## Bundle fa045a1
 
 [Q53 partial analysis of continuous comparison panels across spatial resolutions, review and parked disposition](bundle-fa045a1/README.md)

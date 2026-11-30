@@ -236,6 +236,26 @@ def check_tools(fast: bool) -> list[str]:
         summary_line = [ln for ln in res.stderr.splitlines() if ln.startswith("Ran ")]
         print(f"[tools] refinement_diagrams unittest passed ({summary_line[0] if summary_line else 'OK'}).")
 
+    # tools/substrate_synthesizer (Q55 Round 01 promoted synthesizer)
+    ss_dir = ROOT / "tools" / "substrate_synthesizer"
+    if not fast:
+        ss_cmd = [py, "-m", "unittest", "discover", "-s", "."]
+        res = run_cmd(ss_cmd, cwd=ss_dir)
+        if res.returncode != 0:
+            errors.append(f"tools/substrate_synthesizer unittest failed:\n{res.stdout}\n{res.stderr}")
+        else:
+            summary_line = [ln for ln in res.stderr.splitlines() if ln.startswith("Ran ")]
+            print(f"[tools] substrate_synthesizer unittest passed ({summary_line[0] if summary_line else 'OK'}).")
+    else:
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "z4_out"
+            r1 = run_cmd([py, "synth.py", "inputs/z4.json", str(out_dir)], cwd=ss_dir)
+            r2 = run_cmd([py, "-I", "checker.py", "inputs/z4.json", str(out_dir / "certificate.json"), "observations.json"], cwd=ss_dir) if r1.returncode == 0 else r1
+            if r1.returncode != 0 or r2.returncode != 0:
+                errors.append(f"tools/substrate_synthesizer smoke failed:\n{r1.stderr}\n{r2.stderr}")
+            else:
+                print("[tools] substrate_synthesizer z4 synth + isolated -I checker smoke passed.")
+
     # Smoke-test documented CLI examples (expect exit 0 + valid JSON output)
     cli_smokes: list[tuple[str, list[str], str | None]] = [
         ("finite_measurements hom", [py, "tools/finite_measurements.py", "hom", "tools/examples/bit.json", "tools/examples/bit_pair.json"], None),

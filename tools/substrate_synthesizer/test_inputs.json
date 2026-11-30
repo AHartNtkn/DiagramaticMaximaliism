@@ -1,0 +1,598 @@
+{
+  "interpretation": {
+    "elements": "First-sort aa10, aa11, ... denote fixture indices 0, 1, ...; for z6 and z4 these are residues.",
+    "circle": "Points 0 and 1 are minimal; points 2 and 3 are maximal; each minimal point is below each maximal point.",
+    "circle_columns": [
+      [],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "sierpinski_columns": [
+      [],
+      [
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "circle_flip": "Remove exactly [aa12,ab06], the maximal point indexed 2 from the full column; all declarations and tasks remain identical.",
+    "graphs": "path4 uses 0-1-2-3; square4 closes 3-0; diagonal4 adds 0-2; k23 has parts {0,1} and {2,3,4}."
+  },
+  "fixtures": [
+    {
+      "input": "inputs/z6.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Read the first binary operation.",
+          "cases": 36,
+          "answer_counts": [
+            {
+              "value": "aa10",
+              "count": 6
+            },
+            {
+              "value": "aa11",
+              "count": 6
+            },
+            {
+              "value": "aa12",
+              "count": 6
+            },
+            {
+              "value": "aa13",
+              "count": 6
+            },
+            {
+              "value": "aa14",
+              "count": 6
+            },
+            {
+              "value": "aa15",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Read the second binary operation.",
+          "cases": 36,
+          "answer_counts": [
+            {
+              "value": "aa10",
+              "count": 15
+            },
+            {
+              "value": "aa11",
+              "count": 2
+            },
+            {
+              "value": "aa12",
+              "count": 6
+            },
+            {
+              "value": "aa13",
+              "count": 5
+            },
+            {
+              "value": "aa14",
+              "count": 6
+            },
+            {
+              "value": "aa15",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Nonzero zero divisor, using a quantified two-sided multiplicative absorber.",
+          "cases": 6,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 3
+            },
+            {
+              "value": true,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "task": "ae03",
+          "description": "Nonzero nilpotent, using the same absorber and powers one through the sort size.",
+          "cases": 6,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/z4.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Read the first binary operation.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": "aa10",
+              "count": 4
+            },
+            {
+              "value": "aa11",
+              "count": 4
+            },
+            {
+              "value": "aa12",
+              "count": 4
+            },
+            {
+              "value": "aa13",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Read the second binary operation.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": "aa10",
+              "count": 8
+            },
+            {
+              "value": "aa11",
+              "count": 2
+            },
+            {
+              "value": "aa12",
+              "count": 4
+            },
+            {
+              "value": "aa13",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Nonzero zero divisor, using a quantified two-sided multiplicative absorber.",
+          "cases": 4,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 3
+            },
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae03",
+          "description": "Nonzero nilpotent, using the same absorber and powers one through the sort size.",
+          "cases": 4,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 3
+            },
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/sierpinski.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Incidence membership.",
+          "cases": 6,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 3
+            },
+            {
+              "value": true,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Inclusion of incidence rows.",
+          "cases": 4,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 1
+            },
+            {
+              "value": true,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Every incident column meets the selected subset.",
+          "cases": 8,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 3
+            },
+            {
+              "value": true,
+              "count": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/circle.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Incidence membership.",
+          "cases": 28,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 14
+            },
+            {
+              "value": true,
+              "count": 14
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Inclusion of incidence rows.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 8
+            },
+            {
+              "value": true,
+              "count": 8
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Every incident column meets the selected subset.",
+          "cases": 64,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 20
+            },
+            {
+              "value": true,
+              "count": 44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/path4.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Next-step membership.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 10
+            },
+            {
+              "value": true,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Compare two shortest-path distances with four free variables.",
+          "cases": 256,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 92
+            },
+            {
+              "value": true,
+              "count": 164
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Read a shortest-path distance.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": 0,
+              "count": 4
+            },
+            {
+              "value": 1,
+              "count": 6
+            },
+            {
+              "value": 2,
+              "count": 4
+            },
+            {
+              "value": 3,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/square4.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Next-step membership.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 8
+            },
+            {
+              "value": true,
+              "count": 8
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Compare two shortest-path distances with four free variables.",
+          "cases": 256,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 80
+            },
+            {
+              "value": true,
+              "count": 176
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Read a shortest-path distance.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": 0,
+              "count": 4
+            },
+            {
+              "value": 1,
+              "count": 8
+            },
+            {
+              "value": 2,
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/diagonal4.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Next-step membership.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 6
+            },
+            {
+              "value": true,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Compare two shortest-path distances with four free variables.",
+          "cases": 256,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 68
+            },
+            {
+              "value": true,
+              "count": 188
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Read a shortest-path distance.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": 0,
+              "count": 4
+            },
+            {
+              "value": 1,
+              "count": 10
+            },
+            {
+              "value": 2,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/k23.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Next-step membership.",
+          "cases": 25,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 13
+            },
+            {
+              "value": true,
+              "count": 12
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Compare two shortest-path distances with four free variables.",
+          "cases": 625,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 196
+            },
+            {
+              "value": true,
+              "count": 429
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Read a shortest-path distance.",
+          "cases": 25,
+          "answer_counts": [
+            {
+              "value": 0,
+              "count": 5
+            },
+            {
+              "value": 1,
+              "count": 12
+            },
+            {
+              "value": 2,
+              "count": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/circle_flip.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Incidence membership.",
+          "cases": 28,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 15
+            },
+            {
+              "value": true,
+              "count": 13
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Inclusion of incidence rows.",
+          "cases": 16,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 10
+            },
+            {
+              "value": true,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Every incident column meets the selected subset.",
+          "cases": 64,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 22
+            },
+            {
+              "value": true,
+              "count": 42
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checked": {
+    "fixtures": 9,
+    "tasks": 29,
+    "assignments": 1897
+  }
+}
