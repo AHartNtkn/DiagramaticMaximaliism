@@ -20,7 +20,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parent
-INVARIANT_FIELDS = ("normalized", "structural", "quality", "comparisons")
+INVARIANT_FIELDS = ("normalized", "structural", "scenes", "quality", "comparisons")
 
 
 def _require(condition, message):
@@ -152,280 +152,243 @@ def _binder_signature(raw):
     return result
 
 
+REQUIRED = ('z6','z4','sierpinski','circle','path4','square4','diagonal4','k23','c5','loop5')
+
+
 class ValidationContext:
     def __init__(self, raw_inputs=None, bundles=None):
-        self.manifest = json.loads((ROOT / "test_inputs.json").read_text(encoding="utf-8"))
-        self.expected = {Path(entry["input"]).stem: entry["tasks"] for entry in self.manifest["fixtures"]}
-        self.names = list(self.expected)
-        self.raw = {} if raw_inputs is None else dict(raw_inputs)
-        for entry in self.manifest["fixtures"]:
-            name = Path(entry["input"]).stem
-            if name not in self.raw:
-                self.raw[name] = json.loads((ROOT / entry["input"]).read_text(encoding="utf-8"))
-        self.bundles = {} if bundles is None else dict(bundles)
-        self.observations = json.loads((ROOT / "observations.json").read_text(encoding="utf-8"))
+        self.manifest=json.loads((ROOT/'test_inputs.json').read_text())
+        self.expected={Path(e['input']).stem:e['tasks'] for e in self.manifest['fixtures']}
+        self.names=list(self.expected)
+        self.raw={} if raw_inputs is None else dict(raw_inputs)
+        for e in self.manifest['fixtures']:
+            name=Path(e['input']).stem
+            self.raw.setdefault(name,json.loads((ROOT/e['input']).read_text()))
+        self.bundles={} if bundles is None else dict(bundles)
+        from evaluate import OBSERVATIONS
+        self.observations=OBSERVATIONS
 
-    def bundle(self, name):
+    def bundle(self,name):
         if name not in self.bundles:
             from synth import synthesize
-            self.bundles[name] = synthesize(self.raw[name])
+            self.bundles[name]=synthesize(self.raw[name])
         return self.bundles[name]
 
-    def check(self, name, bundle=None, observations=None):
+    def check(self,name,bundle=None):
         from checker import check
-        return check(self.raw[name], self.bundle(name) if bundle is None else bundle,
-                     self.observations if observations is None else observations)
-
-
-def _expected_answers(raw, bundle, task, answers):
-    """Translate normalized element-valued task results to raw identifiers."""
-    constructor, payload = next(iter(task["expression"].items()))
-    if constructor != "op":
-        return answers
-    operation = next(operation for operation in raw["operations"] if operation["id"] == payload["symbol"])
-    sort = bundle["maps"]["sorts"].index(operation["output"])
-    identifiers = bundle["maps"]["elements"][sort]
-    return [None if answer is None else identifiers[answer] for answer in answers]
+        return check(self.raw[name],self.bundle(name) if bundle is None else bundle,self.observations)
 
 
 def verify_controls(context):
-    results = []
+    results=[]
     for name in context.names:
-        raw, bundle = context.raw[name], context.bundle(name)
-        accepted = context.check(name)
-        _require(accepted.get("accepted") is True, f"{name}: independent checker did not accept.")
-        substrates = sorted({scene["substrate"] for scene in bundle["scenes"]})
-        _require(len(substrates) >= 2, f"{name}: fewer than two distinct substrates.")
-        task_results = []
+        raw,b=context.raw[name],context.bundle(name)
+        checked=context.check(name)
+        _require(checked['accepted'] is True,name+': rejected')
+        qualifying=sorted({s['substrate'] for s in b['scenes'] if s['ledger']['qualifies']})
+        if name in REQUIRED:
+            _require(len(qualifying)>=2,name+': fewer than two law-absorbing families')
+        for s in b['scenes']:
+            if s['substrate'] in ('sign_rail','raw_table','raw_matrix'):
+                _require(not s['ledger']['qualifies'] and not s['ledger']['absorbed'],
+                         name+': baseline counted as law-absorbing')
+        tests=[]
         for expectation in context.expected[name]:
-            task_index = next(index for index, task in enumerate(raw["tasks"]) if task["id"] == expectation["task"])
-            task = raw["tasks"][task_index]
-            supported = 0
-            for quality in bundle["quality"]:
-                answer = quality["tasks"][task_index]
-                _require(answer["cases"] == expectation["cases"], f"{name}:{task['id']}: wrong case count.")
-                if answer["unsupported"]:
+            ti=next(i for i,t in enumerate(raw['tasks']) if t['id']==expectation['task'])
+            expression=raw['tasks'][ti]['expression']
+            outputs=[]
+            for q in b['quality']:
+                t=q['tasks'][ti]
+                _require(t['cases']==expectation['cases'],name+': case count')
+                if t['unsupported']:
                     continue
-                supported += 1
-                values = _expected_answers(raw, bundle, task, answer["answers"])
-                _require(_histogram(values) == expectation["answer_counts"], f"{name}:{task['id']}: wrong answer histogram.")
-            _require(supported > 0, f"{name}:{task['id']}: no supported view.")
-            task_results.append({"task": task["id"], "cases": expectation["cases"], "supported_scenes": supported, "answer_counts": expectation["answer_counts"]})
-        results.append({"input": name, "accepted": True, "scenes": len(bundle["scenes"]), "substrates": substrates, "tasks": task_results})
+                values=t['answers']
+                if 'op' in expression:
+                    op=next(o for o in raw['operations'] if o['id']==expression['op']['symbol'])
+                    si=b['maps']['sorts'].index(op['output'])
+                    values=[None if v is None else b['maps']['elements'][si][v] for v in values]
+                _require(_histogram(values)==expectation['answer_counts'],name+': task answer histogram')
+                _require(t['total']==sum(t['costs']) and t['worst']==max(t['costs'],default=0),
+                         name+': total/worst')
+                outputs.append(q['scene'])
+            _require(outputs,name+': task unsupported by every view')
+            tests.append({'task':expectation['task'],'cases':expectation['cases'],
+                          'supported_scenes':outputs,'answer_counts':expectation['answer_counts']})
+        results.append({'input':name,'accepted':True,'scene_count':len(b['scenes']),
+                        'qualifying_families':qualifying,'tasks':tests})
     return results
 
 
 def verify_invariance(context):
-    from checker import check
     from synth import synthesize
-    results = []
-    for name in ("z6", "circle", "square4"):
-        baseline = context.bundle(name)
-        for seed in (13, 37):
-            renamed = relabel_and_permute(context.raw[name], seed)
-            _require(_binder_signature(renamed) == _binder_signature(context.raw[name]), f"{name}: task binders changed.")
-            candidate = synthesize(renamed)
-            _require(check(renamed, candidate, context.observations).get("accepted") is True, f"{name}:{seed}: relabelled certificate rejected.")
+    from checker import check
+    results=[]
+    for name in ('z6','circle','square4','loop5'):
+        b=context.bundle(name)
+        for seed in (13,37):
+            raw=relabel_and_permute(context.raw[name],seed)
+            renamed=synthesize(raw)
+            _require(check(raw,renamed,context.observations)['accepted'],name+': renamed rejected')
             for field in INVARIANT_FIELDS:
-                _require(candidate[field] == baseline[field], f"{name}:{seed}: {field} changed under relabelling/permutation.")
-            _require(candidate["tasks"] == baseline["tasks"], f"{name}:{seed}: normalized tasks changed.")
-            results.append({"input": name, "seed": seed, "binders_preserved": True, "equal_fields": list(INVARIANT_FIELDS), "normalized_tasks_equal": True, "accepted": True})
+                _require(renamed[field]==b[field],name+': renamed '+field+' differs')
+            _require(renamed['tasks']==b['tasks'],name+': normalized tasks changed')
+            _require(_binder_signature(raw)==_binder_signature(context.raw[name]),'task binders altered')
+            results.append({'input':name,'seed':seed,'equal_fields':list(INVARIANT_FIELDS),
+                            'normalized_tasks_equal':True,'accepted':True})
     return results
 
 
 def verify_sensitivity(context):
-    """Verify the structural and Pareto changes caused by one incidence bit."""
-    original_raw = deepcopy(context.raw["circle"])
-    original_raw["relations"][0]["tuples"].remove(["aa12", "ab06"])
-    _require(original_raw == context.raw["circle_flip"], "Circle sensitivity input changes more than the declared incidence.")
-    original, edited = context.bundle("circle"), context.bundle("circle_flip")
-    original_incidence = original["structural"]["incidences"][0]
-    edited_incidence = edited["structural"]["incidences"][0]
-    _require(original_incidence["topology"] is True and edited_incidence["topology"] is False,
-             "The one-incidence edit did not destroy the topology condition.")
-    _require(edited_incidence["topology_obstruction"] == {"type": "missing_full", "required": [0, 1, 2, 3]},
-             "The edited incidence has the wrong topology witness.")
-    _require((len(original_incidence["concepts"]), len(edited_incidence["concepts"])) == (7, 10),
-             "The incidence edit has the wrong concept counts.")
-    _require((len(original_incidence["covers"]), len(edited_incidence["covers"])) == (8, 15),
-             "The incidence edit has the wrong concept-cover counts.")
-    original_concept = _scene(original, "concept_hasse")["id"]
-    edited_concept = _scene(edited, "concept_hasse")["id"]
-    edited_matrix = _scene(edited, "incidence_matrix")["id"]
-    marks = (original["quality"][original_concept]["marks"], edited["quality"][edited_concept]["marks"])
-    _require(marks == (26, 36), "The incidence edit has the wrong concept-view mark counts.")
-    ranking_changes = []
-    for before, after in zip(original["comparisons"], edited["comparisons"]):
-        _require(original_concept in before["frontier"] and edited_concept not in after["frontier"],
-                 "The literal incidence edit failed to change the concept view's Pareto status.")
-        _require([edited_matrix, edited_concept] in after["dominance"],
-                 "The matrix does not dominate the edited concept view.")
-        ranking_changes.append({"task": before["task"], "before_frontier": before["frontier"],
-                                "after_frontier": after["frontier"], "new_dominance": [edited_matrix, edited_concept]})
-    return {
-        "original": "circle", "edited": "circle_flip", "removed_tuple": ["aa12", "ab06"],
-        "changed_incidence_cells": 1, "concept_counts": [7, 10], "cover_counts": [8, 15],
-        "concept_marks": list(marks), "topology_obstruction": edited_incidence["topology_obstruction"],
-        "ranking_changes": ranking_changes,
-    }
+    original=deepcopy(context.raw['circle'])
+    original['relations'][0]['tuples'].remove(['aa12','ab06'])
+    _require(original==context.raw['circle_flip'],'not a literal single incidence edit')
+    old,new=context.bundle('circle'),context.bundle('circle_flip')
+    a,b=old['structural']['incidences'][0],new['structural']['incidences'][0]
+    _require(a['topology'] and not b['topology'],'topology flag')
+    _require((len(a['concepts']),len(b['concepts']))==(7,10),'FCA edit counts')
+    _require((len(a['covers']),len(b['covers']))==(8,15),'FCA edit covers')
+    _require([s['ledger'] for s in old['scenes']] != [s['ledger'] for s in new['scenes']],
+             'incidence edit did not update ledger')
+    _require(old['quality']!=new['quality'],'incidence edit did not update quality')
+    original=deepcopy(context.raw['loop5'])
+    entry=next(t for t in original['operations'][0]['table'] if t['args']==['aa11','aa11'])
+    entry['value']='aa11'
+    _require(original==context.raw['latin_flip'],'not a literal single operation edit')
+    loop,changed=context.bundle('loop5'),context.bundle('latin_flip')
+    la,lb=loop['structural']['operation_laws'][0],changed['structural']['operation_laws'][0]
+    _require(la['row_bijective'] and la['column_bijective'],'original loop not Latin')
+    _require(not lb['row_bijective'] and not lb['column_bijective'],'edit not detected')
+    loop_kinds={s['substrate'] for s in loop['scenes']}
+    edited_kinds={s['substrate'] for s in changed['scenes']}
+    _require({'latin_table','translation_matching'} <= loop_kinds,'loop views missing')
+    _require(not {'latin_table','translation_matching'} & edited_kinds,'invalid Latin route retained')
+    _require(loop['comparisons']!=changed['comparisons'],'edit Pareto certificate unchanged')
+    graph_old,graph_new=context.bundle('square4'),context.bundle('diagonal4')
+    ga,gb=graph_old['structural']['graphs'][0],graph_new['structural']['graphs'][0]
+    _require(ga['obstruction'] is None and gb['obstruction']['type']=='tie','diagonal obstruction')
+    _require('cut_panel' in {s['substrate'] for s in graph_old['scenes']},'square cuts missing')
+    _require('symmetric_distance' in {s['substrate'] for s in graph_new['scenes']},'diagonal distance missing')
+    return [
+        {'pair':['circle','circle_flip'],'changed_coordinates':1,'concept_counts':[7,10],
+         'cover_counts':[8,15],'ledgers_changed':True,'quality_changed':True,
+         'pareto_changed':old['comparisons']!=new['comparisons']},
+        {'pair':['loop5','latin_flip'],'changed_coordinates':1,'lost_routes':sorted(loop_kinds-edited_kinds),
+         'ledgers_changed':True,'pareto_changed':True},
+        {'pair':['square4','diagonal4'],'changed_undirected_edges':1,'changed_relation_coordinates':2,
+         'cut_route_replaced':True,'obstruction':gb['obstruction']}]
 
 
-def _scene(bundle, substrate):
-    return next(scene for scene in bundle["scenes"] if scene["substrate"] == substrate)
-
-
-def verify_tamper_rejection(context):
-    from synth import compare
-    results = []
-
-    def rejection(name, label, mutation, external_observations=None):
-        bundle = _json_copy(context.bundle(name))
-        mutation(bundle)
-        try:
-            context.check(name, bundle, external_observations)
-        except Exception as error:
-            results.append({"case": label, "input": name, "rejected": True, "exception": type(error).__name__, "reason": str(error)[:500]})
-        else:
-            raise AssertionError(f"Independent checker accepted tampering: {label}")
-
-    def wrong_cell(bundle):
-        scene = _scene(bundle, "operation_table")
-        target = scene["geometry"]["cells"][0]
-        target["value"] = (target["value"] + 1) % bundle["normalized"]["sizes"][scene["data"]["sort"]]
-
-    def dropped_mark(bundle):
-        _scene(bundle, "incidence_matrix")["geometry"]["cells"].pop()
-
-    def wrong_quotient_map(bundle):
-        algebra = bundle["structural"]["algebras"][0]
-        congruence = next(q for q in algebra["congruences"] if 1 < len(q["blocks"]) < len(q["map"]))
-        congruence["map"][0] = (congruence["map"][0] + 1) % len(congruence["blocks"])
-
-    def wrong_product_coordinates(bundle):
-        scene = _scene(bundle, "product_grid")
-        count = len(scene["data"]["factors"][0]["blocks"])
-        scene["data"]["coordinates"][0][0] = (scene["data"]["coordinates"][0][0] + 1) % count
-
-    def missing_congruence(bundle):
-        bundle["structural"]["algebras"][0]["congruences"].pop()
-
-    def wrong_obstruction(bundle):
-        bundle["structural"]["graphs"][0]["obstruction"]["distances"][0] += 1
-
-    def wrong_metric(bundle):
-        bundle["quality"][0]["marks"] += 1
-
-    def wrong_task_cost(bundle):
-        bundle["quality"][0]["tasks"][0]["costs"][0] += 1
-
-    def wrong_declared_model(bundle):
-        bundle["observations"]["model"] = "unknown-model"
-
-    def omitted_view(bundle):
-        bundle["scenes"].pop()
-        bundle["quality"].pop()
-        bundle["comparisons"] = compare(bundle["quality"], len(bundle["tasks"]))
-
-    for name, label, mutation in (
-        ("z6", "changed-cell-value", wrong_cell),
-        ("circle", "dropped-semantic-mark", dropped_mark),
-        ("z6", "changed-congruence-map", wrong_quotient_map),
-        ("z6", "changed-product-coordinates", wrong_product_coordinates),
-        ("z6", "omitted-congruence", missing_congruence),
-        ("diagonal4", "changed-obstruction-distance", wrong_obstruction),
-        ("square4", "changed-quality-metric", wrong_metric),
-        ("square4", "changed-task-probe-cost", wrong_task_cost),
-        ("square4", "unknown-declared-observation-model", wrong_declared_model),
-        ("square4", "omitted-required-view-with-updated-comparisons", omitted_view),
-    ):
-        rejection(name, label, mutation)
-    observations = deepcopy(context.observations)
-    observations["model"] = "unknown-model"
-    rejection("square4", "unknown-external-observation-model", lambda bundle: None, observations)
+def verify_isolation(context,names=None):
+    results=[]
+    with tempfile.TemporaryDirectory(prefix='q55r2-isolated-') as directory:
+        d=Path(directory)
+        shutil.copyfile(ROOT/'checker.py',d/'checker.py')
+        (d/'observations.json').write_text(json.dumps(context.observations))
+        for name in (context.names if names is None else names):
+            (d/'input.json').write_text(json.dumps(context.raw[name]))
+            (d/'bundle.json').write_text(json.dumps(context.bundle(name)))
+            completed=subprocess.run([sys.executable,'-I',str(d/'checker.py'),
+                str(d/'input.json'),str(d/'bundle.json'),str(d/'observations.json')],
+                cwd=d,capture_output=True,text=True,timeout=180)
+            _require(completed.returncode==0,name+': isolated checker: '+completed.stdout+completed.stderr)
+            output=json.loads(completed.stdout)
+            _require(output['accepted'],name+': isolated checker rejected')
+            _require(not (d/'synth.py').exists() and not (d/'carriers.py').exists(),
+                     'isolated directory has generator modules')
+            results.append({'input':name,'accepted':True,'isolated_python':True,
+                            'available_programs':['checker.py']})
     return results
 
 
-def verify_isolated_checker(context):
-    name = "z6"
-    with tempfile.TemporaryDirectory(prefix="q55-isolated-checker-") as directory:
-        temporary = Path(directory)
-        shutil.copyfile(ROOT / "checker.py", temporary / "checker.py")
-        (temporary / "input.json").write_text(json.dumps(context.raw[name]), encoding="utf-8")
-        (temporary / "certificate.json").write_text(json.dumps(context.bundle(name)), encoding="utf-8")
-        (temporary / "observations.json").write_text(json.dumps(context.observations), encoding="utf-8")
-        files = sorted(path.name for path in temporary.iterdir())
-        _require(files == ["certificate.json", "checker.py", "input.json", "observations.json"], "Isolation directory has unexpected files.")
-        process = subprocess.run(
-            [sys.executable, "-I", str(temporary / "checker.py"), str(temporary / "input.json"), str(temporary / "certificate.json"), str(temporary / "observations.json")],
-            cwd=temporary, capture_output=True, text=True, timeout=180,
-        )
-        _require(process.returncode == 0, f"Isolated checker failed: {process.stdout}\n{process.stderr}")
-        result = json.loads(process.stdout)
-        _require(result.get("accepted") is True, "Isolated checker did not accept.")
-    return {"input": name, "accepted": True, "python_isolated_mode": True, "files": files, "returncode": 0}
+def verify_tampering(context):
+    from checker import check
+    cases=[]
+    def reject(name,label,mutate):
+        b=_json_copy(context.bundle(name))
+        mutate(b)
+        try:
+            check(context.raw[name],b,context.observations)
+        except (ValueError,KeyError,TypeError,IndexError,AssertionError) as e:
+            cases.append({'test':label,'rejected':True,'error':str(e)})
+            return
+        raise AssertionError('accepted tampering: '+label)
+    def scene(b,kind):
+        return next(s for s in b['scenes'] if s['substrate']==kind)
+    def wrong_cell(b):
+        c=scene(b,'symmetric_table')['geometry']['cells'][0]
+        c['value']=(c['value']+1)%6
+    reject('z6','operation-cell-fidelity',wrong_cell)
+    reject('z6','universal-proof-rule',lambda b:scene(b,'symmetric_table')['ledger']['absorbed'][0].__setitem__('proof_rule','trust_input'))
+    reject('z6','omitted-exclusion',lambda b:scene(b,'symmetric_table')['ledger']['illegal_states']['excluded'].clear())
+    reject('z6','sign-rail-qualification',lambda b:scene(b,'sign_rail')['ledger'].__setitem__('qualifies',True))
+    reject('z6','omitted-input-obligation',lambda b:scene(b,'symmetric_table')['ledger']['input_obligations'].pop())
+    def forged_input_absorption(b):
+        obligation=next(x for x in scene(b,'symmetric_table')['ledger']['input_obligations']
+                        if x['enforcement']=='external')
+        obligation['enforcement']='absorbed'
+        obligation['proof_rules']=['unordered_arguments']
+    reject('z6','forged-input-absorption',forged_input_absorption)
+    reject('square4','omitted-sign-rail-obligations',lambda b:scene(b,'sign_rail')['ledger']['input_obligations'].clear())
+    reject('circle','native-order-cycle',lambda b:scene(b,'order_hasse')['code']['edges'].append(list(reversed(scene(b,'order_hasse')['code']['edges'][0]))))
+    reject('circle','duplicate-region-masks',lambda b:scene(b,'order_regions')['code']['masks'].__setitem__(1,scene(b,'order_regions')['code']['masks'][0]))
+    reject('circle','wrong-region-members',lambda b:scene(b,'order_regions')['geometry']['regions'][0]['members'].clear())
+    reject('loop5','missing-composition-edge',lambda b:scene(b,'translation_matching')['geometry']['edges'].pop())
+    reject('loop5','invalid-Lehmer-digit',lambda b:scene(b,'latin_table')['code']['lehmer'][0].__setitem__(0,5))
+    reject('square4','cut-bit-fidelity',lambda b:scene(b,'cut_panel')['geometry']['cells'][0].__setitem__('value',1-scene(b,'cut_panel')['geometry']['cells'][0]['value']))
+    reject('k23','false-cut-obstruction',lambda b:b['structural']['graphs'][0].__setitem__('obstruction',None))
+    reject('loop5','false-associativity',lambda b:b['structural']['operation_laws'][0].__setitem__('associative',True))
+    reject('circle','decorative-pane',lambda b:scene(b,'order_hasse')['geometry']['panes'].append({'key':['bonus'],'nodes':[],'cells':[]}))
+    reject('circle','decorative-region',lambda b:scene(b,'order_hasse')['geometry']['regions'].append({'key':['bonus'],'tiles':[[1,1,2,2]],'members':[]}))
+    metrics=['marks','proper_crossings','node_edge_hits','coincidences','enclosure_pairs',
+             'convex_regions','grid_alignment_pairs','reflection_matches','translation_matches',
+             'crossing_free_reach_pairs','forced_crossings']
+    for metric in metrics:
+        reject('circle','metric-'+metric,lambda b,m=metric:b['quality'][0].__setitem__(m,b['quality'][0][m]+1))
+    reject('circle','metric-compactness',lambda b:b['quality'][0].__setitem__('compactness_sum',[1,3]))
+    reject('circle','task-worst',lambda b:b['quality'][0]['tasks'][0].__setitem__('worst',999))
+    reject('circle','pareto-frontier',lambda b:b['comparisons'][0]['joint'].__setitem__('frontier',[]))
+    return cases
 
 
-def run_validation(raw_inputs=None, bundles=None):
-    context = ValidationContext(raw_inputs, bundles)
-    controls = verify_controls(context)
-    invariance = verify_invariance(context)
-    sensitivity = verify_sensitivity(context)
-    tamper = verify_tamper_rejection(context)
-    isolation = verify_isolated_checker(context)
-    return {
-        "status": "passed",
-        "counts": {"controls": len(controls), "relabelled_inputs": len(invariance), "single_incidence_edits": 1, "rejected_mutations": len(tamper), "isolated_checker_runs": 1},
-        "controls": controls,
-        "invariance": invariance,
-        "sensitivity": sensitivity,
-        "tamper_rejection": tamper,
-        "isolated_checker": isolation,
-    }
-
-
-_TEST_CONTEXT = None
-
-
-def _context():
-    global _TEST_CONTEXT
-    if _TEST_CONTEXT is None:
-        _TEST_CONTEXT = ValidationContext()
-    return _TEST_CONTEXT
+def run_validation(raw_inputs=None,bundles=None):
+    c=ValidationContext(raw_inputs,bundles)
+    result={'controls':verify_controls(c),'invariance':verify_invariance(c),
+            'sensitivity':verify_sensitivity(c),'isolation':verify_isolation(c),
+            'tampering':verify_tampering(c)}
+    result['counts']={k:len(v) for k,v in result.items()}
+    result['status']='passed'
+    return result
 
 
 class PipelineTests(unittest.TestCase):
-    def test_controls_and_independent_answer_counts(self):
-        self.assertEqual(len(verify_controls(_context())), 9)
+    @classmethod
+    def setUpClass(cls):
+        cls.context=ValidationContext()
 
-    def test_independent_checker_rejects_tampering(self):
-        self.assertEqual(len(verify_tamper_rejection(_context())), 11)
+    def test_controls(self):
+        verify_controls(self.context)
 
-    def test_isolated_standalone_checker(self):
-        self.assertTrue(verify_isolated_checker(_context())["accepted"])
+    def test_invariance(self):
+        verify_invariance(self.context)
 
-    def test_relabelling_and_declaration_permutations(self):
-        self.assertEqual(len(verify_invariance(_context())), 6)
+    def test_single_edits(self):
+        verify_sensitivity(self.context)
 
-    def test_single_incidence_edit_changes_pareto_ranking(self):
-        self.assertEqual(verify_sensitivity(_context())["changed_incidence_cells"], 1)
+    def test_isolated_checker(self):
+        verify_isolation(self.context,('z6','circle','k23','loop5'))
 
-
-def main():
-    parser = argparse.ArgumentParser(description="Run all Q55 pipeline checks and optionally save the detailed JSON evidence.")
-    parser.add_argument("--json", type=Path, help="Write the full validation log to this path.")
-    arguments = parser.parse_args()
-    try:
-        result = run_validation()
-        code = 0
-    except Exception as error:
-        result = {"status": "failed", "exception": type(error).__name__, "error": str(error)}
-        code = 1
-    if arguments.json:
-        arguments.json.parent.mkdir(parents=True, exist_ok=True)
-        arguments.json.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({key: result[key] for key in ("status", "counts", "exception", "error") if key in result}, sort_keys=True))
-    return code
+    def test_tampering(self):
+        verify_tampering(self.context)
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
+if __name__=='__main__':
+    if '--json' in sys.argv:
+        parser=argparse.ArgumentParser()
+        parser.add_argument('--json',type=Path,required=True)
+        args=parser.parse_args()
+        evidence=run_validation()
+        args.json.parent.mkdir(parents=True,exist_ok=True)
+        args.json.write_text(json.dumps(evidence,indent=2)+'\n')
+        print(json.dumps(evidence['counts']))
+    else:
+        unittest.main()

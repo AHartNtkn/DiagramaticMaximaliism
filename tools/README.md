@@ -4,7 +4,7 @@ Use Python 3.10 or later and run these commands from the repository root. Every 
 
 | What do you have? | What do you want to find? | Program |
 | --- | --- | --- |
-| Any tag-free finite multi-sorted structure (opaque sorts, relations, operations, formal tasks) | Discover congruences, products, formal concepts/topologies, or partial-cube cuts; synthesize competing SVG/JSON substrates; compare Pareto costs with an isolated checker | [Uniform multi-substrate synthesizer](#synthesize-competing-substrates-from-one-uniform-schema) |
+| Any tag-free finite multi-sorted structure (opaque sorts, relations, operations, formal tasks) | Discover congruences, products, loops/translations, formal concepts/topologies, or partial-cube cuts; synthesize 10 law-absorbing carriers (+ 3 disqualified baselines) with universal law-absorption ledgers, countercodes, 11 parallel spatial metrics across 3 Pareto fronts, and isolated `-I` verification | [Uniform multi-substrate synthesizer](#synthesize-competing-substrates-from-one-uniform-schema) |
 | A finite Boolean table, a rational symmetric matrix, or a finite surjection with partial edits | Generate a diagram, exact auxiliary construction, SVG/HTML views and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
 | A finite edit graph, legal configuration table, operation table, incidence table, transition graph, or relational structure | Derive partial-cube edit cuts, independent coordinate factors, coarsest operation-compatible congruences, formal concept lattices, minimal elementary Petri nets, or automorphism orbits | [Finite structure discovery](#discover-structure-in-finite-models) |
 | Operation tables for a model and a system | Which measurements distinguish states and which proposed readings can coexist? | [Finite measurements](#derive-and-check-state-measurements) |
@@ -14,15 +14,16 @@ Use Python 3.10 or later and run these commands from the repository root. Every 
 
 ## Synthesize competing substrates from one uniform schema
 
-A tag-free uniform synthesizer (`tools/substrate_synthesizer/`, promoted from [Q55 round 01](../archive/docs/research/addressed/Q55.md)) accepts raw finite multi-sorted tables (`sorts`, `relations`, `operations`, `tasks`, up to 8 elements per sort), canonicalizes identifiers over all permutations, exhaustively discovers congruences/direct products, formal concepts/topologies, and Djoković partial-cube cuts (or exact obstructions), lowers them into nine authored scene grammars with 8-coordinate Pareto comparisons, and verifies every certificate with an isolated `-I checker.py`.
+A tag-free uniform synthesizer (`tools/substrate_synthesizer/`, promoted from [Q55 Round 02](../archive/docs/research/addressed/Q55.md)) accepts raw finite multi-sorted tables (`sorts`, `relations`, `operations`, `tasks`, up to 8 elements per sort), canonicalizes identifiers over all permutations, exhaustively discovers congruences/direct products, Latin cancellation/translation matchings, formal concepts/topologies, and Djoković partial-cube cuts (or exact obstructions), lowers them into 10 law-absorbing carrier grammars (+ 3 explicitly disqualified baselines including post-hoc `sign_rail`), emits universal native law-absorption ledgers with countercodes and 11 exact parallel spatial metrics across three unweighted Pareto fronts (`structural_frontier`, `feasible_frontier`, `frontier`), and verifies every `bundle.json` with an isolated `-I checker.py`.
 
 ```sh
-python3 tools/substrate_synthesizer/synth.py tools/substrate_synthesizer/inputs/z6.json /tmp/q55-z6
-python3 -I tools/substrate_synthesizer/checker.py tools/substrate_synthesizer/inputs/z6.json /tmp/q55-z6/certificate.json tools/substrate_synthesizer/observations.json
+python3 tools/substrate_synthesizer/freeze.py verify tools/substrate_synthesizer/freeze.json
+python3 tools/substrate_synthesizer/synth.py tools/substrate_synthesizer/inputs/loop5.json /tmp/q55-loop5
+python3 -I tools/substrate_synthesizer/checker.py tools/substrate_synthesizer/inputs/loop5.json /tmp/q55-loop5/bundle.json tools/substrate_synthesizer/observations.json
 python3 -m unittest discover -s tools/substrate_synthesizer -v
 ```
 
-See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), contract (`CONTRACT.md`), frozen 10-input reproduction, and blind `S3` transfer verification.
+See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), universal law-absorption proofs (`PROOFS.md`), contract (`CONTRACT.md`), 14-input reproduction (`reproduce.py`), and blind post-freeze transfers (`transfer_05` split-retraction category negative boundary and `transfer_06` tetrahedral quandle positive transfer). Archived SymPy-based executable verifiers from closed studies (`Q57-resolution.zip` for continuous equation-to-geometry synthesis and `Q58-analyzer.zip` for parallel spatial quality & manipulative invariants) live byte-for-byte in [archive/docs/research/responses/incorporated/](../archive/docs/research/responses/incorporated/README.md) so `tools/` stays strictly Python-stdlib-only.
 
 ## Generate certified refinement diagrams
 

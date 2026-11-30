@@ -42,7 +42,55 @@
       ]
     ],
     "circle_flip": "Remove exactly [aa12,ab06], the maximal point indexed 2 from the full column; all declarations and tasks remain identical.",
-    "graphs": "path4 uses 0-1-2-3; square4 closes 3-0; diagonal4 adds 0-2; k23 has parts {0,1} and {2,3,4}."
+    "graphs": "path4 uses 0-1-2-3; square4 closes 3-0; diagonal4 adds 0-2; k23 has parts {0,1} and {2,3,4}.",
+    "c5": "The single operation is addition modulo 5, encoded only as a finite table.",
+    "loop5_construction": "Enumerate reduced Latin tables of order 5 in lexicographic permutation-row order, beginning with row 0 = [0,1,2,3,4] and requiring row a to begin with a. Reject a row if any column repeats a value. Select the first completed table with an associativity failure. This finite search enumerates every reduced Latin table once.",
+    "loop5_table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        0,
+        3,
+        4,
+        2
+      ],
+      [
+        2,
+        3,
+        4,
+        0,
+        1
+      ],
+      [
+        3,
+        4,
+        1,
+        2,
+        0
+      ],
+      [
+        4,
+        2,
+        0,
+        1,
+        3
+      ]
+    ],
+    "loop5_associativity_witness": {
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "left": 2,
+      "right": 4
+    },
+    "latin_flip": "Change exactly one operation value in loop5: args [aa11,aa11] changes from aa10 to aa11. Every other declaration, argument tuple, value, and task remains identical.",
+    "translation_closure": "L_a(x)=a*x. L_a composed with L_b equals L_(a*b) for all a,b exactly when a*(b*x)=(a*b)*x for every a,b,x. This is a finite function equality test, not a general Reidemeister theorem."
   },
   "fixtures": [
     {
@@ -588,11 +636,280 @@
           ]
         }
       ]
+    },
+    {
+      "input": "inputs/c5.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Read the binary operation.",
+          "cases": 25,
+          "answer_counts": [
+            {
+              "value": "aa10",
+              "count": 5
+            },
+            {
+              "value": "aa11",
+              "count": 5
+            },
+            {
+              "value": "aa12",
+              "count": 5
+            },
+            {
+              "value": "aa13",
+              "count": 5
+            },
+            {
+              "value": "aa14",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Universal row cancellation: a*b=a*c implies b=c.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Universal column cancellation: b*a=c*a implies b=c.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae03",
+          "description": "Compare (a*b)*c with a*(b*c) on every free triple.",
+          "cases": 125,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 125
+            }
+          ]
+        },
+        {
+          "task": "ae04",
+          "description": "Universal associativity.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae05",
+          "description": "Existence of a two-sided identity, using one existential and one universal quantifier.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/loop5.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Read the binary operation.",
+          "cases": 25,
+          "answer_counts": [
+            {
+              "value": "aa10",
+              "count": 5
+            },
+            {
+              "value": "aa11",
+              "count": 5
+            },
+            {
+              "value": "aa12",
+              "count": 5
+            },
+            {
+              "value": "aa13",
+              "count": 5
+            },
+            {
+              "value": "aa14",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Universal row cancellation: a*b=a*c implies b=c.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Universal column cancellation: b*a=c*a implies b=c.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae03",
+          "description": "Compare (a*b)*c with a*(b*c) on every free triple.",
+          "cases": 125,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 51
+            },
+            {
+              "value": true,
+              "count": 74
+            }
+          ]
+        },
+        {
+          "task": "ae04",
+          "description": "Universal associativity.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae05",
+          "description": "Existence of a two-sided identity, using one existential and one universal quantifier.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "input": "inputs/latin_flip.json",
+      "tasks": [
+        {
+          "task": "ae00",
+          "description": "Read the binary operation.",
+          "cases": 25,
+          "answer_counts": [
+            {
+              "value": "aa10",
+              "count": 4
+            },
+            {
+              "value": "aa11",
+              "count": 6
+            },
+            {
+              "value": "aa12",
+              "count": 5
+            },
+            {
+              "value": "aa13",
+              "count": 5
+            },
+            {
+              "value": "aa14",
+              "count": 5
+            }
+          ]
+        },
+        {
+          "task": "ae01",
+          "description": "Universal row cancellation: a*b=a*c implies b=c.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae02",
+          "description": "Universal column cancellation: b*a=c*a implies b=c.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae03",
+          "description": "Compare (a*b)*c with a*(b*c) on every free triple.",
+          "cases": 125,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 54
+            },
+            {
+              "value": true,
+              "count": 71
+            }
+          ]
+        },
+        {
+          "task": "ae04",
+          "description": "Universal associativity.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": false,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "task": "ae05",
+          "description": "Existence of a two-sided identity, using one existential and one universal quantifier.",
+          "cases": 1,
+          "answer_counts": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ]
+        }
+      ]
     }
   ],
   "checked": {
-    "fixtures": 9,
-    "tasks": 29,
-    "assignments": 1897
+    "fixtures": 12,
+    "tasks": 47,
+    "assignments": 2359
   }
 }

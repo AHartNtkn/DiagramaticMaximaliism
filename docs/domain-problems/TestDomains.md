@@ -90,7 +90,7 @@ The six domains below are chosen specifically to resist reduction to a wiring ca
 * **The structure:** Open vs. closed sets, closure and interior operators, Kuratowski's 14-set algebra, separation axioms ($T_0, T_1, T_2$), continuous maps, quotient topologies, Alexandrov duality (open-set lattice $\leftrightarrow$ specialization preorder), and genuine homotopy theory (removal of "beat points" / deformation retracts—a 4-point space already has $\pi_1 \cong \mathbb{Z}$).
 * **Why it is underserved visually:** General topology relies almost entirely on abstract open-set axiom chasing and $\varepsilon$-$\delta$ metric disks, which actively mislead on non-Hausdorff spaces, quotients, and finite homotopy.
 * **How it tests the toolkit:**
-  * Can the toolkit *derive* the specialization preorder, closed-set duality, and closure/interior operators directly from an open-set table—without hand-coding Alexandrov duality? (See [`tools/structure_discovery.py`](../../tools/structure_discovery.py) and [Q55](../research/open/Q55-request-02.md).)
+  * Can the toolkit *derive* the specialization preorder, closed-set duality, and closure/interior operators directly from an open-set table—without hand-coding Alexandrov duality? (See [`tools/structure_discovery.py`](../../tools/structure_discovery.py), [`tools/substrate_synthesizer`](../../tools/substrate_synthesizer/README.md), and [Q55](../../archive/docs/research/addressed/Q55.md).)
   * Multi-view synchronization (open-set blobs $\leftrightarrow$ specialization poset $\leftrightarrow$ continuous-map fibers) and checking which invariants survive quotients or beat-point edits.
   * Diagram quality & visual proofs: diagnosing why Venn-blob drawings obscure continuity and order, and deriving visual proofs of facts like "$T_1$ finite spaces are discrete" or "continuous = order-preserving."
 * **Size:** 3–5 points—tiny, completely enumerable, yet remarkably deep.
@@ -148,4 +148,4 @@ The six domains below are chosen specifically to resist reduction to a wiring ca
 - **Tiny algebraic tables with maximal structural surprise** (discovering factors, congruences, symmetries, and closure geometry from raw tables): **#10 Small Commutative Rings ($\mathbb{Z}/4, \mathbb{Z}/6, \mathbb{F}_2[\varepsilon]/(\varepsilon^2)$)** or **#11 Order-5 Loops/Quasigroups**.
 - **Broadest compositional & relational calculus test**: **#1 Functional Dependencies**, **#2 Łukasiewicz `Ł3`**, or **#4 1-Bit Global State**.
 
-[Formulate a domain brief](brief.md) · [Run structural discovery tools](../../tools/README.md) · [Cross-theory discovery problem (Q55)](../research/open/Q55-request-02.md)
+[Formulate a domain brief](brief.md) · [Run structural discovery tools](../../tools/README.md) · [Cross-theory discovery (Q55)](../../archive/docs/research/addressed/Q55.md)

@@ -16,6 +16,14 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle edf88b6
+
+[Q57 closure (companion executable/proof archive `Q57-resolution.zip`) and Q55 round-02 closure (law-absorbing 10-carrier synthesizer `Q55-revision-2.zip`, report and gallery; promoted to `tools/substrate_synthesizer/`)](bundle-edf88b6/README.md)
+
+## Bundle 8be7aa0
+
+[Q57 continuous geometry synthesis report and 5-view offline gallery (completed and closed with `Q57-resolution.zip` at `edf88b6`)](bundle-8be7aa0/README.md)
+
 ## Bundle a91129d
 
 [Q56 closure (law absorption & verifier), Q58 closure (parallel spatial quality & analyzer), and Q55 round-01 uniform synthesizer resolution](bundle-a91129d/README.md)

@@ -2,11 +2,13 @@
 
 ## Results established during frontier review
 
-- [Q56 · Law absorption, native operations, and illegal-state exclusion across discrete algebra, order/logic, convex mixtures, and conservative dynamics](Q56.md) · [Submission bundle](../responses/incorporated/bundle-a91129d/README.md)
+- [Q57 · Continuous equation-to-geometry synthesis across quadratic/weighted means, 3-variable information geometry, and conservative/damped quartic dynamics, with verified executable suite and honest Hopf holdout boundary (Closed)](Q57.md) · [Bundle 8be7aa0](../responses/incorporated/bundle-8be7aa0/README.md) · [Bundle edf88b6](../responses/incorporated/bundle-edf88b6/README.md)
 
-- [Q58 · Parallel spatial reading, mathematical warrant, manipulative invariant exposure, sharp ranking inversions, and complexity boundaries](Q58.md) · [Submission bundle](../responses/incorporated/bundle-a91129d/README.md)
+- [Q56 · Law absorption, native operations, and illegal-state exclusion across discrete algebra, order/logic, convex mixtures, and conservative dynamics (Closed)](Q56.md) · [Submission bundle](../responses/incorporated/bundle-a91129d/README.md)
 
-- [Q55 · Uniform tag-free multi-substrate discovery and isolated verification (Round 01 resolved; Round 02 open for law-absorption ledgers, parallel spatial metrics, and 3-net loop control)](Q55.md) · [Promoted tool](../../../../tools/substrate_synthesizer/README.md)
+- [Q58 · Parallel spatial reading, mathematical warrant, manipulative invariant exposure, sharp ranking inversions, and complexity boundaries (Closed)](Q58.md) · [Submission bundle](../responses/incorporated/bundle-a91129d/README.md)
+
+- [Q55 · Uniform tag-free multi-substrate discovery, native law-absorption ledgers, 11 parallel spatial metrics, 3-net loop control, and blind post-freeze transfers (Closed across Rounds 01 & 02)](Q55.md) · [Promoted tool](../../../../tools/substrate_synthesizer/README.md) · [Bundle edf88b6](../responses/incorporated/bundle-edf88b6/README.md)
 
 - [Q53 · Continuous comparison panels across spatial resolutions (sharp radial balls, exact semilinear panels, constant-rank existence, and semialgebraicity obstruction)](Q53.md) · [Submission bundle](../responses/incorporated/bundle-fa045a1/README.md) · [Parked residual](../deferred/Q53.md)
 

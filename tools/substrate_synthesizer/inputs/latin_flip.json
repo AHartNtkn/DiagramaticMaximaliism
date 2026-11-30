@@ -1,0 +1,565 @@
+{
+  "sorts": [
+    {
+      "id": "aa00",
+      "elements": [
+        "aa10",
+        "aa11",
+        "aa12",
+        "aa13",
+        "aa14"
+      ]
+    }
+  ],
+  "relations": [],
+  "operations": [
+    {
+      "id": "ac00",
+      "inputs": [
+        "aa00",
+        "aa00"
+      ],
+      "output": "aa00",
+      "table": [
+        {
+          "args": [
+            "aa10",
+            "aa10"
+          ],
+          "value": "aa10"
+        },
+        {
+          "args": [
+            "aa10",
+            "aa11"
+          ],
+          "value": "aa11"
+        },
+        {
+          "args": [
+            "aa10",
+            "aa12"
+          ],
+          "value": "aa12"
+        },
+        {
+          "args": [
+            "aa10",
+            "aa13"
+          ],
+          "value": "aa13"
+        },
+        {
+          "args": [
+            "aa10",
+            "aa14"
+          ],
+          "value": "aa14"
+        },
+        {
+          "args": [
+            "aa11",
+            "aa10"
+          ],
+          "value": "aa11"
+        },
+        {
+          "args": [
+            "aa11",
+            "aa11"
+          ],
+          "value": "aa11"
+        },
+        {
+          "args": [
+            "aa11",
+            "aa12"
+          ],
+          "value": "aa13"
+        },
+        {
+          "args": [
+            "aa11",
+            "aa13"
+          ],
+          "value": "aa14"
+        },
+        {
+          "args": [
+            "aa11",
+            "aa14"
+          ],
+          "value": "aa12"
+        },
+        {
+          "args": [
+            "aa12",
+            "aa10"
+          ],
+          "value": "aa12"
+        },
+        {
+          "args": [
+            "aa12",
+            "aa11"
+          ],
+          "value": "aa13"
+        },
+        {
+          "args": [
+            "aa12",
+            "aa12"
+          ],
+          "value": "aa14"
+        },
+        {
+          "args": [
+            "aa12",
+            "aa13"
+          ],
+          "value": "aa10"
+        },
+        {
+          "args": [
+            "aa12",
+            "aa14"
+          ],
+          "value": "aa11"
+        },
+        {
+          "args": [
+            "aa13",
+            "aa10"
+          ],
+          "value": "aa13"
+        },
+        {
+          "args": [
+            "aa13",
+            "aa11"
+          ],
+          "value": "aa14"
+        },
+        {
+          "args": [
+            "aa13",
+            "aa12"
+          ],
+          "value": "aa11"
+        },
+        {
+          "args": [
+            "aa13",
+            "aa13"
+          ],
+          "value": "aa12"
+        },
+        {
+          "args": [
+            "aa13",
+            "aa14"
+          ],
+          "value": "aa10"
+        },
+        {
+          "args": [
+            "aa14",
+            "aa10"
+          ],
+          "value": "aa14"
+        },
+        {
+          "args": [
+            "aa14",
+            "aa11"
+          ],
+          "value": "aa12"
+        },
+        {
+          "args": [
+            "aa14",
+            "aa12"
+          ],
+          "value": "aa10"
+        },
+        {
+          "args": [
+            "aa14",
+            "aa13"
+          ],
+          "value": "aa11"
+        },
+        {
+          "args": [
+            "aa14",
+            "aa14"
+          ],
+          "value": "aa13"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ae00",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af01",
+          "sort": "aa00"
+        }
+      ],
+      "expression": {
+        "op": {
+          "symbol": "ac00",
+          "args": [
+            {
+              "var": "af00"
+            },
+            {
+              "var": "af01"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ae01",
+      "variables": [],
+      "expression": {
+        "forall": {
+          "var": "af00",
+          "sort": "aa00",
+          "body": {
+            "forall": {
+              "var": "af01",
+              "sort": "aa00",
+              "body": {
+                "forall": {
+                  "var": "af02",
+                  "sort": "aa00",
+                  "body": {
+                    "or": [
+                      {
+                        "not": {
+                          "eq": [
+                            {
+                              "op": {
+                                "symbol": "ac00",
+                                "args": [
+                                  {
+                                    "var": "af00"
+                                  },
+                                  {
+                                    "var": "af01"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": {
+                                "symbol": "ac00",
+                                "args": [
+                                  {
+                                    "var": "af00"
+                                  },
+                                  {
+                                    "var": "af02"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "af01"
+                          },
+                          {
+                            "var": "af02"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ae02",
+      "variables": [],
+      "expression": {
+        "forall": {
+          "var": "af00",
+          "sort": "aa00",
+          "body": {
+            "forall": {
+              "var": "af01",
+              "sort": "aa00",
+              "body": {
+                "forall": {
+                  "var": "af02",
+                  "sort": "aa00",
+                  "body": {
+                    "or": [
+                      {
+                        "not": {
+                          "eq": [
+                            {
+                              "op": {
+                                "symbol": "ac00",
+                                "args": [
+                                  {
+                                    "var": "af01"
+                                  },
+                                  {
+                                    "var": "af00"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "op": {
+                                "symbol": "ac00",
+                                "args": [
+                                  {
+                                    "var": "af02"
+                                  },
+                                  {
+                                    "var": "af00"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "af01"
+                          },
+                          {
+                            "var": "af02"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ae03",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af01",
+          "sort": "aa00"
+        },
+        {
+          "id": "af02",
+          "sort": "aa00"
+        }
+      ],
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "symbol": "ac00",
+              "args": [
+                {
+                  "op": {
+                    "symbol": "ac00",
+                    "args": [
+                      {
+                        "var": "af00"
+                      },
+                      {
+                        "var": "af01"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "var": "af02"
+                }
+              ]
+            }
+          },
+          {
+            "op": {
+              "symbol": "ac00",
+              "args": [
+                {
+                  "var": "af00"
+                },
+                {
+                  "op": {
+                    "symbol": "ac00",
+                    "args": [
+                      {
+                        "var": "af01"
+                      },
+                      {
+                        "var": "af02"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae04",
+      "variables": [],
+      "expression": {
+        "forall": {
+          "var": "af00",
+          "sort": "aa00",
+          "body": {
+            "forall": {
+              "var": "af01",
+              "sort": "aa00",
+              "body": {
+                "forall": {
+                  "var": "af02",
+                  "sort": "aa00",
+                  "body": {
+                    "eq": [
+                      {
+                        "op": {
+                          "symbol": "ac00",
+                          "args": [
+                            {
+                              "op": {
+                                "symbol": "ac00",
+                                "args": [
+                                  {
+                                    "var": "af00"
+                                  },
+                                  {
+                                    "var": "af01"
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "var": "af02"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "op": {
+                          "symbol": "ac00",
+                          "args": [
+                            {
+                              "var": "af00"
+                            },
+                            {
+                              "op": {
+                                "symbol": "ac00",
+                                "args": [
+                                  {
+                                    "var": "af01"
+                                  },
+                                  {
+                                    "var": "af02"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ae05",
+      "variables": [],
+      "expression": {
+        "exists": {
+          "var": "af03",
+          "sort": "aa00",
+          "body": {
+            "forall": {
+              "var": "af04",
+              "sort": "aa00",
+              "body": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "op": {
+                          "symbol": "ac00",
+                          "args": [
+                            {
+                              "var": "af03"
+                            },
+                            {
+                              "var": "af04"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "var": "af04"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "op": {
+                          "symbol": "ac00",
+                          "args": [
+                            {
+                              "var": "af04"
+                            },
+                            {
+                              "var": "af03"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "var": "af04"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

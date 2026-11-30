@@ -1,1 +1,63 @@
-{"model":"finite-probes-v1","arithmetic":"free","cache":false,"short_circuit":false,"table_cell":1,"edge_slot":1,"coordinate_bit":1,"operation_factor_read":"arity+3","concept_incidence_read":"2+c*(c-1)/2","graph_distance_read":"n*(n-1)/2","cut_distance_read":"2*d","distance_cell":1}
+{
+  "model": "finite-probes-v2",
+  "arithmetic": "free",
+  "cache": false,
+  "short_circuit": false,
+  "quantifiers": "all assignments, including after a decisive witness",
+  "query_identifiers": "given; equality requires zero probes even for an omitted sort",
+  "unit": "one cell, site, or edge-slot observation",
+  "costs": {
+    "table_cell": 1,
+    "matrix_cell": 1,
+    "distance_cell": 1,
+    "translation_matching_operation": 2,
+    "product_operation": "arity+3",
+    "fibre_operation": "arity+3",
+    "graph_adjacency": 1,
+    "graph_distance": "n*(n-1)/2",
+    "cut_adjacency_or_distance": "2*d",
+    "order_hasse_incidence": "1+k+k*(k-1)/2",
+    "order_regions_incidence": "1+k+2*k*site_count"
+  },
+  "unsupported": {
+    "answers": null,
+    "costs": null,
+    "total": null,
+    "worst": null,
+    "comparison": "probe axes use zero lower bounds; unsupported_cases equals cases"
+  },
+  "forced_crossings": {
+    "simple_graph": "exact minimum over all convex vertex orders",
+    "order_hasse": "exact minimum over class permutations within each existing equal-height level's geometric slots",
+    "other": "zero universal lower bound, not a template crossing minimum"
+  },
+  "sequential_cost_axes": [
+    "collapsed_pairs",
+    "omitted_entries",
+    "unsupported_cases",
+    "total_probes",
+    "worst_probes"
+  ],
+  "joint_cost_axes": [
+    "collapsed_pairs",
+    "omitted_entries",
+    "unsupported_cases",
+    "total_probes",
+    "worst_probes",
+    "marks",
+    "proper_crossings",
+    "node_edge_hits",
+    "coincidences",
+    "forced_crossings"
+  ],
+  "joint_benefit_axes": [
+    "enclosure_pairs",
+    "reflection_matches",
+    "translation_matches",
+    "grid_alignment_pairs",
+    "convex_regions",
+    "compactness_sum",
+    "crossing_free_reach_pairs"
+  ],
+  "comparison": "minimize each cost; maximize each benefit; no scalar weights"
+}

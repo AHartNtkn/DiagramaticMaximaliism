@@ -92,5 +92,5 @@ semantics, not a claim about any logic of partial terms.
 ```
 
 Run `python synth.py input.json result-directory`, then
-`python -I checker.py input.json result-directory/certificate.json observations.json`.
+`python -I checker.py input.json result-directory/bundle.json observations.json`.
 The checker does not import the synthesizer or its renderer.

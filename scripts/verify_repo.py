@@ -236,8 +236,14 @@ def check_tools(fast: bool) -> list[str]:
         summary_line = [ln for ln in res.stderr.splitlines() if ln.startswith("Ran ")]
         print(f"[tools] refinement_diagrams unittest passed ({summary_line[0] if summary_line else 'OK'}).")
 
-    # tools/substrate_synthesizer (Q55 Round 01 promoted synthesizer)
+    # tools/substrate_synthesizer (Q55 Round 02 promoted synthesizer)
     ss_dir = ROOT / "tools" / "substrate_synthesizer"
+    r_freeze = run_cmd([py, "freeze.py", "verify", "freeze.json"], cwd=ss_dir)
+    if r_freeze.returncode != 0:
+        errors.append(f"tools/substrate_synthesizer freeze verification failed:\n{r_freeze.stdout}\n{r_freeze.stderr}")
+    else:
+        print("[tools] substrate_synthesizer freeze.json verified (38 frozen files).")
+
     if not fast:
         ss_cmd = [py, "-m", "unittest", "discover", "-s", "."]
         res = run_cmd(ss_cmd, cwd=ss_dir)
@@ -248,13 +254,13 @@ def check_tools(fast: bool) -> list[str]:
             print(f"[tools] substrate_synthesizer unittest passed ({summary_line[0] if summary_line else 'OK'}).")
     else:
         with tempfile.TemporaryDirectory() as td:
-            out_dir = Path(td) / "z4_out"
-            r1 = run_cmd([py, "synth.py", "inputs/z4.json", str(out_dir)], cwd=ss_dir)
-            r2 = run_cmd([py, "-I", "checker.py", "inputs/z4.json", str(out_dir / "certificate.json"), "observations.json"], cwd=ss_dir) if r1.returncode == 0 else r1
+            out_dir = Path(td) / "loop5_out"
+            r1 = run_cmd([py, "synth.py", "inputs/loop5.json", str(out_dir)], cwd=ss_dir)
+            r2 = run_cmd([py, "-I", "checker.py", "inputs/loop5.json", str(out_dir / "bundle.json"), "observations.json"], cwd=ss_dir) if r1.returncode == 0 else r1
             if r1.returncode != 0 or r2.returncode != 0:
                 errors.append(f"tools/substrate_synthesizer smoke failed:\n{r1.stderr}\n{r2.stderr}")
             else:
-                print("[tools] substrate_synthesizer z4 synth + isolated -I checker smoke passed.")
+                print("[tools] substrate_synthesizer loop5 synth + isolated -I checker smoke passed.")
 
     # Smoke-test documented CLI examples (expect exit 0 + valid JSON output)
     cli_smokes: list[tuple[str, list[str], str | None]] = [

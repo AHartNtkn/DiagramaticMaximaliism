@@ -14,6 +14,16 @@ are [], [2], [3], [2,3], [0,2,3], [1,2,3], [0,1,2,3].  Sierpinski columns are
 Graph vertex indices follow the listed edges: path 0-1-2-3; square 0-1-2-3-0;
 diagonal square adds 0-2; K2,3 has parts {0,1} and {2,3,4}.
 
+The c5 control uses addition modulo 5.  The loop5 control is constructed by
+enumerating all reduced Latin tables of order 5 in lexicographic row order and
+selecting the first nonassociative table.  A reduced table has first row and
+column 0,1,2,3,4, so 0 is a two-sided identity.  Each new row is a permutation
+with its prescribed first entry, and is admitted only if no column repeats a
+value.  Every reduced Latin table is reached by this finite backtracking rule.
+The selected table is checked independently below and in test_structural.py.
+Latin_flip changes only loop5's value at (1,1) from 0 to 1; it is a literal
+one-value edit, not a swap of two entries.
+
 Run ``python fixtures.py`` to write inputs/*.json and test_inputs.json beside
 this file.  Before writing, an independent evaluator checks every generated
 task on every free-variable assignment against arithmetic or fixed expected
@@ -23,7 +33,7 @@ answer counts.  No synthesizer, detector, renderer, or checker is imported.
 import argparse
 from collections import Counter, deque
 from copy import deepcopy
-from itertools import product
+from itertools import permutations, product
 import json
 from pathlib import Path
 
@@ -192,11 +202,119 @@ def _graph(n, edges):
     }
 
 
+def _quantify(quantifier, variables, body):
+    for variable in reversed(variables):
+        body = {quantifier: {"var": variable, "sort": SORT, "body": body}}
+    return body
+
+
+def _binary_tasks():
+    """Six tasks in the unchanged first-order grammar; no law constructors."""
+    a, b, c, e, x = (f"af{index:02d}" for index in range(5))
+    symbol = OPERATION_IDS[0]
+
+    def operation(left, right):
+        return _operation(symbol, left, right)
+
+    row_cancellation = {"or": [
+        {"not": {"eq": [operation(_var(a), _var(b)), operation(_var(a), _var(c))]}},
+        {"eq": [_var(b), _var(c)]},
+    ]}
+    column_cancellation = {"or": [
+        {"not": {"eq": [operation(_var(b), _var(a)), operation(_var(c), _var(a))]}},
+        {"eq": [_var(b), _var(c)]},
+    ]}
+    associativity = {"eq": [
+        operation(operation(_var(a), _var(b)), _var(c)),
+        operation(_var(a), operation(_var(b), _var(c))),
+    ]}
+    identity = _quantify("exists", [e], _quantify("forall", [x], {"and": [
+        {"eq": [operation(_var(e), _var(x)), _var(x)]},
+        {"eq": [operation(_var(x), _var(e)), _var(x)]},
+    ]}))
+    return [
+        {
+            "id": "ae00",
+            "variables": [{"id": v, "sort": SORT} for v in (a, b)],
+            "expression": operation(_var(a), _var(b)),
+        },
+        {"id": "ae01", "variables": [],
+         "expression": _quantify("forall", [a, b, c], row_cancellation)},
+        {"id": "ae02", "variables": [],
+         "expression": _quantify("forall", [a, b, c], column_cancellation)},
+        {
+            "id": "ae03",
+            "variables": [{"id": v, "sort": SORT} for v in (a, b, c)],
+            "expression": associativity,
+        },
+        {"id": "ae04", "variables": [],
+         "expression": _quantify("forall", [a, b, c], deepcopy(associativity))},
+        {"id": "ae05", "variables": [], "expression": identity},
+    ]
+
+
+def _reduced_latin_tables(n):
+    """Enumerate all reduced Latin tables once, using finite row backtracking.
+
+    A candidate row is a permutation, starts with its row index, and has no
+    value already present in any of its columns.  These are precisely the
+    finite defining conditions after fixing row 0 and column 0.  Every legal
+    completed table therefore follows exactly one path through this search.
+    """
+    rows = [tuple(range(n))]
+    choices = {
+        a: [row for row in permutations(range(n)) if row[0] == a]
+        for a in range(1, n)
+    }
+
+    def extend():
+        if len(rows) == n:
+            yield [list(row) for row in rows]
+            return
+        for row in choices[len(rows)]:
+            if all(all(previous[column] != row[column] for previous in rows)
+                   for column in range(n)):
+                rows.append(row)
+                yield from extend()
+                rows.pop()
+
+    yield from extend()
+
+
+def _nonassociative_loop5_table():
+    """Select by finite arithmetic tests, without consulting structural.py."""
+    for table in _reduced_latin_tables(5):
+        if any(table[table[a][b]][c] != table[a][table[b][c]]
+               for a, b, c in product(range(5), repeat=3)):
+            return table
+    raise AssertionError("The finite search found no nonassociative reduced Latin table of order 5.")
+
+
+def _binary_algebra(table):
+    n = len(table)
+    elements = [_element(index) for index in range(n)]
+    return {
+        "sorts": [{"id": SORT, "elements": elements}],
+        "relations": [],
+        "operations": [{
+            "id": OPERATION_IDS[0], "inputs": [SORT, SORT], "output": SORT,
+            "table": [{"args": [elements[a], elements[b]], "value": elements[table[a][b]]}
+                      for a, b in product(range(n), repeat=2)],
+        }],
+        "tasks": _binary_tasks(),
+    }
+
+
 def fixture_suite():
-    """Return the eight declared controls and the one-incidence edit."""
+    """Return the old nine controls, two order-5 controls, and one value edit."""
     circle = _incidence(4, [[], [2], [3], [2, 3], [0, 2, 3], [1, 2, 3], [0, 1, 2, 3]])
     circle_flip = deepcopy(circle)
     circle_flip["relations"][0]["tuples"].remove([_element(2), _attribute(6)])
+    loop5 = _binary_algebra(_nonassociative_loop5_table())
+    latin_flip = deepcopy(loop5)
+    edited = next(row for row in latin_flip["operations"][0]["table"]
+                  if row["args"] == [_element(1), _element(1)])
+    edited["value"] = _element(1)
     return {
         "z6": _ring(6),
         "z4": _ring(4),
@@ -207,6 +325,9 @@ def fixture_suite():
         "diagonal4": _graph(4, [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)]),
         "k23": _graph(5, list(product(range(2), range(2, 5)))),
         "circle_flip": circle_flip,
+        "c5": _binary_algebra([[(a + b) % 5 for b in range(5)] for a in range(5)]),
+        "loop5": loop5,
+        "latin_flip": latin_flip,
     }
 
 
@@ -258,6 +379,21 @@ def expected_suite():
             _expectation("ae00", "Next-step membership.", [False] * (n * n - 2 * edge_count) + [True] * (2 * edge_count)),
             _expectation("ae01", "Compare two shortest-path distances with four free variables.", [False] * (n ** 4 - comparison_true) + [True] * comparison_true),
             _expectation("ae02", "Read a shortest-path distance.", (distance for distance, count in distance_counts.items() for _ in range(count))),
+        ]
+    for name, symbol_counts, associative_true in (
+        ("c5", [5, 5, 5, 5, 5], 125),
+        ("loop5", [5, 5, 5, 5, 5], 74),
+        ("latin_flip", [4, 6, 5, 5, 5], 71),
+    ):
+        expected[name] = [
+            _expectation("ae00", "Read the binary operation.",
+                         (_element(value) for value, count in enumerate(symbol_counts) for _ in range(count))),
+            _expectation("ae01", "Universal row cancellation: a*b=a*c implies b=c.", [name != "latin_flip"]),
+            _expectation("ae02", "Universal column cancellation: b*a=c*a implies b=c.", [name != "latin_flip"]),
+            _expectation("ae03", "Compare (a*b)*c with a*(b*c) on every free triple.",
+                         [False] * (125 - associative_true) + [True] * associative_true),
+            _expectation("ae04", "Universal associativity.", [name == "c5"]),
+            _expectation("ae05", "Existence of a two-sided identity, using one existential and one universal quantifier.", [True]),
         ]
     return expected
 
@@ -368,7 +504,7 @@ def _check_raw_tables(raw):
 
 
 def self_check(fixtures=None):
-    """Check all finite task assignments and the exact one-tuple edit."""
+    """Check all task assignments, both literal edits, and the loop directly."""
     fixtures = fixture_suite() if fixtures is None else fixtures
     expected = expected_suite()
     assignment_count = 0
@@ -385,11 +521,34 @@ def self_check(fixtures=None):
     original = deepcopy(fixtures["circle"])
     original["relations"][0]["tuples"].remove([_element(2), _attribute(6)])
     assert original == fixtures["circle_flip"]
+    original = deepcopy(fixtures["loop5"])
+    edited = next(row for row in original["operations"][0]["table"]
+                  if row["args"] == [_element(1), _element(1)])
+    assert edited["value"] == _element(0)
+    edited["value"] = _element(1)
+    assert original == fixtures["latin_flip"]
+    for name in ("c5", "loop5"):
+        raw = fixtures[name]
+        elements = raw["sorts"][0]["elements"]
+        values = {tuple(row["args"]): row["value"] for row in raw["operations"][0]["table"]}
+        target = set(elements)
+        for element in elements:
+            assert {values[(element, other)] for other in elements} == target
+            assert {values[(other, element)] for other in elements} == target
+            assert values[(_element(0), element)] == element
+            assert values[(element, _element(0))] == element
+        if name == "c5":
+            assert all(values[(_element(a), _element(b))] == _element((a + b) % 5)
+                       for a, b in product(range(5), repeat=2))
+        else:
+            a, b, c = _element(1), _element(1), _element(2)
+            assert values[(values[(a, b)], c)] == _element(2)
+            assert values[(a, values[(b, c)])] == _element(4)
     return {"fixtures": len(fixtures), "tasks": sum(len(raw["tasks"]) for raw in fixtures.values()), "assignments": assignment_count}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Write the nine declared uniform-schema Q55 control inputs.")
+    parser = argparse.ArgumentParser(description="Write the twelve declared uniform-schema Q55 request-02 control inputs.")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parent, help="Destination for inputs/ and test_inputs.json.")
     parser.add_argument("--check", action="store_true", help="Check all fixture tasks without writing files.")
     arguments = parser.parse_args()
@@ -410,6 +569,12 @@ def main():
                 "sierpinski_columns": [[], [1], [0, 1]],
                 "circle_flip": "Remove exactly [aa12,ab06], the maximal point indexed 2 from the full column; all declarations and tasks remain identical.",
                 "graphs": "path4 uses 0-1-2-3; square4 closes 3-0; diagonal4 adds 0-2; k23 has parts {0,1} and {2,3,4}.",
+                "c5": "The single operation is addition modulo 5, encoded only as a finite table.",
+                "loop5_construction": "Enumerate reduced Latin tables of order 5 in lexicographic permutation-row order, beginning with row 0 = [0,1,2,3,4] and requiring row a to begin with a. Reject a row if any column repeats a value. Select the first completed table with an associativity failure. This finite search enumerates every reduced Latin table once.",
+                "loop5_table": _nonassociative_loop5_table(),
+                "loop5_associativity_witness": {"a": 1, "b": 1, "c": 2, "left": 2, "right": 4},
+                "latin_flip": "Change exactly one operation value in loop5: args [aa11,aa11] changes from aa10 to aa11. Every other declaration, argument tuple, value, and task remains identical.",
+                "translation_closure": "L_a(x)=a*x. L_a composed with L_b equals L_(a*b) for all a,b exactly when a*(b*x)=(a*b)*x for every a,b,x. This is a finite function equality test, not a general Reidemeister theorem.",
             },
             "fixtures": [{"input": f"inputs/{name}.json", "tasks": expectations[name]} for name in fixtures],
             "checked": checked,

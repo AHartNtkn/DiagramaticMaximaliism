@@ -2,9 +2,10 @@
 
 ``discover`` accepts the integer-indexed schema documented by the public
 synthesizer.  It neither reads identifiers nor infers a theory from identifiers.
-Its three authored analyses are strong operation congruences and exact binary
-products; Galois closures of binary incidences and row inclusion; and distance
-cuts of nonempty connected undirected simple graphs.
+Its authored analyses are strong operation congruences and exact binary
+products; Galois closures of binary incidences and row inclusion; distance
+cuts of nonempty connected undirected simple graphs; and exhaustive laws and
+translation compositions of total homogeneous binary operations.
 
 Algebra analysis is deliberately restricted to sorts of at most eight elements.
 Only a sort's nonempty set of closed homogeneous operations is analyzed.  A
@@ -13,6 +14,16 @@ block fibers, in addition to equality of output classes.  This is the strong,
 definedness-preserving convention, not a convention that ignores undefined
 inputs.  Other operations remain available to the caller but do not enter that
 sort's algebra analysis.
+
+The operation-law analysis is separate: it emits one record for every total
+operation S x S -> S, and no record for a partial, nonbinary, or heterogeneous
+operation.  It checks commutativity, associativity, idempotence, both Latin
+cancellation laws, and two-sided identities directly from the table.  Left
+translation L_a is x |-> a*x and right translation R_a is x |-> x*a.
+The claimed translation closure is exactly L_a composed with L_b = L_(a*b)
+for all a,b.  Evaluating this equality at x gives a*(b*x) = (a*b)*x;
+therefore this closure holds if and only if associativity holds.  This finite
+function identity is not a claim about a general Reidemeister theorem.
 
 The input is already normalized and validated by the caller: sorts are nonempty,
 all indices are in range, and operation input tuples have unique values.  Every
@@ -289,14 +300,86 @@ def _graph(relation_index, relation, sizes):
     return output
 
 
+def _operation_laws(operation_index, operation, sizes):
+    """Exhaust all laws and translation equalities for a total binary table.
+
+    The caller has already validated argument uniqueness and sort membership.
+    An n-by-n domain therefore proves totality from exactly n**2 entries.
+    The first witness, when one exists, uses lexicographic (a,b,c) order.
+    """
+    sort = operation["output"]
+    if operation["inputs"] != [sort, sort]:
+        return None
+    n = sizes[sort]
+    if len(operation["table"]) != n * n:
+        return None
+    values = {tuple(row["args"]): row["value"] for row in operation["table"]}
+    left = [[values[(a, x)] for x in range(n)] for a in range(n)]
+    right = [[values[(x, a)] for x in range(n)] for a in range(n)]
+
+    associativity_witness = None
+    for a in range(n):
+        for b in range(n):
+            for c in range(n):
+                lhs, rhs = left[left[a][b]][c], left[a][left[b][c]]
+                if lhs != rhs and associativity_witness is None:
+                    associativity_witness = {
+                        "a": a, "b": b, "c": c, "left": lhs, "right": rhs,
+                    }
+
+    compositions = []
+    closure_witness = None
+    for a in range(n):
+        for b in range(n):
+            product_value = left[a][b]
+            composed = [left[a][left[b][x]] for x in range(n)]
+            direct = list(left[product_value])
+            compositions.append({
+                "a": a, "b": b, "product": product_value,
+                "composed": composed, "direct": direct,
+            })
+            for c in range(n):
+                if composed[c] != direct[c] and closure_witness is None:
+                    closure_witness = {
+                        "a": a, "b": b, "c": c,
+                        "left": composed[c], "right": direct[c],
+                    }
+
+    return {
+        "operation": operation_index,
+        "sort": sort,
+        "total": True,
+        "commutative": all(left[a][b] == left[b][a] for a in range(n) for b in range(n)),
+        "associative": associativity_witness is None,
+        "idempotent": all(left[a][a] == a for a in range(n)),
+        "row_bijective": all(len(set(row)) == n for row in left),
+        "column_bijective": all(len(set(column)) == n for column in right),
+        "identities": [
+            e for e in range(n)
+            if all(left[e][a] == a and left[a][e] == a for a in range(n))
+        ],
+        "left_translations": left,
+        "right_translations": right,
+        "associativity_witness": associativity_witness,
+        "translation_closure": {
+            "holds": closure_witness is None,
+            "witness": closure_witness,
+            "compositions": compositions,
+        },
+    }
+
+
 def discover(structure):
     """Return every applicable analysis of the normalized finite structure.
 
-    Output keys are ``algebras``, ``incidences``, and ``graphs``.  Their records
-    follow original sort/relation order.  Incidence analysis applies to every
+    Output keys are ``algebras``, ``incidences``, ``graphs``, and
+    ``operation_laws``. Records follow original sort/relation/operation order.
+    Incidence analysis applies to every
     binary relation, including a binary relation also analyzed as a graph.
     Empty, asymmetric, reflexive, heterogeneous, and disconnected relations do
     not receive a graph record.  This ineligibility does not affect FCA routing.
+    Operation-law records are emitted only for total closed homogeneous binary
+    operations.  Exclusion from this list does not affect algebra routing.
     """
     sizes = structure["sizes"]
     operations = structure["operations"]
@@ -317,4 +400,12 @@ def discover(structure):
             graph = _graph(relation_index, relation, sizes)
             if graph is not None:
                 graphs.append(graph)
-    return {"algebras": algebras, "incidences": incidences, "graphs": graphs}
+    operation_laws = []
+    for operation_index, operation in enumerate(operations):
+        laws = _operation_laws(operation_index, operation, sizes)
+        if laws is not None:
+            operation_laws.append(laws)
+    return {
+        "algebras": algebras, "incidences": incidences, "graphs": graphs,
+        "operation_laws": operation_laws,
+    }
