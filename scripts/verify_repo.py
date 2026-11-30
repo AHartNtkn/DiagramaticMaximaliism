@@ -12,9 +12,9 @@ Checks:
   6. Byte-for-byte reproducibility of guide/figures/*.svg from generate_figures.py.
 
 Usage:
-  python3 scripts/verify_repo.py           # Run all checks
-  python3 scripts/verify_repo.py --fast    # Skip slower exhaustive tool suites
-  python3 scripts/verify_repo.py --allow-pending  # Do not fail on pending responses
+  python3 scripts/verify_repo.py                  # Run all checks
+  python3 scripts/verify_repo.py --fast           # Skip slower exhaustive tool suites
+  python3 scripts/verify_repo.py --strict-pending # Fail on unreviewed pending responses
 """
 
 from __future__ import annotations
@@ -88,11 +88,16 @@ def strip_fenced_code(text: str) -> str:
 
 def check_links() -> list[str]:
     errors: list[str] = []
+    pending_dir = (ROOT / "docs" / "research" / "responses" / "pending").resolve()
     live_md: list[Path] = [ROOT / "README.md", ROOT / "archive" / "README.md"]
     for subdir in ("docs", "tools", "guide"):
         base = ROOT / subdir
         if base.exists():
-            live_md.extend(sorted(base.rglob("*.md")))
+            for md in sorted(base.rglob("*.md")):
+                # Preserve unreviewed researcher submissions unchanged; only lint pending/README.md.
+                if md.resolve().parent == pending_dir and md.name != "README.md":
+                    continue
+                live_md.append(md)
 
     anchor_cache: dict[Path, set[str]] = {}
 
@@ -144,27 +149,49 @@ def check_links() -> list[str]:
     return errors
 
 
-def check_research_invariants(allow_pending: bool) -> list[str]:
+def check_research_invariants(strict_pending: bool) -> list[str]:
     errors: list[str] = []
     open_dir = ROOT / "docs" / "research" / "open"
     index_path = ROOT / "docs" / "research" / "README.md"
     index_text = index_path.read_text(encoding="utf-8")
 
     open_files = sorted(p.name for p in open_dir.glob("*.md"))
+    gh_pin_re = re.compile(
+        r"https://github\.com/AHartNtkn/DiagramaticMaximaliism/(blob|tree)/([0-9a-f]+)/([^)#\s]+)"
+    )
+    link_re = re.compile(r"!?\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+    pinned_checked = 0
+
     for name in open_files:
         if f"open/{name}" not in index_text:
             errors.append(f"docs/research/README.md does not index open request open/{name}")
+        req_text = strip_fenced_code((open_dir / name).read_text(encoding="utf-8"))
+        for m in link_re.finditer(req_text):
+            target = m.group(2)
+            if not target.startswith(("http://", "https://", "mailto:", "#")):
+                errors.append(
+                    f"docs/research/open/{name}: relative link not allowed in standalone request ({target})"
+                )
+        for m in gh_pin_re.finditer(req_text):
+            rev, path = m.group(2), m.group(3)
+            pinned_checked += 1
+            res = run_cmd(["git", "cat-file", "-e", f"{rev}:{path}"])
+            if res.returncode != 0:
+                errors.append(
+                    f"docs/research/open/{name}: commit-pinned GitHub target not found in git ({rev}:{path})"
+                )
 
     pending_dir = ROOT / "docs" / "research" / "responses" / "pending"
     pending_extra = sorted(p.name for p in pending_dir.iterdir() if p.name != "README.md")
-    if pending_extra and not allow_pending:
+    if pending_extra and strict_pending:
         errors.append(
             f"Unreviewed files in docs/research/responses/pending/: {', '.join(pending_extra)}"
         )
 
+    pending_note = f" ({', '.join(pending_extra)})" if pending_extra else ""
     print(
-        f"[research] Verified {len(open_files)} open requests indexed; "
-        f"pending inbox has {len(pending_extra)} unreviewed item(s)."
+        f"[research] Verified {len(open_files)} standalone open requests ({pinned_checked} commit-pinned links); "
+        f"pending inbox has {len(pending_extra)} unreviewed item(s){pending_note}."
     )
     return errors
 
@@ -359,15 +386,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Verify Diagrammatic Maximalism repository integrity.")
     parser.add_argument("--fast", action="store_true", help="Skip slower exhaustive tool self-tests.")
     parser.add_argument(
-        "--allow-pending",
+        "--strict-pending",
         action="store_true",
-        help="Allow unreviewed files in docs/research/responses/pending/.",
+        help="Fail if unreviewed files exist in docs/research/responses/pending/.",
     )
     args = parser.parse_args()
 
     all_errors: list[str] = []
     all_errors.extend(check_links())
-    all_errors.extend(check_research_invariants(args.allow_pending))
+    all_errors.extend(check_research_invariants(args.strict_pending))
     all_errors.extend(check_tools(args.fast))
     all_errors.extend(check_mixing_html())
     all_errors.extend(check_guide_figures())

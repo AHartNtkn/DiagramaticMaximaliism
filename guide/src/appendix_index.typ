@@ -73,6 +73,6 @@ This reference table summarizes every major construction, classification, comput
     ([Continuous dragging, branch memory & modes], pill-no(label: "Mixed / +1 Opt."), [Offline lift decidable (universal iff open); surface branch-cover ILP vs. torus undecidability; online lift = covering maps on finite fibres (undecidable on cones); stateless modes constructive within $+1$.], [Ch. 8]),
     ([Planar crossovers vs. pin-conflict budgets], pill-yes(label: "Mixed / Dec."), [Planar crossover recognition is undecidable, yet sharp planar pin-conflict budget = (least near-unanimity arity) $minus 1$ is completely decidable.], [Ch. 9]),
     ([Planar mass--spring synthesis & closure], pill-semi(label: "Mixed / Sep."), [Static circular-minor test exact; $2s+3$ dynamic samples verify; hidden rates cancel; approximation strictly separates from exact attainment.], [Ch. 9]),
-    ([Seven open problems], pill-open(label: "Open"), [(1) Uniform cross-theory substrate discovery & comparison, (2) comparison panels across resolutions, (3) binary-table incidence languages, (4) shared first-order readings, (5) planar local consistency, (6) finite word-pair proof kits, (7) unbounded graph assembly budgets.], [Ch. 10]),
+    ([Five foundational open problems], pill-open(label: "Open"), [(1) Law absorption & intrinsic diagrammaticity, (2) continuous equation-to-geometry synthesis, (3) uniform law-absorbing multi-substrate discovery, (4) parallel spatial quality & manipulative invariants, (5) continuous comparison panels across resolutions.], [Ch. 10]),
   ),
 )

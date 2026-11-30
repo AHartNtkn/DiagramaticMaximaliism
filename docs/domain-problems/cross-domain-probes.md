@@ -1,0 +1,92 @@
+# Cross-Domain Probes: Testing the Four Viewpoints Across Four Worlds
+
+To test the [conceptual framework](../framework.md) without getting trapped in any single domain, we apply its four viewpoints—**Structural**, **Ambient Geometric (Law Absorption)**, **Dynamic / Manipulative**, and **Perceptual / Epistemic Quality**—side by side to four compact, radically different mathematical subjects:
+
+1. **Discrete algebra:** small commutative rings ($\mathbb{Z}/6\mathbb{Z}$ vs. $\mathbb{Z}/4\mathbb{Z}$)
+2. **Discrete topology:** the 4-point finite circle
+3. **Continuous probability / information geometry:** three binary random variables on $\Delta_7$
+4. **Continuous dynamics:** a 1-DOF conservative vs. damped oscillator $H(q,p) = \tfrac{1}{2}p^2 + V(q)$
+
+Each probe is deliberately brief. Its job is to test what the current toolkit derives automatically, where law absorption does real work, and where manual invention is still forced.
+
+---
+
+## Probe 1 · Discrete Algebra: $\mathbb{Z}/6\mathbb{Z}$ vs. $\mathbb{Z}/4\mathbb{Z}$
+
+**Raw specification.** Two finite carriers of sizes 6 and 4, each with two binary operation tables $(+, \times)$. No ring terminology, no prime factorization, no clock layout is supplied.
+
+- **Structural viewpoint:**
+  - *What the toolkit derives today:* Running [`tools/structure_discovery.py`](../../tools/structure_discovery.py) (`congruence` and `symmetries` on [`z4_ring.json`](../../tools/examples/z4_ring.json) and [`z6_ring.json`](../../tools/examples/z6_ring.json)) confirms that both rings have trivial automorphism groups (0 and 1 are fixed by the operations), that `[[0, 2], [1, 3]]` is an operation-compatible congruence (ideal) of $\mathbb{Z}/4\mathbb{Z}$, whereas the non-unit/unit split `[[0, 2, 3, 4], [1, 5]]` of $\mathbb{Z}/6\mathbb{Z}$ is *not* a congruence and refines immediately to singletons; its two proper congruences (mod 2 and mod 3) intersect trivially and give an independent product factorization $\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$, while $\mathbb{Z}/4\mathbb{Z}$ has a single proper ideal $(2)$ with $2 \cdot 2 = 0$ (nilpotent) and cannot factor.
+- **Ambient geometric viewpoint (law absorption):**
+  - A **single clock circle** absorbs modular *addition* (rotational symmetry) while completely hiding multiplication, zero divisors, and the Chinese Remainder split.
+  - A **$2 \times 3$ product grid** for $\mathbb{Z}/6\mathbb{Z}$ absorbs *both* addition and multiplication componentwise: a zero divisor is immediately visible as any nonzero cell on either coordinate axis `(0, *)` or `(*, 0)`, and the CRT isomorphism becomes a geometric tautology rather than a theorem to check.
+  - For $\mathbb{Z}/4\mathbb{Z}$, no nontrivial product grid exists. Instead, a **two-fiber quotient view** over $\mathbb{Z}/2\mathbb{Z}$ (even fiber $\{0, 2\}$, odd fiber $\{1, 3\}$) absorbs the ideal structure and exposes the nilpotent collapse $2 \cdot 2 = 0$ (the entire even fiber squares to the origin).
+- **Dynamic & perceptual comparison:**
+  - Multiplication by a unit permutes cells rigidly (bijective motion); multiplication by a zero divisor collapses an entire row/column or fiber onto one line. A Cayley table preserves all entries with zero crossings, yet hides both the CRT decomposition and the geometric difference between $\mathbb{Z}/6\mathbb{Z}$'s axis zero divisors and $\mathbb{Z}/4\mathbb{Z}$'s nilpotent ideal.
+- **Toolkit gap exposed:** We can verify congruences and independent cuts on tables, but no generator yet takes raw $(+, \times)$ tables without theory tags, discovers the CRT product grid vs. local-fiber substrate, and objectively compares them against Cayley tables ([Q55](../research/open/Q55-request-02.md), [Q56](../research/open/Q56-request-01.md)).
+
+---
+
+## Probe 2 · Discrete Topology: The 4-Point Finite Circle
+
+**Raw specification.** Four points $P = \{a, b, c, d\}$ and a family $O$ of subsets closed under union and intersection (specifically, the minimal open sets $U_a = \{a\}$, $U_b = \{b\}$, $U_c = \{a, b, c\}$, $U_d = \{a, b, d\}$, generating 9 open sets), supplied purely as a binary incidence relation `in(p, U)`.
+
+- **Structural viewpoint:**
+  - *What the toolkit derives today:* Feeding the open-set incidence table to [`tools/structure_discovery.py concepts`](../../tools/structure_discovery.py) computes the formal concept lattice directly from raw incidence without knowing anything about topology. Restricting to point-generated concepts recovers the **Alexandrov specialization preorder** ($a, b \le c$ and $a, b \le d$)—a 4-element crown poset whose order complex is homeomorphic to the circle $S^1$ (with $\pi_1 \cong \mathbb{Z}$!).
+- **Ambient geometric viewpoint (law absorption):**
+  - **Venn-blob drawings** of the 9 open sets are visually congested, obscure continuity, and falsely invite metric/Hausdorff intuition (open neighborhoods look like disjoint disks even though $a$ lies in every neighborhood of $c$ and $d$).
+  - The **specialization Hasse diagram** (a 4-node crown: $a, b$ on the bottom, $c, d$ on the top, four edges) absorbs *all* open-set axioms automatically: every open set is simply a downward-closed set, every closed set is an upward-closed set, and **a map is continuous if and only if it is order-preserving**! Illegal non-open subsets and non-continuous maps become visibly transparent.
+- **Dynamic & perceptual comparison:**
+  - Adding a "beat point" (a point with a unique immediate cover/predecessor) vs. deleting a point in the crown shows homotopy visually: the 4-point crown has *no* beat points (so it is a minimal finite model of $S^1$), whereas deleting one edge immediately creates beat points that collapse the entire space to a single point (contractible!).
+  - Comparing **incidence matrix** (4×9 = 36 cells, zero crossings, hides order and continuity) vs. **specialization Hasse crown** (4 nodes, 4 edges, zero crossings, absorbs all 9 open sets and continuity) exposes a dramatic **parallel spatial vs. sequential lookup** inversion: in the Hasse crown, continuity and closure are parallel visual containment checks.
+- **Toolkit gap exposed:** While `concepts` computes the lattice, no automatic procedure yet reduces a concept lattice to its irreducible Alexandrov poset, recognizes that downward closure absorbs the entire open-set table, or formally ranks the Hasse crown above Venn blobs and incidence matrices ([Q55](../research/open/Q55-request-02.md), [Q58](../research/open/Q58-request-01.md)).
+
+---
+
+## Probe 3 · Continuous Information Geometry: Three Binary Random Variables
+
+**Raw specification.** Joint probability distributions $p \in \Delta_7 \subset \mathbb{R}^8_{\ge 0}$ ($\sum p_{xyz} = 1$) on $\{0,1\}^3$, with marginal projections, conditional independence, Shannon entropies $H(X), H(Y), H(Z), H(X,Y), \dots$, and interaction information $I(X;Y;Z) = I(X;Y) - I(X;Y\mid Z)$.
+
+- **Structural viewpoint:**
+  - Three benchmark distributions separate the core phenomena on the exact same marginal profile (each variable uniform on $\{0,1\}$, $H = 1$ bit):
+    1. **Independence:** $p_{xyz} = 1/8$ (total entropy 3 bits; all mutual informations 0).
+    2. **Redundancy (Copy):** $X = Y = Z$ ($p_{000} = p_{111} = 1/2$; total entropy 1 bit; $I(X;Y;Z) = +1$).
+    3. **Synergy (XOR):** $Z = X \oplus Y$ ($p_{000}=p_{011}=p_{101}=p_{110}=1/4$; total entropy 2 bits; every *pair* is independent yet the triple is deterministic, so $I(X;Y;Z) = -1$).
+- **Ambient geometric viewpoint (why conventional visuals fail):**
+  - Textbook **3-circle Venn / I-diagrams** attempt to use planar *area* (a nonnegative measure) to represent signed information atoms. Because XOR synergy has $I(X;Y;Z) = -1 < 0$, the central overlap region receives a **negative number inside a positive area**. The substrate's ambient law (nonnegativity of area) directly *contradicts* the mathematics—an objective substrate-mismatch obstruction!
+  - By contrast, the **probability simplex $\Delta_7$** (and its projection to the **Shannon entropy cone** $\Gamma_3^* \subset \mathbb{R}^7_{\ge 0}$ bounded by elemental polymatroid inequalities $H(A \mid B) \ge 0$ and $I(A;B \mid C) \ge 0$) absorbs nonnegativity and convexity of mixtures automatically, while the **marginal fiber** (fixing pairwise marginals at uniform) is a 1-parameter line segment inside $\Delta_7$ interpolating continuously between XOR ($Z = X \oplus Y$), Independence ($p = 1/8$), and XNOR ($Z = 1 \oplus X \oplus Y$)!
+- **Dynamic & perceptual comparison:**
+  - Dragging a point along that fixed-marginal fiber inside $\Delta_7$ makes a startling mathematical fact directly tangible: **every pairwise view stays frozen (uniform independent pairs) while the joint distribution moves continuously from pure synergy to pure independence**, proving visually why pairwise projections cannot capture global structure (mirroring the discrete parity witness in [instance-views.md](instance-views.md#when-several-links-need-the-same-witness), now in a continuum!).
+- **Toolkit gap exposed:** None of our finite-table tools operate on simplices, nonlinear entropy cones, or continuous marginal fibers; formally certifying the Venn/I-diagram area obstruction and deriving valid continuous simplex/cone views directly from the defining equations belongs to [Q56](../research/open/Q56-request-01.md) and [Q57](../research/open/Q57-request-01.md).
+
+---
+
+## Probe 4 · Continuous Dynamics: 1-DOF Conservative vs. Damped System
+
+**Raw specification.** State $(q, p) \in \mathbb{R}^2$ (or $S^1 \times \mathbb{R}$) evolving under $\dot{q} = p$, $\dot{p} = -V'(q) - \gamma p$, with energy $H(q,p) = \tfrac{1}{2}p^2 + V(q)$ (for example, a double-well polynomial $V(q) = \tfrac{1}{4}q^4 - \tfrac{1}{2}q^2$ or periodic $V(q) = 1 - \cos q$).
+
+- **Structural viewpoint:**
+  - Distinct object kinds emerge directly from the equations: instantaneous **configuration** $q$, full **phase state** $(q, p)$, **energy level** $E = H(q,p)$, **equilibria** ($p = 0, V'(q) = 0$), and **trajectories** (integral curves). When $\gamma = 0$, $dH/dt = 0$ supplies an exact first integral; when $\gamma > 0$, $dH/dt = -\gamma p^2 \le 0$ turns $H$ into a strict Lyapunov function.
+- **Ambient geometric viewpoint (law absorption):**
+  - When $\gamma = 0$, plotting the **energy landscape** $y = V(q)$ directly above the **phase portrait** $(q, p)$ (sharing the horizontal $q$-axis!) absorbs the entire qualitative dynamics into geometry:
+    - A horizontal energy line $y = E$ immediately slices out the forbidden region ($V(q) > E$ is physically unreachable—illegal states visually excluded!), turning points ($V(q) = E \iff p = 0$), and connected wells.
+    - Every phase trajectory is literally a **level curve** $p = \pm\sqrt{2(E - V(q))}$ directly beneath the corresponding energy slice—so conservation of energy is *absorbed by staying on one contour*, local minima of $V$ become centers (closed loops), and local maxima of $V$ become saddles whose **separatrices** partition the plane into qualitatively distinct oscillation vs. circulation/escape regimes!
+  - Turn on damping ($\gamma > 0$), and watch what breaks: level curves are no longer invariant trajectories; trajectories strictly cross contours inward toward the minima of $V$, and saddles lose their homoclinic/heteroclinic loops. That contrast demonstrates precisely *which* visual inference depended on conservation ($dH/dt = 0$).
+- **Dynamic & perceptual comparison:**
+  - Dragging the energy level $E$ upward across a local maximum of $V$ lets the learner *feel* the topological bifurcation (two separate closed loops merging into one through a figure-eight separatrix) as a single continuous gesture, while dragging $(q, p)$ in the phase pane simultaneously moves the point in configuration space and the energy bar on $V(q)$.
+- **Toolkit gap exposed:** Deriving synchronized multi-pane views (shared-axis alignment of $V(q)$ and $(q,p)$, equilibrium/separatrix extraction, and conservation-vs-dissipation diagnostics) directly from symbolic ODE/energy equations is currently entirely unautomated ([Q57](../research/open/Q57-request-01.md), [Q58](../research/open/Q58-request-01.md)).
+
+---
+
+## Diagnostic Summary Across All Four Worlds
+
+| Probe | What current tools derive automatically | What still requires human invention | Frontier request targeting the gap |
+| --- | --- | --- | --- |
+| **$\mathbb{Z}/6\mathbb{Z}$ vs. $\mathbb{Z}/4\mathbb{Z}$** | Congruences, automorphisms, finite-table measurements (`structure_discovery.py`, `finite_measurements.py`). | Theory-agnostic discovery of CRT product grid vs. nilpotent fiber substrate; formal law-absorption comparison vs. Cayley table. | [Q55](../research/open/Q55-request-02.md), [Q56](../research/open/Q56-request-01.md) |
+| **4-point finite circle** | Full formal concept lattice from raw open-set incidence (`structure_discovery.py concepts`). | Reduction to specialization Hasse crown; certifying that downward closure absorbs all open-set axioms; parallel visual quality ranking vs. Venn blobs. | [Q55](../research/open/Q55-request-02.md), [Q56](../research/open/Q56-request-01.md), [Q58](../research/open/Q58-request-01.md) |
+| **3-variable info theory** | Discrete parity witness checks only; zero continuous simplex/entropy tools. | Certifying the Venn/I-diagram negative-area obstruction; deriving simplex/marginal-fiber & entropy-cone views and visual inequalities from equations. | [Q56](../research/open/Q56-request-01.md), [Q57](../research/open/Q57-request-01.md), [Q58](../research/open/Q58-request-01.md) |
+| **1-DOF conservative vs. damped dynamics** | General nearest-point convex separation only; zero ODE/level-set view derivation. | Deriving shared-axis energy/phase views, separatrices, invariant-preserving drags, and conservation-breaking diagnostics from symbolic equations. | [Q57](../research/open/Q57-request-01.md), [Q58](../research/open/Q58-request-01.md) |
+
+Together, these four probes confirm why the realigned frontier centers on **law absorption (`Q56`)**, **continuous equation-to-geometry synthesis (`Q57`)**, **theory-agnostic multi-substrate discovery (`Q55`)**, **parallel spatial quality & manipulative invariants (`Q58`)**, and **continuous comparison panels across resolutions (`Q53`)**—without fixating on any single mathematical domain.
+
+[Conceptual framework](../framework.md) · [Twelve candidate test domains](TestDomains.md) · [Open research frontier](../research/README.md)

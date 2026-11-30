@@ -4,7 +4,7 @@ Q02 tracks molecular comparison through arbitrary finite dimension. The request 
 
 | Request | Status and purpose | Response or disposition |
 | --- | --- | --- |
-| [Q54-request-01](Q54-request-01.md) | Closed. Executable residual-refinement generator, isolated certificate checker, scope proofs, ablations and prospective transfer checks across finite implications, rational quadratics and finite projection/edit systems. | [Decision and replay](../addressed/Q54.md) · [Submissions](../responses/incorporated/bundle-60d1fa9/README.md) · [Successor Q55-request-01](../../../../docs/research/open/Q55-request-01.md) |
+| [Q54-request-01](Q54-request-01.md) | Closed. Executable residual-refinement generator, isolated certificate checker, scope proofs, ablations and prospective transfer checks across finite implications, rational quadratics and finite projection/edit systems. | [Decision and replay](../addressed/Q54.md) · [Submissions](../responses/incorporated/bundle-60d1fa9/README.md) · [Successor Q55-request-01](Q55-request-01.md) (superseded by [Q55-request-02](../../../../docs/research/open/Q55-request-02.md)) |
 | [Q52-request-01](Q52-request-01.md) | Closed. Uniform selection of minimum-burden displays is decidable for synchronized finite-state presentations. | [Decision and synthesis](../addressed/Q52.md) · [Submissions](../responses/incorporated/bundle-f314567/README.md) |
 | [Q02-request-01](Q02-request-01.md) | Original sufficient-condition and benchmark assignment. The same assignment later received [public reference links](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/5dbd7e2/docs/research/open/Q02.md). | [Proposed criterion and example calculations](../responses/incorporated/Q02R.md). The comparison proof required review. |
 | [Q02-request-02](Q02-request-02.md) | Follow-up requesting the missing example data, verifier and proof checks. | [Verifier](../responses/incorporated/Q02_verify.py) supplied and both examples reproduced. The outstanding proof obligations passed to request 03. |
@@ -12,6 +12,19 @@ Q02 tracks molecular comparison through arbitrary finite dimension. The request 
 | [Q02-request-04](../archive/Q02-request-04.md) | Earlier dimension-four decision request. | Answered for dimension four. [Full proof](../responses/incorporated/bundle-571246c/Q02_request04_resolved.md) · [decision](../addressed/Q02.md). |
 
 The archived files preserve the historical wording, including their original headings. The filenames identify the rounds.
+
+## Foundational realignment: parked requests and Q55 supersession
+
+During the [foundational realignment](../../../decisions/realignment-framework.md), five active requests that had narrowed into standalone open computability or classification problems were parked while preserving their constructive baselines, and `Q55-request-01` was superseded by a tighter second dispatch.
+
+| Issued request | Disposition | Records and successor |
+| --- | --- | --- |
+| [Q55-request-01](Q55-request-01.md) | Superseded before resolution. Tightened to require law absorption, illegal-state exclusion, and parallel spatial quality comparison across competing visual substrates. | [Successor Q55-request-02](../../../../docs/research/open/Q55-request-02.md) |
+| [Q28-request-01](Q28-request-01.md) | Parked during foundational realignment. Boolean and Mal’tsev classifications and unary/2-decomposable criteria remain available; arbitrary-domain planar $k$-consistency decision deferred. | [Deferral record](../deferred/Q28.md) · [Reviewed results](../addressed/Q28.md) |
+| [Q35-request-01](Q35-request-01.md) | Parked during foundational realignment. Prescribed-cardinality decision and minimal-kit extraction on finitely generated inputs remain available; unbounded finite-generation decision deferred. | [Deferral record](../deferred/Q35.md) · [Partial review](../responses/incorporated/bundle-40592e3/README.md) |
+| [Q45-request-02](Q45-request-02.md) | Parked during foundational realignment. Fixed-arity overlap computation and common-graph reduction remain available; uniform finite-basis decision across all arities deferred. | [Deferral record](../deferred/Q45.md) · [Partial review](../responses/incorporated/bundle-40592e3/README.md) |
+| [Q47-request-02](Q47-request-02.md) | Parked during foundational realignment. Rank-width grammar and parser extraction on bounded classes remain available; general unbounded clique-width recognition deferred. | [Deferral record](../deferred/Q47.md) · [Partial review](../responses/incorporated/bundle-40592e3/README.md) |
+| [Q51-request-02](Q51-request-02.md) | Parked during foundational realignment. Finite-system measurement tools, unary decision, and finite-target characterization remain available; general binary-table natural dualizability decision deferred. | [Deferral record](../deferred/Q51.md) · [Review 40592e3](../responses/incorporated/bundle-40592e3/README.md) · [Review f314567](../responses/incorporated/bundle-f314567/README.md) · [Finite-target review a79d0d9](../responses/incorporated/bundle-a79d0d9/README.md) |
 
 ## State-view and partial-response review at 40592e3
 

@@ -25,4 +25,4 @@ Start with the input you have and the operation the reader needs. The constructi
 | A proposed set of gestures | Test exact undo, repaint locality, compatible moves or continuous lifting under the chosen policy. | Keeping the current state, a branch choice and a whole path gives different information. [Interaction](domain-problems/interaction.md) |
 | A display and a reader task | Test which cues supply evidence, which conclusions survive legal redraws, and what it costs to find or justify the answer. | Optimal policy synthesis is effective for synchronous finite-state inputs under stated inspection costs. [Diagram quality](domain-problems/diagram-quality.md) |
 
-[Start a domain brief](domain-problems/brief.md) · [Mathematical guide (PDF)](../guide/Diagrammatic_Maximalism_Guide.pdf) · [Guide sources](../guide/README.md) · [Open problems](research/README.md)
+[Conceptual framework](framework.md) · [Cross-domain probes](domain-problems/cross-domain-probes.md) · [Start a domain brief](domain-problems/brief.md) · [Mathematical guide (PDF)](../guide/Diagrammatic_Maximalism_Guide.pdf) · [Guide sources](../guide/README.md) · [Open problems](research/README.md)

@@ -898,21 +898,21 @@ def fig14_decidability_landscape() -> None:
             "General online continuous drag",
             "Relative visual-cue dominance",
         ]),
-        ("SEVEN OPEN PROBLEMS", AMBER, AMBER_SOFT, [
-            "1. Uniform cross-theory",
-            "   substrate discovery &amp; compare",
-            "2. Bounded panel width",
-            "   across spatial resolutions",
-            "3. Complete incidence language",
-            "   from one binary operation table",
-            "4. Shared first-order readings",
-            "   on a common graph",
-            "5. Planar local consistency",
-            "   on arbitrary finite domains",
-            "6. Finite word-pair proof kits",
-            "   under independent cuts",
-            "7. Recognize unbounded",
-            "   graph assembly budgets",
+        ("FIVE OPEN PROBLEMS", AMBER, AMBER_SOFT, [
+            "1. Law absorption &amp; intrinsic",
+            "   diagrammaticity (Q56)",
+            "2. Continuous views &amp; proofs",
+            "   from equations (Q57)",
+            "3. Uniform cross-theory",
+            "   substrate discovery (Q55)",
+            "4. Parallel spatial quality",
+            "   &amp; dynamic invariants (Q58)",
+            "5. Bounded panel width",
+            "   across resolutions (Q53)",
+            "",
+            "On feasible inputs, five earlier",
+            "computability lines are parked",
+            "with constructive baselines.",
         ]),
     ]
     cw = 170
@@ -929,7 +929,9 @@ def fig14_decidability_landscape() -> None:
                 continue
             ly = y + 39 + i * 14.3
             is_bold = line.startswith(("1.", "2.", "3.", "4.", "5.", "6.", "7."))
-            is_italic = line.startswith(("On feasible", "terminates. Failure", "is a separate"))
+            is_italic = line.startswith(
+                ("On feasible", "terminates. Failure", "is a separate", "computability lines", "with constructive")
+            )
             fw = "700" if is_bold else "500"
             fs = "italic" if is_italic else "normal"
             fill_c = col if is_bold else (MUTED if is_italic else INK)
