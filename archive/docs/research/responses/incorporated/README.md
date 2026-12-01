@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle 4f6f37d
+
+[Q59, Q60, Q61, Q62, Q64, and Q66 closures (full executable packages, isolated checkers, blind transfers, and offline galleries) plus Q63 and Q65 partial incorporations (verified proofs and offline HTML artifacts; companion executable zips pending)](bundle-4f6f37d/README.md)
+
 ## Bundle edf88b6
 
 [Q57 closure (companion executable/proof archive `Q57-resolution.zip`) and Q55 round-02 closure (law-absorbing 10-carrier synthesizer `Q55-revision-2.zip`, report and gallery; promoted to `tools/substrate_synthesizer/`)](bundle-edf88b6/README.md)

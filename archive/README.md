@@ -26,6 +26,14 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q56 | [Law absorption, native operations and illegal-state exclusion (report and verifier)](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/a91129d/docs/research/responses/pending/Q56-resolution.md) |
 | Q57 | [Continuous equation-to-geometry synthesis report and 5-view gallery](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/8be7aa0/docs/research/responses/pending) · [Companion executable/proof archive](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/edf88b6/docs/research/responses/pending) |
 | Q58 | [Parallel spatial reading and manipulative invariant exposure (report and analyzer)](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/a91129d/docs/research/responses/pending/Q58-resolution.md) |
+| Q59 | [Compositional carrier synthesis report, proofs, vocabulary, zip and gallery](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q59) |
+| Q60 | [Nonlinear continuous certification report, proofs, zip and galleries](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q60) |
+| Q61 | [Certified live draggable multi-view interfaces report, zip and gallery](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q61) |
+| Q62 | [Automated auxiliary-construction discovery report, zip and gallery](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q62) |
+| Q63 | [Semantic vs. incidental crossings & curvature reports and gallery (partial; companion zip pending)](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q63) |
+| Q64 | [Coupled multi-object dualities report, proofs, executable zip and gallery](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q64) |
+| Q65 | [Manipulable proof-net & rewriting reports and inspector (partial; companion zip pending)](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q65) |
+| Q66 | [Linked tree–polytope strategic game synthesis report, zip and explorer](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q66) |
 
 For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
 

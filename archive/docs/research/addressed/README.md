@@ -2,6 +2,22 @@
 
 ## Results established during frontier review
 
+- [Q59 · Compositional carrier synthesis beyond fixed catalogs: 32-primitive algebra resolving partial heterogeneous categories (finite-function closure) & tetrahedral quandle overlays, 195 tests, 646 countercodes, exact Horn/conjugation solvers, blind group-action transfer (Closed)](Q59.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
+- [Q60 · Nonlinear continuous certification, symmetries & bifurcations: Hopf ideal/SOS completeness, anisotropic trapping annulus, Lotka–Volterra first integrals, Legendre–Fenchel duals, 4-cusp ellipse evolute, multi-parameter $\Delta_7$ fibers, and honest FitzHugh–Nagumo holdout (Closed)](Q60.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
+- [Q61 · Certified live draggable multi-view interfaces: 5 source languages, dynamic law-survival verdicts, exact relative jump strata $\Sigma_L$, catalogue-relative exposure, XOR–Indep–XNOR contact & halting refutations, 31,120 verified discrete transitions, blind parabola holdout (Closed)](Q61.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
+- [Q62 · Automated auxiliary-construction discovery for visual proofs: claim-only discovery across real inequalities, growing combinatorial/tiling families & incidence obstructions (34 proved, 25 refutations, 1 grammar obstruction, 480 ablations, 180 forgeries) and blind Motzkin sextic holdout (Closed)](Q62.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
+- [Q63 · Semantic vs. incidental crossings, curvature & ambient topology: refutation of individual-mark 3-way partition, exact 3-term burden decomposition, Fano $5=2+1+2$ reachability gap, Pappus/Desargues coordinates, offline gallery (Partial incorporation; companion executable zip pending)](Q63.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
+- [Q64 · Coupled multi-object dualities & Galois correspondences: exact tag-free structural inference across Galois extensions ($V_4, S_3$), cyclotomic character orthogonality & Frobenius reciprocity ($S_3, D_4$), Alexandrov topology, and blind $K_5$ edge–cut duality (Closed)](Q64.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
+- [Q65 · Manipulable proof-net correctness, cut elimination & sharing: Plump DPO confluence boundary counterexample, canonical minimum DR & Q58 1-call spatial witness proofs, sharing-graph laws, minimal rewriting fork, offline inspector (Partial incorporation; companion executable zip pending)](Q65.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
+- [Q66 · Linked tree–polytope synthesis & strategic game bifurcations: refutation of universal rational equilibria/thresholds ($\sqrt{3}$, $\sqrt{2}$), exact-rational + ordered-algebraic-field 2-player tree–envelope–Nash–CE synthesis across 4 controls (Closed)](Q66.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+
 - [Q57 · Continuous equation-to-geometry synthesis across quadratic/weighted means, 3-variable information geometry, and conservative/damped quartic dynamics, with verified executable suite and honest Hopf holdout boundary (Closed)](Q57.md) · [Bundle 8be7aa0](../responses/incorporated/bundle-8be7aa0/README.md) · [Bundle edf88b6](../responses/incorporated/bundle-edf88b6/README.md)
 
 - [Q56 · Law absorption, native operations, and illegal-state exclusion across discrete algebra, order/logic, convex mixtures, and conservative dynamics (Closed)](Q56.md) · [Submission bundle](../responses/incorporated/bundle-a91129d/README.md)
