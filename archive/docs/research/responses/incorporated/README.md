@@ -16,9 +16,13 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle f608b7f
+
+[Companion executable packages closing Q63 (`Q63-package.zip`: `110` tests, blind Petersen `transfer_01`, `33`-file freeze), Q65 (`Q65-complete.zip`: `72` tests, `23` records / `6` holdouts, `378` views, DOM widths `1280`/`480`, `43`-file freeze), and Q72 (`Q72-resolution.zip`: `run_all.py --clean-room`, `85` tests, `9` isolated certificates, `24` forged rejections, `12` byte-identical outputs, `30`-file freeze) — all three pure Python + Node stdlib with empty-directory `-I checker.py` verification](bundle-f608b7f/README.md)
+
 ## Bundle ce4ba24
 
-[Q73 (bidirectional multi-view lenses & counterfactual highlighting), Q74 (visual counterexample synthesis & refutation-by-dragging), and Q75 (condition-number & $\varepsilon$-robust finite-resolution realizability) — all three independently replayed and closed; plus Q72 partial incorporation (hybrid `D2` dragging reports, proofs & offline `demo.html` verified; companion `Q72-resolution.zip` pending) and duplicate Q67 zip ignored](bundle-ce4ba24/README.md)
+[Q73 (bidirectional multi-view lenses & counterfactual highlighting), Q74 (visual counterexample synthesis & refutation-by-dragging), and Q75 (condition-number & $\varepsilon$-robust finite-resolution realizability) — independently replayed and closed here; plus Q72 reports, proofs & offline `demo.html` (completed and closed with `Q72-resolution.zip` at `f608b7f`) and duplicate Q67 zip ignored](bundle-ce4ba24/README.md)
 
 ## Bundle a24750f
 
@@ -30,7 +34,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 ## Bundle 4f6f37d
 
-[Q59, Q60, Q61, Q62, Q64, and Q66 closures (full executable packages, isolated checkers, blind transfers, and offline galleries) plus Q63 and Q65 partial incorporations (verified proofs and offline HTML artifacts; companion executable zips pending)](bundle-4f6f37d/README.md)
+[Q59, Q60, Q61, Q62, Q64, and Q66 closures (full executable packages, isolated checkers, blind transfers, and offline galleries) plus Q63 and Q65 reports & offline HTML artifacts (completed and closed with `Q63-package.zip` and `Q65-complete.zip` at `f608b7f`)](bundle-4f6f37d/README.md)
 
 ## Bundle edf88b6
 

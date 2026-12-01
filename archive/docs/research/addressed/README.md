@@ -2,7 +2,7 @@
 
 ## Results established during frontier review
 
-- [Q72 · Hybrid continuous–discrete `D2` dragging & Dragology combinators: derivative-bound patches, atomic-latch variation bound & impossible `(+,+,-)` bit refutation, 5-site Delaunay transverse active corner (`det = -96`), overlapping-disc holdout walls, offline `demo.html` (Partial incorporation; companion `Q72-resolution.zip` pending)](Q72.md) · [Bundle ce4ba24](../responses/incorporated/bundle-ce4ba24/README.md)
+- [Q72 · Hybrid continuous–discrete `D2` dragging & Dragology combinators: derivative-bound patches, atomic-latch variation bound & impossible `(+,+,-)` bit refutation, 5-site Delaunay active corner (`det = -96`), overlapping-disc holdout (`det = ±6`), `run_all.py --clean-room` (`85` tests, `9` isolated certificates, `24` forged rejections, `12` byte-identical outputs) (Closed)](Q72.md) · [Bundle ce4ba24](../responses/incorporated/bundle-ce4ba24/README.md) · [Bundle f608b7f](../responses/incorporated/bundle-f608b7f/README.md)
 
 - [Q73 · Certified bidirectional multi-view lenses, coupled law absorption & causal cross-view highlighting: refutes universal PutPut failure via constant-complement product lenses, proves edit-pair stabilizer $G_{(s,v)}$ lift obstructions & strict/anchored counterfactual provenance (`109` tests, `60,934` Node checks, blind 64-automata holdout) (Closed)](Q73.md) · [Bundle ce4ba24](../responses/incorporated/bundle-ce4ba24/README.md)
 
@@ -26,11 +26,11 @@
 
 - [Q62 · Automated auxiliary-construction discovery for visual proofs: claim-only discovery across real inequalities, growing combinatorial/tiling families & incidence obstructions (34 proved, 25 refutations, 1 grammar obstruction, 480 ablations, 180 forgeries) and blind Motzkin sextic holdout (Closed)](Q62.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
 
-- [Q63 · Semantic vs. incidental crossings, curvature & ambient topology: refutation of individual-mark 3-way partition, exact 3-term burden decomposition, Fano $5=2+1+2$ reachability gap, Pappus/Desargues coordinates, offline gallery (Partial incorporation; companion executable zip pending)](Q63.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+- [Q63 · Semantic vs. incidental crossings, curvature & ambient topology: refutation of individual-mark 3-way partition, exact 3-term burden decomposition, Fano $5=2+1+2$ reachability gap, Pappus/Desargues coordinates, `110` tests, blind Petersen `transfer_01`, empty-directory `-I checker.py` (Closed)](Q63.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md) · [Bundle f608b7f](../responses/incorporated/bundle-f608b7f/README.md)
 
 - [Q64 · Coupled multi-object dualities & Galois correspondences: exact tag-free structural inference across Galois extensions ($V_4, S_3$), cyclotomic character orthogonality & Frobenius reciprocity ($S_3, D_4$), Alexandrov topology, and blind $K_5$ edge–cut duality (Closed)](Q64.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
 
-- [Q65 · Manipulable proof-net correctness, cut elimination & sharing: Plump DPO confluence boundary counterexample, canonical minimum DR & Q58 1-call spatial witness proofs, sharing-graph laws, minimal rewriting fork, offline inspector (Partial incorporation; companion executable zip pending)](Q65.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
+- [Q65 · Manipulable proof-net correctness, cut elimination & sharing: Plump DPO confluence boundary (`512` graphs), canonical minimum DR & Q58 1-call spatial witnesses, `72` tests, `23` records / `6` holdouts, `378` views / `90` transitions, DOM widths `1280`/`480`, empty-directory `-I checker.py` (Closed)](Q65.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md) · [Bundle f608b7f](../responses/incorporated/bundle-f608b7f/README.md)
 
 - [Q66 · Linked tree–polytope synthesis & strategic game bifurcations: refutation of universal rational equilibria/thresholds ($\sqrt{3}$, $\sqrt{2}$), exact-rational + ordered-algebraic-field 2-player tree–envelope–Nash–CE synthesis across 4 controls (Closed)](Q66.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
 
