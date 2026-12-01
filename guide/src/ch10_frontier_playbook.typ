@@ -15,7 +15,7 @@
 
 #guide-figure(
   "../figures/fig14_decidability_landscape.svg",
-  [Examples of constructive synthesis, positive search, obstructions, the thirty-four independently replayed closed pillars (`Q55`--`Q88`, integrated in `tools/dm.py`), and the three active Tier-1 open problems (`Q89`--`Q91`).],
+  [Examples of constructive synthesis, positive search, obstructions, the thirty-four independently replayed closed pillars (`Q55`--`Q88`, integrated in `tools/dm.py`), and the five active Tier-1 open problems (`Q89`--`Q93`).],
   full: true,
   label-name: "fig-landscape",
 )
@@ -66,11 +66,13 @@ The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/re
 
 === Tier 1 · Top Priorities (Core Mission — Work on These First)
 
-Three standalone problems in `docs/research/open/` now target the sharpest remaining structural walls beyond our 34 integrated foundations (`Q55`--`Q88`) across nonlinear real-algebraic/tropical geometry, true-concurrency/distributed processes, and multi-doctrine compositional receipt verification:
+Five standalone problems in `docs/research/open/` now target the sharpest remaining structural walls beyond our 34 integrated foundations (`Q55`--`Q88`) across nonlinear real-algebraic/tropical geometry, true-concurrency/distributed processes, multi-doctrine compositional receipt verification, intrinsic spatial-primitive vs. lookup-table absorption, and exact ordered real-algebraic field certificates:
 
 1. *Real semialgebraic, quantifier-eliminated & tropical diagrammatic realizability (Q89):* Extend beyond linear (`Q83`), sparse SONC (`Q70`) & quadratic/SDP (`Q86`) to exact rational Hermite $L D L^T$ / Sturm--Habicht real-root certificates, 2D CAD & Tarski quantifier-elimination diagrams (separating genuine real-root walls, complex-conjugate discriminant walls, non-closed leading-coefficient projections & acnodes), and Newton-polytope tropical curves & Viro patchworking compared against exact real topology.
 2. *Concurrent, causal & distributed process diagrammatic realizability (Q90):* Move beyond sequential execution (`Q76`) to true concurrency: Mazurkiewicz traces & prime event structures vs. $n!$ interleaving explosion, exact Dilworth lane-width duality, Charron-Bost vector clocks & Dushnik--Miller 2D realizability vs. the 3-crown $S_3^0$, Birkhoff consistent-cut lattices vs. backward-arrow cuts, and Petri-net S/T-invariants, siphons/traps & spurious state-equation markings.
 3. *Compositional multi-doctrine coupling, pipeline verification & cross-engine receipt algebra (Q91):* Check simultaneous promises across heterogeneous doctrines (`Q83`/`Q85`/`Q86`/`Q87`/`Q88`): typed doctrine spans & empty-pullback conflicts, repair--projection & repair--symmetry commutation squares ($pi compose rho$ vs. $overline(rho) compose pi$) with exact defect witnesses, joint Pareto non-decomposability vs. safe pruning, and `q91.receipt/1` `AdapterReceipt` composition preventing scope/tier inflation, raw-count dominance spoofing, and norm mismatches.
+4. *Intrinsic geometric-primitive vs. lookup-table realizability (Q92):* Close `Q83` `SCHEMA.md` §0's table-encoding caveat across affine ($cal(G)_"aff"$), Euclidean/modular reflection ($cal(G)_"refl"$), coordinate $(min, max)$ ($cal(G)_"ord"$), and projective incidence ($cal(G)_"inc"$) primitives via forced-law obstructions (Toyoda--Bruck mediality, extreme-point escape, kei involutivity, $M_3/N_5$, Fano/Pappus/Desargues).
+5. *Exact ordered real-algebraic field $bb(Q)(alpha)$ realizability & algebraic-degree obstructions (Q93):* Close `Q83`/`Q86`'s rational-witness incompleteness wall via exact pure-stdlib $bb(Q)(alpha) tilde.eq bb(Q)[t]/(p(t))$ arithmetic & Sturm sign determination, exact pivoted $L D L^T$ over $bb(Q)(alpha)$ solving `Q86` §5's $sqrt(2)$ LMI, dimension-dependent rationality $d_"min" < d_(bb(Q))$, Perles's $bb(Q)(sqrt(5))$ non-rationality, and degree-$3$ heptagon non-constructibility.
 
 #sidenote(title: "Parked computability & residual frontiers")[
   Six earlier open problems---nonlinear mixed-rank discontinuous traces & oracle-free bound extraction for continuous comparison panels (Q53), planar local consistency on arbitrary libraries (Q28), finite word-pair proof kits under independent cuts (Q35), finite first-order overlap bases on Rado-graph expansions (Q45), unbounded clique-width recognition for $F$-free graphs (Q47), and finite-type natural dualizability from a binary table (Q51)---are parked in the repository archive. Their constructive procedures on positive, bounded, semilinear, constant-rank, or finite inputs remain available whenever a concrete design calls for them.
