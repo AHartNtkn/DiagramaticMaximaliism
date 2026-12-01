@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Q88 · Multi-Modality Explorer</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #18282e;
+    background: #f1f3ef;
+    line-height: 1.5;
+    --ink: #18282e;
+    --quiet: #4a6164;
+    --line: #cdd8d3;
+    --card: #fff;
+    --teal: #145f54;
+    --mint: #e1f1e8;
+    --error: #8a2437;
+    --rose: #fae9eb;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  h1 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 700; letter-spacing: -.052em; line-height: 1; }
+  h2 { font-size: 1.34rem; font-weight: 690; letter-spacing: -.024em; line-height: 1.18; }
+  h3 { font-size: 1rem; line-height: 1.2; }
+  p { max-width: 76ch; }
+  ul { padding-inline-start: 1.35rem; }
+  button, select { font: inherit; }
+  button { color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid #0c7465; outline-offset: 3px; }
+  code, output, .metric strong {
+    font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
+    overflow-wrap: anywhere;
+  }
+  .shell { width: min(100% - 48px, 1500px); margin-inline: auto; }
+  .hero { color: #f5faf6; background: #18332f; padding: 23px 0 25px; }
+  .hero .shell { display: grid; gap: .75rem; }
+  .hero-description { color: #d1e8df; max-width: 88ch; }
+  .eyebrow {
+    font: 700 .74rem/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .hero .eyebrow { color: #a5d5bd; }
+  main { padding-block: 20px 54px; }
+  .controls, .panel, .pane {
+    background: var(--card); border: 1px solid var(--line); border-radius: .8rem;
+    box-shadow: 0 2px 4px #102b2410;
+  }
+  .controls {
+    display: grid; grid-template-columns: 1.2fr 1.1fr 1.35fr 1.25fr 1.15fr auto; gap: .8rem;
+    padding: 14px; align-items: end;
+  }
+  .control { display: grid; gap: .25rem; min-width: 0; }
+  .toggle-control { min-height: 43px; display: flex; gap: .45rem; align-items: center; }
+  .toggle-control input { accent-color: var(--teal); width: 1.05rem; height: 1.05rem; flex: 0 0 auto; }
+  .control label, .toggle-control { font-size: .84rem; font-weight: 650; color: var(--quiet); }
+  select { color: var(--ink); background: #f8faf8; border: 1px solid #aebfb7; border-radius: .38rem; min-height: 43px; padding: .35rem .6rem; min-width: 0; width: 100%; }
+  .context { display: flex; gap: .55rem; align-items: baseline; overflow-wrap: anywhere; }
+  .context code { color: var(--teal); }
+  .workbench {
+    display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 16px; margin-top: 16px; align-items: stretch;
+  }
+  .pane { min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .pane-title { display: grid; gap: .38rem; align-content: start; min-height: 82px; }
+  .pane-title p, .quiet { color: var(--quiet); font-size: .86rem; }
+  .visual-content { display: grid; gap: 12px; }
+  .svg-wrap { width: 100%; border: 1px solid #c3d6cc; background: #f5faf5; border-radius: .55rem; overflow: auto; }
+  #q88-scene { width: 100%; min-width: 540px; height: auto; display: block; touch-action: none; user-select: none; }
+  .scene-paper { fill: #f5faf5; }
+  .scene-edge { stroke: #809b92; stroke-width: 2; opacity: .82; }
+  .scene-divider { stroke: #c7d7ce; stroke-dasharray: 3 5; }
+  .svg-kicker, .svg-meta { fill: #246358; font-size: 11px; font-weight: 740; letter-spacing: 1px; }
+  .svg-meta { fill: #536760; font-family: ui-monospace, Consolas, monospace; }
+  .glyph, .action-handle { cursor: pointer; }
+  .focus-ring { stroke: transparent; fill: transparent; stroke-width: 2.6; }
+  .glyph:focus-visible, .action-handle:focus-visible { outline: none; }
+  .glyph[aria-current] .focus-ring, .action-handle[aria-current] .focus-ring { stroke: #135b50; stroke-dasharray: 3 2; }
+  .glyph[data-incident] .focus-ring { stroke: #568779; stroke-width: 1.6; stroke-dasharray: 2 3; }
+  .glyph:focus-visible .focus-ring, .action-handle:focus-visible .focus-ring { stroke-width: 4; stroke-dasharray: none; }
+  .glyph-shape { stroke: #fff; stroke-width: 1.65; }
+  .label-leader { stroke: #8daa9c; stroke-width: 1; fill: none; }
+  .glyph-label, .glyph-detail { stroke: #f5faf5; paint-order: stroke; stroke-width: 3px; }
+  .glyph-label { fill: #152a29; font-weight: 700; font-size: 14px; }
+  .glyph-detail { fill: #465d57; font-size: 10px; font-family: ui-monospace, Consolas, monospace; }
+  .action-strip { fill: #e7f2e9; cursor: crosshair; }
+  .handle-point { fill: #196558; stroke: #fff; stroke-width: 1.5; }
+  .handle-label { font-size: 10px; fill: #23463d; }
+  .witness-strip { display: grid; gap: .45rem; }
+  .witness-pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .record-button, .site-buttons button, .state-link {
+    border: 1px solid var(--line); border-radius: .42rem; background: #f8faf8;
+    font-weight: 650; padding: .43rem .62rem; text-align: left;
+  }
+  .record-button { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; }
+  .record-button small { color: var(--quiet); font-size: .72rem; }
+  .record-button[data-active="false"] { background: #f3f4f3; }
+  .record-button[aria-current] { border-color: #2f7667; background: var(--mint); color: var(--teal); }
+  .record-button[data-focus^="a:"] small { color: var(--teal); }
+  .context-line { border-top: 1px solid var(--line); padding-top: .55rem; }
+  .linear-content { overflow: auto; min-height: 16rem; max-height: clamp(27rem, 54vw, 41rem); scrollbar-gutter: stable; padding: .1rem .45rem .3rem .12rem; }
+  .semantic-tree, .tree-group ul { list-style: none; margin: 0; padding: 0; }
+  .semantic-tree { display: grid; gap: .9rem; }
+  .tree-group > h3 { color: var(--teal); margin-bottom: .38rem; }
+  .tree-group > ul { display: grid; gap: .45rem; padding-inline-start: .62rem; border-inline-start: 2px solid #d9e6dc; }
+  .semantic-record { border: 1px solid #dce4df; border-radius: .48rem; overflow: clip; }
+  .semantic-record .record-button { width: 100%; border-width: 0 0 1px; border-radius: 0; }
+  .semantic-record .record-button:focus-visible { outline-offset: -3px; }
+  .semantic-record .fields { padding: .38rem .52rem; font-size: .75rem; }
+  .panel { padding: 16px; min-width: 0; display: grid; gap: .85rem; align-content: start; }
+  .evidence { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+  .panel-wide { grid-column: 1 / -1; }
+  .panel-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+  .panel-section { display: grid; gap: .35rem; }
+  .status {
+    font-size: .82rem; font-weight: 700; padding: .2rem .5rem; border-radius: .3rem;
+    background: var(--mint); color: #155348;
+  }
+  .status[data-adequate="false"] { color: var(--error); background: var(--rose); }
+  .edit-status { font-weight: 620; color: #155348; min-height: 1.1em; font-size: .88rem; }
+  .edit-status:empty { display: none; }
+  .task-row { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
+  .task-row output { padding: .3rem .55rem; border-radius: .35rem; background: var(--mint); color: var(--teal); font-weight: 690; }
+  .metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .55rem; }
+  .metric { border: 1px solid #d6e1d9; border-radius: .45rem; background: #f3f8f4; padding: .45rem .6rem; display: grid; gap: .1rem; }
+  .metric span { color: var(--quiet); font-size: .76rem; }
+  .metric strong { font-size: 1.22rem; }
+  .fields { display: grid; grid-template-columns: minmax(90px, .42fr) minmax(0, 1fr); gap: .16rem .62rem; font-size: .84rem; }
+  .fields dt { color: var(--quiet); }
+  .fields dd { overflow-wrap: anywhere; min-width: 0; }
+  .fields ul { margin-block: 0; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; text-align: left; }
+  th { background: #f3f7f3; font-weight: 680; color: #294a41; }
+  th, td { padding: .4rem .46rem; border-block-end: 1px solid #dbe4de; vertical-align: top; }
+  td code { overflow-wrap: anywhere; }
+  details { border-block-start: 1px solid var(--line); padding: .4rem .08rem; font-size: .83rem; }
+  summary { cursor: pointer; color: var(--teal); font-weight: 650; }
+  details[open] > summary { margin-bottom: .42rem; }
+  .state-link { white-space: nowrap; font-size: .75rem; color: var(--teal); }
+  .site-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .site-buttons button { font-size: .8rem; }
+  .site-buttons button:disabled { color: #536560; background: #eff0ef; opacity: .66; }
+  .policy-node ul { margin-block: .25rem .15rem; }
+  .policy-node { padding-inline-start: .45rem; border-inline-start: 2px solid #dbe8de; }
+  @media (max-width: 1220px) {
+    .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 980px) {
+    .workbench { grid-template-columns: minmax(0, 1fr); }
+    .pane-title { min-height: auto; }
+    .linear-content { max-height: 28rem; }
+  }
+  @media (max-width: 620px) {
+    .shell { width: calc(100% - 24px); }
+    .hero { padding: 24px 0; }
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .evidence { grid-template-columns: minmax(0,1fr); }
+    .pane, .panel { padding: 11px; }
+    .fields { grid-template-columns: minmax(74px, .36fr) minmax(0,1fr); }
+  }
+</style>
+</head>
+<body>
+<div id="q88">
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">Q88 · Finite reader models</p>
+      <h1>Multi-Modality Explorer</h1>
+      <p class="hero-description" id="world-description"></p>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="controls" aria-label="Explorer controls">
+      <div class="control"><label for="world-select">World</label><select id="world-select"></select></div>
+      <div class="control"><label for="layout-select">Layout</label><select id="layout-select"></select></div>
+      <div class="control"><label for="state-select">State</label><select id="state-select"></select></div>
+      <div class="control"><label for="projection-select">Visual projection</label><select id="projection-select"></select></div>
+      <div class="control"><label for="task-select">Task</label><select id="task-select"></select></div>
+      <label class="toggle-control"><input id="repair-toggle" type="checkbox" checked> Redundant encoding</label>
+    </section>
+
+    <div class="workbench">
+      <section class="pane" id="visual-pane" data-pane="visual" aria-labelledby="visual-heading">
+        <header class="pane-title">
+          <h2 id="visual-heading">Visual editing view</h2>
+          <p>Click the drop strip or drag to select the nearest action handle. Arrow keys, Home and End move semantic focus. Enter or Space applies the focused action.</p>
+        </header>
+        <div id="visual-content" class="visual-content"></div>
+        <details><summary id="focused-record-heading">Focused record</summary><div id="focused-record"></div></details>
+        <p id="edit-status" class="edit-status" role="status"></p>
+        <div id="pointer-distances"></div>
+      </section>
+      <section class="pane" id="linear-pane" data-pane="linear" aria-labelledby="linear-heading">
+        <header class="pane-title">
+          <h2 id="linear-heading">Structured linear editing view</h2>
+          <p>Ordered entity, witness and enabled-action records. Arrow keys, Home and End follow the same focus sequence as the visual pane.</p>
+        </header>
+        <p class="quiet context context-line"><strong>Assignment</strong> <code id="view-context"></code></p>
+        <div id="linear-content" class="linear-content"></div>
+      </section>
+    </div>
+
+    <div class="evidence">
+      <section class="panel" aria-labelledby="task-heading">
+        <h2 id="task-heading">Task costs and layout tradeoffs</h2>
+        <div class="task-row"><strong>Current answer</strong><output id="task-answer" for="task-select state-select"></output></div>
+        <p class="quiet">Optimal worst-case calls for the selected task under the certified repair. Sequential cost includes navigation.</p>
+        <div id="task-costs" class="metrics"></div>
+        <div class="panel-section"><h3>Sum over tasks by layout</h3><div id="cost-table"></div></div>
+        <div id="cost-findings"></div>
+        <details><summary>Exact adaptive policies</summary><div id="policy-content"></div></details>
+      </section>
+      <section class="panel" aria-labelledby="warrant-heading">
+        <div class="panel-heading"><h2 id="warrant-heading">Projection audit</h2><span id="warrant-status" class="status" aria-live="polite"></span></div>
+        <div id="warrant-content"></div>
+        <div class="panel-section"><h3>Task collisions</h3><div id="warrant-collisions"></div></div>
+        <div class="panel-section"><h3>Declared implications</h3><div id="warrant-claims"></div></div>
+        <details><summary>All ten observation cases</summary><div id="all-audits"></div></details>
+      </section>
+      <section class="panel" aria-labelledby="access-heading">
+        <h2 id="access-heading">Sequential reader navigation</h2>
+        <p class="quiet">Parent, first-child and sibling moves cost 1. Choosing child index j costs j + 1. A local scalar read costs 1.</p>
+        <div id="site-position"></div>
+        <div id="site-buttons" class="site-buttons"></div>
+        <details><summary>Ordered sites and entity assignments</summary><div id="site-tree"></div></details>
+      </section>
+      <section class="panel" aria-labelledby="bridge-heading">
+        <h2 id="bridge-heading">Bridge and summary negative control</h2>
+        <div id="bridge-content"></div>
+        <div class="task-row"><strong>Current lossy summary</strong><span id="summary-value"></span></div>
+        <div id="summary-state"></div>
+        <div class="panel-section"><h3>Equal summaries with distinct semantic records</h3><div id="summary-collisions"></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script type="application/json" id="q88-data">__Q88_DATA__</script>
+<script>__Q88_JS__</script>
+</body>
+</html>

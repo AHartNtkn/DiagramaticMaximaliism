@@ -1,0 +1,1538 @@
+{
+  "schema": "q88-subject-1",
+  "id": "world1_boolean_lattice",
+  "title": "Boolean lattice B3",
+  "description": "An unknown subset of {a,b,c}; query every nonempty lower bound R <= S.",
+  "variables": [
+    {
+      "name": "a",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "b",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "c",
+      "domain": [
+        0,
+        1
+      ]
+    }
+  ],
+  "constraint": true,
+  "entities": [
+    {
+      "id": "ref",
+      "label": "Top reference height",
+      "kind": "point",
+      "value": 1,
+      "incidence": []
+    },
+    {
+      "id": "a",
+      "label": "Generator a",
+      "kind": "point",
+      "value": [
+        "var",
+        "a"
+      ],
+      "incidence": []
+    },
+    {
+      "id": "b",
+      "label": "Generator b",
+      "kind": "point",
+      "value": [
+        "var",
+        "b"
+      ],
+      "incidence": []
+    },
+    {
+      "id": "c",
+      "label": "Generator c",
+      "kind": "point",
+      "value": [
+        "var",
+        "c"
+      ],
+      "incidence": []
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "lower_a",
+      "label": "Lower-bound witness a",
+      "kind": "inclusion",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        [
+          "var",
+          "a"
+        ]
+      ],
+      "incidence": [
+        "a"
+      ]
+    },
+    {
+      "id": "lower_b",
+      "label": "Lower-bound witness b",
+      "kind": "inclusion",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        [
+          "var",
+          "b"
+        ]
+      ],
+      "incidence": [
+        "b"
+      ]
+    },
+    {
+      "id": "lower_c",
+      "label": "Lower-bound witness c",
+      "kind": "inclusion",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        [
+          "var",
+          "c"
+        ]
+      ],
+      "incidence": [
+        "c"
+      ]
+    },
+    {
+      "id": "lower_ab",
+      "label": "Lower-bound witness ab",
+      "kind": "inclusion",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        [
+          "var",
+          "a"
+        ],
+        [
+          "var",
+          "b"
+        ]
+      ],
+      "incidence": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "lower_ac",
+      "label": "Lower-bound witness ac",
+      "kind": "inclusion",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        [
+          "var",
+          "a"
+        ],
+        [
+          "var",
+          "c"
+        ]
+      ],
+      "incidence": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "lower_bc",
+      "label": "Lower-bound witness bc",
+      "kind": "inclusion",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        [
+          "var",
+          "b"
+        ],
+        [
+          "var",
+          "c"
+        ]
+      ],
+      "incidence": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "lower_abc",
+      "label": "Lower-bound witness abc",
+      "kind": "inclusion",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        [
+          "var",
+          "a"
+        ],
+        [
+          "var",
+          "b"
+        ],
+        [
+          "var",
+          "c"
+        ]
+      ],
+      "incidence": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "flip_a",
+      "label": "Toggle a",
+      "guard": true,
+      "updates": {
+        "a": [
+          "sub",
+          1,
+          [
+            "var",
+            "a"
+          ]
+        ]
+      },
+      "witnesses": [
+        "lower_a"
+      ]
+    },
+    {
+      "id": "flip_b",
+      "label": "Toggle b",
+      "guard": true,
+      "updates": {
+        "b": [
+          "sub",
+          1,
+          [
+            "var",
+            "b"
+          ]
+        ]
+      },
+      "witnesses": [
+        "lower_b"
+      ]
+    },
+    {
+      "id": "flip_c",
+      "label": "Toggle c",
+      "guard": true,
+      "updates": {
+        "c": [
+          "sub",
+          1,
+          [
+            "var",
+            "c"
+          ]
+        ]
+      },
+      "witnesses": [
+        "lower_c"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "contains_a",
+      "label": "{a} ⊆ S",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "contains_b",
+      "label": "{b} ⊆ S",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "contains_c",
+      "label": "{c} ⊆ S",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "contains_ab",
+      "label": "{a,b} ⊆ S",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "contains_ac",
+      "label": "{a,c} ⊆ S",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "contains_bc",
+      "label": "{b,c} ⊆ S",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "contains_abc",
+      "label": "{a,b,c} ⊆ S",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ]
+    }
+  ],
+  "laws": [
+    {
+      "id": "meet_commutes",
+      "expr": [
+        "eq",
+        [
+          "min",
+          [
+            "var",
+            "a"
+          ],
+          [
+            "var",
+            "b"
+          ]
+        ],
+        [
+          "min",
+          [
+            "var",
+            "b"
+          ],
+          [
+            "var",
+            "a"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "distributive",
+      "expr": [
+        "eq",
+        [
+          "min",
+          [
+            "var",
+            "a"
+          ],
+          [
+            "max",
+            [
+              "var",
+              "b"
+            ],
+            [
+              "var",
+              "c"
+            ]
+          ]
+        ],
+        [
+          "max",
+          [
+            "min",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          [
+            "min",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "c"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "height_grid",
+      "label": "Height grid",
+      "attrs": {
+        "ref": {
+          "x": 0,
+          "y": 1,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "a": {
+          "x": 1,
+          "y": [
+            "var",
+            "a"
+          ],
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "b": {
+          "x": 2,
+          "y": [
+            "var",
+            "b"
+          ],
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "c": {
+          "x": 3,
+          "y": [
+            "var",
+            "c"
+          ],
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "aligned_a",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a"
+          ]
+        },
+        {
+          "id": "aligned_b",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "b"
+          ]
+        },
+        {
+          "id": "aligned_c",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "c"
+          ]
+        },
+        {
+          "id": "aligned_ab",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "aligned_ac",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a",
+            "c"
+          ]
+        },
+        {
+          "id": "aligned_bc",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "aligned_abc",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape"
+        }
+      ],
+      "sequential": [
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x",
+          "site": "root"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y",
+          "site": "root"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue",
+          "site": "root"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number",
+          "site": "root"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape",
+          "site": "root"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x",
+          "site": "a"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y",
+          "site": "a"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue",
+          "site": "a"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number",
+          "site": "a"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape",
+          "site": "a"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x",
+          "site": "b"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y",
+          "site": "b"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue",
+          "site": "b"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number",
+          "site": "b"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape",
+          "site": "b"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x",
+          "site": "c"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y",
+          "site": "c"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue",
+          "site": "c"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number",
+          "site": "c"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape",
+          "site": "c"
+        }
+      ],
+      "access": {
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "children": [
+              "pad_a"
+            ]
+          },
+          {
+            "id": "pad_a",
+            "children": [
+              "a"
+            ]
+          },
+          {
+            "id": "a",
+            "children": [
+              "pad_b"
+            ]
+          },
+          {
+            "id": "pad_b",
+            "children": [
+              "b"
+            ]
+          },
+          {
+            "id": "b",
+            "children": [
+              "pad_c"
+            ]
+          },
+          {
+            "id": "pad_c",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "ref": "root",
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        }
+      },
+      "redundancy": [
+        {
+          "id": "shape_a",
+          "entity": "a",
+          "expr": [
+            "var",
+            "a"
+          ]
+        },
+        {
+          "id": "shape_b",
+          "entity": "b",
+          "expr": [
+            "var",
+            "b"
+          ]
+        },
+        {
+          "id": "shape_c",
+          "entity": "c",
+          "expr": [
+            "var",
+            "c"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "alignment_warrants_a",
+          "probe": "aligned_a",
+          "task": "contains_a",
+          "answer": true
+        },
+        {
+          "id": "alignment_warrants_b",
+          "probe": "aligned_b",
+          "task": "contains_b",
+          "answer": true
+        },
+        {
+          "id": "alignment_warrants_c",
+          "probe": "aligned_c",
+          "task": "contains_c",
+          "answer": true
+        },
+        {
+          "id": "alignment_warrants_ab",
+          "probe": "aligned_ab",
+          "task": "contains_ab",
+          "answer": true
+        },
+        {
+          "id": "alignment_warrants_ac",
+          "probe": "aligned_ac",
+          "task": "contains_ac",
+          "answer": true
+        },
+        {
+          "id": "alignment_warrants_bc",
+          "probe": "aligned_bc",
+          "task": "contains_bc",
+          "answer": true
+        },
+        {
+          "id": "alignment_warrants_abc",
+          "probe": "aligned_abc",
+          "task": "contains_abc",
+          "answer": true
+        }
+      ],
+      "epsilon": 2
+    },
+    {
+      "id": "numeric_outline",
+      "label": "Numeric outline",
+      "attrs": {
+        "ref": {
+          "x": 0,
+          "y": 1,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "a": {
+          "x": 1,
+          "y": 0,
+          "hue": "blue",
+          "number": [
+            "var",
+            "a"
+          ],
+          "shape": 0
+        },
+        "b": {
+          "x": 2,
+          "y": 0,
+          "hue": "blue",
+          "number": [
+            "var",
+            "b"
+          ],
+          "shape": 0
+        },
+        "c": {
+          "x": 3,
+          "y": 0,
+          "hue": "blue",
+          "number": [
+            "var",
+            "c"
+          ],
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "aligned_a",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a"
+          ]
+        },
+        {
+          "id": "aligned_b",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "b"
+          ]
+        },
+        {
+          "id": "aligned_c",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "c"
+          ]
+        },
+        {
+          "id": "aligned_ab",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "aligned_ac",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a",
+            "c"
+          ]
+        },
+        {
+          "id": "aligned_bc",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "aligned_abc",
+          "op": "same_y",
+          "entities": [
+            "ref",
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape"
+        }
+      ],
+      "sequential": [
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x",
+          "site": "root"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y",
+          "site": "root"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue",
+          "site": "root"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number",
+          "site": "root"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape",
+          "site": "root"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x",
+          "site": "a"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y",
+          "site": "a"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue",
+          "site": "a"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number",
+          "site": "a"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape",
+          "site": "a"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x",
+          "site": "b"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y",
+          "site": "b"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue",
+          "site": "b"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number",
+          "site": "b"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape",
+          "site": "b"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x",
+          "site": "c"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y",
+          "site": "c"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue",
+          "site": "c"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number",
+          "site": "c"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape",
+          "site": "c"
+        }
+      ],
+      "access": {
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "children": [
+              "a"
+            ]
+          },
+          {
+            "id": "a",
+            "children": [
+              "b"
+            ]
+          },
+          {
+            "id": "b",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "ref": "root",
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        }
+      },
+      "redundancy": [
+        {
+          "id": "shape_a",
+          "entity": "a",
+          "expr": [
+            "var",
+            "a"
+          ]
+        },
+        {
+          "id": "shape_b",
+          "entity": "b",
+          "expr": [
+            "var",
+            "b"
+          ]
+        },
+        {
+          "id": "shape_c",
+          "entity": "c",
+          "expr": [
+            "var",
+            "c"
+          ]
+        }
+      ],
+      "claims": [],
+      "epsilon": 2
+    }
+  ],
+  "summary": [
+    [
+      "add",
+      [
+        "var",
+        "a"
+      ],
+      [
+        "var",
+        "b"
+      ],
+      [
+        "var",
+        "c"
+      ]
+    ]
+  ]
+}

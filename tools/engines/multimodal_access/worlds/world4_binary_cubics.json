@@ -1,0 +1,1129 @@
+{
+  "schema": "q88-subject-1",
+  "id": "world4_binary_cubics",
+  "title": "Binary cubics and the factor x + 1",
+  "description": "Classify monic constant-one cubics over F₂ and determine the multiplicity of their root 1.",
+  "variables": [
+    {
+      "name": "a",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "b",
+      "domain": [
+        0,
+        1
+      ]
+    }
+  ],
+  "constraint": true,
+  "entities": [
+    {
+      "id": "polynomial",
+      "label": "Cubic f",
+      "kind": "token",
+      "value": [
+        "list",
+        1,
+        [
+          "var",
+          "a"
+        ],
+        [
+          "var",
+          "b"
+        ],
+        1
+      ],
+      "incidence": [
+        "quadratic",
+        "linear"
+      ]
+    },
+    {
+      "id": "quadratic",
+      "label": "Coefficient of x²",
+      "kind": "point",
+      "value": [
+        "var",
+        "a"
+      ],
+      "incidence": []
+    },
+    {
+      "id": "linear",
+      "label": "Coefficient of x",
+      "kind": "point",
+      "value": [
+        "var",
+        "b"
+      ],
+      "incidence": []
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "division",
+      "label": "Quotient and remainder at x + 1",
+      "kind": "euclidean_division",
+      "when": true,
+      "value": [
+        "list",
+        [
+          "list",
+          1,
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              1
+            ],
+            2
+          ],
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              [
+                "var",
+                "b"
+              ],
+              1
+            ],
+            2
+          ]
+        ],
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ]
+      ],
+      "incidence": [
+        "polynomial",
+        "quadratic",
+        "linear"
+      ]
+    },
+    {
+      "id": "factorization",
+      "label": "Irreducible factors of a reducible cubic",
+      "kind": "factor_list",
+      "when": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ],
+        0
+      ],
+      "value": [
+        "if",
+        [
+          "eq",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              [
+                "var",
+                "b"
+              ]
+            ],
+            2
+          ],
+          0
+        ],
+        [
+          "if",
+          [
+            "eq",
+            [
+              "var",
+              "a"
+            ],
+            0
+          ],
+          [
+            "list",
+            [
+              "list",
+              1,
+              1
+            ],
+            [
+              "list",
+              1,
+              1,
+              1
+            ]
+          ],
+          [
+            "list",
+            [
+              "list",
+              1,
+              1
+            ],
+            [
+              "list",
+              1,
+              1
+            ],
+            [
+              "list",
+              1,
+              1
+            ]
+          ]
+        ],
+        [
+          "list"
+        ]
+      ],
+      "incidence": [
+        "polynomial"
+      ]
+    },
+    {
+      "id": "root_order",
+      "label": "Multiplicity at 1",
+      "kind": "multiplicity",
+      "when": true,
+      "value": [
+        "if",
+        [
+          "eq",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              [
+                "var",
+                "b"
+              ]
+            ],
+            2
+          ],
+          0
+        ],
+        [
+          "if",
+          [
+            "eq",
+            [
+              "var",
+              "a"
+            ],
+            0
+          ],
+          1,
+          3
+        ],
+        0
+      ],
+      "incidence": [
+        "polynomial"
+      ]
+    },
+    {
+      "id": "reverse",
+      "label": "Reciprocal coefficient vector",
+      "kind": "reciprocity",
+      "when": true,
+      "value": [
+        "list",
+        1,
+        [
+          "var",
+          "b"
+        ],
+        [
+          "var",
+          "a"
+        ],
+        1
+      ],
+      "incidence": [
+        "polynomial",
+        "quadratic",
+        "linear"
+      ]
+    },
+    {
+      "id": "translation",
+      "label": "Coefficient vector after x ↦ x + 1",
+      "kind": "substitution",
+      "when": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ],
+        1
+      ],
+      "value": [
+        "list",
+        1,
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            1
+          ],
+          2
+        ],
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "b"
+            ],
+            1
+          ],
+          2
+        ],
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ]
+      ],
+      "incidence": [
+        "polynomial",
+        "quadratic",
+        "linear"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "add_square",
+      "label": "Add x²",
+      "guard": true,
+      "updates": {
+        "a": [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            1
+          ],
+          2
+        ]
+      },
+      "witnesses": [
+        "division"
+      ]
+    },
+    {
+      "id": "add_linear",
+      "label": "Add x",
+      "guard": true,
+      "updates": {
+        "b": [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "b"
+            ],
+            1
+          ],
+          2
+        ]
+      },
+      "witnesses": [
+        "division"
+      ]
+    },
+    {
+      "id": "reciprocate",
+      "label": "Take reciprocal",
+      "guard": true,
+      "updates": {
+        "a": [
+          "var",
+          "b"
+        ],
+        "b": [
+          "var",
+          "a"
+        ]
+      },
+      "witnesses": [
+        "reverse"
+      ]
+    },
+    {
+      "id": "translate",
+      "label": "Substitute x + 1",
+      "guard": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ],
+        1
+      ],
+      "updates": {
+        "a": [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            1
+          ],
+          2
+        ],
+        "b": [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "b"
+            ],
+            1
+          ],
+          2
+        ]
+      },
+      "witnesses": [
+        "translation"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "reducible",
+      "label": "Does f admit a proper factor?",
+      "expr": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ],
+        0
+      ]
+    },
+    {
+      "id": "multiplicity",
+      "label": "What is the multiplicity of 1?",
+      "expr": [
+        "if",
+        [
+          "eq",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              [
+                "var",
+                "b"
+              ]
+            ],
+            2
+          ],
+          0
+        ],
+        [
+          "if",
+          [
+            "eq",
+            [
+              "var",
+              "a"
+            ],
+            0
+          ],
+          1,
+          3
+        ],
+        0
+      ]
+    }
+  ],
+  "laws": [
+    {
+      "id": "division_reconstructs",
+      "expr": [
+        "eq",
+        [
+          "list",
+          1,
+          [
+            "var",
+            "a"
+          ],
+          [
+            "var",
+            "b"
+          ],
+          1
+        ],
+        [
+          "list",
+          1,
+          [
+            "mod",
+            [
+              "add",
+              [
+                "mod",
+                [
+                  "add",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  1
+                ],
+                2
+              ],
+              1
+            ],
+            2
+          ],
+          [
+            "mod",
+            [
+              "add",
+              [
+                "mod",
+                [
+                  "add",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  [
+                    "var",
+                    "b"
+                  ],
+                  1
+                ],
+                2
+              ],
+              [
+                "mod",
+                [
+                  "add",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  1
+                ],
+                2
+              ]
+            ],
+            2
+          ],
+          [
+            "mod",
+            [
+              "add",
+              [
+                "mod",
+                [
+                  "add",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  [
+                    "var",
+                    "b"
+                  ],
+                  1
+                ],
+                2
+              ],
+              [
+                "mod",
+                [
+                  "add",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  [
+                    "var",
+                    "b"
+                  ]
+                ],
+                2
+              ]
+            ],
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "root_test",
+      "expr": [
+        "eq",
+        [
+          "eq",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              [
+                "var",
+                "b"
+              ]
+            ],
+            2
+          ],
+          0
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          [
+            "var",
+            "b"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "positive_order_iff_factor",
+      "expr": [
+        "eq",
+        [
+          "lt",
+          0,
+          [
+            "if",
+            [
+              "eq",
+              [
+                "mod",
+                [
+                  "add",
+                  [
+                    "var",
+                    "a"
+                  ],
+                  [
+                    "var",
+                    "b"
+                  ]
+                ],
+                2
+              ],
+              0
+            ],
+            [
+              "if",
+              [
+                "eq",
+                [
+                  "var",
+                  "a"
+                ],
+                0
+              ],
+              1,
+              3
+            ],
+            0
+          ]
+        ],
+        [
+          "eq",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              [
+                "var",
+                "b"
+              ]
+            ],
+            2
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "id": "reciprocal_preserves_root",
+      "expr": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "b"
+            ],
+            [
+              "var",
+              "a"
+            ]
+          ],
+          2
+        ],
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "id": "translation_is_legal_iff_nonroot",
+      "expr": [
+        "eq",
+        [
+          "eq",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "var",
+                "a"
+              ],
+              [
+                "var",
+                "b"
+              ]
+            ],
+            2
+          ],
+          1
+        ],
+        [
+          "not",
+          [
+            "eq",
+            [
+              "mod",
+              [
+                "add",
+                [
+                  "var",
+                  "a"
+                ],
+                [
+                  "var",
+                  "b"
+                ]
+              ],
+              2
+            ],
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "coefficient_pair",
+      "label": "Paired coefficient hues",
+      "attrs": {
+        "polynomial": {
+          "x": 2,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "quadratic": {
+          "x": 0,
+          "y": 2,
+          "hue": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "a"
+              ],
+              0
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "linear": {
+          "x": 4,
+          "y": 2,
+          "hue": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "b"
+              ],
+              0
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "same_coefficient_hue",
+          "op": "same_hue",
+          "entities": [
+            "quadratic",
+            "linear"
+          ]
+        },
+        {
+          "id": "quadratic_hue",
+          "op": "attr",
+          "entity": "quadratic",
+          "attr": "hue"
+        },
+        {
+          "id": "quadratic_shape",
+          "op": "attr",
+          "entity": "quadratic",
+          "attr": "shape"
+        },
+        {
+          "id": "linear_shape",
+          "op": "attr",
+          "entity": "linear",
+          "attr": "shape"
+        }
+      ],
+      "sequential": [
+        {
+          "id": "quadratic_hue",
+          "op": "attr",
+          "entity": "quadratic",
+          "attr": "hue",
+          "site": "quadratic"
+        },
+        {
+          "id": "linear_hue",
+          "op": "attr",
+          "entity": "linear",
+          "attr": "hue",
+          "site": "linear"
+        }
+      ],
+      "access": {
+        "root": "polynomial",
+        "nodes": [
+          {
+            "id": "polynomial",
+            "children": [
+              "field"
+            ]
+          },
+          {
+            "id": "field",
+            "children": [
+              "coefficients"
+            ]
+          },
+          {
+            "id": "coefficients",
+            "children": [
+              "quadratic"
+            ]
+          },
+          {
+            "id": "quadratic",
+            "children": [
+              "linear"
+            ]
+          },
+          {
+            "id": "linear",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "polynomial": "polynomial",
+          "quadratic": "quadratic",
+          "linear": "linear"
+        }
+      },
+      "epsilon": 1,
+      "redundancy": [
+        {
+          "id": "quadratic_shape",
+          "entity": "quadratic",
+          "expr": [
+            "var",
+            "a"
+          ]
+        },
+        {
+          "id": "linear_shape",
+          "entity": "linear",
+          "expr": [
+            "var",
+            "b"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "equal_hues_give_a_factor",
+          "probe": "same_coefficient_hue",
+          "task": "reducible",
+          "answer": true
+        }
+      ]
+    },
+    {
+      "id": "coefficient_register",
+      "label": "Coefficient register",
+      "attrs": {
+        "polynomial": {
+          "x": 0,
+          "y": 2,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "quadratic": {
+          "x": 0,
+          "y": 0,
+          "hue": "blue",
+          "number": [
+            "var",
+            "a"
+          ],
+          "shape": 0
+        },
+        "linear": {
+          "x": 0,
+          "y": 1,
+          "hue": "blue",
+          "number": [
+            "var",
+            "b"
+          ],
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "quadratic_number",
+          "op": "attr",
+          "entity": "quadratic",
+          "attr": "number"
+        },
+        {
+          "id": "linear_number",
+          "op": "attr",
+          "entity": "linear",
+          "attr": "number"
+        }
+      ],
+      "sequential": [
+        {
+          "id": "quadratic_number",
+          "op": "attr",
+          "entity": "quadratic",
+          "attr": "number",
+          "site": "quadratic"
+        },
+        {
+          "id": "linear_number",
+          "op": "attr",
+          "entity": "linear",
+          "attr": "number",
+          "site": "linear"
+        }
+      ],
+      "access": {
+        "root": "quadratic",
+        "nodes": [
+          {
+            "id": "quadratic",
+            "children": [
+              "linear"
+            ]
+          },
+          {
+            "id": "linear",
+            "children": [
+              "polynomial"
+            ]
+          },
+          {
+            "id": "polynomial",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "quadratic": "quadratic",
+          "linear": "linear",
+          "polynomial": "polynomial"
+        }
+      },
+      "epsilon": 1,
+      "redundancy": [],
+      "claims": []
+    }
+  ],
+  "summary": [
+    [
+      "if",
+      [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          2
+        ],
+        0
+      ],
+      "Reducible cubic",
+      "Irreducible cubic"
+    ]
+  ]
+}

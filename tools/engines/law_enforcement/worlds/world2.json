@@ -1,0 +1,277 @@
+{
+  "schema": "q87.enforcement/1",
+  "id": "world2-convex-and-nonconvex-geometry",
+  "rewrites": [],
+  "regions": [
+    {
+      "id": "same-convex-triangle",
+      "pieces": [
+        {
+          "bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "inequalities": [
+            {
+              "a": [
+                1,
+                1
+              ],
+              "b": 2,
+              "law": "diagonal-cap"
+            }
+          ]
+        }
+      ],
+      "queries": [
+        {
+          "id": "interior",
+          "x": [
+            "1/2",
+            "1/2"
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "hypotenuse",
+          "x": [
+            2,
+            2
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "vertex",
+          "x": [
+            3,
+            -1
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "fixed-vertex",
+          "x": [
+            2,
+            0
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "l1-flat-face",
+          "x": [
+            2,
+            2
+          ],
+          "metric": "l1"
+        },
+        {
+          "id": "linf-flat-face",
+          "x": [
+            1,
+            -2
+          ],
+          "metric": "linf"
+        },
+        {
+          "id": "l1-legal",
+          "x": [
+            1,
+            1
+          ],
+          "metric": "l1"
+        },
+        {
+          "id": "linf-legal",
+          "x": [
+            0,
+            0
+          ],
+          "metric": "linf"
+        }
+      ]
+    },
+    {
+      "id": "two-box-medial-axis",
+      "pieces": [
+        {
+          "bounds": [
+            [
+              -3,
+              -1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "inequalities": []
+        },
+        {
+          "bounds": [
+            [
+              1,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "inequalities": []
+        }
+      ],
+      "queries": [
+        {
+          "id": "tie",
+          "x": [
+            0,
+            0
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "left",
+          "x": [
+            "-1/100",
+            0
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "right",
+          "x": [
+            "1/100",
+            0
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "upper-tie",
+          "x": [
+            0,
+            2
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "left-legal",
+          "x": [
+            -2,
+            0
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "linf-tie",
+          "x": [
+            0,
+            0
+          ],
+          "metric": "linf"
+        },
+        {
+          "id": "l1-tie",
+          "x": [
+            0,
+            0
+          ],
+          "metric": "l1"
+        }
+      ]
+    },
+    {
+      "id": "overlap-is-not-a-tie",
+      "pieces": [
+        {
+          "bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "inequalities": []
+        },
+        {
+          "bounds": [
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "inequalities": []
+        }
+      ],
+      "queries": [
+        {
+          "id": "same-projection",
+          "x": [
+            "3/2",
+            3
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "same-l1-projection",
+          "x": [
+            "3/2",
+            3
+          ],
+          "metric": "l1"
+        }
+      ]
+    },
+    {
+      "id": "lower-dimensional-segment",
+      "pieces": [
+        {
+          "bounds": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "inequalities": []
+        }
+      ],
+      "queries": [
+        {
+          "id": "perpendicular",
+          "x": [
+            1,
+            3
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "linf-segment",
+          "x": [
+            1,
+            3
+          ],
+          "metric": "linf"
+        }
+      ]
+    }
+  ],
+  "discrete": [],
+  "ledgers": [],
+  "pareto": []
+}

@@ -1,0 +1,550 @@
+{
+  "schema": "q87.enforcement/1",
+  "id": "world3-native-rewrite-repair-pareto",
+  "rewrites": [
+    {
+      "id": "capped-addition",
+      "alphabet": [
+        "a"
+      ],
+      "mode": "synthesize",
+      "basis": [
+        {
+          "lhs": "aaa",
+          "rhs": "aa"
+        }
+      ],
+      "monoid": {
+        "table": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "identity": 0,
+        "generators": {
+          "a": 1
+        }
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "capped-counter-repair",
+      "pieces": [
+        {
+          "bounds": [
+            [
+              0,
+              0
+            ]
+          ],
+          "inequalities": []
+        },
+        {
+          "bounds": [
+            [
+              1,
+              1
+            ]
+          ],
+          "inequalities": []
+        },
+        {
+          "bounds": [
+            [
+              2,
+              2
+            ]
+          ],
+          "inequalities": []
+        }
+      ],
+      "queries": [
+        {
+          "id": "counter-0",
+          "x": [
+            0
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "counter-1",
+          "x": [
+            1
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "counter-2",
+          "x": [
+            2
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "counter-3",
+          "x": [
+            3
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "counter-4",
+          "x": [
+            4
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "half-tie",
+          "x": [
+            "3/2"
+          ],
+          "metric": "l2sq"
+        }
+      ]
+    }
+  ],
+  "discrete": [
+    {
+      "id": "counter-edit-repair",
+      "states": [
+        {
+          "id": "0",
+          "coordinates": [
+            0
+          ]
+        },
+        {
+          "id": "1",
+          "coordinates": [
+            1
+          ]
+        },
+        {
+          "id": "2",
+          "coordinates": [
+            2
+          ]
+        },
+        {
+          "id": "3",
+          "coordinates": [
+            3
+          ]
+        },
+        {
+          "id": "4",
+          "coordinates": [
+            4
+          ]
+        }
+      ],
+      "edges": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "legal": [
+        "0",
+        "1",
+        "2"
+      ],
+      "queries": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "metric": "graph"
+    }
+  ],
+  "ledgers": [
+    {
+      "id": "interface-A",
+      "states": [
+        {
+          "id": "0",
+          "values": [
+            0
+          ]
+        },
+        {
+          "id": "1",
+          "values": [
+            1
+          ]
+        },
+        {
+          "id": "2",
+          "values": [
+            2
+          ]
+        },
+        {
+          "id": "3",
+          "values": [
+            3
+          ]
+        },
+        {
+          "id": "4",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "laws": [
+        {
+          "id": "saturation",
+          "a": [
+            1
+          ],
+          "b": 2
+        }
+      ],
+      "native": [
+        "0",
+        "1",
+        "2"
+      ],
+      "local": [
+        {
+          "from": "0",
+          "to": "0"
+        },
+        {
+          "from": "1",
+          "to": "1"
+        },
+        {
+          "from": "2",
+          "to": "2"
+        }
+      ],
+      "external": [
+        {
+          "from": "0",
+          "to": "0"
+        },
+        {
+          "from": "1",
+          "to": "1"
+        },
+        {
+          "from": "2",
+          "to": "2"
+        }
+      ]
+    },
+    {
+      "id": "interface-L",
+      "states": [
+        {
+          "id": "0",
+          "values": [
+            0
+          ]
+        },
+        {
+          "id": "1",
+          "values": [
+            1
+          ]
+        },
+        {
+          "id": "2",
+          "values": [
+            2
+          ]
+        },
+        {
+          "id": "3",
+          "values": [
+            3
+          ]
+        },
+        {
+          "id": "4",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "laws": [
+        {
+          "id": "saturation",
+          "a": [
+            1
+          ],
+          "b": 2
+        }
+      ],
+      "native": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "local": [
+        {
+          "from": "0",
+          "to": "0"
+        },
+        {
+          "from": "1",
+          "to": "1"
+        },
+        {
+          "from": "2",
+          "to": "2"
+        },
+        {
+          "from": "3",
+          "to": "2"
+        },
+        {
+          "from": "4",
+          "to": "2"
+        }
+      ],
+      "external": [
+        {
+          "from": "0",
+          "to": "0"
+        },
+        {
+          "from": "1",
+          "to": "1"
+        },
+        {
+          "from": "2",
+          "to": "2"
+        },
+        {
+          "from": "3",
+          "to": "2"
+        },
+        {
+          "from": "4",
+          "to": "2"
+        }
+      ],
+      "local_rewrite": {
+        "rewrite_id": "capped-addition",
+        "words": {
+          "0": "",
+          "1": "a",
+          "2": "aa",
+          "3": "aaa",
+          "4": "aaaa"
+        }
+      }
+    },
+    {
+      "id": "interface-E",
+      "states": [
+        {
+          "id": "0",
+          "values": [
+            0
+          ]
+        },
+        {
+          "id": "1",
+          "values": [
+            1
+          ]
+        },
+        {
+          "id": "2",
+          "values": [
+            2
+          ]
+        },
+        {
+          "id": "3",
+          "values": [
+            3
+          ]
+        },
+        {
+          "id": "4",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "laws": [
+        {
+          "id": "saturation",
+          "a": [
+            1
+          ],
+          "b": 2
+        }
+      ],
+      "native": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "local": [
+        {
+          "from": "0",
+          "to": "0"
+        },
+        {
+          "from": "1",
+          "to": "1"
+        },
+        {
+          "from": "2",
+          "to": "2"
+        },
+        {
+          "from": "3",
+          "to": "3"
+        },
+        {
+          "from": "4",
+          "to": "4"
+        }
+      ],
+      "external": [
+        {
+          "from": "0",
+          "to": "0"
+        },
+        {
+          "from": "1",
+          "to": "1"
+        },
+        {
+          "from": "2",
+          "to": "2"
+        },
+        {
+          "from": "3",
+          "to": "2"
+        },
+        {
+          "from": "4",
+          "to": "2"
+        }
+      ]
+    }
+  ],
+  "pareto": [
+    {
+      "id": "three-enforcement-interfaces",
+      "designs": [
+        {
+          "id": "A",
+          "coverage": [
+            "saturation"
+          ],
+          "cost": [
+            2,
+            0,
+            0,
+            "1/2"
+          ],
+          "ledger_id": "interface-A",
+          "anchors": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "L",
+          "coverage": [
+            "saturation"
+          ],
+          "cost": [
+            1,
+            1,
+            0,
+            "1/4"
+          ],
+          "ledger_id": "interface-L",
+          "anchors": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "rewrite_id": "capped-addition"
+        },
+        {
+          "id": "E",
+          "coverage": [
+            "saturation"
+          ],
+          "cost": [
+            1,
+            0,
+            1,
+            "1/4"
+          ],
+          "ledger_id": "interface-E",
+          "anchors": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

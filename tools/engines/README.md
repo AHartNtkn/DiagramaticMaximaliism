@@ -1,6 +1,6 @@
 # Integrated Diagrammatic Engines (`tools/engines/`)
 
-Every verified executable engine from the closed foundational studies (`Q56`–`Q85`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
+Every verified executable engine from the closed foundational studies (`Q56`–`Q88`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
 
 Full mathematical proofs, freeze manifests, and verbatim researcher bundles remain preserved byte-for-byte in [`archive/docs/research/responses/incorporated/`](../../archive/docs/research/responses/incorporated/README.md).
 
@@ -33,6 +33,9 @@ Full mathematical proofs, freeze manifests, and verbatim researcher bundles rema
 | `universal_realizability/` | `Q83` | Doctrine-parametric `q83.substrate/1` IR: Galois absorption, typed descent, primal–dual certificates & Pareto fronts | [Q83](../../archive/docs/research/addressed/Q83.md) |
 | `curved_symplectic/` | `Q84` | Cyclotomic $\mathbb{Q}(\zeta_N)$ curved meshes, discrete Gauss–Bonnet, parallel-transport holonomy & 2D/4D symplectic flows | [Q84](../../archive/docs/research/addressed/Q84.md) |
 | `symmetry_representations/` | `Q85` | Cartan/Weyl chambers, Freudenthal weights, tensor decompositions & Chevalley–Shephard–Todd syzygy quotients | [Q85](../../archive/docs/research/addressed/Q85.md) |
+| `conic_rigidity/` | `Q86` | Exact rational Schoenberg EDMs, Liu–Pataki facial reduction for weakly infeasible spectrahedra & Connelly PSD bar-joint stresses | [Q86](../../archive/docs/research/addressed/Q86.md) |
+| `law_enforcement/` | `Q87` | Universal $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ law-enforcement compiler: confluent rewrite synthesis, exact KKT/LP active repair & 3-way Pareto fronts | [Q87](../../archive/docs/research/addressed/Q87.md) |
+| `multimodal_access/` | `Q88` | Multi-modality realizability ($\mathcal{P}_{\mathrm{vis}}/\mathcal{P}_{\mathrm{seq}}/\mathcal{P}_{\mathrm{coarse}}$), cost inversion, channel-collapse repair & visual–linear bridge | [Q88](../../archive/docs/research/addressed/Q88.md) |
 
 ## Optional-SymPy Symbolic & Continuous Engines
 

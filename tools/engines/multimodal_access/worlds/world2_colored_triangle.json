@@ -1,0 +1,1791 @@
+{
+  "schema": "q88-subject-1",
+  "id": "world2_colored_triangle",
+  "title": "Colored subgraphs of a triangle",
+  "description": "Three independent edge-membership bits; hue and fine-position losses have exact counterexamples.",
+  "variables": [
+    {
+      "name": "a",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "b",
+      "domain": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "c",
+      "domain": [
+        0,
+        1
+      ]
+    }
+  ],
+  "constraint": true,
+  "entities": [
+    {
+      "id": "ref",
+      "label": "Reference marker",
+      "kind": "point",
+      "value": 0,
+      "incidence": []
+    },
+    {
+      "id": "p",
+      "label": "p",
+      "kind": "point",
+      "value": "p",
+      "incidence": []
+    },
+    {
+      "id": "q",
+      "label": "q",
+      "kind": "point",
+      "value": "q",
+      "incidence": []
+    },
+    {
+      "id": "r",
+      "label": "r",
+      "kind": "point",
+      "value": "r",
+      "incidence": []
+    },
+    {
+      "id": "a",
+      "label": "Edge p–q",
+      "kind": "edge",
+      "value": [
+        "var",
+        "a"
+      ],
+      "incidence": [
+        "p",
+        "q"
+      ]
+    },
+    {
+      "id": "b",
+      "label": "Edge q–r",
+      "kind": "edge",
+      "value": [
+        "var",
+        "b"
+      ],
+      "incidence": [
+        "q",
+        "r"
+      ]
+    },
+    {
+      "id": "c",
+      "label": "Edge p–r",
+      "kind": "edge",
+      "value": [
+        "var",
+        "c"
+      ],
+      "incidence": [
+        "p",
+        "r"
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "edge_a",
+      "label": "Edge witness a",
+      "kind": "edge",
+      "when": [
+        "eq",
+        [
+          "var",
+          "a"
+        ],
+        1
+      ],
+      "value": [
+        "list",
+        "p",
+        "q"
+      ],
+      "incidence": [
+        "a",
+        "p",
+        "q"
+      ]
+    },
+    {
+      "id": "edge_b",
+      "label": "Edge witness b",
+      "kind": "edge",
+      "when": [
+        "eq",
+        [
+          "var",
+          "b"
+        ],
+        1
+      ],
+      "value": [
+        "list",
+        "q",
+        "r"
+      ],
+      "incidence": [
+        "b",
+        "q",
+        "r"
+      ]
+    },
+    {
+      "id": "edge_c",
+      "label": "Edge witness c",
+      "kind": "edge",
+      "when": [
+        "eq",
+        [
+          "var",
+          "c"
+        ],
+        1
+      ],
+      "value": [
+        "list",
+        "p",
+        "r"
+      ],
+      "incidence": [
+        "c",
+        "p",
+        "r"
+      ]
+    },
+    {
+      "id": "path_pqr",
+      "label": "Two-step path p–q–r",
+      "kind": "path",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        "p",
+        "q",
+        "r"
+      ],
+      "incidence": [
+        "p",
+        "a",
+        "q",
+        "b",
+        "r"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "toggle_a",
+      "label": "Toggle edge a",
+      "guard": true,
+      "updates": {
+        "a": [
+          "sub",
+          1,
+          [
+            "var",
+            "a"
+          ]
+        ]
+      },
+      "witnesses": [
+        "edge_a"
+      ]
+    },
+    {
+      "id": "toggle_b",
+      "label": "Toggle edge b",
+      "guard": true,
+      "updates": {
+        "b": [
+          "sub",
+          1,
+          [
+            "var",
+            "b"
+          ]
+        ]
+      },
+      "witnesses": [
+        "edge_b"
+      ]
+    },
+    {
+      "id": "toggle_c",
+      "label": "Toggle edge c",
+      "guard": true,
+      "updates": {
+        "c": [
+          "sub",
+          1,
+          [
+            "var",
+            "c"
+          ]
+        ]
+      },
+      "witnesses": [
+        "edge_c"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "on_a",
+      "label": "Edge a present",
+      "expr": [
+        "eq",
+        [
+          "var",
+          "a"
+        ],
+        1
+      ]
+    },
+    {
+      "id": "on_b",
+      "label": "Edge b present",
+      "expr": [
+        "eq",
+        [
+          "var",
+          "b"
+        ],
+        1
+      ]
+    },
+    {
+      "id": "on_c",
+      "label": "Edge c present",
+      "expr": [
+        "eq",
+        [
+          "var",
+          "c"
+        ],
+        1
+      ]
+    },
+    {
+      "id": "connected_pr",
+      "label": "p reaches r",
+      "expr": [
+        "or",
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ],
+        [
+          "and",
+          [
+            "eq",
+            [
+              "var",
+              "a"
+            ],
+            1
+          ],
+          [
+            "eq",
+            [
+              "var",
+              "b"
+            ],
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "cycle",
+      "label": "Full three-edge cycle",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "a"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "b"
+          ],
+          1
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "c"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "equal_ab",
+      "label": "a and b have equal membership",
+      "expr": [
+        "eq",
+        [
+          "var",
+          "a"
+        ],
+        [
+          "var",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "odd",
+      "label": "Odd number of edges",
+      "expr": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ],
+            [
+              "var",
+              "c"
+            ]
+          ],
+          2
+        ],
+        1
+      ]
+    }
+  ],
+  "laws": [
+    {
+      "id": "degree_sum",
+      "expr": [
+        "eq",
+        [
+          "add",
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "c"
+            ]
+          ],
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ]
+          ],
+          [
+            "add",
+            [
+              "var",
+              "b"
+            ],
+            [
+              "var",
+              "c"
+            ]
+          ]
+        ],
+        [
+          "mul",
+          2,
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            [
+              "var",
+              "b"
+            ],
+            [
+              "var",
+              "c"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "hue_graph",
+      "label": "Hue graph",
+      "attrs": {
+        "ref": {
+          "x": 5,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "p": {
+          "x": 0,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "q": {
+          "x": 4,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "r": {
+          "x": 2,
+          "y": 4,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "a": {
+          "x": 2,
+          "y": 0,
+          "hue": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "a"
+              ],
+              1
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "b": {
+          "x": 3,
+          "y": 2,
+          "hue": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "b"
+              ],
+              1
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "c": {
+          "x": 1,
+          "y": 2,
+          "hue": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "c"
+              ],
+              1
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape"
+        },
+        {
+          "id": "p_x",
+          "op": "attr",
+          "entity": "p",
+          "attr": "x"
+        },
+        {
+          "id": "p_y",
+          "op": "attr",
+          "entity": "p",
+          "attr": "y"
+        },
+        {
+          "id": "p_hue",
+          "op": "attr",
+          "entity": "p",
+          "attr": "hue"
+        },
+        {
+          "id": "p_number",
+          "op": "attr",
+          "entity": "p",
+          "attr": "number"
+        },
+        {
+          "id": "p_shape",
+          "op": "attr",
+          "entity": "p",
+          "attr": "shape"
+        },
+        {
+          "id": "q_x",
+          "op": "attr",
+          "entity": "q",
+          "attr": "x"
+        },
+        {
+          "id": "q_y",
+          "op": "attr",
+          "entity": "q",
+          "attr": "y"
+        },
+        {
+          "id": "q_hue",
+          "op": "attr",
+          "entity": "q",
+          "attr": "hue"
+        },
+        {
+          "id": "q_number",
+          "op": "attr",
+          "entity": "q",
+          "attr": "number"
+        },
+        {
+          "id": "q_shape",
+          "op": "attr",
+          "entity": "q",
+          "attr": "shape"
+        },
+        {
+          "id": "r_x",
+          "op": "attr",
+          "entity": "r",
+          "attr": "x"
+        },
+        {
+          "id": "r_y",
+          "op": "attr",
+          "entity": "r",
+          "attr": "y"
+        },
+        {
+          "id": "r_hue",
+          "op": "attr",
+          "entity": "r",
+          "attr": "hue"
+        },
+        {
+          "id": "r_number",
+          "op": "attr",
+          "entity": "r",
+          "attr": "number"
+        },
+        {
+          "id": "r_shape",
+          "op": "attr",
+          "entity": "r",
+          "attr": "shape"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape"
+        },
+        {
+          "id": "equal_hue_ab",
+          "op": "same_hue",
+          "entities": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "a_on_baseline",
+          "op": "same_y",
+          "entities": [
+            "a",
+            "ref"
+          ]
+        }
+      ],
+      "sequential": [
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x",
+          "site": "root"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y",
+          "site": "root"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue",
+          "site": "root"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number",
+          "site": "root"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape",
+          "site": "root"
+        },
+        {
+          "id": "p_x",
+          "op": "attr",
+          "entity": "p",
+          "attr": "x",
+          "site": "p"
+        },
+        {
+          "id": "p_y",
+          "op": "attr",
+          "entity": "p",
+          "attr": "y",
+          "site": "p"
+        },
+        {
+          "id": "p_hue",
+          "op": "attr",
+          "entity": "p",
+          "attr": "hue",
+          "site": "p"
+        },
+        {
+          "id": "p_number",
+          "op": "attr",
+          "entity": "p",
+          "attr": "number",
+          "site": "p"
+        },
+        {
+          "id": "p_shape",
+          "op": "attr",
+          "entity": "p",
+          "attr": "shape",
+          "site": "p"
+        },
+        {
+          "id": "q_x",
+          "op": "attr",
+          "entity": "q",
+          "attr": "x",
+          "site": "q"
+        },
+        {
+          "id": "q_y",
+          "op": "attr",
+          "entity": "q",
+          "attr": "y",
+          "site": "q"
+        },
+        {
+          "id": "q_hue",
+          "op": "attr",
+          "entity": "q",
+          "attr": "hue",
+          "site": "q"
+        },
+        {
+          "id": "q_number",
+          "op": "attr",
+          "entity": "q",
+          "attr": "number",
+          "site": "q"
+        },
+        {
+          "id": "q_shape",
+          "op": "attr",
+          "entity": "q",
+          "attr": "shape",
+          "site": "q"
+        },
+        {
+          "id": "r_x",
+          "op": "attr",
+          "entity": "r",
+          "attr": "x",
+          "site": "r"
+        },
+        {
+          "id": "r_y",
+          "op": "attr",
+          "entity": "r",
+          "attr": "y",
+          "site": "r"
+        },
+        {
+          "id": "r_hue",
+          "op": "attr",
+          "entity": "r",
+          "attr": "hue",
+          "site": "r"
+        },
+        {
+          "id": "r_number",
+          "op": "attr",
+          "entity": "r",
+          "attr": "number",
+          "site": "r"
+        },
+        {
+          "id": "r_shape",
+          "op": "attr",
+          "entity": "r",
+          "attr": "shape",
+          "site": "r"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x",
+          "site": "a"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y",
+          "site": "a"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue",
+          "site": "a"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number",
+          "site": "a"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape",
+          "site": "a"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x",
+          "site": "b"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y",
+          "site": "b"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue",
+          "site": "b"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number",
+          "site": "b"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape",
+          "site": "b"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x",
+          "site": "c"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y",
+          "site": "c"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue",
+          "site": "c"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number",
+          "site": "c"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape",
+          "site": "c"
+        }
+      ],
+      "access": {
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "children": [
+              "a",
+              "p",
+              "q",
+              "r"
+            ]
+          },
+          {
+            "id": "a",
+            "children": [
+              "b"
+            ]
+          },
+          {
+            "id": "b",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "children": []
+          },
+          {
+            "id": "p",
+            "children": []
+          },
+          {
+            "id": "q",
+            "children": []
+          },
+          {
+            "id": "r",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "ref": "root",
+          "p": "p",
+          "q": "q",
+          "r": "r",
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        }
+      },
+      "redundancy": [
+        {
+          "id": "shape_a",
+          "entity": "a",
+          "expr": [
+            "var",
+            "a"
+          ]
+        },
+        {
+          "id": "shape_b",
+          "entity": "b",
+          "expr": [
+            "var",
+            "b"
+          ]
+        },
+        {
+          "id": "shape_c",
+          "entity": "c",
+          "expr": [
+            "var",
+            "c"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "hue_implies_equal_membership",
+          "probe": "equal_hue_ab",
+          "task": "equal_ab",
+          "answer": true
+        }
+      ],
+      "epsilon": 1
+    },
+    {
+      "id": "fine_position",
+      "label": "Fine-position graph",
+      "attrs": {
+        "ref": {
+          "x": 5,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "p": {
+          "x": 0,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "q": {
+          "x": 4,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "r": {
+          "x": 2,
+          "y": 4,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "a": {
+          "x": 2,
+          "y": [
+            "add",
+            0,
+            [
+              "div",
+              [
+                "var",
+                "a"
+              ],
+              4
+            ]
+          ],
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "b": {
+          "x": 3,
+          "y": [
+            "add",
+            2,
+            [
+              "div",
+              [
+                "var",
+                "b"
+              ],
+              4
+            ]
+          ],
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "c": {
+          "x": 1,
+          "y": [
+            "add",
+            2,
+            [
+              "div",
+              [
+                "var",
+                "c"
+              ],
+              4
+            ]
+          ],
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape"
+        },
+        {
+          "id": "p_x",
+          "op": "attr",
+          "entity": "p",
+          "attr": "x"
+        },
+        {
+          "id": "p_y",
+          "op": "attr",
+          "entity": "p",
+          "attr": "y"
+        },
+        {
+          "id": "p_hue",
+          "op": "attr",
+          "entity": "p",
+          "attr": "hue"
+        },
+        {
+          "id": "p_number",
+          "op": "attr",
+          "entity": "p",
+          "attr": "number"
+        },
+        {
+          "id": "p_shape",
+          "op": "attr",
+          "entity": "p",
+          "attr": "shape"
+        },
+        {
+          "id": "q_x",
+          "op": "attr",
+          "entity": "q",
+          "attr": "x"
+        },
+        {
+          "id": "q_y",
+          "op": "attr",
+          "entity": "q",
+          "attr": "y"
+        },
+        {
+          "id": "q_hue",
+          "op": "attr",
+          "entity": "q",
+          "attr": "hue"
+        },
+        {
+          "id": "q_number",
+          "op": "attr",
+          "entity": "q",
+          "attr": "number"
+        },
+        {
+          "id": "q_shape",
+          "op": "attr",
+          "entity": "q",
+          "attr": "shape"
+        },
+        {
+          "id": "r_x",
+          "op": "attr",
+          "entity": "r",
+          "attr": "x"
+        },
+        {
+          "id": "r_y",
+          "op": "attr",
+          "entity": "r",
+          "attr": "y"
+        },
+        {
+          "id": "r_hue",
+          "op": "attr",
+          "entity": "r",
+          "attr": "hue"
+        },
+        {
+          "id": "r_number",
+          "op": "attr",
+          "entity": "r",
+          "attr": "number"
+        },
+        {
+          "id": "r_shape",
+          "op": "attr",
+          "entity": "r",
+          "attr": "shape"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape"
+        },
+        {
+          "id": "equal_hue_ab",
+          "op": "same_hue",
+          "entities": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "a_on_baseline",
+          "op": "same_y",
+          "entities": [
+            "a",
+            "ref"
+          ]
+        }
+      ],
+      "sequential": [
+        {
+          "id": "ref_x",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "x",
+          "site": "root"
+        },
+        {
+          "id": "ref_y",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "y",
+          "site": "root"
+        },
+        {
+          "id": "ref_hue",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "hue",
+          "site": "root"
+        },
+        {
+          "id": "ref_number",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "number",
+          "site": "root"
+        },
+        {
+          "id": "ref_shape",
+          "op": "attr",
+          "entity": "ref",
+          "attr": "shape",
+          "site": "root"
+        },
+        {
+          "id": "p_x",
+          "op": "attr",
+          "entity": "p",
+          "attr": "x",
+          "site": "p"
+        },
+        {
+          "id": "p_y",
+          "op": "attr",
+          "entity": "p",
+          "attr": "y",
+          "site": "p"
+        },
+        {
+          "id": "p_hue",
+          "op": "attr",
+          "entity": "p",
+          "attr": "hue",
+          "site": "p"
+        },
+        {
+          "id": "p_number",
+          "op": "attr",
+          "entity": "p",
+          "attr": "number",
+          "site": "p"
+        },
+        {
+          "id": "p_shape",
+          "op": "attr",
+          "entity": "p",
+          "attr": "shape",
+          "site": "p"
+        },
+        {
+          "id": "q_x",
+          "op": "attr",
+          "entity": "q",
+          "attr": "x",
+          "site": "q"
+        },
+        {
+          "id": "q_y",
+          "op": "attr",
+          "entity": "q",
+          "attr": "y",
+          "site": "q"
+        },
+        {
+          "id": "q_hue",
+          "op": "attr",
+          "entity": "q",
+          "attr": "hue",
+          "site": "q"
+        },
+        {
+          "id": "q_number",
+          "op": "attr",
+          "entity": "q",
+          "attr": "number",
+          "site": "q"
+        },
+        {
+          "id": "q_shape",
+          "op": "attr",
+          "entity": "q",
+          "attr": "shape",
+          "site": "q"
+        },
+        {
+          "id": "r_x",
+          "op": "attr",
+          "entity": "r",
+          "attr": "x",
+          "site": "r"
+        },
+        {
+          "id": "r_y",
+          "op": "attr",
+          "entity": "r",
+          "attr": "y",
+          "site": "r"
+        },
+        {
+          "id": "r_hue",
+          "op": "attr",
+          "entity": "r",
+          "attr": "hue",
+          "site": "r"
+        },
+        {
+          "id": "r_number",
+          "op": "attr",
+          "entity": "r",
+          "attr": "number",
+          "site": "r"
+        },
+        {
+          "id": "r_shape",
+          "op": "attr",
+          "entity": "r",
+          "attr": "shape",
+          "site": "r"
+        },
+        {
+          "id": "a_x",
+          "op": "attr",
+          "entity": "a",
+          "attr": "x",
+          "site": "a"
+        },
+        {
+          "id": "a_y",
+          "op": "attr",
+          "entity": "a",
+          "attr": "y",
+          "site": "a"
+        },
+        {
+          "id": "a_hue",
+          "op": "attr",
+          "entity": "a",
+          "attr": "hue",
+          "site": "a"
+        },
+        {
+          "id": "a_number",
+          "op": "attr",
+          "entity": "a",
+          "attr": "number",
+          "site": "a"
+        },
+        {
+          "id": "a_shape",
+          "op": "attr",
+          "entity": "a",
+          "attr": "shape",
+          "site": "a"
+        },
+        {
+          "id": "b_x",
+          "op": "attr",
+          "entity": "b",
+          "attr": "x",
+          "site": "b"
+        },
+        {
+          "id": "b_y",
+          "op": "attr",
+          "entity": "b",
+          "attr": "y",
+          "site": "b"
+        },
+        {
+          "id": "b_hue",
+          "op": "attr",
+          "entity": "b",
+          "attr": "hue",
+          "site": "b"
+        },
+        {
+          "id": "b_number",
+          "op": "attr",
+          "entity": "b",
+          "attr": "number",
+          "site": "b"
+        },
+        {
+          "id": "b_shape",
+          "op": "attr",
+          "entity": "b",
+          "attr": "shape",
+          "site": "b"
+        },
+        {
+          "id": "c_x",
+          "op": "attr",
+          "entity": "c",
+          "attr": "x",
+          "site": "c"
+        },
+        {
+          "id": "c_y",
+          "op": "attr",
+          "entity": "c",
+          "attr": "y",
+          "site": "c"
+        },
+        {
+          "id": "c_hue",
+          "op": "attr",
+          "entity": "c",
+          "attr": "hue",
+          "site": "c"
+        },
+        {
+          "id": "c_number",
+          "op": "attr",
+          "entity": "c",
+          "attr": "number",
+          "site": "c"
+        },
+        {
+          "id": "c_shape",
+          "op": "attr",
+          "entity": "c",
+          "attr": "shape",
+          "site": "c"
+        }
+      ],
+      "access": {
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "children": [
+              "a",
+              "p",
+              "q",
+              "r"
+            ]
+          },
+          {
+            "id": "a",
+            "children": [
+              "b"
+            ]
+          },
+          {
+            "id": "b",
+            "children": [
+              "c"
+            ]
+          },
+          {
+            "id": "c",
+            "children": []
+          },
+          {
+            "id": "p",
+            "children": []
+          },
+          {
+            "id": "q",
+            "children": []
+          },
+          {
+            "id": "r",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "ref": "root",
+          "p": "p",
+          "q": "q",
+          "r": "r",
+          "a": "a",
+          "b": "b",
+          "c": "c"
+        }
+      },
+      "redundancy": [
+        {
+          "id": "shape_a",
+          "entity": "a",
+          "expr": [
+            "var",
+            "a"
+          ]
+        },
+        {
+          "id": "shape_b",
+          "entity": "b",
+          "expr": [
+            "var",
+            "b"
+          ]
+        },
+        {
+          "id": "shape_c",
+          "entity": "c",
+          "expr": [
+            "var",
+            "c"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "baseline_implies_absent",
+          "probe": "a_on_baseline",
+          "task": "on_a",
+          "answer": false
+        }
+      ],
+      "epsilon": 1
+    }
+  ],
+  "summary": [
+    [
+      "add",
+      [
+        "var",
+        "a"
+      ],
+      [
+        "var",
+        "b"
+      ],
+      [
+        "var",
+        "c"
+      ]
+    ]
+  ]
+}

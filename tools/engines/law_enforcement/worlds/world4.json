@@ -1,0 +1,524 @@
+{
+  "schema": "q87.enforcement/1",
+  "id": "world4-blind-first-occurrence-notch",
+  "rewrites": [
+    {
+      "id": "first-occurrence-band",
+      "alphabet": [
+        "a",
+        "b"
+      ],
+      "mode": "synthesize",
+      "basis": [
+        {
+          "lhs": "aa",
+          "rhs": "a"
+        },
+        {
+          "lhs": "bb",
+          "rhs": "b"
+        },
+        {
+          "lhs": "aba",
+          "rhs": "ab"
+        },
+        {
+          "lhs": "bab",
+          "rhs": "ba"
+        },
+        {
+          "lhs": "abab",
+          "rhs": "ab"
+        }
+      ],
+      "monoid": {
+        "table": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            1,
+            3,
+            3,
+            3
+          ],
+          [
+            2,
+            4,
+            2,
+            4,
+            4
+          ],
+          [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          [
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        ],
+        "identity": 0,
+        "generators": {
+          "a": 1,
+          "b": 2
+        }
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "connected-notch",
+      "pieces": [
+        {
+          "bounds": [
+            [
+              "-23/7",
+              "33/7"
+            ],
+            [
+              "1/11",
+              "179/33"
+            ]
+          ],
+          "inequalities": [
+            {
+              "a": [
+                1,
+                1
+              ],
+              "b": "494/231",
+              "law": "left-diagonal-cap"
+            }
+          ]
+        },
+        {
+          "bounds": [
+            [
+              "-23/7",
+              "33/7"
+            ],
+            [
+              "1/11",
+              "179/33"
+            ]
+          ],
+          "inequalities": [
+            {
+              "a": [
+                -1,
+                1
+              ],
+              "b": "164/231",
+              "law": "right-diagonal-cap"
+            }
+          ]
+        }
+      ],
+      "queries": [
+        {
+          "id": "legal-overlap",
+          "x": [
+            "5/7",
+            "25/33"
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "l2-unique-exterior",
+          "x": [
+            "155/21",
+            "91/33"
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "l2-global-tie",
+          "x": [
+            "5/7",
+            "45/11"
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "l2-left-of-tie",
+          "x": [
+            "17/63",
+            "45/11"
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "l2-right-of-tie",
+          "x": [
+            "73/63",
+            "45/11"
+          ],
+          "metric": "l2sq"
+        },
+        {
+          "id": "l1-flat-notch",
+          "x": [
+            "5/7",
+            "45/11"
+          ],
+          "metric": "l1"
+        },
+        {
+          "id": "linf-flat-exterior",
+          "x": [
+            "155/21",
+            "91/33"
+          ],
+          "metric": "linf"
+        }
+      ]
+    }
+  ],
+  "discrete": [
+    {
+      "id": "path-with-unreachable-state",
+      "states": [
+        {
+          "id": "d0",
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "d1",
+          "coordinates": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "d2",
+          "coordinates": [
+            2,
+            4
+          ]
+        },
+        {
+          "id": "d3",
+          "coordinates": [
+            3,
+            9
+          ]
+        },
+        {
+          "id": "d4",
+          "coordinates": [
+            4,
+            16
+          ]
+        },
+        {
+          "id": "d5",
+          "coordinates": [
+            5,
+            25
+          ]
+        },
+        {
+          "id": "d6",
+          "coordinates": [
+            6,
+            36
+          ]
+        },
+        {
+          "id": "island",
+          "coordinates": [
+            8,
+            64
+          ]
+        }
+      ],
+      "edges": [
+        [
+          "d0",
+          "d1"
+        ],
+        [
+          "d1",
+          "d2"
+        ],
+        [
+          "d2",
+          "d3"
+        ],
+        [
+          "d3",
+          "d4"
+        ],
+        [
+          "d4",
+          "d5"
+        ],
+        [
+          "d5",
+          "d6"
+        ]
+      ],
+      "legal": [
+        "d0",
+        "d6"
+      ],
+      "queries": [
+        "d0",
+        "d2",
+        "d3",
+        "d4",
+        "island"
+      ],
+      "metric": "graph"
+    }
+  ],
+  "ledgers": [
+    {
+      "id": "band-protocol-ledger",
+      "states": [
+        {
+          "id": "n-a",
+          "values": [
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n-ab",
+          "values": [
+            4,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n-ba",
+          "values": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "r-a",
+          "values": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r-ab",
+          "values": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r-ba",
+          "values": [
+            2,
+            0,
+            1
+          ]
+        }
+      ],
+      "laws": [
+        {
+          "id": "nonnegative-length",
+          "a": [
+            -1,
+            0,
+            0
+          ],
+          "b": 0
+        },
+        {
+          "id": "length-at-most-two",
+          "a": [
+            1,
+            0,
+            0
+          ],
+          "b": 2
+        },
+        {
+          "id": "no-leading-a",
+          "a": [
+            0,
+            1,
+            0
+          ],
+          "b": 0
+        },
+        {
+          "id": "reserved-bit-zero",
+          "a": [
+            0,
+            0,
+            1
+          ],
+          "b": 0
+        }
+      ],
+      "native": [
+        "n-a",
+        "n-ab",
+        "n-ba"
+      ],
+      "local": [
+        {
+          "from": "n-a",
+          "to": "r-a"
+        },
+        {
+          "from": "n-ab",
+          "to": "r-ab"
+        },
+        {
+          "from": "n-ba",
+          "to": "r-ba"
+        }
+      ],
+      "external": [
+        {
+          "from": "n-a",
+          "to": "r-ba"
+        },
+        {
+          "from": "n-ab",
+          "to": "r-ba"
+        },
+        {
+          "from": "n-ba",
+          "to": "r-ba"
+        }
+      ],
+      "local_rewrite": {
+        "rewrite_id": "first-occurrence-band",
+        "words": {
+          "n-a": "aaa",
+          "n-ab": "aabb",
+          "n-ba": "baba",
+          "r-a": "a",
+          "r-ab": "ab",
+          "r-ba": "ba"
+        }
+      }
+    }
+  ],
+  "pareto": [
+    {
+      "id": "bound-protocol-designs",
+      "designs": [
+        {
+          "id": "line",
+          "coverage": [
+            "nonnegative-length",
+            "length-at-most-two",
+            "no-leading-a"
+          ],
+          "cost": [
+            1,
+            4,
+            2,
+            "1/6"
+          ],
+          "ledger_id": "band-protocol-ledger",
+          "rewrite_id": "first-occurrence-band",
+          "anchors": [
+            [
+              0
+            ],
+            [
+              "4/3"
+            ],
+            [
+              "4"
+            ]
+          ]
+        },
+        {
+          "id": "plane",
+          "coverage": [
+            "nonnegative-length",
+            "length-at-most-two",
+            "no-leading-a"
+          ],
+          "cost": [
+            2,
+            4,
+            1,
+            "1/2"
+          ],
+          "ledger_id": "band-protocol-ledger",
+          "rewrite_id": "first-occurrence-band",
+          "anchors": [
+            [
+              0,
+              0
+            ],
+            [
+              "4/3",
+              0
+            ],
+            [
+              0,
+              "4/3"
+            ]
+          ]
+        },
+        {
+          "id": "space",
+          "coverage": [
+            "nonnegative-length",
+            "length-at-most-two",
+            "no-leading-a"
+          ],
+          "cost": [
+            3,
+            4,
+            2,
+            "1/2"
+          ],
+          "ledger_id": "band-protocol-ledger",
+          "rewrite_id": "first-occurrence-band",
+          "anchors": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              "4/3",
+              0,
+              0
+            ],
+            [
+              0,
+              "4/3",
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

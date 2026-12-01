@@ -1,0 +1,2757 @@
+{
+  "schema": "q88-subject-1",
+  "id": "world3_diamond_proofs",
+  "title": "Diamond proofs and their prefixes",
+  "description": "Five path-prefix states retain two distinct complete proofs with the same endpoints.",
+  "variables": [
+    {
+      "name": "phase",
+      "domain": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "route",
+      "domain": [
+        0,
+        1
+      ]
+    }
+  ],
+  "constraint": [
+    "or",
+    [
+      "lt",
+      0,
+      [
+        "var",
+        "phase"
+      ]
+    ],
+    [
+      "eq",
+      [
+        "var",
+        "route"
+      ],
+      0
+    ]
+  ],
+  "entities": [
+    {
+      "id": "s",
+      "label": "s",
+      "kind": "point",
+      "value": "s",
+      "incidence": []
+    },
+    {
+      "id": "x",
+      "label": "x",
+      "kind": "point",
+      "value": "x",
+      "incidence": []
+    },
+    {
+      "id": "y",
+      "label": "y",
+      "kind": "point",
+      "value": "y",
+      "incidence": []
+    },
+    {
+      "id": "t",
+      "label": "t",
+      "kind": "point",
+      "value": "t",
+      "incidence": []
+    },
+    {
+      "id": "sx",
+      "label": "s to x",
+      "kind": "edge",
+      "value": [
+        "and",
+        [
+          "lt",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          0
+        ]
+      ],
+      "incidence": [
+        "s",
+        "x"
+      ]
+    },
+    {
+      "id": "sy",
+      "label": "s to y",
+      "kind": "edge",
+      "value": [
+        "and",
+        [
+          "lt",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          1
+        ]
+      ],
+      "incidence": [
+        "s",
+        "y"
+      ]
+    },
+    {
+      "id": "xt",
+      "label": "x to t",
+      "kind": "edge",
+      "value": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          0
+        ]
+      ],
+      "incidence": [
+        "x",
+        "t"
+      ]
+    },
+    {
+      "id": "yt",
+      "label": "y to t",
+      "kind": "edge",
+      "value": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          1
+        ]
+      ],
+      "incidence": [
+        "y",
+        "t"
+      ]
+    },
+    {
+      "id": "token",
+      "label": "Proof endpoint",
+      "kind": "token",
+      "value": [
+        "if",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          0
+        ],
+        "s",
+        [
+          "if",
+          [
+            "eq",
+            [
+              "var",
+              "phase"
+            ],
+            2
+          ],
+          "t",
+          [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "route"
+              ],
+              0
+            ],
+            "x",
+            "y"
+          ]
+        ]
+      ],
+      "incidence": []
+    },
+    {
+      "id": "route",
+      "label": "Proof branch",
+      "kind": "token",
+      "value": [
+        "if",
+        [
+          "lt",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "var",
+          "route"
+        ],
+        -1
+      ],
+      "incidence": []
+    },
+    {
+      "id": "phase",
+      "label": "Proof length",
+      "kind": "token",
+      "value": [
+        "var",
+        "phase"
+      ],
+      "incidence": []
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "prefix_left",
+      "label": "Prefix s→x",
+      "kind": "path",
+      "when": [
+        "and",
+        [
+          "lt",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          0
+        ]
+      ],
+      "value": [
+        "list",
+        "s",
+        "x"
+      ],
+      "incidence": [
+        "s",
+        "sx",
+        "x"
+      ]
+    },
+    {
+      "id": "prefix_right",
+      "label": "Prefix s→y",
+      "kind": "path",
+      "when": [
+        "and",
+        [
+          "lt",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        "s",
+        "y"
+      ],
+      "incidence": [
+        "s",
+        "sy",
+        "y"
+      ]
+    },
+    {
+      "id": "proof_left",
+      "label": "Proof s→x→t",
+      "kind": "proof",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          0
+        ]
+      ],
+      "value": [
+        "list",
+        "s",
+        "x",
+        "t"
+      ],
+      "incidence": [
+        "s",
+        "sx",
+        "x",
+        "xt",
+        "t"
+      ]
+    },
+    {
+      "id": "proof_right",
+      "label": "Proof s→y→t",
+      "kind": "proof",
+      "when": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          1
+        ]
+      ],
+      "value": [
+        "list",
+        "s",
+        "y",
+        "t"
+      ],
+      "incidence": [
+        "s",
+        "sy",
+        "y",
+        "yt",
+        "t"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "begin_left",
+      "label": "Begin via x",
+      "guard": [
+        "eq",
+        [
+          "var",
+          "phase"
+        ],
+        0
+      ],
+      "updates": {
+        "phase": 1,
+        "route": 0
+      },
+      "witnesses": [
+        "prefix_left"
+      ]
+    },
+    {
+      "id": "begin_right",
+      "label": "Begin via y",
+      "guard": [
+        "eq",
+        [
+          "var",
+          "phase"
+        ],
+        0
+      ],
+      "updates": {
+        "phase": 1,
+        "route": 1
+      },
+      "witnesses": [
+        "prefix_right"
+      ]
+    },
+    {
+      "id": "extend",
+      "label": "Extend to t",
+      "guard": [
+        "eq",
+        [
+          "var",
+          "phase"
+        ],
+        1
+      ],
+      "updates": {
+        "phase": 2
+      },
+      "witnesses": [
+        "proof_left",
+        "proof_right"
+      ]
+    },
+    {
+      "id": "undo",
+      "label": "Undo final step",
+      "guard": [
+        "lt",
+        0,
+        [
+          "var",
+          "phase"
+        ]
+      ],
+      "updates": {
+        "phase": [
+          "sub",
+          [
+            "var",
+            "phase"
+          ],
+          1
+        ],
+        "route": [
+          "if",
+          [
+            "eq",
+            [
+              "var",
+              "phase"
+            ],
+            1
+          ],
+          0,
+          [
+            "var",
+            "route"
+          ]
+        ]
+      },
+      "witnesses": []
+    },
+    {
+      "id": "switch",
+      "label": "Switch proof branch",
+      "guard": [
+        "lt",
+        0,
+        [
+          "var",
+          "phase"
+        ]
+      ],
+      "updates": {
+        "route": [
+          "sub",
+          1,
+          [
+            "var",
+            "route"
+          ]
+        ]
+      },
+      "witnesses": [
+        "prefix_left",
+        "prefix_right"
+      ]
+    },
+    {
+      "id": "reset",
+      "label": "Return to empty proof",
+      "guard": [
+        "lt",
+        0,
+        [
+          "var",
+          "phase"
+        ]
+      ],
+      "updates": {
+        "phase": 0,
+        "route": 0
+      },
+      "witnesses": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "endpoint",
+      "label": "Endpoint",
+      "expr": [
+        "if",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          0
+        ],
+        "s",
+        [
+          "if",
+          [
+            "eq",
+            [
+              "var",
+              "phase"
+            ],
+            2
+          ],
+          "t",
+          [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "route"
+              ],
+              0
+            ],
+            "x",
+            "y"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "complete",
+      "label": "Complete proof",
+      "expr": [
+        "eq",
+        [
+          "var",
+          "phase"
+        ],
+        2
+      ]
+    },
+    {
+      "id": "branch",
+      "label": "Intermediate branch (-1 for empty)",
+      "expr": [
+        "if",
+        [
+          "lt",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "var",
+          "route"
+        ],
+        -1
+      ]
+    },
+    {
+      "id": "left_proof",
+      "label": "Complete left proof",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "id": "right_proof",
+      "label": "Complete right proof",
+      "expr": [
+        "and",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "id": "length",
+      "label": "Path length",
+      "expr": [
+        "var",
+        "phase"
+      ]
+    }
+  ],
+  "laws": [
+    {
+      "id": "length_bounds",
+      "expr": [
+        "and",
+        [
+          "le",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "le",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "id": "empty_has_no_branch",
+      "expr": [
+        "or",
+        [
+          "lt",
+          0,
+          [
+            "var",
+            "phase"
+          ]
+        ],
+        [
+          "eq",
+          [
+            "var",
+            "route"
+          ],
+          0
+        ]
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "proof_diagram",
+      "label": "Witness diagram",
+      "attrs": {
+        "s": {
+          "x": 0,
+          "y": 2,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "x": {
+          "x": 2,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "y": {
+          "x": 2,
+          "y": 4,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "t": {
+          "x": 4,
+          "y": 2,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "sx": {
+          "x": 1,
+          "y": 1,
+          "hue": [
+            "if",
+            [
+              "and",
+              [
+                "lt",
+                0,
+                [
+                  "var",
+                  "phase"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "route"
+                ],
+                0
+              ]
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "sy": {
+          "x": 1,
+          "y": 3,
+          "hue": [
+            "if",
+            [
+              "and",
+              [
+                "lt",
+                0,
+                [
+                  "var",
+                  "phase"
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "route"
+                ],
+                1
+              ]
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "xt": {
+          "x": 3,
+          "y": 1,
+          "hue": [
+            "if",
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "var",
+                  "phase"
+                ],
+                2
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "route"
+                ],
+                0
+              ]
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "yt": {
+          "x": 3,
+          "y": 3,
+          "hue": [
+            "if",
+            [
+              "and",
+              [
+                "eq",
+                [
+                  "var",
+                  "phase"
+                ],
+                2
+              ],
+              [
+                "eq",
+                [
+                  "var",
+                  "route"
+                ],
+                1
+              ]
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "token": {
+          "x": [
+            "mul",
+            2,
+            [
+              "var",
+              "phase"
+            ]
+          ],
+          "y": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "phase"
+              ],
+              1
+            ],
+            [
+              "mul",
+              4,
+              [
+                "var",
+                "route"
+              ]
+            ],
+            2
+          ],
+          "hue": "amber",
+          "number": null,
+          "shape": 0
+        },
+        "route": {
+          "x": 5,
+          "y": 0,
+          "hue": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "route"
+              ],
+              0
+            ],
+            "red",
+            "green"
+          ],
+          "number": null,
+          "shape": 0
+        },
+        "phase": {
+          "x": 5,
+          "y": 4,
+          "hue": "blue",
+          "number": [
+            "var",
+            "phase"
+          ],
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "s_x",
+          "op": "attr",
+          "entity": "s",
+          "attr": "x"
+        },
+        {
+          "id": "s_y",
+          "op": "attr",
+          "entity": "s",
+          "attr": "y"
+        },
+        {
+          "id": "s_hue",
+          "op": "attr",
+          "entity": "s",
+          "attr": "hue"
+        },
+        {
+          "id": "s_number",
+          "op": "attr",
+          "entity": "s",
+          "attr": "number"
+        },
+        {
+          "id": "s_shape",
+          "op": "attr",
+          "entity": "s",
+          "attr": "shape"
+        },
+        {
+          "id": "x_x",
+          "op": "attr",
+          "entity": "x",
+          "attr": "x"
+        },
+        {
+          "id": "x_y",
+          "op": "attr",
+          "entity": "x",
+          "attr": "y"
+        },
+        {
+          "id": "x_hue",
+          "op": "attr",
+          "entity": "x",
+          "attr": "hue"
+        },
+        {
+          "id": "x_number",
+          "op": "attr",
+          "entity": "x",
+          "attr": "number"
+        },
+        {
+          "id": "x_shape",
+          "op": "attr",
+          "entity": "x",
+          "attr": "shape"
+        },
+        {
+          "id": "y_x",
+          "op": "attr",
+          "entity": "y",
+          "attr": "x"
+        },
+        {
+          "id": "y_y",
+          "op": "attr",
+          "entity": "y",
+          "attr": "y"
+        },
+        {
+          "id": "y_hue",
+          "op": "attr",
+          "entity": "y",
+          "attr": "hue"
+        },
+        {
+          "id": "y_number",
+          "op": "attr",
+          "entity": "y",
+          "attr": "number"
+        },
+        {
+          "id": "y_shape",
+          "op": "attr",
+          "entity": "y",
+          "attr": "shape"
+        },
+        {
+          "id": "t_x",
+          "op": "attr",
+          "entity": "t",
+          "attr": "x"
+        },
+        {
+          "id": "t_y",
+          "op": "attr",
+          "entity": "t",
+          "attr": "y"
+        },
+        {
+          "id": "t_hue",
+          "op": "attr",
+          "entity": "t",
+          "attr": "hue"
+        },
+        {
+          "id": "t_number",
+          "op": "attr",
+          "entity": "t",
+          "attr": "number"
+        },
+        {
+          "id": "t_shape",
+          "op": "attr",
+          "entity": "t",
+          "attr": "shape"
+        },
+        {
+          "id": "sx_x",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "x"
+        },
+        {
+          "id": "sx_y",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "y"
+        },
+        {
+          "id": "sx_hue",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "hue"
+        },
+        {
+          "id": "sx_number",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "number"
+        },
+        {
+          "id": "sx_shape",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "shape"
+        },
+        {
+          "id": "sy_x",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "x"
+        },
+        {
+          "id": "sy_y",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "y"
+        },
+        {
+          "id": "sy_hue",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "hue"
+        },
+        {
+          "id": "sy_number",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "number"
+        },
+        {
+          "id": "sy_shape",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "shape"
+        },
+        {
+          "id": "xt_x",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "x"
+        },
+        {
+          "id": "xt_y",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "y"
+        },
+        {
+          "id": "xt_hue",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "hue"
+        },
+        {
+          "id": "xt_number",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "number"
+        },
+        {
+          "id": "xt_shape",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "shape"
+        },
+        {
+          "id": "yt_x",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "x"
+        },
+        {
+          "id": "yt_y",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "y"
+        },
+        {
+          "id": "yt_hue",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "hue"
+        },
+        {
+          "id": "yt_number",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "number"
+        },
+        {
+          "id": "yt_shape",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "shape"
+        },
+        {
+          "id": "token_x",
+          "op": "attr",
+          "entity": "token",
+          "attr": "x"
+        },
+        {
+          "id": "token_y",
+          "op": "attr",
+          "entity": "token",
+          "attr": "y"
+        },
+        {
+          "id": "token_hue",
+          "op": "attr",
+          "entity": "token",
+          "attr": "hue"
+        },
+        {
+          "id": "token_number",
+          "op": "attr",
+          "entity": "token",
+          "attr": "number"
+        },
+        {
+          "id": "token_shape",
+          "op": "attr",
+          "entity": "token",
+          "attr": "shape"
+        },
+        {
+          "id": "route_x",
+          "op": "attr",
+          "entity": "route",
+          "attr": "x"
+        },
+        {
+          "id": "route_y",
+          "op": "attr",
+          "entity": "route",
+          "attr": "y"
+        },
+        {
+          "id": "route_hue",
+          "op": "attr",
+          "entity": "route",
+          "attr": "hue"
+        },
+        {
+          "id": "route_number",
+          "op": "attr",
+          "entity": "route",
+          "attr": "number"
+        },
+        {
+          "id": "route_shape",
+          "op": "attr",
+          "entity": "route",
+          "attr": "shape"
+        },
+        {
+          "id": "phase_x",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "x"
+        },
+        {
+          "id": "phase_y",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "y"
+        },
+        {
+          "id": "phase_hue",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "hue"
+        },
+        {
+          "id": "phase_number",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "number"
+        },
+        {
+          "id": "phase_shape",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "shape"
+        },
+        {
+          "id": "endpoint_at_t_x",
+          "op": "same_x",
+          "entities": [
+            "token",
+            "t"
+          ]
+        },
+        {
+          "id": "same_branch_hue",
+          "op": "same_hue",
+          "entities": [
+            "sx",
+            "sy"
+          ]
+        }
+      ],
+      "sequential": [
+        {
+          "id": "s_x",
+          "op": "attr",
+          "entity": "s",
+          "attr": "x",
+          "site": "root"
+        },
+        {
+          "id": "s_y",
+          "op": "attr",
+          "entity": "s",
+          "attr": "y",
+          "site": "root"
+        },
+        {
+          "id": "s_hue",
+          "op": "attr",
+          "entity": "s",
+          "attr": "hue",
+          "site": "root"
+        },
+        {
+          "id": "s_number",
+          "op": "attr",
+          "entity": "s",
+          "attr": "number",
+          "site": "root"
+        },
+        {
+          "id": "s_shape",
+          "op": "attr",
+          "entity": "s",
+          "attr": "shape",
+          "site": "root"
+        },
+        {
+          "id": "x_x",
+          "op": "attr",
+          "entity": "x",
+          "attr": "x",
+          "site": "x"
+        },
+        {
+          "id": "x_y",
+          "op": "attr",
+          "entity": "x",
+          "attr": "y",
+          "site": "x"
+        },
+        {
+          "id": "x_hue",
+          "op": "attr",
+          "entity": "x",
+          "attr": "hue",
+          "site": "x"
+        },
+        {
+          "id": "x_number",
+          "op": "attr",
+          "entity": "x",
+          "attr": "number",
+          "site": "x"
+        },
+        {
+          "id": "x_shape",
+          "op": "attr",
+          "entity": "x",
+          "attr": "shape",
+          "site": "x"
+        },
+        {
+          "id": "y_x",
+          "op": "attr",
+          "entity": "y",
+          "attr": "x",
+          "site": "y"
+        },
+        {
+          "id": "y_y",
+          "op": "attr",
+          "entity": "y",
+          "attr": "y",
+          "site": "y"
+        },
+        {
+          "id": "y_hue",
+          "op": "attr",
+          "entity": "y",
+          "attr": "hue",
+          "site": "y"
+        },
+        {
+          "id": "y_number",
+          "op": "attr",
+          "entity": "y",
+          "attr": "number",
+          "site": "y"
+        },
+        {
+          "id": "y_shape",
+          "op": "attr",
+          "entity": "y",
+          "attr": "shape",
+          "site": "y"
+        },
+        {
+          "id": "t_x",
+          "op": "attr",
+          "entity": "t",
+          "attr": "x",
+          "site": "t"
+        },
+        {
+          "id": "t_y",
+          "op": "attr",
+          "entity": "t",
+          "attr": "y",
+          "site": "t"
+        },
+        {
+          "id": "t_hue",
+          "op": "attr",
+          "entity": "t",
+          "attr": "hue",
+          "site": "t"
+        },
+        {
+          "id": "t_number",
+          "op": "attr",
+          "entity": "t",
+          "attr": "number",
+          "site": "t"
+        },
+        {
+          "id": "t_shape",
+          "op": "attr",
+          "entity": "t",
+          "attr": "shape",
+          "site": "t"
+        },
+        {
+          "id": "sx_x",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "x",
+          "site": "sx"
+        },
+        {
+          "id": "sx_y",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "y",
+          "site": "sx"
+        },
+        {
+          "id": "sx_hue",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "hue",
+          "site": "sx"
+        },
+        {
+          "id": "sx_number",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "number",
+          "site": "sx"
+        },
+        {
+          "id": "sx_shape",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "shape",
+          "site": "sx"
+        },
+        {
+          "id": "sy_x",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "x",
+          "site": "sy"
+        },
+        {
+          "id": "sy_y",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "y",
+          "site": "sy"
+        },
+        {
+          "id": "sy_hue",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "hue",
+          "site": "sy"
+        },
+        {
+          "id": "sy_number",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "number",
+          "site": "sy"
+        },
+        {
+          "id": "sy_shape",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "shape",
+          "site": "sy"
+        },
+        {
+          "id": "xt_x",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "x",
+          "site": "xt"
+        },
+        {
+          "id": "xt_y",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "y",
+          "site": "xt"
+        },
+        {
+          "id": "xt_hue",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "hue",
+          "site": "xt"
+        },
+        {
+          "id": "xt_number",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "number",
+          "site": "xt"
+        },
+        {
+          "id": "xt_shape",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "shape",
+          "site": "xt"
+        },
+        {
+          "id": "yt_x",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "x",
+          "site": "yt"
+        },
+        {
+          "id": "yt_y",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "y",
+          "site": "yt"
+        },
+        {
+          "id": "yt_hue",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "hue",
+          "site": "yt"
+        },
+        {
+          "id": "yt_number",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "number",
+          "site": "yt"
+        },
+        {
+          "id": "yt_shape",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "shape",
+          "site": "yt"
+        },
+        {
+          "id": "token_x",
+          "op": "attr",
+          "entity": "token",
+          "attr": "x",
+          "site": "token"
+        },
+        {
+          "id": "token_y",
+          "op": "attr",
+          "entity": "token",
+          "attr": "y",
+          "site": "token"
+        },
+        {
+          "id": "token_hue",
+          "op": "attr",
+          "entity": "token",
+          "attr": "hue",
+          "site": "token"
+        },
+        {
+          "id": "token_number",
+          "op": "attr",
+          "entity": "token",
+          "attr": "number",
+          "site": "token"
+        },
+        {
+          "id": "token_shape",
+          "op": "attr",
+          "entity": "token",
+          "attr": "shape",
+          "site": "token"
+        },
+        {
+          "id": "route_x",
+          "op": "attr",
+          "entity": "route",
+          "attr": "x",
+          "site": "route"
+        },
+        {
+          "id": "route_y",
+          "op": "attr",
+          "entity": "route",
+          "attr": "y",
+          "site": "route"
+        },
+        {
+          "id": "route_hue",
+          "op": "attr",
+          "entity": "route",
+          "attr": "hue",
+          "site": "route"
+        },
+        {
+          "id": "route_number",
+          "op": "attr",
+          "entity": "route",
+          "attr": "number",
+          "site": "route"
+        },
+        {
+          "id": "route_shape",
+          "op": "attr",
+          "entity": "route",
+          "attr": "shape",
+          "site": "route"
+        },
+        {
+          "id": "phase_x",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "x",
+          "site": "phase"
+        },
+        {
+          "id": "phase_y",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "y",
+          "site": "phase"
+        },
+        {
+          "id": "phase_hue",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "hue",
+          "site": "phase"
+        },
+        {
+          "id": "phase_number",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "number",
+          "site": "phase"
+        },
+        {
+          "id": "phase_shape",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "shape",
+          "site": "phase"
+        }
+      ],
+      "access": {
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "children": [
+              "route",
+              "x",
+              "y",
+              "t",
+              "sx",
+              "sy",
+              "xt",
+              "yt"
+            ]
+          },
+          {
+            "id": "route",
+            "children": [
+              "phase"
+            ]
+          },
+          {
+            "id": "phase",
+            "children": [
+              "token"
+            ]
+          },
+          {
+            "id": "token",
+            "children": []
+          },
+          {
+            "id": "x",
+            "children": []
+          },
+          {
+            "id": "y",
+            "children": []
+          },
+          {
+            "id": "t",
+            "children": []
+          },
+          {
+            "id": "sx",
+            "children": []
+          },
+          {
+            "id": "sy",
+            "children": []
+          },
+          {
+            "id": "xt",
+            "children": []
+          },
+          {
+            "id": "yt",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "s": "root",
+          "x": "x",
+          "y": "y",
+          "t": "t",
+          "sx": "sx",
+          "sy": "sy",
+          "xt": "xt",
+          "yt": "yt",
+          "token": "token",
+          "route": "route",
+          "phase": "phase"
+        }
+      },
+      "redundancy": [
+        {
+          "id": "branch_shape",
+          "entity": "route",
+          "expr": [
+            "if",
+            [
+              "lt",
+              0,
+              [
+                "var",
+                "phase"
+              ]
+            ],
+            [
+              "add",
+              [
+                "var",
+                "route"
+              ],
+              1
+            ],
+            0
+          ]
+        }
+      ],
+      "claims": [],
+      "epsilon": 2
+    },
+    {
+      "id": "proof_outline",
+      "label": "Proof outline",
+      "attrs": {
+        "s": {
+          "x": 0,
+          "y": 2,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "x": {
+          "x": 2,
+          "y": 0,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "y": {
+          "x": 2,
+          "y": 4,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "t": {
+          "x": 4,
+          "y": 2,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "sx": {
+          "x": 1,
+          "y": 1,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "sy": {
+          "x": 1,
+          "y": 3,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "xt": {
+          "x": 3,
+          "y": 1,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "yt": {
+          "x": 3,
+          "y": 3,
+          "hue": "blue",
+          "number": null,
+          "shape": 0
+        },
+        "token": {
+          "x": 5,
+          "y": 2,
+          "hue": "amber",
+          "number": null,
+          "shape": 0
+        },
+        "route": {
+          "x": 5,
+          "y": 0,
+          "hue": "blue",
+          "number": [
+            "if",
+            [
+              "lt",
+              0,
+              [
+                "var",
+                "phase"
+              ]
+            ],
+            [
+              "var",
+              "route"
+            ],
+            -1
+          ],
+          "shape": 0
+        },
+        "phase": {
+          "x": 5,
+          "y": 4,
+          "hue": "blue",
+          "number": [
+            "var",
+            "phase"
+          ],
+          "shape": 0
+        }
+      },
+      "visual": [
+        {
+          "id": "s_x",
+          "op": "attr",
+          "entity": "s",
+          "attr": "x"
+        },
+        {
+          "id": "s_y",
+          "op": "attr",
+          "entity": "s",
+          "attr": "y"
+        },
+        {
+          "id": "s_hue",
+          "op": "attr",
+          "entity": "s",
+          "attr": "hue"
+        },
+        {
+          "id": "s_number",
+          "op": "attr",
+          "entity": "s",
+          "attr": "number"
+        },
+        {
+          "id": "s_shape",
+          "op": "attr",
+          "entity": "s",
+          "attr": "shape"
+        },
+        {
+          "id": "x_x",
+          "op": "attr",
+          "entity": "x",
+          "attr": "x"
+        },
+        {
+          "id": "x_y",
+          "op": "attr",
+          "entity": "x",
+          "attr": "y"
+        },
+        {
+          "id": "x_hue",
+          "op": "attr",
+          "entity": "x",
+          "attr": "hue"
+        },
+        {
+          "id": "x_number",
+          "op": "attr",
+          "entity": "x",
+          "attr": "number"
+        },
+        {
+          "id": "x_shape",
+          "op": "attr",
+          "entity": "x",
+          "attr": "shape"
+        },
+        {
+          "id": "y_x",
+          "op": "attr",
+          "entity": "y",
+          "attr": "x"
+        },
+        {
+          "id": "y_y",
+          "op": "attr",
+          "entity": "y",
+          "attr": "y"
+        },
+        {
+          "id": "y_hue",
+          "op": "attr",
+          "entity": "y",
+          "attr": "hue"
+        },
+        {
+          "id": "y_number",
+          "op": "attr",
+          "entity": "y",
+          "attr": "number"
+        },
+        {
+          "id": "y_shape",
+          "op": "attr",
+          "entity": "y",
+          "attr": "shape"
+        },
+        {
+          "id": "t_x",
+          "op": "attr",
+          "entity": "t",
+          "attr": "x"
+        },
+        {
+          "id": "t_y",
+          "op": "attr",
+          "entity": "t",
+          "attr": "y"
+        },
+        {
+          "id": "t_hue",
+          "op": "attr",
+          "entity": "t",
+          "attr": "hue"
+        },
+        {
+          "id": "t_number",
+          "op": "attr",
+          "entity": "t",
+          "attr": "number"
+        },
+        {
+          "id": "t_shape",
+          "op": "attr",
+          "entity": "t",
+          "attr": "shape"
+        },
+        {
+          "id": "sx_x",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "x"
+        },
+        {
+          "id": "sx_y",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "y"
+        },
+        {
+          "id": "sx_hue",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "hue"
+        },
+        {
+          "id": "sx_number",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "number"
+        },
+        {
+          "id": "sx_shape",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "shape"
+        },
+        {
+          "id": "sy_x",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "x"
+        },
+        {
+          "id": "sy_y",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "y"
+        },
+        {
+          "id": "sy_hue",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "hue"
+        },
+        {
+          "id": "sy_number",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "number"
+        },
+        {
+          "id": "sy_shape",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "shape"
+        },
+        {
+          "id": "xt_x",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "x"
+        },
+        {
+          "id": "xt_y",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "y"
+        },
+        {
+          "id": "xt_hue",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "hue"
+        },
+        {
+          "id": "xt_number",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "number"
+        },
+        {
+          "id": "xt_shape",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "shape"
+        },
+        {
+          "id": "yt_x",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "x"
+        },
+        {
+          "id": "yt_y",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "y"
+        },
+        {
+          "id": "yt_hue",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "hue"
+        },
+        {
+          "id": "yt_number",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "number"
+        },
+        {
+          "id": "yt_shape",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "shape"
+        },
+        {
+          "id": "token_x",
+          "op": "attr",
+          "entity": "token",
+          "attr": "x"
+        },
+        {
+          "id": "token_y",
+          "op": "attr",
+          "entity": "token",
+          "attr": "y"
+        },
+        {
+          "id": "token_hue",
+          "op": "attr",
+          "entity": "token",
+          "attr": "hue"
+        },
+        {
+          "id": "token_number",
+          "op": "attr",
+          "entity": "token",
+          "attr": "number"
+        },
+        {
+          "id": "token_shape",
+          "op": "attr",
+          "entity": "token",
+          "attr": "shape"
+        },
+        {
+          "id": "route_x",
+          "op": "attr",
+          "entity": "route",
+          "attr": "x"
+        },
+        {
+          "id": "route_y",
+          "op": "attr",
+          "entity": "route",
+          "attr": "y"
+        },
+        {
+          "id": "route_hue",
+          "op": "attr",
+          "entity": "route",
+          "attr": "hue"
+        },
+        {
+          "id": "route_number",
+          "op": "attr",
+          "entity": "route",
+          "attr": "number"
+        },
+        {
+          "id": "route_shape",
+          "op": "attr",
+          "entity": "route",
+          "attr": "shape"
+        },
+        {
+          "id": "phase_x",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "x"
+        },
+        {
+          "id": "phase_y",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "y"
+        },
+        {
+          "id": "phase_hue",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "hue"
+        },
+        {
+          "id": "phase_number",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "number"
+        },
+        {
+          "id": "phase_shape",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "shape"
+        },
+        {
+          "id": "endpoint_at_t_x",
+          "op": "same_x",
+          "entities": [
+            "token",
+            "t"
+          ]
+        },
+        {
+          "id": "same_branch_hue",
+          "op": "same_hue",
+          "entities": [
+            "sx",
+            "sy"
+          ]
+        }
+      ],
+      "sequential": [
+        {
+          "id": "s_x",
+          "op": "attr",
+          "entity": "s",
+          "attr": "x",
+          "site": "root"
+        },
+        {
+          "id": "s_y",
+          "op": "attr",
+          "entity": "s",
+          "attr": "y",
+          "site": "root"
+        },
+        {
+          "id": "s_hue",
+          "op": "attr",
+          "entity": "s",
+          "attr": "hue",
+          "site": "root"
+        },
+        {
+          "id": "s_number",
+          "op": "attr",
+          "entity": "s",
+          "attr": "number",
+          "site": "root"
+        },
+        {
+          "id": "s_shape",
+          "op": "attr",
+          "entity": "s",
+          "attr": "shape",
+          "site": "root"
+        },
+        {
+          "id": "x_x",
+          "op": "attr",
+          "entity": "x",
+          "attr": "x",
+          "site": "x"
+        },
+        {
+          "id": "x_y",
+          "op": "attr",
+          "entity": "x",
+          "attr": "y",
+          "site": "x"
+        },
+        {
+          "id": "x_hue",
+          "op": "attr",
+          "entity": "x",
+          "attr": "hue",
+          "site": "x"
+        },
+        {
+          "id": "x_number",
+          "op": "attr",
+          "entity": "x",
+          "attr": "number",
+          "site": "x"
+        },
+        {
+          "id": "x_shape",
+          "op": "attr",
+          "entity": "x",
+          "attr": "shape",
+          "site": "x"
+        },
+        {
+          "id": "y_x",
+          "op": "attr",
+          "entity": "y",
+          "attr": "x",
+          "site": "y"
+        },
+        {
+          "id": "y_y",
+          "op": "attr",
+          "entity": "y",
+          "attr": "y",
+          "site": "y"
+        },
+        {
+          "id": "y_hue",
+          "op": "attr",
+          "entity": "y",
+          "attr": "hue",
+          "site": "y"
+        },
+        {
+          "id": "y_number",
+          "op": "attr",
+          "entity": "y",
+          "attr": "number",
+          "site": "y"
+        },
+        {
+          "id": "y_shape",
+          "op": "attr",
+          "entity": "y",
+          "attr": "shape",
+          "site": "y"
+        },
+        {
+          "id": "t_x",
+          "op": "attr",
+          "entity": "t",
+          "attr": "x",
+          "site": "t"
+        },
+        {
+          "id": "t_y",
+          "op": "attr",
+          "entity": "t",
+          "attr": "y",
+          "site": "t"
+        },
+        {
+          "id": "t_hue",
+          "op": "attr",
+          "entity": "t",
+          "attr": "hue",
+          "site": "t"
+        },
+        {
+          "id": "t_number",
+          "op": "attr",
+          "entity": "t",
+          "attr": "number",
+          "site": "t"
+        },
+        {
+          "id": "t_shape",
+          "op": "attr",
+          "entity": "t",
+          "attr": "shape",
+          "site": "t"
+        },
+        {
+          "id": "sx_x",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "x",
+          "site": "sx"
+        },
+        {
+          "id": "sx_y",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "y",
+          "site": "sx"
+        },
+        {
+          "id": "sx_hue",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "hue",
+          "site": "sx"
+        },
+        {
+          "id": "sx_number",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "number",
+          "site": "sx"
+        },
+        {
+          "id": "sx_shape",
+          "op": "attr",
+          "entity": "sx",
+          "attr": "shape",
+          "site": "sx"
+        },
+        {
+          "id": "sy_x",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "x",
+          "site": "sy"
+        },
+        {
+          "id": "sy_y",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "y",
+          "site": "sy"
+        },
+        {
+          "id": "sy_hue",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "hue",
+          "site": "sy"
+        },
+        {
+          "id": "sy_number",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "number",
+          "site": "sy"
+        },
+        {
+          "id": "sy_shape",
+          "op": "attr",
+          "entity": "sy",
+          "attr": "shape",
+          "site": "sy"
+        },
+        {
+          "id": "xt_x",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "x",
+          "site": "xt"
+        },
+        {
+          "id": "xt_y",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "y",
+          "site": "xt"
+        },
+        {
+          "id": "xt_hue",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "hue",
+          "site": "xt"
+        },
+        {
+          "id": "xt_number",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "number",
+          "site": "xt"
+        },
+        {
+          "id": "xt_shape",
+          "op": "attr",
+          "entity": "xt",
+          "attr": "shape",
+          "site": "xt"
+        },
+        {
+          "id": "yt_x",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "x",
+          "site": "yt"
+        },
+        {
+          "id": "yt_y",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "y",
+          "site": "yt"
+        },
+        {
+          "id": "yt_hue",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "hue",
+          "site": "yt"
+        },
+        {
+          "id": "yt_number",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "number",
+          "site": "yt"
+        },
+        {
+          "id": "yt_shape",
+          "op": "attr",
+          "entity": "yt",
+          "attr": "shape",
+          "site": "yt"
+        },
+        {
+          "id": "token_x",
+          "op": "attr",
+          "entity": "token",
+          "attr": "x",
+          "site": "token"
+        },
+        {
+          "id": "token_y",
+          "op": "attr",
+          "entity": "token",
+          "attr": "y",
+          "site": "token"
+        },
+        {
+          "id": "token_hue",
+          "op": "attr",
+          "entity": "token",
+          "attr": "hue",
+          "site": "token"
+        },
+        {
+          "id": "token_number",
+          "op": "attr",
+          "entity": "token",
+          "attr": "number",
+          "site": "token"
+        },
+        {
+          "id": "token_shape",
+          "op": "attr",
+          "entity": "token",
+          "attr": "shape",
+          "site": "token"
+        },
+        {
+          "id": "route_x",
+          "op": "attr",
+          "entity": "route",
+          "attr": "x",
+          "site": "route"
+        },
+        {
+          "id": "route_y",
+          "op": "attr",
+          "entity": "route",
+          "attr": "y",
+          "site": "route"
+        },
+        {
+          "id": "route_hue",
+          "op": "attr",
+          "entity": "route",
+          "attr": "hue",
+          "site": "route"
+        },
+        {
+          "id": "route_number",
+          "op": "attr",
+          "entity": "route",
+          "attr": "number",
+          "site": "route"
+        },
+        {
+          "id": "route_shape",
+          "op": "attr",
+          "entity": "route",
+          "attr": "shape",
+          "site": "route"
+        },
+        {
+          "id": "phase_x",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "x",
+          "site": "phase"
+        },
+        {
+          "id": "phase_y",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "y",
+          "site": "phase"
+        },
+        {
+          "id": "phase_hue",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "hue",
+          "site": "phase"
+        },
+        {
+          "id": "phase_number",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "number",
+          "site": "phase"
+        },
+        {
+          "id": "phase_shape",
+          "op": "attr",
+          "entity": "phase",
+          "attr": "shape",
+          "site": "phase"
+        }
+      ],
+      "access": {
+        "root": "root",
+        "nodes": [
+          {
+            "id": "root",
+            "children": [
+              "route",
+              "x",
+              "y",
+              "t",
+              "sx",
+              "sy",
+              "xt",
+              "yt"
+            ]
+          },
+          {
+            "id": "route",
+            "children": [
+              "phase"
+            ]
+          },
+          {
+            "id": "phase",
+            "children": [
+              "token"
+            ]
+          },
+          {
+            "id": "token",
+            "children": []
+          },
+          {
+            "id": "x",
+            "children": []
+          },
+          {
+            "id": "y",
+            "children": []
+          },
+          {
+            "id": "t",
+            "children": []
+          },
+          {
+            "id": "sx",
+            "children": []
+          },
+          {
+            "id": "sy",
+            "children": []
+          },
+          {
+            "id": "xt",
+            "children": []
+          },
+          {
+            "id": "yt",
+            "children": []
+          }
+        ],
+        "entity_sites": {
+          "s": "root",
+          "x": "x",
+          "y": "y",
+          "t": "t",
+          "sx": "sx",
+          "sy": "sy",
+          "xt": "xt",
+          "yt": "yt",
+          "token": "token",
+          "route": "route",
+          "phase": "phase"
+        }
+      },
+      "redundancy": [
+        {
+          "id": "branch_shape",
+          "entity": "route",
+          "expr": [
+            "if",
+            [
+              "lt",
+              0,
+              [
+                "var",
+                "phase"
+              ]
+            ],
+            [
+              "add",
+              [
+                "var",
+                "route"
+              ],
+              1
+            ],
+            0
+          ]
+        }
+      ],
+      "claims": [],
+      "epsilon": 2
+    }
+  ],
+  "summary": [
+    [
+      "var",
+      "phase"
+    ],
+    [
+      "if",
+      [
+        "eq",
+        [
+          "var",
+          "phase"
+        ],
+        0
+      ],
+      "s",
+      [
+        "if",
+        [
+          "eq",
+          [
+            "var",
+            "phase"
+          ],
+          2
+        ],
+        "t",
+        [
+          "if",
+          [
+            "eq",
+            [
+              "var",
+              "route"
+            ],
+            0
+          ],
+          "x",
+          "y"
+        ]
+      ]
+    ]
+  ]
+}

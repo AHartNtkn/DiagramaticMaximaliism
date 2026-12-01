@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Q86 · Metric &amp; Conic Laboratory</title>
+  <style>
+    :root{--ink:#20333e;--muted:#62757d;--line:#d9e0dd;--paper:#f7f8f4;--card:#fff;--blue:#176c99;--blue-soft:#e5f0f4;--red:#a3413c;--green:#2d6d58}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #73a9c4;outline-offset:3px}
+    .topbar{padding:26px 36px 24px;border-bottom:1px solid var(--line);background:#eef2ec;display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:750;color:var(--muted)}h1{font-weight:620;font-size:29px;letter-spacing:-.035em;margin:5px 0}
+    .topbar p{margin:0;color:var(--muted);font-size:13px}.status-pill{white-space:nowrap;border:1px solid #b6d1c3;color:#305d4d;border-radius:20px;padding:7px 13px;background:#f6fbf6;font-size:12px}
+    .shell{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1800px;margin:auto;min-height:calc(100vh - 130px)}
+    aside{padding:24px 18px;border-right:1px solid var(--line)}.aside-heading{display:flex;align-items:center;justify-content:space-between;margin:0 4px 16px;font-size:12px;color:var(--muted)}
+    #group-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}#group-tabs button{border:1px solid var(--line);border-radius:16px;padding:5px 9px;background:transparent;color:var(--muted);font-size:11px}
+    #group-tabs button.active{background:var(--ink);border-color:var(--ink);color:#fff}.case-card{display:block;text-align:left;width:100%;padding:12px 13px;margin-bottom:8px;background:transparent;border:1px solid transparent;border-radius:9px;color:var(--ink)}
+    .case-card:hover{background:#edf1ed}.case-card.selected{background:white;border-color:#bed0d6;box-shadow:0 2px 5px #263e4d06}.case-kind{display:block;font-size:9px;letter-spacing:.12em;color:var(--blue);font-weight:700}
+    .case-card strong{display:block;font-weight:620;font-size:13px;margin-top:3px}.case-card small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}.case-card small:empty{display:none}
+    main{padding:26px 30px 36px;min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:20px}.toolbar h2{font-size:25px;font-weight:620;letter-spacing:-.025em;text-transform:capitalize;margin:2px 0}
+    #case-description{margin:0;color:var(--muted);font-size:13px}.toolbar-actions{display:flex;align-items:center;gap:8px}select,input{border:1px solid #bdcbc9;border-radius:6px;background:#fff;color:var(--ink);padding:7px 9px;min-width:0}
+    #case-select{max-width:200px;font-size:12px}.button{border:1px solid #c3d0cd;border-radius:6px;padding:8px 12px;background:white;color:var(--ink);font-size:12px;white-space:nowrap}
+    .button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.button:hover{filter:brightness(.97)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .metric{border:1px solid var(--line);border-radius:9px;padding:13px 17px;background:white;min-width:0}.metric span{font-size:11px;color:var(--muted);display:block}.metric strong{font-size:22px;font-weight:600;letter-spacing:-.03em;display:block;margin-top:2px;overflow-wrap:anywhere}
+    .metric.good strong{color:var(--green)}.metric.bad strong{color:var(--red)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}.stage{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+    #canvas{touch-action:none;user-select:none;background:#f6f7f3;min-height:260px}#canvas svg{width:100%;display:block;max-height:460px}.joint{cursor:grab}.joint-label{font:600 15px ui-sans-serif,system-ui;fill:#263e4d}
+    .svg-caption{font:11px ui-sans-serif,system-ui;fill:#657780}.svg-label{font:13px ui-sans-serif,system-ui;fill:#263e4d}.svg-heading{font:600 17px ui-sans-serif,system-ui;fill:#263e4d}
+    .canvas-legend{display:flex;flex-wrap:wrap;gap:18px;border-top:1px solid var(--line);padding:10px 16px;font-size:10px;color:var(--muted)}.legend-line{display:inline-block;width:20px;vertical-align:middle;border-top:3px solid #176c99;margin-right:5px}.legend-line.negative{border-top:3px dashed #b34b47}.legend-line.neutral{border-color:#87959c}
+    .controls{padding:16px;border-top:1px solid var(--line)}.control-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}.control-row:last-child{margin-bottom:0}.control-row label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+    .control-row input[type=text]{width:76px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace}.control-row input[type=range]{flex:1;min-width:120px;accent-color:var(--blue);padding:0}.control-label{font-size:12px;font-weight:600}
+    .hint{font-size:11px;color:var(--muted);margin:7px 0 0}.proof-panel{border:1px solid var(--line);border-radius:10px;padding:18px;background:white}.proof-panel h3{font-weight:600;font-size:14px;margin:0 0 12px}
+    .verdict{border-left:3px solid #bac8cf;padding:10px 12px;background:#f0f3f4;font-size:12px;line-height:1.6;margin-bottom:17px}.verdict.good{background:#eef6f0;border-color:#4f876b}.verdict.bad{background:#faf0ed;border-color:#b66d59}
+    .fact{padding:10px 0;border-bottom:1px solid #e7ece9}.fact:last-child{border-bottom:0}.fact span{display:block;font-size:10px;color:var(--muted)}.fact strong{font-size:12px;display:block;margin-top:2px;font-weight:600;overflow-wrap:anywhere}
+    .proof-panel .hint{margin-top:16px}.proof-section{margin-top:24px;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}.section-heading{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+    .section-heading h3{font-size:15px;margin:0;font-weight:600}.section-heading span{font-size:11px;color:var(--muted)}#proof-details{padding:12px 20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;align-items:start}
+    .matrix-block{min-width:0}.matrix-block h4{font-size:11px;font-weight:600;margin:10px 0 8px;color:#3e5866}.matrix-scroll{overflow:auto;padding:3px 0}.matrix{border-collapse:collapse;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;border-left:2px solid #b2c3ca;border-right:2px solid #b2c3ca}
+    .matrix td{padding:3px 9px;text-align:right;white-space:nowrap}.matrix tr:nth-child(even){background:#f8faf8}.matrix-block small{font-size:9px;color:var(--muted)}.empty-matrix{font-size:11px;color:var(--muted)}
+    .proof-callout{grid-column:1/-1;border:1px solid #d7e4e7;border-radius:7px;padding:12px 14px;background:#f3f8f9;font-size:12px;overflow-wrap:anywhere}.proof-callout strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:500}
+    .muted{font-size:11px;color:var(--muted);grid-column:1/-1}.proof-section details{grid-column:1/-1}.proof-section summary{font-size:12px;cursor:pointer;color:var(--blue);padding:9px 0}.proof-section details .matrix-block{display:inline-block;margin-right:20px;vertical-align:top;max-width:100%}
+    #motion-note{font-size:12px;margin:12px 1px;color:#5a6870;overflow-wrap:anywhere}#motion-note:empty{display:none}.error{color:#8a2d2a;background:#fff0ed;border:1px solid #e5c5be;border-radius:8px;padding:12px 15px;font-size:12px;margin-bottom:16px}
+    .state-details{margin-top:20px}.state-details summary{cursor:pointer;font-size:11px;color:var(--muted)}pre{font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf1ed;padding:15px;border-radius:8px}
+    footer{font-size:10px;color:var(--muted);margin-top:22px;display:flex;gap:24px;justify-content:space-between}[hidden]{display:none!important}
+    @media(max-width:1180px){.shell{grid-template-columns:225px minmax(0,1fr)}main{padding:24px 20px}.workspace{grid-template-columns:minmax(0,1fr)}.proof-panel{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.proof-panel h3{grid-column:1/-1}.proof-panel .hint{grid-column:1/-1}.toolbar{flex-wrap:wrap}.toolbar-actions{margin-left:auto}}
+    @media(max-width:780px){.topbar{padding:20px;align-items:flex-start}.topbar h1{font-size:23px}.status-pill{display:none}.shell{display:block}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 20px}.aside-heading{margin-bottom:10px}#group-tabs{margin-bottom:10px}#case-list{display:flex;overflow:auto;gap:8px}.case-card{flex:0 0 185px;margin:0}.case-card small{display:none}main{padding:20px 14px}.metrics{gap:7px}.metric{padding:10px}.metric strong{font-size:20px}.metric span{font-size:10px}.toolbar h2{font-size:23px}.toolbar-actions{width:100%;margin:0}#case-select{flex:1;max-width:none}#proof-details{grid-template-columns:minmax(0,1fr);padding:10px 14px 18px}.proof-panel{display:block}.section-heading{display:block}.section-heading span{display:block;margin-top:4px}footer{display:block}.canvas-legend{gap:12px;font-size:9px}}
+    @media print{aside,.controls,.toolbar-actions,.state-details{display:none}.shell{display:block}main{padding:0}.topbar{padding:0 0 15px}.workspace{grid-template-columns:2fr 1fr}.proof-panel{display:block}.proof-section{break-inside:avoid}footer{margin-top:12px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">Q86 · Diagrammatic realizability</div><h1>Metric &amp; Conic Laboratory</h1><p>Exact certificates for distances, semidefinite constraints, and bar frameworks.</p></div>
+    <div class="status-pill">Offline · Rational arithmetic</div>
+  </header>
+  <div class="shell">
+    <aside aria-label="Case navigation">
+      <div class="aside-heading"><strong>Contrasting worlds</strong><span id="case-count"></span></div>
+      <nav id="group-tabs" aria-label="World filters"></nav>
+      <div id="case-list"></div>
+    </aside>
+    <main>
+      <div class="toolbar">
+        <div><div class="eyebrow" id="kind-label"></div><h2 id="case-title"></h2><p id="case-description"></p></div>
+        <div class="toolbar-actions"><select id="case-select" aria-label="Select case"></select><button type="button" class="button" id="reset-button">Reset case</button></div>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="metrics" class="metrics"></div>
+      <div class="workspace">
+        <section class="stage" aria-label="Interactive mathematical view">
+          <div id="canvas"></div>
+          <div class="canvas-legend"><span><i class="legend-line"></i>Positive stress</span><span><i class="legend-line negative"></i>Negative stress</span><span><i class="legend-line neutral"></i>Unstressed edge</span></div>
+          <div class="controls" id="edm-controls"><p class="hint">The geometry is a screen projection. Matrices, inertia, dimensions, and obstruction values below are exact.</p></div>
+          <div class="controls" id="lmi-controls" hidden>
+            <div id="face-control" class="control-row"><span class="control-label" id="face-label"></span><input type="range" id="face-slider" min="0" max="1" step="1" value="0" aria-label="Facial reduction stage"></div>
+            <div id="correlation-controls" class="control-row" hidden><label>x <input type="text" id="corr-x" value="0"></label><label>y <input type="text" id="corr-y" value="0"></label><button type="button" class="button primary" id="correlation-button">Test rational point</button></div>
+            <div id="curve-control" class="control-row" hidden><label>Curve t ≥ 1 <input type="range" id="curve-t" min="1" max="12" step="1" value="1"></label></div>
+            <p class="hint">Face restrictions retain every original affine equality, including its right-hand side.</p>
+          </div>
+          <div class="controls" id="rigidity-controls" hidden>
+            <div class="control-row" id="square-control"><span class="control-label">Finite four-bar motion</span><input type="range" id="square-slider" min="1" max="48" step="1" value="16" aria-label="Rational four-bar parameter"><span id="square-t" class="control-label">t = 1</span></div>
+            <div class="control-row"><select id="vertex-select" aria-label="Vertex to edit"></select><label>x <input type="text" id="poke-x"></label><label>y <input type="text" id="poke-y"></label><label id="poke-z-label" hidden>z <input type="text" id="poke-z" value="0"></label><button type="button" class="button primary" id="poke-button">Apply coordinates</button></div>
+            <div class="control-row"><button type="button" class="button" id="alternate-button" hidden>Show verified flip</button><span class="control-row" id="infinitesimal-control" hidden><label>ε <input type="text" id="infinitesimal-scale" value="1/100"></label><button type="button" class="button" id="infinitesimal-button">Apply infinitesimal displacement</button></span></div>
+            <p class="hint">Dragging uses a rational 1/16 grid. A vertex edit may change bar lengths. An infinitesimal flex alone does not establish a finite mechanism.</p>
+          </div>
+        </section>
+        <section class="proof-panel" aria-label="Certificate interpretation">
+          <h3>What the calculation proves</h3><div id="verdict" class="verdict"></div><div id="facts"></div>
+          <p class="hint">All displayed claims are recomputed from the input using BigInt fractions. Numerical conversion is used only to draw the figure.</p>
+        </section>
+      </div>
+      <p id="motion-note" aria-live="polite"></p>
+      <section class="proof-section"><div class="section-heading"><h3>Exact evidence</h3><span>Rational congruence preserves inertia; its pivots are not eigenvalues.</span></div><div id="proof-details"></div></section>
+      <details class="state-details"><summary>Independent exact state summary</summary><pre id="state-json"></pre></details>
+      <footer><span>Q86 · Schoenberg, facial reduction, and equilibrium stress</span><span>No network access or external runtime dependencies</span></footer>
+    </main>
+  </div>
+  <script id="q86-data" type="application/json">@@Q86_DATA@@</script>
+  <script>@@Q86_SCRIPT@@</script>
+</body>
+</html>
