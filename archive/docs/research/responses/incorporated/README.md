@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle ce4ba24
+
+[Q73 (bidirectional multi-view lenses & counterfactual highlighting), Q74 (visual counterexample synthesis & refutation-by-dragging), and Q75 (condition-number & $\varepsilon$-robust finite-resolution realizability) — all three independently replayed and closed; plus Q72 partial incorporation (hybrid `D2` dragging reports, proofs & offline `demo.html` verified; companion `Q72-resolution.zip` pending) and duplicate Q67 zip ignored](bundle-ce4ba24/README.md)
+
 ## Bundle a24750f
 
 [Q67 closure (inverse law absorption, universal substrates, table-only Alexander Latin & submodular-base inverse theorems, smooth leaf-relation quotients, sharp 2-pane mean splitting, pure-stdlib `Q67-verifier.py`, `62` formal cases & `132` tests)](bundle-a24750f/README.md)

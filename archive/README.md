@@ -38,6 +38,10 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q69 | [Speculative-rendering (`D2` / Dragology) well-posedness & render-for-draggability report, proofs, zip and demo](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/00c68f7/docs/research/responses/pending/Q69) |
 | Q70 | [Newton-polytope / SONC & rational-SOS visual proof discovery report, proofs, zip and explorer](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/00c68f7/docs/research/responses/pending/Q70) |
 | Q71 | [Direct-manipulation proof-by-dragging compiler, isolated checker, proofs and workbench bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/00c68f7/docs/research/responses/pending/Q71-complete.zip) |
+| Q72 | [Hybrid continuous–discrete `D2` dragging reports, proofs, holdout and demo (partial; companion zip pending)](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/ce4ba24/docs/research/responses/pending/Q72) |
+| Q73 | [Certified bidirectional multi-view lenses & counterfactual highlighting complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/ce4ba24/docs/research/responses/pending/Q73-complete.zip) |
+| Q74 | [Visual counterexample synthesis & interactive refutation-by-dragging complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/ce4ba24/docs/research/responses/pending/Q74-resolution.zip) |
+| Q75 | [Condition-number & $\varepsilon$-robust diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/ce4ba24/docs/research/responses/pending/Q75-certified-robustness.zip) |
 
 For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
 

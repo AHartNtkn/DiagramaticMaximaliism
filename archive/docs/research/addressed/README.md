@@ -2,6 +2,14 @@
 
 ## Results established during frontier review
 
+- [Q72 · Hybrid continuous–discrete `D2` dragging & Dragology combinators: derivative-bound patches, atomic-latch variation bound & impossible `(+,+,-)` bit refutation, 5-site Delaunay transverse active corner (`det = -96`), overlapping-disc holdout walls, offline `demo.html` (Partial incorporation; companion `Q72-resolution.zip` pending)](Q72.md) · [Bundle ce4ba24](../responses/incorporated/bundle-ce4ba24/README.md)
+
+- [Q73 · Certified bidirectional multi-view lenses, coupled law absorption & causal cross-view highlighting: refutes universal PutPut failure via constant-complement product lenses, proves edit-pair stabilizer $G_{(s,v)}$ lift obstructions & strict/anchored counterfactual provenance (`109` tests, `60,934` Node checks, blind 64-automata holdout) (Closed)](Q73.md) · [Bundle ce4ba24](../responses/incorporated/bundle-ce4ba24/README.md)
+
+- [Q74 · Automated visual counterexample synthesis, structural obstruction witnesses & interactive refutation-by-dragging: proves H10/path/threshold obstructions, bounded + global infinite Pareto fronts, `89` tests, `4,344` Node states, blind false cubic & blind true quadratic (SOS-proved) holdouts (Closed)](Q74.md) · [Bundle ce4ba24](../responses/incorporated/bundle-ce4ba24/README.md)
+
+- [Q75 · Condition-number & $\varepsilon$-robust diagrammatic realizability: exact $N$-target packing $\frac{1}{2(\lceil\sqrt{N}\rceil-1)}$, exponential midpoint-chain $\mu_n^* = 2^{-n-1}$, monic coefficient vs. root radii, grid-snap non-monotonicity, `17` isolated `-I` systems, `18` LP optima, blind `1/10007` oblique quadrilateral gain `536169/203` (Closed)](Q75.md) · [Bundle ce4ba24](../responses/incorporated/bundle-ce4ba24/README.md)
+
 - [Q67 · Inverse law absorption & universal geometric substrates: separates initiality from minimum dimension & canonicity, proves table-only Latin Alexander isotope recovery, submodular-base root-edge criterion, intrinsic smooth leaf-relation quotients + Möbius return-holonomy obstruction, sharp 2-pane mean split, and PL-subdivision undecidability (`62` cases, `132` tests) (Closed)](Q67.md) · [Bundle a24750f](../responses/incorporated/bundle-a24750f/README.md)
 
 - [Q69 · Speculative-rendering (`D2` / Dragology) well-posedness, render-for-draggability synthesis & rewrite-path coherence: Voronoi separation & $\delta/2$ margin, Federer reach across 6 analytic families, covering-space memory, quotient–discrimination conflict, `17` isolated `-I` systems, blind $K_3$ 4-chip holdout (Closed)](Q69.md) · [Bundle 00c68f7](../responses/incorporated/bundle-00c68f7/README.md)
