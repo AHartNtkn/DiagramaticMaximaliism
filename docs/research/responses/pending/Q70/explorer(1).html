@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q70 · Exact Newton-polytope explorer</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ed;--ink:#192e39;--muted:#53646d;--line:#d5dcd8;--blue:#256d99;--orange:#bc591f;--green:#197453;--red:#b12c3c;--white:#fffefa;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1440px;margin:auto;padding:32px 36px 60px}header{display:flex;justify-content:space-between;gap:32px;border-bottom:1px solid var(--line);padding-bottom:24px}.eyebrow{font:700 12px/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}h1{font-size:clamp(28px,3.2vw,44px);line-height:1.13;letter-spacing:-.045em;margin:12px 0}h2{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}h3{font-size:15px;margin:0 0 7px}p{margin:7px 0}header p{max-width:760px;color:var(--muted)}.stamp{align-self:center;white-space:nowrap;font:12px var(--mono);padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--white)}.panel{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:22px;min-width:0}.controls{display:grid;grid-template-columns:1.1fr 2fr;gap:24px;margin:24px 0 16px}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.control-head{display:flex;justify-content:space-between;align-items:center;gap:10px}label{display:block;font-weight:650;font-size:13px;margin-bottom:7px}select,input[type=text],textarea{width:100%;font:14px var(--mono);color:var(--ink);background:white;border:1px solid #aebcbf;border-radius:6px;padding:10px}select{font-family:inherit}input[type=range]{width:100%;accent-color:var(--blue);margin:11px 0 2px;cursor:pointer}output,.number{font-family:var(--mono);font-weight:700}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}button,.file-button{font:600 13px system-ui;border:1px solid #b4c2c5;border-radius:6px;padding:8px 12px;cursor:pointer;background:#f3f7f6;color:var(--ink)}button:hover,.file-button:hover{background:#e7eeed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d19538;outline-offset:3px}button.primary{background:var(--blue);color:white;border-color:var(--blue)}.muted{color:var(--muted);font-size:13px}.tiny{font-size:12px}.polynomial{font:600 17px/1.8 var(--mono);overflow-wrap:anywhere}.status-row{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:12px 0 18px}.badge{font:700 12px var(--mono);padding:7px 10px;border-radius:5px;white-space:nowrap;background:#e6eee9;color:var(--green)}.badge.unknown{background:#fff1d6;color:#8c5a08}.badge.counterexample{background:#fbe6e7;color:var(--red)}.charts{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.chart-title{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.chart-tag{font:11px var(--mono);color:var(--muted);white-space:nowrap}.plot{display:block;width:100%;height:auto;margin:12px 0 4px;overflow:visible}.plot text{font-family:var(--mono)}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}.blue{background:var(--blue)}.orange{background:var(--orange)}.red{background:var(--red)}.green{background:var(--green)}.rose{background:#9b3769}.math{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}.circuit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0}.circuit{padding:16px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;background:white}.circuit:nth-child(2){border-left-color:var(--orange)}.circuit.invalid{background:#fff8f3}.check{color:var(--green);font-weight:700}.fail{color:var(--red);font-weight:700}.section-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin:18px 0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font:12px var(--mono);margin-top:12px}th,td{padding:9px 10px;border-bottom:1px solid #e4e8e4;text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:700;color:var(--muted);background:#f5f6ef}tr.negative td:first-child{color:#983361;font-weight:700}.callout{padding:12px 15px;border-left:3px solid #c9a158;background:#fbf6e8;font-size:13px;margin-top:14px}.probe{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:12px}.probe label{margin-bottom:4px}.probe button{height:41px}.probe-result{font:13px var(--mono);margin-top:10px;min-height:23px}.import{margin-top:18px}.import summary{font-weight:700;cursor:pointer}.import textarea{min-height:130px;margin-top:12px;resize:vertical}footer{font-size:12px;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:16px}.hidden{display:none!important}a{color:var(--blue)}#import-error{color:var(--red);font-size:13px;white-space:pre-wrap}.locus-caption{min-height:62px}.budget{font-size:12px;font-family:var(--mono)}.locus-key{height:9px;width:110px;border-radius:8px;background:linear-gradient(90deg,#db8b8d,#faf9f1,#65a888);display:inline-block;margin-right:8px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:900px){main{padding:24px 18px}.charts,.section-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr;gap:18px}.stamp{display:none}header{padding-bottom:16px}.panel{padding:17px}.status-row{align-items:flex-start}.control-grid{gap:12px}}@media(max-width:520px){.control-grid{grid-template-columns:1fr}h1{font-size:30px}.probe{grid-template-columns:1fr 1fr}.probe button{grid-column:1/-1}.status-row{flex-direction:column;gap:8px}.chart-tag{display:none}.plot{margin-left:-8px;width:calc(100% + 16px)}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">Q70 / visual proof laboratory</div><h1>From exponents to exact certificates</h1><p>Move coefficients, inspect a simplex, and compare an exact circuit inequality with polynomial values. Exponent space and variable space have separate coordinates.</p></div><div class="stamp">Offline · BigInt rational arithmetic</div></header>
+<section class="panel controls" aria-label="Explorer controls">
+<div><label for="example">Polynomial</label><select id="example"><option value="motzkin">Motzkin · sharp coefficient threshold</option><option value="split">Two circuits · quadrilateral triangulation</option><option value="choi">Choi–Lam · three-variable projection</option><option value="import" disabled>Imported polynomial / certificate</option></select><div class="buttons"><button id="reset">Reset coefficients</button><button id="export">Export current certificate</button></div><p class="muted">Rational values are reduced exactly. Sliders move by 1/10.</p></div>
+<div id="motzkin-controls"><div class="control-head"><label for="tail">Magnitude of the negative coefficient t</label><output id="tail-value" for="tail">3</output></div><input id="tail" type="range" min="0" max="40" step="1" value="30"><div class="buttons"><button data-tail="20">t = 2 · strict</button><button data-tail="30">t = 3 · sharp</button><button data-tail="31">t = 31/10 · negative</button></div></div>
+<div id="split-controls" class="control-grid hidden"><div><div class="control-head"><label for="split-b">Coefficient at B allocated to triangle 1</label><output id="split-b-value" for="split-b">1</output></div><input id="split-b" type="range" min="1" max="19" step="1" value="10"><p id="budget-b" class="budget"></p></div><div><div class="control-head"><label for="split-c">Coefficient at C allocated to triangle 1</label><output id="split-c-value" for="split-c">1</output></div><input id="split-c" type="range" min="1" max="19" step="1" value="10"><p id="budget-c" class="budget"></p></div></div>
+<div id="static-controls" class="hidden muted">The imported certificate is checked against its exact coefficient sum, exponent equations, parity, and rational product bounds. SOS and rational-SOS proofs remain the responsibility of the isolated Python checker.</div>
+</section>
+<div class="status-row"><div><div id="polynomial" class="polynomial"></div><div id="domain-note" class="muted"></div></div><div id="status" class="badge" role="status"></div></div>
+<div class="charts">
+<section class="panel"><div class="chart-title"><div><h2>Exponent geometry</h2><p id="exponent-subtitle" class="muted"></p></div><span class="chart-tag">α-space</span></div><svg id="exponent-plot" class="plot" viewBox="0 0 620 410" role="img" aria-label="Exponent simplex and exact exponent labels"></svg><div class="legend"><span><i class="dot blue"></i>Outer exponents / circuit 1</span><span id="second-legend"><i class="dot orange"></i>Circuit 2</span><span><i class="dot rose"></i>Inner exponents</span></div><p id="geometry-note" class="muted"></p></section>
+<section class="panel"><div class="chart-title"><div><h2>Polynomial values &amp; exact points</h2><p id="slice-note" class="muted"></p></div><span class="chart-tag">x,y-space</span></div><svg id="locus-plot" class="plot" viewBox="0 0 520 410" role="img" aria-label="Variable-space plot with exact zero and counterexample points"></svg><div class="legend"><span><i class="locus-key"></i>Negative → zero → positive</span><span><i class="dot green"></i>Exact zero</span><span><i class="dot red"></i>Exact negative value</span></div><p id="locus-caption" class="muted locus-caption"></p><div class="probe"><div><label for="probe-x">Exact x</label><input id="probe-x" type="text" value="1"></div><div><label for="probe-y">Exact y</label><input id="probe-y" type="text" value="1"></div><button id="probe">Evaluate point</button></div><div id="probe-result" class="probe-result" aria-live="polite"></div></section>
+</div>
+<section id="circuit-cards" class="circuit-grid" aria-label="Exact circuit checks"></section>
+<div class="section-grid">
+<section class="panel"><h2>Coefficient table &amp; allocation audit</h2><p class="muted">Each column records an exact polynomial summand. Their row sums must equal the input coefficient.</p><div class="table-wrap"><table id="coefficient-table"><thead></thead><tbody></tbody></table></div><p id="reconstruction" class="muted"></p></section>
+<section class="panel"><h2>What the picture establishes</h2><p class="muted">The simplex organizes the affine relation β = Σ λᵢαᵢ. Coordinate arithmetic checks λᵢ &gt; 0, Σ λᵢ = 1, affine independence, and even outer exponents on ℝⁿ. A coefficient table records coefficients but does not by itself display that convex relation.</p><div class="callout"><strong>Weighted AM–GM is an external theorem.</strong> The numerical inequality |b|ᴰ ≤ ∏(aᵢ/λᵢ)ᴰλᵢ and coefficient reconstruction are checked with BigInt rationals. Even parity and the equality sign condition require exact checks. Convex containment alone does not prove nonnegativity.</div><p class="muted"><strong>Pixels do not certify exactness.</strong> SVG positions and heatmap shading use floating-point numbers. Exact labels and verification results come from rational arithmetic; use <code>python3 -I checker.py</code> for the independent checker.</p><p class="muted">Proofs and qualifications: <a href="PROOFS.md">PROOFS.md</a> · <a href="SCHEMA.md">certificate schema</a>.</p></section>
+</div>
+<details class="panel import"><summary>Import raw polynomial JSON or a q70.v1 certificate</summary><p class="muted">Paste JSON or choose a local file. Raw input supports single-circuit discovery and nonnegative monomial sums; full multi-circuit synthesis is provided by the Python engine. Imported SOS and rational-SOS certificates are displayed as unverified here. Browser limits: 1–6 variables, 500 terms, 256 circuits, exponents ≤ 100, total degree ≤ 512, rational text ≤ 2048 characters and numerator/denominator ≤ 4096 bits, intermediate arithmetic ≤ 65536 bits, denominator clearing D ≤ 4096, and files ≤ 4 MiB. Imports are normalized; exports retain only the exact q70.v1 fields.</p><textarea id="import-json" spellcheck="false" aria-label="JSON polynomial or certificate"></textarea><div class="buttons"><button id="import-button" class="primary">Import and check</button><label class="file-button">Choose local JSON<input id="import-file" class="sr-only" type="file" accept=".json,application/json"></label></div><div id="import-error" role="alert"></div></details>
+<footer>Self-contained document: no network requests, external fonts, libraries, or server. The exported JSON uses the same exact values shown in the audit. Plotted values and sampled rational points do not establish a complete zero locus for arbitrary imported input.</footer>
+</main>
+<script id="core">
+'use strict';
+const Q70 = (() => {
+  const LIMIT={inputBits:4096,text:2048,intermediateBits:65536,circuits:256,fileBytes:4*1024*1024,operations:500000};
+  const abs = x => x < 0n ? -x : x;
+  const bitLength=x=>x===0n?0:abs(x).toString(2).length;
+  let operations=null;
+  function tick(n=1){if(operations!==null){operations+=n;if(operations>LIMIT.operations)throw Error('browser arithmetic operation resource limit exceeded');}}
+  function bounded(fn){if(operations!==null)return fn();operations=0;try{return fn();}finally{operations=null;}}
+  function utf8Bytes(s){let n=0;for(const ch of s){const c=ch.codePointAt(0);n+=c<=127?1:c<=2047?2:c<=65535?3:4;if(n>LIMIT.fileBytes)return n;}return n;}
+  function fitsDocument(d){return utf8Bytes(JSON.stringify(d,null,2)+'\n')<=LIMIT.fileBytes;}
+  function gcd(a,b) { a=abs(a); b=abs(b); while(b){const t=a%b;a=b;b=t;} return a; }
+  function F(n,d=1n) { if(d===0n)throw Error('zero denominator');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);n/=g;d/=g;if(bitLength(n)>LIMIT.intermediateBits||bitLength(d)>LIMIT.intermediateBits)throw Error('intermediate rational bit resource limit exceeded');return {n,d}; }
+  function inputFraction(q){if(bitLength(q.n)>LIMIT.inputBits||bitLength(q.d)>LIMIT.inputBits)throw Error('rational input bit resource limit exceeded');const s=q.d===1n?String(q.n):q.n+'/'+q.d;if(s.length>LIMIT.text)throw Error('rational input text resource limit exceeded');return q;}
+  function parse(v) {
+    if(v && typeof v.n==='bigint' && typeof v.d==='bigint')return v;
+    if(typeof v==='bigint')return inputFraction(F(v));
+    if(typeof v==='number' && !Number.isSafeInteger(v))throw Error('Use rational strings instead of inexact numbers');
+    const s=String(v).trim();if(s.length>LIMIT.text)throw Error('rational input text resource limit exceeded');
+    if(/^[+-]?\d+\/[+-]?\d+$/.test(s)){const p=s.split('/');return inputFraction(F(BigInt(p[0]),BigInt(p[1])));}
+    if(/^[+-]?\d+$/.test(s))return inputFraction(F(BigInt(s)));
+    if(/^[+-]?\d+\.\d+$/.test(s)){const neg=s.startsWith('-'),u=s.replace(/^[+-]/,'').split('.');return inputFraction(F(BigInt(u.join(''))*(neg?-1n:1n),10n**BigInt(u[1].length)));}
+    throw Error('Invalid rational: '+s);
+  }
+  const str=a=>{a=parse(a);return a.d===1n?String(a.n):a.n+'/'+a.d;};
+  const inputRational=a=>str(inputFraction(parse(a)));
+  const plus=(a,b)=>{tick();a=parse(a);b=parse(b);return F(a.n*b.d+b.n*a.d,a.d*b.d);};
+  const neg=a=>{a=parse(a);return F(-a.n,a.d);};
+  const times=(a,b)=>{tick();a=parse(a);b=parse(b);return F(a.n*b.n,a.d*b.d);};
+  const div=(a,b)=>{tick();a=parse(a);b=parse(b);return F(a.n*b.d,a.d*b.n);};
+  const cmp=(a,b)=>{a=parse(a);b=parse(b);const z=a.n*b.d-b.n*a.d;return z<0n?-1:z>0n?1:0;};
+  const power=(a,k)=>{a=parse(a);k=BigInt(k);if(k<0n)throw Error('negative arithmetic exponent');for(const z of [abs(a.n),a.d])if(z>1n&&BigInt(bitLength(z))*k>BigInt(LIMIT.intermediateBits))throw Error('power bit resource limit exceeded');tick(Math.max(1,bitLength(k)));return F(a.n**k,a.d**k);};
+  const float=a=>{a=parse(a);return Number(a.n)/Number(a.d);};
+  const key=e=>e.join(',');
+  const even=e=>e.every(x=>x%2===0);
+  function exponent(e,n) {if(!Array.isArray(e)||e.length!==n)throw Error('exponent dimension mismatch');if(!e.every(v=>Number.isInteger(v)&&v>=0&&v<=100))throw Error('exponents must be integers from 0 through 100');if(e.reduce((s,v)=>s+v,0)>512)throw Error('total degree exceeds the limit 512');return e.slice();}
+  function problem(p) {
+    if(!p||!Number.isInteger(p.nvars)||p.nvars<1||p.nvars>6)throw Error('nvars must be an integer from 1 through 6');
+    if(!['R','nonnegative'].includes(p.domain))throw Error('domain must be R or nonnegative');
+    if(!Array.isArray(p.terms)||p.terms.length>500)throw Error('terms must be a list with at most 500 entries');
+    const sums=new Map();for(const t of p.terms){if(!Array.isArray(t)||t.length!==2)throw Error('Each term is [exponent, coefficient]');const e=exponent(t[0],p.nvars),k=key(e);sums.set(k,{exp:e,coeff:plus(sums.get(k)?.coeff||'0',t[1])});}
+    return {nvars:p.nvars,domain:p.domain,terms:[...sums.values()].filter(t=>t.coeff.n!==0n).sort((a,b)=>key(a.exp).localeCompare(key(b.exp))).map(t=>[t.exp,inputRational(t.coeff)])};
+  }
+  function soncCertificate(cert,p){
+    if(!cert||!Array.isArray(cert.circuits)||cert.circuits.length>LIMIT.circuits)throw Error('circuits must be a list with at most 256 entries');
+    const circuits=cert.circuits.map(c=>{if(!c||!Array.isArray(c.outer)||!c.inner)throw Error('Each circuit requires outer and inner records');if(c.outer.length<2||c.outer.length>p.nvars+1)throw Error('Circuit requires 2 through n+1 vertices');return {outer:c.outer.map(v=>({exp:exponent(v.exp,p.nvars),coeff:inputRational(v.coeff),weight:inputRational(v.weight)})),inner:{exp:exponent(c.inner.exp,p.nvars),coeff:inputRational(c.inner.coeff)}};});
+    return {circuits,remainder:problem({nvars:p.nvars,domain:p.domain,terms:cert.remainder||[]}).terms};
+  }
+  function barycentric(vertices,beta) {
+    if(!Array.isArray(vertices)||vertices.length<2)throw Error('At least two affinely independent vertices are required');
+    const n=beta.length,m=vertices.length;vertices.forEach(v=>exponent(v,n));exponent(beta,n);
+    const rows=Array.from({length:n+1},(_,r)=>[...vertices.map(v=>parse(r===n?'1':String(v[r]))),parse(r===n?'1':String(beta[r]))]);
+    let pivot=0;const where=[];
+    for(let col=0;col<m;col++){
+      const r=rows.findIndex((row,i)=>i>=pivot&&row[col].n!==0n);if(r<0)throw Error('Outer exponents are not affinely independent');
+      [rows[pivot],rows[r]]=[rows[r],rows[pivot]];const factor=rows[pivot][col];rows[pivot]=rows[pivot].map(v=>div(v,factor));
+      for(let i=0;i<rows.length;i++)if(i!==pivot){const f=rows[i][col];rows[i]=rows[i].map((v,j)=>plus(v,neg(times(f,rows[pivot][j]))));}
+      where[col]=pivot++;
+    }
+    if(rows.some(row=>row.slice(0,m).every(v=>v.n===0n)&&row[m].n!==0n))throw Error('Inner exponent is outside the affine span');
+    return where.map(r=>str(rows[r][m]));
+  }
+  function evaluate(p,point) {
+    p=problem(p);if(!Array.isArray(point)||point.length!==p.nvars)throw Error('point dimension mismatch');const q=point.map(parse);let sum=parse('0');
+    for(const [e,c] of p.terms){let v=parse(c);e.forEach((k,i)=>v=times(v,power(q[i],k)));sum=plus(sum,v);}return str(sum);
+  }
+  function checkCircuit(c,p) {
+    const result={valid:false,errors:[],weights:[],D:null,left:null,right:null,relation:'?'};
+    try{
+      if(!c||!Array.isArray(c.outer))throw Error('Circuit outer list is missing');
+      if(c.outer.length<2||c.outer.length>p.nvars+1)throw Error('Circuit requires 2 through n+1 vertices');
+      const vertices=c.outer.map(v=>exponent(v.exp,p.nvars)),beta=exponent(c.inner.exp,p.nvars),b=parse(c.inner.coeff);
+      if(c.outer.some(v=>cmp(v.coeff,'0')<=0))throw Error('Every outer coefficient must be positive');
+      if(p.domain==='R'&&vertices.some(v=>!even(v)))throw Error('Outer exponents must be even on R');
+      if(b.n===0n)throw Error('Circuit inner coefficient must be nonzero');
+      if(b.n>0n&&(p.domain==='nonnegative'||even(beta)))throw Error('Benign positive inner terms must be encoded as remainder');
+      const weights=barycentric(vertices,beta);result.weights=weights;
+      if(weights.some(w=>cmp(w,'0')<=0))throw Error('Every barycentric weight must be strictly positive');
+      if(c.outer.some((v,i)=>str(v.weight)!==weights[i]))throw Error('Supplied weights disagree with exact exponent equations');
+      let D=1n;for(const w of weights){const d=parse(w).d;D=D/gcd(D,d)*d;}if(D>4096n)throw Error('Browser denominator-clearing limit D = 4096 exceeded');
+      let rhs=parse('1');weights.forEach((w,i)=>{const q=parse(w);rhs=times(rhs,power(div(c.outer[i].coeff,q),D*q.n/q.d));});
+      const lhs=power(F(abs(b.n),b.d),D);result.D=String(D);result.left=str(lhs);result.right=str(rhs);result.relation=cmp(lhs,rhs)<0?'<':cmp(lhs,rhs)>0?'>':'=';
+      result.valid=cmp(lhs,rhs)<=0;
+      if(!result.valid)result.errors.push('The exact circuit-number bound fails');
+    }catch(error){result.errors.push(error.message);}
+    return result;
+  }
+  function termMap(terms,n){const m=new Map();for(const [raw,c]of terms){const e=exponent(raw,n),k=key(e);m.set(k,plus(m.get(k)||'0',c));}for(const [k,v]of m)if(v.n===0n)m.delete(k);return m;}
+  function sameMaps(a,b){return a.size===b.size&&[...a].every(([k,v])=>b.has(k)&&cmp(v,b.get(k))===0);}
+  function circuitTerms(c){return c.outer.map(v=>[v.exp,v.coeff]).concat([[c.inner.exp,c.inner.coeff]]);}
+  function findWitness(p,candidate){
+    const points=[];if(candidate)points.push(candidate);points.push(Array(p.nvars).fill('1'));
+    for(const point of points){try{if(!Array.isArray(point)||point.length!==p.nvars||p.domain==='nonnegative'&&point.some(x=>cmp(x,'0')<0))continue;const value=inputRational(evaluate(p,point));if(cmp(value,'0')<0)return {point:point.map(inputRational),value};}catch{}}
+    return null;
+  }
+  function analyze(document) {
+    const p=problem(document.problem);let cert=document.certificate||{},cs=[];
+    const result={status:'unknown',circuits:[],reconstruction:false,remainderValid:false,witness:null,errors:[]};
+    if(['proved_sos','proved_rational_sos'].includes(document.status)){result.errors.push('This browser does not verify SOS or rational-SOS certificates; run the isolated Python checker');return result;}
+    if(cert.circuits!==undefined){try{cert=soncCertificate(cert,p);cs=cert.circuits;}catch(error){result.errors.push(error.message);return result;}}
+    result.circuits=cs.map(c=>checkCircuit(c,p));
+    if(Array.isArray(cert.circuits)){
+      try{
+        const rem=cert.remainder||[],all=cs.flatMap(circuitTerms).concat(rem);
+        result.reconstruction=sameMaps(termMap(p.terms,p.nvars),termMap(all,p.nvars));
+        result.remainderValid=rem.every(([e,c])=>cmp(c,'0')>=0&&(p.domain==='nonnegative'||even(exponent(e,p.nvars))));
+        if(!result.reconstruction)result.errors.push('Circuit sum plus remainder differs from the input polynomial');
+        if(!result.remainderValid)result.errors.push('Remainder has a negative coefficient or a forbidden odd exponent');
+        if(result.reconstruction&&result.remainderValid&&result.circuits.every(c=>c.valid)){if(!fitsDocument({schema:'q70.v1',problem:p,status:'proved_sonc',certificate:cert}))throw Error('exported file size exceeds 4 MiB');result.status='proved_sonc';}
+      }catch(error){result.errors.push(error.message);}
+    }
+    const witness=findWitness(p,cert.point||cert.witness?.point);if(witness){result.witness=witness;result.status='counterexample';}
+    return result;
+  }
+  function rawDocument(input) {
+    const p=problem(input),cs=[],rem=[];
+    const outer=p.terms.filter(([e,c])=>cmp(c,'0')>0&&(p.domain==='nonnegative'||even(e)));
+    const tails=p.terms.filter(t=>!outer.includes(t));
+    if(tails.length===0)rem.push(...p.terms);
+    else if(tails.length===1&&outer.length>=2&&outer.length<=p.nvars+1){
+      try{const w=barycentric(outer.map(t=>t[0]),tails[0][0]);cs.push({outer:outer.map(([exp,coeff],i)=>({exp,coeff,weight:w[i]})),inner:{exp:tails[0][0],coeff:tails[0][1]}});}catch{}
+    }
+    const d={schema:'q70.v1',problem:p,status:'unknown',certificate:{circuits:cs,remainder:rem}};d.status=analyze(d).status;return d;
+  }
+  function motzkin(tail='3') {
+    const t=str(tail);if(cmp(t,'0')<0)throw Error('tail must be nonnegative');
+    const outer=[{exp:[0,0],coeff:'1',weight:'1/3'},{exp:[4,2],coeff:'1',weight:'1/3'},{exp:[2,4],coeff:'1',weight:'1/3'}];
+    if(t==='0'){const terms=outer.map(v=>[v.exp,v.coeff]);return {schema:'q70.v1',problem:{nvars:2,domain:'R',terms},status:'proved_sonc',certificate:{circuits:[],remainder:terms}};}
+    const circuit={outer,inner:{exp:[2,2],coeff:str(neg(t))}};
+    return {schema:'q70.v1',problem:{nvars:2,domain:'R',terms:circuitTerms(circuit)},status:'proved_sonc',certificate:{circuits:[circuit],remainder:[]}};
+  }
+  function split(b='1',c=b) {
+    b=str(b);c=str(c);if(cmp(b,'0')<=0||cmp(b,'2')>=0||cmp(c,'0')<=0||cmp(c,'2')>=0)throw Error('Splits must lie strictly between 0 and 2');
+    const v=(exp,coeff)=>({exp,coeff,weight:'1/3'});
+    const cs=[{outer:[v([0,0],'1'),v([4,2],b),v([2,4],c)],inner:{exp:[2,2],coeff:'-3'}},{outer:[v([4,2],str(plus('2',neg(b)))),v([6,6],'1'),v([2,4],str(plus('2',neg(c))))],inner:{exp:[4,4],coeff:'-3'}}];
+    return {schema:'q70.v1',problem:{nvars:2,domain:'R',terms:[[[0,0],'1'],[[4,2],'2'],[[2,4],'2'],[[6,6],'1'],[[2,2],'-3'],[[4,4],'-3']]},status:'proved_sonc',certificate:{circuits:cs,remainder:[]}};
+  }
+  function choi() {
+    const outer=[[0,0,0],[2,2,0],[0,2,2],[2,0,2]].map(exp=>({exp,coeff:'1',weight:'1/4'}));const c={outer,inner:{exp:[1,1,1],coeff:'-4'}};
+    return {schema:'q70.v1',problem:{nvars:3,domain:'R',terms:circuitTerms(c)},status:'proved_sonc',certificate:{circuits:[c],remainder:[]}};
+  }
+  function locus(document,mode,tail) {
+    const p=problem(document.problem),points=[];for(const x of ['-1','0','1'])for(const y of ['-1','0','1']){
+      const pt=Array(p.nvars).fill('1');pt[0]=x;if(p.nvars>1)pt[1]=y;if(p.domain==='nonnegative'&&pt.some(v=>cmp(v,'0')<0))continue;if(evaluate(p,pt)==='0')points.push(p.nvars===1?[x,'0']:[x,y]);
+    }
+    if(mode==='motzkin'&&cmp(tail,'3')<0)return {kind:'empty',complete:true,points:[],description:'Empty real zero locus: the positive constant and the strict circuit bound give f(x,y) > 0 everywhere.'};
+    if(mode==='motzkin'&&cmp(tail,'3')===0)return {kind:'zeros',complete:true,points,description:'Complete real zero locus: (±1, ±1). Equality requires x⁴y² = x²y⁴ = 1; all four sign choices satisfy the even tail.'};
+    if(mode==='motzkin')return {kind:'negative',complete:false,points,description:'Exact negative witnesses: f(±1,±1) = 3 − t < 0. The shading is a numerical sample; this is not a complete zero-locus computation.'};
+    if(mode==='split')return {kind:'zeros',complete:true,points,description:'Complete real zero locus of the fixed polynomial: (±1, ±1). The allocation (1,1) proves this; moving a slider changes the proposed certificate, not the polynomial.'};
+    if(mode==='choi')return {kind:'zeros',complete:true,points,description:'Full real zero locus: |x| = |y| = |z| = 1 and xyz = 1. This z = 1 slice shows (1,1) and (−1,−1); the other two zeros have z = −1.'};
+    return {kind:'sampled',complete:false,points:[...new Map(points.map(p=>[p.join(','),p])).values()],description:'Markers are exact zeros found on the rational grid {−1,0,1} in this slice. No completeness claim is made for imported zero loci.'};
+  }
+  function state(options={}) {
+    const mode=options.mode||'motzkin',tail=str(options.tail||'3');let d;
+    if(mode==='motzkin')d=motzkin(tail);else if(mode==='split')d=split(options.split||'1',options.splitC||options.split||'1');else if(mode==='choi')d=choi();else throw Error('Unknown built-in mode');
+    const analysis=analyze(d);d.status=analysis.status;return {mode,document:d,analysis,locus:locus(d,mode,tail)};
+  }
+  function importState(json) {
+    if(typeof json!=='string'||utf8Bytes(json)>LIMIT.fileBytes)throw Error('JSON file size exceeds 4 MiB');
+    let input;try{input=JSON.parse(json);}catch(error){throw Error('Invalid JSON: '+error.message);}
+    if(!input||typeof input!=='object')throw Error('JSON must be a polynomial or certificate document');
+    let document;if(input.problem){document=JSON.parse(JSON.stringify(input));document.problem=problem(input.problem);if(!document.certificate)document=rawDocument(document.problem);}else document=rawDocument(input);
+    if(document.certificate?.circuits!==undefined)document.certificate=soncCertificate(document.certificate,document.problem);
+    return {mode:'import',document,analysis:analyze(document),locus:locus(document,'import')};
+  }
+  function audit(document) {
+    const p=problem(document.problem),cs=document.certificate?.circuits||[],rem=document.certificate?.remainder||[];
+    const maps=cs.map(c=>termMap(circuitTerms(c),p.nvars)),rm=termMap(rem,p.nvars),input=termMap(p.terms,p.nvars),keys=new Set([...input.keys(),...maps.flatMap(m=>[...m.keys()]),...rm.keys()]);
+    return [...keys].sort().map(k=>{const allocations=maps.map(m=>str(m.get(k)||'0')),remainder=str(rm.get(k)||'0'),total=str(allocations.reduce((s,x)=>plus(s,x),parse(remainder)));return {exp:k.split(',').map(Number),input:str(input.get(k)||'0'),allocations,remainder,total,equal:cmp(total,input.get(k)||'0')===0};});
+  }
+  function exportDocument(s) {
+    const analysis=analyze(s.document),d={schema:'q70.v1',problem:problem(s.document.problem),status:analysis.status,certificate:{}};
+    if(d.status==='proved_sonc')d.certificate=soncCertificate(s.document.certificate,d.problem);
+    else if(d.status==='counterexample')d.certificate={point:analysis.witness.point,value:analysis.witness.value};
+    else d.certificate={reason:'The browser did not verify a circuit certificate or a negative rational witness within its schema and resource bounds.',limits:{max_variables:6,max_terms:500,max_exponent:100,max_total_degree:512,max_circuits:256,max_rational_text:2048,max_input_bits:4096,max_intermediate_bits:65536,max_clearing_power:4096,max_operations:500000,max_file_bytes:4194304,raw_discovery:'single circuit only'}};
+    if(!fitsDocument(d))throw Error('exported file size exceeds 4 MiB');
+    return d;
+  }
+  // With n<=6, at most seven outer exponents, 256 circuits, and 500 remainder
+  // terms, the standalone checker's SONC branch uses fewer than 150000 counted
+  // arithmetic operations and fewer than 2549 derived terms. The browser also
+  // caps its own (different elimination algorithm's) work per public call.
+  const api={rational:inputRational,add:(a,b)=>str(plus(a,b)),mul:(a,b)=>str(times(a,b)),compare:cmp,toNumber:float,normalize:problem,barycentric,evaluate,checkCircuit,analyze,state,importState,audit,exportDocument};
+  return Object.fromEntries(Object.entries(api).map(([name,fn])=>[name,(...args)=>bounded(()=>fn(...args))]));
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Q70;
+if(typeof window!=='undefined')window.Q70=Q70;
+</script>
+<script>
+(() => {
+  'use strict';
+  const E=Q70,$=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+  let current=E.state(),probePoint=null;
+  const colors=['#256d99','#bc591f','#67529c','#21867d'];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const expLabel=e=>'('+e.join(', ')+')';
+  const names=['x','y','z','x₄','x₅','x₆'];
+  const sup=n=>String(n).replace(/[0-9]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]);
+  function monomial(e){const text=e.map((k,i)=>k===0?'':names[i]+(k===1?'':sup(k))).join('');return text||'1';}
+  function polynomial(p){return E.normalize(p).terms.map(([e,c],i)=>{const negative=E.compare(c,'0')<0,a=negative?E.mul(c,'-1'):c,m=monomial(e),body=m==='1'?a:(a==='1'?'':a+'·')+m;return (negative?(i?' − ':'−'):(i?' + ':''))+body;}).join('')||'0';}
+  function svg(tag,attrs={},text){const el=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;return el;}
+  function line(root,x1,y1,x2,y2,attrs={}){root.append(svg('line',{x1,y1,x2,y2,...attrs}));}
+  function text(root,x,y,t,attrs={}){root.append(svg('text',{x,y,'font-size':12,fill:'#53646d',...attrs},t));}
+  function drawExponents(){
+    const root=$('exponent-plot');root.replaceChildren();const p=E.normalize(current.document.problem),cs=current.document.certificate?.circuits||[],all=[...p.terms.map(t=>t[0]),...cs.flatMap(c=>[...c.outer.map(v=>v.exp),c.inner.exp])];
+    if(!all.length){text(root,300,200,'Zero polynomial: no exponent support',{'text-anchor':'middle'});return;}
+    const projection=e=>p.nvars>=3?[e[0]-.55*e[2],(e[1]||0)-.30*e[2]]:[e[0],e[1]||0];
+    const pts=all.map(projection),minX=Math.min(0,...pts.map(p=>p[0])),maxX=Math.max(1,...pts.map(p=>p[0])),minY=Math.min(0,...pts.map(p=>p[1])),maxY=Math.max(1,...pts.map(p=>p[1]));
+    const sx=x=>78+(x-minX)/(maxX-minX)*445,sy=y=>332-(y-minY)/(maxY-minY)*260,pos=e=>{const t=projection(e);return[sx(t[0]),sy(t[1])];};
+    for(let i=0;i<=Math.min(10,Math.ceil(maxX));i++){if(i<minX)continue;line(root,sx(i),55,sx(i),342,{stroke:'#e6eae5'});text(root,sx(i),363,String(i),{'text-anchor':'middle'});}
+    for(let i=Math.ceil(minY);i<=Math.min(10,Math.ceil(maxY));i++){line(root,66,sy(i),540,sy(i),{stroke:'#e6eae5'});text(root,56,sy(i)+4,String(i),{'text-anchor':'end'});}
+    line(root,66,sy(0),542,sy(0),{stroke:'#aab9bd','stroke-width':1.4});line(root,sx(0),45,sx(0),344,{stroke:'#aab9bd','stroke-width':1.4});
+    text(root,540,387,p.nvars>=3?'projected α₁ − 0.55 α₃':'exponent α₁',{'text-anchor':'end'});text(root,65,29,p.nvars>=3?'projected α₂ − 0.30 α₃':'exponent α₂');
+    cs.forEach((c,i)=>{const arr=c.outer.map(v=>pos(v.exp)),cx=arr.reduce((s,p)=>s+p[0],0)/arr.length,cy=arr.reduce((s,p)=>s+p[1],0)/arr.length;arr.sort((a,b)=>Math.atan2(a[1]-cy,a[0]-cx)-Math.atan2(b[1]-cy,b[0]-cx));root.append(svg('polygon',{points:arr.map(p=>p.join(',')).join(' '),fill:colors[i%colors.length],'fill-opacity':.1,stroke:colors[i%colors.length],'stroke-width':2.5}));if(p.nvars>=3)for(let j=0;j<arr.length;j++)for(let k=j+1;k<arr.length;k++)line(root,...arr[j],...arr[k],{stroke:colors[i%colors.length],opacity:.4});const bp=pos(c.inner.exp);c.outer.forEach(v=>{const vp=pos(v.exp);line(root,vp[0],vp[1],bp[0],bp[1],{stroke:colors[i%colors.length],'stroke-dasharray':'4 5',opacity:.55});});});
+    const outerKeys=new Set(cs.flatMap(c=>c.outer.map(v=>v.exp.join(',')))),innerKeys=new Set(cs.map(c=>c.inner.exp.join(','))),unique=new Map(all.map(e=>[e.join(','),e]));
+    const input=new Map(p.terms.map(([e,c])=>[e.join(','),c]));
+    for(const[k,e]of unique){const[x,y]=pos(e),inner=innerKeys.has(k),color=inner?'#9b3769':outerKeys.has(k)?'#256d99':'#697780';const dot=svg('circle',{cx:x,cy:y,r:inner?7:6,fill:color,stroke:'white','stroke-width':2,tabindex:0});dot.append(svg('title',{},'Exponent '+expLabel(e)+'; input coefficient '+(input.get(k)||'0')));root.append(dot);const origin=e.every(v=>v===0),below=y>285&&!inner&&!origin,shiftX=x<100?8:x>475?6:0,anchor=x<100?'start':x>475?'end':'middle';text(root,x+shiftX,y+(below?25:-14),expLabel(e),{'text-anchor':anchor,fill:color,'font-size':12,'font-weight':700});if(inner)text(root,x+shiftX,y+24,'β'+(cs.findIndex(c=>c.inner.exp.join(',')===k)+1),{'text-anchor':anchor,fill:color,'font-size':11});}
+    $('exponent-subtitle').textContent=p.nvars===2?'Exact integer coordinates; dotted segments meet at each inner exponent.':p.nvars===1?'One-dimensional exponents are shown on the horizontal axis.':'Projection of '+p.nvars+'D exponents; full coordinate labels give the exact data.';
+    $('geometry-note').textContent=p.nvars>=3?'Projection can overlap distinct exponents and distort containment. The affine equations are checked in all '+p.nvars+' dimensions.':current.mode==='split'?'Triangles ABC and BCD meet along the edge joining (4,2) and (2,4). Both interior exponents have weights (1/3,1/3,1/3).':'Position is an illustration. The exact barycentric coordinates are listed below.';
+    $('second-legend').classList.toggle('hidden',cs.length<2);
+  }
+  function valueFloat(p,x,y){const point=Array(p.nvars).fill(1);point[0]=x;if(p.nvars>1)point[1]=y;let v=0;for(const[e,c]of p.terms){let t=E.toNumber(c);e.forEach((k,i)=>t*=point[i]**k);v+=t;}return v;}
+  function drawLocus(){
+    const root=$('locus-plot');root.replaceChildren();const p=E.normalize(current.document.problem),positive=p.domain==='nonnegative',lo=positive?0:-1.6,hi=1.6,L=70,T=38,W=370,H=290,N=36;
+    const sx=x=>L+(x-lo)/(hi-lo)*W,sy=y=>T+H-(y-lo)/(hi-lo)*H;
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=lo+(i+.5)*(hi-lo)/N,y=lo+(j+.5)*(hi-lo)/N,v=valueFloat(p,x,y),a=Math.min(.8,Math.log1p(Math.abs(v))/4+.07);root.append(svg('rect',{x:L+i*W/N,y:T+(N-1-j)*H/N,width:W/N+.3,height:H/N+.3,fill:v<0?'#b53b4b':'#37875e',opacity:Number.isFinite(a)?a:.8}));}
+    root.append(svg('rect',{x:L,y:T,width:W,height:H,fill:'none',stroke:'#b8c6bd'}));
+    for(const tick of positive?[0,1]:[-1,0,1]){line(root,sx(tick),T,sx(tick),T+H,{stroke:'#ffffff','stroke-opacity':.65});line(root,L,sy(tick),L+W,sy(tick),{stroke:'#ffffff','stroke-opacity':.65});text(root,sx(tick),T+H+25,String(tick),{'text-anchor':'middle'});text(root,L-14,sy(tick)+4,String(tick),{'text-anchor':'end'});}
+    line(root,L,sy(0),L+W,sy(0),{stroke:'#80958b'});line(root,sx(0),T,sx(0),T+H,{stroke:'#80958b'});text(root,L+W,T+H+49,'variable x',{'text-anchor':'end'});text(root,L,T-14,p.nvars>1?'variable y':'y unused (one variable)');
+    const markers=current.locus.points.map(pt=>({point:pt,value:'0'}));
+    if(current.analysis.witness){const pt=current.analysis.witness.point;if(pt.slice(2).every(v=>v==='1'))markers.push({point:[pt[0],pt[1]||'0'],value:current.analysis.witness.value});}
+    if(probePoint)markers.push(probePoint);
+    const used=new Set();for(const m of markers){const x=E.toNumber(m.point[0]),y=E.toNumber(m.point[1]),k=m.point.join(',');if(used.has(k)||x<lo||x>hi||y<lo||y>hi)continue;used.add(k);const color=E.compare(m.value,'0')<0?'#b12c3c':m.value==='0'?'#145f42':'#256d99';root.append(svg('circle',{cx:sx(x),cy:sy(y),r:7,fill:color,stroke:'white','stroke-width':2.5}));text(root,sx(x),sy(y)-13,expLabel(m.point),{'text-anchor':'middle',fill:color,'font-size':11,'font-weight':700,stroke:'white','stroke-width':3,'paint-order':'stroke'});}
+    $('slice-note').textContent=p.nvars>2?'Variable slice '+Array.from({length:p.nvars-2},(_,i)=>names[i+2]+' = 1').join(', ')+'. Shading samples polynomial values.':'Independent variable axes; shading samples polynomial values.';
+    $('locus-caption').textContent=current.locus.description;
+    root.onclick=event=>{const bounds=root.getBoundingClientRect(),x=(event.clientX-bounds.left)*520/bounds.width,y=(event.clientY-bounds.top)*410/bounds.height;if(x<L||x>L+W||y<T||y>T+H)return;$('probe-x').value=(lo+(x-L)/W*(hi-lo)).toFixed(2);$('probe-y').value=(lo+(T+H-y)/H*(hi-lo)).toFixed(2);probe();};
+  }
+  function renderCards(){
+    const cards=$('circuit-cards');cards.replaceChildren();const cs=current.document.certificate?.circuits||[];
+    current.analysis.circuits.forEach((result,i)=>{const c=cs[i],el=document.createElement('article');el.className='circuit'+(result.valid?'':' invalid');const weights=result.weights.length?result.weights.join(', '):'not defined';el.innerHTML='<h3>Circuit '+(i+1)+' <span class="'+(result.valid?'check':'fail')+'">'+(result.valid?'✓ verified':'✕ rejected')+'</span></h3><p class="math">β = '+esc(expLabel(c.inner.exp))+'; λ = ('+esc(weights)+')</p><p class="math">'+c.outer.map((v,j)=>esc(result.weights[j]||'?')+'·'+esc(expLabel(v.exp))).join(' + ')+'</p>'+(result.D?'<p class="math">D = '+result.D+'; |b|ᴰ = '+esc(result.left)+'</p><p class="math">∏(aᵢ/λᵢ)ᴰλᵢ = '+esc(result.right)+'</p><p class="math '+(result.valid?'check':'fail')+'">'+esc(result.left)+' '+esc(result.relation)+' '+esc(result.right)+(result.automatic?' · positive even/orthant term':'')+'</p>':'')+result.errors.map(e=>'<p class="muted fail">'+esc(e)+'</p>').join('');cards.append(el);});
+    if(!cs.length){const el=document.createElement('article');el.className='circuit';el.textContent=current.analysis.status==='proved_sonc'?'The certificate is a sum of nonnegative monomials; no circuit is required.':'No verified circuit decomposition is available in this browser state.';cards.append(el);}
+  }
+  function renderTable(){const rows=E.audit(current.document),count=current.document.certificate?.circuits?.length||0;$('coefficient-table').querySelector('thead').innerHTML='<tr><th>Exponent</th><th>Input</th>'+Array.from({length:count},(_,i)=>'<th>C'+(i+1)+'</th>').join('')+'<th>Remainder</th><th>Sum</th><th>Match</th></tr>';$('coefficient-table').querySelector('tbody').innerHTML=rows.map(r=>'<tr'+(E.compare(r.input,'0')<0?' class="negative"':'')+'><td>'+esc(expLabel(r.exp))+'</td><td>'+esc(r.input)+'</td>'+r.allocations.map(v=>'<td>'+esc(v)+'</td>').join('')+'<td>'+esc(r.remainder)+'</td><td>'+esc(r.total)+'</td><td class="'+(r.equal?'check':'fail')+'">'+(r.equal?'=':'≠')+'</td></tr>').join('');$('reconstruction').textContent=current.analysis.reconstruction?'Exact coefficient reconstruction: every row matches.':'Exact coefficient reconstruction has not passed. A plotted simplex alone is insufficient.';}
+  function render(){
+    const p=current.document.problem;$('polynomial').textContent=polynomial(p);$('domain-note').textContent='Domain: '+(p.domain==='R'?'all real ':'nonnegative ')+p.nvars+'-tuples. '+(current.mode==='split'?'The polynomial is fixed across both allocation sliders.':'');
+    $('status').textContent=current.analysis.status==='unknown'&&current.mode==='split'?'allocation rejected · polynomial unchanged':current.analysis.status;$('status').className='badge '+current.analysis.status;
+    $('motzkin-controls').classList.toggle('hidden',current.mode!=='motzkin');$('split-controls').classList.toggle('hidden',current.mode!=='split');$('static-controls').classList.toggle('hidden',!['choi','import'].includes(current.mode));
+    $('tail-value').textContent=E.rational($('tail').value+'/10');const b=E.rational($('split-b').value+'/10'),c=E.rational($('split-c').value+'/10');$('split-b-value').textContent=b;$('split-c-value').textContent=c;$('budget-b').textContent='B: '+b+' + '+E.add('2',E.mul(b,'-1'))+' = 2';$('budget-c').textContent='C: '+c+' + '+E.add('2',E.mul(c,'-1'))+' = 2';
+    drawExponents();drawLocus();renderCards();renderTable();probe(false);
+  }
+  function update(){probePoint=null;const mode=$('example').value;if(mode==='import')return;current=E.state({mode,tail:$('tail').value+'/10',split:$('split-b').value+'/10',splitC:$('split-c').value+'/10'});render();}
+  function probe(redraw=true){try{const p=current.document.problem,point=Array(p.nvars).fill('1');point[0]=E.rational($('probe-x').value);if(p.nvars>1)point[1]=E.rational($('probe-y').value);if(p.domain==='nonnegative'&&point.some(v=>E.compare(v,'0')<0))throw Error('Point is outside the nonnegative domain');const value=E.evaluate(p,point);$('probe-result').textContent='f('+point.join(', ')+') = '+value;$('probe-result').className='probe-result '+(E.compare(value,'0')<0?'fail':value==='0'?'check':'');if(redraw){probePoint={point:[point[0],point[1]||'0'],value};drawLocus();}}catch(error){$('probe-result').textContent=error.message;$('probe-result').className='probe-result fail';}}
+  function importJSON(){try{const next=E.importState($('import-json').value);current=next;probePoint=null;$('example').querySelector('[value="import"]').disabled=false;$('example').value='import';$('import-error').textContent='';render();}catch(error){$('import-error').textContent=error.message;}}
+  $('example').onchange=update;for(const id of['tail','split-b','split-c'])$(id).oninput=update;
+  document.querySelectorAll('[data-tail]').forEach(b=>b.onclick=()=>{$('tail').value=b.dataset.tail;update();});
+  $('reset').onclick=()=>{$('tail').value='30';$('split-b').value='10';$('split-c').value='10';if($('example').value==='import')$('example').value='motzkin';update();};
+  $('probe').onclick=()=>probe();for(const id of['probe-x','probe-y'])$(id).onkeydown=event=>{if(event.key==='Enter')probe();};
+  $('import-button').onclick=importJSON;$('import-file').onchange=async event=>{const f=event.target.files[0];if(f){$('import-json').value=await f.text();importJSON();}};
+  $('export').onclick=()=>{const d=E.exportDocument(current),blob=new Blob([JSON.stringify(d,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='q70-'+current.mode+'-certificate.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $('import-json').value=JSON.stringify(current.document,null,2);render();
+})();
+</script>
+</body>
+</html>
