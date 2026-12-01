@@ -46,6 +46,10 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q76 | [Diagrammatic algorithm & loop-invariant execution geometry complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/cb7e656/docs/research/responses/pending/Q76-complete.zip) |
 | Q77 | [Functorial & commutative-diagram realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/cb7e656/docs/research/responses/pending/Q77-deliverables.zip) |
 | Q78 | [Measure-theoretic & probabilistic diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/cb7e656/docs/research/responses/pending/Q78-complete.zip) |
+| Q79 | [Higher-dimensional & 2-categorical diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/02745da/docs/research/responses/pending/Q79-certified-movies.zip) |
+| Q80 | [Spectral & operator-theoretic diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/02745da/docs/research/responses/pending/Q80-resolution.zip) |
+| Q81 | [Compositional gluing of heterogeneous diagrammatic substrates complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/02745da/docs/research/responses/pending/Q81-complete.zip) |
+| Q82 | [Homological & topological diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/02745da/docs/research/responses/pending/Q82-resolution.zip) |
 
 For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
 

@@ -1,0 +1,168 @@
+{
+  "schema": "q79.request.v1",
+  "id": "world1",
+  "title": "Planar interchange, scalars, and associator coherence",
+  "jobs": [
+    {
+      "id": "interchange",
+      "kind": "planar",
+      "types": [
+        "A",
+        "B",
+        "C",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "generators": {
+        "f": {
+          "in": [
+            "A"
+          ],
+          "out": [
+            "B"
+          ]
+        },
+        "f2": {
+          "in": [
+            "B"
+          ],
+          "out": [
+            "C"
+          ]
+        },
+        "g": {
+          "in": [
+            "X"
+          ],
+          "out": [
+            "Y"
+          ]
+        },
+        "g2": {
+          "in": [
+            "Y"
+          ],
+          "out": [
+            "Z"
+          ]
+        }
+      },
+      "lanes": [
+        "A",
+        "X"
+      ],
+      "events": [
+        {
+          "id": "f1",
+          "gen": "f",
+          "lane": 0
+        },
+        {
+          "id": "f2",
+          "gen": "f2",
+          "lane": 0
+        },
+        {
+          "id": "g1",
+          "gen": "g",
+          "lane": 1
+        },
+        {
+          "id": "g2",
+          "gen": "g2",
+          "lane": 1
+        }
+      ]
+    },
+    {
+      "id": "eckmann_hilton",
+      "kind": "scalars",
+      "labels": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "associahedron",
+      "leaves": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "K5",
+      "kind": "associahedron",
+      "leaves": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "invertible_incoherent_cochain",
+      "kind": "cochain",
+      "table": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "omega": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "probe": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "nontrivial_coherent_cocycle",
+      "kind": "cochain",
+      "table": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "omega": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "-1"
+      ],
+      "probe": [
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

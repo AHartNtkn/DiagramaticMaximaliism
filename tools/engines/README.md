@@ -1,6 +1,6 @@
 # Integrated Diagrammatic Engines (`tools/engines/`)
 
-Every verified executable engine from the closed foundational studies (`Q56`–`Q78`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
+Every verified executable engine from the closed foundational studies (`Q56`–`Q82`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
 
 Full mathematical proofs, freeze manifests, and verbatim researcher bundles remain preserved byte-for-byte in [`archive/docs/research/responses/incorporated/`](../../archive/docs/research/responses/incorporated/README.md).
 
@@ -26,6 +26,10 @@ Full mathematical proofs, freeze manifests, and verbatim researcher bundles rema
 | `algorithm_geometry/` | `Q76` | Law-absorbing algorithm execution geometry (Euclid/Bézout, integer max-flow, wiring sort & Gale–Shapley) | [Q76](../../archive/docs/research/addressed/Q76.md) |
 | `functorial_diagrams/` | `Q77` | Simultaneous functorial substrates for exact sequences, Galois adjunctions & affine pullbacks | [Q77](../../archive/docs/research/addressed/Q77.md) |
 | `probabilistic_diagrams/` | `Q78` | Rank-1 conditioning mosaics, Kantorovich optimal-transport couplings & martingale barycenter trees | [Q78](../../archive/docs/research/addressed/Q78.md) |
+| `higher_categories/` | `Q79` | 2D/3D/4D isotopy absorption, $K_4/K_5$ associahedra, $P_4$ Zamolodchikov disks, Artin $B_3$ & 3-cochain defects | [Q79](../../archive/docs/research/addressed/Q79.md) |
+| `spectral_operators/` | `Q80` | Linked SVD ellipsoids, Jordan flags, Kippenhahn $W(A)$, exact $\varepsilon$-pseudospectra & diabolic/EP monodromy | [Q80](../../archive/docs/research/addressed/Q80.md) |
+| `substrate_gluing/` | `Q81` | Heterogeneous substrate pushout gluing, flat-block holonomy atlases, lens sync & seam preconditioning | [Q81](../../archive/docs/research/addressed/Q81.md) |
+| `homological_diagrams/` | `Q82` | Simplicial homology/cohomology, unimodular $\mathbb{Z}$-SNF torsion, Mayer–Vietoris & persistent bottleneck stability | [Q82](../../archive/docs/research/addressed/Q82.md) |
 
 ## Optional-SymPy Symbolic & Continuous Engines
 

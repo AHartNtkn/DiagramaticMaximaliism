@@ -1,0 +1,5176 @@
+{
+  "schema": "q79.certificate.v1",
+  "request": {
+    "id": "world1",
+    "jobs": [
+      {
+        "events": [
+          {
+            "gen": "f",
+            "id": "f1",
+            "lane": 0
+          },
+          {
+            "gen": "f2",
+            "id": "f2",
+            "lane": 0
+          },
+          {
+            "gen": "g",
+            "id": "g1",
+            "lane": 1
+          },
+          {
+            "gen": "g2",
+            "id": "g2",
+            "lane": 1
+          }
+        ],
+        "generators": {
+          "f": {
+            "in": [
+              "A"
+            ],
+            "out": [
+              "B"
+            ]
+          },
+          "f2": {
+            "in": [
+              "B"
+            ],
+            "out": [
+              "C"
+            ]
+          },
+          "g": {
+            "in": [
+              "X"
+            ],
+            "out": [
+              "Y"
+            ]
+          },
+          "g2": {
+            "in": [
+              "Y"
+            ],
+            "out": [
+              "Z"
+            ]
+          }
+        },
+        "id": "interchange",
+        "kind": "planar",
+        "lanes": [
+          "A",
+          "X"
+        ],
+        "types": [
+          "A",
+          "B",
+          "C",
+          "X",
+          "Y",
+          "Z"
+        ]
+      },
+      {
+        "id": "eckmann_hilton",
+        "kind": "scalars",
+        "labels": [
+          "alpha",
+          "beta"
+        ]
+      },
+      {
+        "id": "K4",
+        "kind": "associahedron",
+        "leaves": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      },
+      {
+        "id": "K5",
+        "kind": "associahedron",
+        "leaves": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ]
+      },
+      {
+        "id": "invertible_incoherent_cochain",
+        "kind": "cochain",
+        "omega": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "2"
+        ],
+        "probe": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "nontrivial_coherent_cocycle",
+        "kind": "cochain",
+        "omega": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "-1"
+        ],
+        "probe": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "schema": "q79.request.v1",
+    "title": "Planar interchange, scalars, and associator coherence"
+  },
+  "request_sha256": "21192f192f31983471bb52b8fe90c1a5462ccd4426bfb0872ae93ad0432fd00d",
+  "jobs": [
+    {
+      "id": "interchange",
+      "kind": "planar",
+      "states": [
+        {
+          "id": "s0",
+          "label": "f1 · f2 · g1 · g2",
+          "data": {
+            "order": [
+              "f1",
+              "f2",
+              "g1",
+              "g2"
+            ],
+            "boxes": [
+              {
+                "event": "f1",
+                "gen": "f",
+                "lane": 0,
+                "rect": [
+                  65,
+                  50,
+                  95,
+                  70
+                ],
+                "in": "A",
+                "out": "B"
+              },
+              {
+                "event": "f2",
+                "gen": "f2",
+                "lane": 0,
+                "rect": [
+                  65,
+                  110,
+                  95,
+                  130
+                ],
+                "in": "B",
+                "out": "C"
+              },
+              {
+                "event": "g1",
+                "gen": "g",
+                "lane": 1,
+                "rect": [
+                  145,
+                  170,
+                  175,
+                  190
+                ],
+                "in": "X",
+                "out": "Y"
+              },
+              {
+                "event": "g2",
+                "gen": "g2",
+                "lane": 1,
+                "rect": [
+                  145,
+                  230,
+                  175,
+                  250
+                ],
+                "in": "Y",
+                "out": "Z"
+              }
+            ],
+            "wires": [
+              {
+                "lane": 0,
+                "type": "A",
+                "source": "input:0",
+                "target": "f1:in",
+                "points": [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    80,
+                    50
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "B",
+                "source": "f1:out",
+                "target": "f2:in",
+                "points": [
+                  [
+                    80,
+                    70
+                  ],
+                  [
+                    80,
+                    110
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "C",
+                "source": "f2:out",
+                "target": "output:0",
+                "points": [
+                  [
+                    80,
+                    130
+                  ],
+                  [
+                    80,
+                    300
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "X",
+                "source": "input:1",
+                "target": "g1:in",
+                "points": [
+                  [
+                    160,
+                    0
+                  ],
+                  [
+                    160,
+                    170
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Y",
+                "source": "g1:out",
+                "target": "g2:in",
+                "points": [
+                  [
+                    160,
+                    190
+                  ],
+                  [
+                    160,
+                    230
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Z",
+                "source": "g2:out",
+                "target": "output:1",
+                "points": [
+                  [
+                    160,
+                    250
+                  ],
+                  [
+                    160,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "height": 300,
+            "boundary_in": [
+              "A",
+              "X"
+            ],
+            "boundary_out": [
+              "C",
+              "Z"
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "label": "f1 · g1 · f2 · g2",
+          "data": {
+            "order": [
+              "f1",
+              "g1",
+              "f2",
+              "g2"
+            ],
+            "boxes": [
+              {
+                "event": "f1",
+                "gen": "f",
+                "lane": 0,
+                "rect": [
+                  65,
+                  50,
+                  95,
+                  70
+                ],
+                "in": "A",
+                "out": "B"
+              },
+              {
+                "event": "g1",
+                "gen": "g",
+                "lane": 1,
+                "rect": [
+                  145,
+                  110,
+                  175,
+                  130
+                ],
+                "in": "X",
+                "out": "Y"
+              },
+              {
+                "event": "f2",
+                "gen": "f2",
+                "lane": 0,
+                "rect": [
+                  65,
+                  170,
+                  95,
+                  190
+                ],
+                "in": "B",
+                "out": "C"
+              },
+              {
+                "event": "g2",
+                "gen": "g2",
+                "lane": 1,
+                "rect": [
+                  145,
+                  230,
+                  175,
+                  250
+                ],
+                "in": "Y",
+                "out": "Z"
+              }
+            ],
+            "wires": [
+              {
+                "lane": 0,
+                "type": "A",
+                "source": "input:0",
+                "target": "f1:in",
+                "points": [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    80,
+                    50
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "B",
+                "source": "f1:out",
+                "target": "f2:in",
+                "points": [
+                  [
+                    80,
+                    70
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "C",
+                "source": "f2:out",
+                "target": "output:0",
+                "points": [
+                  [
+                    80,
+                    190
+                  ],
+                  [
+                    80,
+                    300
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "X",
+                "source": "input:1",
+                "target": "g1:in",
+                "points": [
+                  [
+                    160,
+                    0
+                  ],
+                  [
+                    160,
+                    110
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Y",
+                "source": "g1:out",
+                "target": "g2:in",
+                "points": [
+                  [
+                    160,
+                    130
+                  ],
+                  [
+                    160,
+                    230
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Z",
+                "source": "g2:out",
+                "target": "output:1",
+                "points": [
+                  [
+                    160,
+                    250
+                  ],
+                  [
+                    160,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "height": 300,
+            "boundary_in": [
+              "A",
+              "X"
+            ],
+            "boundary_out": [
+              "C",
+              "Z"
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "label": "f1 · g1 · g2 · f2",
+          "data": {
+            "order": [
+              "f1",
+              "g1",
+              "g2",
+              "f2"
+            ],
+            "boxes": [
+              {
+                "event": "f1",
+                "gen": "f",
+                "lane": 0,
+                "rect": [
+                  65,
+                  50,
+                  95,
+                  70
+                ],
+                "in": "A",
+                "out": "B"
+              },
+              {
+                "event": "g1",
+                "gen": "g",
+                "lane": 1,
+                "rect": [
+                  145,
+                  110,
+                  175,
+                  130
+                ],
+                "in": "X",
+                "out": "Y"
+              },
+              {
+                "event": "g2",
+                "gen": "g2",
+                "lane": 1,
+                "rect": [
+                  145,
+                  170,
+                  175,
+                  190
+                ],
+                "in": "Y",
+                "out": "Z"
+              },
+              {
+                "event": "f2",
+                "gen": "f2",
+                "lane": 0,
+                "rect": [
+                  65,
+                  230,
+                  95,
+                  250
+                ],
+                "in": "B",
+                "out": "C"
+              }
+            ],
+            "wires": [
+              {
+                "lane": 0,
+                "type": "A",
+                "source": "input:0",
+                "target": "f1:in",
+                "points": [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    80,
+                    50
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "B",
+                "source": "f1:out",
+                "target": "f2:in",
+                "points": [
+                  [
+                    80,
+                    70
+                  ],
+                  [
+                    80,
+                    230
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "C",
+                "source": "f2:out",
+                "target": "output:0",
+                "points": [
+                  [
+                    80,
+                    250
+                  ],
+                  [
+                    80,
+                    300
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "X",
+                "source": "input:1",
+                "target": "g1:in",
+                "points": [
+                  [
+                    160,
+                    0
+                  ],
+                  [
+                    160,
+                    110
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Y",
+                "source": "g1:out",
+                "target": "g2:in",
+                "points": [
+                  [
+                    160,
+                    130
+                  ],
+                  [
+                    160,
+                    170
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Z",
+                "source": "g2:out",
+                "target": "output:1",
+                "points": [
+                  [
+                    160,
+                    190
+                  ],
+                  [
+                    160,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "height": 300,
+            "boundary_in": [
+              "A",
+              "X"
+            ],
+            "boundary_out": [
+              "C",
+              "Z"
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "label": "g1 · f1 · f2 · g2",
+          "data": {
+            "order": [
+              "g1",
+              "f1",
+              "f2",
+              "g2"
+            ],
+            "boxes": [
+              {
+                "event": "g1",
+                "gen": "g",
+                "lane": 1,
+                "rect": [
+                  145,
+                  50,
+                  175,
+                  70
+                ],
+                "in": "X",
+                "out": "Y"
+              },
+              {
+                "event": "f1",
+                "gen": "f",
+                "lane": 0,
+                "rect": [
+                  65,
+                  110,
+                  95,
+                  130
+                ],
+                "in": "A",
+                "out": "B"
+              },
+              {
+                "event": "f2",
+                "gen": "f2",
+                "lane": 0,
+                "rect": [
+                  65,
+                  170,
+                  95,
+                  190
+                ],
+                "in": "B",
+                "out": "C"
+              },
+              {
+                "event": "g2",
+                "gen": "g2",
+                "lane": 1,
+                "rect": [
+                  145,
+                  230,
+                  175,
+                  250
+                ],
+                "in": "Y",
+                "out": "Z"
+              }
+            ],
+            "wires": [
+              {
+                "lane": 0,
+                "type": "A",
+                "source": "input:0",
+                "target": "f1:in",
+                "points": [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    80,
+                    110
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "B",
+                "source": "f1:out",
+                "target": "f2:in",
+                "points": [
+                  [
+                    80,
+                    130
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "C",
+                "source": "f2:out",
+                "target": "output:0",
+                "points": [
+                  [
+                    80,
+                    190
+                  ],
+                  [
+                    80,
+                    300
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "X",
+                "source": "input:1",
+                "target": "g1:in",
+                "points": [
+                  [
+                    160,
+                    0
+                  ],
+                  [
+                    160,
+                    50
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Y",
+                "source": "g1:out",
+                "target": "g2:in",
+                "points": [
+                  [
+                    160,
+                    70
+                  ],
+                  [
+                    160,
+                    230
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Z",
+                "source": "g2:out",
+                "target": "output:1",
+                "points": [
+                  [
+                    160,
+                    250
+                  ],
+                  [
+                    160,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "height": 300,
+            "boundary_in": [
+              "A",
+              "X"
+            ],
+            "boundary_out": [
+              "C",
+              "Z"
+            ]
+          }
+        },
+        {
+          "id": "s4",
+          "label": "g1 · f1 · g2 · f2",
+          "data": {
+            "order": [
+              "g1",
+              "f1",
+              "g2",
+              "f2"
+            ],
+            "boxes": [
+              {
+                "event": "g1",
+                "gen": "g",
+                "lane": 1,
+                "rect": [
+                  145,
+                  50,
+                  175,
+                  70
+                ],
+                "in": "X",
+                "out": "Y"
+              },
+              {
+                "event": "f1",
+                "gen": "f",
+                "lane": 0,
+                "rect": [
+                  65,
+                  110,
+                  95,
+                  130
+                ],
+                "in": "A",
+                "out": "B"
+              },
+              {
+                "event": "g2",
+                "gen": "g2",
+                "lane": 1,
+                "rect": [
+                  145,
+                  170,
+                  175,
+                  190
+                ],
+                "in": "Y",
+                "out": "Z"
+              },
+              {
+                "event": "f2",
+                "gen": "f2",
+                "lane": 0,
+                "rect": [
+                  65,
+                  230,
+                  95,
+                  250
+                ],
+                "in": "B",
+                "out": "C"
+              }
+            ],
+            "wires": [
+              {
+                "lane": 0,
+                "type": "A",
+                "source": "input:0",
+                "target": "f1:in",
+                "points": [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    80,
+                    110
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "B",
+                "source": "f1:out",
+                "target": "f2:in",
+                "points": [
+                  [
+                    80,
+                    130
+                  ],
+                  [
+                    80,
+                    230
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "C",
+                "source": "f2:out",
+                "target": "output:0",
+                "points": [
+                  [
+                    80,
+                    250
+                  ],
+                  [
+                    80,
+                    300
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "X",
+                "source": "input:1",
+                "target": "g1:in",
+                "points": [
+                  [
+                    160,
+                    0
+                  ],
+                  [
+                    160,
+                    50
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Y",
+                "source": "g1:out",
+                "target": "g2:in",
+                "points": [
+                  [
+                    160,
+                    70
+                  ],
+                  [
+                    160,
+                    170
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Z",
+                "source": "g2:out",
+                "target": "output:1",
+                "points": [
+                  [
+                    160,
+                    190
+                  ],
+                  [
+                    160,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "height": 300,
+            "boundary_in": [
+              "A",
+              "X"
+            ],
+            "boundary_out": [
+              "C",
+              "Z"
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "label": "g1 · g2 · f1 · f2",
+          "data": {
+            "order": [
+              "g1",
+              "g2",
+              "f1",
+              "f2"
+            ],
+            "boxes": [
+              {
+                "event": "g1",
+                "gen": "g",
+                "lane": 1,
+                "rect": [
+                  145,
+                  50,
+                  175,
+                  70
+                ],
+                "in": "X",
+                "out": "Y"
+              },
+              {
+                "event": "g2",
+                "gen": "g2",
+                "lane": 1,
+                "rect": [
+                  145,
+                  110,
+                  175,
+                  130
+                ],
+                "in": "Y",
+                "out": "Z"
+              },
+              {
+                "event": "f1",
+                "gen": "f",
+                "lane": 0,
+                "rect": [
+                  65,
+                  170,
+                  95,
+                  190
+                ],
+                "in": "A",
+                "out": "B"
+              },
+              {
+                "event": "f2",
+                "gen": "f2",
+                "lane": 0,
+                "rect": [
+                  65,
+                  230,
+                  95,
+                  250
+                ],
+                "in": "B",
+                "out": "C"
+              }
+            ],
+            "wires": [
+              {
+                "lane": 0,
+                "type": "A",
+                "source": "input:0",
+                "target": "f1:in",
+                "points": [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "B",
+                "source": "f1:out",
+                "target": "f2:in",
+                "points": [
+                  [
+                    80,
+                    190
+                  ],
+                  [
+                    80,
+                    230
+                  ]
+                ]
+              },
+              {
+                "lane": 0,
+                "type": "C",
+                "source": "f2:out",
+                "target": "output:0",
+                "points": [
+                  [
+                    80,
+                    250
+                  ],
+                  [
+                    80,
+                    300
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "X",
+                "source": "input:1",
+                "target": "g1:in",
+                "points": [
+                  [
+                    160,
+                    0
+                  ],
+                  [
+                    160,
+                    50
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Y",
+                "source": "g1:out",
+                "target": "g2:in",
+                "points": [
+                  [
+                    160,
+                    70
+                  ],
+                  [
+                    160,
+                    110
+                  ]
+                ]
+              },
+              {
+                "lane": 1,
+                "type": "Z",
+                "source": "g2:out",
+                "target": "output:1",
+                "points": [
+                  [
+                    160,
+                    130
+                  ],
+                  [
+                    160,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "height": 300,
+            "boundary_in": [
+              "A",
+              "X"
+            ],
+            "boundary_out": [
+              "C",
+              "Z"
+            ]
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "interchange",
+          "witness": {
+            "position": 1,
+            "events": [
+              "f2",
+              "g1"
+            ]
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s1",
+          "target": "s3",
+          "rule": "interchange",
+          "witness": {
+            "position": 0,
+            "events": [
+              "f1",
+              "g1"
+            ]
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s1",
+          "target": "s0",
+          "rule": "interchange",
+          "witness": {
+            "position": 1,
+            "events": [
+              "g1",
+              "f2"
+            ]
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s1",
+          "target": "s2",
+          "rule": "interchange",
+          "witness": {
+            "position": 2,
+            "events": [
+              "f2",
+              "g2"
+            ]
+          }
+        },
+        {
+          "id": "m4",
+          "source": "s2",
+          "target": "s4",
+          "rule": "interchange",
+          "witness": {
+            "position": 0,
+            "events": [
+              "f1",
+              "g1"
+            ]
+          }
+        },
+        {
+          "id": "m5",
+          "source": "s2",
+          "target": "s1",
+          "rule": "interchange",
+          "witness": {
+            "position": 2,
+            "events": [
+              "g2",
+              "f2"
+            ]
+          }
+        },
+        {
+          "id": "m6",
+          "source": "s3",
+          "target": "s1",
+          "rule": "interchange",
+          "witness": {
+            "position": 0,
+            "events": [
+              "g1",
+              "f1"
+            ]
+          }
+        },
+        {
+          "id": "m7",
+          "source": "s3",
+          "target": "s4",
+          "rule": "interchange",
+          "witness": {
+            "position": 2,
+            "events": [
+              "f2",
+              "g2"
+            ]
+          }
+        },
+        {
+          "id": "m8",
+          "source": "s4",
+          "target": "s2",
+          "rule": "interchange",
+          "witness": {
+            "position": 0,
+            "events": [
+              "g1",
+              "f1"
+            ]
+          }
+        },
+        {
+          "id": "m9",
+          "source": "s4",
+          "target": "s5",
+          "rule": "interchange",
+          "witness": {
+            "position": 1,
+            "events": [
+              "f1",
+              "g2"
+            ]
+          }
+        },
+        {
+          "id": "m10",
+          "source": "s4",
+          "target": "s3",
+          "rule": "interchange",
+          "witness": {
+            "position": 2,
+            "events": [
+              "g2",
+              "f2"
+            ]
+          }
+        },
+        {
+          "id": "m11",
+          "source": "s5",
+          "target": "s4",
+          "rule": "interchange",
+          "witness": {
+            "position": 1,
+            "events": [
+              "g2",
+              "f1"
+            ]
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "tier": "A2",
+        "interleavings": 6,
+        "end_types": [
+          "C",
+          "Z"
+        ]
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m1",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m2",
+              "target": "s0",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m3",
+              "target": "s2",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m4",
+              "target": "s4",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m5",
+              "target": "s1",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s3",
+          "targets": [
+            {
+              "move": "m6",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m7",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s4",
+          "targets": [
+            {
+              "move": "m8",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m9",
+              "target": "s5",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m10",
+              "target": "s3",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s5",
+          "targets": [
+            {
+              "move": "m11",
+              "target": "s4",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "eckmann_hilton",
+      "kind": "scalars",
+      "states": [
+        {
+          "id": "s0",
+          "label": "scalar frame 0",
+          "data": {
+            "disks": [
+              {
+                "label": "alpha",
+                "center": [
+                  120,
+                  80
+                ],
+                "radius": 10,
+                "in": [],
+                "out": []
+              },
+              {
+                "label": "beta",
+                "center": [
+                  120,
+                  200
+                ],
+                "radius": 10,
+                "in": [],
+                "out": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "label": "scalar frame 1",
+          "data": {
+            "disks": [
+              {
+                "label": "alpha",
+                "center": [
+                  180,
+                  140
+                ],
+                "radius": 10,
+                "in": [],
+                "out": []
+              },
+              {
+                "label": "beta",
+                "center": [
+                  60,
+                  140
+                ],
+                "radius": 10,
+                "in": [],
+                "out": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "label": "scalar frame 2",
+          "data": {
+            "disks": [
+              {
+                "label": "alpha",
+                "center": [
+                  120,
+                  200
+                ],
+                "radius": 10,
+                "in": [],
+                "out": []
+              },
+              {
+                "label": "beta",
+                "center": [
+                  120,
+                  80
+                ],
+                "radius": 10,
+                "in": [],
+                "out": []
+              }
+            ]
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "scalar_isotopy",
+          "witness": {
+            "minimum_distance2": "7200",
+            "minimizer": "1/2"
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s1",
+          "target": "s2",
+          "rule": "scalar_isotopy",
+          "witness": {
+            "minimum_distance2": "7200",
+            "minimizer": "1/2"
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "tier": "A2",
+        "commutes": true,
+        "scope": "End(I)"
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m1",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "associahedron",
+      "states": [
+        {
+          "id": "s0",
+          "label": "(a (b (c d)))",
+          "data": {
+            "tree": [
+              "a",
+              [
+                "b",
+                [
+                  "c",
+                  "d"
+                ]
+              ]
+            ],
+            "coords": [
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "label": "(a ((b c) d))",
+          "data": {
+            "tree": [
+              "a",
+              [
+                [
+                  "b",
+                  "c"
+                ],
+                "d"
+              ]
+            ],
+            "coords": [
+              3,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "label": "((a b) (c d))",
+          "data": {
+            "tree": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c",
+                "d"
+              ]
+            ],
+            "coords": [
+              1,
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "label": "((a (b c)) d)",
+          "data": {
+            "tree": [
+              [
+                "a",
+                [
+                  "b",
+                  "c"
+                ]
+              ],
+              "d"
+            ],
+            "coords": [
+              2,
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "id": "s4",
+          "label": "(((a b) c) d)",
+          "data": {
+            "tree": [
+              [
+                [
+                  "a",
+                  "b"
+                ],
+                "c"
+              ],
+              "d"
+            ],
+            "coords": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s1",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s2",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s0",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m4",
+          "source": "s3",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m5",
+          "source": "s1",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m6",
+          "source": "s4",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m7",
+          "source": "s2",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m8",
+          "source": "s4",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m9",
+          "source": "s3",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m1",
+              "m5"
+            ],
+            [
+              "m3",
+              "m7",
+              "m8"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s3",
+            "s4",
+            "s2"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        }
+      ],
+      "claims": {
+        "tier": "L",
+        "vertices": 5,
+        "edges": 5,
+        "faces": 1,
+        "face_sizes": {
+          "5": 1
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m1",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m3",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m5",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m2",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m7",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s3",
+          "targets": [
+            {
+              "move": "m4",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m9",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s4",
+          "targets": [
+            {
+              "move": "m6",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m8",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        }
+      ],
+      "geometry": {
+        "dimension": 2,
+        "sum": 6,
+        "facets": [
+          {
+            "interval": [
+              0,
+              0
+            ],
+            "bound": 1,
+            "vertices": [
+              "s2",
+              "s4"
+            ]
+          },
+          {
+            "interval": [
+              0,
+              1
+            ],
+            "bound": 3,
+            "vertices": [
+              "s3",
+              "s4"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              1
+            ],
+            "bound": 1,
+            "vertices": [
+              "s1",
+              "s3"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s0",
+              "s1"
+            ]
+          },
+          {
+            "interval": [
+              2,
+              2
+            ],
+            "bound": 1,
+            "vertices": [
+              "s0",
+              "s2"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "s1",
+            "s0"
+          ],
+          [
+            "s2",
+            "s0"
+          ],
+          [
+            "s3",
+            "s1"
+          ],
+          [
+            "s4",
+            "s2"
+          ],
+          [
+            "s4",
+            "s3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "K5",
+      "kind": "associahedron",
+      "states": [
+        {
+          "id": "s0",
+          "label": "(a (b (c (d e))))",
+          "data": {
+            "tree": [
+              "a",
+              [
+                "b",
+                [
+                  "c",
+                  [
+                    "d",
+                    "e"
+                  ]
+                ]
+              ]
+            ],
+            "coords": [
+              4,
+              3,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "s1",
+          "label": "(a (b ((c d) e)))",
+          "data": {
+            "tree": [
+              "a",
+              [
+                "b",
+                [
+                  [
+                    "c",
+                    "d"
+                  ],
+                  "e"
+                ]
+              ]
+            ],
+            "coords": [
+              4,
+              3,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "s2",
+          "label": "(a ((b c) (d e)))",
+          "data": {
+            "tree": [
+              "a",
+              [
+                [
+                  "b",
+                  "c"
+                ],
+                [
+                  "d",
+                  "e"
+                ]
+              ]
+            ],
+            "coords": [
+              4,
+              1,
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "id": "s3",
+          "label": "(a ((b (c d)) e))",
+          "data": {
+            "tree": [
+              "a",
+              [
+                [
+                  "b",
+                  [
+                    "c",
+                    "d"
+                  ]
+                ],
+                "e"
+              ]
+            ],
+            "coords": [
+              4,
+              2,
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "id": "s4",
+          "label": "(a (((b c) d) e))",
+          "data": {
+            "tree": [
+              "a",
+              [
+                [
+                  [
+                    "b",
+                    "c"
+                  ],
+                  "d"
+                ],
+                "e"
+              ]
+            ],
+            "coords": [
+              4,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "id": "s5",
+          "label": "((a b) (c (d e)))",
+          "data": {
+            "tree": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c",
+                [
+                  "d",
+                  "e"
+                ]
+              ]
+            ],
+            "coords": [
+              1,
+              6,
+              2,
+              1
+            ]
+          }
+        },
+        {
+          "id": "s6",
+          "label": "((a b) ((c d) e))",
+          "data": {
+            "tree": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                [
+                  "c",
+                  "d"
+                ],
+                "e"
+              ]
+            ],
+            "coords": [
+              1,
+              6,
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "id": "s7",
+          "label": "((a (b c)) (d e))",
+          "data": {
+            "tree": [
+              [
+                "a",
+                [
+                  "b",
+                  "c"
+                ]
+              ],
+              [
+                "d",
+                "e"
+              ]
+            ],
+            "coords": [
+              2,
+              1,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "id": "s8",
+          "label": "(((a b) c) (d e))",
+          "data": {
+            "tree": [
+              [
+                [
+                  "a",
+                  "b"
+                ],
+                "c"
+              ],
+              [
+                "d",
+                "e"
+              ]
+            ],
+            "coords": [
+              1,
+              2,
+              6,
+              1
+            ]
+          }
+        },
+        {
+          "id": "s9",
+          "label": "((a (b (c d))) e)",
+          "data": {
+            "tree": [
+              [
+                "a",
+                [
+                  "b",
+                  [
+                    "c",
+                    "d"
+                  ]
+                ]
+              ],
+              "e"
+            ],
+            "coords": [
+              3,
+              2,
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "id": "s10",
+          "label": "((a ((b c) d)) e)",
+          "data": {
+            "tree": [
+              [
+                "a",
+                [
+                  [
+                    "b",
+                    "c"
+                  ],
+                  "d"
+                ]
+              ],
+              "e"
+            ],
+            "coords": [
+              3,
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "id": "s11",
+          "label": "(((a b) (c d)) e)",
+          "data": {
+            "tree": [
+              [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  "c",
+                  "d"
+                ]
+              ],
+              "e"
+            ],
+            "coords": [
+              1,
+              4,
+              1,
+              4
+            ]
+          }
+        },
+        {
+          "id": "s12",
+          "label": "(((a (b c)) d) e)",
+          "data": {
+            "tree": [
+              [
+                [
+                  "a",
+                  [
+                    "b",
+                    "c"
+                  ]
+                ],
+                "d"
+              ],
+              "e"
+            ],
+            "coords": [
+              2,
+              1,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "id": "s13",
+          "label": "((((a b) c) d) e)",
+          "data": {
+            "tree": [
+              [
+                [
+                  [
+                    "a",
+                    "b"
+                  ],
+                  "c"
+                ],
+                "d"
+              ],
+              "e"
+            ],
+            "coords": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s1",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1,
+              1
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1,
+              1
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s2",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s0",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m4",
+          "source": "s3",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m5",
+          "source": "s1",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m6",
+          "source": "s4",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m7",
+          "source": "s2",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m8",
+          "source": "s4",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1,
+              0
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m9",
+          "source": "s3",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1,
+              0
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m10",
+          "source": "s5",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m11",
+          "source": "s0",
+          "target": "s5",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m12",
+          "source": "s6",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m13",
+          "source": "s1",
+          "target": "s6",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m14",
+          "source": "s6",
+          "target": "s5",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m15",
+          "source": "s5",
+          "target": "s6",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m16",
+          "source": "s7",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m17",
+          "source": "s2",
+          "target": "s7",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m18",
+          "source": "s8",
+          "target": "s5",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m19",
+          "source": "s5",
+          "target": "s8",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m20",
+          "source": "s8",
+          "target": "s7",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m21",
+          "source": "s7",
+          "target": "s8",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m22",
+          "source": "s9",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m23",
+          "source": "s3",
+          "target": "s9",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m24",
+          "source": "s10",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m25",
+          "source": "s4",
+          "target": "s10",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m26",
+          "source": "s10",
+          "target": "s9",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0,
+              1
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m27",
+          "source": "s9",
+          "target": "s10",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0,
+              1
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m28",
+          "source": "s11",
+          "target": "s6",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m29",
+          "source": "s6",
+          "target": "s11",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m30",
+          "source": "s11",
+          "target": "s9",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m31",
+          "source": "s9",
+          "target": "s11",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m32",
+          "source": "s12",
+          "target": "s7",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m33",
+          "source": "s7",
+          "target": "s12",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m34",
+          "source": "s12",
+          "target": "s10",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m35",
+          "source": "s10",
+          "target": "s12",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m36",
+          "source": "s13",
+          "target": "s8",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m37",
+          "source": "s8",
+          "target": "s13",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m38",
+          "source": "s13",
+          "target": "s11",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m39",
+          "source": "s11",
+          "target": "s13",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m40",
+          "source": "s13",
+          "target": "s12",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0,
+              0
+            ],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m41",
+          "source": "s12",
+          "target": "s13",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0,
+              0
+            ],
+            "direction": -1,
+            "weight": "1"
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m1",
+              "m5"
+            ],
+            [
+              "m3",
+              "m7",
+              "m8"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s3",
+            "s4",
+            "s2"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f1",
+          "paths": [
+            [
+              "m1",
+              "m13"
+            ],
+            [
+              "m11",
+              "m15"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s6",
+            "s5"
+          ],
+          "kind": "square",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f2",
+          "paths": [
+            [
+              "m3",
+              "m17"
+            ],
+            [
+              "m11",
+              "m19",
+              "m20"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s2",
+            "s7",
+            "s8",
+            "s5"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f3",
+          "paths": [
+            [
+              "m5",
+              "m23"
+            ],
+            [
+              "m13",
+              "m29",
+              "m30"
+            ]
+          ],
+          "boundary": [
+            "s1",
+            "s3",
+            "s9",
+            "s11",
+            "s6"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f4",
+          "paths": [
+            [
+              "m7",
+              "m25"
+            ],
+            [
+              "m17",
+              "m33",
+              "m34"
+            ]
+          ],
+          "boundary": [
+            "s2",
+            "s4",
+            "s10",
+            "s12",
+            "s7"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f5",
+          "paths": [
+            [
+              "m9",
+              "m25"
+            ],
+            [
+              "m23",
+              "m27"
+            ]
+          ],
+          "boundary": [
+            "s3",
+            "s4",
+            "s10",
+            "s9"
+          ],
+          "kind": "square",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f6",
+          "paths": [
+            [
+              "m15",
+              "m29"
+            ],
+            [
+              "m19",
+              "m37",
+              "m38"
+            ]
+          ],
+          "boundary": [
+            "s5",
+            "s6",
+            "s11",
+            "s13",
+            "s8"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f7",
+          "paths": [
+            [
+              "m21",
+              "m37"
+            ],
+            [
+              "m33",
+              "m41"
+            ]
+          ],
+          "boundary": [
+            "s7",
+            "s8",
+            "s13",
+            "s12"
+          ],
+          "kind": "square",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        },
+        {
+          "id": "f8",
+          "paths": [
+            [
+              "m27",
+              "m35"
+            ],
+            [
+              "m31",
+              "m39",
+              "m40"
+            ]
+          ],
+          "boundary": [
+            "s9",
+            "s10",
+            "s12",
+            "s13",
+            "s11"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1",
+            "1"
+          ],
+          "defect": "1",
+          "coherent": true
+        }
+      ],
+      "claims": {
+        "tier": "L",
+        "vertices": 14,
+        "edges": 21,
+        "faces": 9,
+        "face_sizes": {
+          "4": 3,
+          "5": 6
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m1",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m3",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m11",
+              "target": "s5",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m5",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m13",
+              "target": "s6",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m2",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m7",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m17",
+              "target": "s7",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s3",
+          "targets": [
+            {
+              "move": "m4",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m9",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m23",
+              "target": "s9",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s4",
+          "targets": [
+            {
+              "move": "m6",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m8",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m25",
+              "target": "s10",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s5",
+          "targets": [
+            {
+              "move": "m10",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m15",
+              "target": "s6",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m19",
+              "target": "s8",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s6",
+          "targets": [
+            {
+              "move": "m12",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m14",
+              "target": "s5",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m29",
+              "target": "s11",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s7",
+          "targets": [
+            {
+              "move": "m16",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m21",
+              "target": "s8",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m33",
+              "target": "s12",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s8",
+          "targets": [
+            {
+              "move": "m18",
+              "target": "s5",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m20",
+              "target": "s7",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m37",
+              "target": "s13",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s9",
+          "targets": [
+            {
+              "move": "m22",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m27",
+              "target": "s10",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m31",
+              "target": "s11",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s10",
+          "targets": [
+            {
+              "move": "m24",
+              "target": "s4",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m26",
+              "target": "s9",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m35",
+              "target": "s12",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s11",
+          "targets": [
+            {
+              "move": "m28",
+              "target": "s6",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m30",
+              "target": "s9",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m39",
+              "target": "s13",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s12",
+          "targets": [
+            {
+              "move": "m32",
+              "target": "s7",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m34",
+              "target": "s10",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m41",
+              "target": "s13",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s13",
+          "targets": [
+            {
+              "move": "m36",
+              "target": "s8",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m38",
+              "target": "s11",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m40",
+              "target": "s12",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        }
+      ],
+      "geometry": {
+        "dimension": 3,
+        "sum": 10,
+        "facets": [
+          {
+            "interval": [
+              0,
+              0
+            ],
+            "bound": 1,
+            "vertices": [
+              "s5",
+              "s6",
+              "s8",
+              "s11",
+              "s13"
+            ]
+          },
+          {
+            "interval": [
+              0,
+              1
+            ],
+            "bound": 3,
+            "vertices": [
+              "s7",
+              "s8",
+              "s12",
+              "s13"
+            ]
+          },
+          {
+            "interval": [
+              0,
+              2
+            ],
+            "bound": 6,
+            "vertices": [
+              "s9",
+              "s10",
+              "s11",
+              "s12",
+              "s13"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              1
+            ],
+            "bound": 1,
+            "vertices": [
+              "s2",
+              "s4",
+              "s7",
+              "s10",
+              "s12"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s3",
+              "s4",
+              "s9",
+              "s10"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              3
+            ],
+            "bound": 6,
+            "vertices": [
+              "s0",
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ]
+          },
+          {
+            "interval": [
+              2,
+              2
+            ],
+            "bound": 1,
+            "vertices": [
+              "s1",
+              "s3",
+              "s6",
+              "s9",
+              "s11"
+            ]
+          },
+          {
+            "interval": [
+              2,
+              3
+            ],
+            "bound": 3,
+            "vertices": [
+              "s0",
+              "s1",
+              "s5",
+              "s6"
+            ]
+          },
+          {
+            "interval": [
+              3,
+              3
+            ],
+            "bound": 1,
+            "vertices": [
+              "s0",
+              "s2",
+              "s5",
+              "s7",
+              "s8"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "s1",
+            "s0"
+          ],
+          [
+            "s2",
+            "s0"
+          ],
+          [
+            "s3",
+            "s1"
+          ],
+          [
+            "s4",
+            "s2"
+          ],
+          [
+            "s4",
+            "s3"
+          ],
+          [
+            "s5",
+            "s0"
+          ],
+          [
+            "s6",
+            "s1"
+          ],
+          [
+            "s6",
+            "s5"
+          ],
+          [
+            "s7",
+            "s2"
+          ],
+          [
+            "s8",
+            "s5"
+          ],
+          [
+            "s8",
+            "s7"
+          ],
+          [
+            "s9",
+            "s3"
+          ],
+          [
+            "s10",
+            "s4"
+          ],
+          [
+            "s10",
+            "s9"
+          ],
+          [
+            "s11",
+            "s6"
+          ],
+          [
+            "s11",
+            "s9"
+          ],
+          [
+            "s12",
+            "s7"
+          ],
+          [
+            "s12",
+            "s10"
+          ],
+          [
+            "s13",
+            "s8"
+          ],
+          [
+            "s13",
+            "s11"
+          ],
+          [
+            "s13",
+            "s12"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "invertible_incoherent_cochain",
+      "kind": "cochain",
+      "states": [
+        {
+          "id": "s0",
+          "label": "(g1@0 (g1@1 (g1@2 g1@3)))",
+          "data": {
+            "tree": [
+              "g1@0",
+              [
+                "g1@1",
+                [
+                  "g1@2",
+                  "g1@3"
+                ]
+              ]
+            ],
+            "coords": [
+              3,
+              2,
+              1
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s1",
+          "label": "(g1@0 ((g1@1 g1@2) g1@3))",
+          "data": {
+            "tree": [
+              "g1@0",
+              [
+                [
+                  "g1@1",
+                  "g1@2"
+                ],
+                "g1@3"
+              ]
+            ],
+            "coords": [
+              3,
+              1,
+              2
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s2",
+          "label": "((g1@0 g1@1) (g1@2 g1@3))",
+          "data": {
+            "tree": [
+              [
+                "g1@0",
+                "g1@1"
+              ],
+              [
+                "g1@2",
+                "g1@3"
+              ]
+            ],
+            "coords": [
+              1,
+              4,
+              1
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s3",
+          "label": "((g1@0 (g1@1 g1@2)) g1@3)",
+          "data": {
+            "tree": [
+              [
+                "g1@0",
+                [
+                  "g1@1",
+                  "g1@2"
+                ]
+              ],
+              "g1@3"
+            ],
+            "coords": [
+              2,
+              1,
+              3
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s4",
+          "label": "(((g1@0 g1@1) g1@2) g1@3)",
+          "data": {
+            "tree": [
+              [
+                [
+                  "g1@0",
+                  "g1@1"
+                ],
+                "g1@2"
+              ],
+              "g1@3"
+            ],
+            "coords": [
+              1,
+              2,
+              3
+            ],
+            "product": 0
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s1",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": 1,
+            "weight": "2"
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": -1,
+            "weight": "1/2"
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s2",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s0",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m4",
+          "source": "s3",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m5",
+          "source": "s1",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m6",
+          "source": "s4",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m7",
+          "source": "s2",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m8",
+          "source": "s4",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": 1,
+            "weight": "2"
+          }
+        },
+        {
+          "id": "m9",
+          "source": "s3",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": -1,
+            "weight": "1/2"
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m1",
+              "m5"
+            ],
+            [
+              "m3",
+              "m7",
+              "m8"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s3",
+            "s4",
+            "s2"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "1/2",
+            "2"
+          ],
+          "defect": "1/4",
+          "coherent": false
+        }
+      ],
+      "claims": {
+        "tier": "U",
+        "coherent": false,
+        "normalized": true,
+        "defects": [
+          {
+            "tuple": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "value": "4"
+          }
+        ],
+        "probe_defect": "4",
+        "first_defect": {
+          "tuple": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "value": "4"
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m1",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m3",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m5",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m2",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m7",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s3",
+          "targets": [
+            {
+              "move": "m4",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m9",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s4",
+          "targets": [
+            {
+              "move": "m6",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m8",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        }
+      ],
+      "geometry": {
+        "dimension": 2,
+        "sum": 6,
+        "facets": [
+          {
+            "interval": [
+              0,
+              0
+            ],
+            "bound": 1,
+            "vertices": [
+              "s2",
+              "s4"
+            ]
+          },
+          {
+            "interval": [
+              0,
+              1
+            ],
+            "bound": 3,
+            "vertices": [
+              "s3",
+              "s4"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              1
+            ],
+            "bound": 1,
+            "vertices": [
+              "s1",
+              "s3"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s0",
+              "s1"
+            ]
+          },
+          {
+            "interval": [
+              2,
+              2
+            ],
+            "bound": 1,
+            "vertices": [
+              "s0",
+              "s2"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "s1",
+            "s0"
+          ],
+          [
+            "s2",
+            "s0"
+          ],
+          [
+            "s3",
+            "s1"
+          ],
+          [
+            "s4",
+            "s2"
+          ],
+          [
+            "s4",
+            "s3"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "nontrivial_coherent_cocycle",
+      "kind": "cochain",
+      "states": [
+        {
+          "id": "s0",
+          "label": "(g1@0 (g1@1 (g1@2 g1@3)))",
+          "data": {
+            "tree": [
+              "g1@0",
+              [
+                "g1@1",
+                [
+                  "g1@2",
+                  "g1@3"
+                ]
+              ]
+            ],
+            "coords": [
+              3,
+              2,
+              1
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s1",
+          "label": "(g1@0 ((g1@1 g1@2) g1@3))",
+          "data": {
+            "tree": [
+              "g1@0",
+              [
+                [
+                  "g1@1",
+                  "g1@2"
+                ],
+                "g1@3"
+              ]
+            ],
+            "coords": [
+              3,
+              1,
+              2
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s2",
+          "label": "((g1@0 g1@1) (g1@2 g1@3))",
+          "data": {
+            "tree": [
+              [
+                "g1@0",
+                "g1@1"
+              ],
+              [
+                "g1@2",
+                "g1@3"
+              ]
+            ],
+            "coords": [
+              1,
+              4,
+              1
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s3",
+          "label": "((g1@0 (g1@1 g1@2)) g1@3)",
+          "data": {
+            "tree": [
+              [
+                "g1@0",
+                [
+                  "g1@1",
+                  "g1@2"
+                ]
+              ],
+              "g1@3"
+            ],
+            "coords": [
+              2,
+              1,
+              3
+            ],
+            "product": 0
+          }
+        },
+        {
+          "id": "s4",
+          "label": "(((g1@0 g1@1) g1@2) g1@3)",
+          "data": {
+            "tree": [
+              [
+                [
+                  "g1@0",
+                  "g1@1"
+                ],
+                "g1@2"
+              ],
+              "g1@3"
+            ],
+            "coords": [
+              1,
+              2,
+              3
+            ],
+            "product": 0
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s1",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": 1,
+            "weight": "-1"
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              1
+            ],
+            "direction": -1,
+            "weight": "-1"
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s2",
+          "target": "s0",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s0",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m4",
+          "source": "s3",
+          "target": "s1",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m5",
+          "source": "s1",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m6",
+          "source": "s4",
+          "target": "s2",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": 1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m7",
+          "source": "s2",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [],
+            "direction": -1,
+            "weight": "1"
+          }
+        },
+        {
+          "id": "m8",
+          "source": "s4",
+          "target": "s3",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": 1,
+            "weight": "-1"
+          }
+        },
+        {
+          "id": "m9",
+          "source": "s3",
+          "target": "s4",
+          "rule": "associator",
+          "witness": {
+            "path": [
+              0
+            ],
+            "direction": -1,
+            "weight": "-1"
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m1",
+              "m5"
+            ],
+            [
+              "m3",
+              "m7",
+              "m8"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s3",
+            "s4",
+            "s2"
+          ],
+          "kind": "pentagon",
+          "products": [
+            "-1",
+            "-1"
+          ],
+          "defect": "1",
+          "coherent": true
+        }
+      ],
+      "claims": {
+        "tier": "L",
+        "coherent": true,
+        "normalized": true,
+        "defects": [
+          {
+            "tuple": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              0,
+              1
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              1,
+              0
+            ],
+            "value": "1"
+          },
+          {
+            "tuple": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "value": "1"
+          }
+        ],
+        "probe_defect": "1",
+        "first_defect": null
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m1",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m3",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m5",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m2",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m7",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s3",
+          "targets": [
+            {
+              "move": "m4",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m9",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s4",
+          "targets": [
+            {
+              "move": "m6",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m8",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        }
+      ],
+      "geometry": {
+        "dimension": 2,
+        "sum": 6,
+        "facets": [
+          {
+            "interval": [
+              0,
+              0
+            ],
+            "bound": 1,
+            "vertices": [
+              "s2",
+              "s4"
+            ]
+          },
+          {
+            "interval": [
+              0,
+              1
+            ],
+            "bound": 3,
+            "vertices": [
+              "s3",
+              "s4"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              1
+            ],
+            "bound": 1,
+            "vertices": [
+              "s1",
+              "s3"
+            ]
+          },
+          {
+            "interval": [
+              1,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s0",
+              "s1"
+            ]
+          },
+          {
+            "interval": [
+              2,
+              2
+            ],
+            "bound": 1,
+            "vertices": [
+              "s0",
+              "s2"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "s1",
+            "s0"
+          ],
+          [
+            "s2",
+            "s0"
+          ],
+          [
+            "s3",
+            "s1"
+          ],
+          [
+            "s4",
+            "s2"
+          ],
+          [
+            "s4",
+            "s3"
+          ]
+        ]
+      }
+    }
+  ]
+}

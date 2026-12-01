@@ -1,0 +1,56 @@
+# Q84-request-01 · Curved Metric and Symplectic Diagrammatic Realizability: Discrete Gauss–Bonnet Curvature, Parallel-Transport Holonomy, and Area-Preserving Phase Flows
+
+**Question ID:** `Q84`  
+**Dispatch ID:** `Q84-request-01`  
+**Status:** Open (Tier 1 · Top Priority)  
+**Context (commit-pinned):** [Conceptual framework](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/57995d8/docs/framework.md) · [Q56 law absorption](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/57995d8/archive/docs/research/addressed/Q56.md) · [Q58 spatial quality](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/57995d8/archive/docs/research/addressed/Q58.md) · [Q63 crossing topology](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/57995d8/archive/docs/research/addressed/Q63.md) · [Q67 inverse absorption](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/57995d8/archive/docs/research/addressed/Q67.md) · [Q72 hybrid `D2` dragging](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/57995d8/archive/docs/research/addressed/Q72.md)
+
+---
+
+## 1. Problem and Motivation
+
+Nearly all geometric substrates synthesized so far (`Q55`–`Q82`) live in **flat Euclidean / affine ambient spaces** $\mathbb{R}^d$. Yet two vast pillars of geometry and physics—**intrinsic Riemannian curvature** and **symplectic phase-space geometry**—are fundamentally obstructed in flat Euclidean or volume-agnostic media:
+
+- **Curved polyhedral surfaces & Discrete Gauss–Bonnet:** On a piecewise-flat triangulated surface $M$, intrinsic Gaussian curvature concentrates at vertices as the **angle defect** $K_v = 2\pi - \sum_{f\ni v}\theta_{v,f}$, obeying the exact topological conservation law $\sum_{v\in V} K_v = 2\pi \chi(M)$ (Descartes–Gauss–Bonnet). Trying to draw a positively curved sphere ($\chi = 2$) or negatively curved hyperbolic saddle ($K_v < 0$) in the flat plane **without cuts or metric distortion** is mathematically obstructed: a flat unfolding *must* expose exact angular slits/overlaps equal to $K_v$!
+- **Parallel-transport holonomy vs. flat Euclidean parallelism:** Transporting a tangent vector around a closed dual loop $\gamma$ on a piecewise-flat surface rotates the vector by the exact enclosed curvature $\operatorname{hol}(\gamma) \equiv \sum_{v \in \operatorname{int}(\gamma)} K_v \pmod{2\pi}$—directly separating flat loops ($\operatorname{hol} = 0$) from curvature-enclosing loops ($\operatorname{hol} \ne 0$) and making intrinsic curvature visually palpable without an ambient 3D embedding!
+- **Symplectic area conservation vs. Euclidean/dissipative maps:** In 2D Hamiltonian phase space $(q, p)$, lawful canonical evolutions are **area-preserving symplectic maps** ($\det DF = 1$, preserving oriented symplectic 2-form $\omega = dq \wedge dp$), absorbing Liouville phase-area conservation and forbidding any symplectic embedding of a larger area region into a smaller one—whereas dissipative maps ($\det DF < 1$) shrink phase area and break symplectic absorption!
+
+**Core question:** Formalize and prove the exact mathematical theory of **curved metric & symplectic diagrammatic realizability** using exact rational arithmetic (exact rational turn fractions $K_v / (2\pi) \in \mathbb{Q}$ for rational-angle / equilateral / right-isosceles piecewise-flat meshes, and exact rational matrices in $\mathrm{SL}(2, \mathbb{Q})$ / $\mathrm{Sp}(2n, \mathbb{Q})$ & rational polygons for symplectic phase-space maps)—proving sharp **flat-unfolding obstruction, Gauss–Bonnet conservation, parallel-transport holonomy, and symplectic area-obstruction theorems**, and building an unforked pure-stdlib **curved-mesh & symplectic-flow synthesizer** + isolated `-I` checker + offline interactive holonomy & phase-area explorer across contrasting worlds.
+
+---
+
+## 2. Formal Requirements
+
+1. **Exact Discrete Curvature, Flat-Unfolding Obstruction & Parallel-Transport Holonomy:**
+   - Formalize finite piecewise-flat 2D meshes $M = (V, E, F)$ whose face corner angles are **exact rational multiples of $\pi$** ($\theta_{v,f} = r_{v,f}\pi$ with $r_{v,f} \in \mathbb{Q}_{>0}$, $\sum_{v\in f} r_{v,f} = 1$ for every Euclidean triangle, or $2$ for squares, etc.), ensuring **100% exact rational arithmetic** with zero floating-point drift!
+   - **Gauss–Bonnet & Flat-Unfolding Obstruction Theorem:** Prove that for every closed orientable piecewise-flat surface $M$, exact normalized angle defects $\kappa_v = 2 - \sum_{f\ni v} r_{v,f} \in \mathbb{Q}$ satisfy $\sum_{v\in V} \kappa_v = 2\chi(M) = 2(V - E + F)$, and prove that a local flat isometric immersion into $\mathbb{R}^2$ around vertex $v$ exists iff $\kappa_v = 0$ (any planar net/unfolding of a curved vertex must leave a cut-slit of angle $\kappa_v\pi$ when $\kappa_v > 0$, or an overlap wedge of angle $|\kappa_v|\pi$ when $\kappa_v < 0$).
+   - **Exact Parallel-Transport Holonomy Theorem:** Define discrete Levi–Civita parallel transport across shared mesh edges along closed face-strip loops $\gamma = (f_0, f_1, \dots, f_k = f_0)$ and prove the exact rational holonomy formula $\operatorname{hol}(\gamma) \equiv \sum_{v \in \operatorname{int}(D)} \kappa_v \pmod{2}$ (in units of $\pi$) for every embedded disk $D$ with $\partial D = \gamma$, separating contractible curvature-enclosing holonomy from non-contractible flat-torus loops (which have $\operatorname{hol} = 0$ on a flat torus despite being topologically non-trivial!).
+2. **Exact Symplectic Area-Absorption & Phase-Space Obstruction Theory:**
+   - Formalize exact rational piecewise-linear / affine / shear-composition maps $F: \mathbb{Q}^{2n} \to \mathbb{Q}^{2n}$ ($n = 1, 2$), testing the exact symplectic condition $DF^T J DF = J$ (which for $n = 1$ is $\det DF = 1$, and for $n = 2$ strictly stronger than volume preservation $\det DF = 1$!).
+   - **Symplectic vs. Volume-Preserving Separation Theorem ($n = 1$ vs. $n = 2$):**
+     - In 2D ($n = 1$), prove that exact rational shear/twist compositions (e.g., Arnold cat map / symplectic standard shear steps) ambiently absorb oriented polygon area (exact shoelace area invariance, Tier-$\mathsf{A}$), and certify an exact area-packing obstruction against embedding any polygon of area $A_1$ into a region of area $A_2 < A_1$ (contrasted against a dissipative map $\det M < 1$ that breaks area conservation!).
+     - In 4D ($n = 2$), exhibit an **explicit exact rational matrix $M \in \mathrm{SL}(4, \mathbb{Q}) \setminus \mathrm{Sp}(4, \mathbb{Q})$** (volume-preserving $\det M = 1$, yet **not** symplectic $M^T J M \neq J$!), certifying an explicit 2-plane symplectic-area distortion witness $\omega(Mu, Mv) \neq \omega(u, v)$ separating Liouville volume absorption from genuine symplectic 2-form absorption!
+
+---
+
+## 3. Mandatory Contrasting Worlds (Anti-Fixation Controls)
+
+One unforked pure-stdlib synthesizer + isolated exact checker must handle **three contrasting curved/symplectic worlds** plus a **blind post-freeze 4th system**:
+
+1. **World 1 — Positive, Zero, and Negative Curvature Polyhedral Surfaces & Flat-Unfolding Slits:**
+   - Contrast three exact rational-angle meshes: (a) **positively curved** regular tetrahedron / octahedron / cube ($\chi = 2, \sum \kappa_v = 4$, positive angle defects forcing unfolding slits), (b) **zero-curvature flat torus** ($\chi = 0$, every vertex $\kappa_v = 0$, zero local holonomy around every loop including non-contractible cycles), and (c) **negatively curved hyperbolic saddle vertex** ($\kappa_v < 0$, e.g. 7 equilateral triangles meeting at a vertex with $\kappa_v = -1/3$, forcing planar unfolding overlap!).
+2. **World 2 — Parallel-Transport Holonomy Strips & Path Dependence on Curved Surfaces:**
+   - Construct explicit closed dual face-strips on the octahedron/cube and a curved saddle complex comparing: (a) a loop enclosing zero net curvature ($\operatorname{hol} \equiv 0 \pmod 2$), (b) a loop enclosing a single positive-curvature vertex ($\operatorname{hol} \equiv \kappa_v \ne 0 \pmod 2$, visibly rotating the transported arrow upon return!), and (c) a **cancellation loop** enclosing paired positive + negative curvature vertices with zero net holonomy ($\sum \kappa_v = 0$), proving that zero loop holonomy does not imply local flatness inside the loop!
+3. **World 3 — Symplectic Phase-Space Flows: 2D Area-Preserving vs. Dissipative & 4D Volume-vs.-Symplectic Separation:**
+   - Contrast exact rational 2D symplectic maps (linearized pendulum / harmonic oscillator rational rotation + Arnold cat / shear map preserving exact shoelace area across iterated polygons and rejecting area-shrinking embeddings) against a dissipative map ($\det M < 1$, explicit area decay witness) AND an explicit 4D matrix $M \in \mathrm{SL}(4, \mathbb{Q}) \setminus \mathrm{Sp}(4, \mathbb{Q})$ certifying $\det M = 1$ alongside $\omega(Mu, Mv) \neq \omega(u, v)$.
+4. **World 4 — Blind Post-Freeze Curved / Symplectic System:**
+   - Freeze all curvature, Gauss–Bonnet, unfolding-obstruction, parallel-transport holonomy, symplectic/volume verification, HTML/SVG compilation, and isolated checker code under a SHA-256 manifest *before* selecting and encoding a fresh unseen rational-angle curved surface or symplectic system (e.g., a closed genus-2 polyhedral surface with $\chi = -2$ and $\sum \kappa_v = -4$, an icosahedral / truncated-cube holonomy loop, or a 4D coupled rational symplectic vs. non-symplectic oscillator). Run unchanged and verify all curvature, holonomy, and symplectic certificates.
+
+---
+
+## 4. Deliverables and Completion Conditions
+
+1. `Q84-resolution.md`, `PROOFS.md` (discrete Gauss–Bonnet & flat-unfolding slit/overlap obstruction proof, exact rational parallel-transport holonomy & cancellation-loop theorem, 2D symplectic area absorption vs. dissipation, and 4D $\mathrm{SL}(4,\mathbb{Q}) \setminus \mathrm{Sp}(4,\mathbb{Q})$ separation), `VOCABULARY.md`, `SCHEMA.md`, and `freeze-manifest.json`.
+2. Executable pure-Python-stdlib synthesizer + isolated standalone checker (`python3 -I checker.py`, pure Python stdlib, zero sibling imports) independently verifying face-angle sums, exact vertex defects $\kappa_v$, $\sum \kappa_v = 2\chi(M)$, edge-to-edge parallel-transport turn accumulation, holonomy agreement with enclosed defects, exact rational polygon shoelace areas, $DF^T J DF = J$ vs. $\det DF = 1$, and forged-certificate rejections (forged flat embedding of a curved vertex, wrong Gauss–Bonnet total, fake zero holonomy around a curved vertex, forged symplectic claim on dissipative or non-symplectic $\mathrm{SL}(4)$ matrix).
+3. Full unit test suite, forgery rejection suite, and a **self-contained offline interactive HTML/SVG Curved & Symplectic Explorer** (zero external non-SVG URLs) letting users step a tangent vector around face-strip loops to watch parallel-transport holonomy accumulate, unfold curved stars into planar nets exposing exact angle slits/overlaps, and iterate 2D symplectic vs. dissipative phase polygons while tracking exact rational area & 4D $\omega$-pairings (verified via Node.js automated state agreement tests matching the Python checker).
+4. **Completion condition:** Closed once all mathematical proofs, unit + Node interactive tests, negative controls, isolated `-I` checker replays, freeze-manifest verification, and the blind post-freeze curved/symplectic system are independently reproduced.

@@ -1,0 +1,139 @@
+{
+  "schema": "q79.request.v1",
+  "id": "world3",
+  "title": "Directed rewriting and critical-pair certificates",
+  "jobs": [
+    {
+      "id": "confluent_critical_pair",
+      "kind": "rewrite",
+      "coherence": "adjoin_joining_faces",
+      "alphabet": [
+        "a",
+        "b",
+        "c",
+        "x",
+        "y",
+        "z"
+      ],
+      "rules": [
+        {
+          "id": "ab",
+          "lhs": [
+            "a",
+            "b"
+          ],
+          "rhs": [
+            "x"
+          ]
+        },
+        {
+          "id": "bc",
+          "lhs": [
+            "b",
+            "c"
+          ],
+          "rhs": [
+            "y"
+          ]
+        },
+        {
+          "id": "xc",
+          "lhs": [
+            "x",
+            "c"
+          ],
+          "rhs": [
+            "z"
+          ]
+        },
+        {
+          "id": "ay",
+          "lhs": [
+            "a",
+            "y"
+          ],
+          "rhs": [
+            "z"
+          ]
+        }
+      ],
+      "start": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "nonconfluent_control",
+      "kind": "rewrite",
+      "coherence": "adjoin_joining_faces",
+      "alphabet": [
+        "a",
+        "b"
+      ],
+      "rules": [
+        {
+          "id": "choose_a",
+          "lhs": [
+            "a",
+            "b"
+          ],
+          "rhs": [
+            "a"
+          ]
+        },
+        {
+          "id": "choose_b",
+          "lhs": [
+            "a",
+            "b"
+          ],
+          "rhs": [
+            "b"
+          ]
+        }
+      ],
+      "start": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "disjoint_rewrite_square",
+      "kind": "rewrite",
+      "coherence": "adjoin_joining_faces",
+      "alphabet": [
+        "a",
+        "b"
+      ],
+      "rules": [
+        {
+          "id": "contract_a",
+          "lhs": [
+            "a",
+            "a"
+          ],
+          "rhs": [
+            "a"
+          ]
+        },
+        {
+          "id": "contract_b",
+          "lhs": [
+            "b",
+            "b"
+          ],
+          "rhs": [
+            "b"
+          ]
+        }
+      ],
+      "start": [
+        "a",
+        "a",
+        "b",
+        "b"
+      ]
+    }
+  ]
+}

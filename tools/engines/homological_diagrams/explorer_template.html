@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q82 · Exact Homology Explorer</title>
+<style>
+:root{color-scheme:light;--ink:#192934;--muted:#526775;--paper:#f4f3ec;--card:#fffef9;--line:#d6dfdc;--teal:#007d7b;--blue:#245fac;--red:#c24d38;--purple:#7753a2;--amber:#f0c968;--green:#2d7554}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select,input{border:1px solid #9cacae;border-radius:7px;background:#fffefb;color:var(--ink)}button{padding:7px 11px;cursor:pointer;font-weight:600}button:hover{background:#eef5f1;border-color:var(--teal)}button:disabled,input:disabled,select:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}select,input[type=text]{min-height:37px;padding:6px 9px;max-width:100%}input[type=range]{accent-color:var(--teal);width:100%;padding:0}label{font-size:13px;font-weight:650;display:block;color:var(--muted)}label>select,label>input[type=text]{margin-top:5px;width:100%}h1,h2,h3,p{margin:0}h1{font:700 clamp(26px,4vw,42px)/1.12 ui-serif,Georgia,serif;letter-spacing:-.6px}h2{font-size:18px;line-height:1.25}h3{font-size:14px}header{padding:28px max(20px,calc((100vw - 1450px)/2));background:#173e44;color:#fcfbf3;border-bottom:5px solid var(--amber)}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:9px;color:#b6d5d0}.subtitle{color:#d4e6e0;max-width:980px;margin-top:12px;font-size:14px}.shell{max-width:1490px;margin:auto;padding:22px 20px 32px}.topbar{display:grid;grid-template-columns:minmax(280px,1.5fr) minmax(140px,.45fr) minmax(230px,1fr);gap:16px;align-items:end;margin-bottom:16px}.meta{font-size:13px;color:var(--muted);padding-bottom:5px}.meta strong{color:var(--ink)}.notice{padding:10px 13px;background:#fff2cc;border:1px solid #d5bc73;border-radius:8px;margin:12px 0}.notice:empty{display:none}.error{background:#fff0ed;border-color:#d49a8d;color:#8c301f}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 15px #193e4410;overflow:hidden}.card-head{padding:17px 19px 12px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #e5ebe7}.card-body{padding:16px 19px}.note{font-size:12px;color:var(--muted)}.small{font-size:13px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row.spread{justify-content:space-between}.stack{display:grid;gap:13px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tools.three{grid-template-columns:1fr 1fr 1fr}.check{display:flex;align-items:center;gap:6px;font-weight:500}.check input{accent-color:var(--teal)}.badge{display:inline-block;border-radius:20px;background:#edf4f0;padding:4px 9px;font-size:12px;color:var(--green);font-weight:650}.badge.warn{color:#8d491f;background:#fff0dc}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7}.panel-section{padding-top:14px;border-top:1px solid #e1e6e0;margin-top:14px}.panel-section h3{margin-bottom:8px}.action-primary{background:#e2f1e9;border-color:#78a89b;color:#145e51}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:17px;height:4px;margin-right:5px;vertical-align:middle;border-radius:3px}.legend .chain{background:var(--red)}.legend .boundary{background:var(--teal)}.legend .representative{background:var(--purple)}svg{display:block;width:100%;font-family:ui-sans-serif,system-ui,sans-serif}#complex-svg{min-height:390px;max-height:570px;background:radial-gradient(ellipse at center,#ffffff,#f5f8f2)}.visual-footer{padding:11px 18px 14px;border-top:1px solid #e4e9e4}.axis{stroke:#8a9da2;stroke-width:1}.tick-label{font-size:11px;fill:#516773}.section-gap{margin-top:18px}.filtration-controls{display:grid;grid-template-columns:1fr 1fr;gap:20px}.slider-line{display:grid;grid-template-columns:1fr 125px;gap:10px;align-items:center;margin-top:6px}.slider-line input[type=text]{width:100%;font-family:ui-monospace,monospace}.wall-list{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}.wall-list button{font-size:11px;padding:3px 7px}.wall-list .active-wall{background:var(--amber);border-color:#be9b40}.plots{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}.plot-scroll{max-height:470px;overflow:auto}.plot-caption{padding:10px 17px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.interval-selected{background:#f1eaf9;border-left:3px solid var(--purple);padding:9px 12px;border-radius:6px}.incidence-scroll{max-height:370px;overflow:auto}.incidence{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.incidence th{position:sticky;top:0;background:#edf3ee;z-index:1;text-align:left}.incidence th,.incidence td{padding:8px 12px;border-bottom:1px solid #e0e7e2}.incidence td:last-child{white-space:normal;min-width:160px}.incidence button{font:11px ui-monospace,monospace;padding:3px 6px}.incidence .inactive{color:#89958f}.incidence .marked{background:#f3f9f4}.incidence td:nth-child(2){font-family:ui-monospace,monospace}.footer{font-size:12px;color:var(--muted);padding:18px 3px 0}.nowrap{white-space:nowrap}.hidden,[hidden]{display:none!important}.key-value{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:13px}.mini-help{font-size:11px;color:var(--muted);margin-top:4px}.svg-action{cursor:pointer}.svg-action:hover{filter:brightness(.9)}
+@media(max-width:980px){.grid,.plots{grid-template-columns:1fr}.topbar{grid-template-columns:1fr 150px}.meta{grid-column:1/-1}.filtration-controls{grid-template-columns:1fr}.tools.three{grid-template-columns:1fr 1fr 1fr}.shell{padding:15px 12px}.card-head{padding:15px}.card-body{padding:15px}}@media(max-width:520px){.topbar{grid-template-columns:1fr}.meta{grid-column:auto}.tools.three{grid-template-columns:1fr}.slider-line{grid-template-columns:1fr 105px}.card-head{align-items:flex-start;flex-direction:column}header{padding:22px 17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Q82 / certified simplicial algebra</div>
+  <h1>Boundaries, holes &amp; persistence</h1>
+  <p class="subtitle">Paint an oriented chain. Inspect its exact boundary. Change coefficients, split a cycle across a cover, and move a rational filtration across its swap walls.</p>
+</header>
+<main class="shell">
+  <div class="topbar">
+    <label>Complex<select id="world-select" aria-label="Choose a complex"></select></label>
+    <label>Chain coefficients<select id="ring-select"><option value="Z">ℤ · integers</option><option value="Q">ℚ · rationals</option><option value="F2">𝔽₂ · parity</option></select></label>
+    <div class="meta"><strong id="world-counts"></strong><br><span id="homology-text"></span></div>
+  </div>
+  <div id="message" class="notice" role="status" aria-live="polite"></div>
+  <div class="grid">
+    <section class="card">
+      <div class="card-head"><h2>Oriented simplicial projection</h2><label class="check"><input id="show-labels" type="checkbox" checked>Simplex labels</label></div>
+      <div class="card-body note">This is a projection of an abstract complex. Screen crossings and overlapping fills create no incidence or vertex identification. The incidence table gives the exact vertex lists.</div>
+      <svg id="complex-svg" viewBox="0 0 720 490" role="img" aria-label="Editable oriented complex"></svg>
+      <div class="visual-footer stack"><div class="legend"><span><i class="chain"></i>Painted 1-chain z</span><span><i class="boundary"></i>Boundary ∂c</span><span><i class="representative"></i>Selected persistence cycle</span><span><i style="background:#b37b25"></i>Cocycle / detector weight</span></div><p class="note">Click an edge or triangle to paint its coefficient. Shift-click subtracts the brush value. Future simplices are faint and dashed. Edge arrows follow increasing vertex IDs.</p><div id="live-summary" class="small"></div></div>
+    </section>
+    <aside class="card">
+      <div class="card-head"><h2>Exact chain workspace</h2><span id="chain-status" class="badge"></span></div>
+      <div class="card-body">
+        <div class="tools"><label>Brush coefficient<input id="paint-coefficient" type="text" value="1" spellcheck="false" aria-label="Exact brush coefficient"></label><label>Painting action<select id="paint-mode"><option value="toggle">Toggle 0 ↔ brush</option><option value="set">Set coefficient</option><option value="add">Add coefficient</option></select></label></div>
+        <div class="row section-gap"><button id="copy-boundary" class="action-primary">Set z = ∂c</button><button id="clear-paint">Clear chains</button></div>
+        <div id="chain-detail" class="formula section-gap"></div>
+        <div class="panel-section"><label>Certified query<select id="query-select"></select></label><div id="witness-detail" class="formula section-gap"></div></div>
+        <div id="torsion-controls" class="panel-section"><h3>Integral torsion witness</h3><label>Invariant factor<select id="torsion-select"></select></label><div class="row section-gap"><button id="torsion-gamma">Paint γ</button><button id="torsion-multiple">Paint dγ</button><button id="torsion-chain" class="action-primary">Paint c and ∂c = dγ</button></div><div id="torsion-detail" class="note section-gap"></div></div>
+        <div id="mv-controls" class="panel-section"><h3>Mayer–Vietoris split</h3><div class="tools"><label>Visible subcomplex<select id="cover-select"><option value="all">K = A ∪ B</option><option value="A">A</option><option value="B">B</option><option value="overlap">A ∩ B</option></select></label><div class="row"><button id="mv-load" class="action-primary">Load z = a − b</button></div></div><div id="mv-detail" class="formula section-gap"></div></div>
+      </div>
+    </aside>
+  </div>
+  <section class="card section-gap">
+    <div class="card-head"><h2>Exact filtration controls</h2><span class="badge">Persistence over 𝔽₂</span></div>
+    <div class="card-body stack">
+      <div class="tools three"><label>Filtration<select id="filtration-select"></select></label><label>Homological dimension<select id="dimension-select"><option value="all">All dimensions</option><option value="0">H₀</option><option value="1">H₁</option><option value="2">H₂</option></select></label><label class="check"><input id="show-zero" type="checkbox">Show certified zero intervals</label></div>
+      <div class="filtration-controls">
+        <div id="family-controls"><label>Parameter t · <span id="t-value"></span></label><div class="slider-line"><input id="t-grid" type="range" min="0" max="1000" value="500" aria-label="Parameter on exact rational grid"><input id="t-exact" type="text" value="0" spellcheck="false" aria-label="Exact rational parameter t"></div><div class="mini-help">The slider has 1,001 rational grid points. Type any rational in the certified range.</div><div id="wall-list" class="wall-list"></div><div id="family-detail" class="note section-gap"></div></div>
+        <div><label>Sublevel threshold τ · <span id="tau-value"></span></label><div class="slider-line"><input id="tau-grid" type="range" min="0" max="1000" value="1000" aria-label="Threshold on exact rational grid"><input id="tau-exact" type="text" value="0" spellcheck="false" aria-label="Exact rational threshold tau"></div><div class="mini-help">A simplex is active exactly when f(σ) ≤ τ. Slider positions and typed values are evaluated with BigInt rational arithmetic.</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="plots">
+    <section class="card"><div class="card-head"><h2>Persistence barcode</h2><span id="barcode-count" class="note"></span></div><div class="plot-scroll"><svg id="barcode-svg" viewBox="0 0 680 250" role="img" aria-label="Persistence barcode"></svg></div><div class="plot-caption">Click an interval to inspect its exact generating cycle and killing chain. Parameter changes retain the selected row index when its dimension agrees; this is a display selection, not an identification of homology classes across parameters. Zero intervals are normally hidden.</div><div class="card-body"><div id="interval-detail" class="formula interval-selected"></div><button id="paint-interval" class="section-gap">Paint selected H₁ witness over 𝔽₂</button></div></section>
+    <section class="card"><div class="card-head"><h2>Persistence diagram &amp; stability</h2></div><div class="card-body stack"><div class="row"><label class="check"><input id="show-matching" type="checkbox">Overlay a stored optimal matching</label><select id="matching-select" aria-label="Stored stability matching"></select></div><div id="stability-status" class="small"></div><div class="note">Solid points follow the live filtration. Open circles and diamonds show the two stored filtrations; their matching remains fixed while t moves.</div></div><svg id="diagram-svg" viewBox="0 0 570 390" role="img" aria-label="Persistence diagram with exact matching overlay"></svg><div class="plot-caption">Coordinates are drawing approximations. Interval endpoints, matching costs, ε, and all membership decisions are exact rationals.</div></section>
+  </div>
+  <section class="card section-gap"><div class="card-head"><h2>Exact simplex incidence</h2><span class="note">Increasing vertex order fixes every orientation.</span></div><div class="incidence-scroll"><table class="incidence"><thead><tr><th>Simplex</th><th>Vertex list</th><th>Oriented boundary</th><th>Immediate cofaces</th><th>f(σ)</th><th>Chain / paint</th></tr></thead><tbody id="incidence-body"></tbody></table></div></section>
+  <div class="footer">The embedded certificates are independently replayable by the supplied Python checker. This explorer independently computes its live 𝔽₂ reduction. Painted chains are checked by exact matrix multiplication; stored query witnesses are cleared when edited.</div>
+</main>
+<script id="q82-data" type="application/json">__Q82_CERTIFICATES_JSON__</script>
+<script>
+(function () {
+'use strict';
+function parseCertificateJSON(source){
+  const s=String(source),parts=[];let i=0;
+  while(i<s.length){
+    if(s[i]==='"'){
+      const start=i++;while(i<s.length){if(s[i]==='\\'){i+=2;continue;}if(s[i++]==='"')break;}parts.push(s.slice(start,i));
+    }else if(s[i]==='-'||(s[i]>='0'&&s[i]<='9')){
+      const m=s.slice(i).match(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/);
+      if(!m){parts.push(s[i++]);continue;}
+      const token=m[0];i+=token.length;
+      if(/^-?\d+$/.test(token)){const n=BigInt(token);parts.push(n>9007199254740991n||n< -9007199254740991n?JSON.stringify(token):token);}else parts.push(token);
+    }else parts.push(s[i++]);
+  }
+  return JSON.parse(parts.join(''));
+}
+const absInt = n => n < 0n ? -n : n;
+function gcd(a,b) { a=absInt(a);b=absInt(b);while(b){const t=a%b;a=b;b=t;}return a; }
+function makeRat(n,d=1n) { if(d===0n)throw new Error('A rational denominator cannot be zero.');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g}; }
+function parseRat(value) {
+  if(value&&typeof value==='object'&&typeof value.n==='bigint'&&typeof value.d==='bigint')return makeRat(value.n,value.d);
+  if(typeof value==='bigint')return makeRat(value);
+  if(typeof value==='number'){if(!Number.isSafeInteger(value))throw new Error('Integer input exceeds the exact JavaScript integer range.');return makeRat(BigInt(value));}
+  const s=String(value).trim();
+  if(/^[+-]?\d+$/.test(s))return makeRat(BigInt(s));
+  if(/^[+-]?\d+\/[+-]?\d+$/.test(s)){const [n,d]=s.split('/');return makeRat(BigInt(n),BigInt(d));}
+  const m=s.match(/^([+-]?)(\d*)\.(\d+)$/);
+  if(m){const n=BigInt((m[2]||'0')+m[3])*(m[1]==='-'?-1n:1n);return makeRat(n,10n**BigInt(m[3].length));}
+  throw new Error('Enter an exact integer, fraction a/b, or finite decimal.');
+}
+const Rat={parse:parseRat,str:q=>{q=parseRat(q);return q.d===1n?String(q.n):q.n+'/'+q.d;},
+  add:(a,b)=>{a=parseRat(a);b=parseRat(b);return makeRat(a.n*b.d+b.n*a.d,a.d*b.d);},
+  sub:(a,b)=>{a=parseRat(a);b=parseRat(b);return makeRat(a.n*b.d-b.n*a.d,a.d*b.d);},
+  mul:(a,b)=>{a=parseRat(a);b=parseRat(b);return makeRat(a.n*b.n,a.d*b.d);},
+  div:(a,b)=>{a=parseRat(a);b=parseRat(b);return makeRat(a.n*b.d,a.d*b.n);},
+  cmp:(a,b)=>{a=parseRat(a);b=parseRat(b);const x=a.n*b.d-b.n*a.d;return x<0n?-1:x>0n?1:0;},
+  abs:a=>{a=parseRat(a);return makeRat(absInt(a.n),a.d);},neg:a=>{a=parseRat(a);return makeRat(-a.n,a.d);}};
+const str=Rat.str,add=(a,b)=>str(Rat.add(a,b)),sub=(a,b)=>str(Rat.sub(a,b)),mul=(a,b)=>str(Rat.mul(a,b)),div=(a,b)=>str(Rat.div(a,b));
+const cmp=Rat.cmp,zero=n=>Array(n).fill('0');
+function numberForDrawing(a){a=parseRat(a);const n=String(absInt(a.n)),d=String(a.d),take=15;return (a.n<0n?-1:1)*Number(n.slice(0,take))/Number(d.slice(0,take))*10**(Math.max(0,n.length-take)-Math.max(0,d.length-take));}
+function normalize(value,ring){const q=parseRat(value);if(ring==='Q')return str(q);if(ring==='Z'){if(q.d!==1n)throw new Error('ℤ coefficients must be integers. Clear or replace fractional coefficients before changing rings.');return str(q);}if(ring==='F2'){if(q.d%2n===0n)throw new Error('A coefficient with an even denominator has no reduction to 𝔽₂.');return String((q.n%2n+2n)%2n);}throw new Error('Unknown coefficient ring.');}
+function matVec(matrix,vector,ring){return matrix.map(row=>normalize(row.reduce((sum,a,j)=>add(sum,mul(a,vector[j])), '0'),ring));}
+function dot(a,b,ring){return normalize(a.reduce((s,x,i)=>add(s,mul(x,b[i])),'0'),ring);}
+function vectorEqual(a,b){return a.length===b.length&&a.every((x,i)=>cmp(x,b[i])===0);}
+function xor(a,b){const s=new Set(a);for(const x of b)s.has(x)?s.delete(x):s.add(x);return [...s].sort((x,y)=>x-y);}
+function lex(a,b){for(let i=0;i<Math.min(a.length,b.length);i++){const x=BigInt(a[i]),y=BigInt(b[i]);if(x!==y)return x<y?-1:1;}return a.length-b.length;}
+function reduce(cert,rawValues){
+  const simplices=cert.complex.simplices,values=rawValues.map(str),n=simplices.length;
+  if(values.length!==n)throw new Error('Filtration length differs from the simplex count.');
+  const index=new Map(simplices.map((s,i)=>[s.join(','),i]));
+  const order=Array.from({length:n},(_,i)=>i).sort((i,j)=>cmp(values[i],values[j])||simplices[i].length-simplices[j].length||lex(simplices[i],simplices[j]));
+  const inverse=Array(n);order.forEach((i,j)=>inverse[i]=j);
+  const R=[],V=[],pivots=new Map();
+  for(let j=0;j<n;j++){
+    const s=simplices[order[j]],boundary=s.length===1?[]:s.map((_,k)=>index.get(s.filter((_,i)=>i!==k).join(',')));
+    if(boundary.some(i=>i===undefined))throw new Error('A simplex has a missing face.');
+    if(boundary.some(i=>cmp(values[i],values[order[j]])>0))throw new Error('The filtration is not face-monotone.');
+    let r=boundary.map(i=>inverse[i]).sort((a,b)=>a-b),v=[j];
+    while(r.length&&pivots.has(r[r.length-1])){const k=pivots.get(r[r.length-1]);r=xor(r,R[k]);v=xor(v,V[k]);}
+    R.push(r);V.push(v);if(r.length)pivots.set(r[r.length-1],j);
+  }
+  const canonical=x=>x.map(i=>order[i]).sort((a,b)=>a-b),intervals=[];
+  for(let i=0;i<n;i++)if(!R[i].length){
+    const j=pivots.has(i)?pivots.get(i):null,birth=values[order[i]],death=j===null?null:values[order[j]];
+    intervals.push({dim:simplices[order[i]].length-1,birth,death,birth_index:i,death_index:j,cycle:canonical(j===null?V[i]:R[j]),killer:j===null?null:canonical(V[j]),zero:death!==null&&cmp(birth,death)===0});
+  }
+  return {values,order,R,V,intervals};
+}
+function diagramCost(A,B,i,j){
+  const n=A.length,m=B.length;
+  if(i>=n&&j>=m)return '0';
+  if(i>=n)return B[j].death===null?null:div(sub(B[j].death,B[j].birth),'2');
+  if(j>=m)return A[i].death===null?null:div(sub(A[i].death,A[i].birth),'2');
+  const a=A[i],b=B[j];if(a.dim!==b.dim||(a.death===null)!==(b.death===null))return null;
+  const x=str(Rat.abs(sub(a.birth,b.birth)));if(a.death===null)return x;
+  const y=str(Rat.abs(sub(a.death,b.death)));return cmp(x,y)>=0?x:y;
+}
+function matchingInfo(cert,index=0){
+  const m=cert.matchings[index];if(!m)return null;
+  const f=cert.persistence.find(p=>p.name===m.left),g=cert.persistence.find(p=>p.name===m.right);
+  if(!f||!g)throw new Error('Matching references an absent stored filtration.');
+  const A=f.intervals.filter(b=>!b.zero),B=g.intervals.filter(b=>!b.zero),N=A.length+B.length;
+  let valid=Array.isArray(m.permutation)&&m.permutation.length===N&&new Set(m.permutation).size===N&&m.permutation.every(j=>Number.isInteger(j)&&j>=0&&j<N),distance='0',epsilon='0';
+  f.values.forEach((x,i)=>{const a=str(Rat.abs(sub(x,g.values[i])));if(cmp(a,epsilon)>0)epsilon=a;});
+  const links=[],diag=b=>({...b,birth:div(add(b.birth,b.death),'2'),death:div(add(b.birth,b.death),'2'),diagonal:true});
+  if(valid)m.permutation.forEach((j,i)=>{
+    const cost=diagramCost(A,B,i,j);if(cost===null){valid=false;return;}if(cmp(cost,distance)>0)distance=cost;
+    if(i<A.length||j<B.length)links.push({left:i<A.length?A[i]:diag(B[j]),right:j<B.length?B[j]:diag(A[i]),cost,i,j});
+  });
+  let optimal=false,hall=null;
+  if(cmp(m.distance,'0')===0)optimal=m.strict_hall===null;
+  else if(m.strict_hall){
+    const S=m.strict_hall.left,expected=m.strict_hall.neighbors,neighbors=new Set();
+    const legal=Array.isArray(S)&&S.length>0&&new Set(S).size===S.length&&S.every(i=>Number.isInteger(i)&&i>=0&&i<N);
+    if(legal)for(const i of S)for(let j=0;j<N;j++){const c=diagramCost(A,B,i,j);if(c!==null&&cmp(c,m.distance)<0)neighbors.add(j);}
+    const actual=[...neighbors].sort((a,b)=>a-b);optimal=legal&&Array.isArray(expected)&&actual.length<S.length&&actual.length===expected.length&&actual.every((j,k)=>j===expected[k]);hall={left:legal?S.length:0,neighbors:actual.length};
+  }
+  valid=valid&&cmp(distance,m.distance)===0&&cmp(epsilon,m.epsilon)===0&&cmp(distance,epsilon)<=0&&optimal;
+  return {valid,distance,epsilon,optimal,hall,links,A,B,left:m.left,right:m.right};
+}
+class Engine {
+  constructor(cert){
+    this.cert=cert;this.ring='Z';this.z=zero(cert.complex.edges.length);this.c=zero(cert.complex.faces.length);this.activeQuery=null;this.activeFieldQuery=null;this.witness=null;this.mvActive=false;this.cover='all';this.selectedInterval=null;this.showMatching=false;this.matchingIndex=0;this.showZero=false;this.dimension='all';this.showLabels=true;this.brush='1';this.paintMode='toggle';
+    if(!cert.persistence.length)throw new Error('At least one stored filtration is required.');
+    this.source=cert.persistence[0].name;this.t=cert.family?div(add(...cert.family.range),'2'):'0';this.values=cert.persistence[0].values.map(str);this.persistence=reduce(cert,this.values);this.tau=this.extent()[1];
+  }
+  extent(){return this.values.length?[this.values.reduce((a,b)=>cmp(a,b)<0?a:b),this.values.reduce((a,b)=>cmp(a,b)>0?a:b)]:['0','1'];}
+  thresholdRange(){const [lo,hi]=this.extent();return [sub(lo,'1/2'),add(hi,'1/2')];}
+  setRing(ring){
+    if(!['Z','Q','F2'].includes(ring))throw new Error('Unknown coefficient ring.');
+    if(this.activeFieldQuery!==null){if(ring!==this.ring){this.clear();this.ring=ring;}return;}
+    if(this.activeQuery!==null){const index=this.activeQuery;this.ring=ring;this.loadQuery(index);return;}
+    this.z.forEach(x=>normalize(x,ring));this.c.forEach(x=>normalize(x,ring));this.ring=ring;
+  }
+  invalidateWitness(){this.activeQuery=null;this.activeFieldQuery=null;this.witness=null;this.mvActive=false;}
+  paint(which,index,coefficient,mode){
+    const v=which==='edge'?this.z:this.c;if(!Number.isInteger(index)||index<0||index>=v.length)throw new Error('Simplex index is out of range.');
+    const x=normalize(coefficient,this.ring),old=normalize(v[index],this.ring);let next;
+    if(mode==='toggle')next=old==='0'?x:'0';else if(mode==='set')next=x;else if(mode==='add')next=normalize(add(old,x),this.ring);else if(mode==='subtract')next=normalize(sub(old,x),this.ring);else throw new Error('Unknown painting action.');
+    v[index]=next;this.invalidateWitness();
+  }
+  paintEdge(i,x='1',mode='toggle'){this.paint('edge',i,x,mode);}
+  paintFace(i,x='1',mode='toggle'){this.paint('face',i,x,mode);}
+  clear(){this.z=zero(this.z.length);this.c=zero(this.c.length);this.invalidateWitness();this.selectedInterval=null;}
+  copyBoundary(){this.z=matVec(this.cert.boundaries.d2,this.c,this.ring);this.invalidateWitness();}
+  loadQuery(index){
+    const q=this.cert.queries[index];if(!q)throw new Error('Query index is out of range.');const w=q[this.ring];
+    const z=q.z.map(str),c=w.kind==='bound'?w.chain.map(str):zero(this.c.length);z.forEach(x=>normalize(x,this.ring));c.forEach(x=>normalize(x,this.ring));
+    this.z=z;this.c=c;this.activeQuery=index;this.activeFieldQuery=null;this.witness=w;this.mvActive=false;this.selectedInterval=null;
+  }
+  loadFieldQuery(index){
+    const q=(this.cert.field_queries||[])[index];if(!q||!['Q','F2'].includes(q.ring))throw new Error('Field query index or coefficient field is invalid.');
+    const z=q.z.map(str),c=q.witness.kind==='bound'?q.witness.chain.map(str):zero(this.c.length);z.forEach(x=>normalize(x,q.ring));c.forEach(x=>normalize(x,q.ring));
+    this.ring=q.ring;this.z=z;this.c=c;this.activeQuery=null;this.activeFieldQuery=index;this.witness=q.witness;this.mvActive=false;this.selectedInterval=null;
+  }
+  loadTorsion(index,mode){
+    const t=this.cert.snf.torsion[index];if(!t)throw new Error('Torsion index is out of range.');
+    if(!['gamma','multiple','chain'].includes(mode))throw new Error('Unknown torsion action.');
+    this.z=t.cycle.map(x=>mul(x,mode==='gamma'?'1':t.order));this.c=mode==='chain'?t.chain.map(str):zero(this.c.length);this.invalidateWitness();this.selectedInterval=null;
+  }
+  loadMV(){const mv=this.cert.mv;if(!mv)throw new Error('This certificate has no Mayer–Vietoris cover.');this.z=mv.a.map((x,i)=>sub(x,mv.b[i]));this.c=zero(this.c.length);this.invalidateWitness();this.mvActive=true;this.selectedInterval=null;}
+  setCover(which){if(!['all','A','B','overlap'].includes(which)||(which!=='all'&&!this.cert.mv))throw new Error('This cover is unavailable.');this.cover=which;}
+  visibleIndices(){const n0=this.cert.complex.vertices.length,n1=this.cert.complex.edges.length;if(this.cover==='all')return this.cert.complex.simplices.map((_,i)=>i);const c=this.cert.mv[this.cover];return [...c.vertices,...c.edges.map(i=>n0+i),...c.faces.map(i=>n0+n1+i)].sort((a,b)=>a-b);}
+  mvDerived(){const mv=this.cert.mv;if(!mv)return null;const p=matVec(this.cert.boundaries.d1,mv.a,this.ring),other=matVec(this.cert.boundaries.d1,mv.b,this.ring),index=new Map(this.cert.complex.vertices.map((v,i)=>[v,i]));return {a:mv.a.map(x=>normalize(x,this.ring)),b:mv.b.map(x=>normalize(x,this.ring)),p,equal:vectorEqual(p,other),componentSums:mv.components.map(c=>normalize(c.reduce((s,v)=>add(s,p[index.get(v)]),'0'),this.ring))};}
+  derive(){
+    const edge=this.z.map(x=>normalize(x,this.ring)),face=this.c.map(x=>normalize(x,this.ring)),boundary=matVec(this.cert.boundaries.d2,face,this.ring),vertexBoundary=matVec(this.cert.boundaries.d1,edge,this.ring),boundarySquared=matVec(this.cert.boundaries.d1,boundary,this.ring),w=this.witness,isCycle=vertexBoundary.every(x=>x==='0'),boundsPainted=vectorEqual(edge,boundary);
+    let witnessVector=null,witnessBoundary=null,pairing=null,pairingResidue=null,witnessValid=null;
+    if(w){
+      if(w.kind==='bound')witnessValid=isCycle&&boundsPainted;
+      else{
+        witnessVector=(w.alpha||w.detector).map(x=>normalize(x,this.ring));pairing=dot(witnessVector,edge,this.ring);
+        witnessBoundary=this.cert.complex.faces.map((_,j)=>dot(witnessVector,this.cert.boundaries.d2.map(row=>row[j]),this.ring));
+        if(w.kind==='obstruct'&&cmp(w.modulus,'0')>0){const m=parseRat(w.modulus).n,residue=x=>{const n=parseRat(x).n;return String((n%m+m)%m);};pairingResidue=residue(pairing);witnessValid=isCycle&&pairingResidue!=='0'&&witnessBoundary.every(x=>residue(x)==='0');}
+        else witnessValid=isCycle&&pairing!=='0'&&witnessBoundary.every(x=>x==='0');
+      }
+    }
+    return {edge,face,boundary,vertexBoundary,boundarySquared,isCycle,boundarySquaredZero:boundarySquared.every(x=>x==='0'),boundsPainted,pairing,pairingResidue,witnessVector,witnessBoundary,witnessValid};
+  }
+  setFiltration(name){const p=this.cert.persistence.find(x=>x.name===name);if(!p)throw new Error('Unknown stored filtration.');const values=p.values.map(str),reduced=reduce(this.cert,values);this.source=name;this.values=values;this.persistence=reduced;this.selectedInterval=null;}
+  setParameter(t){const family=this.cert.family;if(!family)throw new Error('This complex has no parameter family.');t=str(t);if(cmp(t,family.range[0])<0||cmp(t,family.range[1])>0)throw new Error('The parameter is outside the certified range.');const values=family.affine.map(([a,b])=>add(a,mul(b,t))),p=reduce(this.cert,values),previous=this.persistence.intervals[this.selectedInterval],next=p.intervals[this.selectedInterval];this.t=t;this.source='@family';this.values=values;this.persistence=p;if(!previous||!next||previous.dim!==next.dim)this.selectedInterval=null;}
+  setParameterGrid(k){if(!Number.isInteger(Number(k))||Number(k)<0||Number(k)>1000)throw new Error('Invalid parameter grid position.');const [a,b]=this.cert.family.range;this.setParameter(add(a,mul(sub(b,a),str(makeRat(BigInt(k),1000n)))));}
+  setThreshold(tau){this.tau=str(tau);}
+  setThresholdGrid(k){if(!Number.isInteger(Number(k))||Number(k)<0||Number(k)>1000)throw new Error('Invalid threshold grid position.');const [a,b]=this.thresholdRange();this.setThreshold(add(a,mul(sub(b,a),str(makeRat(BigInt(k),1000n)))));}
+  activeIndices(){return this.values.flatMap((x,i)=>cmp(x,this.tau)<=0?[i]:[]);}
+  selectInterval(i){if(!Number.isInteger(i)||!this.persistence.intervals[i])throw new Error('Interval index is out of range.');this.selectedInterval=i;}
+  paintInterval(){const p=this.persistence.intervals[this.selectedInterval];if(!p||p.dim!==1)throw new Error('Select an H₁ interval first.');this.clear();this.ring='F2';const n0=this.cert.complex.vertices.length,n1=this.cert.complex.edges.length;for(const i of p.cycle)this.z[i-n0]='1';if(p.killer)for(const i of p.killer)this.c[i-n0-n1]='1';this.selectedInterval=this.persistence.intervals.indexOf(p);}
+}
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=s=>'['+s.join(',')+']';
+function chainText(v,labels){const terms=v.flatMap((x,i)=>x==='0'?[]:[x+'·'+labels[i]]);return terms.length?terms.join(' + ').replace(/\+ -/g,'− '):'0';}
+function simplexName(cert,i){const n0=cert.complex.vertices.length,n1=cert.complex.edges.length;return i<n0?'v'+cert.complex.vertices[i]:i<n0+n1?'e'+(i-n0):'f'+(i-n0-n1);}
+function gridPosition(x,a,b){if(cmp(a,b)===0)return 0;const r=Rat.mul(Rat.div(Rat.sub(x,a),Rat.sub(b,a)),1000);const k=r.n/r.d;return Number(k<0n?0n:k>1000n?1000n:k);}
+function plotScale(values,extra=[]){const all=[...values,...extra].filter(x=>x!==null);let lo=all.length?all.reduce((a,b)=>cmp(a,b)<0?a:b):'0',hi=all.length?all.reduce((a,b)=>cmp(a,b)>0?a:b):'1';if(cmp(lo,hi)===0){lo=sub(lo,'1/2');hi=add(hi,'1/2');}return {lo,hi,f:x=>numberForDrawing(Rat.div(Rat.sub(x,lo),Rat.sub(hi,lo)))};}
+const colors=['#b47120','#246e9c','#8b569e'];
+function mount(doc,certificates){
+  if(!Array.isArray(certificates)||!certificates.length)throw new Error('No certificates were embedded in this explorer.');
+  const get=id=>doc.getElementById(id),app={state:new Engine(certificates[0]),message:'',certificates};
+  const text=(id,value)=>{get(id).textContent=value;},html=(id,value)=>{get(id).innerHTML=value;};
+  const options=(entries,selected)=>entries.map(([value,label])=>'<option value="'+escapeHTML(value)+'"'+(String(selected)===String(value)?' selected':'')+'>'+escapeHTML(label)+'</option>').join('');
+  function run(action){return event=>{try{action(event);app.message='';}catch(error){app.message=error.message||String(error);}app.render();};}
+  function listen(id,event,action){get(id).addEventListener(event,run(action));}
+  app.selectWorld=index=>{if(!certificates[index])throw new Error('Complex index is out of range.');app.state=new Engine(certificates[index]);};
+  function complexSVG(s,d){
+    const c=s.cert.complex,n0=c.vertices.length,n1=c.edges.length,active=new Set(s.activeIndices()),visible=new Set(s.visibleIndices()),selected=s.persistence.intervals[s.selectedInterval],cycle=new Set(selected?selected.cycle:[]),killer=new Set(selected&&selected.killer?selected.killer:[]);
+    const raw=c.vertices.map((v,i)=>c.positions[String(v)]||[Math.cos(2*Math.PI*i/Math.max(1,n0)),Math.sin(2*Math.PI*i/Math.max(1,n0))]);
+    const xs=raw.map(p=>p[0]),ys=raw.map(p=>p[1]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),dx=xmax-xmin,dy=ymax-ymin,scale=Math.min(dx?550/dx:550,dy?330/dy:330),points=raw.map(([x,y])=>[360+(x-(xmin+xmax)/2)*scale,245-(y-(ymin+ymax)/2)*scale]),index=new Map(c.vertices.map((v,i)=>[v,i]));
+    const p=v=>points[index.get(v)],opacity=i=>(active.has(i)?1:.14)*(visible.has(i)?1:.15);
+    let out='<defs><marker id="edge-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5e727a"/></marker></defs>';
+    c.faces.forEach((f,i)=>{const id=n0+n1+i,pts=f.map(p),cx=pts.reduce((a,p)=>a+p[0],0)/3,cy=pts.reduce((a,p)=>a+p[1],0)/3,marked=d.face[i]!=='0',fill=marked?'#46b9a2':killer.has(id)?'#9c77c2':'#c9d8bf';out+='<g class="svg-action" data-face="'+i+'" tabindex="0" role="button" aria-label="Paint face '+escapeHTML(tag(f))+'" opacity="'+opacity(id)+'"><polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" fill-opacity="'+(marked?.5:.18)+'" stroke="'+(marked?'#00867b':'#9cac9a')+'" stroke-width="1"'+(active.has(id)?'':' stroke-dasharray="3 4"')+'/><title>f'+i+' '+escapeHTML(tag(f))+'; coefficient '+d.face[i]+'; filtration '+escapeHTML(s.values[id])+'</title>'+(s.showLabels?'<text x="'+cx+'" y="'+(cy+4)+'" text-anchor="middle" font-size="11" fill="#3b685e" stroke="#fffef9" stroke-width="3" paint-order="stroke">f'+i+(marked?': '+d.face[i]:'')+'</text>':'')+'</g>';});
+    c.edges.forEach((e,i)=>{const a=p(e[0]),b=p(e[1]),id=n0+i,painted=d.edge[i]!=='0',boundary=d.boundary[i]!=='0',cyclic=cycle.has(id),stroke=painted?'#c24d38':boundary?'#007d7b':cyclic?'#7753a2':'#667c80',mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],len=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/len,ny=(b[0]-a[0])/len;
+      out+='<g class="svg-action" data-edge="'+i+'" tabindex="0" role="button" aria-label="Paint edge '+escapeHTML(tag(e))+'" opacity="'+opacity(id)+'"><line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+stroke+'" stroke-width="'+(painted||boundary||cyclic?4:1.8)+'"'+(active.has(id)?'':' stroke-dasharray="5 5"')+' marker-end="url(#edge-arrow)"/>';
+      if(boundary&&painted)out+='<line x1="'+(a[0]+nx*5)+'" y1="'+(a[1]+ny*5)+'" x2="'+(b[0]+nx*5)+'" y2="'+(b[1]+ny*5)+'" stroke="#007d7b" stroke-width="2.5"/>';
+      if(d.witnessVector&&d.witnessVector[i]!=='0'){const weight=d.witnessVector[i],label=s.witness.kind==='separate'?'α':'u';out+='<line data-witness-edge="'+i+'" x1="'+(a[0]-nx*6)+'" y1="'+(a[1]-ny*6)+'" x2="'+(b[0]-nx*6)+'" y2="'+(b[1]-ny*6)+'" stroke="#b37b25" stroke-width="3" stroke-dasharray="5 3"/><text x="'+(mid[0]-nx*19)+'" y="'+(mid[1]-ny*19)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#92611a" stroke="#fffef9" stroke-width="4" paint-order="stroke">'+label+'='+escapeHTML(weight)+'</text>';}
+      out+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="transparent" stroke-width="15"/><title>e'+i+' '+escapeHTML(tag(e))+'; z='+d.edge[i]+'; ∂c='+d.boundary[i]+'; f='+escapeHTML(s.values[id])+'</title>';
+      if(s.showLabels||painted||boundary)out+='<text x="'+(mid[0]+nx*12)+'" y="'+(mid[1]+ny*12)+'" text-anchor="middle" font-size="11" fill="'+stroke+'" stroke="#fffef9" stroke-width="4" paint-order="stroke">e'+i+(painted?' z:'+d.edge[i]:'')+(boundary?' ∂:'+d.boundary[i]:'')+'</text>';
+      if(s.mvActive){const m=s.mvDerived(),lab=(m.a[i]!=='0'?'a:'+m.a[i]:'')+(m.b[i]!=='0'?' b:'+m.b[i]:'');if(lab)out+='<text x="'+(mid[0]-nx*15)+'" y="'+(mid[1]-ny*15)+'" text-anchor="middle" font-size="11" fill="#72572c" stroke="#fffef9" stroke-width="3" paint-order="stroke">'+lab+'</text>';}
+      out+='</g>';
+    });
+    const mv=s.mvActive?s.mvDerived():null;
+    c.vertices.forEach((v,i)=>{const [x,y]=points[i];out+='<g opacity="'+opacity(i)+'"><circle cx="'+x+'" cy="'+y+'" r="'+(cycle.has(i)?10:7)+'" fill="'+(cycle.has(i)?'#7753a2':'#fffef9')+'" stroke="#264b51" stroke-width="2"/><text x="'+x+'" y="'+(y-16)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#25424a" stroke="#fffef9" stroke-width="4" paint-order="stroke">'+v+'</text>'+(mv&&mv.p[i]!=='0'?'<text x="'+x+'" y="'+(y+25)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#805a17" stroke="#fffef9" stroke-width="4" paint-order="stroke">p='+mv.p[i]+'</text>':'')+'</g>';});
+    return out;
+  }
+  function barcodeSVG(s){
+    const bars=s.persistence.intervals.map((b,i)=>({b,i})).filter(({b})=>(s.showZero||!b.zero)&&(s.dimension==='all'||b.dim===Number(s.dimension))),scale=plotScale(s.values),height=Math.max(160,65+bars.length*28),x=v=>82+scale.f(v)*495;
+    get('barcode-svg').setAttribute('viewBox','0 0 680 '+height);text('barcode-count',bars.length+' visible / '+s.persistence.intervals.length+' certified');
+    let out='<line class="axis" x1="82" y1="33" x2="607" y2="33"/><text class="tick-label" x="82" y="21">'+escapeHTML(scale.lo)+'</text><text class="tick-label" x="577" y="21" text-anchor="end">'+escapeHTML(scale.hi)+'</text><text class="tick-label" x="625" y="21">∞</text>';
+    bars.forEach(({b,i},row)=>{const y=60+row*28,end=b.death===null?625:x(b.death),selected=s.selectedInterval===i;
+      out+='<g class="svg-action" data-interval="'+i+'" tabindex="0" role="button" aria-label="Inspect H'+b.dim+' interval '+escapeHTML(b.birth)+' to '+escapeHTML(b.death===null?'infinity':b.death)+'"><rect x="7" y="'+(y-12)+'" width="660" height="25" rx="4" fill="'+(selected?'#eee5f7':'transparent')+'"/><text x="16" y="'+(y+4)+'" font-size="12" fill="'+colors[b.dim]+'">H'+b.dim+' #'+i+'</text><line x1="'+x(b.birth)+'" y1="'+y+'" x2="'+end+'" y2="'+y+'" stroke="'+colors[b.dim]+'" stroke-width="'+(selected?6:4)+'"/><circle cx="'+x(b.birth)+'" cy="'+y+'" r="4" fill="'+colors[b.dim]+'"/>'+(b.death===null?'<path d="M 618 '+(y-5)+' L 626 '+y+' L 618 '+(y+5)+'" fill="none" stroke="'+colors[b.dim]+'" stroke-width="2"/>':b.zero?'<circle cx="'+end+'" cy="'+y+'" r="6" fill="none" stroke="'+colors[b.dim]+'"/>':'<circle cx="'+end+'" cy="'+y+'" r="4" fill="#fffef9" stroke="'+colors[b.dim]+'" stroke-width="2"/>')+'<title>['+escapeHTML(b.birth)+', '+escapeHTML(b.death===null?'∞':b.death)+')'+(b.zero?' — zero interval':'')+'</title></g>';
+    });
+    if(cmp(s.tau,scale.lo)>=0&&cmp(s.tau,scale.hi)<=0)out+='<line x1="'+x(s.tau)+'" y1="30" x2="'+x(s.tau)+'" y2="'+(height-8)+'" stroke="#007d7b" stroke-width="1.5" stroke-dasharray="4 4"/><text x="'+x(s.tau)+'" y="'+(height-3)+'" text-anchor="middle" font-size="10" fill="#007d7b">τ='+escapeHTML(s.tau)+'</text>';
+    return out;
+  }
+  function diagramSVG(s,info){
+    const shown=s.persistence.intervals.map((b,i)=>({...b,index:i})).filter(b=>(s.showZero||!b.zero)&&(s.dimension==='all'||b.dim===Number(s.dimension))),overlay=s.showMatching&&info,other=overlay?[...info.A,...info.B]:[],scale=plotScale([...shown,...other].flatMap(b=>[b.birth,b.death])),x=v=>65+scale.f(v)*420,y=v=>330-scale.f(v)*245,py=b=>b.death===null?39:y(b.death);
+    let out='<path d="M 65 77 L 65 330 L 490 330" fill="none" class="axis"/><line x1="65" y1="330" x2="485" y2="85" stroke="#bac9c2" stroke-dasharray="5 4"/><line x1="65" y1="39" x2="490" y2="39" stroke="#b6c5c1" stroke-dasharray="3 4"/><text class="tick-label" x="38" y="43">∞</text><text class="tick-label" x="65" y="350">'+escapeHTML(scale.lo)+'</text><text class="tick-label" x="485" y="350" text-anchor="end">'+escapeHTML(scale.hi)+'</text><text class="tick-label" x="278" y="375" text-anchor="middle">Birth</text><text class="tick-label" x="20" y="210" transform="rotate(-90 20 210)">Death</text>';
+    if(overlay)for(const link of info.links){if(s.dimension!=='all'&&link.left.dim!==Number(s.dimension))continue;out+='<line data-match="'+link.i+','+link.j+'" x1="'+x(link.left.birth)+'" y1="'+py(link.left)+'" x2="'+x(link.right.birth)+'" y2="'+py(link.right)+'" stroke="#b2774e" stroke-width="1.5" stroke-dasharray="3 3" opacity=".75"><title>Matching cost '+escapeHTML(link.cost)+'</title></line>';}
+    if(overlay){info.A.forEach(b=>{if(s.dimension==='all'||b.dim===Number(s.dimension))out+='<circle cx="'+x(b.birth)+'" cy="'+py(b)+'" r="7" fill="#fffef9" stroke="'+colors[b.dim]+'" stroke-width="1.8"><title>'+escapeHTML(info.left)+' ['+escapeHTML(b.birth)+', '+escapeHTML(b.death===null?'∞':b.death)+')</title></circle>';});info.B.forEach(b=>{if(s.dimension==='all'||b.dim===Number(s.dimension)){const px=x(b.birth),qy=py(b);out+='<path d="M '+px+' '+(qy-7)+' L '+(px+7)+' '+qy+' L '+px+' '+(qy+7)+' L '+(px-7)+' '+qy+' Z" fill="#fffef9" stroke="'+colors[b.dim]+'" stroke-width="1.8"><title>'+escapeHTML(info.right)+' ['+escapeHTML(b.birth)+', '+escapeHTML(b.death===null?'∞':b.death)+')</title></path>';}});}
+    shown.forEach(b=>{out+='<circle class="svg-action" data-interval="'+b.index+'" cx="'+x(b.birth)+'" cy="'+py(b)+'" r="'+(s.selectedInterval===b.index?6:3.6)+'" fill="'+colors[b.dim]+'" stroke="'+(s.selectedInterval===b.index?'#251536':'#fffef9')+'" stroke-width="1"><title>Live H'+b.dim+' ['+escapeHTML(b.birth)+', '+escapeHTML(b.death===null?'∞':b.death)+') #'+b.index+'</title></circle>';});
+    if(cmp(s.tau,scale.lo)>=0&&cmp(s.tau,scale.hi)<=0)out+='<line x1="'+x(s.tau)+'" y1="72" x2="'+x(s.tau)+'" y2="330" stroke="#007d7b" stroke-width="1" stroke-dasharray="3 5"/><text x="'+x(s.tau)+'" y="365" font-size="10" fill="#007d7b" text-anchor="middle">τ</text>';
+    return out;
+  }
+  function incidence(s,d){
+    const c=s.cert.complex,n0=c.vertices.length,n1=c.edges.length,index=new Map(c.simplices.map((x,i)=>[x.join(','),i])),active=new Set(s.activeIndices());
+    return c.simplices.map((simplex,i)=>{
+      const boundary=simplex.length===1?'0':simplex.map((_,k)=>(k%2?'−':'+')+simplexName(s.cert,index.get(simplex.filter((_,j)=>j!==k).join(',')))).join(' ').replace(/^\+/,''),cofaces=c.simplices.flatMap((f,j)=>f.length===simplex.length+1&&simplex.every(v=>f.includes(v))?[simplexName(s.cert,j)]:[]).join(', ')||'—';
+      const coefficient=i<n0?'':i<n0+n1?'z='+d.edge[i-n0]+', ∂c='+d.boundary[i-n0]:'c='+d.face[i-n0-n1],button=i<n0?'—':'<button data-'+(i<n0+n1?'edge':'face')+'="'+(i<n0+n1?i-n0:i-n0-n1)+'">Paint '+escapeHTML(simplexName(s.cert,i))+'</button> '+escapeHTML(coefficient);
+      return '<tr class="'+(active.has(i)?'':'inactive')+'"><td>'+escapeHTML(simplexName(s.cert,i))+'</td><td>'+escapeHTML(tag(simplex))+'</td><td>'+escapeHTML(boundary)+'</td><td>'+escapeHTML(cofaces)+'</td><td>'+escapeHTML(s.values[i])+(active.has(i)?' ✓':'')+'</td><td>'+button+'</td></tr>';
+    }).join('');
+  }
+  app.render=()=>{
+    const s=app.state,c=s.cert,d=s.derive(),n0=c.complex.vertices.length,n1=c.complex.edges.length,n2=c.complex.faces.length,el=c.complex.edges.map((_,i)=>'e'+i),fl=c.complex.faces.map((_,i)=>'f'+i),vl=c.complex.vertices.map(v=>'v'+v);
+    html('world-select',options(certificates.map((x,i)=>[i,x.input.title||x.input.id]),certificates.indexOf(c)));get('world-select').value=String(certificates.indexOf(c));get('ring-select').value=s.ring;
+    text('world-counts',n0+' vertices · '+n1+' edges · '+n2+' triangles');
+    const h=c.homology,integral=[...(h.free_rank?[h.free_rank===1?'ℤ':'ℤ^'+h.free_rank]:[]),...h.torsion.map(x=>'ℤ/'+x+'ℤ')].join(' ⊕ ')||'0';text('homology-text',s.ring==='Z'?'H₁(K; ℤ) ≅ '+integral:'dim H₁(K; '+(s.ring==='Q'?'ℚ':'𝔽₂')+') = '+(s.ring==='Q'?h.betti_Q[1]:h.betti_F2[1]));
+    text('message',app.message);get('message').className='notice'+(app.message?' error':'');get('paint-coefficient').value=s.brush;get('paint-mode').value=s.paintMode;get('show-labels').checked=s.showLabels;
+    text('chain-status',d.isCycle?(d.boundsPainted?'∂c = z · cycle':'z is a cycle'):'∂z ≠ 0');get('chain-status').className='badge'+(d.isCycle?'':' warn');
+    text('chain-detail','z = '+chainText(d.edge,el)+'\nc = '+chainText(d.face,fl)+'\n∂c = '+chainText(d.boundary,el)+'\n∂z = '+chainText(d.vertexBoundary,vl)+'\n∂(∂c) = '+chainText(d.boundarySquared,vl)+(d.boundarySquaredZero?'  ✓':''));
+    const querySelection=s.activeFieldQuery!==null?'field:'+s.activeFieldQuery:s.activeQuery===null?'':String(s.activeQuery);
+    html('query-select',options([['','Choose a stored witness'],...c.queries.map((q,i)=>[i,q.name]),...(c.field_queries||[]).map((q,i)=>['field:'+i,'['+q.ring+'] '+q.name])],querySelection));get('query-select').value=querySelection;
+    let witness='Painted chains are evaluated exactly. Select a stored query to load its independently checked witness.';
+    if(s.witness){const w=s.witness;if(w.kind==='bound')witness='Bounding witness: ∂c = z over '+s.ring+'.';else if(w.kind==='separate')witness='Cocycle α = '+chainText(d.witnessVector,el)+'\nαᵀ∂₂ = ('+d.witnessBoundary.join(', ')+');  ⟨α,z⟩ = '+d.pairing+'.';else witness='Integral detector u = '+chainText(d.witnessVector,el)+'\nu·z = '+d.pairing+(w.modulus?' ≡ '+d.pairingResidue+' (mod '+w.modulus+'); u∂₂ ≡ 0.':'; u∂₂ = ('+d.witnessBoundary.join(', ')+').');witness+='\n'+(d.witnessValid?'Exact witness identities hold. ✓':'Witness identities failed.');if(s.activeFieldQuery!==null)witness+='\nThis query is specific to '+s.ring+'; changing the ring clears it.';}text('witness-detail',witness);
+    get('torsion-controls').hidden=!c.snf.torsion.length;html('torsion-select',options(c.snf.torsion.map((t,i)=>[i,'order d = '+t.order]),get('torsion-select').value||'0'));if(!get('torsion-select').value)get('torsion-select').value='0';
+    const torsion=c.snf.torsion[Number(get('torsion-select').value)||0];text('torsion-detail',torsion?'The stored unimodular Smith certificate proves the exact order '+torsion.order+'. Its integer detector pairs with γ nontrivially modulo '+torsion.order+'. Load the corresponding certified query to see the field bounding or separation witness.':'');
+    get('mv-controls').hidden=!c.mv;get('cover-select').value=s.cover;if(c.mv){const m=s.mvDerived();text('mv-detail','a = '+chainText(m.a,el)+'\nb = '+chainText(m.b,el)+'\n∂a = ∂b = p = '+chainText(m.p,vl)+'\nOverlap components: '+c.mv.components.map(tag).join(' | ')+'\nComponent sums: ('+m.componentSums.join(', ')+')');}
+    html('filtration-select',options([...(c.family?[['@family','Live parameter family fₜ']]:[]),...c.persistence.map(p=>[p.name,p.name])],s.source));get('filtration-select').value=s.source;
+    get('dimension-select').value=s.dimension;get('show-zero').checked=s.showZero;get('family-controls').hidden=!c.family;
+    if(c.family){text('t-value',s.t);get('t-exact').value=s.t;get('t-grid').value=String(gridPosition(s.t,...c.family.range));html('wall-list',c.family.walls.length?c.family.walls.map(t=>'<button data-wall="'+escapeHTML(t)+'" class="'+(cmp(t,s.t)===0?'active-wall':'')+'" title="Jump to exact swap wall">t = '+escapeHTML(t)+'</button>').join(''):'<span class="note">No isolated swap walls in this range.</span>');text('family-detail','Certified range ['+c.family.range.join(', ')+']; '+c.family.walls.length+' exact equality walls. '+(s.source==='@family'?'Live values use fₜ = intercept + slope·t.':'A stored filtration is selected; moving t activates the live family.'));}
+    text('tau-value',s.tau);get('tau-exact').value=s.tau;get('tau-grid').value=String(gridPosition(s.tau,...s.thresholdRange()));
+    const active=s.activeIndices(),counts=[0,0,0];active.forEach(i=>counts[c.complex.simplices[i].length-1]++);text('live-summary','At τ = '+s.tau+': '+counts[0]+' vertices, '+counts[1]+' edges, '+counts[2]+' triangles active. '+(s.cover==='all'?'Full complex shown.':'Cover view: '+(s.cover==='overlap'?'A ∩ B':s.cover)+'.'));
+    html('complex-svg',complexSVG(s,d));html('barcode-svg',barcodeSVG(s));
+    const interval=s.persistence.intervals[s.selectedInterval];text('interval-detail',interval?'H'+interval.dim+' ['+interval.birth+', '+(interval.death===null?'∞':interval.death)+')'+(interval.zero?' · zero interval':'')+'\nCycle: '+interval.cycle.map(i=>tag(c.complex.simplices[i])).join(' + ')+'\nKiller: '+(interval.killer?interval.killer.map(i=>tag(c.complex.simplices[i])).join(' + '):'none; class persists to ∞'):'Select a barcode interval or diagram point.');get('paint-interval').disabled=!interval||interval.dim!==1;
+    get('show-matching').checked=s.showMatching;get('show-matching').disabled=!c.matchings.length;html('matching-select',options(c.matchings.map((m,i)=>[i,m.left+' ↔ '+m.right]),s.matchingIndex));get('matching-select').value=String(s.matchingIndex);get('matching-select').disabled=!c.matchings.length;
+    const info=matchingInfo(c,s.matchingIndex);text('stability-status',info?(info.valid?'Verified matching: ':'Invalid matching: ')+'d_B = '+info.distance+' ≤ ε = ‖f−g‖∞ = '+info.epsilon+'. '+(info.hall?'Optimality: strict-threshold Hall witness has '+info.hall.left+' left vertices and '+info.hall.neighbors+' neighbors.':'Distance zero is optimal.'):'No paired stored filtrations in this certificate.');html('diagram-svg',diagramSVG(s,info));html('incidence-body',incidence(s,d));
+  };
+  listen('world-select','change',e=>app.selectWorld(Number(e.target.value)));
+  listen('ring-select','change',e=>app.state.setRing(e.target.value));
+  listen('paint-coefficient','change',e=>{normalize(e.target.value,app.state.ring);app.state.brush=str(e.target.value);});
+  listen('paint-mode','change',e=>{app.state.paintMode=e.target.value;});
+  const paintEvent=e=>{const edge=e.target.closest('[data-edge]'),face=e.target.closest('[data-face]');if(!edge&&!face)return;const s=app.state,coefficient=get('paint-coefficient').value||'1',mode=e.shiftKey?'subtract':get('paint-mode').value||'toggle';normalize(coefficient,s.ring);s.brush=str(coefficient);s.paintMode=get('paint-mode').value||'toggle';if(edge)s.paintEdge(Number(edge.dataset.edge),coefficient,mode);else s.paintFace(Number(face.dataset.face),coefficient,mode);};
+  listen('complex-svg','click',paintEvent);listen('complex-svg','keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();paintEvent(e);}});listen('incidence-body','click',paintEvent);
+  listen('copy-boundary','click',()=>app.state.copyBoundary());listen('clear-paint','click',()=>app.state.clear());
+  listen('query-select','change',e=>{if(e.target.value.startsWith('field:'))app.state.loadFieldQuery(Number(e.target.value.slice(6)));else if(e.target.value!=='')app.state.loadQuery(Number(e.target.value));});
+  listen('torsion-select','change',()=>{});
+  for(const [id,mode] of [['torsion-gamma','gamma'],['torsion-multiple','multiple'],['torsion-chain','chain']])listen(id,'click',()=>app.state.loadTorsion(Number(get('torsion-select').value)||0,mode));
+  listen('mv-load','click',()=>app.state.loadMV());listen('cover-select','change',e=>app.state.setCover(e.target.value));
+  listen('filtration-select','change',e=>{if(e.target.value==='@family')app.state.setParameter(app.state.t);else app.state.setFiltration(e.target.value);});
+  listen('t-exact','change',e=>app.state.setParameter(e.target.value));listen('t-grid','input',e=>app.state.setParameterGrid(e.target.value));
+  listen('tau-exact','change',e=>app.state.setThreshold(e.target.value));listen('tau-grid','input',e=>app.state.setThresholdGrid(e.target.value));
+  listen('wall-list','click',e=>{const t=e.target.closest('[data-wall]');if(t)app.state.setParameter(t.dataset.wall);});
+  listen('dimension-select','change',e=>{app.state.dimension=e.target.value;});listen('show-zero','change',e=>{app.state.showZero=e.target.checked;});listen('show-labels','change',e=>{app.state.showLabels=e.target.checked;});
+  const selectInterval=e=>{const target=e.target.closest('[data-interval]');if(target)app.state.selectInterval(Number(target.dataset.interval));};
+  listen('barcode-svg','click',selectInterval);listen('diagram-svg','click',selectInterval);listen('barcode-svg','keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectInterval(e);}});listen('paint-interval','click',()=>app.state.paintInterval());
+  listen('show-matching','change',e=>{app.state.showMatching=e.target.checked;});listen('matching-select','change',e=>{app.state.matchingIndex=Number(e.target.value);});
+  app.render();return app;
+}
+globalThis.Q82={Rat,parseCertificateJSON,simplexCompare:lex,reduce,matchingInfo,createState:cert=>new Engine(cert),mount};
+if(typeof document!=='undefined'){
+  try{globalThis.Q82_APP=mount(document,parseCertificateJSON(document.getElementById('q82-data').textContent));}
+  catch(error){const node=document.getElementById('message');if(node){node.textContent='Could not load embedded certificates: '+error.message;node.className='notice error';}}
+}
+})();
+</script>
+</body>
+</html>

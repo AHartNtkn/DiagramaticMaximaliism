@@ -1,0 +1,6462 @@
+{
+  "schema": "q79.certificate.v1",
+  "request": {
+    "id": "world2",
+    "jobs": [
+      {
+        "goal": [
+          -1
+        ],
+        "id": "planar_crossing_obstruction",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 2,
+        "start": [
+          1
+        ],
+        "strands": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "goal": [
+          2
+        ],
+        "id": "braid_R2",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 3,
+        "start": [
+          1,
+          -1,
+          2
+        ],
+        "strands": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "goal": [
+          2,
+          1,
+          2
+        ],
+        "id": "braid_R3",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 3,
+        "start": [
+          1,
+          2,
+          1
+        ],
+        "strands": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "goal": [],
+        "id": "braid_square_separated",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 3,
+        "start": [
+          1,
+          1
+        ],
+        "strands": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "goal": [
+          -1
+        ],
+        "id": "braid_crossing_flip_separated",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 3,
+        "start": [
+          1
+        ],
+        "strands": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "goal": [],
+        "id": "symmetric_square",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 4,
+        "start": [
+          1,
+          1
+        ],
+        "strands": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "goal": [
+          -1
+        ],
+        "id": "symmetric_crossing_flip",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 4,
+        "start": [
+          1
+        ],
+        "strands": [
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "goal": [
+          3,
+          1
+        ],
+        "id": "far_commutation",
+        "kind": "braid",
+        "max_steps": 2,
+        "mode": 3,
+        "start": [
+          1,
+          3
+        ],
+        "strands": [
+          "A",
+          "A",
+          "A",
+          "A"
+        ]
+      },
+      {
+        "delta": 1,
+        "id": "ribbon_twist",
+        "kind": "ribbon",
+        "twist": 0
+      },
+      {
+        "id": "yang_baxter_hexagon",
+        "kind": "permutohedron",
+        "n": 3
+      },
+      {
+        "higher_coherence": "adjoin_rank3_cell",
+        "id": "four_strand_coherence_sphere",
+        "kind": "permutohedron",
+        "n": 4
+      }
+    ],
+    "schema": "q79.request.v1",
+    "title": "Planar, braided, framed, and symmetric dimensions"
+  },
+  "request_sha256": "d5ce59645e4eafa9d4f4c2f8dcf27111ce849b33f28c7cf3c515ad979ed068be",
+  "jobs": [
+    {
+      "id": "planar_crossing_obstruction",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1]",
+          "data": {
+            "word": [
+              1
+            ],
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 1,
+            "strands": [],
+            "ambient_dimension": 2
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[-1]",
+          "data": {
+            "word": [
+              -1
+            ],
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                2
+              ],
+              [
+                -2,
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": -1,
+            "strands": [],
+            "ambient_dimension": 2
+          }
+        }
+      ],
+      "moves": [],
+      "faces": [],
+      "claims": {
+        "status": "no_planar_embedding",
+        "equivalent": null,
+        "tier": "U2",
+        "search": {
+          "max_steps": 2,
+          "visited": 0,
+          "max_word_length": 3
+        }
+      },
+      "d2": []
+    },
+    {
+      "id": "braid_R2",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1, -1, 2]",
+          "data": {
+            "word": [
+              1,
+              -1,
+              2
+            ],
+            "permutation": [
+              0,
+              2,
+              1
+            ],
+            "output_types": [
+              "A",
+              "C",
+              "B"
+            ],
+            "artin": [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                -2
+              ],
+              [
+                2
+              ]
+            ],
+            "exponent": 1,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    10
+                  ],
+                  [
+                    40,
+                    80,
+                    0
+                  ],
+                  [
+                    40,
+                    100,
+                    0
+                  ],
+                  [
+                    40,
+                    120,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "B",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    -10
+                  ],
+                  [
+                    80,
+                    80,
+                    0
+                  ],
+                  [
+                    100,
+                    100,
+                    10
+                  ],
+                  [
+                    120,
+                    120,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "C",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ],
+                  [
+                    120,
+                    60,
+                    0
+                  ],
+                  [
+                    120,
+                    80,
+                    0
+                  ],
+                  [
+                    100,
+                    100,
+                    -10
+                  ],
+                  [
+                    80,
+                    120,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[2]",
+          "data": {
+            "word": [
+              2
+            ],
+            "permutation": [
+              0,
+              2,
+              1
+            ],
+            "output_types": [
+              "A",
+              "C",
+              "B"
+            ],
+            "artin": [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                -2
+              ],
+              [
+                2
+              ]
+            ],
+            "exponent": 1,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    40,
+                    20,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "B",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    100,
+                    20,
+                    10
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "C",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    100,
+                    20,
+                    -10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "R2",
+          "witness": {
+            "position": 0,
+            "before": [
+              1,
+              -1
+            ],
+            "after": []
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "status": "movie",
+        "equivalent": true,
+        "tier": "A3",
+        "search": {
+          "max_steps": 2,
+          "visited": 2,
+          "max_word_length": 5
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "braid_R3",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1, 2, 1]",
+          "data": {
+            "word": [
+              1,
+              2,
+              1
+            ],
+            "permutation": [
+              2,
+              1,
+              0
+            ],
+            "output_types": [
+              "C",
+              "B",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                3,
+                -2,
+                -1
+              ],
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ]
+            ],
+            "exponent": 3,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ],
+                  [
+                    100,
+                    60,
+                    10
+                  ],
+                  [
+                    120,
+                    80,
+                    0
+                  ],
+                  [
+                    120,
+                    100,
+                    0
+                  ],
+                  [
+                    120,
+                    120,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "B",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ],
+                  [
+                    40,
+                    60,
+                    0
+                  ],
+                  [
+                    40,
+                    80,
+                    0
+                  ],
+                  [
+                    60,
+                    100,
+                    10
+                  ],
+                  [
+                    80,
+                    120,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "C",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ],
+                  [
+                    100,
+                    60,
+                    -10
+                  ],
+                  [
+                    80,
+                    80,
+                    0
+                  ],
+                  [
+                    60,
+                    100,
+                    -10
+                  ],
+                  [
+                    40,
+                    120,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[2, 1, 2]",
+          "data": {
+            "word": [
+              2,
+              1,
+              2
+            ],
+            "permutation": [
+              2,
+              1,
+              0
+            ],
+            "output_types": [
+              "C",
+              "B",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                3,
+                -2,
+                -1
+              ],
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ]
+            ],
+            "exponent": 3,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    40,
+                    20,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    10
+                  ],
+                  [
+                    80,
+                    80,
+                    0
+                  ],
+                  [
+                    100,
+                    100,
+                    10
+                  ],
+                  [
+                    120,
+                    120,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "B",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    100,
+                    20,
+                    10
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ],
+                  [
+                    120,
+                    60,
+                    0
+                  ],
+                  [
+                    120,
+                    80,
+                    0
+                  ],
+                  [
+                    100,
+                    100,
+                    -10
+                  ],
+                  [
+                    80,
+                    120,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "C",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    100,
+                    20,
+                    -10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    -10
+                  ],
+                  [
+                    40,
+                    80,
+                    0
+                  ],
+                  [
+                    40,
+                    100,
+                    0
+                  ],
+                  [
+                    40,
+                    120,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "R3",
+          "witness": {
+            "position": 0,
+            "before": [
+              1,
+              2,
+              1
+            ],
+            "after": [
+              2,
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "status": "movie",
+        "equivalent": true,
+        "tier": "A3",
+        "search": {
+          "max_steps": 2,
+          "visited": 2,
+          "max_word_length": 5
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "braid_square_separated",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1, 1]",
+          "data": {
+            "word": [
+              1,
+              1
+            ],
+            "permutation": [
+              0,
+              1,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                1,
+                -2,
+                -1
+              ],
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 2,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    -10
+                  ],
+                  [
+                    40,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    10
+                  ],
+                  [
+                    80,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ],
+                  [
+                    120,
+                    60,
+                    0
+                  ],
+                  [
+                    120,
+                    80,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[]",
+          "data": {
+            "word": [],
+            "permutation": [
+              0,
+              1,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 0,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        }
+      ],
+      "moves": [],
+      "faces": [],
+      "claims": {
+        "status": "separated",
+        "equivalent": false,
+        "tier": "U3",
+        "search": {
+          "max_steps": 2,
+          "visited": 0,
+          "max_word_length": 4
+        },
+        "obstruction": {
+          "invariant": "artin",
+          "left": [
+            [
+              1,
+              2,
+              1,
+              -2,
+              -1
+            ],
+            [
+              1,
+              2,
+              -1
+            ],
+            [
+              3
+            ]
+          ],
+          "right": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      },
+      "d2": []
+    },
+    {
+      "id": "braid_crossing_flip_separated",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1]",
+          "data": {
+            "word": [
+              1
+            ],
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 1,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[-1]",
+          "data": {
+            "word": [
+              -1
+            ],
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                2
+              ],
+              [
+                -2,
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": -1,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        }
+      ],
+      "moves": [],
+      "faces": [],
+      "claims": {
+        "status": "separated",
+        "equivalent": false,
+        "tier": "U3",
+        "search": {
+          "max_steps": 2,
+          "visited": 0,
+          "max_word_length": 3
+        },
+        "obstruction": {
+          "invariant": "artin",
+          "left": [
+            [
+              1,
+              2,
+              -1
+            ],
+            [
+              1
+            ],
+            [
+              3
+            ]
+          ],
+          "right": [
+            [
+              2
+            ],
+            [
+              -2,
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      },
+      "d2": []
+    },
+    {
+      "id": "symmetric_square",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1, 1]",
+          "data": {
+            "word": [
+              1,
+              1
+            ],
+            "permutation": [
+              0,
+              1,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                1,
+                -2,
+                -1
+              ],
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 2,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10,
+                    0
+                  ],
+                  [
+                    80,
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    -10,
+                    0
+                  ],
+                  [
+                    40,
+                    80,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    10,
+                    0
+                  ],
+                  [
+                    80,
+                    80,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    60,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    80,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 4
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[]",
+          "data": {
+            "word": [],
+            "permutation": [
+              0,
+              1,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 0,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    80,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 4
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "symmetric",
+          "witness": {
+            "position": 0,
+            "before": [
+              1,
+              1
+            ],
+            "after": [],
+            "fan": {
+              "loop": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "apex": [
+                0,
+                0,
+                1
+              ],
+              "triangles": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "topology": "relative-vector"
+            }
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "status": "movie",
+        "equivalent": true,
+        "tier": "A4",
+        "search": {
+          "max_steps": 2,
+          "visited": 2,
+          "max_word_length": 4
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "symmetric_crossing_flip",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1]",
+          "data": {
+            "word": [
+              1
+            ],
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 1,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10,
+                    0
+                  ],
+                  [
+                    80,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 4
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[-1, 1, 1]",
+          "data": {
+            "word": [
+              -1,
+              1,
+              1
+            ],
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 1,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10,
+                    0
+                  ],
+                  [
+                    80,
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    -10,
+                    0
+                  ],
+                  [
+                    40,
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    100,
+                    10,
+                    0
+                  ],
+                  [
+                    80,
+                    120,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    10,
+                    0
+                  ],
+                  [
+                    80,
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    100,
+                    -10,
+                    0
+                  ],
+                  [
+                    40,
+                    120,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    60,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    100,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    120,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 4
+          }
+        },
+        {
+          "id": "s2",
+          "label": "[-1]",
+          "data": {
+            "word": [
+              -1
+            ],
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                2
+              ],
+              [
+                -2,
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": -1,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10,
+                    0
+                  ],
+                  [
+                    80,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 4
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "R2_inverse",
+          "witness": {
+            "position": 0,
+            "before": [],
+            "after": [
+              -1,
+              1
+            ]
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s1",
+          "target": "s2",
+          "rule": "symmetric",
+          "witness": {
+            "position": 1,
+            "before": [
+              1,
+              1
+            ],
+            "after": [],
+            "fan": {
+              "loop": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  -1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -1,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "apex": [
+                0,
+                0,
+                1
+              ],
+              "triangles": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "topology": "relative-vector"
+            }
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "status": "movie",
+        "equivalent": true,
+        "tier": "A4",
+        "search": {
+          "max_steps": 2,
+          "visited": 9,
+          "max_word_length": 3
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m1",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "far_commutation",
+      "kind": "braid",
+      "states": [
+        {
+          "id": "s0",
+          "label": "[1, 3]",
+          "data": {
+            "word": [
+              1,
+              3
+            ],
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ],
+              [
+                3,
+                4,
+                -3
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 2,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    10
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ],
+                  [
+                    80,
+                    60,
+                    0
+                  ],
+                  [
+                    80,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    60,
+                    20,
+                    -10
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ],
+                  [
+                    40,
+                    60,
+                    0
+                  ],
+                  [
+                    40,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    120,
+                    20,
+                    0
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ],
+                  [
+                    140,
+                    60,
+                    10
+                  ],
+                  [
+                    160,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 3,
+                "type": "A",
+                "points": [
+                  [
+                    160,
+                    0,
+                    0
+                  ],
+                  [
+                    160,
+                    20,
+                    0
+                  ],
+                  [
+                    160,
+                    40,
+                    0
+                  ],
+                  [
+                    140,
+                    60,
+                    -10
+                  ],
+                  [
+                    120,
+                    80,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        },
+        {
+          "id": "s1",
+          "label": "[3, 1]",
+          "data": {
+            "word": [
+              3,
+              1
+            ],
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "output_types": [
+              "A",
+              "A",
+              "A",
+              "A"
+            ],
+            "artin": [
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                1
+              ],
+              [
+                3,
+                4,
+                -3
+              ],
+              [
+                3
+              ]
+            ],
+            "exponent": 2,
+            "strands": [
+              {
+                "label": 0,
+                "type": "A",
+                "points": [
+                  [
+                    40,
+                    0,
+                    0
+                  ],
+                  [
+                    40,
+                    20,
+                    0
+                  ],
+                  [
+                    40,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    10
+                  ],
+                  [
+                    80,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 1,
+                "type": "A",
+                "points": [
+                  [
+                    80,
+                    0,
+                    0
+                  ],
+                  [
+                    80,
+                    20,
+                    0
+                  ],
+                  [
+                    80,
+                    40,
+                    0
+                  ],
+                  [
+                    60,
+                    60,
+                    -10
+                  ],
+                  [
+                    40,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 2,
+                "type": "A",
+                "points": [
+                  [
+                    120,
+                    0,
+                    0
+                  ],
+                  [
+                    140,
+                    20,
+                    10
+                  ],
+                  [
+                    160,
+                    40,
+                    0
+                  ],
+                  [
+                    160,
+                    60,
+                    0
+                  ],
+                  [
+                    160,
+                    80,
+                    0
+                  ]
+                ]
+              },
+              {
+                "label": 3,
+                "type": "A",
+                "points": [
+                  [
+                    160,
+                    0,
+                    0
+                  ],
+                  [
+                    140,
+                    20,
+                    -10
+                  ],
+                  [
+                    120,
+                    40,
+                    0
+                  ],
+                  [
+                    120,
+                    60,
+                    0
+                  ],
+                  [
+                    120,
+                    80,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "ambient_dimension": 3
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "far",
+          "witness": {
+            "position": 0,
+            "before": [
+              1,
+              3
+            ],
+            "after": [
+              3,
+              1
+            ]
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "status": "movie",
+        "equivalent": true,
+        "tier": "A3",
+        "search": {
+          "max_steps": 2,
+          "visited": 2,
+          "max_word_length": 4
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "ribbon_twist",
+      "kind": "ribbon",
+      "states": [
+        {
+          "id": "s0",
+          "label": "before",
+          "data": {
+            "points": [
+              [
+                40,
+                40,
+                0
+              ],
+              [
+                160,
+                40,
+                0
+              ],
+              [
+                200,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "crossings": [],
+            "writhe": 0,
+            "twist": 0,
+            "self_linking": 0
+          }
+        },
+        {
+          "id": "s1",
+          "label": "uncompensated curl",
+          "data": {
+            "points": [
+              [
+                40,
+                40,
+                0
+              ],
+              [
+                160,
+                160,
+                -10
+              ],
+              [
+                40,
+                160,
+                0
+              ],
+              [
+                160,
+                40,
+                0
+              ],
+              [
+                200,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "crossings": [
+              {
+                "edges": [
+                  0,
+                  2
+                ],
+                "parameters": [
+                  "1/2",
+                  "1/2"
+                ],
+                "over": 2,
+                "sign": 1,
+                "point": [
+                  "100",
+                  "100"
+                ]
+              }
+            ],
+            "writhe": 1,
+            "twist": 0,
+            "self_linking": 1
+          }
+        },
+        {
+          "id": "s2",
+          "label": "compensated curl",
+          "data": {
+            "points": [
+              [
+                40,
+                40,
+                0
+              ],
+              [
+                160,
+                160,
+                -10
+              ],
+              [
+                40,
+                160,
+                0
+              ],
+              [
+                160,
+                40,
+                0
+              ],
+              [
+                200,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "crossings": [
+              {
+                "edges": [
+                  0,
+                  2
+                ],
+                "parameters": [
+                  "1/2",
+                  "1/2"
+                ],
+                "over": 2,
+                "sign": 1,
+                "point": [
+                  "100",
+                  "100"
+                ]
+              }
+            ],
+            "writhe": 1,
+            "twist": -1,
+            "self_linking": 0
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s2",
+          "rule": "framed_R1",
+          "witness": {
+            "kernel": "standard_R1",
+            "delta": 1,
+            "twist_change": -1
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "tier": "L",
+        "uncompensated_obstructed": true,
+        "framing_preserved": true,
+        "delta": 1
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "yang_baxter_hexagon",
+      "kind": "permutohedron",
+      "states": [
+        {
+          "id": "s0",
+          "label": "1 2 3",
+          "data": {
+            "permutation": [
+              0,
+              1,
+              2
+            ],
+            "coords": [
+              1,
+              2,
+              3
+            ],
+            "inversions": 0
+          }
+        },
+        {
+          "id": "s1",
+          "label": "1 3 2",
+          "data": {
+            "permutation": [
+              0,
+              2,
+              1
+            ],
+            "coords": [
+              1,
+              3,
+              2
+            ],
+            "inversions": 1
+          }
+        },
+        {
+          "id": "s2",
+          "label": "2 1 3",
+          "data": {
+            "permutation": [
+              1,
+              0,
+              2
+            ],
+            "coords": [
+              2,
+              1,
+              3
+            ],
+            "inversions": 1
+          }
+        },
+        {
+          "id": "s3",
+          "label": "2 3 1",
+          "data": {
+            "permutation": [
+              1,
+              2,
+              0
+            ],
+            "coords": [
+              3,
+              1,
+              2
+            ],
+            "inversions": 2
+          }
+        },
+        {
+          "id": "s4",
+          "label": "3 1 2",
+          "data": {
+            "permutation": [
+              2,
+              0,
+              1
+            ],
+            "coords": [
+              2,
+              3,
+              1
+            ],
+            "inversions": 2
+          }
+        },
+        {
+          "id": "s5",
+          "label": "3 2 1",
+          "data": {
+            "permutation": [
+              2,
+              1,
+              0
+            ],
+            "coords": [
+              3,
+              2,
+              1
+            ],
+            "inversions": 3
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s2",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s1",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s1",
+          "target": "s4",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s1",
+          "target": "s0",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m4",
+          "source": "s2",
+          "target": "s0",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m5",
+          "source": "s2",
+          "target": "s3",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m6",
+          "source": "s3",
+          "target": "s5",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m7",
+          "source": "s3",
+          "target": "s2",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m8",
+          "source": "s4",
+          "target": "s1",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m9",
+          "source": "s4",
+          "target": "s5",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m10",
+          "source": "s5",
+          "target": "s3",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m11",
+          "source": "s5",
+          "target": "s4",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m1",
+              "m2",
+              "m9"
+            ],
+            [
+              "m0",
+              "m5",
+              "m6"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s4",
+            "s5",
+            "s3",
+            "s2"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "coherent": true
+        }
+      ],
+      "claims": {
+        "tier": "A3",
+        "vertices": 6,
+        "edges": 6,
+        "faces": 1,
+        "face_sizes": {
+          "6": 1
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m1",
+              "target": "s1",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m2",
+              "target": "s4",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m3",
+              "target": "s0",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m4",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m5",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s3",
+          "targets": [
+            {
+              "move": "m6",
+              "target": "s5",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m7",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s4",
+          "targets": [
+            {
+              "move": "m8",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m9",
+              "target": "s5",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s5",
+          "targets": [
+            {
+              "move": "m10",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m11",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        }
+      ],
+      "geometry": {
+        "dimension": 2,
+        "sum": 6,
+        "facets": [
+          {
+            "subset": [
+              0
+            ],
+            "bound": 1,
+            "vertices": [
+              "s0",
+              "s1"
+            ]
+          },
+          {
+            "subset": [
+              1
+            ],
+            "bound": 1,
+            "vertices": [
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "subset": [
+              2
+            ],
+            "bound": 1,
+            "vertices": [
+              "s4",
+              "s5"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              1
+            ],
+            "bound": 3,
+            "vertices": [
+              "s0",
+              "s2"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s1",
+              "s4"
+            ]
+          },
+          {
+            "subset": [
+              1,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s3",
+              "s5"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "s0",
+            "s2"
+          ],
+          [
+            "s0",
+            "s1"
+          ],
+          [
+            "s1",
+            "s4"
+          ],
+          [
+            "s2",
+            "s3"
+          ],
+          [
+            "s3",
+            "s5"
+          ],
+          [
+            "s4",
+            "s5"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "four_strand_coherence_sphere",
+      "kind": "permutohedron",
+      "states": [
+        {
+          "id": "s0",
+          "label": "1 2 3 4",
+          "data": {
+            "permutation": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "coords": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "inversions": 0
+          }
+        },
+        {
+          "id": "s1",
+          "label": "1 2 4 3",
+          "data": {
+            "permutation": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "coords": [
+              1,
+              2,
+              4,
+              3
+            ],
+            "inversions": 1
+          }
+        },
+        {
+          "id": "s2",
+          "label": "1 3 2 4",
+          "data": {
+            "permutation": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "coords": [
+              1,
+              3,
+              2,
+              4
+            ],
+            "inversions": 1
+          }
+        },
+        {
+          "id": "s3",
+          "label": "1 3 4 2",
+          "data": {
+            "permutation": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "coords": [
+              1,
+              4,
+              2,
+              3
+            ],
+            "inversions": 2
+          }
+        },
+        {
+          "id": "s4",
+          "label": "1 4 2 3",
+          "data": {
+            "permutation": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "coords": [
+              1,
+              3,
+              4,
+              2
+            ],
+            "inversions": 2
+          }
+        },
+        {
+          "id": "s5",
+          "label": "1 4 3 2",
+          "data": {
+            "permutation": [
+              0,
+              3,
+              2,
+              1
+            ],
+            "coords": [
+              1,
+              4,
+              3,
+              2
+            ],
+            "inversions": 3
+          }
+        },
+        {
+          "id": "s6",
+          "label": "2 1 3 4",
+          "data": {
+            "permutation": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "coords": [
+              2,
+              1,
+              3,
+              4
+            ],
+            "inversions": 1
+          }
+        },
+        {
+          "id": "s7",
+          "label": "2 1 4 3",
+          "data": {
+            "permutation": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "coords": [
+              2,
+              1,
+              4,
+              3
+            ],
+            "inversions": 2
+          }
+        },
+        {
+          "id": "s8",
+          "label": "2 3 1 4",
+          "data": {
+            "permutation": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "coords": [
+              3,
+              1,
+              2,
+              4
+            ],
+            "inversions": 2
+          }
+        },
+        {
+          "id": "s9",
+          "label": "2 3 4 1",
+          "data": {
+            "permutation": [
+              1,
+              2,
+              3,
+              0
+            ],
+            "coords": [
+              4,
+              1,
+              2,
+              3
+            ],
+            "inversions": 3
+          }
+        },
+        {
+          "id": "s10",
+          "label": "2 4 1 3",
+          "data": {
+            "permutation": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "coords": [
+              3,
+              1,
+              4,
+              2
+            ],
+            "inversions": 3
+          }
+        },
+        {
+          "id": "s11",
+          "label": "2 4 3 1",
+          "data": {
+            "permutation": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "coords": [
+              4,
+              1,
+              3,
+              2
+            ],
+            "inversions": 4
+          }
+        },
+        {
+          "id": "s12",
+          "label": "3 1 2 4",
+          "data": {
+            "permutation": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "coords": [
+              2,
+              3,
+              1,
+              4
+            ],
+            "inversions": 2
+          }
+        },
+        {
+          "id": "s13",
+          "label": "3 1 4 2",
+          "data": {
+            "permutation": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "coords": [
+              2,
+              4,
+              1,
+              3
+            ],
+            "inversions": 3
+          }
+        },
+        {
+          "id": "s14",
+          "label": "3 2 1 4",
+          "data": {
+            "permutation": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "coords": [
+              3,
+              2,
+              1,
+              4
+            ],
+            "inversions": 3
+          }
+        },
+        {
+          "id": "s15",
+          "label": "3 2 4 1",
+          "data": {
+            "permutation": [
+              2,
+              1,
+              3,
+              0
+            ],
+            "coords": [
+              4,
+              2,
+              1,
+              3
+            ],
+            "inversions": 4
+          }
+        },
+        {
+          "id": "s16",
+          "label": "3 4 1 2",
+          "data": {
+            "permutation": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "coords": [
+              3,
+              4,
+              1,
+              2
+            ],
+            "inversions": 4
+          }
+        },
+        {
+          "id": "s17",
+          "label": "3 4 2 1",
+          "data": {
+            "permutation": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "coords": [
+              4,
+              3,
+              1,
+              2
+            ],
+            "inversions": 5
+          }
+        },
+        {
+          "id": "s18",
+          "label": "4 1 2 3",
+          "data": {
+            "permutation": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "coords": [
+              2,
+              3,
+              4,
+              1
+            ],
+            "inversions": 3
+          }
+        },
+        {
+          "id": "s19",
+          "label": "4 1 3 2",
+          "data": {
+            "permutation": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "coords": [
+              2,
+              4,
+              3,
+              1
+            ],
+            "inversions": 4
+          }
+        },
+        {
+          "id": "s20",
+          "label": "4 2 1 3",
+          "data": {
+            "permutation": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "coords": [
+              3,
+              2,
+              4,
+              1
+            ],
+            "inversions": 4
+          }
+        },
+        {
+          "id": "s21",
+          "label": "4 2 3 1",
+          "data": {
+            "permutation": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "coords": [
+              4,
+              2,
+              3,
+              1
+            ],
+            "inversions": 5
+          }
+        },
+        {
+          "id": "s22",
+          "label": "4 3 1 2",
+          "data": {
+            "permutation": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "coords": [
+              3,
+              4,
+              2,
+              1
+            ],
+            "inversions": 5
+          }
+        },
+        {
+          "id": "s23",
+          "label": "4 3 2 1",
+          "data": {
+            "permutation": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "coords": [
+              4,
+              3,
+              2,
+              1
+            ],
+            "inversions": 6
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s6",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s2",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s0",
+          "target": "s1",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s1",
+          "target": "s7",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m4",
+          "source": "s1",
+          "target": "s4",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m5",
+          "source": "s1",
+          "target": "s0",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m6",
+          "source": "s2",
+          "target": "s12",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m7",
+          "source": "s2",
+          "target": "s0",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m8",
+          "source": "s2",
+          "target": "s3",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m9",
+          "source": "s3",
+          "target": "s13",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m10",
+          "source": "s3",
+          "target": "s5",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m11",
+          "source": "s3",
+          "target": "s2",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m12",
+          "source": "s4",
+          "target": "s18",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m13",
+          "source": "s4",
+          "target": "s1",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m14",
+          "source": "s4",
+          "target": "s5",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m15",
+          "source": "s5",
+          "target": "s19",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m16",
+          "source": "s5",
+          "target": "s3",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m17",
+          "source": "s5",
+          "target": "s4",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m18",
+          "source": "s6",
+          "target": "s0",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m19",
+          "source": "s6",
+          "target": "s8",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m20",
+          "source": "s6",
+          "target": "s7",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m21",
+          "source": "s7",
+          "target": "s1",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m22",
+          "source": "s7",
+          "target": "s10",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m23",
+          "source": "s7",
+          "target": "s6",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m24",
+          "source": "s8",
+          "target": "s14",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m25",
+          "source": "s8",
+          "target": "s6",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m26",
+          "source": "s8",
+          "target": "s9",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m27",
+          "source": "s9",
+          "target": "s15",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m28",
+          "source": "s9",
+          "target": "s11",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m29",
+          "source": "s9",
+          "target": "s8",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m30",
+          "source": "s10",
+          "target": "s20",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m31",
+          "source": "s10",
+          "target": "s7",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m32",
+          "source": "s10",
+          "target": "s11",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m33",
+          "source": "s11",
+          "target": "s21",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m34",
+          "source": "s11",
+          "target": "s9",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m35",
+          "source": "s11",
+          "target": "s10",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m36",
+          "source": "s12",
+          "target": "s2",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m37",
+          "source": "s12",
+          "target": "s14",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m38",
+          "source": "s12",
+          "target": "s13",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m39",
+          "source": "s13",
+          "target": "s3",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m40",
+          "source": "s13",
+          "target": "s16",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m41",
+          "source": "s13",
+          "target": "s12",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m42",
+          "source": "s14",
+          "target": "s8",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m43",
+          "source": "s14",
+          "target": "s12",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m44",
+          "source": "s14",
+          "target": "s15",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m45",
+          "source": "s15",
+          "target": "s9",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m46",
+          "source": "s15",
+          "target": "s17",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m47",
+          "source": "s15",
+          "target": "s14",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m48",
+          "source": "s16",
+          "target": "s22",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m49",
+          "source": "s16",
+          "target": "s13",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m50",
+          "source": "s16",
+          "target": "s17",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m51",
+          "source": "s17",
+          "target": "s23",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m52",
+          "source": "s17",
+          "target": "s15",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m53",
+          "source": "s17",
+          "target": "s16",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m54",
+          "source": "s18",
+          "target": "s4",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m55",
+          "source": "s18",
+          "target": "s20",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m56",
+          "source": "s18",
+          "target": "s19",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m57",
+          "source": "s19",
+          "target": "s5",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m58",
+          "source": "s19",
+          "target": "s22",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m59",
+          "source": "s19",
+          "target": "s18",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m60",
+          "source": "s20",
+          "target": "s10",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m61",
+          "source": "s20",
+          "target": "s18",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m62",
+          "source": "s20",
+          "target": "s21",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m63",
+          "source": "s21",
+          "target": "s11",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m64",
+          "source": "s21",
+          "target": "s23",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m65",
+          "source": "s21",
+          "target": "s20",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m66",
+          "source": "s22",
+          "target": "s16",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m67",
+          "source": "s22",
+          "target": "s19",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m68",
+          "source": "s22",
+          "target": "s23",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": 1
+          }
+        },
+        {
+          "id": "m69",
+          "source": "s23",
+          "target": "s17",
+          "rule": "crossing",
+          "witness": {
+            "index": 1,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m70",
+          "source": "s23",
+          "target": "s21",
+          "rule": "crossing",
+          "witness": {
+            "index": 2,
+            "sign": -1
+          }
+        },
+        {
+          "id": "m71",
+          "source": "s23",
+          "target": "s22",
+          "rule": "crossing",
+          "witness": {
+            "index": 3,
+            "sign": -1
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m2",
+              "m4",
+              "m14"
+            ],
+            [
+              "m1",
+              "m8",
+              "m10"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s4",
+            "s5",
+            "s3",
+            "s2"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f1",
+          "paths": [
+            [
+              "m20",
+              "m22",
+              "m32"
+            ],
+            [
+              "m19",
+              "m26",
+              "m28"
+            ]
+          ],
+          "boundary": [
+            "s6",
+            "s7",
+            "s10",
+            "s11",
+            "s9",
+            "s8"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f2",
+          "paths": [
+            [
+              "m38",
+              "m40",
+              "m50"
+            ],
+            [
+              "m37",
+              "m44",
+              "m46"
+            ]
+          ],
+          "boundary": [
+            "s12",
+            "s13",
+            "s16",
+            "s17",
+            "s15",
+            "s14"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f3",
+          "paths": [
+            [
+              "m56",
+              "m58",
+              "m68"
+            ],
+            [
+              "m55",
+              "m62",
+              "m64"
+            ]
+          ],
+          "boundary": [
+            "s18",
+            "s19",
+            "s22",
+            "s23",
+            "s21",
+            "s20"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f4",
+          "paths": [
+            [
+              "m2",
+              "m3"
+            ],
+            [
+              "m0",
+              "m20"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s1",
+            "s7",
+            "s6"
+          ],
+          "kind": "far_commutation",
+          "words": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f5",
+          "paths": [
+            [
+              "m8",
+              "m9"
+            ],
+            [
+              "m6",
+              "m38"
+            ]
+          ],
+          "boundary": [
+            "s2",
+            "s3",
+            "s13",
+            "s12"
+          ],
+          "kind": "far_commutation",
+          "words": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f6",
+          "paths": [
+            [
+              "m14",
+              "m15"
+            ],
+            [
+              "m12",
+              "m56"
+            ]
+          ],
+          "boundary": [
+            "s4",
+            "s5",
+            "s19",
+            "s18"
+          ],
+          "kind": "far_commutation",
+          "words": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f7",
+          "paths": [
+            [
+              "m26",
+              "m27"
+            ],
+            [
+              "m24",
+              "m44"
+            ]
+          ],
+          "boundary": [
+            "s8",
+            "s9",
+            "s15",
+            "s14"
+          ],
+          "kind": "far_commutation",
+          "words": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f8",
+          "paths": [
+            [
+              "m32",
+              "m33"
+            ],
+            [
+              "m30",
+              "m62"
+            ]
+          ],
+          "boundary": [
+            "s10",
+            "s11",
+            "s21",
+            "s20"
+          ],
+          "kind": "far_commutation",
+          "words": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f9",
+          "paths": [
+            [
+              "m50",
+              "m51"
+            ],
+            [
+              "m48",
+              "m68"
+            ]
+          ],
+          "boundary": [
+            "s16",
+            "s17",
+            "s23",
+            "s22"
+          ],
+          "kind": "far_commutation",
+          "words": [
+            [
+              3,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f10",
+          "paths": [
+            [
+              "m1",
+              "m6",
+              "m37"
+            ],
+            [
+              "m0",
+              "m19",
+              "m24"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s2",
+            "s12",
+            "s14",
+            "s8",
+            "s6"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f11",
+          "paths": [
+            [
+              "m4",
+              "m12",
+              "m55"
+            ],
+            [
+              "m3",
+              "m22",
+              "m30"
+            ]
+          ],
+          "boundary": [
+            "s1",
+            "s4",
+            "s18",
+            "s20",
+            "s10",
+            "s7"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f12",
+          "paths": [
+            [
+              "m10",
+              "m15",
+              "m58"
+            ],
+            [
+              "m9",
+              "m40",
+              "m48"
+            ]
+          ],
+          "boundary": [
+            "s3",
+            "s5",
+            "s19",
+            "s22",
+            "s16",
+            "s13"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "coherent": true
+        },
+        {
+          "id": "f13",
+          "paths": [
+            [
+              "m28",
+              "m33",
+              "m64"
+            ],
+            [
+              "m27",
+              "m46",
+              "m51"
+            ]
+          ],
+          "boundary": [
+            "s9",
+            "s11",
+            "s21",
+            "s23",
+            "s17",
+            "s15"
+          ],
+          "kind": "yang_baxter",
+          "words": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "coherent": true
+        }
+      ],
+      "claims": {
+        "tier": "A3",
+        "vertices": 24,
+        "edges": 36,
+        "faces": 14,
+        "face_sizes": {
+          "4": 6,
+          "6": 8
+        }
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s6",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m1",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m2",
+              "target": "s1",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m3",
+              "target": "s7",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m4",
+              "target": "s4",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m5",
+              "target": "s0",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m6",
+              "target": "s12",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m7",
+              "target": "s0",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m8",
+              "target": "s3",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s3",
+          "targets": [
+            {
+              "move": "m9",
+              "target": "s13",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m10",
+              "target": "s5",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m11",
+              "target": "s2",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s4",
+          "targets": [
+            {
+              "move": "m12",
+              "target": "s18",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m13",
+              "target": "s1",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m14",
+              "target": "s5",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s5",
+          "targets": [
+            {
+              "move": "m15",
+              "target": "s19",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m16",
+              "target": "s3",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m17",
+              "target": "s4",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s6",
+          "targets": [
+            {
+              "move": "m18",
+              "target": "s0",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m19",
+              "target": "s8",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m20",
+              "target": "s7",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s7",
+          "targets": [
+            {
+              "move": "m21",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m22",
+              "target": "s10",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m23",
+              "target": "s6",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s8",
+          "targets": [
+            {
+              "move": "m24",
+              "target": "s14",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m25",
+              "target": "s6",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m26",
+              "target": "s9",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s9",
+          "targets": [
+            {
+              "move": "m27",
+              "target": "s15",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m28",
+              "target": "s11",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m29",
+              "target": "s8",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s10",
+          "targets": [
+            {
+              "move": "m30",
+              "target": "s20",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m31",
+              "target": "s7",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m32",
+              "target": "s11",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s11",
+          "targets": [
+            {
+              "move": "m33",
+              "target": "s21",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m34",
+              "target": "s9",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m35",
+              "target": "s10",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s12",
+          "targets": [
+            {
+              "move": "m36",
+              "target": "s2",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m37",
+              "target": "s14",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m38",
+              "target": "s13",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s13",
+          "targets": [
+            {
+              "move": "m39",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m40",
+              "target": "s16",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m41",
+              "target": "s12",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s14",
+          "targets": [
+            {
+              "move": "m42",
+              "target": "s8",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m43",
+              "target": "s12",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m44",
+              "target": "s15",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s15",
+          "targets": [
+            {
+              "move": "m45",
+              "target": "s9",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m46",
+              "target": "s17",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m47",
+              "target": "s14",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s16",
+          "targets": [
+            {
+              "move": "m48",
+              "target": "s22",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m49",
+              "target": "s13",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m50",
+              "target": "s17",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s17",
+          "targets": [
+            {
+              "move": "m51",
+              "target": "s23",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m52",
+              "target": "s15",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m53",
+              "target": "s16",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s18",
+          "targets": [
+            {
+              "move": "m54",
+              "target": "s4",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m55",
+              "target": "s20",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m56",
+              "target": "s19",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s19",
+          "targets": [
+            {
+              "move": "m57",
+              "target": "s5",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m58",
+              "target": "s22",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m59",
+              "target": "s18",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s20",
+          "targets": [
+            {
+              "move": "m60",
+              "target": "s10",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m61",
+              "target": "s18",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m62",
+              "target": "s21",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s21",
+          "targets": [
+            {
+              "move": "m63",
+              "target": "s11",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m64",
+              "target": "s23",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m65",
+              "target": "s20",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s22",
+          "targets": [
+            {
+              "move": "m66",
+              "target": "s16",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m67",
+              "target": "s19",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m68",
+              "target": "s23",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s23",
+          "targets": [
+            {
+              "move": "m69",
+              "target": "s17",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m70",
+              "target": "s21",
+              "anchor": [
+                140,
+                360
+              ]
+            },
+            {
+              "move": "m71",
+              "target": "s22",
+              "anchor": [
+                200,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        }
+      ],
+      "geometry": {
+        "dimension": 3,
+        "sum": 10,
+        "facets": [
+          {
+            "subset": [
+              0
+            ],
+            "bound": 1,
+            "vertices": [
+              "s0",
+              "s1",
+              "s2",
+              "s3",
+              "s4",
+              "s5"
+            ]
+          },
+          {
+            "subset": [
+              1
+            ],
+            "bound": 1,
+            "vertices": [
+              "s6",
+              "s7",
+              "s8",
+              "s9",
+              "s10",
+              "s11"
+            ]
+          },
+          {
+            "subset": [
+              2
+            ],
+            "bound": 1,
+            "vertices": [
+              "s12",
+              "s13",
+              "s14",
+              "s15",
+              "s16",
+              "s17"
+            ]
+          },
+          {
+            "subset": [
+              3
+            ],
+            "bound": 1,
+            "vertices": [
+              "s18",
+              "s19",
+              "s20",
+              "s21",
+              "s22",
+              "s23"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              1
+            ],
+            "bound": 3,
+            "vertices": [
+              "s0",
+              "s1",
+              "s6",
+              "s7"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s2",
+              "s3",
+              "s12",
+              "s13"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              3
+            ],
+            "bound": 3,
+            "vertices": [
+              "s4",
+              "s5",
+              "s18",
+              "s19"
+            ]
+          },
+          {
+            "subset": [
+              1,
+              2
+            ],
+            "bound": 3,
+            "vertices": [
+              "s8",
+              "s9",
+              "s14",
+              "s15"
+            ]
+          },
+          {
+            "subset": [
+              1,
+              3
+            ],
+            "bound": 3,
+            "vertices": [
+              "s10",
+              "s11",
+              "s20",
+              "s21"
+            ]
+          },
+          {
+            "subset": [
+              2,
+              3
+            ],
+            "bound": 3,
+            "vertices": [
+              "s16",
+              "s17",
+              "s22",
+              "s23"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              1,
+              2
+            ],
+            "bound": 6,
+            "vertices": [
+              "s0",
+              "s2",
+              "s6",
+              "s8",
+              "s12",
+              "s14"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              1,
+              3
+            ],
+            "bound": 6,
+            "vertices": [
+              "s1",
+              "s4",
+              "s7",
+              "s10",
+              "s18",
+              "s20"
+            ]
+          },
+          {
+            "subset": [
+              0,
+              2,
+              3
+            ],
+            "bound": 6,
+            "vertices": [
+              "s3",
+              "s5",
+              "s13",
+              "s16",
+              "s19",
+              "s22"
+            ]
+          },
+          {
+            "subset": [
+              1,
+              2,
+              3
+            ],
+            "bound": 6,
+            "vertices": [
+              "s9",
+              "s11",
+              "s15",
+              "s17",
+              "s21",
+              "s23"
+            ]
+          }
+        ],
+        "edges": [
+          [
+            "s0",
+            "s6"
+          ],
+          [
+            "s0",
+            "s2"
+          ],
+          [
+            "s0",
+            "s1"
+          ],
+          [
+            "s1",
+            "s7"
+          ],
+          [
+            "s1",
+            "s4"
+          ],
+          [
+            "s2",
+            "s12"
+          ],
+          [
+            "s2",
+            "s3"
+          ],
+          [
+            "s3",
+            "s13"
+          ],
+          [
+            "s3",
+            "s5"
+          ],
+          [
+            "s4",
+            "s18"
+          ],
+          [
+            "s4",
+            "s5"
+          ],
+          [
+            "s5",
+            "s19"
+          ],
+          [
+            "s6",
+            "s8"
+          ],
+          [
+            "s6",
+            "s7"
+          ],
+          [
+            "s7",
+            "s10"
+          ],
+          [
+            "s8",
+            "s14"
+          ],
+          [
+            "s8",
+            "s9"
+          ],
+          [
+            "s9",
+            "s15"
+          ],
+          [
+            "s9",
+            "s11"
+          ],
+          [
+            "s10",
+            "s20"
+          ],
+          [
+            "s10",
+            "s11"
+          ],
+          [
+            "s11",
+            "s21"
+          ],
+          [
+            "s12",
+            "s14"
+          ],
+          [
+            "s12",
+            "s13"
+          ],
+          [
+            "s13",
+            "s16"
+          ],
+          [
+            "s14",
+            "s15"
+          ],
+          [
+            "s15",
+            "s17"
+          ],
+          [
+            "s16",
+            "s22"
+          ],
+          [
+            "s16",
+            "s17"
+          ],
+          [
+            "s17",
+            "s23"
+          ],
+          [
+            "s18",
+            "s20"
+          ],
+          [
+            "s18",
+            "s19"
+          ],
+          [
+            "s19",
+            "s22"
+          ],
+          [
+            "s20",
+            "s21"
+          ],
+          [
+            "s21",
+            "s23"
+          ],
+          [
+            "s22",
+            "s23"
+          ]
+        ],
+        "rank3_cell": {
+          "basis": "E3_generator",
+          "vertex_dimension": 0,
+          "direction": [
+            6,
+            -11,
+            4,
+            1
+          ],
+          "oriented_faces": [
+            {
+              "face": "f0",
+              "orientation": 1
+            },
+            {
+              "face": "f1",
+              "orientation": -1
+            },
+            {
+              "face": "f2",
+              "orientation": 1
+            },
+            {
+              "face": "f3",
+              "orientation": -1
+            },
+            {
+              "face": "f4",
+              "orientation": -1
+            },
+            {
+              "face": "f5",
+              "orientation": 1
+            },
+            {
+              "face": "f6",
+              "orientation": -1
+            },
+            {
+              "face": "f7",
+              "orientation": -1
+            },
+            {
+              "face": "f8",
+              "orientation": 1
+            },
+            {
+              "face": "f9",
+              "orientation": -1
+            },
+            {
+              "face": "f10",
+              "orientation": 1
+            },
+            {
+              "face": "f11",
+              "orientation": -1
+            },
+            {
+              "face": "f12",
+              "orientation": 1
+            },
+            {
+              "face": "f13",
+              "orientation": -1
+            }
+          ],
+          "disks": [
+            [
+              "f1",
+              "f4",
+              "f7",
+              "f8",
+              "f10",
+              "f11",
+              "f13"
+            ],
+            [
+              "f0",
+              "f2",
+              "f3",
+              "f5",
+              "f6",
+              "f9",
+              "f12"
+            ]
+          ],
+          "boundary": [
+            "s0",
+            "s2",
+            "s12",
+            "s14",
+            "s15",
+            "s17",
+            "s23",
+            "s21",
+            "s20",
+            "s18",
+            "s4",
+            "s1"
+          ],
+          "movies": [
+            {
+              "paths": [
+                [
+                  "m1",
+                  "m6",
+                  "m37",
+                  "m44",
+                  "m46",
+                  "m51"
+                ],
+                [
+                  "m0",
+                  "m19",
+                  "m24",
+                  "m44",
+                  "m46",
+                  "m51"
+                ],
+                [
+                  "m0",
+                  "m19",
+                  "m26",
+                  "m27",
+                  "m46",
+                  "m51"
+                ],
+                [
+                  "m0",
+                  "m19",
+                  "m26",
+                  "m28",
+                  "m33",
+                  "m64"
+                ],
+                [
+                  "m0",
+                  "m20",
+                  "m22",
+                  "m32",
+                  "m33",
+                  "m64"
+                ],
+                [
+                  "m2",
+                  "m3",
+                  "m22",
+                  "m32",
+                  "m33",
+                  "m64"
+                ],
+                [
+                  "m2",
+                  "m3",
+                  "m22",
+                  "m30",
+                  "m62",
+                  "m64"
+                ],
+                [
+                  "m2",
+                  "m4",
+                  "m12",
+                  "m55",
+                  "m62",
+                  "m64"
+                ]
+              ],
+              "faces": [
+                "f10",
+                "f7",
+                "f13",
+                "f1",
+                "f4",
+                "f8",
+                "f11"
+              ]
+            },
+            {
+              "paths": [
+                [
+                  "m1",
+                  "m6",
+                  "m37",
+                  "m44",
+                  "m46",
+                  "m51"
+                ],
+                [
+                  "m1",
+                  "m6",
+                  "m38",
+                  "m40",
+                  "m50",
+                  "m51"
+                ],
+                [
+                  "m1",
+                  "m8",
+                  "m9",
+                  "m40",
+                  "m50",
+                  "m51"
+                ],
+                [
+                  "m1",
+                  "m8",
+                  "m9",
+                  "m40",
+                  "m48",
+                  "m68"
+                ],
+                [
+                  "m1",
+                  "m8",
+                  "m10",
+                  "m15",
+                  "m58",
+                  "m68"
+                ],
+                [
+                  "m2",
+                  "m4",
+                  "m14",
+                  "m15",
+                  "m58",
+                  "m68"
+                ],
+                [
+                  "m2",
+                  "m4",
+                  "m12",
+                  "m56",
+                  "m58",
+                  "m68"
+                ],
+                [
+                  "m2",
+                  "m4",
+                  "m12",
+                  "m55",
+                  "m62",
+                  "m64"
+                ]
+              ],
+              "faces": [
+                "f2",
+                "f5",
+                "f9",
+                "f12",
+                "f0",
+                "f6",
+                "f3"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

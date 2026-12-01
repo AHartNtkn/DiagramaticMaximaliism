@@ -1,0 +1,1436 @@
+{
+  "schema": "q79.certificate.v1",
+  "request": {
+    "id": "world3",
+    "jobs": [
+      {
+        "alphabet": [
+          "a",
+          "b",
+          "c",
+          "x",
+          "y",
+          "z"
+        ],
+        "coherence": "adjoin_joining_faces",
+        "id": "confluent_critical_pair",
+        "kind": "rewrite",
+        "rules": [
+          {
+            "id": "ab",
+            "lhs": [
+              "a",
+              "b"
+            ],
+            "rhs": [
+              "x"
+            ]
+          },
+          {
+            "id": "bc",
+            "lhs": [
+              "b",
+              "c"
+            ],
+            "rhs": [
+              "y"
+            ]
+          },
+          {
+            "id": "xc",
+            "lhs": [
+              "x",
+              "c"
+            ],
+            "rhs": [
+              "z"
+            ]
+          },
+          {
+            "id": "ay",
+            "lhs": [
+              "a",
+              "y"
+            ],
+            "rhs": [
+              "z"
+            ]
+          }
+        ],
+        "start": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "coherence": "adjoin_joining_faces",
+        "id": "nonconfluent_control",
+        "kind": "rewrite",
+        "rules": [
+          {
+            "id": "choose_a",
+            "lhs": [
+              "a",
+              "b"
+            ],
+            "rhs": [
+              "a"
+            ]
+          },
+          {
+            "id": "choose_b",
+            "lhs": [
+              "a",
+              "b"
+            ],
+            "rhs": [
+              "b"
+            ]
+          }
+        ],
+        "start": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "alphabet": [
+          "a",
+          "b"
+        ],
+        "coherence": "adjoin_joining_faces",
+        "id": "disjoint_rewrite_square",
+        "kind": "rewrite",
+        "rules": [
+          {
+            "id": "contract_a",
+            "lhs": [
+              "a",
+              "a"
+            ],
+            "rhs": [
+              "a"
+            ]
+          },
+          {
+            "id": "contract_b",
+            "lhs": [
+              "b",
+              "b"
+            ],
+            "rhs": [
+              "b"
+            ]
+          }
+        ],
+        "start": [
+          "a",
+          "a",
+          "b",
+          "b"
+        ]
+      }
+    ],
+    "schema": "q79.request.v1",
+    "title": "Directed rewriting and critical-pair certificates"
+  },
+  "request_sha256": "a4959c9f3c18ddb6a87a19696c8d055b773dc451ba7d04ac4e1b3c4ed51f58d7",
+  "jobs": [
+    {
+      "id": "confluent_critical_pair",
+      "kind": "rewrite",
+      "states": [
+        {
+          "id": "s0",
+          "label": "a b c",
+          "data": {
+            "word": [
+              "a",
+              "b",
+              "c"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "c",
+                "rect": [
+                  85,
+                  170,
+                  115,
+                  190
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    170
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    190
+                  ],
+                  [
+                    100,
+                    240
+                  ]
+                ]
+              }
+            ],
+            "height": 240
+          }
+        },
+        {
+          "id": "s1",
+          "label": "x c",
+          "data": {
+            "word": [
+              "x",
+              "c"
+            ],
+            "boxes": [
+              {
+                "symbol": "x",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "c",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    180
+                  ]
+                ]
+              }
+            ],
+            "height": 180
+          }
+        },
+        {
+          "id": "s2",
+          "label": "a y",
+          "data": {
+            "word": [
+              "a",
+              "y"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "y",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    180
+                  ]
+                ]
+              }
+            ],
+            "height": 180
+          }
+        },
+        {
+          "id": "s3",
+          "label": "z",
+          "data": {
+            "word": [
+              "z"
+            ],
+            "boxes": [
+              {
+                "symbol": "z",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "height": 120
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "ab",
+            "position": 0,
+            "redex": [
+              "a",
+              "b"
+            ],
+            "contractum": [
+              "x"
+            ]
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s2",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "bc",
+            "position": 1,
+            "redex": [
+              "b",
+              "c"
+            ],
+            "contractum": [
+              "y"
+            ]
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s1",
+          "target": "s3",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "xc",
+            "position": 0,
+            "redex": [
+              "x",
+              "c"
+            ],
+            "contractum": [
+              "z"
+            ]
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s2",
+          "target": "s3",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "ay",
+            "position": 0,
+            "redex": [
+              "a",
+              "y"
+            ],
+            "contractum": [
+              "z"
+            ]
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m0",
+              "m2"
+            ],
+            [
+              "m1",
+              "m3"
+            ]
+          ],
+          "boundary": [],
+          "kind": "confluence",
+          "coherent": true,
+          "basis": "E3_generator"
+        }
+      ],
+      "claims": {
+        "tier": "L",
+        "terminating": true,
+        "complete_reachable_graph": true,
+        "normal_forms": [
+          "s3"
+        ],
+        "confluent_from_start": true,
+        "nonjoinable_normal_forms": [],
+        "coherence_basis": "adjoin_joining_faces"
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m1",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m2",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m3",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    },
+    {
+      "id": "nonconfluent_control",
+      "kind": "rewrite",
+      "states": [
+        {
+          "id": "s0",
+          "label": "a b",
+          "data": {
+            "word": [
+              "a",
+              "b"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    180
+                  ]
+                ]
+              }
+            ],
+            "height": 180
+          }
+        },
+        {
+          "id": "s1",
+          "label": "a",
+          "data": {
+            "word": [
+              "a"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "height": 120
+          }
+        },
+        {
+          "id": "s2",
+          "label": "b",
+          "data": {
+            "word": [
+              "b"
+            ],
+            "boxes": [
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "height": 120
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "choose_a",
+            "position": 0,
+            "redex": [
+              "a",
+              "b"
+            ],
+            "contractum": [
+              "a"
+            ]
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s2",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "choose_b",
+            "position": 0,
+            "redex": [
+              "a",
+              "b"
+            ],
+            "contractum": [
+              "b"
+            ]
+          }
+        }
+      ],
+      "faces": [],
+      "claims": {
+        "tier": "L",
+        "terminating": true,
+        "complete_reachable_graph": true,
+        "normal_forms": [
+          "s1",
+          "s2"
+        ],
+        "confluent_from_start": false,
+        "nonjoinable_normal_forms": [
+          "s1",
+          "s2"
+        ],
+        "coherence_basis": "adjoin_joining_faces"
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m1",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        }
+      ]
+    },
+    {
+      "id": "disjoint_rewrite_square",
+      "kind": "rewrite",
+      "states": [
+        {
+          "id": "s0",
+          "label": "a a b b",
+          "data": {
+            "word": [
+              "a",
+              "a",
+              "b",
+              "b"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  170,
+                  115,
+                  190
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  230,
+                  115,
+                  250
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    170
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    190
+                  ],
+                  [
+                    100,
+                    230
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    250
+                  ],
+                  [
+                    100,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "height": 300
+          }
+        },
+        {
+          "id": "s1",
+          "label": "a b b",
+          "data": {
+            "word": [
+              "a",
+              "b",
+              "b"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  170,
+                  115,
+                  190
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    170
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    190
+                  ],
+                  [
+                    100,
+                    240
+                  ]
+                ]
+              }
+            ],
+            "height": 240
+          }
+        },
+        {
+          "id": "s2",
+          "label": "a a b",
+          "data": {
+            "word": [
+              "a",
+              "a",
+              "b"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  170,
+                  115,
+                  190
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    170
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    190
+                  ],
+                  [
+                    100,
+                    240
+                  ]
+                ]
+              }
+            ],
+            "height": 240
+          }
+        },
+        {
+          "id": "s3",
+          "label": "a b",
+          "data": {
+            "word": [
+              "a",
+              "b"
+            ],
+            "boxes": [
+              {
+                "symbol": "a",
+                "rect": [
+                  85,
+                  50,
+                  115,
+                  70
+                ],
+                "in": "A",
+                "out": "A"
+              },
+              {
+                "symbol": "b",
+                "rect": [
+                  85,
+                  110,
+                  115,
+                  130
+                ],
+                "in": "A",
+                "out": "A"
+              }
+            ],
+            "wires": [
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    100,
+                    50
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    70
+                  ],
+                  [
+                    100,
+                    110
+                  ]
+                ]
+              },
+              {
+                "type": "A",
+                "points": [
+                  [
+                    100,
+                    130
+                  ],
+                  [
+                    100,
+                    180
+                  ]
+                ]
+              }
+            ],
+            "height": 180
+          }
+        }
+      ],
+      "moves": [
+        {
+          "id": "m0",
+          "source": "s0",
+          "target": "s1",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "contract_a",
+            "position": 0,
+            "redex": [
+              "a",
+              "a"
+            ],
+            "contractum": [
+              "a"
+            ]
+          }
+        },
+        {
+          "id": "m1",
+          "source": "s0",
+          "target": "s2",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "contract_b",
+            "position": 2,
+            "redex": [
+              "b",
+              "b"
+            ],
+            "contractum": [
+              "b"
+            ]
+          }
+        },
+        {
+          "id": "m2",
+          "source": "s1",
+          "target": "s3",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "contract_b",
+            "position": 1,
+            "redex": [
+              "b",
+              "b"
+            ],
+            "contractum": [
+              "b"
+            ]
+          }
+        },
+        {
+          "id": "m3",
+          "source": "s2",
+          "target": "s3",
+          "rule": "rewrite",
+          "witness": {
+            "rule": "contract_a",
+            "position": 0,
+            "redex": [
+              "a",
+              "a"
+            ],
+            "contractum": [
+              "a"
+            ]
+          }
+        }
+      ],
+      "faces": [
+        {
+          "id": "f0",
+          "paths": [
+            [
+              "m0",
+              "m2"
+            ],
+            [
+              "m1",
+              "m3"
+            ]
+          ],
+          "boundary": [],
+          "kind": "confluence",
+          "coherent": true,
+          "basis": "E3_generator"
+        }
+      ],
+      "claims": {
+        "tier": "L",
+        "terminating": true,
+        "complete_reachable_graph": true,
+        "normal_forms": [
+          "s3"
+        ],
+        "confluent_from_start": true,
+        "nonjoinable_normal_forms": [],
+        "coherence_basis": "adjoin_joining_faces"
+      },
+      "d2": [
+        {
+          "source": "s0",
+          "targets": [
+            {
+              "move": "m0",
+              "target": "s1",
+              "anchor": [
+                80,
+                360
+              ]
+            },
+            {
+              "move": "m1",
+              "target": "s2",
+              "anchor": [
+                140,
+                360
+              ]
+            }
+          ],
+          "delta2": 3600,
+          "radius2": 900
+        },
+        {
+          "source": "s1",
+          "targets": [
+            {
+              "move": "m2",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        },
+        {
+          "source": "s2",
+          "targets": [
+            {
+              "move": "m3",
+              "target": "s3",
+              "anchor": [
+                80,
+                360
+              ]
+            }
+          ],
+          "delta2": null,
+          "radius2": null
+        }
+      ]
+    }
+  ]
+}

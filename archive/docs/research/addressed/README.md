@@ -2,6 +2,14 @@
 
 ## Results established during frontier review
 
+- [Q79 · Higher-dimensional & 2-categorical diagrammatic realizability: separates 3-cocycles from coboundary pentagon defects, Eckmann–Hilton scope, Artin $B_3$ vs. $S_3$ & framed ribbon writhe, Loday $K_5$ / $P_4$ Zamolodchikov disks, `109` Python + `1,020` Node checks, headless Chrome pass, blind $S_3$ associator holdout (`3,888` entries) (Closed)](Q79.md) · [Bundle 02745da](../responses/incorporated/bundle-02745da/README.md)
+
+- [Q80 · Spectral & operator-theoretic diagrammatic realizability: proves real $2\times 2$ EP no-swap theorem + complex EP branch swap, diabolic Berry-phase flip, contractive non-normal `small_shear`, Kippenhahn ellipse, `472` exact Gaussian-rational perturbation witnesses (`5,145` cells), `38` Python + `12` Node tests, blind oblique 3D Jordan + quadratic EP holdout (Closed)](Q80.md) · [Bundle 02745da](../responses/incorporated/bundle-02745da/README.md)
+
+- [Q81 · Compositional gluing of heterogeneous diagrammatic substrates: proves typed lens composition vs. unsynchronized seam breakdown, planar + 4D unit-$\kappa$ margin collapse & `1001/2`/`500x` preconditioning gains, flat-block holonomy atlases, `240` Python tests, `1,671` Node query agreements, blind spectral-calibration + 6-chart $\mathbb{Z}/3$ atlas holdout (`AAAA -> ALEU`, `16x` gain, `3` blocks) (Closed)](Q81.md) · [Bundle 02745da](../responses/incorporated/bundle-02745da/README.md)
+
+- [Q82 · Homological & topological diagrammatic realizability: proves simplex-by-simplex $\partial^2=0$, modular covector torsion obstruction, elementary finite bottleneck stability + Hall witness, $\mathbb{R}P^2$ SNF $\operatorname{diag}(1^9,2)$, `161` Python tests, `1,867` Node assertions, blind 5×4 Klein bottle holdout (`20V/60E/40F`, $H_1(K;\mathbb{Z})\cong\mathbb{Z}\oplus\mathbb{Z}/2\mathbb{Z}$, $d_B=\varepsilon=1/6$) (Closed)](Q82.md) · [Bundle 02745da](../responses/incorporated/bundle-02745da/README.md)
+
 - [Q68 · Parametric schematic diagrams & hierarchical compositional zooming: proves $C_{2n}\to C_{2n+2}$ non-embedding for $n\ge 2$, finite-prefix & program-decoder obstructions, downward equation preservation vs. non-reflection, $\Omega(N^2)$ relation storage lower bound, flow commutation $\bar{B}Q_E = Q_V B$, `67` tests, `859` oracle cases, 48-element $M_2(\mathbb{F}_2)\times\mathbb{F}_3$ holdout (Closed)](Q68.md) · [Bundle cb7e656](../responses/incorporated/bundle-cb7e656/README.md)
 
 - [Q76 · Diagrammatic algorithm & invariant synthesis: law-absorbing execution geometry ($N[B]\subseteq B$, $\ker B_{\mathrm{int}}$), integer-rank/quantum termination obstruction, Euclid/Bézout (`-3·1071+7·462=21`), integer max-flow ($U-F$), wiring inversions, `47` Python + `17` Node tests, `254` forged rejections, blind Gale–Shapley holdout proving non-monotone blocking-pair count `2 -> 3` (Closed)](Q76.md) · [Bundle cb7e656](../responses/incorporated/bundle-cb7e656/README.md)
