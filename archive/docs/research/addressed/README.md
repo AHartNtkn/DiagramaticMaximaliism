@@ -2,6 +2,12 @@
 
 ## Results established during frontier review
 
+- [Q83 · Universal theory of diagrammatic realizability (Flagship): `q83.substrate/1` doctrine-parametric IR, refutes false unrestricted clauses (`18` refutations) & proves sharp Galois, typed descent, primal–dual ($\mathbb{Q}/\mathbb{F}_p/\mathbb{Z}$ + composite moduli), and $L_\infty$-packing/seam Pareto meta-theorems, `69` tests, `23` isolated certs, blind `[7,4,3]` Hamming / Steane CSS 5th doctrine (`126/126`) (Closed)](Q83.md) · [Bundle e5a6e98](../responses/incorporated/bundle-e5a6e98/README.md)
+
+- [Q84 · Curved metric & symplectic diagrammatic realizability: proves cyclotomic $\mathbb{Q}(\zeta_N)$ metric compatibility, Gauss–Bonnet with boundary, 5 zero-holonomy mechanisms, PL knot splitting, 4D $\mathrm{SL}(4,\mathbb{Q})\setminus\mathrm{Sp}(4,\mathbb{Q})$, `70` tests, `59` forgery rejections, `254` cube dual-disk checks, blind genus-2 connected-sum torus ($\chi=-2, \sum\kappa_v=-4$) + `asymmetric_kick` (Closed)](Q84.md) · [Bundle e5a6e98](../responses/incorporated/bundle-e5a6e98/README.md)
+
+- [Q85 · Symmetry, reflection & representation-theoretic realizability: Cartan/Weyl chambers, Freudenthal weights & tensor decompositions, corrects $C_4$ syzygy to factor `2` ($2c^2=(a^2-b)(2b-a^2)$) & real-vs.-complex CST orbit separation, `50` tests, `17` forgery rejections, `237` fold cases, blind permuted $C_3$ (`|W|=48`) + 3D scaled signed permutations + supplemental $A_3$ (Closed)](Q85.md) · [Bundle e5a6e98](../responses/incorporated/bundle-e5a6e98/README.md)
+
 - [Q79 · Higher-dimensional & 2-categorical diagrammatic realizability: separates 3-cocycles from coboundary pentagon defects, Eckmann–Hilton scope, Artin $B_3$ vs. $S_3$ & framed ribbon writhe, Loday $K_5$ / $P_4$ Zamolodchikov disks, `109` Python + `1,020` Node checks, headless Chrome pass, blind $S_3$ associator holdout (`3,888` entries) (Closed)](Q79.md) · [Bundle 02745da](../responses/incorporated/bundle-02745da/README.md)
 
 - [Q80 · Spectral & operator-theoretic diagrammatic realizability: proves real $2\times 2$ EP no-swap theorem + complex EP branch swap, diabolic Berry-phase flip, contractive non-normal `small_shear`, Kippenhahn ellipse, `472` exact Gaussian-rational perturbation witnesses (`5,145` cells), `38` Python + `12` Node tests, blind oblique 3D Jordan + quadratic EP holdout (Closed)](Q80.md) · [Bundle 02745da](../responses/incorporated/bundle-02745da/README.md)

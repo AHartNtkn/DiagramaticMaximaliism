@@ -1,0 +1,188 @@
+{
+  "schema": "q85-input-v1",
+  "roots": [
+    {
+      "id": "C3_permuted",
+      "cartan": [
+        [
+          2,
+          -2,
+          -1
+        ],
+        [
+          -1,
+          2,
+          0
+        ],
+        [
+          -1,
+          0,
+          2
+        ]
+      ],
+      "weights": [
+        {
+          "id": "vector",
+          "highest": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "primitive_two_form",
+          "highest": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "tensors": [
+        {
+          "id": "vector_square",
+          "left": "vector",
+          "right": "vector"
+        },
+        {
+          "id": "vector_times_two_form",
+          "left": "vector",
+          "right": "primitive_two_form"
+        }
+      ]
+    }
+  ],
+  "invariants": [
+    {
+      "id": "scaled_signed_permutations",
+      "generators": [
+        [
+          [
+            0,
+            "5/2",
+            0
+          ],
+          [
+            "2/5",
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            "3/5"
+          ],
+          [
+            0,
+            "5/3",
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ]
+      ],
+      "polynomials": [
+        {
+          "name": "elementary_1",
+          "terms": [
+            {
+              "e": [
+                2,
+                0,
+                0
+              ],
+              "c": 4
+            },
+            {
+              "e": [
+                0,
+                2,
+                0
+              ],
+              "c": 25
+            },
+            {
+              "e": [
+                0,
+                0,
+                2
+              ],
+              "c": 9
+            }
+          ]
+        },
+        {
+          "name": "elementary_2",
+          "terms": [
+            {
+              "e": [
+                2,
+                2,
+                0
+              ],
+              "c": 100
+            },
+            {
+              "e": [
+                2,
+                0,
+                2
+              ],
+              "c": 36
+            },
+            {
+              "e": [
+                0,
+                2,
+                2
+              ],
+              "c": 225
+            }
+          ]
+        },
+        {
+          "name": "elementary_3",
+          "terms": [
+            {
+              "e": [
+                2,
+                2,
+                2
+              ],
+              "c": 900
+            }
+          ]
+        }
+      ],
+      "relations": [],
+      "free": true
+    }
+  ]
+}

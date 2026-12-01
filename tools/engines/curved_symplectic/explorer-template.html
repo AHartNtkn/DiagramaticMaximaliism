@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Curvature &amp; phase flow · Q84</title>
+<style>
+:root{--ink:#192d36;--muted:#455f68;--paper:#f4f5ef;--card:#fffefa;--rule:#cdd6cf;--teal:#00665c;--orange:#a14426;--plot:#edf3ee;--mono:ui-monospace,"Courier New",monospace;font:16px/1.45 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,60px)}
+header{padding-top:clamp(25px,5vh,54px);display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.kicker,.eyebrow{margin:0;color:var(--teal);font:700 .71rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.045em}h1{font-size:clamp(2.5rem,5.6vw,5rem);line-height:1.1}h2{font-size:clamp(1.65rem,2.6vw,2.15rem);line-height:1.15}h3{font-size:1rem;letter-spacing:-.015em}
+header label, .select-label{display:grid;gap:4px;color:var(--muted);font-size:.78rem;font-weight:650}
+select,button,input{font:inherit}select,button{border:1px solid #abbdb5;border-radius:6px;background:var(--card);color:var(--ink);min-height:38px}
+select{max-width:100%;padding:6px 30px 6px 10px;min-width:0;font-weight:500}button{cursor:pointer;padding:6px 12px;font-weight:600}
+button:hover:enabled{border-color:var(--teal);color:var(--teal)}button:disabled{opacity:.44;cursor:default}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}button.primary:hover:enabled{color:white;background:#004a44}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #008373;outline-offset:3px}
+nav{display:flex;align-items:stretch;gap:24px;border-bottom:1px solid var(--rule);margin:26px 0 23px;overflow:auto}
+nav button{border:0;border-radius:0;background:none;padding:8px 0 11px;white-space:nowrap;font-size:.93rem;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{border-bottom-color:var(--teal);color:var(--teal)}
+.toolbar,.actions,.stats,.legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:space-between;padding-bottom:14px;align-items:end}.toolbar .select-label{min-width:min(245px,100%)}.subtle,footer{font-size:.83rem;color:var(--muted)}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.cards.asym{grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr)}
+article{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:clamp(15px,2.3vw,26px);min-width:0}
+.head{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:14px}.head select{max-width:53%}.head .select-label{max-width:52%}.head label select{max-width:100%}
+figure{margin:0}.plot{background:var(--plot);border:1px solid #d4ded5;border-radius:7px;overflow:hidden}.plot svg{display:block;width:100%;height:clamp(175px,22vw,235px)}.plot.large svg{height:clamp(230px,33vw,385px)}
+svg text{font-family:var(--mono);font-size:11px;fill:#334e53}svg line,svg path,svg polygon,svg circle,svg polyline{vector-effect:non-scaling-stroke}
+.legend{margin:8px 0 12px;gap:15px;color:var(--muted);font-size:.77rem}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:13px;height:3px;background:var(--teal);display:inline-block}.swatch.dash{background:none;border-top:2px dashed #587078}.swatch.warm{background:var(--orange)}.swatch.gray{background:#61747d}
+.controls{display:flex;gap:9px;align-items:center;min-height:40px;flex-wrap:wrap}.controls label,.controls output{font-size:.87rem}.controls input{width:clamp(60px,13vw,155px);accent-color:var(--teal)}
+.stats{align-items:stretch;gap:0;margin-top:14px;border-top:1px solid var(--rule);padding-top:13px}.stat{flex:1;min-width:85px;margin-right:6px}
+.stat small,.value-list dt{color:var(--muted);font-size:.78rem}.stat strong{font:600 1.02rem/1.4 var(--mono);display:block;overflow-wrap:anywhere}
+.note{font-size:.86rem;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+.value-list{margin:14px 0 0}.value-list>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--rule);padding:9px 0}
+.value-list dd{font:600 .93rem/1.4 var(--mono);margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}
+.form-tables{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.matrix-wrap{overflow:auto;padding:12px 8px;background:var(--plot);border-radius:6px}
+.matrix-wrap h3{margin-bottom:10px;text-align:center}.matrix-wrap table{position:relative;margin:auto;border-inline:2px solid var(--teal);border-collapse:collapse;font:.86rem/1.5 var(--mono)}td{padding:3px 7px;text-align:right}
+.readout{font-family:var(--mono);font-size:.82rem}.empty{padding:18px 0;color:var(--muted)}[hidden]{display:none!important}footer{padding-block:22px 30px}
+@media(max-width:850px){.cards.asym{grid-template-columns:minmax(0,1.35fr) minmax(210px,1fr)}.form-tables{grid-template-columns:1fr}}
+@media(max-width:730px){.cards,.cards.asym{grid-template-columns:1fr}.form-tables{grid-template-columns:1fr 1fr}header{align-items:start}nav{gap:19px}.toolbar .select-label{min-width:0}.head{flex-wrap:wrap}.plot svg{height:200px}.plot.large svg{height:260px}}
+@media(max-width:420px){.form-tables{grid-template-columns:1fr}nav{gap:14px}nav button{font-size:.83rem}.head .select-label{max-width:100%}.stats{row-gap:10px}}
+</style>
+</head>
+<body>
+<header><div><p class="kicker">Diagrammatic maximalism · Q84</p><h1>Curvature &amp; phase flow</h1></div><label>Dataset<select id="dataset"></select></label></header>
+<main>
+<nav aria-label="Explorer views"><button id="tab-metric" aria-controls="view-metric">Curved surfaces</button><button id="tab-phase" aria-controls="view-phase">2D phase flow</button><button id="tab-form" aria-controls="view-form">4D symplectic form</button></nav>
+<section id="view-metric" aria-label="Curved surfaces">
+<p id="empty-metric" class="empty" hidden>This dataset has no meshes.</p>
+<div id="content-metric"><div class="toolbar"><label class="select-label">Surface<select id="mesh"></select></label><p class="subtle" id="gb"></p></div>
+<div class="cards">
+<article><div class="head"><div><p class="eyebrow">Vertex star</p><h2>Planar unfolding</h2></div><label class="select-label">Vertex<select id="vertex"></select></label></div>
+<figure><div class="plot"><svg id="fan" viewBox="0 0 360 218" role="img" aria-label="Vertex star unfolded in the plane"></svg></div>
+<figcaption class="legend"><span><i class="swatch"></i>Face sectors</span><span><i class="swatch warm"></i>Slit or overlap</span></figcaption></figure>
+<div class="controls"><label for="unfold">Unfold faces</label><input id="unfold" type="range" min="1" step="1"><output><b id="fan-count"></b> / <span id="fan-total"></span></output></div>
+<div class="stats"><div class="stat"><small>Angle sum / π</small><strong id="angle"></strong></div><div class="stat"><small>Defect / π</small><strong id="defect"></strong></div><div class="stat"><small>Slit / π</small><strong id="slit"></strong></div><div class="stat"><small>Overlap / π</small><strong id="overlap"></strong></div></div><p class="note" id="fan-note"></p></article>
+<article><div class="head"><div><p class="eyebrow">Dual loop</p><h2>Parallel transport</h2></div><label class="select-label">Loop<select id="loop"></select></label></div>
+<p id="empty-loop" class="empty" hidden>This surface has no declared loops.</p>
+<div id="loop-tools"><figure><div class="plot"><svg id="transport" viewBox="0 0 360 218" role="img" aria-label="Transported arrow in the current face chart"></svg></div><figcaption class="legend"><span><i class="swatch dash"></i>Chart zero</span><span><i class="swatch"></i>Transported arrow</span></figcaption></figure>
+<div class="controls"><button id="prev-crossing">Back</button><button class="primary" id="next-crossing">Cross edge</button><button id="reset-crossing">Reset</button><output class="readout" id="crossing-count"></output></div>
+<div class="stats"><div class="stat"><small>Current face</small><strong id="current-face"></strong></div><div class="stat"><small>Prefix turn / π</small><strong id="prefix"></strong></div><div class="stat"><small>Holonomy / π</small><strong id="holonomy"></strong></div></div>
+<p class="note" id="crossing-note"></p><p class="note" id="disk-note"></p></div></article>
+</div></div></section>
+<section id="view-phase" aria-label="2D phase flow" hidden>
+<p id="empty-phase" class="empty" hidden>This dataset has no 2D maps.</p>
+<div id="content-phase"><div class="toolbar"><label class="select-label">Phase map<select id="map2"></select></label></div><div class="cards asym">
+<article><div class="head"><div><p class="eyebrow">Phase plane</p><h2>Polygon orbit</h2></div></div>
+<figure><div class="plot large"><svg id="phase" viewBox="0 0 480 290" role="img" aria-label="Current and initial polygon in phase space"></svg></div><figcaption class="legend"><span><i class="swatch"></i>Current polygon</span><span><i class="swatch dash"></i>Initial polygon</span><span id="target-key"><i class="swatch warm"></i>Target region</span></figcaption></figure>
+<div class="controls"><button id="prev-iterate">Back</button><button class="primary" id="next-iterate">Iterate map</button><button id="reset-iterate">Reset</button><output class="readout">Iteration <b id="iteration"></b> / <span id="iteration-total"></span></output></div></article>
+<article><p class="eyebrow">Exact measures</p><h2>Oriented area</h2><dl class="value-list"><div><dt>Current area</dt><dd id="area"></dd></div><div><dt>Initial area</dt><dd id="initial-area"></dd></div><div><dt>Jacobian determinant</dt><dd id="map2-det"></dd></div><div><dt>Composite symplectic</dt><dd id="map2-symp"></dd></div><div><dt>Current boundary vertices</dt><dd id="polygon-size"></dd></div><div><dt>Target area</dt><dd id="target-area"></dd></div></dl><p class="note" id="packing"></p></article>
+</div></div></section>
+<section id="view-form" aria-label="4D symplectic form" hidden>
+<p id="empty-form" class="empty" hidden>This dataset has no 4D maps.</p>
+<div id="content-form"><div class="toolbar"><label class="select-label">Affine map<select id="map4"></select></label><p class="subtle">Coordinate order (q₁, p₁, q₂, p₂)</p></div><div class="cards asym">
+<article><p class="eyebrow">Composite derivative</p><h2>Pullback of ω</h2><div class="form-tables"><div class="matrix-wrap"><h3>M</h3><table aria-label="Composite matrix"><tbody id="matrix"></tbody></table></div><div class="matrix-wrap"><h3>Mᵀ J M</h3><table aria-label="Pullback matrix"><tbody id="pullback"></tbody></table></div></div>
+<p class="note">J has J₁₂ = J₃₄ = 1 and J₂₁ = J₄₃ = −1. Its remaining entries are zero.</p><div class="stats"><div class="stat"><small>det M</small><strong id="map4-det"></strong></div><div class="stat"><small>Volume preserving</small><strong id="map4-volume"></strong></div><div class="stat"><small>Mᵀ J M = J</small><strong id="map4-symp"></strong></div></div></article>
+<article><div class="head"><div><p class="eyebrow">Tangent vectors</p><h2>ω-pairing</h2></div><label class="select-label">Pair<select id="pair"></select></label></div><dl class="value-list"><div><dt>u</dt><dd id="u"></dd></div><div><dt>v</dt><dd id="v"></dd></div><div><dt>ω(u, v)</dt><dd id="before"></dd></div><div><dt>ω(Mu, Mv)</dt><dd id="after"></dd></div></dl><p class="note" id="pair-note"></p></article>
+</div></div></section>
+</main><footer>Angles are exact multiples of π. Polygon areas and matrix entries use rational arithmetic. SVG positions approximate the geometry.</footer>
+<script type="application/json" id="source-data">__Q84_CERTIFICATES__</script>
+<script id="explorer-code">__Q84_PROGRAM__</script>
+</body></html>

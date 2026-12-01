@@ -1,0 +1,502 @@
+{
+  "schema": "q83.substrate/1",
+  "name": "Finite equational algebras",
+  "description": "Exact fragment fixture; not a full lossless encoding of all referenced doctrines.",
+  "laws": [
+    {
+      "id": "associative",
+      "variables": [
+        "S",
+        "S",
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "op",
+          "mul",
+          [
+            "var",
+            0
+          ],
+          [
+            "var",
+            1
+          ]
+        ],
+        [
+          "var",
+          2
+        ]
+      ],
+      "right": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "op",
+          "mul",
+          [
+            "var",
+            1
+          ],
+          [
+            "var",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "commutative",
+      "variables": [
+        "S",
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          1
+        ]
+      ],
+      "right": [
+        "op",
+        "mul",
+        [
+          "var",
+          1
+        ],
+        [
+          "var",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "idempotent",
+      "variables": [
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          0
+        ]
+      ],
+      "right": [
+        "var",
+        0
+      ]
+    },
+    {
+      "id": "exponent_two",
+      "variables": [
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          0
+        ]
+      ],
+      "right": [
+        "op",
+        "unit"
+      ]
+    },
+    {
+      "id": "left_unit",
+      "variables": [
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "op",
+          "unit"
+        ],
+        [
+          "var",
+          0
+        ]
+      ],
+      "right": [
+        "var",
+        0
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "xor4",
+      "sorts": {
+        "S": 4
+      },
+      "operations": {
+        "mul": {
+          "inputs": [
+            "S",
+            "S"
+          ],
+          "output": "S",
+          "table": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            0,
+            3,
+            2,
+            2,
+            3,
+            0,
+            1,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        "unit": {
+          "inputs": [],
+          "output": "S",
+          "table": [
+            0
+          ]
+        }
+      },
+      "metric": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "charts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "xor2",
+      "sorts": {
+        "S": 2
+      },
+      "operations": {
+        "mul": {
+          "inputs": [
+            "S",
+            "S"
+          ],
+          "output": "S",
+          "table": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "unit": {
+          "inputs": [],
+          "output": "S",
+          "table": [
+            0
+          ]
+        }
+      },
+      "metric": {
+        "points": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "charts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "meet2",
+      "sorts": {
+        "S": 2
+      },
+      "operations": {
+        "mul": {
+          "inputs": [
+            "S",
+            "S"
+          ],
+          "output": "S",
+          "table": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "unit": {
+          "inputs": [],
+          "output": "S",
+          "table": [
+            1
+          ]
+        }
+      },
+      "metric": {
+        "points": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "charts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cyclic3",
+      "sorts": {
+        "S": 3
+      },
+      "operations": {
+        "mul": {
+          "inputs": [
+            "S",
+            "S"
+          ],
+          "output": "S",
+          "table": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        "unit": {
+          "inputs": [],
+          "output": "S",
+          "table": [
+            0
+          ]
+        }
+      },
+      "metric": {
+        "points": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "charts": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "queries": [
+    [],
+    [
+      "associative"
+    ],
+    [
+      "idempotent"
+    ],
+    [
+      "exponent_two"
+    ],
+    [
+      "idempotent",
+      "exponent_two"
+    ]
+  ],
+  "morphisms": [
+    {
+      "id": "quotient",
+      "source": "xor4",
+      "target": "xor2",
+      "maps": {
+        "S": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "inclusion",
+      "source": "xor2",
+      "target": "xor4",
+      "maps": {
+        "S": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "atlases": [
+    {
+      "id": "split_permutation_atlas",
+      "vertices": 3,
+      "degree": 2,
+      "edges": [
+        [
+          0,
+          1,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          1,
+          2,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          2,
+          0,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "faces": []
+    }
+  ],
+  "systems": [
+    {
+      "id": "chain_affine_obstruction",
+      "kind": "rational",
+      "A": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "b": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "simplex_affine_map",
+      "kind": "rational",
+      "A": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "b": [
+        0,
+        1,
+        3
+      ]
+    }
+  ],
+  "cochains": []
+}

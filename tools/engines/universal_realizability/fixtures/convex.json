@@ -1,0 +1,580 @@
+{
+  "schema": "q83.substrate/1",
+  "name": "Rational convex feasibility and transport",
+  "description": "Exact fragment fixture; not a full lossless encoding of all referenced doctrines.",
+  "laws": [
+    {
+      "id": "associative",
+      "variables": [
+        "S",
+        "S",
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "op",
+          "mul",
+          [
+            "var",
+            0
+          ],
+          [
+            "var",
+            1
+          ]
+        ],
+        [
+          "var",
+          2
+        ]
+      ],
+      "right": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "op",
+          "mul",
+          [
+            "var",
+            1
+          ],
+          [
+            "var",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "commutative",
+      "variables": [
+        "S",
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          1
+        ]
+      ],
+      "right": [
+        "op",
+        "mul",
+        [
+          "var",
+          1
+        ],
+        [
+          "var",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "idempotent",
+      "variables": [
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          0
+        ]
+      ],
+      "right": [
+        "var",
+        0
+      ]
+    },
+    {
+      "id": "exponent_two",
+      "variables": [
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          0
+        ]
+      ],
+      "right": [
+        "op",
+        "unit"
+      ]
+    },
+    {
+      "id": "left_unit",
+      "variables": [
+        "S"
+      ],
+      "left": [
+        "op",
+        "mul",
+        [
+          "op",
+          "unit"
+        ],
+        [
+          "var",
+          0
+        ]
+      ],
+      "right": [
+        "var",
+        0
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "interval_faces",
+      "sorts": {
+        "S": 2
+      },
+      "operations": {
+        "mul": {
+          "inputs": [
+            "S",
+            "S"
+          ],
+          "output": "S",
+          "table": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "unit": {
+          "inputs": [],
+          "output": "S",
+          "table": [
+            1
+          ]
+        }
+      },
+      "metric": {
+        "points": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "charts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "three_chain_faces",
+      "sorts": {
+        "S": 3
+      },
+      "operations": {
+        "mul": {
+          "inputs": [
+            "S",
+            "S"
+          ],
+          "output": "S",
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ]
+        },
+        "unit": {
+          "inputs": [],
+          "output": "S",
+          "table": [
+            2
+          ]
+        }
+      },
+      "metric": {
+        "points": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "charts": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "redundant_chart",
+      "sorts": {
+        "S": 3
+      },
+      "operations": {
+        "mul": {
+          "inputs": [
+            "S",
+            "S"
+          ],
+          "output": "S",
+          "table": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2
+          ]
+        },
+        "unit": {
+          "inputs": [],
+          "output": "S",
+          "table": [
+            2
+          ]
+        }
+      },
+      "metric": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "charts": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "queries": [
+    [],
+    [
+      "associative"
+    ],
+    [
+      "idempotent"
+    ],
+    [
+      "exponent_two"
+    ],
+    [
+      "idempotent",
+      "exponent_two"
+    ]
+  ],
+  "morphisms": [
+    {
+      "id": "order_quotient",
+      "source": "three_chain_faces",
+      "target": "interval_faces",
+      "maps": {
+        "S": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "atlases": [
+    {
+      "id": "flat_convex_chart",
+      "vertices": 3,
+      "degree": 2,
+      "edges": [
+        [
+          0,
+          1,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          1,
+          2,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          2,
+          0,
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "systems": [
+    {
+      "id": "convex_inside",
+      "kind": "polyhedron",
+      "A": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -2
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "b": [
+        1,
+        1,
+        -1,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "convex_outside",
+      "kind": "polyhedron",
+      "A": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          -2
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "b": [
+        1,
+        3,
+        -1,
+        -3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "transport_coupling",
+      "kind": "polyhedron",
+      "A": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          -1,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          -1
+        ],
+        [
+          -1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1
+        ]
+      ],
+      "b": [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "cochains": []
+}

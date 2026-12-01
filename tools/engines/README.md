@@ -1,6 +1,6 @@
 # Integrated Diagrammatic Engines (`tools/engines/`)
 
-Every verified executable engine from the closed foundational studies (`Q56`–`Q82`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
+Every verified executable engine from the closed foundational studies (`Q56`–`Q85`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
 
 Full mathematical proofs, freeze manifests, and verbatim researcher bundles remain preserved byte-for-byte in [`archive/docs/research/responses/incorporated/`](../../archive/docs/research/responses/incorporated/README.md).
 
@@ -30,6 +30,9 @@ Full mathematical proofs, freeze manifests, and verbatim researcher bundles rema
 | `spectral_operators/` | `Q80` | Linked SVD ellipsoids, Jordan flags, Kippenhahn $W(A)$, exact $\varepsilon$-pseudospectra & diabolic/EP monodromy | [Q80](../../archive/docs/research/addressed/Q80.md) |
 | `substrate_gluing/` | `Q81` | Heterogeneous substrate pushout gluing, flat-block holonomy atlases, lens sync & seam preconditioning | [Q81](../../archive/docs/research/addressed/Q81.md) |
 | `homological_diagrams/` | `Q82` | Simplicial homology/cohomology, unimodular $\mathbb{Z}$-SNF torsion, Mayer–Vietoris & persistent bottleneck stability | [Q82](../../archive/docs/research/addressed/Q82.md) |
+| `universal_realizability/` | `Q83` | Doctrine-parametric `q83.substrate/1` IR: Galois absorption, typed descent, primal–dual certificates & Pareto fronts | [Q83](../../archive/docs/research/addressed/Q83.md) |
+| `curved_symplectic/` | `Q84` | Cyclotomic $\mathbb{Q}(\zeta_N)$ curved meshes, discrete Gauss–Bonnet, parallel-transport holonomy & 2D/4D symplectic flows | [Q84](../../archive/docs/research/addressed/Q84.md) |
+| `symmetry_representations/` | `Q85` | Cartan/Weyl chambers, Freudenthal weights, tensor decompositions & Chevalley–Shephard–Todd syzygy quotients | [Q85](../../archive/docs/research/addressed/Q85.md) |
 
 ## Optional-SymPy Symbolic & Continuous Engines
 
