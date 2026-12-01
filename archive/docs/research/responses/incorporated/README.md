@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle 00c68f7
+
+[Q69 (`D2` / Dragology well-posedness & render-for-draggability synthesis), Q70 (exact Newton-polytope / SONC visual proof discovery & cone obstructions), and Q71 (direct-manipulation proof-by-dragging move compilers) — all three independently replayed and closed with pure-stdlib isolated checkers, blind holdouts, and offline interactive HTML apps](bundle-00c68f7/README.md)
+
 ## Bundle 4f6f37d
 
 [Q59, Q60, Q61, Q62, Q64, and Q66 closures (full executable packages, isolated checkers, blind transfers, and offline galleries) plus Q63 and Q65 partial incorporations (verified proofs and offline HTML artifacts; companion executable zips pending)](bundle-4f6f37d/README.md)

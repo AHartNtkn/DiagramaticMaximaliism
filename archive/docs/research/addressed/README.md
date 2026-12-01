@@ -2,6 +2,12 @@
 
 ## Results established during frontier review
 
+- [Q69 · Speculative-rendering (`D2` / Dragology) well-posedness, render-for-draggability synthesis & rewrite-path coherence: Voronoi separation & $\delta/2$ margin, Federer reach across 6 analytic families, covering-space memory, quotient–discrimination conflict, `17` isolated `-I` systems, blind $K_3$ 4-chip holdout (Closed)](Q69.md) · [Bundle 00c68f7](../responses/incorporated/bundle-00c68f7/README.md)
+
+- [Q70 · Beyond sum-of-squares: exact rational Newton-polytope / SONC circuit discovery, multi-circuit splitting, rational-SOS fallback, half-Newton non-SOS & global non-SONC `(x+y+z)^2` cone obstructions, blind non-SOS holdout solved on attempt 1 (Closed)](Q70.md) · [Bundle 00c68f7](../responses/incorporated/bundle-00c68f7/README.md)
+
+- [Q71 · Direct-manipulation proof-by-dragging: sound, separated, 4-slot paginated `D2` deduction compiler, history & canonical certificates, dead-end/guard halting obstructions, `657` isolated `-I` runs across 4 calculi including blind classical resolution exhaustively verified on `512` CNFs (Closed)](Q71.md) · [Bundle 00c68f7](../responses/incorporated/bundle-00c68f7/README.md)
+
 - [Q59 · Compositional carrier synthesis beyond fixed catalogs: 32-primitive algebra resolving partial heterogeneous categories (finite-function closure) & tetrahedral quandle overlays, 195 tests, 646 countercodes, exact Horn/conjugation solvers, blind group-action transfer (Closed)](Q59.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
 
 - [Q60 · Nonlinear continuous certification, symmetries & bifurcations: Hopf ideal/SOS completeness, anisotropic trapping annulus, Lotka–Volterra first integrals, Legendre–Fenchel duals, 4-cusp ellipse evolute, multi-parameter $\Delta_7$ fibers, and honest FitzHugh–Nagumo holdout (Closed)](Q60.md) · [Bundle 4f6f37d](../responses/incorporated/bundle-4f6f37d/README.md)
