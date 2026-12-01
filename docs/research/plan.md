@@ -13,6 +13,10 @@ Following twenty-four independently replayed closures (`Q55`–`Q78`, all integr
 
 **Anti-fixation discipline.** Never allow one concrete domain (planar springs, pendulums, finite tables, games, or wiring diagrams) to become a standalone silo. Keep [the four cross-domain probes](../domain-problems/cross-domain-probes.md) and [the twelve candidate test domains](../domain-problems/TestDomains.md) as compact multi-world stress tests for general theorems and generators.
 
+## Queued Next Wave (Pending `Q79`–`Q82` Closure)
+
+- **Universal Theory of Diagrammatic Realizability (planned `Q83`):** Once `Q79`–`Q82` (especially `Q81` compositional gluing, `Q79` 2-categorical isotopy, and `Q82` homological descent) are verified and integrated into `tools/dm.py`, formulate and dispatch a formal doctrine-level synthesis uniting all 28 pillars (`Q55`–`Q82`): axiomatic Diagrammatic Doctrines $\mathfrak{D} = (\mathcal{G}, \mathrm{Nat}, \mathcal{P}, d)$, Galois law-absorption adjunctions, unified local-to-global descent/cohomological obstruction theory, universal absorption–dimension–margin–conditioning tradeoff theorems, blind-doctrine transfer, and a doctrine-parametric `Substrate` IR for `tools/dm.py` and `tools/pipeline.py`.
+
 ## Conditions for reopening parked or deferred work
 
 | Parked / deferred line | What a designer can already do | What would justify reopening |
