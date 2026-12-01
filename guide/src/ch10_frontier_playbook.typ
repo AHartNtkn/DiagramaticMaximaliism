@@ -15,17 +15,17 @@
 
 #guide-figure(
   "../figures/fig14_decidability_landscape.svg",
-  [Examples of constructive synthesis, positive search, obstructions, the thirteen verified closed pillars (`Q55`--`Q62`, `Q64`, `Q66`, `Q69`--`Q71`), and the active Tier 1 / Tier 2 open frontier.],
+  [Examples of constructive synthesis, positive search, obstructions, the fourteen verified closed pillars (`Q55`--`Q62`, `Q64`, `Q66`--`Q67`, `Q69`--`Q71`), and the active Tier 1 / Tier 2 open frontier.],
   full: true,
   label-name: "fig-landscape",
 )
 
 == Closed Foundational & Synthesis Pillars and the Open Frontier
 
-The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/research/README.md")[research index] tracks the programme's frontier. Thirteen foundational and synthesis problems---the original four pillars (`Q55`--`Q58`), six wave-two closures (`Q59`, `Q60`, `Q61`, `Q62`, `Q64`, `Q66`), and three wave-three closures covering Declarative Dragging (`D2` / Dragology) and non-SOS SONC visual proofs (`Q69`, `Q70`, `Q71`)---are now independently replayed and closed, alongside two partial incorporations (`Q63`, `Q65`) awaiting companion executable zip replay.
+The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/research/README.md")[research index] tracks the programme's frontier. Fourteen foundational and synthesis problems---the original four pillars (`Q55`--`Q58`), six wave-two closures (`Q59`, `Q60`, `Q61`, `Q62`, `Q64`, `Q66`), and four wave-three closures covering inverse law absorption, Declarative Dragging (`D2` / Dragology), and non-SOS SONC visual proofs (`Q67`, `Q69`, `Q70`, `Q71`)---are now independently replayed and closed, alongside two partial incorporations (`Q63`, `Q65`) awaiting companion executable zip replay.
 
-#theorem-box(title: "Law Absorption and Illegal-State Exclusion (Q56)")[
-  Relative to declared native operations, local rule schemas, and external verifiers, package realizability $sans("Real")_j (F)$ partitions a subject's laws invariantly into *ambiently absorbed* ($sans(A)$), *locally rewritten* ($sans(L)$), *extrinsically policed* ($sans(E)$), and *unsupported* ($sans(U)$) tiers. Under an explicit reading $d_b$ with $d_b rho_b = "id"$, exact coverage $rho_b (cal(M)_b) = Q_b$ holds *iff* every configuration reads as legal ($d_b (Q_b) subset.eq cal(M)_b$) *and* $d_b$ is injective. Sharp thresholds classify all three worlds: finite-category one-copy gluing holds iff the category is discrete; coordinate-order embedding in $bb(R)^d$ holds iff $"dim"(P) <= d$; exposed-face Boolean hulls exclude exactly Horn-inconsistent signatures ($sans("Meet")^+(V_b)$) with minimum affine dimension $d_"face" (b) = min_(S in sans(S)(b)) ("rank"[bold(1) S] - 1)$; convex hulls exclude outside means exactly; fixed-energy level sets absorb flow conservation iff $d H(X) = 0$ (ruling out damped oscillators); and post-hoc sign rails fail consistency with a fixed source input.
+#theorem-box(title: "Forward & Inverse Law Absorption and Universal Substrates (Q56 & Q67)")[
+  Relative to declared native operations, local rule schemas, and external verifiers, Q56 partitions laws invariantly into *ambiently absorbed* ($sans(A)$), *locally rewritten* ($sans(L)$), *extrinsically policed* ($sans(E)$), and *unsupported* ($sans(U)$) tiers, proving exact coverage iff $d_b$ is legal and injective alongside sharp thresholds ($"dim"(P)$, $d_"face" (b)$, $d H(X) = 0$). Q67 (`62` formal cases, `125` assertions, `132` unit tests, pure-stdlib `-I` verifier) inverts this theory: it proves that *initial*, *minimum-dimensional*, and *canonical* realizations are strictly distinct (on affine chains $C_n$ min dim $= 1$ vs. initial dim $= n - 1$; on $bb(F)_2^2$ XOR min $= 2$ vs. initial $= 3$), establishes three constructive inverse theorems---table-only pointed-isotope Alexander recovery for finite Latin tables, the $e_i - e_j$ root-edge criterion for submodular base polytopes, and the closed-embedded leaf-relation criterion for global smooth quotients (separating the Möbius-band return-holonomy obstruction)---proves a sharp two-pane split for two true laws (arithmetic vs. geometric mean under affine binary ops, synced by nonconvex $u = 2^t$), and maps exact decidability vs. NP-complete 3D order dimension and undecidable PL-subdivision embeddability in $bb(R)^5$.
 ]
 
 #theorem-box(title: "Parallel Spatial Quality and Manipulative Invariants (Q58)")[
@@ -50,12 +50,12 @@ The #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/re
 
 === Tier 1 · Top Priorities (Core Mission — Work on These First)
 
-Four standalone problems in `docs/research/open/` now target the highest-leverage foundational bottlenecks---combining universal substrate theory, multi-scale schematics, hybrid *Declarative Dragging (`D2` / Dragology)*, and bidirectional multi-view editing:
+Four standalone problems in `docs/research/open/` now target the highest-leverage foundational bottlenecks---combining multi-scale schematics, hybrid *Declarative Dragging (`D2` / Dragology)*, bidirectional multi-view editing, and finite-resolution conditioning:
 
-1. *Inverse law absorption & universal geometric substrates (Q67):* Invert Q56---given a theory and ambient geometry class, establish universal/minimal-dimension substrate existence, sharp cross-domain realization/obstruction theorems, and multi-pane splitting theorems.
-2. *Parametric schematic diagrams & hierarchical zooming (Q68):* Break the "$n <= 8$" tiny-instance trap with certified finite schematics valid for all $n >= n_0$ (rejecting small-$n$ deceptions) and multi-scale quotient/fiber zooming preserving law absorption and visual warrant.
-3. *Hybrid continuous--discrete `D2` dragging & Dragology combinator synthesis (Q72):* Extend Q69/Q71 to stratified chamber/wall spaces---automatically synthesizing `chamber_leaf`, `wall_transition`, `between_homotopy`, anti-chatter `hysteresis_band`, and codimension-2 Yang--Baxter / monodromy coherence across Delaunay flips, strand-crossing braids, and LP / cubic-discriminant chambers.
-4. *Certified bidirectional multi-view lenses & causal cross-view highlighting (Q73):* Formalize PutGet/GetPut/PutPut lens laws, canonical equivariant lifts vs. obstructions, coupled Q56 law-absorption degradation across fiber products, and counterfactual minimal cross-view dependency highlighting.
+1. *Parametric schematic diagrams & hierarchical zooming (Q68):* Break the "$n <= 8$" tiny-instance trap with certified finite schematics valid for all $n >= n_0$ (rejecting small-$n$ deceptions) and multi-scale quotient/fiber zooming preserving law absorption and visual warrant.
+2. *Hybrid continuous--discrete `D2` dragging & Dragology combinator synthesis (Q72):* Extend Q69/Q71 to stratified chamber/wall spaces---automatically synthesizing `chamber_leaf`, `wall_transition`, `between_homotopy`, anti-chatter `hysteresis_band`, and codimension-2 Yang--Baxter / monodromy coherence across Delaunay flips, strand-crossing braids, and LP / cubic-discriminant chambers.
+3. *Certified bidirectional multi-view lenses & causal cross-view highlighting (Q73):* Formalize PutGet/GetPut/PutPut lens laws, canonical equivariant lifts vs. obstructions, coupled Q56 law-absorption degradation across fiber products, and counterfactual minimal cross-view dependency highlighting.
+4. *Condition-number & $epsilon$-robust finite-resolution realizability (Q75):* Bridge exact realizability (Q56, Q67, Q69) to finite-resolution displays $[0,1]^d$ via scale-normalized margin $mu_Phi$, condition number $kappa_Phi$, sharp packing & exponential resolution-blowup obstructions, and preconditioned chart synthesis.
 
 === Tier 2 · Valuable Expansions & Pending Executable Replays (When Bandwidth Allows)
 

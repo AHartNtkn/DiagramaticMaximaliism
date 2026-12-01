@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle a24750f
+
+[Q67 closure (inverse law absorption, universal substrates, table-only Alexander Latin & submodular-base inverse theorems, smooth leaf-relation quotients, sharp 2-pane mean splitting, pure-stdlib `Q67-verifier.py`, `62` formal cases & `132` tests)](bundle-a24750f/README.md)
+
 ## Bundle 00c68f7
 
 [Q69 (`D2` / Dragology well-posedness & render-for-draggability synthesis), Q70 (exact Newton-polytope / SONC visual proof discovery & cone obstructions), and Q71 (direct-manipulation proof-by-dragging move compilers) — all three independently replayed and closed with pure-stdlib isolated checkers, blind holdouts, and offline interactive HTML apps](bundle-00c68f7/README.md)

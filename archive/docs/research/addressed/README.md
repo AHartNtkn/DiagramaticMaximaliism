@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q67 · Inverse law absorption & universal geometric substrates: separates initiality from minimum dimension & canonicity, proves table-only Latin Alexander isotope recovery, submodular-base root-edge criterion, intrinsic smooth leaf-relation quotients + Möbius return-holonomy obstruction, sharp 2-pane mean split, and PL-subdivision undecidability (`62` cases, `132` tests) (Closed)](Q67.md) · [Bundle a24750f](../responses/incorporated/bundle-a24750f/README.md)
+
 - [Q69 · Speculative-rendering (`D2` / Dragology) well-posedness, render-for-draggability synthesis & rewrite-path coherence: Voronoi separation & $\delta/2$ margin, Federer reach across 6 analytic families, covering-space memory, quotient–discrimination conflict, `17` isolated `-I` systems, blind $K_3$ 4-chip holdout (Closed)](Q69.md) · [Bundle 00c68f7](../responses/incorporated/bundle-00c68f7/README.md)
 
 - [Q70 · Beyond sum-of-squares: exact rational Newton-polytope / SONC circuit discovery, multi-circuit splitting, rational-SOS fallback, half-Newton non-SOS & global non-SONC `(x+y+z)^2` cone obstructions, blind non-SOS holdout solved on attempt 1 (Closed)](Q70.md) · [Bundle 00c68f7](../responses/incorporated/bundle-00c68f7/README.md)

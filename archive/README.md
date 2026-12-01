@@ -34,6 +34,7 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q64 | [Coupled multi-object dualities report, proofs, executable zip and gallery](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q64) |
 | Q65 | [Manipulable proof-net & rewriting reports and inspector (partial; companion zip pending)](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q65) |
 | Q66 | [Linked tree–polytope strategic game synthesis report, zip and explorer](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q66) |
+| Q67 | [Inverse law absorption & universal geometric substrates report, proofs, standalone verifier and zip](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/a24750f/docs/research/responses/pending/Q67) |
 | Q69 | [Speculative-rendering (`D2` / Dragology) well-posedness & render-for-draggability report, proofs, zip and demo](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/00c68f7/docs/research/responses/pending/Q69) |
 | Q70 | [Newton-polytope / SONC & rational-SOS visual proof discovery report, proofs, zip and explorer](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/00c68f7/docs/research/responses/pending/Q70) |
 | Q71 | [Direct-manipulation proof-by-dragging compiler, isolated checker, proofs and workbench bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/00c68f7/docs/research/responses/pending/Q71-complete.zip) |
