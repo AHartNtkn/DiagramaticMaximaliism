@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q65 · Proof and rewriting inspector</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8faf9;--ink:#172d32;--muted:#53696f;--line:#aebfc1;--paper:#fff;--accent:#126b68;--bad:#aa3d39;--gold:#8a620e;--wash:#e6f1ee;--inactive:#bbc8ca}
+@media(prefers-color-scheme:dark){:root{--bg:#101d21;--ink:#e7f0ef;--muted:#a4b9bb;--line:#496065;--paper:#17282d;--accent:#6bcabe;--bad:#ff9b91;--gold:#e5bc64;--wash:#213d3c;--inactive:#52666b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1400px;margin:auto;padding:28px 28px 52px}header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:20px}h1{font-size:27px;line-height:1.2;letter-spacing:-.6px;margin:4px 0 10px}h2{font-size:17px;line-height:1.3;margin:0 0 10px}h3{font-size:15px;margin:16px 0 8px}p{margin:8px 0}.eyebrow{font:12px/1.5 ui-monospace,monospace;letter-spacing:1.3px;color:var(--accent)}.subtle{color:var(--muted);font-size:13px}.toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}label{display:grid;gap:4px;font-size:13px}select,button{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:8px 11px;max-width:100%}select{min-width:190px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}.tabs button[aria-pressed=true]{border-color:var(--accent);background:var(--wash);font-weight:650}.steps{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.status{padding:11px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;margin-bottom:18px}.status strong{color:var(--accent)}.status.bad strong{color:var(--bad)}.switches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}.switches button{font:13px ui-monospace,monospace;padding:6px 9px}.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.pane{min-width:0}.canvas{width:100%;background:var(--paper);border-top:2px solid var(--line);display:block;touch-action:none}.canvas text{font:12px ui-monospace,monospace;fill:var(--ink)}.canvas .minor{font:10px ui-monospace,monospace;fill:var(--muted)}.canvas .edge{fill:none;stroke:var(--muted);stroke-width:2}.canvas .binder{stroke:var(--gold);stroke-dasharray:5 4}.canvas .cut{stroke:var(--bad);stroke-dasharray:6 4}.canvas .inactive{stroke:var(--inactive);stroke-dasharray:3 5;stroke-width:1}.canvas .witness{stroke:var(--bad);stroke-width:4}.canvas .node{fill:var(--paper);stroke:var(--accent);stroke-width:2}.canvas .selected{fill:var(--wash);stroke:var(--gold);stroke-width:3}.canvas .junction{fill:var(--accent);stroke:var(--paper);stroke-width:2}.canvas .probe{stroke:var(--gold);stroke-width:2;stroke-dasharray:7 5}.canvas .termtext{font:17px ui-monospace,monospace}.legend{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;color:var(--muted);font-size:12px}.legend span{display:flex;gap:6px;align-items:center}.swatch{display:inline-block;width:24px;height:0;border-top:2px solid var(--muted)}.swatch.bind{border-top:2px dashed var(--gold)}.swatch.cut{border-top:2px dashed var(--bad)}.swatch.high{border-top:4px solid var(--bad)}.detail{margin-top:16px;overflow-wrap:anywhere}pre{font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:14px;border-left:3px solid var(--line)}code{font-family:ui-monospace,monospace}details{margin-top:20px}summary{cursor:pointer}.rulelist{display:flex;gap:18px;flex-wrap:wrap;font:14px ui-monospace,monospace;margin:10px 0 15px}.wide{grid-column:1/-1}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:13px;font-size:12px;color:var(--muted)}.hidden,[hidden]{display:none!important}.premises{display:flex;align-items:center;gap:6px}.canvas .cycle-mark{fill:var(--bad)}.canvas .edge-label{paint-order:stroke;stroke:var(--paper);stroke-width:3px}.canvas .equality{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:2 5}.canvas .state-term{font:13px ui-monospace,monospace}.canvas .inactive{stroke-dasharray:2 7;stroke-width:1.4}.comparison{border-left:3px solid var(--accent);padding-left:13px;margin:12px 0 18px}.error{color:var(--bad)}
+@media(max-width:760px){main{padding:18px 14px 36px}.panes{grid-template-columns:1fr}h1{font-size:23px}.toolbar>label{width:100%}select{width:100%}.canvas .minor{font-size:11px}}
+@media(pointer:coarse){button,select{min-height:44px}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">DIAGRAMMATIC MAXIMALISM · Q65</div><h1>Proof and rewriting inspector</h1><p>Change a switching, apply a certified reduction, or follow both branches of a critical peak.</p><p class="subtle">Self-contained offline edition. Each displayed trace was replayed by the standalone Python checker before this file was built. Layout changes preserve incidence.</p></header>
+<nav class="tabs" aria-label="World"><button data-world="mll" aria-pressed="true">MLL proof structures</button><button data-world="sharing" aria-pressed="false">Binding and sharing</button><button data-world="rewrite" aria-pressed="false">Critical pairs</button></nav>
+<div class="toolbar"><label>Example<select id="example"></select></label><label id="layout-label">Layout<select id="layout"><option value="layered">Directed / forest layout</option><option value="circle">Circular projection</option><option value="strips">Marked edge strips</option></select></label><label id="all-premises-label" class="premises"><input type="checkbox" id="all-premises">Show all premises</label><label id="peak-label" class="hidden">Critical peak<select id="peak"></select></label><button id="reset">Reset layout</button><button id="obstruction" class="primary hidden">Show obstruction</button></div>
+<div class="steps"><button id="prev">Previous</button><button id="next" class="primary">Next reduction</button><span id="step-label" class="subtle"></span></div>
+<div id="switches" class="switches" aria-label="Par switching controls"></div>
+<div id="status" class="status" aria-live="polite"></div>
+<div id="comparison" class="comparison hidden"></div>
+<div id="rules" class="rulelist"></div>
+<section class="panes"><div id="first-pane" class="pane"><h2 id="first-title"></h2><svg id="first" class="canvas" role="img" aria-label="Selected graph"></svg><p id="first-note" class="subtle"></p></div><div id="second-pane" class="pane"><h2 id="second-title"></h2><svg id="second" class="canvas" role="img" aria-label="Coordinated view"></svg><p id="second-note" class="subtle"></p></div></section>
+<div class="legend"><span><i class="swatch"></i>Structural edge</span><span><i class="swatch" style="border-top-style:dotted"></i>Inactive premise</span><span><i class="swatch bind"></i>Binder pointer</span><span><i class="swatch cut"></i>Cut</span><span><i class="swatch high"></i>Checked obstruction</span></div>
+<div id="detail" class="detail"></div><details><summary>Exact selected state</summary><pre id="state"></pre></details>
+<footer>Solid vertex marks establish incidence. A crossing without a vertex mark does not. Fan-out counts structural port references; dashed binder pointers are counted separately. A displayed join identifies its endpoints; it does not identify the two reduction histories.</footer>
+</main>
+<script id="q65-data" type="application/json">
+{"comparisons": [{"isomorphic": false, "left": "sharing-shared", "right": "sharing-copied", "same_normal_form": true, "same_unfolding": true}, {"isomorphic": true, "left": "sharing-shared", "right": "sharing-copy-beta", "same_normal_form": true, "same_unfolding": true}, {"isomorphic": false, "left": "holdout-ambient-shared-beta-then-copy", "right": "holdout-ambient-distinct-beta-pair", "same_normal_form": true, "same_unfolding": true}], "records": [{"certificate": {"checks": [{"switchings": 256, "trees": 256}], "states": [{"axioms": {"A00": ["p00", "n00"], "A01": ["p01", "n01"], "A02": ["p02", "n02"], "A10": ["p10", "n10"], "A11": ["p11", "n11"], "A12": ["p12", "n12"], "A20": ["p20", "n20"], "A21": ["p21", "n21"], "A22": ["p22", "n22"]}, "conclusions": ["R", "C"], "cuts": {}, "nodes": {"C": {"left": "Ca", "op": "par", "right": "C2"}, "C0": {"left": "C0a", "op": "par", "right": "n20"}, "C0a": {"left": "n00", "op": "par", "right": "n10"}, "C1": {"left": "C1a", "op": "par", "right": "n21"}, "C1a": {"left": "n01", "op": "par", "right": "n11"}, "C2": {"left": "C2a", "op": "par", "right": "n22"}, "C2a": {"left": "n02", "op": "par", "right": "n12"}, "Ca": {"left": "C0", "op": "par", "right": "C1"}, "R": {"left": "Ra", "op": "tensor", "right": "R2"}, "R0": {"left": "R0a", "op": "tensor", "right": "p02"}, "R0a": {"left": "p00", "op": "tensor", "right": "p01"}, "R1": {"left": "R1a", "op": "tensor", "right": "p12"}, "R1a": {"left": "p10", "op": "tensor", "right": "p11"}, "R2": {"left": "R2a", "op": "tensor", "right": "p22"}, "R2a": {"left": "p20", "op": "tensor", "right": "p21"}, "Ra": {"left": "R0", "op": "tensor", "right": "R1"}, "n00": {"name": "X00", "op": "atom", "pol": "-"}, "n01": {"name": "X01", "op": "atom", "pol": "-"}, "n02": {"name": "X02", "op": "atom", "pol": "-"}, "n10": {"name": "X10", "op": "atom", "pol": "-"}, "n11": {"name": "X11", "op": "atom", "pol": "-"}, "n12": {"name": "X12", "op": "atom", "pol": "-"}, "n20": {"name": "X20", "op": "atom", "pol": "-"}, "n21": {"name": "X21", "op": "atom", "pol": "-"}, "n22": {"name": "X22", "op": "atom", "pol": "-"}, "p00": {"name": "X00", "op": "atom", "pol": "+"}, "p01": {"name": "X01", "op": "atom", "pol": "+"}, "p02": {"name": "X02", "op": "atom", "pol": "+"}, "p10": {"name": "X10", "op": "atom", "pol": "+"}, "p11": {"name": "X11", "op": "atom", "pol": "+"}, "p12": {"name": "X12", "op": "atom", "pol": "+"}, "p20": {"name": "X20", "op": "atom", "pol": "+"}, "p21": {"name": "X21", "op": "atom", "pol": "+"}, "p22": {"name": "X22", "op": "atom", "pol": "+"}}}], "status": "valid", "steps": [], "witness": null}, "input": {"axioms": {"A00": ["p00", "n00"], "A01": ["p01", "n01"], "A02": ["p02", "n02"], "A10": ["p10", "n10"], "A11": ["p11", "n11"], "A12": ["p12", "n12"], "A20": ["p20", "n20"], "A21": ["p21", "n21"], "A22": ["p22", "n22"]}, "conclusions": ["R", "C"], "cuts": {}, "nodes": {"C": {"left": "Ca", "op": "par", "right": "C2"}, "C0": {"left": "C0a", "op": "par", "right": "n20"}, "C0a": {"left": "n00", "op": "par", "right": "n10"}, "C1": {"left": "C1a", "op": "par", "right": "n21"}, "C1a": {"left": "n01", "op": "par", "right": "n11"}, "C2": {"left": "C2a", "op": "par", "right": "n22"}, "C2a": {"left": "n02", "op": "par", "right": "n12"}, "Ca": {"left": "C0", "op": "par", "right": "C1"}, "R": {"left": "Ra", "op": "tensor", "right": "R2"}, "R0": {"left": "R0a", "op": "tensor", "right": "p02"}, "R0a": {"left": "p00", "op": "tensor", "right": "p01"}, "R1": {"left": "R1a", "op": "tensor", "right": "p12"}, "R1a": {"left": "p10", "op": "tensor", "right": "p11"}, "R2": {"left": "R2a", "op": "tensor", "right": "p22"}, "R2a": {"left": "p20", "op": "tensor", "right": "p21"}, "Ra": {"left": "R0", "op": "tensor", "right": "R1"}, "n00": {"name": "X00", "op": "atom", "pol": "-"}, "n01": {"name": "X01", "op": "atom", "pol": "-"}, "n02": {"name": "X02", "op": "atom", "pol": "-"}, "n10": {"name": "X10", "op": "atom", "pol": "-"}, "n11": {"name": "X11", "op": "atom", "pol": "-"}, "n12": {"name": "X12", "op": "atom", "pol": "-"}, "n20": {"name": "X20", "op": "atom", "pol": "-"}, "n21": {"name": "X21", "op": "atom", "pol": "-"}, "n22": {"name": "X22", "op": "atom", "pol": "-"}, "p00": {"name": "X00", "op": "atom", "pol": "+"}, "p01": {"name": "X01", "op": "atom", "pol": "+"}, "p02": {"name": "X02", "op": "atom", "pol": "+"}, "p10": {"name": "X10", "op": "atom", "pol": "+"}, "p11": {"name": "X11", "op": "atom", "pol": "+"}, "p12": {"name": "X12", "op": "atom", "pol": "+"}, "p20": {"name": "X20", "op": "atom", "pol": "+"}, "p21": {"name": "X21", "op": "atom", "pol": "+"}, "p22": {"name": "X22", "op": "atom", "pol": "+"}}}, "kind": "mll", "name": "mll_nonplanar"}, {"certificate": {"checks": [{"switchings": 1, "trees": 0}], "states": [{"axioms": {"A": ["a", "an"]}, "conclusions": ["T"], "cuts": {}, "nodes": {"T": {"left": "a", "op": "tensor", "right": "an"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}}}], "status": "invalid", "steps": [], "witness": {"edges": ["ax:A", "prem:T:R", "prem:T:L"], "kind": "cycle", "switching": {}, "vertices": ["a", "an", "T"]}}, "input": {"axioms": {"A": ["a", "an"]}, "conclusions": ["T"], "cuts": {}, "nodes": {"T": {"left": "a", "op": "tensor", "right": "an"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}}}, "kind": "mll", "name": "mll_connected_cycle"}, {"certificate": {"checks": [{"switchings": 1, "trees": 0}], "states": [{"axioms": {"A": ["a", "an"], "B": ["b", "bn"]}, "conclusions": ["a", "an", "b", "bn"], "cuts": {}, "nodes": {"a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}], "status": "invalid", "steps": [], "witness": {"edges": ["ax:A"], "kind": "separation", "switching": {}, "vertices": ["a", "an"]}}, "input": {"axioms": {"A": ["a", "an"], "B": ["b", "bn"]}, "conclusions": ["a", "an", "b", "bn"], "cuts": {}, "nodes": {"a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, "kind": "mll", "name": "mll_separated"}, {"certificate": {"checks": [{"switchings": 2, "trees": 1}], "states": [{"axioms": {"A": ["a", "an"], "B": ["b", "bn"]}, "conclusions": ["T", "bn"], "cuts": {}, "nodes": {"P": {"left": "b", "op": "par", "right": "an"}, "T": {"left": "P", "op": "tensor", "right": "a"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}], "status": "invalid", "steps": [], "witness": {"edges": ["ax:A", "prem:P:R", "prem:T:L", "prem:T:R"], "kind": "cycle", "switching": {"P": "R"}, "vertices": ["a", "an", "P", "T"]}}, "input": {"axioms": {"A": ["a", "an"], "B": ["b", "bn"]}, "conclusions": ["T", "bn"], "cuts": {}, "nodes": {"P": {"left": "b", "op": "par", "right": "an"}, "T": {"left": "P", "op": "tensor", "right": "a"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, "kind": "mll", "name": "mll_subtle"}, {"certificate": {"checks": [{"switchings": 1, "trees": 1}, {"switchings": 1, "trees": 1}], "states": [{"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"]}, "conclusions": ["an", "aa"], "cuts": {"K": ["a", "aan"]}, "nodes": {"a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}}}, {"axioms": {"AA": ["aa", "aan"]}, "conclusions": ["aan", "aa"], "cuts": {}, "nodes": {"aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}}}], "status": "valid", "steps": [{"axiom": "A", "cut": "K", "removed": ["a", "an"], "replacement": "aan", "rule": "axiom"}], "witness": null}, "input": {"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"]}, "conclusions": ["an", "aa"], "cuts": {"K": ["a", "aan"]}, "nodes": {"a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}}}, "kind": "mll", "name": "mll_axiom_cut"}, {"certificate": {"checks": [{"switchings": 2, "trees": 2}, {"switchings": 1, "trees": 1}, {"switchings": 1, "trees": 1}, {"switchings": 1, "trees": 1}], "states": [{"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"], "B": ["b", "bn"], "BB": ["bb", "bbn"]}, "conclusions": ["an", "bn", "U"], "cuts": {"K": ["T", "P"]}, "nodes": {"P": {"left": "aan", "op": "par", "right": "bbn"}, "T": {"left": "a", "op": "tensor", "right": "b"}, "U": {"left": "aa", "op": "tensor", "right": "bb"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, {"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"], "B": ["b", "bn"], "BB": ["bb", "bbn"]}, "conclusions": ["an", "bn", "U"], "cuts": {"r0": ["a", "aan"], "r1": ["b", "bbn"]}, "nodes": {"U": {"left": "aa", "op": "tensor", "right": "bb"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, {"axioms": {"AA": ["aa", "aan"], "B": ["b", "bn"], "BB": ["bb", "bbn"]}, "conclusions": ["aan", "bn", "U"], "cuts": {"r1": ["b", "bbn"]}, "nodes": {"U": {"left": "aa", "op": "tensor", "right": "bb"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, {"axioms": {"AA": ["aa", "aan"], "BB": ["bb", "bbn"]}, "conclusions": ["aan", "bbn", "U"], "cuts": {}, "nodes": {"U": {"left": "aa", "op": "tensor", "right": "bb"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}}}], "status": "valid", "steps": [{"cut": "K", "new_cuts": {"r0": ["a", "aan"], "r1": ["b", "bbn"]}, "par": "P", "rule": "principal", "tensor": "T"}, {"axiom": "A", "cut": "r0", "removed": ["a", "an"], "replacement": "aan", "rule": "axiom"}, {"axiom": "B", "cut": "r1", "removed": ["b", "bn"], "replacement": "bbn", "rule": "axiom"}], "witness": null}, "input": {"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"], "B": ["b", "bn"], "BB": ["bb", "bbn"]}, "conclusions": ["an", "bn", "U"], "cuts": {"K": ["T", "P"]}, "nodes": {"P": {"left": "aan", "op": "par", "right": "bbn"}, "T": {"left": "a", "op": "tensor", "right": "b"}, "U": {"left": "aa", "op": "tensor", "right": "bb"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, "kind": "mll", "name": "mll_principal"}, {"certificate": {"checks": [{"switchings": 1, "trees": 1}, {"switchings": 1, "trees": 1}, {"switchings": 1, "trees": 1}], "states": [{"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"], "B": ["b", "bn"], "BB": ["bb", "bbn"]}, "conclusions": ["an", "bn", "T"], "cuts": {"J": ["b", "bbn"], "K": ["a", "aan"]}, "nodes": {"T": {"left": "aa", "op": "tensor", "right": "bb"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, {"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"], "BB": ["bb", "bbn"]}, "conclusions": ["an", "bbn", "T"], "cuts": {"K": ["a", "aan"]}, "nodes": {"T": {"left": "aa", "op": "tensor", "right": "bb"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}}}, {"axioms": {"AA": ["aa", "aan"], "BB": ["bb", "bbn"]}, "conclusions": ["aan", "bbn", "T"], "cuts": {}, "nodes": {"T": {"left": "aa", "op": "tensor", "right": "bb"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}}}], "status": "valid", "steps": [{"axiom": "B", "cut": "J", "removed": ["b", "bn"], "replacement": "bbn", "rule": "axiom"}, {"axiom": "A", "cut": "K", "removed": ["a", "an"], "replacement": "aan", "rule": "axiom"}], "witness": null}, "input": {"axioms": {"A": ["a", "an"], "AA": ["aa", "aan"], "B": ["b", "bn"], "BB": ["bb", "bbn"]}, "conclusions": ["an", "bn", "T"], "cuts": {"J": ["b", "bbn"], "K": ["a", "aan"]}, "nodes": {"T": {"left": "aa", "op": "tensor", "right": "bb"}, "a": {"name": "A", "op": "atom", "pol": "+"}, "aa": {"name": "A", "op": "atom", "pol": "+"}, "aan": {"name": "A", "op": "atom", "pol": "-"}, "an": {"name": "A", "op": "atom", "pol": "-"}, "b": {"name": "B", "op": "atom", "pol": "+"}, "bb": {"name": "B", "op": "atom", "pol": "+"}, "bbn": {"name": "B", "op": "atom", "pol": "-"}, "bn": {"name": "B", "op": "atom", "pol": "-"}}}, "kind": "mll", "name": "mll_independent"}, {"certificate": {"states": [{"graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "apply": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["apply", "apply"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "tree": ["ctor", "p", [["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]], ["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]]]]}, {"graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "pair": {"name": "p", "op": "ctor", "ports": ["a", "a"]}}, "root": "pair"}, "tree": ["ctor", "p", [["ctor", "a", []], ["ctor", "a", []]]]}], "steps": [{"clones": {}, "move": {"at": "apply", "op": "beta"}, "sites": 2}]}, "input": {"actions": [{"at": "apply", "op": "beta"}], "graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "apply": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["apply", "apply"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "signature": {"a": {"args": [], "result": "o"}, "p": {"args": ["o", "o"], "result": "o"}}}, "kind": "sharing", "name": "sharing-shared"}, {"certificate": {"states": [{"graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "again": {"op": "app", "ports": ["id", "a"]}, "apply": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["apply", "again"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "tree": ["ctor", "p", [["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]], ["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]]]]}, {"graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "again": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["a", "again"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "tree": ["ctor", "p", [["ctor", "a", []], ["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]]]]}, {"graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "pair": {"name": "p", "op": "ctor", "ports": ["a", "a"]}}, "root": "pair"}, "tree": ["ctor", "p", [["ctor", "a", []], ["ctor", "a", []]]]}], "steps": [{"clones": {}, "move": {"at": "apply", "op": "beta"}, "sites": 1}, {"clones": {}, "move": {"at": "again", "op": "beta"}, "sites": 1}]}, "input": {"actions": [{"at": "apply", "op": "beta"}, {"at": "again", "op": "beta"}], "graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "again": {"op": "app", "ports": ["id", "a"]}, "apply": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["apply", "again"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "signature": {"a": {"args": [], "result": "o"}, "p": {"args": ["o", "o"], "result": "o"}}}, "kind": "sharing", "name": "sharing-copied"}, {"certificate": {"states": [{"graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "pair": {"name": "p", "op": "ctor", "ports": ["sub", "sub"]}, "sub": {"name": "p", "op": "ctor", "ports": ["a", "a"]}}, "root": "pair"}, "tree": ["ctor", "p", [["ctor", "p", [["ctor", "a", []], ["ctor", "a", []]]], ["ctor", "p", [["ctor", "a", []], ["ctor", "a", []]]]]]}, {"graph": {"nodes": {"N0": {"name": "a", "op": "ctor", "ports": []}, "N1": {"name": "p", "op": "ctor", "ports": ["N0", "N0"]}, "a": {"name": "a", "op": "ctor", "ports": []}, "pair": {"name": "p", "op": "ctor", "ports": ["sub", "N1"]}, "sub": {"name": "p", "op": "ctor", "ports": ["a", "a"]}}, "root": "pair"}, "tree": ["ctor", "p", [["ctor", "p", [["ctor", "a", []], ["ctor", "a", []]]], ["ctor", "p", [["ctor", "a", []], ["ctor", "a", []]]]]]}], "steps": [{"clones": {"a": "N0", "sub": "N1"}, "move": {"at": "pair", "op": "copy", "port": 1}, "sites": 1}]}, "input": {"actions": [{"at": "pair", "op": "copy", "port": 1}], "graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "pair": {"name": "p", "op": "ctor", "ports": ["sub", "sub"]}, "sub": {"name": "p", "op": "ctor", "ports": ["a", "a"]}}, "root": "pair"}, "signature": {"a": {"args": [], "result": "o"}, "p": {"args": ["o", "o"], "result": "o"}}}, "kind": "sharing", "name": "sharing-first-order"}, {"certificate": {"states": [{"graph": {"nodes": {"apply": {"op": "app", "ports": ["f", "z"]}, "f": {"op": "lam", "param": "o", "ports": ["inner"]}, "inner": {"op": "lam", "param": "o", "ports": ["varX"]}, "outer": {"op": "lam", "param": "o", "ports": ["apply"]}, "varX": {"binder": "f", "op": "var", "ports": []}, "z": {"binder": "outer", "op": "var", "ports": []}}, "root": "outer"}, "tree": ["lam", "o", ["app", ["lam", "o", ["lam", "o", ["var", 1]]], ["var", 0]]]}, {"graph": {"nodes": {"N0": {"op": "lam", "param": "o", "ports": ["z"]}, "outer": {"op": "lam", "param": "o", "ports": ["N0"]}, "z": {"binder": "outer", "op": "var", "ports": []}}, "root": "outer"}, "tree": ["lam", "o", ["lam", "o", ["var", 1]]]}], "steps": [{"clones": {"inner": "N0"}, "move": {"at": "apply", "op": "beta"}, "sites": 1}]}, "input": {"actions": [{"at": "apply", "op": "beta"}], "graph": {"nodes": {"apply": {"op": "app", "ports": ["f", "z"]}, "f": {"op": "lam", "param": "o", "ports": ["inner"]}, "inner": {"op": "lam", "param": "o", "ports": ["varX"]}, "outer": {"op": "lam", "param": "o", "ports": ["apply"]}, "varX": {"binder": "f", "op": "var", "ports": []}, "z": {"binder": "outer", "op": "var", "ports": []}}, "root": "outer"}, "signature": {}}, "kind": "sharing", "name": "sharing-capture"}, {"certificate": {"states": [{"graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "apply": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["apply", "apply"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "tree": ["ctor", "p", [["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]], ["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]]]]}, {"graph": {"nodes": {"N0": {"name": "a", "op": "ctor", "ports": []}, "N1": {"op": "app", "ports": ["N2", "N0"]}, "N2": {"op": "lam", "param": "o", "ports": ["N3"]}, "N3": {"binder": "N2", "op": "var", "ports": []}, "a": {"name": "a", "op": "ctor", "ports": []}, "apply": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["apply", "N1"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "tree": ["ctor", "p", [["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]], ["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]]]]}, {"graph": {"nodes": {"N0": {"name": "a", "op": "ctor", "ports": []}, "N1": {"op": "app", "ports": ["N2", "N0"]}, "N2": {"op": "lam", "param": "o", "ports": ["N3"]}, "N3": {"binder": "N2", "op": "var", "ports": []}, "a": {"name": "a", "op": "ctor", "ports": []}, "pair": {"name": "p", "op": "ctor", "ports": ["a", "N1"]}}, "root": "pair"}, "tree": ["ctor", "p", [["ctor", "a", []], ["app", ["lam", "o", ["var", 0]], ["ctor", "a", []]]]]}, {"graph": {"nodes": {"N0": {"name": "a", "op": "ctor", "ports": []}, "a": {"name": "a", "op": "ctor", "ports": []}, "pair": {"name": "p", "op": "ctor", "ports": ["a", "N0"]}}, "root": "pair"}, "tree": ["ctor", "p", [["ctor", "a", []], ["ctor", "a", []]]]}], "steps": [{"clones": {"a": "N0", "apply": "N1", "id": "N2", "x": "N3"}, "move": {"at": "pair", "op": "copy", "port": 1}, "sites": 1}, {"clones": {}, "move": {"at": "apply", "op": "beta"}, "sites": 1}, {"clones": {}, "move": {"at": "N1", "op": "beta"}, "sites": 1}]}, "input": {"actions": [{"at": "pair", "op": "copy", "port": 1}, {"at": "apply", "op": "beta"}, {"at": "N1", "op": "beta"}], "graph": {"nodes": {"a": {"name": "a", "op": "ctor", "ports": []}, "apply": {"op": "app", "ports": ["id", "a"]}, "id": {"op": "lam", "param": "o", "ports": ["x"]}, "pair": {"name": "p", "op": "ctor", "ports": ["apply", "apply"]}, "x": {"binder": "id", "op": "var", "ports": []}}, "root": "pair"}, "signature": {"a": {"args": [], "result": "o"}, "p": {"args": ["o", "o"], "result": "o"}}}, "kind": "sharing", "name": "sharing-copy-beta"}, {"certificate": {"peaks": [{"at": 0, "endpoint": "a", "inner": "A", "left": {"after": "a", "before": "aa", "position": 0, "rule": "A"}, "left_steps": [], "outcome": "join", "outer": "A", "right": {"after": "a", "before": "aa", "position": 0, "rule": "A"}, "right_steps": [], "source": "aa", "substitution": {}}, {"at": 1, "endpoint": "aa", "inner": "A", "left": {"after": "aa", "before": "aaa", "position": 0, "rule": "A"}, "left_steps": [], "outcome": "join", "outer": "A", "right": {"after": "aa", "before": "aaa", "position": 1, "rule": "A"}, "right_steps": [], "source": "aaa", "substitution": {}}, {"at": 1, "endpoint": "a", "inner": "B", "left": {"after": "ab", "before": "aab", "position": 0, "rule": "A"}, "left_steps": [{"after": "a", "before": "ab", "position": 0, "rule": "B"}], "outcome": "join", "outer": "A", "right": {"after": "aa", "before": "aab", "position": 1, "rule": "B"}, "right_steps": [{"after": "a", "before": "aa", "position": 0, "rule": "A"}], "source": "aab", "substitution": {}}, {"at": 0, "endpoint": "a", "inner": "B", "left": {"after": "a", "before": "ab", "position": 0, "rule": "B"}, "left_steps": [], "outcome": "join", "outer": "B", "right": {"after": "a", "before": "ab", "position": 0, "rule": "B"}, "right_steps": [], "source": "ab", "substitution": {}}], "status": "confluent", "witness": null}, "input": {"domain": "string", "rules": [{"id": "A", "lhs": "aa", "rhs": "a"}, {"id": "B", "lhs": "ab", "rhs": "a"}], "termination": {"type": "positive_weights", "weights": {"a": 1, "b": 1}}}, "kind": "rewrite", "name": "word-join"}, {"certificate": {"peaks": [{"at": 0, "endpoint": "b", "inner": "A", "left": {"after": "b", "before": "aa", "position": 0, "rule": "A"}, "left_steps": [], "outcome": "join", "outer": "A", "right": {"after": "b", "before": "aa", "position": 0, "rule": "A"}, "right_steps": [], "source": "aa", "substitution": {}}, {"at": 1, "inner": "A", "left": {"after": "ba", "before": "aaa", "position": 0, "rule": "A"}, "left_normal": "ba", "left_states": ["ba"], "left_steps": [], "outcome": "disjoint", "outer": "A", "right": {"after": "ab", "before": "aaa", "position": 1, "rule": "A"}, "right_normal": "a", "right_states": ["ab", "a"], "right_steps": [{"after": "a", "before": "ab", "position": 0, "rule": "B"}], "source": "aaa", "substitution": {}}, {"at": 1, "inner": "B", "left": {"after": "bb", "before": "aab", "position": 0, "rule": "A"}, "left_normal": "bb", "left_states": ["bb"], "left_steps": [], "outcome": "disjoint", "outer": "A", "right": {"after": "aa", "before": "aab", "position": 1, "rule": "B"}, "right_normal": "b", "right_states": ["aa", "b"], "right_steps": [{"after": "b", "before": "aa", "position": 0, "rule": "A"}], "source": "aab", "substitution": {}}, {"at": 0, "endpoint": "a", "inner": "B", "left": {"after": "a", "before": "ab", "position": 0, "rule": "B"}, "left_steps": [], "outcome": "join", "outer": "B", "right": {"after": "a", "before": "ab", "position": 0, "rule": "B"}, "right_steps": [], "source": "ab", "substitution": {}}], "status": "nonconfluent", "witness": 1}, "input": {"domain": "string", "rules": [{"id": "A", "lhs": "aa", "rhs": "b"}, {"id": "B", "lhs": "ab", "rhs": "a"}], "termination": {"type": "positive_weights", "weights": {"a": 1, "b": 1}}}, "kind": "rewrite", "name": "word-mutation"}, {"certificate": {"peaks": [{"at": 0, "endpoint": "a", "inner": "A", "left": {"after": "a", "before": "aa", "position": 0, "rule": "A"}, "left_steps": [], "outcome": "join", "outer": "A", "right": {"after": "a", "before": "aa", "position": 0, "rule": "A"}, "right_steps": [], "source": "aa", "substitution": {}}, {"at": 1, "endpoint": "aa", "inner": "A", "left": {"after": "aa", "before": "aaa", "position": 0, "rule": "A"}, "left_steps": [], "outcome": "join", "outer": "A", "right": {"after": "aa", "before": "aaa", "position": 1, "rule": "A"}, "right_steps": [], "source": "aaa", "substitution": {}}, {"at": 1, "endpoint": "a", "inner": "B", "left": {"after": "ab", "before": "aab", "position": 0, "rule": "A"}, "left_steps": [{"after": "a", "before": "ab", "position": 0, "rule": "B"}], "outcome": "join", "outer": "A", "right": {"after": "aa", "before": "aab", "position": 1, "rule": "B"}, "right_steps": [{"after": "a", "before": "aa", "position": 0, "rule": "A"}], "source": "aab", "substitution": {}}, {"at": 0, "endpoint": "a", "inner": "B", "left": {"after": "a", "before": "ab", "position": 0, "rule": "B"}, "left_steps": [], "outcome": "join", "outer": "B", "right": {"after": "a", "before": "ab", "position": 0, "rule": "B"}, "right_steps": [], "source": "ab", "substitution": {}}], "status": "confluent", "witness": null}, "input": {"domain": "path", "rules": [{"id": "A", "lhs": "aa", "rhs": "a"}, {"id": "B", "lhs": "ab", "rhs": "a"}], "termination": {"type": "positive_weights", "weights": {"a": 1, "b": 1}}}, "kind": "rewrite", "name": "path-join"}, {"certificate": {"peaks": [{"at": [], "endpoint": {"args": [{"var": "I/x"}], "fun": "g"}, "inner": "F", "left": {"after": {"args": [{"var": "I/x"}], "fun": "g"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "g"}], "fun": "f"}, "position": [], "rule": "F"}, "left_steps": [], "outcome": "join", "outer": "F", "right": {"after": {"args": [{"var": "I/x"}], "fun": "g"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "g"}], "fun": "f"}, "position": [], "rule": "F"}, "right_steps": [], "source": {"args": [{"args": [{"var": "I/x"}], "fun": "g"}], "fun": "f"}, "substitution": {"O/x": {"var": "I/x"}}}, {"at": [0], "endpoint": {"args": [{"var": "I/x"}], "fun": "h"}, "inner": "G", "left": {"after": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}, "before": {"args": [{"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}], "fun": "f"}, "position": [], "rule": "F"}, "left_steps": [{"after": {"args": [{"var": "I/x"}], "fun": "h"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}, "position": [], "rule": "G"}], "outcome": "join", "outer": "F", "right": {"after": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "f"}, "before": {"args": [{"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}], "fun": "f"}, "position": [0], "rule": "G"}, "right_steps": [{"after": {"args": [{"var": "I/x"}], "fun": "h"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "f"}, "position": [], "rule": "H"}], "source": {"args": [{"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}], "fun": "f"}, "substitution": {"O/x": {"args": [{"var": "I/x"}], "fun": "h"}}}, {"at": [], "endpoint": {"args": [{"var": "I/x"}], "fun": "h"}, "inner": "G", "left": {"after": {"args": [{"var": "I/x"}], "fun": "h"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}, "position": [], "rule": "G"}, "left_steps": [], "outcome": "join", "outer": "G", "right": {"after": {"args": [{"var": "I/x"}], "fun": "h"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}, "position": [], "rule": "G"}, "right_steps": [], "source": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "g"}, "substitution": {"O/x": {"var": "I/x"}}}, {"at": [], "endpoint": {"args": [{"var": "I/x"}], "fun": "h"}, "inner": "H", "left": {"after": {"args": [{"var": "I/x"}], "fun": "h"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "f"}, "position": [], "rule": "H"}, "left_steps": [], "outcome": "join", "outer": "H", "right": {"after": {"args": [{"var": "I/x"}], "fun": "h"}, "before": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "f"}, "position": [], "rule": "H"}, "right_steps": [], "source": {"args": [{"args": [{"var": "I/x"}], "fun": "h"}], "fun": "f"}, "substitution": {"O/x": {"var": "I/x"}}}], "status": "confluent", "witness": null}, "input": {"domain": "term", "rules": [{"id": "F", "lhs": {"args": [{"args": [{"var": "x"}], "fun": "g"}], "fun": "f"}, "rhs": {"args": [{"var": "x"}], "fun": "g"}}, {"id": "G", "lhs": {"args": [{"args": [{"var": "x"}], "fun": "h"}], "fun": "g"}, "rhs": {"args": [{"var": "x"}], "fun": "h"}}, {"id": "H", "lhs": {"args": [{"args": [{"var": "x"}], "fun": "h"}], "fun": "f"}, "rhs": {"args": [{"var": "x"}], "fun": "h"}}], "termination": {"type": "positive_weights", "weights": {"f": 1, "g": 1, "h": 1}}}, "kind": "rewrite", "name": "term-join"}, {"certificate": {"checks": [{"switchings": 1, "trees": 0}], "states": [{"axioms": {"AX": ["a", "an"]}, "conclusions": [], "cuts": {"K": ["an", "a"]}, "nodes": {"a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}}}], "status": "invalid", "steps": [], "witness": {"edges": ["ax:AX", "cut:K"], "kind": "cycle", "switching": {}, "vertices": ["a", "an"]}}, "input": {"axioms": {"AX": ["a", "an"]}, "conclusions": [], "cuts": {"K": ["an", "a"]}, "nodes": {"a": {"name": "A", "op": "atom", "pol": "+"}, "an": {"name": "A", "op": "atom", "pol": "-"}}}, "kind": "mll", "name": "mll_reversed_cycle"}, {"certificate": {"checks": [{"switchings": 16, "trees": 16}, {"switchings": 8, "trees": 8}, {"switchings": 8, "trees": 8}, {"switchings": 4, "trees": 4}, {"switchings": 4, "trees": 4}, {"switchings": 4, "trees": 4}], "states": [{"axioms": {"LA": ["LpA", "LmA"], "LB": ["LpB", "LmB"], "LC": ["LpC", "LmC"], "RA": ["RpA", "RmA"], "RB": ["RpB", "RmB"], "RC": ["RpC", "RmC"]}, "conclusions": ["Lminus", "Rplus"], "cuts": {"Main": ["Lplus", "Rminus"]}, "nodes": {"LinnerMinus": {"left": "LmB", "op": "tensor", "right": "LmC"}, "LinnerPlus": {"left": "LpB", "op": "par", "right": "LpC"}, "LmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "LmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "LmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Lminus": {"left": "LmA", "op": "par", "right": "LinnerMinus"}, "LpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "LpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "LpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Lplus": {"left": "LpA", "op": "tensor", "right": "LinnerPlus"}, "RinnerMinus": {"left": "RmB", "op": "tensor", "right": "RmC"}, "RinnerPlus": {"left": "RpB", "op": "par", "right": "RpC"}, "RmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "RmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "RmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Rminus": {"left": "RmA", "op": "par", "right": "RinnerMinus"}, "RpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "RpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "RpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Rplus": {"left": "RpA", "op": "tensor", "right": "RinnerPlus"}}}, {"axioms": {"LA": ["LpA", "LmA"], "LB": ["LpB", "LmB"], "LC": ["LpC", "LmC"], "RA": ["RpA", "RmA"], "RB": ["RpB", "RmB"], "RC": ["RpC", "RmC"]}, "conclusions": ["Lminus", "Rplus"], "cuts": {"r0": ["LpA", "RmA"], "r1": ["LinnerPlus", "RinnerMinus"]}, "nodes": {"LinnerMinus": {"left": "LmB", "op": "tensor", "right": "LmC"}, "LinnerPlus": {"left": "LpB", "op": "par", "right": "LpC"}, "LmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "LmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "LmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Lminus": {"left": "LmA", "op": "par", "right": "LinnerMinus"}, "LpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "LpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "LpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "RinnerMinus": {"left": "RmB", "op": "tensor", "right": "RmC"}, "RinnerPlus": {"left": "RpB", "op": "par", "right": "RpC"}, "RmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "RmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "RmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "RpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "RpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "RpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Rplus": {"left": "RpA", "op": "tensor", "right": "RinnerPlus"}}}, {"axioms": {"LB": ["LpB", "LmB"], "LC": ["LpC", "LmC"], "RA": ["RpA", "RmA"], "RB": ["RpB", "RmB"], "RC": ["RpC", "RmC"]}, "conclusions": ["Lminus", "Rplus"], "cuts": {"r1": ["LinnerPlus", "RinnerMinus"]}, "nodes": {"LinnerMinus": {"left": "LmB", "op": "tensor", "right": "LmC"}, "LinnerPlus": {"left": "LpB", "op": "par", "right": "LpC"}, "LmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "LmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Lminus": {"left": "RmA", "op": "par", "right": "LinnerMinus"}, "LpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "LpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "RinnerMinus": {"left": "RmB", "op": "tensor", "right": "RmC"}, "RinnerPlus": {"left": "RpB", "op": "par", "right": "RpC"}, "RmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "RmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "RmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "RpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "RpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "RpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Rplus": {"left": "RpA", "op": "tensor", "right": "RinnerPlus"}}}, {"axioms": {"LB": ["LpB", "LmB"], "LC": ["LpC", "LmC"], "RA": ["RpA", "RmA"], "RB": ["RpB", "RmB"], "RC": ["RpC", "RmC"]}, "conclusions": ["Lminus", "Rplus"], "cuts": {"r0": ["RmB", "LpB"], "r2": ["RmC", "LpC"]}, "nodes": {"LinnerMinus": {"left": "LmB", "op": "tensor", "right": "LmC"}, "LmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "LmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Lminus": {"left": "RmA", "op": "par", "right": "LinnerMinus"}, "LpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "LpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "RinnerPlus": {"left": "RpB", "op": "par", "right": "RpC"}, "RmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "RmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "RmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "RpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "RpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "RpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Rplus": {"left": "RpA", "op": "tensor", "right": "RinnerPlus"}}}, {"axioms": {"LB": ["LpB", "LmB"], "LC": ["LpC", "LmC"], "RA": ["RpA", "RmA"], "RC": ["RpC", "RmC"]}, "conclusions": ["Lminus", "Rplus"], "cuts": {"r2": ["RmC", "LpC"]}, "nodes": {"LinnerMinus": {"left": "LmB", "op": "tensor", "right": "LmC"}, "LmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "LmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Lminus": {"left": "RmA", "op": "par", "right": "LinnerMinus"}, "LpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "LpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "RinnerPlus": {"left": "LpB", "op": "par", "right": "RpC"}, "RmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "RmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "RpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "RpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Rplus": {"left": "RpA", "op": "tensor", "right": "RinnerPlus"}}}, {"axioms": {"LB": ["LpB", "LmB"], "LC": ["LpC", "LmC"], "RA": ["RpA", "RmA"]}, "conclusions": ["Lminus", "Rplus"], "cuts": {}, "nodes": {"LinnerMinus": {"left": "LmB", "op": "tensor", "right": "LmC"}, "LmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "LmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Lminus": {"left": "RmA", "op": "par", "right": "LinnerMinus"}, "LpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "LpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "RinnerPlus": {"left": "LpB", "op": "par", "right": "LpC"}, "RmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "RpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "Rplus": {"left": "RpA", "op": "tensor", "right": "RinnerPlus"}}}], "status": "valid", "steps": [{"cut": "Main", "new_cuts": {"r0": ["LpA", "RmA"], "r1": ["LinnerPlus", "RinnerMinus"]}, "par": "Rminus", "rule": "principal", "tensor": "Lplus"}, {"axiom": "LA", "cut": "r0", "removed": ["LpA", "LmA"], "replacement": "RmA", "rule": "axiom"}, {"cut": "r1", "new_cuts": {"r0": ["RmB", "LpB"], "r2": ["RmC", "LpC"]}, "par": "LinnerPlus", "rule": "principal", "tensor": "RinnerMinus"}, {"axiom": "RB", "cut": "r0", "removed": ["RmB", "RpB"], "replacement": "LpB", "rule": "axiom"}, {"axiom": "RC", "cut": "r2", "removed": ["RmC", "RpC"], "replacement": "LpC", "rule": "axiom"}], "witness": null}, "input": {"axioms": {"LA": ["LpA", "LmA"], "LB": ["LpB", "LmB"], "LC": ["LpC", "LmC"], "RA": ["RpA", "RmA"], "RB": ["RpB", "RmB"], "RC": ["RpC", "RmC"]}, "conclusions": ["Lminus", "Rplus"], "cuts": {"Main": ["Lplus", "Rminus"]}, "nodes": {"LinnerMinus": {"left": "LmB", "op": "tensor", "right": "LmC"}, "LinnerPlus": {"left": "LpB", "op": "par", "right": "LpC"}, "LmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "LmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "LmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Lminus": {"left": "LmA", "op": "par", "right": "LinnerMinus"}, "LpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "LpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "LpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Lplus": {"left": "LpA", "op": "tensor", "right": "LinnerPlus"}, "RinnerMinus": {"left": "RmB", "op": "tensor", "right": "RmC"}, "RinnerPlus": {"left": "RpB", "op": "par", "right": "RpC"}, "RmA": {"name": "Quartz", "op": "atom", "pol": "-"}, "RmB": {"name": "Rutile", "op": "atom", "pol": "-"}, "RmC": {"name": "Spinel", "op": "atom", "pol": "-"}, "Rminus": {"left": "RmA", "op": "par", "right": "RinnerMinus"}, "RpA": {"name": "Quartz", "op": "atom", "pol": "+"}, "RpB": {"name": "Rutile", "op": "atom", "pol": "+"}, "RpC": {"name": "Spinel", "op": "atom", "pol": "+"}, "Rplus": {"left": "RpA", "op": "tensor", "right": "RinnerPlus"}}}, "kind": "mll", "name": "holdout-mineral-identity-composition"}, {"certificate": {"checks": [{"switchings": 4, "trees": 2}], "states": [{"axioms": {"C0": ["p0", "n1"], "C1": ["p1", "n0"], "C2": ["p2", "n2"]}, "conclusions": ["Fork", "Cochoice"], "cuts": {}, "nodes": {"Choice": {"left": "p1", "op": "par", "right": "p2"}, "Cochoice": {"left": "n0", "op": "par", "right": "Gather"}, "Fork": {"left": "p0", "op": "tensor", "right": "Choice"}, "Gather": {"left": "n1", "op": "tensor", "right": "n2"}, "n0": {"name": "Jade", "op": "atom", "pol": "-"}, "n1": {"name": "Jade", "op": "atom", "pol": "-"}, "n2": {"name": "Jade", "op": "atom", "pol": "-"}, "p0": {"name": "Jade", "op": "atom", "pol": "+"}, "p1": {"name": "Jade", "op": "atom", "pol": "+"}, "p2": {"name": "Jade", "op": "atom", "pol": "+"}}}], "status": "invalid", "steps": [], "witness": {"edges": ["ax:C0", "prem:Gather:L", "prem:Gather:R", "ax:C2", "prem:Choice:R", "prem:Fork:R", "prem:Fork:L"], "kind": "cycle", "switching": {"Choice": "R", "Cochoice": "L"}, "vertices": ["p0", "n1", "Gather", "n2", "p2", "Choice", "Fork"]}}, "input": {"axioms": {"C0": ["p0", "n1"], "C1": ["p1", "n0"], "C2": ["p2", "n2"]}, "conclusions": ["Fork", "Cochoice"], "cuts": {}, "nodes": {"Choice": {"left": "p1", "op": "par", "right": "p2"}, "Cochoice": {"left": "n0", "op": "par", "right": "Gather"}, "Fork": {"left": "p0", "op": "tensor", "right": "Choice"}, "Gather": {"left": "n1", "op": "tensor", "right": "n2"}, "n0": {"name": "Jade", "op": "atom", "pol": "-"}, "n1": {"name": "Jade", "op": "atom", "pol": "-"}, "n2": {"name": "Jade", "op": "atom", "pol": "-"}, "p0": {"name": "Jade", "op": "atom", "pol": "+"}, "p1": {"name": "Jade", "op": "atom", "pol": "+"}, "p2": {"name": "Jade", "op": "atom", "pol": "+"}}}, "kind": "mll", "name": "holdout-jade-permuted-linking"}, {"certificate": {"states": [{"graph": {"nodes": {"Apply": {"op": "app", "ports": ["BindY", "Arg"]}, "Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "BindY": {"op": "lam", "param": "o", "ports": ["BindZ"]}, "BindZ": {"op": "lam", "param": "o", "ports": ["Triple"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["Apply", "Apply"]}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "Triple": {"name": "Tri", "op": "ctor", "ports": ["X", "Y", "Z"]}, "X": {"binder": "Outer", "op": "var", "ports": []}, "Y": {"binder": "BindY", "op": "var", "ports": []}, "Z": {"binder": "BindZ", "op": "var", "ports": []}}, "root": "Outer"}, "tree": ["lam", "o", ["ctor", "Frame", [["app", ["lam", "o", ["lam", "o", ["ctor", "Tri", [["var", 2], ["var", 1], ["var", 0]]]]], ["ctor", "Lift", [["var", 0]]]], ["app", ["lam", "o", ["lam", "o", ["ctor", "Tri", [["var", 2], ["var", 1], ["var", 0]]]]], ["ctor", "Lift", [["var", 0]]]]]]]}, {"graph": {"nodes": {"Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["N0", "N0"]}, "N0": {"op": "lam", "param": "o", "ports": ["N1"]}, "N1": {"name": "Tri", "op": "ctor", "ports": ["N2", "Arg", "N3"]}, "N2": {"binder": "Outer", "op": "var", "ports": []}, "N3": {"binder": "N0", "op": "var", "ports": []}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "X": {"binder": "Outer", "op": "var", "ports": []}}, "root": "Outer"}, "tree": ["lam", "o", ["ctor", "Frame", [["lam", "o", ["ctor", "Tri", [["var", 1], ["ctor", "Lift", [["var", 1]]], ["var", 0]]]], ["lam", "o", ["ctor", "Tri", [["var", 1], ["ctor", "Lift", [["var", 1]]], ["var", 0]]]]]]]}, {"graph": {"nodes": {"Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["N5", "N0"]}, "N0": {"op": "lam", "param": "o", "ports": ["N1"]}, "N1": {"name": "Tri", "op": "ctor", "ports": ["N2", "Arg", "N3"]}, "N2": {"binder": "Outer", "op": "var", "ports": []}, "N3": {"binder": "N0", "op": "var", "ports": []}, "N4": {"name": "Lift", "op": "ctor", "ports": ["N9"]}, "N5": {"op": "lam", "param": "o", "ports": ["N6"]}, "N6": {"name": "Tri", "op": "ctor", "ports": ["N7", "N4", "N8"]}, "N7": {"binder": "Outer", "op": "var", "ports": []}, "N8": {"binder": "N5", "op": "var", "ports": []}, "N9": {"binder": "Outer", "op": "var", "ports": []}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "X": {"binder": "Outer", "op": "var", "ports": []}}, "root": "Outer"}, "tree": ["lam", "o", ["ctor", "Frame", [["lam", "o", ["ctor", "Tri", [["var", 1], ["ctor", "Lift", [["var", 1]]], ["var", 0]]]], ["lam", "o", ["ctor", "Tri", [["var", 1], ["ctor", "Lift", [["var", 1]]], ["var", 0]]]]]]]}], "steps": [{"clones": {"BindZ": "N0", "Triple": "N1", "X": "N2", "Z": "N3"}, "move": {"at": "Apply", "op": "beta"}, "sites": 2}, {"clones": {"Arg": "N4", "N0": "N5", "N1": "N6", "N2": "N7", "N3": "N8", "X": "N9"}, "move": {"at": "Frame", "op": "copy", "port": 0}, "sites": 1}]}, "input": {"actions": [{"at": "Apply", "op": "beta"}, {"at": "Frame", "op": "copy", "port": 0}], "graph": {"nodes": {"Apply": {"op": "app", "ports": ["BindY", "Arg"]}, "Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "BindY": {"op": "lam", "param": "o", "ports": ["BindZ"]}, "BindZ": {"op": "lam", "param": "o", "ports": ["Triple"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["Apply", "Apply"]}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "Triple": {"name": "Tri", "op": "ctor", "ports": ["X", "Y", "Z"]}, "X": {"binder": "Outer", "op": "var", "ports": []}, "Y": {"binder": "BindY", "op": "var", "ports": []}, "Z": {"binder": "BindZ", "op": "var", "ports": []}}, "root": "Outer"}, "signature": {"Frame": {"args": [["o", "o"], ["o", "o"]], "result": "o"}, "Lift": {"args": ["o"], "result": "o"}, "Tri": {"args": ["o", "o", "o"], "result": "o"}}}, "kind": "sharing", "name": "holdout-ambient-shared-beta-then-copy"}, {"certificate": {"states": [{"graph": {"nodes": {"ApplyLeft": {"op": "app", "ports": ["BindY", "Arg"]}, "ApplyRight": {"op": "app", "ports": ["BindY", "Arg"]}, "Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "BindY": {"op": "lam", "param": "o", "ports": ["BindZ"]}, "BindZ": {"op": "lam", "param": "o", "ports": ["Triple"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["ApplyLeft", "ApplyRight"]}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "Triple": {"name": "Tri", "op": "ctor", "ports": ["X", "Y", "Z"]}, "X": {"binder": "Outer", "op": "var", "ports": []}, "Y": {"binder": "BindY", "op": "var", "ports": []}, "Z": {"binder": "BindZ", "op": "var", "ports": []}}, "root": "Outer"}, "tree": ["lam", "o", ["ctor", "Frame", [["app", ["lam", "o", ["lam", "o", ["ctor", "Tri", [["var", 2], ["var", 1], ["var", 0]]]]], ["ctor", "Lift", [["var", 0]]]], ["app", ["lam", "o", ["lam", "o", ["ctor", "Tri", [["var", 2], ["var", 1], ["var", 0]]]]], ["ctor", "Lift", [["var", 0]]]]]]]}, {"graph": {"nodes": {"ApplyRight": {"op": "app", "ports": ["BindY", "Arg"]}, "Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "BindY": {"op": "lam", "param": "o", "ports": ["BindZ"]}, "BindZ": {"op": "lam", "param": "o", "ports": ["Triple"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["N0", "ApplyRight"]}, "N0": {"op": "lam", "param": "o", "ports": ["N1"]}, "N1": {"name": "Tri", "op": "ctor", "ports": ["N2", "Arg", "N3"]}, "N2": {"binder": "Outer", "op": "var", "ports": []}, "N3": {"binder": "N0", "op": "var", "ports": []}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "Triple": {"name": "Tri", "op": "ctor", "ports": ["X", "Y", "Z"]}, "X": {"binder": "Outer", "op": "var", "ports": []}, "Y": {"binder": "BindY", "op": "var", "ports": []}, "Z": {"binder": "BindZ", "op": "var", "ports": []}}, "root": "Outer"}, "tree": ["lam", "o", ["ctor", "Frame", [["lam", "o", ["ctor", "Tri", [["var", 1], ["ctor", "Lift", [["var", 1]]], ["var", 0]]]], ["app", ["lam", "o", ["lam", "o", ["ctor", "Tri", [["var", 2], ["var", 1], ["var", 0]]]]], ["ctor", "Lift", [["var", 0]]]]]]]}, {"graph": {"nodes": {"Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["N0", "N4"]}, "N0": {"op": "lam", "param": "o", "ports": ["N1"]}, "N1": {"name": "Tri", "op": "ctor", "ports": ["N2", "Arg", "N3"]}, "N2": {"binder": "Outer", "op": "var", "ports": []}, "N3": {"binder": "N0", "op": "var", "ports": []}, "N4": {"op": "lam", "param": "o", "ports": ["N5"]}, "N5": {"name": "Tri", "op": "ctor", "ports": ["N6", "Arg", "N7"]}, "N6": {"binder": "Outer", "op": "var", "ports": []}, "N7": {"binder": "N4", "op": "var", "ports": []}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "X": {"binder": "Outer", "op": "var", "ports": []}}, "root": "Outer"}, "tree": ["lam", "o", ["ctor", "Frame", [["lam", "o", ["ctor", "Tri", [["var", 1], ["ctor", "Lift", [["var", 1]]], ["var", 0]]]], ["lam", "o", ["ctor", "Tri", [["var", 1], ["ctor", "Lift", [["var", 1]]], ["var", 0]]]]]]]}], "steps": [{"clones": {"BindZ": "N0", "Triple": "N1", "X": "N2", "Z": "N3"}, "move": {"at": "ApplyLeft", "op": "beta"}, "sites": 1}, {"clones": {"BindZ": "N4", "Triple": "N5", "X": "N6", "Z": "N7"}, "move": {"at": "ApplyRight", "op": "beta"}, "sites": 1}]}, "input": {"actions": [{"at": "ApplyLeft", "op": "beta"}, {"at": "ApplyRight", "op": "beta"}], "graph": {"nodes": {"ApplyLeft": {"op": "app", "ports": ["BindY", "Arg"]}, "ApplyRight": {"op": "app", "ports": ["BindY", "Arg"]}, "Arg": {"name": "Lift", "op": "ctor", "ports": ["X"]}, "BindY": {"op": "lam", "param": "o", "ports": ["BindZ"]}, "BindZ": {"op": "lam", "param": "o", "ports": ["Triple"]}, "Frame": {"name": "Frame", "op": "ctor", "ports": ["ApplyLeft", "ApplyRight"]}, "Outer": {"op": "lam", "param": "o", "ports": ["Frame"]}, "Triple": {"name": "Tri", "op": "ctor", "ports": ["X", "Y", "Z"]}, "X": {"binder": "Outer", "op": "var", "ports": []}, "Y": {"binder": "BindY", "op": "var", "ports": []}, "Z": {"binder": "BindZ", "op": "var", "ports": []}}, "root": "Outer"}, "signature": {"Frame": {"args": [["o", "o"], ["o", "o"]], "result": "o"}, "Lift": {"args": ["o"], "result": "o"}, "Tri": {"args": ["o", "o", "o"], "result": "o"}}}, "kind": "sharing", "name": "holdout-ambient-distinct-beta-pair"}, {"certificate": {"peaks": [{"at": 0, "endpoint": "\ud83d\udf02", "inner": "fire-idempotent", "left": {"after": "\ud83d\udf02", "before": "\ud83d\udf02\ud83d\udf02", "position": 0, "rule": "fire-idempotent"}, "left_steps": [], "outcome": "join", "outer": "fire-idempotent", "right": {"after": "\ud83d\udf02", "before": "\ud83d\udf02\ud83d\udf02", "position": 0, "rule": "fire-idempotent"}, "right_steps": [], "source": "\ud83d\udf02\ud83d\udf02", "substitution": {}}, {"at": 1, "endpoint": "\ud83d\udf02\ud83d\udf02", "inner": "fire-idempotent", "left": {"after": "\ud83d\udf02\ud83d\udf02", "before": "\ud83d\udf02\ud83d\udf02\ud83d\udf02", "position": 0, "rule": "fire-idempotent"}, "left_steps": [], "outcome": "join", "outer": "fire-idempotent", "right": {"after": "\ud83d\udf02\ud83d\udf02", "before": "\ud83d\udf02\ud83d\udf02\ud83d\udf02", "position": 1, "rule": "fire-idempotent"}, "right_steps": [], "source": "\ud83d\udf02\ud83d\udf02\ud83d\udf02", "substitution": {}}, {"at": 1, "endpoint": "\ud83d\udf02", "inner": "fire-left-absorbs", "left": {"after": "\ud83d\udf02\u25c7", "before": "\ud83d\udf02\ud83d\udf02\u25c7", "position": 0, "rule": "fire-idempotent"}, "left_steps": [{"after": "\ud83d\udf02", "before": "\ud83d\udf02\u25c7", "position": 0, "rule": "fire-left-absorbs"}], "outcome": "join", "outer": "fire-idempotent", "right": {"after": "\ud83d\udf02\ud83d\udf02", "before": "\ud83d\udf02\ud83d\udf02\u25c7", "position": 1, "rule": "fire-left-absorbs"}, "right_steps": [{"after": "\ud83d\udf02", "before": "\ud83d\udf02\ud83d\udf02", "position": 0, "rule": "fire-idempotent"}], "source": "\ud83d\udf02\ud83d\udf02\u25c7", "substitution": {}}, {"at": 0, "endpoint": "\ud83d\udf02", "inner": "fire-left-absorbs", "left": {"after": "\ud83d\udf02", "before": "\ud83d\udf02\u25c7", "position": 0, "rule": "fire-left-absorbs"}, "left_steps": [], "outcome": "join", "outer": "fire-left-absorbs", "right": {"after": "\ud83d\udf02", "before": "\ud83d\udf02\u25c7", "position": 0, "rule": "fire-left-absorbs"}, "right_steps": [], "source": "\ud83d\udf02\u25c7", "substitution": {}}, {"at": 1, "endpoint": "\ud83d\udf02\ud83d\udf02", "inner": "fire-right-absorbs", "left": {"after": "\ud83d\udf02\ud83d\udf02", "before": "\ud83d\udf02\u25c7\ud83d\udf02", "position": 0, "rule": "fire-left-absorbs"}, "left_steps": [], "outcome": "join", "outer": "fire-left-absorbs", "right": {"after": "\ud83d\udf02\ud83d\udf02", "before": "\ud83d\udf02\u25c7\ud83d\udf02", "position": 1, "rule": "fire-right-absorbs"}, "right_steps": [], "source": "\ud83d\udf02\u25c7\ud83d\udf02", "substitution": {}}, {"at": 1, "endpoint": "\ud83d\udf02\u25c7", "inner": "diamond-idempotent", "left": {"after": "\ud83d\udf02\u25c7", "before": "\ud83d\udf02\u25c7\u25c7", "position": 0, "rule": "fire-left-absorbs"}, "left_steps": [], "outcome": "join", "outer": "fire-left-absorbs", "right": {"after": "\ud83d\udf02\u25c7", "before": "\ud83d\udf02\u25c7\u25c7", "position": 1, "rule": "diamond-idempotent"}, "right_steps": [], "source": "\ud83d\udf02\u25c7\u25c7", "substitution": {}}, {"at": 1, "endpoint": "\ud83d\udf02", "inner": "fire-idempotent", "left": {"after": "\ud83d\udf02\ud83d\udf02", "before": "\u25c7\ud83d\udf02\ud83d\udf02", "position": 0, "rule": "fire-right-absorbs"}, "left_steps": [{"after": "\ud83d\udf02", "before": "\ud83d\udf02\ud83d\udf02", "position": 0, "rule": "fire-idempotent"}], "outcome": "join", "outer": "fire-right-absorbs", "right": {"after": "\u25c7\ud83d\udf02", "before": "\u25c7\ud83d\udf02\ud83d\udf02", "position": 1, "rule": "fire-idempotent"}, "right_steps": [{"after": "\ud83d\udf02", "before": "\u25c7\ud83d\udf02", "position": 0, "rule": "fire-right-absorbs"}], "source": "\u25c7\ud83d\udf02\ud83d\udf02", "substitution": {}}, {"at": 1, "endpoint": "\ud83d\udf02", "inner": "fire-left-absorbs", "left": {"after": "\ud83d\udf02\u25c7", "before": "\u25c7\ud83d\udf02\u25c7", "position": 0, "rule": "fire-right-absorbs"}, "left_steps": [{"after": "\ud83d\udf02", "before": "\ud83d\udf02\u25c7", "position": 0, "rule": "fire-left-absorbs"}], "outcome": "join", "outer": "fire-right-absorbs", "right": {"after": "\u25c7\ud83d\udf02", "before": "\u25c7\ud83d\udf02\u25c7", "position": 1, "rule": "fire-left-absorbs"}, "right_steps": [{"after": "\ud83d\udf02", "before": "\u25c7\ud83d\udf02", "position": 0, "rule": "fire-right-absorbs"}], "source": "\u25c7\ud83d\udf02\u25c7", "substitution": {}}, {"at": 0, "endpoint": "\ud83d\udf02", "inner": "fire-right-absorbs", "left": {"after": "\ud83d\udf02", "before": "\u25c7\ud83d\udf02", "position": 0, "rule": "fire-right-absorbs"}, "left_steps": [], "outcome": "join", "outer": "fire-right-absorbs", "right": {"after": "\ud83d\udf02", "before": "\u25c7\ud83d\udf02", "position": 0, "rule": "fire-right-absorbs"}, "right_steps": [], "source": "\u25c7\ud83d\udf02", "substitution": {}}, {"at": 1, "endpoint": "\u25c7\ud83d\udf02", "inner": "fire-right-absorbs", "left": {"after": "\u25c7\ud83d\udf02", "before": "\u25c7\u25c7\ud83d\udf02", "position": 0, "rule": "diamond-idempotent"}, "left_steps": [], "outcome": "join", "outer": "diamond-idempotent", "right": {"after": "\u25c7\ud83d\udf02", "before": "\u25c7\u25c7\ud83d\udf02", "position": 1, "rule": "fire-right-absorbs"}, "right_steps": [], "source": "\u25c7\u25c7\ud83d\udf02", "substitution": {}}, {"at": 0, "endpoint": "\u25c7", "inner": "diamond-idempotent", "left": {"after": "\u25c7", "before": "\u25c7\u25c7", "position": 0, "rule": "diamond-idempotent"}, "left_steps": [], "outcome": "join", "outer": "diamond-idempotent", "right": {"after": "\u25c7", "before": "\u25c7\u25c7", "position": 0, "rule": "diamond-idempotent"}, "right_steps": [], "source": "\u25c7\u25c7", "substitution": {}}, {"at": 1, "endpoint": "\u25c7\u25c7", "inner": "diamond-idempotent", "left": {"after": "\u25c7\u25c7", "before": "\u25c7\u25c7\u25c7", "position": 0, "rule": "diamond-idempotent"}, "left_steps": [], "outcome": "join", "outer": "diamond-idempotent", "right": {"after": "\u25c7\u25c7", "before": "\u25c7\u25c7\u25c7", "position": 1, "rule": "diamond-idempotent"}, "right_steps": [], "source": "\u25c7\u25c7\u25c7", "substitution": {}}], "status": "confluent", "witness": null}, "input": {"domain": "path", "rules": [{"id": "fire-idempotent", "lhs": "\ud83d\udf02\ud83d\udf02", "rhs": "\ud83d\udf02"}, {"id": "fire-left-absorbs", "lhs": "\ud83d\udf02\u25c7", "rhs": "\ud83d\udf02"}, {"id": "fire-right-absorbs", "lhs": "\u25c7\ud83d\udf02", "rhs": "\ud83d\udf02"}, {"id": "diamond-idempotent", "lhs": "\u25c7\u25c7", "rhs": "\u25c7"}], "termination": {"type": "positive_weights", "weights": {"\u25c7": 1, "\ud83d\udf02": 1}}}, "kind": "rewrite", "name": "holdout-unicode-path-absorbing-product"}, {"certificate": {"peaks": [{"at": [], "endpoint": {"args": [{"var": "I/seed"}], "fun": "Stamp"}, "inner": "coalesce", "left": {"after": {"args": [{"var": "I/seed"}], "fun": "Stamp"}, "before": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}, {"var": "I/seed"}], "fun": "Fuse"}, "position": [], "rule": "coalesce"}, "left_steps": [], "outcome": "join", "outer": "coalesce", "right": {"after": {"args": [{"var": "I/seed"}], "fun": "Stamp"}, "before": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}, {"var": "I/seed"}], "fun": "Fuse"}, "position": [], "rule": "coalesce"}, "right_steps": [], "source": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}, {"var": "I/seed"}], "fun": "Fuse"}, "substitution": {"O/seed": {"var": "I/seed"}}}, {"at": [0], "inner": "collapse-double", "left": {"after": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Stamp"}, "before": {"args": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, {"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fuse"}, "position": [], "rule": "coalesce"}, "left_normal": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Stamp"}, "left_states": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Stamp"}], "left_steps": [], "outcome": "disjoint", "outer": "coalesce", "right": {"after": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}, {"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fuse"}, "before": {"args": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, {"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fuse"}, "position": [0], "rule": "collapse-double"}, "right_normal": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}, {"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fuse"}, "right_states": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}, {"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fuse"}], "right_steps": [], "source": {"args": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, {"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fuse"}, "substitution": {"O/seed": {"args": [{"var": "I/seed"}], "fun": "Fold"}}}, {"at": [], "endpoint": {"args": [{"var": "I/seed"}], "fun": "Fold"}, "inner": "collapse-double", "left": {"after": {"args": [{"var": "I/seed"}], "fun": "Fold"}, "before": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, "position": [], "rule": "collapse-double"}, "left_steps": [], "outcome": "join", "outer": "collapse-double", "right": {"after": {"args": [{"var": "I/seed"}], "fun": "Fold"}, "before": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, "position": [], "rule": "collapse-double"}, "right_steps": [], "source": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, "substitution": {"O/seed": {"var": "I/seed"}}}, {"at": [0], "endpoint": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, "inner": "collapse-double", "left": {"after": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, "before": {"args": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}], "fun": "Fold"}, "position": [], "rule": "collapse-double"}, "left_steps": [], "outcome": "join", "outer": "collapse-double", "right": {"after": {"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}, "before": {"args": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}], "fun": "Fold"}, "position": [0], "rule": "collapse-double"}, "right_steps": [], "source": {"args": [{"args": [{"args": [{"var": "I/seed"}], "fun": "Fold"}], "fun": "Fold"}], "fun": "Fold"}, "substitution": {"O/seed": {"args": [{"var": "I/seed"}], "fun": "Fold"}}}], "status": "nonconfluent", "witness": 1}, "input": {"domain": "term", "rules": [{"id": "coalesce", "lhs": {"args": [{"args": [{"var": "seed"}], "fun": "Fold"}, {"var": "seed"}], "fun": "Fuse"}, "rhs": {"args": [{"var": "seed"}], "fun": "Stamp"}}, {"id": "collapse-double", "lhs": {"args": [{"args": [{"var": "seed"}], "fun": "Fold"}], "fun": "Fold"}, "rhs": {"args": [{"var": "seed"}], "fun": "Fold"}}], "termination": {"type": "positive_weights", "weights": {"Fold": 1, "Fuse": 2, "Stamp": 1}}}, "kind": "rewrite", "name": "holdout-term-idempotence-disagreement"}], "schema": "q65-v1"}
+</script>
+<script id="q65-viewer">
+/* Q65 pure state semantics. No network, browser globals, or external modules. */
+(function (global) {
+  'use strict';
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const sorted = value => Array.isArray(value) ? value.map(sorted) :
+    value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(k => [k, sorted(value[k])])) : value;
+  const same = (a, b) => JSON.stringify(sorted(a)) === JSON.stringify(sorted(b));
+  const requireThat = (test, message) => { if (!test) throw new Error(message); };
+  function stateIndex(value, size) {
+    const i = value === undefined ? 0 : value;
+    requireThat(Number.isInteger(i) && i >= 0 && i < size, 'state index out of bounds');
+    return i;
+  }
+  function diagnostic(nodes, edges) {
+    const adjacency = new Map(nodes.map(n => [n, []]));
+    for (const e of edges) { adjacency.get(e.u).push(e.v); adjacency.get(e.v).push(e.u); }
+    const visited = new Set(), components = [];
+    for (const root of nodes) {
+      if (visited.has(root)) continue;
+      const group = [], pending = [root]; visited.add(root);
+      while (pending.length) {
+        const node = pending.pop(); group.push(node);
+        for (const target of adjacency.get(node)) if (!visited.has(target)) {
+          visited.add(target); pending.push(target);
+        }
+      }
+      components.push(group.sort());
+    }
+    return { connected: components.length === 1,
+      acyclic: edges.length === nodes.length - components.length, components };
+  }
+  function mllView(record, controls) {
+    const cert = record.certificate, step = stateIndex(controls.step, cert.states.length), s = cert.states[step];
+    const nodes = Object.keys(s.nodes).sort(), pars = nodes.filter(id => s.nodes[id].op === 'par');
+    const supplied = controls.switching === undefined ? {} : controls.switching;
+    requireThat(supplied && typeof supplied === 'object' && !Array.isArray(supplied), 'bad switching');
+    requireThat(Object.keys(supplied).every(id => pars.includes(id) && ['L', 'R'].includes(supplied[id])), 'bad par ID/side');
+    const switching = Object.fromEntries(pars.map(id => [id, Object.hasOwn(supplied, id) ? supplied[id] : 'L']));
+    const edges = [];
+    for (const id of nodes) {
+      const node = s.nodes[id];
+      if (node.op === 'tensor' || node.op === 'par') for (const [side, key] of [['L', 'left'], ['R', 'right']]) {
+        if (node.op === 'tensor' || switching[id] === side) edges.push({id: 'prem:' + id + ':' + side, u: id, v: node[key]});
+      }
+    }
+    for (const [kind, label] of [['axioms', 'ax:'], ['cuts', 'cut:']]) {
+      for (const id of Object.keys(s[kind])) edges.push({id: label + id, u: s[kind][id][0], v: s[kind][id][1]});
+    }
+    edges.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const w = cert.witness;
+    return {step, switching, nodes, edges, diagnostic: diagnostic(nodes, edges),
+      highlight: step === 0 && w && same(w.switching, switching) ? w : null};
+  }
+  function unfold(graph) {
+    let visits = 0;
+    function walk(id, binders, path) {
+      requireThat(++visits <= 200000, 'unfolding display limit');
+      requireThat(!path.has(id), 'cyclic structural graph');
+      const n = graph.nodes[id], next = new Set(path); next.add(id);
+      requireThat(n !== undefined, 'dangling structural reference');
+      if (n.op === 'ctor') return ['ctor', n.name, n.ports.map(p => walk(p, binders, next))];
+      if (n.op === 'app') return ['app', ...n.ports.map(p => walk(p, binders, next))];
+      if (n.op === 'lam') return ['lam', n.param, walk(n.ports[0], binders.concat(id), next)];
+      requireThat(n.op === 'var', 'unknown lambda constructor');
+      const index = binders.lastIndexOf(n.binder);
+      requireThat(index >= 0, 'variable binder does not dominate use');
+      return ['var', binders.length - 1 - index];
+    }
+    return walk(graph.root, [], new Set());
+  }
+  function sharingView(record, controls) {
+    const c = record.certificate, step = stateIndex(controls.step, c.states.length), s = c.states[step];
+    const tree = unfold(s.graph);
+    requireThat(same(tree, s.tree), 'stored tree differs from graph unfolding');
+    return {step, root: s.graph.root, nodes: s.graph.nodes, tree, next: step < c.steps.length ? c.steps[step] : null};
+  }
+  function rewriteView(record, controls) {
+    const c = record.certificate, peaks = c.peaks;
+    const requestedPeak = controls.peak === undefined ? 0 : controls.peak;
+    const requestedStep = controls.step === undefined ? 0 : controls.step;
+    requireThat(Number.isSafeInteger(requestedPeak) && Number.isSafeInteger(requestedStep), 'rewrite controls must be safe integers');
+    if (!peaks.length) return {status: c.status, count: 0, peak: -1, step: 0,
+      source: null, left: null, right: null, left_step: null, right_step: null, outcome: null};
+    const peak = Math.max(0, Math.min(requestedPeak, peaks.length - 1)), p = peaks[peak];
+    const step = Math.max(0, Math.min(requestedStep, Math.max(p.left_steps.length, p.right_steps.length)));
+    requireThat(Number.isInteger(peak) && Number.isInteger(step), 'noninteger rewrite control');
+    const a = [p.left, ...p.left_steps][Math.min(step, p.left_steps.length)];
+    const b = [p.right, ...p.right_steps][Math.min(step, p.right_steps.length)];
+    return {status: c.status, count: peaks.length, peak, step, source: p.source,
+      left: a.after, right: b.after, left_step: a, right_step: b, outcome: p.outcome};
+  }
+  function view(record, controls = {}) {
+    const f = {mll: mllView, sharing: sharingView, rewrite: rewriteView}[record.kind];
+    requireThat(typeof f === 'function', 'unknown world');
+    return f(record, controls);
+  }
+  function shift(t, amount, cutoff = 0) {
+    if (t[0] === 'var') return ['var', t[1] >= cutoff ? t[1] + amount : t[1]];
+    if (t[0] === 'lam') return ['lam', t[1], shift(t[2], amount, cutoff + 1)];
+    if (t[0] === 'app') return ['app', shift(t[1], amount, cutoff), shift(t[2], amount, cutoff)];
+    return ['ctor', t[1], t[2].map(x => shift(x, amount, cutoff))];
+  }
+  function substitute(t, index, value, depth = 0) {
+    if (t[0] === 'var') return t[1] === index + depth ? shift(value, depth) : t;
+    if (t[0] === 'lam') return ['lam', t[1], substitute(t[2], index, value, depth + 1)];
+    if (t[0] === 'app') return ['app', substitute(t[1], index, value, depth), substitute(t[2], index, value, depth)];
+    return ['ctor', t[1], t[2].map(x => substitute(x, index, value, depth))];
+  }
+  function beta(t) {
+    requireThat(t[0] === 'app' && t[1][0] === 'lam', 'not a beta redex');
+    return shift(substitute(t[1][2], 0, shift(t[2], 1)), -1);
+  }
+  function parallelBeta(graph, at, tree) {
+    function replace(id, t) {
+      if (id === at) return beta(t);
+      const n = graph.nodes[id];
+      if (n.op === 'var') return t;
+      if (n.op === 'lam') return ['lam', t[1], replace(n.ports[0], t[2])];
+      if (n.op === 'app') return ['app', replace(n.ports[0], t[1]), replace(n.ports[1], t[2])];
+      return ['ctor', t[1], n.ports.map((p, i) => replace(p, t[2][i]))];
+    }
+    return replace(graph.root, tree);
+  }
+  function ruleStep(input, step) {
+    const rule = input.rules.find(r => r.id === step.rule);
+    requireThat(rule !== undefined, 'unknown rewrite rule');
+    if (input.domain !== 'term') {
+      const word = Array.from(step.before), lhs = Array.from(rule.lhs), rhs = Array.from(rule.rhs), pos = step.position;
+      requireThat(Number.isInteger(pos) && pos >= 0 && pos + lhs.length <= word.length &&
+        same(word.slice(pos, pos + lhs.length), lhs), 'invalid string redex');
+      return word.slice(0, pos).concat(rhs, word.slice(pos + lhs.length)).join('');
+    }
+    const env = new Map();
+    function match(pattern, term) {
+      if (Object.hasOwn(pattern, 'var')) {
+        if (env.has(pattern.var)) return same(env.get(pattern.var), term);
+        env.set(pattern.var, term); return true;
+      }
+      return Object.hasOwn(term, 'fun') && pattern.fun === term.fun && pattern.args.length === term.args.length &&
+        pattern.args.every((p, i) => match(p, term.args[i]));
+    }
+    function instantiate(t) {
+      if (Object.hasOwn(t, 'var')) { requireThat(env.has(t.var), 'unbound rule variable'); return env.get(t.var); }
+      return {fun: t.fun, args: t.args.map(instantiate)};
+    }
+    function replace(t, position) {
+      if (!position.length) { requireThat(match(rule.lhs, t), 'term rule does not match'); return instantiate(rule.rhs); }
+      const [first, ...rest] = position;
+      requireThat(t.args && Number.isInteger(first) && first >= 0 && first < t.args.length, 'bad term position');
+      return {fun: t.fun, args: t.args.map((a, i) => i === first ? replace(a, rest) : a)};
+    }
+    return replace(step.before, step.position);
+  }
+  function verifyTransitions(record) {
+    let checked = 0;
+    if (record.kind === 'sharing') {
+      const c = record.certificate;
+      for (let i = 0; i < c.steps.length; i++) {
+        const move = c.steps[i].move, before = c.states[i], after = c.states[i + 1];
+        const t = unfold(before.graph), target = unfold(after.graph);
+        const expected = move.op === 'beta' ? parallelBeta(before.graph, move.at, t) : t;
+        requireThat(same(expected, target), 'JavaScript rejects sharing transition'); checked++;
+      }
+    } else if (record.kind === 'rewrite') {
+      for (const p of record.certificate.peaks) for (const step of [p.left, p.right, ...p.left_steps, ...p.right_steps]) {
+        requireThat(same(ruleStep(record.input, step), step.after), 'JavaScript rejects rewrite transition'); checked++;
+      }
+    }
+    return checked;
+  }
+  function requests(document) {
+    const out = [];
+    for (const r of document.records) {
+      if (r.kind === 'mll') for (let i = 0; i < r.certificate.states.length; i++) {
+        const s = r.certificate.states[i], pars = Object.keys(s.nodes).filter(k => s.nodes[k].op === 'par').sort();
+        requireThat(pars.length <= 16, 'agreement test switching budget');
+        for (let mask = 0; mask < 2 ** pars.length; mask++) out.push({record: r.name,
+          controls: {step: i, switching: Object.fromEntries(pars.map((p, j) => [p, mask & (1 << j) ? 'R' : 'L']))}});
+      } else if (r.kind === 'sharing') {
+        for (let i = 0; i < r.certificate.states.length; i++) out.push({record: r.name, controls: {step: i}});
+      } else {
+        const peaks = r.certificate.peaks;
+        if (!peaks.length) out.push({record: r.name, controls: {}});
+        for (let i = 0; i < peaks.length; i++) for (let j = 0; j <= Math.max(peaks[i].left_steps.length, peaks[i].right_steps.length); j++) {
+          out.push({record: r.name, controls: {peak: i, step: j}});
+        }
+      }
+    }
+    return out;
+  }
+  const api = {view, unfold, same, beta, parallelBeta, ruleStep, verifyTransitions, requests, copy, diagnostic};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else global.Q65 = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script id="q65-inspector">
+/* DOM/SVG rendering. Semantic selection is delegated to tested Q65.view. */
+(function () {
+  'use strict';
+  const data = JSON.parse(document.getElementById('q65-data').textContent);
+  const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  let world = 'mll', record, step = 0, peak = 0, switching = {}, selected = null;
+  const positions = new Map();
+  const titles = {'mll_connected_cycle':'Connected switching with a cycle','mll_separated':'A disconnected switching',
+    'mll_subtle':'One good switching, one bad switching','mll_axiom_cut':'Axiom cut',
+    'mll_principal':'Tensor/par cut elimination','mll_independent':'Independent cuts',
+    'mll_nonplanar':'Correct net with a K3,3 minor','sharing-shared':'One redex used twice',
+    'sharing-copied':'Two distinct redex vertices','sharing-first-order':'Unshare a constructor',
+    'sharing-capture':'Binding across a beta step','sharing-copy-beta':'Copy a redex, then reduce',
+    'word-join':'Joining word overlaps','word-mutation':'One-character nonconfluent mutation',
+    'path-join':'Port-path confluence','term-join':'First-order term overlaps'};
+  const label = r => Object.hasOwn(titles,r.name) ? titles[r.name] : r.name;
+  function svgEl(tag, attrs = {}, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function text(svg, x, y, content, cls = '', anchor = 'middle') {
+    svg.append(svgEl('text', {x, y, class: cls, 'text-anchor': anchor}, content));
+  }
+  function setup(svg, height = 360) {
+    svg.replaceChildren();
+    const width = Math.max(280, Math.floor(svg.parentElement.clientWidth));
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`); svg.style.height = height + 'px';
+    return {width, height};
+  }
+  function pretty(term) {
+    if (term === null) return '∅';
+    if (typeof term === 'string') return JSON.stringify(term);
+    if (Array.isArray(term)) {
+      if (term[0] === 'var') return '#' + term[1];
+      if (term[0] === 'lam') return '(λ. ' + pretty(term[2]) + ')';
+      if (term[0] === 'app') return '(' + pretty(term[1]) + ' ' + pretty(term[2]) + ')';
+      return term[1] + (term[2].length ? '(' + term[2].map(pretty).join(', ') + ')' : '');
+    }
+    if (Object.hasOwn(term, 'var')) return '?' + JSON.stringify(term.var);
+    return JSON.stringify(term.fun) + '(' + term.args.map(pretty).join(', ') + ')';
+  }
+  function sceneLayout(nodes, edges, width, height, roots, mode) {
+    const result = new Map(), ids = nodes.map(n => n.id);
+    if (mode === 'circle') {
+      ids.forEach((id, i) => {
+        const angle = 2 * Math.PI * i / ids.length - Math.PI / 2;
+        result.set(id, {x: width/2 + (width/2-56)*Math.cos(angle),
+          y:height/2+(height/2-52)*Math.sin(angle)});
+      });
+      return result;
+    }
+    // A DFS forest assigns disjoint horizontal intervals to sibling subtrees.
+    // Cross-links of a cyclic graph remain visible, but have no planarity guarantee.
+    const adjacency = new Map(ids.map(id=>[id,[]]));
+    for (const e of edges) if (!e.binder && !e.inactive) {
+      adjacency.get(e.u).push(e.v);
+      if (!roots) adjacency.get(e.v).push(e.u);
+    }
+    const visited=new Set(), placements=new Map();
+    let leaves=0, maxDepth=0;
+    function place(id,depth) {
+      visited.add(id); maxDepth=Math.max(maxDepth,depth);
+      const start=leaves;
+      for (const child of adjacency.get(id)) if(!visited.has(child)) place(child,depth+1);
+      if(start===leaves) leaves++;
+      placements.set(id,{column:(start+leaves-1)/2,depth});
+    }
+    for(const id of [...(roots||[]),...ids]) if(!visited.has(id)) place(id,0);
+    for(const [id,p] of placements) result.set(id,{
+      x:leaves<2?width/2:35+p.column*(width-70)/(leaves-1),
+      y:maxDepth===0?height/2:42+p.depth*(height-90)/maxDepth
+    });
+    return result;
+  }
+  function marker(svg,id,color) {
+    const defs=svgEl('defs'), m=svgEl('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,
+      markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
+    m.append(svgEl('path',{d:'M 0 1 L 10 5 L 0 9 z',fill:color}));defs.append(m);svg.append(defs);
+    return 'url(#'+id+')';
+  }
+  function edgeAttrs(e) {
+    return {'data-edge-id':e.id,'data-source':e.u,'data-target':e.v,'data-active':String(!e.inactive),
+      class:'edge '+(e.binder?'binder ':'')+(e.cut?'cut ':'')+(e.inactive?'inactive ':'')+(e.highlight?'witness ':'')};
+  }
+  function drawScene(svg, nodes, edges, options = {}) {
+    const height = options.height || Math.max(330, Math.min(850,nodes.length*24));
+    const {width}=setup(svg,height),mode=options.mode||'layered';
+    if(mode==='strips'){drawStrips(svg,nodes,edges,width);return;}
+    const key=JSON.stringify([record.name,step,svg.id,mode]);
+    const base=sceneLayout(nodes,edges,width,height,options.roots,mode);
+    const points=new Map(nodes.map(n=>[n.id,positions.get(key+':'+n.id)||base.get(n.id)]));
+    const binderArrow=marker(svg,svg.id+'-binder-arrow','var(--gold)');
+    const bundles=new Map(), updates=new Map(nodes.map(n=>[n.id,[]]));
+    for(const e of edges){
+      const pair=JSON.stringify([e.u,e.v].sort());
+      if(!bundles.has(pair))bundles.set(pair,[]);
+      bundles.get(pair).push(e);
+    }
+    for(const bundle of bundles.values()) bundle.forEach((e,index)=>{
+      const line=svgEl('path',edgeAttrs(e));svg.append(line);
+      if(e.binder)line.setAttribute('marker-end',binderArrow);
+      const label=options.edgeLabels||e.label!==undefined?svgEl('text',
+        {class:'minor edge-label','text-anchor':'middle'},e.label===undefined?e.id:e.label):null;
+      if(label)svg.append(label);
+      function paint(){
+        const a=points.get(e.u), b=points.get(e.v);
+        const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+        const orientation=e.u<e.v?1:-1;
+        const shift=bundle.length===1?(e.binder?33:0):(index-(bundle.length-1)/2)*42;
+        const cx=(a.x+b.x)/2-orientation*dy/len*shift,cy=(a.y+b.y)/2+orientation*dx/len*shift;
+        if(e.u===e.v){
+          const radius=34+index*20;
+          line.setAttribute('d',`M${a.x-10},${a.y-15} C${a.x-radius},${a.y-radius*2} ${a.x+radius},${a.y-radius*2} ${a.x+10},${a.y-15}`);
+          if(label){label.setAttribute('x',a.x);label.setAttribute('y',a.y-radius);}
+        }else{
+          // End pointers at the visible boundary of the binder glyph.
+          const ex=b.x-cx,ey=b.y-cy,tail=Math.hypot(ex,ey)||1;
+          const bx=e.binder?b.x-19*ex/tail:b.x,by=e.binder?b.y-19*ey/tail:b.y;
+          line.setAttribute('d',`M${a.x},${a.y} Q${cx},${cy} ${bx},${by}`);
+          if(label){label.setAttribute('x',(a.x+2*cx+bx)/4);label.setAttribute('y',(a.y+2*cy+by)/4-5);}
+        }
+      }
+      updates.get(e.u).push(paint);if(e.v!==e.u)updates.get(e.v).push(paint);paint();
+    });
+    for(const node of nodes){
+      const origin=points.get(node.id),source=node.source||node.id;
+      const group=svgEl('g',{'data-node':node.id,'data-source-vertex':source,role:'button','aria-label':node.label+'; '+node.id});
+      group.append(svgEl('circle',{cx:origin.x,cy:origin.y,r:19,class:'node '+(selected===source?'selected':'')}));
+      group.append(svgEl('text',{x:origin.x,y:origin.y+4,'text-anchor':'middle'},node.label));
+      group.append(svgEl('text',{x:origin.x,y:origin.y+36,'text-anchor':'middle',class:'minor'},node.id));
+      if(node.fan>1){
+        group.append(svgEl('circle',{cx:origin.x+20,cy:origin.y-17,r:9,class:'junction'}));
+        group.append(svgEl('text',{x:origin.x+20,y:origin.y-13,'text-anchor':'middle'},String(node.fan)));
+      }
+      group.addEventListener('click',()=>{selected=source;render();});
+      let drag=null;
+      group.addEventListener('pointerdown',ev=>{
+        const start=points.get(node.id);drag={x:ev.clientX,y:ev.clientY,start};
+        group.setPointerCapture(ev.pointerId);ev.preventDefault();
+      });
+      group.addEventListener('pointermove',ev=>{
+        if(!drag)return;const rect=svg.getBoundingClientRect();
+        const at={x:Math.max(25,Math.min(width-25,drag.start.x+(ev.clientX-drag.x)*width/rect.width)),
+          y:Math.max(25,Math.min(height-40,drag.start.y+(ev.clientY-drag.y)*height/rect.height))};
+        points.set(node.id,at);positions.set(key+':'+node.id,at);
+        group.setAttribute('transform',`translate(${at.x-origin.x},${at.y-origin.y})`);
+        for(const update of updates.get(node.id))update();
+      });
+      group.addEventListener('pointerup',()=>{drag=null;});
+      group.addEventListener('pointercancel',()=>{drag=null;});
+      svg.append(group);
+    }
+  }
+  function drawStrips(svg,nodes,edges,width){
+    const incident=new Set(edges.flatMap(e=>[e.u,e.v])),isolates=nodes.filter(n=>!incident.has(n.id));
+    setup(svg,Math.max(240,(edges.length+isolates.length)*48+56));
+    const arrow=marker(svg,svg.id+'-strip-arrow','var(--gold)');
+    const labels=new Map(nodes.map(n=>[n.id,n.label]));
+    text(svg,width/2,22,'Equal endpoint IDs specify the gluing','minor');
+    edges.forEach((e,i)=>{
+      const y=54+i*48;
+      const line=svgEl('path',{...edgeAttrs(e),d:`M45,${y} L${width-45},${y}`});
+      if(e.binder)line.setAttribute('marker-end',arrow);svg.append(line);
+      for(const [id,x] of [[e.u,45],[e.v,width-45]]){
+        svg.append(svgEl('circle',{cx:x,cy:y,r:4,class:'junction','data-source-vertex':id}));
+        text(svg,x,y-10,labels.get(id)+' · '+id,'minor');
+      }
+      text(svg,width/2,y+17,e.id,'minor');
+    });
+    isolates.forEach((n,i)=>text(svg,width/2,54+(i+edges.length)*48,n.id+' · '+n.label+' (isolated)'));
+  }
+  function spatialSegment(svg, coordinates, attributes){
+    const segment=svgEl('line',{...coordinates,...attributes,'data-spatial-ink':'true'});
+    segment.style.strokeDasharray='none';
+    svg.append(segment);
+    return segment;
+  }
+  function drawCycle(svg,w,edges){
+    const ids=[...w.vertices,w.vertices[0]],byId=new Map(edges.map(e=>[e.id,e]));
+    const {width}=setup(svg,78*ids.length+35),x=Math.floor(width*.27);
+    text(svg,width/2,20,'Split-vertex path','minor');
+    for(let i=0;i<w.edges.length;i++){
+      const e=byId.get(w.edges[i]),y=50+78*i;
+      spatialSegment(svg,{x1:x,y1:y,x2:x,y2:y+78},{
+        ...edgeAttrs(e),'data-path-from':ids[i],'data-path-to':ids[i+1]});
+      text(svg,x+14,y+44,e.id,'minor','start');
+    }
+    ids.forEach((id,i)=>{
+      const y=50+78*i,terminal=i===0||i===ids.length-1;
+      spatialSegment(svg,{x1:x-7,y1:y,x2:x+7,y2:y},{class:'edge witness',
+        'data-node':id,'data-source-vertex':id,'data-spatial-junction':i,
+        'data-terminal':terminal?(i===0?'start':'end'):'internal'});
+      text(svg,x+14,y+4,id+(terminal?' · same split vertex':''),'','start');
+    });
+  }
+  function drawSeparation(svg,w,edges){
+    const side=new Set(w.vertices),height=48*edges.length+84;
+    const {width}=setup(svg,height),zero=Math.floor(width/2),unit=Math.floor(width/6);
+    // This affine image of {-2,-1,0,1,2} preserves all proper interior intersections.
+    const x=slot=>zero+slot*unit;
+    text(svg,x(-1.5),19,'Selected side','minor');text(svg,x(1.5),19,'Complement','minor');
+    spatialSegment(svg,{x1:zero,y1:33,x2:zero,y2:height-18},{class:'probe','data-spatial-probe':'true'});
+    edges.forEach((e,i)=>{
+      const a=side.has(e.u),b=side.has(e.v),y=56+48*i;
+      const [u,v]=a===b?(a?[-2,-1]:[1,2]):[a?-1:1,b?-1:1];
+      spatialSegment(svg,{x1:x(u),y1:y,x2:x(v),y2:y},edgeAttrs(e));
+      for(const [end,slot,id] of [[0,u,e.u],[1,v,e.v]]){
+        svg.append(svgEl('text',{x:x(slot),y:y-7,'text-anchor':'middle',class:'minor',
+          'data-row-edge':e.id,'data-row-end':end,'data-source-vertex':id},id));
+      }
+      text(svg,(x(u)+x(v))/2,y+16,e.id,'minor');
+    });
+  }
+  function mllRender(v) {
+    const s=record.certificate.states[step], w=record.certificate.witness;
+    $('first-title').textContent='Selected switching';$('second-title').textContent='Obstruction or next local rewrite';
+    const nodes=v.nodes.map(id=>({id,label:s.nodes[id].op==='atom'?s.nodes[id].name+(s.nodes[id].pol==='-'?'⁻':'⁺'):
+      s.nodes[id].op==='tensor'?'⊗':'⅋'}));
+    const highlight=new Set(v.highlight ? v.highlight.edges:[]);
+    const edges=v.edges.map(e=>({...e,cut:e.id.startsWith('cut:'),highlight:highlight.has(e.id)}));
+    const overlay=$('all-premises').checked, displayEdges=[...edges];
+    if(overlay)for(const [id,selectedSide] of Object.entries(v.switching)){
+      const other=selectedSide==='L'?'R':'L';
+      displayEdges.push({id:'prem:'+id+':'+other,u:id,v:s.nodes[id][other==='L'?'left':'right'],inactive:true});
+    }
+    drawScene($('first'),nodes,displayEdges,{mode:$('layout').value});
+    const bad=!v.diagnostic.connected||!v.diagnostic.acyclic;
+    $('status').className='status'+(bad?' bad':'');
+    $('status').replaceChildren(); const strong=document.createElement('strong');
+    strong.textContent=bad?'This switching fails. ':'This switching is a tree. ';$('status').append(strong,
+      `${v.nodes.length} vertices · ${v.edges.length} active edges · ${v.diagnostic.components.length} connected class(es). `+
+      (record.certificate.status==='valid'?'All switchings were checked.':'One good switching does not certify the proof structure.'));
+    $('first-note').textContent='Drag vertices to change the layout. Dotted premise edges, when shown, are inactive. The ⅋ buttons select the active premise.';
+    if(v.highlight) {
+      const wt=v.highlight;
+      if(wt.kind==='cycle')drawCycle($('second'),wt,edges);
+      else drawSeparation($('second'),wt,edges);
+      $('second-note').textContent=wt.kind==='cycle'?`Shortest switched cycle: ${wt.edges.length} edges. The highlighted path joins two marks for source vertex ${wt.vertices[0]}.`:
+        `Minimum separated side: ${wt.vertices.length} vertices. Each horizontal row is one active edge. Its endpoint IDs give its incidence. No segment pair crosses properly.`;
+    } else {
+      const next=record.certificate.steps[step];
+      const nextIds=new Set(next ? next.rule==='principal'?[next.tensor,next.par]:next.removed.concat(next.replacement):[]);
+      drawScene($('second'),nodes.map(n=>({...n})),edges.map(e=>({...e,highlight:nextIds.has(e.u)&&nextIds.has(e.v)})),{mode:'circle'});
+      $('second-note').textContent=next?`Next: ${next.rule} reduction at cut ${next.cut}. The external formula interface is preserved.`:
+        w?'Use “Show obstruction” to select the certified bad switching.':'Cut-free. This view shows the active switching edges.';
+    }
+    $('detail').textContent='Cycle and separation are checked on the selected undirected graph. Marked strips use explicit endpoint identifications; their disconnected drawing alone is not a DR test.';
+  }
+  function sharingRender(v) {
+    $('first-title').textContent='Stored graph: one vertex per ID';$('second-title').textContent='Tree unfolding: one vertex per path';
+    const counts=new Map(Object.keys(v.nodes).map(k=>[k,0]));for(const n of Object.values(v.nodes))for(const t of n.ports)counts.set(t,counts.get(t)+1);
+    const nlabel=n=>n.op==='ctor'?n.name:n.op==='lam'?'λ':n.op==='app'?'@':'var';
+    const nodes=Object.entries(v.nodes).map(([id,n])=>({id,label:nlabel(n),fan:counts.get(id)})), edges=[];
+    for(const [id,n] of Object.entries(v.nodes)) {
+      n.ports.forEach((t,i)=>edges.push({id:id+':'+i,u:id,v:t,label:String(i)}));
+      if(n.op==='var')edges.push({id:id+':binder',u:id,v:n.binder,binder:true});
+    }
+    drawScene($('first'),nodes,edges,{roots:[v.root],mode:$('layout').value});
+    const tn=[],te=[];
+    function walk(id,path,binders) {
+      const n=v.nodes[id];tn.push({id:path,label:nlabel(n),source:id});
+      const env=new Map(binders);if(n.op==='lam')env.set(id,path);
+      if(n.op==='var')te.push({id:path+':binder',u:path,v:env.get(n.binder),binder:true});
+      n.ports.forEach((t,i)=>{const next=path+'.'+i;te.push({id:next,u:path,v:next,label:String(i)});walk(t,next,env);});
+    }
+    walk(v.root,'ε',new Map());drawScene($('second'),tn,te,{roots:['ε'],mode:'layered'});
+    $('status').className='status';$('status').textContent=`${nodes.length} stored vertices · ${tn.length} unfolded vertices. `+
+      (v.next?`Next gesture: ${v.next.move.op} at ${v.next.move.at}.`:'End of the certified trace.');
+    $('first-note').textContent='A small numbered junction marks fan-out. Select a vertex to highlight every tree path referring to it.';
+    $('second-note').textContent='Dashed arrows point to lambda binders. #0 denotes the nearest binder in the exact tree text.';
+    $('detail').textContent=pretty(v.tree)+(v.next?' · '+(v.next.move.op==='copy'?'Copy preserves this unfolding.':
+      `This beta gesture contracts ${v.next.sites} tree redex(es).`):'');
+    const claims=(data.comparisons||[]).filter(c=>c.left===record.name||c.right===record.name);
+    if(claims.length){
+      const box=$('comparison');box.classList.remove('hidden');box.replaceChildren();
+      for(const c of claims){
+        const row=document.createElement('p');
+        row.textContent=JSON.stringify(c.left)+' ↔ '+JSON.stringify(c.right)+
+          ' · Equal initial unfoldings: '+c.same_unfolding+
+          ' · Equal final beta-normal forms: '+(c.same_normal_form===null?'undetermined':c.same_normal_form)+
+          ' · Isomorphic initial graphs: '+c.isomorphic;
+        box.append(row);
+      }
+    }
+  }
+  function linesFor(value,width,advance=8){
+    const chars=Array.from(value),limit=Math.max(3,Math.floor(width/advance));
+    const lines=[];
+    for(let k=0;k<chars.length;k+=limit)lines.push(chars.slice(k,k+limit).join(''));
+    return lines.length?lines:[''];
+  }
+  function termBlock(svg,x,y,lines,css='state-term'){
+    lines.forEach((line,i)=>text(svg,x,y+i*17,line,css));
+  }
+  function rewriteRender(v){
+    $('first-title').textContent='Critical peak and its rewrite steps';
+    $('second-title').textContent='Current branch states';
+    const first=$('first'),second=$('second');
+    const {width:w}=setup(first,270),{width:sw}=setup(second,270);
+    if(!v.count){
+      text(first,w/2,110,'No critical overlaps');text(second,sw/2,110,'Empty overlap catalogue');
+    }else{
+      const p=record.certificate.peaks[v.peak],arms=['left','right'].map(arm=>
+        [p[arm],...p[arm+'_steps'].slice(0,v.step)]);
+      const sourceLines=linesFor(pretty(v.source),w-32);
+      const labels=arms.map(arm=>arm.map(s=>linesFor(pretty(s.after),w*.44)));
+      const rules=arms.map(arm=>arm.map(s=>linesFor(JSON.stringify(s.rule)+' @ '+JSON.stringify(s.position),w*.43,7)));
+      const depth=Math.max(...arms.map(arm=>arm.length)),rows=[];
+      let bottom=36+17*sourceLines.length;
+      for(let i=0;i<depth;i++){
+        const edgeRows=Math.max(...rules.map(arm=>arm[i]?.length||0));
+        const tagRows=Math.max(...labels.map(arm=>arm[i]?.length||0));
+        const top=bottom+46+edgeRows*14;
+        rows.push({start:bottom+3,top});bottom=top+17*tagRows;
+      }
+      setup(first,bottom+76);
+      const arrow=marker(first,'rewrite-arrow','var(--muted)');
+      text(first,w/2,17,'Common source','minor');termBlock(first,w/2,36,sourceLines);
+      const xcol=[w*.25,w*.75];
+      arms.forEach((arm,side)=>arm.forEach((s,i)=>{
+        const x=xcol[side],{start,top}=rows[i],dest=top-15;
+        const sx=i===0?w/2:x, sy=i===0?start:rows[i-1].top+17*labels[side][i-1].length+3;
+        const path=svgEl('path',{class:'edge','marker-end':arrow,
+          d:`M${sx},${sy} C${x},${sy+12} ${x},${dest-12} ${x},${dest}`,
+          'data-rewrite-step':JSON.stringify(s),'data-arm':side?'right':'left','data-depth':i+1});
+        first.append(path);
+        rules[side][i].forEach((line,j)=>text(first,x,start+18+14*j,line,'minor edge-label'));
+        termBlock(first,x,top,labels[side][i]);
+      }));
+      const end=v.step===Math.max(p.left_steps.length,p.right_steps.length);
+      if(end&&v.outcome==='join'){
+        const upper=arms.map((arm,j)=>rows[arm.length-1].top+17*labels[j].at(-1).length+3);
+        const y=bottom+20;
+        first.append(svgEl('path',{class:'equality',fill:'none','data-relation':'structural-equality',
+          d:`M${xcol[0]},${upper[0]} V${y} H${xcol[1]} V${upper[1]}`}));
+        text(first,w/2,y+23,'≡  identical endpoint','minor');
+      }else if(end&&v.outcome==='disjoint'){
+        text(first,w/2,bottom+30,'Distinct normal forms','minor');
+      }
+      const leftLines=linesFor(pretty(v.left),sw-32),rightLines=linesFor(pretty(v.right),sw-32);
+      const ry=88+17*leftLines.length;
+      setup(second,Math.max(235,ry+52+17*rightLines.length));
+      text(second,sw/2,25,'Left branch','minor');termBlock(second,sw/2,48,leftLines);
+      text(second,sw/2,ry,'Right branch','minor');termBlock(second,sw/2,ry+23,rightLines);
+    }
+    $('status').className='status'+(v.status==='nonconfluent'?' bad':'');
+    $('status').textContent=`System: ${v.status}. Complete catalogue: ${v.count} critical peak(s). `+
+      (v.count?`Selected peak: ${v.peak+1}; certificate: ${v.outcome}.`:'');
+    $('first-note').textContent='Each arrow is one rule application. Its label gives the rule ID and redex position. The dotted bracket identifies equal endpoints.';
+    $('second-note').textContent=v.outcome==='disjoint'?'The checker established both normality and disjoint complete descendant sets.':
+      'Advance the branches to inspect each certified continuation.';
+    $('detail').textContent=record.input.domain==='path'?
+      'Each quoted word is the canonical code for a directed path from source to sink. Vertex IDs are quotiented by label- and boundary-preserving isomorphism.':
+      record.input.domain==='term'?'Child-port paths are zero based. ? marks a variable. Quoted function names are followed by their ordered arguments.':
+      'Word offsets count Unicode code points from zero. An empty quoted word denotes the empty sequence.';
+    $('rules').replaceChildren();for(const rule of record.input.rules){
+      const e=document.createElement('span');e.textContent=JSON.stringify(rule.id)+': '+pretty(rule.lhs)+' → '+pretty(rule.rhs);$('rules').append(e);
+    }
+  }
+  function render() {
+    try {
+      const v=Q65.view(record,{step,peak,switching});
+      $('comparison').classList.add('hidden');$('rules').replaceChildren();$('switches').replaceChildren();
+      const max=world==='rewrite'?(v.count?Math.max(record.certificate.peaks[peak].left_steps.length,
+        record.certificate.peaks[peak].right_steps.length):0):record.certificate.states.length-1;
+      $('prev').disabled=step===0;$('next').disabled=step>=max;$('step-label').textContent=`State ${step} of ${max}`;
+      $('next').textContent=world==='sharing'&&v.next?'Apply '+v.next.move.op:world==='rewrite'?'Advance both branches':'Next reduction';
+      $('layout-label').classList.toggle('hidden',world==='rewrite');$('all-premises-label').classList.toggle('hidden',world!=='mll');$('peak-label').classList.toggle('hidden',world!=='rewrite');
+      const hasWitness=world==='mll'?!!record.certificate.witness:world==='rewrite'&&record.certificate.witness!==null;
+      $('obstruction').classList.toggle('hidden',!hasWitness);
+      if(world==='mll'){
+        for(const [id,side]of Object.entries(v.switching)){const button=document.createElement('button');button.textContent=`⅋ ${id}: ${side}`;
+          button.setAttribute('aria-label',`Switch par ${id}; current side ${side}`);button.onclick=()=>{switching={...v.switching,[id]:side==='L'?'R':'L'};render();};$('switches').append(button);}
+        mllRender(v);
+      }else if(world==='sharing')sharingRender(v);else rewriteRender(v);
+      $('state').textContent=JSON.stringify(v,null,2);
+      window.Q65InspectorState={record:record.name,controls:{step,peak,switching:Q65.copy(switching)},view:v};
+    } catch(e){$('status').className='status error';$('status').textContent=e.message;throw e;}
+  }
+  function selectRecord() {
+    record=data.records.find(r=>r.name===$('example').value);step=0;peak=0;switching={};selected=null;
+    $('peak').replaceChildren();if(world==='rewrite')record.certificate.peaks.forEach((p,i)=>{const o=document.createElement('option');
+      o.value=String(i);o.textContent=`${i+1}: ${p.outer} / ${p.inner} · ${p.outcome}`;$('peak').append(o);});
+    render();
+  }
+  function selectWorld(w) {
+    world=w;document.querySelectorAll('[data-world]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.world===world)));
+    $('example').replaceChildren();for(const r of data.records.filter(r=>r.kind===world)){const o=document.createElement('option');o.value=r.name;o.textContent=label(r);$('example').append(o);}selectRecord();
+  }
+  document.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>selectWorld(b.dataset.world));
+  $('all-premises').onchange=render;$('example').onchange=selectRecord;$('layout').onchange=render;$('peak').onchange=()=>{peak=Number($('peak').value);step=0;render();};
+  $('prev').onclick=()=>{step--;switching={};render();};$('next').onclick=()=>{step++;switching={};render();};
+  $('reset').onclick=()=>{positions.clear();render();};
+  $('obstruction').onclick=()=>{step=0;if(world==='mll')switching=Q65.copy(record.certificate.witness.switching);
+    else {peak=record.certificate.witness;$('peak').value=String(peak);}render();};
+  let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(render,80);});
+  const kinds=new Set(data.records.map(r=>r.kind));
+  for(const tab of document.querySelectorAll('[data-world]'))tab.hidden=!kinds.has(tab.dataset.world);
+  selectWorld(['mll','sharing','rewrite'].find(k=>kinds.has(k)));
+})();
+
+</script>
+</body></html>
