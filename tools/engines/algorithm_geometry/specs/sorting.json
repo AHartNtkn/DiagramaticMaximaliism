@@ -1,0 +1,984 @@
+{
+  "format": "q76-spec-v1",
+  "id": "adjacent-inversions",
+  "title": "Sorting — eliminate proper wire crossings",
+  "pre": [
+    {
+      "id": "permutation_1_to_n",
+      "expr": [
+        "eq",
+        [
+          "sort",
+          [
+            "get",
+            [
+              "var",
+              "i"
+            ],
+            "permutation"
+          ]
+        ],
+        [
+          "range",
+          1,
+          [
+            "add",
+            [
+              "len",
+              [
+                "get",
+                [
+                  "var",
+                  "i"
+                ],
+                "permutation"
+              ]
+            ],
+            1
+          ]
+        ]
+      ]
+    }
+  ],
+  "initial": {
+    "p": [
+      "get",
+      [
+        "var",
+        "i"
+      ],
+      "permutation"
+    ],
+    "cursor": 0
+  },
+  "derived": [
+    [
+      "n",
+      [
+        "len",
+        [
+          "get",
+          [
+            "var",
+            "s"
+          ],
+          "p"
+        ]
+      ]
+    ],
+    [
+      "inv",
+      [
+        "sum",
+        [
+          "map",
+          "j",
+          [
+            "range",
+            [
+              "var",
+              "n"
+            ]
+          ],
+          [
+            "sum",
+            [
+              "map",
+              "k",
+              [
+                "range",
+                [
+                  "add",
+                  [
+                    "var",
+                    "j"
+                  ],
+                  1
+                ],
+                [
+                  "var",
+                  "n"
+                ]
+              ],
+              [
+                "if",
+                [
+                  "gt",
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "s"
+                      ],
+                      "p"
+                    ],
+                    [
+                      "var",
+                      "j"
+                    ]
+                  ],
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "s"
+                      ],
+                      "p"
+                    ],
+                    [
+                      "var",
+                      "k"
+                    ]
+                  ]
+                ],
+                1,
+                0
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "choices": [
+    "filter",
+    "j",
+    [
+      "range",
+      [
+        "sub",
+        [
+          "var",
+          "n"
+        ],
+        1
+      ]
+    ],
+    [
+      "gt",
+      [
+        "get",
+        [
+          "get",
+          [
+            "var",
+            "s"
+          ],
+          "p"
+        ],
+        [
+          "var",
+          "j"
+        ]
+      ],
+      [
+        "get",
+        [
+          "get",
+          [
+            "var",
+            "s"
+          ],
+          "p"
+        ],
+        [
+          "add",
+          [
+            "var",
+            "j"
+          ],
+          1
+        ]
+      ]
+    ]
+  ],
+  "guards": [
+    {
+      "id": "adjacent_index",
+      "expr": [
+        "and",
+        [
+          "ge",
+          [
+            "var",
+            "a"
+          ],
+          0
+        ],
+        [
+          "lt",
+          [
+            "var",
+            "a"
+          ],
+          [
+            "sub",
+            [
+              "var",
+              "n"
+            ],
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "proper_inversion",
+      "expr": [
+        "gt",
+        [
+          "get",
+          [
+            "get",
+            [
+              "var",
+              "s"
+            ],
+            "p"
+          ],
+          [
+            "var",
+            "a"
+          ]
+        ],
+        [
+          "get",
+          [
+            "get",
+            [
+              "var",
+              "s"
+            ],
+            "p"
+          ],
+          [
+            "add",
+            [
+              "var",
+              "a"
+            ],
+            1
+          ]
+        ]
+      ]
+    }
+  ],
+  "ops": [
+    "list",
+    {
+      "op": "swap",
+      "field": "p",
+      "i": [
+        "var",
+        "a"
+      ],
+      "j": [
+        "add",
+        [
+          "var",
+          "a"
+        ],
+        1
+      ]
+    },
+    {
+      "op": "assign",
+      "values": {
+        "cursor": [
+          "var",
+          "a"
+        ]
+      }
+    }
+  ],
+  "invariants": [
+    {
+      "id": "wire_bijection",
+      "kind": "permutation",
+      "field": "p",
+      "reference": [
+        "get",
+        [
+          "var",
+          "i"
+        ],
+        "permutation"
+      ]
+    },
+    {
+      "id": "cursor_domain",
+      "kind": "predicate",
+      "expr": [
+        "and",
+        [
+          "ge",
+          [
+            "get",
+            [
+              "var",
+              "s"
+            ],
+            "cursor"
+          ],
+          0
+        ],
+        [
+          "lt",
+          [
+            "get",
+            [
+              "var",
+              "s"
+            ],
+            "cursor"
+          ],
+          [
+            "max",
+            [
+              "list",
+              1,
+              [
+                "sub",
+                [
+                  "var",
+                  "n"
+                ],
+                1
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "potential": [
+    "var",
+    "inv"
+  ],
+  "terminal": [
+    "eq",
+    [
+      "var",
+      "inv"
+    ],
+    0
+  ],
+  "certificate": {
+    "sorted": [
+      "get",
+      [
+        "var",
+        "s"
+      ],
+      "p"
+    ],
+    "proper_crossings": [
+      "var",
+      "inv"
+    ]
+  },
+  "post": [
+    {
+      "id": "identity_endpoint_order",
+      "expr": [
+        "eq",
+        [
+          "get",
+          [
+            "var",
+            "c"
+          ],
+          "sorted"
+        ],
+        [
+          "range",
+          1,
+          [
+            "add",
+            [
+              "var",
+              "n"
+            ],
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "zero_proper_crossings",
+      "expr": [
+        "eq",
+        [
+          "get",
+          [
+            "var",
+            "c"
+          ],
+          "proper_crossings"
+        ],
+        0
+      ]
+    }
+  ],
+  "work": [
+    "add",
+    1,
+    [
+      "abs",
+      [
+        "sub",
+        [
+          "var",
+          "a"
+        ],
+        [
+          "get",
+          [
+            "var",
+            "s"
+          ],
+          "cursor"
+        ]
+      ]
+    ]
+  ],
+  "scene": {
+    "width": 820,
+    "height": [
+      "max",
+      [
+        "list",
+        320,
+        [
+          "add",
+          180,
+          [
+            "mul",
+            40,
+            [
+              "var",
+              "n"
+            ]
+          ]
+        ]
+      ]
+    ],
+    "nodes": [
+      "concat",
+      [
+        "list",
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 28,
+            "y": 28,
+            "font-size": 16,
+            "fill": "#dce7f5",
+            "font-family": "monospace"
+          },
+          "text": "Current positions → fixed target ranks"
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 28,
+            "y": 54,
+            "font-size": 16,
+            "fill": "#dce7f5",
+            "font-family": "monospace"
+          },
+          "text": [
+            "join",
+            "",
+            [
+              "list",
+              [
+                "str",
+                "Proper crossing pairs: "
+              ],
+              [
+                "str",
+                [
+                  "var",
+                  "inv"
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      [
+        "map",
+        "j",
+        [
+          "range",
+          [
+            "var",
+            "n"
+          ]
+        ],
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 120,
+            "y1": [
+              "add",
+              80,
+              [
+                "mul",
+                40,
+                [
+                  "var",
+                  "j"
+                ]
+              ]
+            ],
+            "x2": 660,
+            "y2": [
+              "add",
+              80,
+              [
+                "mul",
+                40,
+                [
+                  "sub",
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "s"
+                      ],
+                      "p"
+                    ],
+                    [
+                      "var",
+                      "j"
+                    ]
+                  ],
+                  1
+                ]
+              ]
+            ],
+            "stroke": [
+              "get",
+              [
+                "lit",
+                [
+                  "#54c8d9",
+                  "#edb465",
+                  "#b79df7",
+                  "#a5d87a",
+                  "#ef8b9d"
+                ]
+              ],
+              [
+                "mod",
+                [
+                  "get",
+                  [
+                    "get",
+                    [
+                      "var",
+                      "s"
+                    ],
+                    "p"
+                  ],
+                  [
+                    "var",
+                    "j"
+                  ]
+                ],
+                5
+              ]
+            ],
+            "stroke-width": 3
+          }
+        }
+      ],
+      [
+        "fold",
+        "out",
+        "j",
+        [
+          "range",
+          [
+            "var",
+            "n"
+          ]
+        ],
+        [
+          "list"
+        ],
+        [
+          "concat",
+          [
+            "var",
+            "out"
+          ],
+          [
+            "list",
+            {
+              "tag": "text",
+              "attrs": {
+                "x": 28,
+                "y": [
+                  "add",
+                  [
+                    "add",
+                    80,
+                    [
+                      "mul",
+                      40,
+                      [
+                        "var",
+                        "j"
+                      ]
+                    ]
+                  ],
+                  6
+                ],
+                "font-size": 15,
+                "fill": "#dce7f5",
+                "font-family": "monospace"
+              },
+              "text": [
+                "join",
+                "",
+                [
+                  "list",
+                  [
+                    "str",
+                    "wire "
+                  ],
+                  [
+                    "str",
+                    [
+                      "get",
+                      [
+                        "get",
+                        [
+                          "var",
+                          "s"
+                        ],
+                        "p"
+                      ],
+                      [
+                        "var",
+                        "j"
+                      ]
+                    ]
+                  ]
+                ]
+              ]
+            },
+            {
+              "tag": "text",
+              "attrs": {
+                "x": 680,
+                "y": [
+                  "add",
+                  [
+                    "add",
+                    80,
+                    [
+                      "mul",
+                      40,
+                      [
+                        "var",
+                        "j"
+                      ]
+                    ]
+                  ],
+                  6
+                ],
+                "font-size": 15,
+                "fill": "#dce7f5",
+                "font-family": "monospace"
+              },
+              "text": [
+                "join",
+                "",
+                [
+                  "list",
+                  [
+                    "str",
+                    [
+                      "add",
+                      [
+                        "var",
+                        "j"
+                      ],
+                      1
+                    ]
+                  ]
+                ]
+              ]
+            }
+          ]
+        ]
+      ],
+      [
+        "list",
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 28,
+            "y": [
+              "add",
+              115,
+              [
+                "mul",
+                40,
+                [
+                  "var",
+                  "n"
+                ]
+              ]
+            ],
+            "font-size": 16,
+            "fill": "#dce7f5",
+            "font-family": "monospace"
+          },
+          "text": [
+            "if",
+            [
+              "eq",
+              [
+                "var",
+                "inv"
+              ],
+              0
+            ],
+            "Zero crossings: identity order certified.",
+            "Choose any adjacent inversion to resolve its crossing."
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 28,
+            "y": [
+              "add",
+              142,
+              [
+                "mul",
+                40,
+                [
+                  "var",
+                  "n"
+                ]
+              ]
+            ],
+            "font-size": 16,
+            "fill": "#dce7f5",
+            "font-family": "monospace"
+          },
+          "text": [
+            "join",
+            "",
+            [
+              "list",
+              [
+                "str",
+                "Cursor gap index: "
+              ],
+              [
+                "str",
+                [
+                  "get",
+                  [
+                    "var",
+                    "s"
+                  ],
+                  "cursor"
+                ]
+              ],
+              [
+                "str",
+                " · work = 1 + cursor travel"
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "illegal": [
+    "if",
+    [
+      "ge",
+      [
+        "var",
+        "n"
+      ],
+      2
+    ],
+    [
+      "list",
+      [
+        "let",
+        [
+          [
+            "ascending",
+            [
+              "filter",
+              "j",
+              [
+                "range",
+                [
+                  "sub",
+                  [
+                    "var",
+                    "n"
+                  ],
+                  1
+                ]
+              ],
+              [
+                "not",
+                [
+                  "gt",
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "s"
+                      ],
+                      "p"
+                    ],
+                    [
+                      "var",
+                      "j"
+                    ]
+                  ],
+                  [
+                    "get",
+                    [
+                      "get",
+                      [
+                        "var",
+                        "s"
+                      ],
+                      "p"
+                    ],
+                    [
+                      "add",
+                      [
+                        "var",
+                        "j"
+                      ],
+                      1
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        [
+          "if",
+          [
+            "gt",
+            [
+              "len",
+              [
+                "var",
+                "ascending"
+              ]
+            ],
+            0
+          ],
+          [
+            "get",
+            [
+              "var",
+              "ascending"
+            ],
+            0
+          ],
+          [
+            "var",
+            "n"
+          ]
+        ]
+      ]
+    ],
+    [
+      "list"
+    ]
+  ],
+  "examples": [
+    {
+      "name": "sorting-first",
+      "input": {
+        "permutation": [
+          4,
+          2,
+          5,
+          1,
+          3
+        ]
+      },
+      "policy": "first"
+    },
+    {
+      "name": "sorting-last",
+      "input": {
+        "permutation": [
+          4,
+          2,
+          5,
+          1,
+          3
+        ]
+      },
+      "policy": "last"
+    },
+    {
+      "name": "sorting-three-first",
+      "input": {
+        "permutation": [
+          3,
+          2,
+          1
+        ]
+      },
+      "policy": "first"
+    },
+    {
+      "name": "sorting-three-last",
+      "input": {
+        "permutation": [
+          3,
+          2,
+          1
+        ]
+      },
+      "policy": "last"
+    },
+    {
+      "name": "sorting-empty",
+      "input": {
+        "permutation": []
+      },
+      "policy": "first"
+    },
+    {
+      "name": "sorting-singleton",
+      "input": {
+        "permutation": [
+          1
+        ]
+      },
+      "policy": "first"
+    }
+  ]
+}

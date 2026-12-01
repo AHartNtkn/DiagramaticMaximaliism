@@ -35,6 +35,7 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q65 | [Manipulable proof-net & rewriting reports and inspector](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q65) · [Companion executable package](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/f608b7f/docs/research/responses/pending/Q65-complete.zip) |
 | Q66 | [Linked tree–polytope strategic game synthesis report, zip and explorer](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/4f6f37d/docs/research/responses/pending/Q66) |
 | Q67 | [Inverse law absorption & universal geometric substrates report, proofs, standalone verifier and zip](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/a24750f/docs/research/responses/pending/Q67) |
+| Q68 | [Parametric schematic diagrams & hierarchical compositional zooming complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/cb7e656/docs/research/responses/pending/Q68-complete.zip) |
 | Q69 | [Speculative-rendering (`D2` / Dragology) well-posedness & render-for-draggability report, proofs, zip and demo](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/00c68f7/docs/research/responses/pending/Q69) |
 | Q70 | [Newton-polytope / SONC & rational-SOS visual proof discovery report, proofs, zip and explorer](https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/00c68f7/docs/research/responses/pending/Q70) |
 | Q71 | [Direct-manipulation proof-by-dragging compiler, isolated checker, proofs and workbench bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/00c68f7/docs/research/responses/pending/Q71-complete.zip) |
@@ -42,6 +43,9 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q73 | [Certified bidirectional multi-view lenses & counterfactual highlighting complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/ce4ba24/docs/research/responses/pending/Q73-complete.zip) |
 | Q74 | [Visual counterexample synthesis & interactive refutation-by-dragging complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/ce4ba24/docs/research/responses/pending/Q74-resolution.zip) |
 | Q75 | [Condition-number & $\varepsilon$-robust diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/ce4ba24/docs/research/responses/pending/Q75-certified-robustness.zip) |
+| Q76 | [Diagrammatic algorithm & loop-invariant execution geometry complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/cb7e656/docs/research/responses/pending/Q76-complete.zip) |
+| Q77 | [Functorial & commutative-diagram realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/cb7e656/docs/research/responses/pending/Q77-deliverables.zip) |
+| Q78 | [Measure-theoretic & probabilistic diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/cb7e656/docs/research/responses/pending/Q78-complete.zip) |
 
 For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
 

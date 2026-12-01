@@ -1,0 +1,679 @@
+{
+  "schema": "Q77/certificate/1",
+  "input_sha256": "bc03115306c67e8fde32044970287e012b1a0c3055afa0e89148d626513e0986",
+  "id": "world1",
+  "status": "realized",
+  "objects": {
+    "K": {
+      "kind": "abelian",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "moduli": [
+        2
+      ]
+    },
+    "S": {
+      "kind": "abelian",
+      "dimension": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "moduli": [
+        2,
+        2
+      ]
+    },
+    "N": {
+      "kind": "abelian",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "moduli": [
+        4
+      ]
+    },
+    "Q": {
+      "kind": "abelian",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "moduli": [
+        2
+      ]
+    },
+    "Z": {
+      "kind": "abelian",
+      "dimension": 0,
+      "points": [
+        []
+      ],
+      "moduli": []
+    },
+    "R6": {
+      "kind": "abelian",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "moduli": [
+        6
+      ]
+    },
+    "R2": {
+      "kind": "abelian",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "moduli": [
+        2
+      ]
+    },
+    "R3": {
+      "kind": "abelian",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "moduli": [
+        3
+      ]
+    },
+    "R23": {
+      "kind": "abelian",
+      "dimension": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "moduli": [
+        2,
+        3
+      ]
+    },
+    "R1": {
+      "kind": "abelian",
+      "dimension": 0,
+      "points": [
+        []
+      ],
+      "moduli": []
+    }
+  },
+  "arrows": {
+    "i_split": {
+      "source": "K",
+      "target": "S",
+      "kind": "modular",
+      "matrix": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "p_split": {
+      "source": "S",
+      "target": "Q",
+      "kind": "modular",
+      "matrix": [
+        [
+          1,
+          0
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "s_split": {
+      "source": "Q",
+      "target": "S",
+      "kind": "modular",
+      "matrix": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "i_twist": {
+      "source": "K",
+      "target": "N",
+      "kind": "modular",
+      "matrix": [
+        [
+          2
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "p_twist": {
+      "source": "N",
+      "target": "Q",
+      "kind": "modular",
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "zero": {
+      "source": "K",
+      "target": "Q",
+      "kind": "modular",
+      "matrix": [
+        [
+          0
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "in_zero": {
+      "source": "Z",
+      "target": "K",
+      "kind": "modular",
+      "matrix": [
+        []
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "out_zero": {
+      "source": "Q",
+      "target": "Z",
+      "kind": "modular",
+      "matrix": [],
+      "offset": []
+    },
+    "mod2": {
+      "source": "R6",
+      "target": "R2",
+      "kind": "modular",
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "mod3": {
+      "source": "R6",
+      "target": "R3",
+      "kind": "modular",
+      "matrix": [
+        [
+          1
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "crt": {
+      "source": "R6",
+      "target": "R23",
+      "kind": "modular",
+      "matrix": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "uncrt": {
+      "source": "R23",
+      "target": "R6",
+      "kind": "modular",
+      "matrix": [
+        [
+          3,
+          4
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "pr2": {
+      "source": "R23",
+      "target": "R2",
+      "kind": "modular",
+      "matrix": [
+        [
+          1,
+          0
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "pr3": {
+      "source": "R23",
+      "target": "R3",
+      "kind": "modular",
+      "matrix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "to1_2": {
+      "source": "R2",
+      "target": "R1",
+      "kind": "modular",
+      "matrix": [],
+      "offset": []
+    },
+    "to1_3": {
+      "source": "R3",
+      "target": "R1",
+      "kind": "modular",
+      "matrix": [],
+      "offset": []
+    }
+  },
+  "equations": [
+    {
+      "id": "split_zero",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          0
+        ]
+      ],
+      "left_offset": [
+        0
+      ],
+      "right_matrix": [
+        [
+          0
+        ]
+      ],
+      "right_offset": [
+        0
+      ],
+      "witness": null
+    },
+    {
+      "id": "twist_zero",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          0
+        ]
+      ],
+      "left_offset": [
+        0
+      ],
+      "right_matrix": [
+        [
+          0
+        ]
+      ],
+      "right_offset": [
+        0
+      ],
+      "witness": null
+    },
+    {
+      "id": "split_section",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          1
+        ]
+      ],
+      "left_offset": [
+        0
+      ],
+      "right_matrix": [
+        [
+          1
+        ]
+      ],
+      "right_offset": [
+        0
+      ],
+      "witness": null
+    },
+    {
+      "id": "crt_to_2",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          1
+        ]
+      ],
+      "left_offset": [
+        0
+      ],
+      "right_matrix": [
+        [
+          1
+        ]
+      ],
+      "right_offset": [
+        0
+      ],
+      "witness": null
+    },
+    {
+      "id": "crt_to_3",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          1
+        ]
+      ],
+      "left_offset": [
+        0
+      ],
+      "right_matrix": [
+        [
+          1
+        ]
+      ],
+      "right_offset": [
+        0
+      ],
+      "witness": null
+    },
+    {
+      "id": "crt_inverse_6",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          1
+        ]
+      ],
+      "left_offset": [
+        0
+      ],
+      "right_matrix": [
+        [
+          1
+        ]
+      ],
+      "right_offset": [
+        0
+      ],
+      "witness": null
+    },
+    {
+      "id": "crt_inverse_23",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "left_offset": [
+        0,
+        0
+      ],
+      "right_matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "right_offset": [
+        0,
+        0
+      ],
+      "witness": null
+    },
+    {
+      "id": "crt_square",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [],
+      "left_offset": [],
+      "right_matrix": [],
+      "right_offset": [],
+      "witness": null
+    }
+  ],
+  "exact_sequences": [
+    {
+      "id": "split",
+      "valid": true,
+      "injective": true,
+      "surjective": true,
+      "image": [
+        0,
+        2
+      ],
+      "kernel": [
+        0,
+        2
+      ],
+      "fibers": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "split": true,
+      "section": {
+        "map": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ]
+      },
+      "transversal": [
+        0,
+        1
+      ],
+      "cocycle": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "twist_verified": true
+    },
+    {
+      "id": "twisted",
+      "valid": true,
+      "injective": true,
+      "surjective": true,
+      "image": [
+        0,
+        2
+      ],
+      "kernel": [
+        0,
+        2
+      ],
+      "fibers": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "split": false,
+      "section": null,
+      "transversal": [
+        0,
+        1
+      ],
+      "cocycle": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "twist_verified": true
+    }
+  ],
+  "adjunctions": [],
+  "pullbacks": [],
+  "dimensions": []
+}

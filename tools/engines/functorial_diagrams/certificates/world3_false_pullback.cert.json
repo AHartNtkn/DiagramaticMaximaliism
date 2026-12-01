@@ -1,0 +1,243 @@
+{
+  "schema": "Q77/certificate/1",
+  "input_sha256": "c8619f5fd892bc7799a3cc2db859968243b3faee7b2f9ea180a757add0d4ebbd",
+  "id": "world3_false_pullback",
+  "status": "obstructed",
+  "objects": {
+    "P": {
+      "kind": "polytope",
+      "dimension": 4,
+      "points": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "A": {
+      "kind": "polytope",
+      "dimension": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "B": {
+      "kind": "polytope",
+      "dimension": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "C": {
+      "kind": "polytope",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "arrows": {
+    "p": {
+      "source": "P",
+      "target": "A",
+      "kind": "affine",
+      "matrix": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "q": {
+      "source": "P",
+      "target": "B",
+      "kind": "affine",
+      "matrix": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "f": {
+      "source": "A",
+      "target": "C",
+      "kind": "affine",
+      "matrix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "g": {
+      "source": "B",
+      "target": "C",
+      "kind": "affine",
+      "matrix": [
+        [
+          0,
+          1
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    }
+  },
+  "equations": [
+    {
+      "id": "commuting",
+      "valid": true,
+      "scope": "full_native_domain",
+      "left_matrix": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "left_offset": [
+        0
+      ],
+      "right_matrix": [
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "right_offset": [
+        0
+      ],
+      "witness": null
+    }
+  ],
+  "exact_sequences": [],
+  "adjunctions": [],
+  "pullbacks": [
+    {
+      "id": "false_fiber_product",
+      "valid": false,
+      "commutes": true,
+      "injective": false,
+      "onto": true,
+      "fiber_generators": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "comparison_rank": 3
+    }
+  ],
+  "dimensions": []
+}

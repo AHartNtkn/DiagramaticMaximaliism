@@ -1,0 +1,146 @@
+{
+  "schema": "Q77/1",
+  "id": "world2_inflation",
+  "title": "Thresholds force joint affine dimension",
+  "objects": {
+    "C4": {
+      "kind": "poset",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "leq": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          true,
+          true
+        ],
+        [
+          false,
+          false,
+          false,
+          true
+        ]
+      ]
+    },
+    "T1": {
+      "kind": "poset",
+      "labels": [
+        "0",
+        "1"
+      ],
+      "leq": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    "T2": {
+      "kind": "poset",
+      "labels": [
+        "0",
+        "1"
+      ],
+      "leq": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    },
+    "T3": {
+      "kind": "poset",
+      "labels": [
+        "0",
+        "1"
+      ],
+      "leq": [
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          true
+        ]
+      ]
+    }
+  },
+  "arrows": {
+    "cut1": {
+      "source": "C4",
+      "target": "T1",
+      "map": [
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    "cut2": {
+      "source": "C4",
+      "target": "T2",
+      "map": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "cut3": {
+      "source": "C4",
+      "target": "T3",
+      "map": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "equations": [],
+  "exact_sequences": [],
+  "adjunctions": [],
+  "pullbacks": [],
+  "dimension_claims": [
+    {
+      "id": "thresholds",
+      "kind": "threshold_family",
+      "source": "C4",
+      "arrows": [
+        "cut1",
+        "cut2",
+        "cut3"
+      ]
+    },
+    {
+      "id": "collision",
+      "kind": "affine_collision",
+      "arrow": "cut3"
+    }
+  ]
+}

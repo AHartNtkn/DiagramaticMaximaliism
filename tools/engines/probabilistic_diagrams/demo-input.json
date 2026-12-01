@@ -1,0 +1,608 @@
+{
+  "schema": "q78-input-v1",
+  "systems": [
+    {
+      "id": "chain",
+      "kind": "table",
+      "title": "Chain: X → Z → Y",
+      "joint": [
+        [
+          [
+            "3/10",
+            "1/40"
+          ],
+          [
+            "3/40",
+            "1/10"
+          ]
+        ],
+        [
+          [
+            "1/10",
+            "3/40"
+          ],
+          [
+            "1/40",
+            "3/10"
+          ]
+        ]
+      ],
+      "dag": [
+        [
+          "X",
+          "Z"
+        ],
+        [
+          "Z",
+          "Y"
+        ]
+      ]
+    },
+    {
+      "id": "collider",
+      "kind": "table",
+      "title": "Collider: X → Z ← Y",
+      "joint": [
+        [
+          [
+            "9/40",
+            "1/40"
+          ],
+          [
+            "1/20",
+            "1/5"
+          ]
+        ],
+        [
+          [
+            "1/20",
+            "1/5"
+          ],
+          [
+            "1/40",
+            "9/40"
+          ]
+        ]
+      ],
+      "dag": [
+        [
+          "X",
+          "Z"
+        ],
+        [
+          "Y",
+          "Z"
+        ]
+      ]
+    },
+    {
+      "id": "simpson",
+      "kind": "table",
+      "title": "Simpson reversal",
+      "joint": [
+        [
+          [
+            "9/100",
+            "9/200"
+          ],
+          [
+            "9/25",
+            "1/200"
+          ]
+        ],
+        [
+          [
+            "1/200",
+            "9/25"
+          ],
+          [
+            "9/200",
+            "9/100"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "quadratic",
+      "kind": "transport",
+      "title": "Quadratic cost · strict Monge",
+      "x": [
+        "0",
+        "1",
+        "3"
+      ],
+      "y": [
+        "0",
+        "2",
+        "4"
+      ],
+      "mu": [
+        "1/4",
+        "1/2",
+        "1/4"
+      ],
+      "nu": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ],
+      "cost": [
+        [
+          "0",
+          "4",
+          "16"
+        ],
+        [
+          "1",
+          "1",
+          "9"
+        ],
+        [
+          "9",
+          "1",
+          "1"
+        ]
+      ],
+      "candidate": [
+        [
+          "1/12",
+          "1/12",
+          "1/12"
+        ],
+        [
+          "1/6",
+          "1/6",
+          "1/6"
+        ],
+        [
+          "1/12",
+          "1/12",
+          "1/12"
+        ]
+      ]
+    },
+    {
+      "id": "crossing",
+      "kind": "transport",
+      "title": "Non-Monge cost · crossing required",
+      "x": [
+        "0",
+        "1"
+      ],
+      "y": [
+        "0",
+        "1"
+      ],
+      "mu": [
+        "1/2",
+        "1/2"
+      ],
+      "nu": [
+        "1/2",
+        "1/2"
+      ],
+      "cost": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "candidate": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ]
+    },
+    {
+      "id": "weak-tie",
+      "kind": "transport",
+      "title": "Weak Monge · crossing can tie",
+      "x": [
+        "0",
+        "1"
+      ],
+      "y": [
+        "2",
+        "3"
+      ],
+      "mu": [
+        "1/2",
+        "1/2"
+      ],
+      "nu": [
+        "1/2",
+        "1/2"
+      ],
+      "cost": [
+        [
+          "2",
+          "3"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "candidate": [
+        [
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "reversible",
+      "kind": "markov",
+      "title": "Reversible · detailed balance",
+      "transition": [
+        [
+          "3/4",
+          "1/6",
+          "1/12"
+        ],
+        [
+          "1/4",
+          "5/8",
+          "1/8"
+        ],
+        [
+          "1/4",
+          "1/4",
+          "1/2"
+        ]
+      ],
+      "stationary": [
+        "1/2",
+        "1/3",
+        "1/6"
+      ]
+    },
+    {
+      "id": "cyclic",
+      "kind": "markov",
+      "title": "Directed cycle · stationary flux",
+      "transition": [
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ]
+      ],
+      "stationary": [
+        "1/3",
+        "1/3",
+        "1/3"
+      ]
+    },
+    {
+      "id": "fair-walk",
+      "kind": "martingale",
+      "title": "Fair random walk · bounded cuts",
+      "nodes": [
+        {
+          "id": "r",
+          "parent": null,
+          "prob": "1",
+          "value": "0"
+        },
+        {
+          "id": "r0",
+          "parent": "r",
+          "prob": "1/2",
+          "value": "-1"
+        },
+        {
+          "id": "r1",
+          "parent": "r",
+          "prob": "1/2",
+          "value": "1"
+        },
+        {
+          "id": "r00",
+          "parent": "r0",
+          "prob": "1/2",
+          "value": "-2"
+        },
+        {
+          "id": "r01",
+          "parent": "r0",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r10",
+          "parent": "r1",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r11",
+          "parent": "r1",
+          "prob": "1/2",
+          "value": "2"
+        },
+        {
+          "id": "r000",
+          "parent": "r00",
+          "prob": "1/2",
+          "value": "-3"
+        },
+        {
+          "id": "r001",
+          "parent": "r00",
+          "prob": "1/2",
+          "value": "-1"
+        },
+        {
+          "id": "r010",
+          "parent": "r01",
+          "prob": "1/2",
+          "value": "-1"
+        },
+        {
+          "id": "r011",
+          "parent": "r01",
+          "prob": "1/2",
+          "value": "1"
+        },
+        {
+          "id": "r100",
+          "parent": "r10",
+          "prob": "1/2",
+          "value": "-1"
+        },
+        {
+          "id": "r101",
+          "parent": "r10",
+          "prob": "1/2",
+          "value": "1"
+        },
+        {
+          "id": "r110",
+          "parent": "r11",
+          "prob": "1/2",
+          "value": "1"
+        },
+        {
+          "id": "r111",
+          "parent": "r11",
+          "prob": "1/2",
+          "value": "3"
+        },
+        {
+          "id": "r0000",
+          "parent": "r000",
+          "prob": "1/2",
+          "value": "-4"
+        },
+        {
+          "id": "r0001",
+          "parent": "r000",
+          "prob": "1/2",
+          "value": "-2"
+        },
+        {
+          "id": "r0010",
+          "parent": "r001",
+          "prob": "1/2",
+          "value": "-2"
+        },
+        {
+          "id": "r0011",
+          "parent": "r001",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r0100",
+          "parent": "r010",
+          "prob": "1/2",
+          "value": "-2"
+        },
+        {
+          "id": "r0101",
+          "parent": "r010",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r0110",
+          "parent": "r011",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r0111",
+          "parent": "r011",
+          "prob": "1/2",
+          "value": "2"
+        },
+        {
+          "id": "r1000",
+          "parent": "r100",
+          "prob": "1/2",
+          "value": "-2"
+        },
+        {
+          "id": "r1001",
+          "parent": "r100",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r1010",
+          "parent": "r101",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r1011",
+          "parent": "r101",
+          "prob": "1/2",
+          "value": "2"
+        },
+        {
+          "id": "r1100",
+          "parent": "r110",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "r1101",
+          "parent": "r110",
+          "prob": "1/2",
+          "value": "2"
+        },
+        {
+          "id": "r1110",
+          "parent": "r111",
+          "prob": "1/2",
+          "value": "2"
+        },
+        {
+          "id": "r1111",
+          "parent": "r111",
+          "prob": "1/2",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "doubling",
+      "kind": "martingale",
+      "title": "Doubling survival · escaping first moment",
+      "nodes": [
+        {
+          "id": "alive_0",
+          "parent": null,
+          "prob": "1",
+          "value": "1"
+        },
+        {
+          "id": "alive_1",
+          "parent": "alive_0",
+          "prob": "1/2",
+          "value": "2"
+        },
+        {
+          "id": "dead_1",
+          "parent": "alive_0",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "alive_2",
+          "parent": "alive_1",
+          "prob": "1/2",
+          "value": "4"
+        },
+        {
+          "id": "dead_2",
+          "parent": "alive_1",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "alive_3",
+          "parent": "alive_2",
+          "prob": "1/2",
+          "value": "8"
+        },
+        {
+          "id": "dead_3",
+          "parent": "alive_2",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "alive_4",
+          "parent": "alive_3",
+          "prob": "1/2",
+          "value": "16"
+        },
+        {
+          "id": "dead_4",
+          "parent": "alive_3",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "alive_5",
+          "parent": "alive_4",
+          "prob": "1/2",
+          "value": "32"
+        },
+        {
+          "id": "dead_5",
+          "parent": "alive_4",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "alive_6",
+          "parent": "alive_5",
+          "prob": "1/2",
+          "value": "64"
+        },
+        {
+          "id": "dead_6",
+          "parent": "alive_5",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "alive_7",
+          "parent": "alive_6",
+          "prob": "1/2",
+          "value": "128"
+        },
+        {
+          "id": "dead_7",
+          "parent": "alive_6",
+          "prob": "1/2",
+          "value": "0"
+        },
+        {
+          "id": "alive_8",
+          "parent": "alive_7",
+          "prob": "1/2",
+          "value": "256"
+        },
+        {
+          "id": "dead_8",
+          "parent": "alive_7",
+          "prob": "1/2",
+          "value": "0"
+        }
+      ],
+      "tail": {
+        "survival": "1/2",
+        "initial": "1",
+        "horizon": 8
+      }
+    }
+  ]
+}

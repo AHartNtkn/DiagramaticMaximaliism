@@ -1,6 +1,6 @@
 # Integrated Diagrammatic Engines (`tools/engines/`)
 
-Every verified executable engine from the closed foundational studies (`Q56`–`Q67`, `Q69`–`Q75`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
+Every verified executable engine from the closed foundational studies (`Q56`–`Q78`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
 
 Full mathematical proofs, freeze manifests, and verbatim researcher bundles remain preserved byte-for-byte in [`archive/docs/research/responses/incorporated/`](../../archive/docs/research/responses/incorporated/README.md).
 
@@ -22,6 +22,10 @@ Full mathematical proofs, freeze manifests, and verbatim researcher bundles rema
 | `sonc_proofs/` | `Q70` | Exact rational Newton-polytope / SONC circuit prover, rational-SOS fallback & cone obstructions | [Q70](../../archive/docs/research/addressed/Q70.md) |
 | `visual_counterexamples/` | `Q74` | Pareto-optimal visual counterexample synthesis, critical obstructions & refutation-by-dragging | [Q74](../../archive/docs/research/addressed/Q74.md) |
 | `proof_nets/` | `Q65` | MLL Danos–Regnier proof nets, 1-call spatial witnesses, sharing graphs & DPO confluence boundary | [Q65](../../archive/docs/research/addressed/Q65.md) |
+| `parametric_zoom/` | `Q68` | Certified parametric schematics $\mathcal{S}(n)$, small-$n$ deception rejection & hierarchical quotient/fiber zooming | [Q68](../../archive/docs/research/addressed/Q68.md) |
+| `algorithm_geometry/` | `Q76` | Law-absorbing algorithm execution geometry (Euclid/Bézout, integer max-flow, wiring sort & Gale–Shapley) | [Q76](../../archive/docs/research/addressed/Q76.md) |
+| `functorial_diagrams/` | `Q77` | Simultaneous functorial substrates for exact sequences, Galois adjunctions & affine pullbacks | [Q77](../../archive/docs/research/addressed/Q77.md) |
+| `probabilistic_diagrams/` | `Q78` | Rank-1 conditioning mosaics, Kantorovich optimal-transport couplings & martingale barycenter trees | [Q78](../../archive/docs/research/addressed/Q78.md) |
 
 ## Optional-SymPy Symbolic & Continuous Engines
 

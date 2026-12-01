@@ -1,0 +1,171 @@
+{
+  "schema": "Q77/certificate/1",
+  "input_sha256": "6c630450c7dde42d44f9a67fdbb66d521353a60286f80a353636f7cd689c07f9",
+  "id": "world2_inflation",
+  "status": "realized",
+  "objects": {
+    "C4": {
+      "kind": "poset",
+      "dimension": 3,
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "upsets": [
+        [
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "T1": {
+      "kind": "poset",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upsets": [
+        [
+          1
+        ]
+      ]
+    },
+    "T2": {
+      "kind": "poset",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upsets": [
+        [
+          1
+        ]
+      ]
+    },
+    "T3": {
+      "kind": "poset",
+      "dimension": 1,
+      "points": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upsets": [
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "arrows": {
+    "cut1": {
+      "source": "C4",
+      "target": "T1",
+      "kind": "order",
+      "matrix": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "cut2": {
+      "source": "C4",
+      "target": "T2",
+      "kind": "order",
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    },
+    "cut3": {
+      "source": "C4",
+      "target": "T3",
+      "kind": "order",
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "offset": [
+        0
+      ]
+    }
+  },
+  "equations": [],
+  "exact_sequences": [],
+  "adjunctions": [],
+  "pullbacks": [],
+  "dimensions": [
+    {
+      "id": "thresholds",
+      "kind": "threshold_family",
+      "lower": 3,
+      "upper": 3,
+      "optimal": true,
+      "individual_max": 1,
+      "source": "C4",
+      "thresholds": 3
+    },
+    {
+      "id": "collision",
+      "kind": "affine_collision",
+      "lower": 2,
+      "upper": 3,
+      "optimal": false,
+      "individual_max": 1,
+      "arrow": "cut3"
+    }
+  ]
+}

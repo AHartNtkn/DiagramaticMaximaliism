@@ -1,0 +1,205 @@
+{
+  "schema": "Q77/1",
+  "id": "world3_noncommuting",
+  "title": "A valid affine square that does not commute",
+  "objects": {
+    "P": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "A": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "B": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "C": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "arrows": {
+    "p": {
+      "source": "P",
+      "target": "A",
+      "images": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "q": {
+      "source": "P",
+      "target": "B",
+      "images": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "f": {
+      "source": "A",
+      "target": "C",
+      "images": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "g": {
+      "source": "B",
+      "target": "C",
+      "images": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    "h": {
+      "source": "P",
+      "target": "C",
+      "images": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "equations": [
+    {
+      "id": "broken_square",
+      "source": "P",
+      "left": [
+        "p",
+        "f"
+      ],
+      "right": [
+        "q",
+        "g"
+      ]
+    }
+  ],
+  "exact_sequences": [],
+  "adjunctions": [],
+  "pullbacks": [],
+  "dimension_claims": []
+}

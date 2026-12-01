@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Q68 · Parametric schematics &amp; semantic zoom</title>
+  <style>
+    :root{--ink:#233b44;--muted:#5d7178;--line:#d4dfdf;--paper:#f4f6f3;--teal:#126b72;--amber:#b77a23;--white:#fff;--pale:#e7f0ee}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select,input{font:inherit}button,select{border:1px solid #b8cccd;border-radius:6px;background:var(--white);color:var(--ink)}button{padding:8px 13px;cursor:pointer}button:hover{background:var(--pale)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dca84f;outline-offset:3px}select{padding:8px 32px 8px 10px;max-width:100%}[hidden]{display:none!important}h1,h2,h3,p{margin-top:0}h1{font:600 clamp(22px,3.1vw,34px)/1.2 Georgia,serif;letter-spacing:-.5px;margin-bottom:8px}h2{font-size:17px;line-height:1.3;margin-bottom:5px}h3{font-size:13px;letter-spacing:.02em;margin-bottom:7px}p{margin-bottom:12px}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}code{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto;background:#f3f6f5;padding:11px;border-radius:5px}header{border-top:5px solid var(--teal);padding:25px clamp(16px,4vw,54px) 20px;background:#fff;border-bottom:1px solid var(--line)}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:750;color:var(--teal);text-transform:uppercase;margin-bottom:9px}.header-bottom{display:flex;align-items:center;gap:18px;justify-content:space-between}.header-bottom p{color:var(--muted);max-width:820px;margin-bottom:0}.status{font-size:11px;white-space:nowrap;border:1px solid #b8d7cd;padding:5px 8px;border-radius:4px;color:#226249;background:#edf6f0}.app{max-width:1600px;margin:auto;padding:20px clamp(14px,3.5vw,46px) 35px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:17px;margin-bottom:16px}.tabs{display:inline-flex;border:1px solid var(--line);padding:3px;border-radius:8px;background:#fff}.tabs button{border:0;background:transparent;border-radius:5px;font-size:13px;font-weight:650}.tabs button[aria-selected=true]{background:var(--teal);color:#fff}.controls{display:flex;gap:13px;align-items:center;flex:1;flex-wrap:wrap}.controls label{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted)}.select-group{display:flex;align-items:center;gap:8px}.slider-group{display:flex;gap:10px;align-items:center}.slider-group input{width:140px;accent-color:var(--teal)}.slider-group button{padding:4px 10px}.number{min-width:35px;text-align:center;padding:3px 7px;border-radius:5px;background:var(--teal);color:#fff;font-weight:700}.workspace{display:grid;grid-template-columns:minmax(285px,.85fr) minmax(450px,1.65fr);gap:18px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 4px #213b4104}.card-header{padding:18px 20px 13px;border-bottom:1px solid #e3e9e7}.card-header p{font-size:12px;color:var(--muted);margin:0}.card-body{padding:17px 20px}.panel-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:6px}.small-title{font-size:14px}.template{padding:8px 3px}.template svg{display:block;width:100%;height:auto}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;border-left:3px solid var(--teal);padding:8px 10px;background:#f0f6f4;margin:9px 0 15px}.notice{padding:9px 11px;border-radius:5px;font-size:12px;margin:15px 0}.success{background:#edf6f0;border:1px solid #cbe0d1;color:#285c3e}.warning{background:#fff5df;border:1px solid #edd4a1;color:#76551d}.fine-print{font-size:11px;color:var(--muted);line-height:1.6}.contract{padding-left:18px;margin:10px 0;font-size:12px}.contract li{padding-bottom:7px}.render-header{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.full-control{font-size:11px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:5px}.full-control input{accent-color:var(--teal)}.diagram{width:100%;min-height:260px;background:linear-gradient(0deg,#fdfefd,#fff)}.diagram svg{display:block;width:100%;height:auto;max-height:660px}.diagram [data-zoom-node]{cursor:pointer}.diagram [data-zoom-node]:hover>circle,.diagram [data-zoom-node]:hover>rect{stroke:#d38727;stroke-width:3}.diagram [data-zoom-node]:focus{outline:none}.diagram [data-zoom-node]:focus>circle,.diagram [data-zoom-node]:focus>rect{stroke:#d38727;stroke-width:3}.counts{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);background:#f7faf8}.count{flex:1;min-width:90px;padding:12px 14px;border-right:1px solid #e0e7e3}.count:last-child{border-right:0}.count b{display:block;font:600 22px/1.2 Georgia,serif;color:var(--teal)}.count span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:5px}.render-note{padding:12px 17px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}details{border-top:1px solid #e0e8e5;padding:9px 0;font-size:12px}summary{cursor:pointer;color:#405c65;font-weight:600}summary:hover{color:var(--teal)}details>code{display:block;margin:9px 0}.level-strip{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.level{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:3px 5px;font-size:10px;color:var(--muted)}.level b{font-size:11px}.level.active{background:var(--teal);border-color:var(--teal);color:white}.level-arrow{font-size:10px;color:#8c9da2}.fiber-summary{font-size:12px;padding:10px;background:#f0f6f4;border-radius:5px}.hidden-distinctions{font-size:12px;background:#fff7e9;padding:10px 12px;border-left:3px solid #e7bd70;margin:14px 0}.hidden-distinctions p{margin:0}.hidden-distinctions ul{padding-left:15px;margin:0}.boundary-panel,.refinement-panel{font-size:12px;margin:15px 0}.compact{display:grid;grid-template-columns:1fr auto;gap:5px;margin:8px 0;padding:10px;background:#f3f6f5}.compact dt,.compact dd{margin:0}.compact dd{font-family:ui-monospace,monospace;color:var(--teal)}.law-panel{grid-column:1/-1}.law-ledger{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.06em}td,th{padding:10px 13px;border-bottom:1px solid #e5ebe8;vertical-align:top}tr:last-child td{border-bottom:0}.truth{font-size:11px;border-radius:4px;padding:3px 7px}.yes{background:#e7f3e8;color:#2e683a}.no{background:#fae8e3;color:#9b4835}.law-ledger>.fine-print{padding:12px 13px 0;margin:0}.support{margin-top:18px;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:9px}.support>details{border:0;padding:0}.support>details>summary{font-size:13px}.support p{font-size:12px;color:var(--muted);margin-top:9px}.app-error{color:#9d302c;background:#fff0ed;white-space:pre-wrap}.app-error:empty{display:none}.app-error:not(:empty){border:1px solid #edc1b7;border-radius:6px;padding:12px;margin-bottom:15px}footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;font-size:10px;color:#6c7e84}footer code{font-size:9px;word-break:break-all}@media(max-width:930px){.workspace{grid-template-columns:1fr}.header-bottom{align-items:flex-start}.status{display:none}.diagram svg{max-height:650px}.card-header,.card-body{padding-left:15px;padding-right:15px}}@media(max-width:520px){header{padding:20px 16px 16px}.app{padding:14px 10px 26px}.toolbar{gap:11px}.controls{gap:9px}.select-group{width:100%}.select-group select{flex:1;min-width:0}.render-header{display:block}.full-control{margin-top:10px}.count{min-width:82px;padding:10px}.count b{font-size:19px}.slider-group input{width:120px}.workspace{gap:12px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Q68 · Executable research instrument</div>
+  <h1>Parametric schematics &amp; semantic zoom</h1>
+  <div class="header-bottom"><p>A finite induction rule beside its decoded instances; exact quotient maps beside the distinctions they identify.</p><span class="status">VERIFIED AT BUILD · OFFLINE</span></div>
+</header>
+<main class="app">
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Viewer mode"><button id="mode-schematic" role="tab" aria-selected="true">Parametric families</button><button id="mode-hierarchy" role="tab" aria-selected="false">Quotient zoom</button></div>
+    <div id="schematic-controls" class="controls">
+      <div class="select-group"><label for="schematic-select">FAMILY</label><select id="schematic-select" aria-label="Certified schematic"></select></div>
+      <div class="slider-group"><button id="n-prev" aria-label="Previous n">−</button><label for="n-slider">n</label><input id="n-slider" type="range" min="1" max="12" step="1" value="1"><output id="n-value" class="number" for="n-slider">1</output><button id="n-next" aria-label="Next n">+</button></div>
+    </div>
+    <div id="hierarchy-controls" class="controls" hidden><div class="select-group"><label for="hierarchy-select">STRUCTURE</label><select id="hierarchy-select" aria-label="Certified hierarchy"></select></div><button id="zoom-out">↑ Zoom out</button></div>
+  </div>
+  <div id="app-error" class="app-error" role="alert"></div>
+  <div class="workspace">
+    <section id="schematic-panel" class="card">
+      <div class="card-header"><div class="panel-tag">01 · Finite symbolic certificate</div><h2 id="schematic-kind"></h2><p>This panel denotes an unbounded family through a checked rule.</p></div>
+      <div class="card-body">
+        <div id="schematic-diagram" class="template"></div>
+        <div id="formula" class="formula"></div>
+        <ul class="contract"><li>The base instance and successor interface are explicit certificate obligations.</li><li>Hatching and ellipsis denote a decoder rule; they are not evidence from a few examples.</li><li>Growing residues use wrap replacement. An inclusion of residue sets does not assert a group embedding.</li></ul>
+        <div id="preview-agreement" class="notice"></div>
+        <details><summary>Checked induction certificate</summary><pre id="certificate-details"></pre></details>
+        <p class="fine-print">The standalone Python checker verifies the accepted grammar before this HTML is built. Slider counts are independently recalculated by the embedded JavaScript. A finite preview is not the uniform proof.</p>
+      </div>
+    </section>
+    <section id="hierarchy-panel" class="card" hidden>
+      <div class="card-header"><div class="panel-tag">01 · Certified maps and exact fibers</div><h2>Original indices remain recoverable</h2><p>Fine to coarse, left to right. Each click follows one map in reverse.</p></div>
+      <div class="card-body">
+        <div id="level-strip" class="level-strip"></div>
+        <p id="fiber-summary" class="fiber-summary"></p>
+        <div id="fiber-members"></div>
+        <div id="hidden-distinctions" class="hidden-distinctions"></div>
+        <div id="boundary-panel" class="boundary-panel"></div>
+        <div id="refinement-panel" class="refinement-panel"></div>
+        <div id="factor-panel" class="refinement-panel"></div>
+        <details><summary>Checked costs for the declared complete view</summary><p class="fine-print">These certificate measurements compare complete views: two binary operation tables for rings and one for groups. This panel draws multiplication and provides all operations as exact data above. Its actual drawn cell count is reported beside the display.</p><pre id="metrics-details"></pre></details>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header render-header"><div><div class="panel-tag">02 · Decoded display</div><h2 id="render-title"></h2><p id="render-subtitle"></p></div><label id="full-control" class="full-control"><input id="full-render" type="checkbox">Larger render cap</label></div>
+      <div id="diagram" class="diagram"></div>
+      <div id="counts" class="counts" aria-live="polite"></div>
+      <div id="render-note" class="render-note"></div>
+    </section>
+    <section id="law-panel" class="card law-panel" hidden><div class="card-header"><div class="panel-tag">03 · Scope-aware evidence</div><h2>Verified law ledger</h2><p>Compare the original structure with the whole current quotient.</p></div><div id="law-ledger" class="card-body law-ledger"></div></section>
+  </div>
+  <section class="support"><details><summary>Deception controls and exact rejection steps</summary><p>These examples distinguish finite agreement from an accepted uniform induction certificate.</p><div id="deception-list"></div></details></section>
+  <section class="support"><details><summary>Q58 cue classes and explicit semantic bridges</summary><div id="warrant-list" class="law-ledger"></div></details></section>
+  <footer><span id="bundle-summary"></span><span>Bundle SHA-256 <code>@@BUNDLE_SHA256@@</code></span></footer>
+</main>
+<script id="q68-bundle" type="application/json">@@BUNDLE_JSON@@</script>
+<script>@@VIEWER_JS@@</script>
+<script>window.Q68_APP = Q68Viewer.mount(document, JSON.parse(document.getElementById('q68-bundle').textContent));</script>
+</body>
+</html>

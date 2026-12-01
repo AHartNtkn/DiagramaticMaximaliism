@@ -1,0 +1,201 @@
+{
+  "schema": "Q77/1",
+  "id": "world3_false_pullback",
+  "title": "A commuting cone with a hidden coupling parameter",
+  "objects": {
+    "P": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "A": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "B": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "C": {
+      "kind": "polytope",
+      "vertices": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "arrows": {
+    "p": {
+      "source": "P",
+      "target": "A",
+      "images": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "q": {
+      "source": "P",
+      "target": "B",
+      "images": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "f": {
+      "source": "A",
+      "target": "C",
+      "images": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "g": {
+      "source": "B",
+      "target": "C",
+      "images": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "equations": [
+    {
+      "id": "commuting",
+      "source": "P",
+      "left": [
+        "p",
+        "f"
+      ],
+      "right": [
+        "q",
+        "g"
+      ]
+    }
+  ],
+  "exact_sequences": [],
+  "adjunctions": [],
+  "pullbacks": [
+    {
+      "id": "false_fiber_product",
+      "apex": "P",
+      "left": "A",
+      "right": "B",
+      "base": "C",
+      "to_left": "p",
+      "to_right": "q",
+      "left_to_base": "f",
+      "right_to_base": "g"
+    }
+  ],
+  "dimension_claims": []
+}

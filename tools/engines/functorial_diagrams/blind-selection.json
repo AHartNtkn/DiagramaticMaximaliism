@@ -1,0 +1,56 @@
+{
+  "description": "One 8-element Boolean lattice with a randomly selected single Horn implication; Q is its nonchain fixed-point lattice. L is implication closure and R is inclusion. A paired negative control replaces only L by the valid monotone constant-top map.",
+  "inputs": {
+    "examples/blind.json": "494a3844621bf6966b4e1787299bda76ffe61d0edba8fbe239a309fefce314d9",
+    "examples/blind_negative.json": "2d9c12ae7e59ddd211406d0efb8e75b1e05fce926b38710bfd3b260dc2b951cb"
+  },
+  "manifest_sha256": "e66e713fb49dbdfc19535f72b898f54102bbc8bc0aaa411b051e1ad4caf12544",
+  "protocol": {
+    "allowed_documents_read": [
+      "SCHEMA.md",
+      "freeze-manifest.json",
+      "../upload/Q77-request-01.md"
+    ],
+    "expected_sha256": "946267fc00de57e834474ecac05b6cb9e5a21b9adaa6debaaa8df3a5c9ecbedb",
+    "expected_written_before_synthesis": true,
+    "limitations": "Local independent holdout selection and evaluation; timestamps are local records, not an externally attested chronology.",
+    "negative_control_change": "Only the left arrow finite map is replaced with constant top; all objects, native coordinates, equations and adjunction obligations remain unchanged.",
+    "reselection_permitted": false,
+    "selection_count": 1,
+    "sources_or_prior_inputs_read": false,
+    "verification_before_selection": true
+  },
+  "randomness": {
+    "atom_draw_order": [
+      2,
+      1,
+      0
+    ],
+    "conclusion_mask": 1,
+    "deterministic_expander": "Python random.Random(int.from_bytes(seed, big)); shuffle three atoms, choose premise size from [1,2], choose conclusion from remaining atoms, shuffle both element enumerations, generate opaque identifiers.",
+    "entropy_source": "Python secrets.token_bytes(32), supplied by OS randomness",
+    "premise_mask": 6,
+    "premise_size": 2,
+    "seed_hex": "eeb26c7d2f802e1de47927cc13ba501315fafde93a2a5f472f83cd63bb558db7",
+    "source_index_to_mask": [
+      2,
+      5,
+      3,
+      4,
+      7,
+      1,
+      6,
+      0
+    ],
+    "target_index_to_mask": [
+      3,
+      7,
+      5,
+      4,
+      1,
+      0,
+      2
+    ]
+  },
+  "selected_utc": "2026-12-01T17:29:03.150681+00:00"
+}

@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle cb7e656
+
+[Complete executable packages closing Q68 (`Q68-complete.zip`: parametric schematics $\mathcal{S}(n)$ & hierarchical zooming, `67` tests, `859` oracle cases, 48-element noncommutative ring holdout, `23`-file freeze), Q76 (`Q76-complete.zip`: law-absorbing algorithm execution geometry, `47` Python + `17` Node tests, `254` forged rejections, blind Gale–Shapley holdout, `21`-file freeze), Q77 (`Q77-deliverables.zip`: simultaneous functorial exact-sequence/Galois/pullback realizability, `70` tests, `9` isolated diagrams, `571` Node DOM events, blind nonchain lattice holdouts), and Q78 (`Q78-complete.zip`: conditioning mosaics, Kantorovich optimal transport & martingale trees, `52` tests, `814` Node comparisons, `384` mutation rejections, blind 4-point 2D OT holdout, `28`-file freeze) — all four pure Python + Node stdlib and integrated directly into `tools/engines/`](bundle-cb7e656/README.md)
+
 ## Bundle f608b7f
 
 [Companion executable packages closing Q63 (`Q63-package.zip`: `110` tests, blind Petersen `transfer_01`, `33`-file freeze), Q65 (`Q65-complete.zip`: `72` tests, `23` records / `6` holdouts, `378` views, DOM widths `1280`/`480`, `43`-file freeze), and Q72 (`Q72-resolution.zip`: `run_all.py --clean-room`, `85` tests, `9` isolated certificates, `24` forged rejections, `12` byte-identical outputs, `30`-file freeze) — all three pure Python + Node stdlib with empty-directory `-I checker.py` verification](bundle-f608b7f/README.md)
