@@ -1,0 +1,77 @@
+{
+  "schema": "cg/1",
+  "name": "Two-parameter homogeneous mean graph",
+  "states": [
+    "a",
+    "b",
+    "h"
+  ],
+  "parameters": [
+    "alpha",
+    "beta"
+  ],
+  "domain": [
+    "a > 0",
+    "b > 0",
+    "h >= 0"
+  ],
+  "equations": [
+    "h**2-alpha*(a**2+b**2)-beta*a*b"
+  ],
+  "functionals": {},
+  "fields": {},
+  "tasks": [
+    {
+      "kind": "inequality",
+      "lhs": "h",
+      "rhs": "(a+b)/2",
+      "relation": "<=",
+      "variables": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "display": {
+    "parameters": {
+      "alpha": 0,
+      "beta": 1
+    },
+    "ranges": {
+      "d": [
+        -1.08,
+        1.08
+      ],
+      "h": [
+        0,
+        1.8
+      ]
+    },
+    "cases": [
+      {
+        "alpha": 0,
+        "beta": 1
+      },
+      {
+        "alpha": "1/2",
+        "beta": 0
+      },
+      {
+        "alpha": "3/8",
+        "beta": "-1/4"
+      },
+      {
+        "alpha": "1/4",
+        "beta": "1/2"
+      },
+      {
+        "alpha": "1/4",
+        "beta": "-1/2"
+      },
+      {
+        "alpha": 0,
+        "beta": -1
+      }
+    ]
+  }
+}

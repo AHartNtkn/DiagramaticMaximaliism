@@ -1,0 +1,176 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "centered_half",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "offset": [
+        "1/4",
+        "1/4"
+      ]
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    3,
+    8,
+    32,
+    128,
+    1024,
+    4096
+  ],
+  "id": "grid_3",
+  "lines": [],
+  "notes": "Theorem: for N targets in the unit square, Euclidean nearest-site selection under L\u221e pointer noise has exact optimal radius 1/(2(ceil(sqrt(N))-1)). This grid attains it; the LP independently certifies its spacing subfamily.",
+  "points": [
+    {
+      "id": "p0_0",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "p0_1",
+      "xy": [
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p0_2",
+      "xy": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "p1_0",
+      "xy": [
+        "1/2",
+        "0"
+      ]
+    },
+    {
+      "id": "p1_1",
+      "xy": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p1_2",
+      "xy": [
+        "1/2",
+        "1"
+      ]
+    },
+    {
+      "id": "p2_0",
+      "xy": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "p2_1",
+      "xy": [
+        "1",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p2_2",
+      "xy": [
+        "1",
+        "1"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "targets",
+      "kind": "d2",
+      "sites": [
+        "p0_0",
+        "p0_1",
+        "p0_2",
+        "p1_0",
+        "p1_1",
+        "p1_2",
+        "p2_0",
+        "p2_1",
+        "p2_2"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "A": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "-1/2",
+          "1"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "b": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "c": [
+        "0",
+        "1"
+      ],
+      "id": "packing_step"
+    }
+  ],
+  "regions": [],
+  "required_laws": [
+    "euclidean_similarity"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [],
+  "title": "3 \u00d7 3 optimal D2 packing",
+  "world": "W2"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "orthogonal_parabolic_arms",
+  "title": "Orthogonal parabolic arms and horizontal tip chord",
+  "kind": "polynomial_path",
+  "layout_enabled": false,
+  "domain": [
+    "-3",
+    "3"
+  ],
+  "initial": "2",
+  "points": [
+    {
+      "id": "O",
+      "x": [
+        "0"
+      ],
+      "y": [
+        "0"
+      ]
+    },
+    {
+      "id": "H",
+      "x": [
+        "1"
+      ],
+      "y": [
+        "0"
+      ]
+    },
+    {
+      "id": "U",
+      "x": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "y": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "V",
+      "x": [
+        "0",
+        "1"
+      ],
+      "y": [
+        "-2",
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "oriented_area_positive",
+      "type": "orientation",
+      "points": [
+        "O",
+        "U",
+        "V"
+      ],
+      "relation": "positive"
+    },
+    {
+      "id": "arm_directions_parallel",
+      "type": "parallel",
+      "segments": [
+        [
+          "O",
+          "U"
+        ],
+        [
+          "O",
+          "V"
+        ]
+      ]
+    },
+    {
+      "id": "tip_chord_horizontal",
+      "type": "parallel",
+      "segments": [
+        [
+          "U",
+          "V"
+        ],
+        [
+          "O",
+          "H"
+        ]
+      ]
+    },
+    {
+      "id": "first_tip_on_axis",
+      "type": "collinear",
+      "points": [
+        "O",
+        "H",
+        "U"
+      ]
+    },
+    {
+      "id": "second_tip_on_axis",
+      "type": "collinear",
+      "points": [
+        "O",
+        "H",
+        "V"
+      ]
+    },
+    {
+      "id": "first_arm_collapsed",
+      "type": "coincident",
+      "points": [
+        "O",
+        "U"
+      ]
+    }
+  ],
+  "task": {
+    "predicate": "oriented_area_positive"
+  }
+}

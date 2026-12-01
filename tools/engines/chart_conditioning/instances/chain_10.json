@@ -1,0 +1,333 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "centered_half",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      "offset": [
+        "1/4",
+        "1/4"
+      ]
+    },
+    {
+      "id": "forbidden_scale",
+      "kind": "affine",
+      "matrix": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "base": "2",
+      "exponent_max": 0,
+      "exponent_min": -10,
+      "id": "log_destroys_midpoints",
+      "kind": "log_x"
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    8,
+    511,
+    512,
+    768,
+    1024,
+    1025
+  ],
+  "id": "chain_10",
+  "lines": [],
+  "notes": "Every permitted affine realization retains the midpoint equations. The global optimum is 2^(-n-1), proved over all two-dimensional affine orientations. A different chart law or multiple target panes is necessary above this threshold. The midpoint equations themselves are not positive-radius predicates under independent coordinate noise.",
+  "points": [
+    {
+      "id": "o",
+      "xy": [
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p0",
+      "xy": [
+        "1",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p1",
+      "xy": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p2",
+      "xy": [
+        "1/4",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p3",
+      "xy": [
+        "1/8",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p4",
+      "xy": [
+        "1/16",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p5",
+      "xy": [
+        "1/32",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p6",
+      "xy": [
+        "1/64",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p7",
+      "xy": [
+        "1/128",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p8",
+      "xy": [
+        "1/256",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p9",
+      "xy": [
+        "1/512",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p10",
+      "xy": [
+        "1/1024",
+        "1/2"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "targets",
+      "kind": "d2",
+      "sites": [
+        "o",
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ]
+    },
+    {
+      "axis": 0,
+      "id": "o_p10",
+      "kind": "order",
+      "left": "o",
+      "right": "p10"
+    },
+    {
+      "axis": 0,
+      "id": "p10_p9",
+      "kind": "order",
+      "left": "p10",
+      "right": "p9"
+    },
+    {
+      "axis": 0,
+      "id": "p9_p8",
+      "kind": "order",
+      "left": "p9",
+      "right": "p8"
+    },
+    {
+      "axis": 0,
+      "id": "p8_p7",
+      "kind": "order",
+      "left": "p8",
+      "right": "p7"
+    },
+    {
+      "axis": 0,
+      "id": "p7_p6",
+      "kind": "order",
+      "left": "p7",
+      "right": "p6"
+    },
+    {
+      "axis": 0,
+      "id": "p6_p5",
+      "kind": "order",
+      "left": "p6",
+      "right": "p5"
+    },
+    {
+      "axis": 0,
+      "id": "p5_p4",
+      "kind": "order",
+      "left": "p5",
+      "right": "p4"
+    },
+    {
+      "axis": 0,
+      "id": "p4_p3",
+      "kind": "order",
+      "left": "p4",
+      "right": "p3"
+    },
+    {
+      "axis": 0,
+      "id": "p3_p2",
+      "kind": "order",
+      "left": "p3",
+      "right": "p2"
+    },
+    {
+      "axis": 0,
+      "id": "p2_p1",
+      "kind": "order",
+      "left": "p2",
+      "right": "p1"
+    },
+    {
+      "axis": 0,
+      "id": "p1_p0",
+      "kind": "order",
+      "left": "p1",
+      "right": "p0"
+    }
+  ],
+  "programs": [
+    {
+      "A": [
+        [
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "-1/2048",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      "b": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "c": [
+        "0",
+        "0",
+        "1"
+      ],
+      "id": "affine_span"
+    }
+  ],
+  "regions": [],
+  "required_laws": [
+    "affine_combination",
+    "order_x"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [
+    {
+      "kind": "affine_chain",
+      "origin": "o",
+      "points": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "ratio": "1/2"
+    }
+  ],
+  "title": "Affine midpoint chain \u00b7 10 halvings",
+  "world": "W2"
+}

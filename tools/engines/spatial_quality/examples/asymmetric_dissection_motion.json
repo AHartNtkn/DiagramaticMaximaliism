@@ -1,0 +1,274 @@
+{
+  "description": "The vertical split is t and the horizontal split is 1/2. Diagonal symmetry and off-diagonal area equality hold only at t=1/2; the total partition area remains one.",
+  "family": {
+    "gestures": [
+      {
+        "id": "full",
+        "interval": [
+          "1/4",
+          "3/4"
+        ]
+      },
+      {
+        "id": "locked_at_half",
+        "interval": [
+          "1/2",
+          "1/2"
+        ]
+      }
+    ],
+    "interval": [
+      "1/4",
+      "3/4"
+    ],
+    "primitives": [
+      {
+        "id": "diagonal_symmetry",
+        "kind": "reflection",
+        "matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "points": [
+          "O00",
+          "O10",
+          "O11",
+          "O01",
+          "V0",
+          "V1",
+          "H0",
+          "H1",
+          "X"
+        ]
+      },
+      {
+        "id": "central_halfturn",
+        "kind": "rotation",
+        "matrix": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            -1
+          ]
+        ],
+        "offset": [
+          1,
+          1
+        ],
+        "points": [
+          "O00",
+          "O10",
+          "O11",
+          "O01",
+          "V0",
+          "V1",
+          "H0",
+          "H1",
+          "X"
+        ]
+      },
+      {
+        "id": "outer_convex",
+        "kind": "convex",
+        "polygon": "outer"
+      },
+      {
+        "id": "vertical_alignment",
+        "kind": "parallel",
+        "segments": [
+          "vertical",
+          "left"
+        ]
+      }
+    ],
+    "scene": {
+      "groups": {
+        "dissection": [
+          "bottom",
+          "right",
+          "top",
+          "left",
+          "vertical",
+          "horizontal"
+        ]
+      },
+      "points": {
+        "H0": [
+          0,
+          "1/2"
+        ],
+        "H1": [
+          1,
+          "1/2"
+        ],
+        "O00": [
+          0,
+          0
+        ],
+        "O01": [
+          0,
+          1
+        ],
+        "O10": [
+          1,
+          0
+        ],
+        "O11": [
+          1,
+          1
+        ],
+        "V0": [
+          [
+            0,
+            1
+          ],
+          0
+        ],
+        "V1": [
+          [
+            0,
+            1
+          ],
+          1
+        ],
+        "X": [
+          [
+            0,
+            1
+          ],
+          "1/2"
+        ]
+      },
+      "polygons": {
+        "lower_left": [
+          "O00",
+          "V0",
+          "X",
+          "H0"
+        ],
+        "lower_right": [
+          "V0",
+          "O10",
+          "H1",
+          "X"
+        ],
+        "outer": [
+          "O00",
+          "O10",
+          "O11",
+          "O01"
+        ],
+        "upper_left": [
+          "H0",
+          "X",
+          "V1",
+          "O01"
+        ],
+        "upper_right": [
+          "X",
+          "H1",
+          "O11",
+          "V1"
+        ]
+      },
+      "segments": {
+        "bottom": [
+          "O00",
+          "O10"
+        ],
+        "horizontal": [
+          "H0",
+          "H1"
+        ],
+        "left": [
+          "O01",
+          "O00"
+        ],
+        "right": [
+          "O10",
+          "O11"
+        ],
+        "top": [
+          "O11",
+          "O01"
+        ],
+        "vertical": [
+          "V0",
+          "V1"
+        ]
+      }
+    }
+  },
+  "mode": "continuous",
+  "name": "asymmetric_dissection_motion",
+  "quantities": [
+    {
+      "id": "total_area",
+      "terms": [
+        [
+          1,
+          "lower_left"
+        ],
+        [
+          1,
+          "lower_right"
+        ],
+        [
+          1,
+          "upper_right"
+        ],
+        [
+          1,
+          "upper_left"
+        ]
+      ]
+    },
+    {
+      "id": "offdiagonal_difference",
+      "terms": [
+        [
+          1,
+          "upper_left"
+        ],
+        [
+          -1,
+          "lower_right"
+        ]
+      ]
+    },
+    {
+      "id": "first_minus_second",
+      "terms": [
+        [
+          1,
+          "lower_left"
+        ],
+        [
+          -1,
+          "upper_left"
+        ]
+      ]
+    }
+  ],
+  "query_formula": true,
+  "salient": [
+    "geom:diagonal_symmetry",
+    "geom:central_halfturn",
+    "geom:outer_convex",
+    "geom:vertical_alignment"
+  ],
+  "site_observations": []
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "q70.obstruction_bundle.v1",
+  "documents": [
+    {
+      "schema": "q70.obstruction.v1",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [[4, 2], "1"],
+          [[2, 4], "1"],
+          [[0, 0], "1"],
+          [[2, 2], "-3"]
+        ]
+      },
+      "kind": "not_sos",
+      "certificate": {
+        "half_newton_basis": [[0, 0], [1, 1], [1, 2], [2, 1]],
+        "sign_flips": [],
+        "zeros": []
+      }
+    },
+    {
+      "schema": "q70.obstruction.v1",
+      "problem": {
+        "nvars": 3,
+        "domain": "R",
+        "terms": [
+          [[2, 2, 0], "1"],
+          [[2, 0, 2], "1"],
+          [[0, 2, 2], "1"],
+          [[0, 0, 0], "1"],
+          [[1, 1, 1], "-4"]
+        ]
+      },
+      "kind": "not_sos",
+      "certificate": {
+        "half_newton_basis": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]],
+        "sign_flips": [],
+        "zeros": []
+      }
+    },
+    {
+      "schema": "q70.obstruction.v1",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [[0, 0], "1"],
+          [[4, 2], "2"],
+          [[2, 4], "2"],
+          [[6, 6], "1"],
+          [[2, 2], "-3"],
+          [[4, 4], "-3"]
+        ]
+      },
+      "kind": "not_sos",
+      "certificate": {
+        "half_newton_basis": [[0, 0], [1, 1], [1, 2], [2, 1], [2, 2], [3, 3]],
+        "sign_flips": [0, 1],
+        "zeros": [["1", "1"]]
+      }
+    },
+    {
+      "schema": "q70.obstruction.v1",
+      "problem": {
+        "nvars": 3,
+        "domain": "R",
+        "terms": [
+          [[2, 0, 0], "1"],
+          [[0, 2, 0], "1"],
+          [[0, 0, 2], "1"],
+          [[1, 1, 0], "2"],
+          [[1, 0, 1], "2"],
+          [[0, 1, 1], "2"]
+        ]
+      },
+      "kind": "not_sonc_quadratic",
+      "certificate": {
+        "diagonal_weights": ["1", "1", "1"],
+        "cross_weights": [[[0, 1], "-1"], [[0, 2], "-1"], [[1, 2], "-1"]]
+      }
+    }
+  ]
+}

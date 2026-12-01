@@ -1,0 +1,166 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "root_zoom",
+      "kind": "affine",
+      "matrix": [
+        [
+          "4096",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "-2048",
+        "0"
+      ]
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    3,
+    8,
+    32,
+    128,
+    1024,
+    2048,
+    4096
+  ],
+  "id": "roots_4096",
+  "lines": [],
+  "notes": "The polynomial is bound exactly to the two distinct displayed roots. The zoom transports root order and interval topology. The certificate concerns root coordinates; arbitrary coefficient noise has a different discriminant threshold.",
+  "points": [
+    {
+      "id": "r1",
+      "xy": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "id": "r2",
+      "xy": [
+        "2049/4096",
+        "1/2"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "axis": 0,
+      "id": "root_order",
+      "kind": "order",
+      "left": "r1",
+      "right": "r2"
+    },
+    {
+      "id": "root_targets",
+      "kind": "d2",
+      "sites": [
+        "r1",
+        "r2"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "A": [
+        [
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "2"
+        ],
+        [
+          "0",
+          "0",
+          "-1"
+        ]
+      ],
+      "b": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      "c": [
+        "0",
+        "0",
+        "1"
+      ],
+      "id": "two_root_chart"
+    }
+  ],
+  "regions": [
+    {
+      "halfplanes": [
+        {
+          "a": [
+            "-1",
+            "0"
+          ],
+          "b": "-1/2"
+        },
+        {
+          "a": [
+            "1",
+            "0"
+          ],
+          "b": "2049/4096"
+        }
+      ],
+      "id": "root_strip"
+    }
+  ],
+  "required_laws": [
+    "root_order"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [
+    {
+      "coefficients": [
+        "2049/8192",
+        "-4097/4096",
+        "1"
+      ],
+      "kind": "polynomial_roots",
+      "points": [
+        "r1",
+        "r2"
+      ]
+    }
+  ],
+  "title": "Two real roots \u00b7 gap 1/4096",
+  "world": "W3"
+}

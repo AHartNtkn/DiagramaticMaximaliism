@@ -1,0 +1,69 @@
+{
+  "schema": "cg/1",
+  "name": "Supercritical Hopf normal form",
+  "states": [
+    "x",
+    "y"
+  ],
+  "parameters": [
+    "mu"
+  ],
+  "domain": [],
+  "equations": [],
+  "functionals": {
+    "radius_squared": "x**2+y**2"
+  },
+  "fields": {
+    "hopf": {
+      "x": "mu*x-y-x*(x**2+y**2)",
+      "y": "x+mu*y-y*(x**2+y**2)"
+    }
+  },
+  "tasks": [
+    {
+      "kind": "decompose",
+      "functionals": [
+        "radius_squared"
+      ],
+      "fields": [
+        "hopf"
+      ]
+    }
+  ],
+  "display": {
+    "parameters": {
+      "mu": 1
+    },
+    "ranges": {
+      "x": [
+        -2,
+        2
+      ],
+      "y": [
+        -2,
+        2
+      ],
+      "mu": [
+        -1,
+        2
+      ]
+    },
+    "levels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "cases": [
+      {
+        "mu": -1
+      },
+      {
+        "mu": 0
+      },
+      {
+        "mu": 1
+      }
+    ]
+  }
+}

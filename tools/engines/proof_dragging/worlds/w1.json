@@ -1,0 +1,3944 @@
+{
+  "format": "q71-calculus-v1",
+  "id": "w1",
+  "name": "Guarded rational algebra",
+  "root_sort": "S",
+  "signature": {
+    "q": {
+      "result": "E",
+      "args": [
+        "$z",
+        "$z"
+      ]
+    },
+    "v": {
+      "result": "E",
+      "args": [
+        "$text"
+      ]
+    },
+    "add": {
+      "result": "E",
+      "args": [
+        "E",
+        "E"
+      ]
+    },
+    "sub": {
+      "result": "E",
+      "args": [
+        "E",
+        "E"
+      ]
+    },
+    "mul": {
+      "result": "E",
+      "args": [
+        "E",
+        "E"
+      ]
+    },
+    "div": {
+      "result": "E",
+      "args": [
+        "E",
+        "E"
+      ]
+    },
+    "eq": {
+      "result": "S",
+      "args": [
+        "E",
+        "E"
+      ]
+    },
+    "le": {
+      "result": "S",
+      "args": [
+        "E",
+        "E"
+      ]
+    },
+    "ge": {
+      "result": "S",
+      "args": [
+        "E",
+        "E"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "add-commute",
+      "lhs": [
+        "add",
+        "?a",
+        "?b"
+      ],
+      "rhs": [
+        "add",
+        "?b",
+        "?a"
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "add-commute",
+      "label": "add commute"
+    },
+    {
+      "id": "add-associate-right",
+      "lhs": [
+        "add",
+        [
+          "add",
+          "?a",
+          "?b"
+        ],
+        "?c"
+      ],
+      "rhs": [
+        "add",
+        "?a",
+        [
+          "add",
+          "?b",
+          "?c"
+        ]
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "add-associate-left",
+      "label": "add associate right"
+    },
+    {
+      "id": "add-associate-left",
+      "lhs": [
+        "add",
+        "?a",
+        [
+          "add",
+          "?b",
+          "?c"
+        ]
+      ],
+      "rhs": [
+        "add",
+        [
+          "add",
+          "?a",
+          "?b"
+        ],
+        "?c"
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "add-associate-right",
+      "label": "add associate left"
+    },
+    {
+      "id": "mul-commute",
+      "lhs": [
+        "mul",
+        "?a",
+        "?b"
+      ],
+      "rhs": [
+        "mul",
+        "?b",
+        "?a"
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "mul-commute",
+      "label": "mul commute"
+    },
+    {
+      "id": "mul-associate-right",
+      "lhs": [
+        "mul",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ],
+        "?c"
+      ],
+      "rhs": [
+        "mul",
+        "?a",
+        [
+          "mul",
+          "?b",
+          "?c"
+        ]
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "mul-associate-left",
+      "label": "mul associate right"
+    },
+    {
+      "id": "mul-associate-left",
+      "lhs": [
+        "mul",
+        "?a",
+        [
+          "mul",
+          "?b",
+          "?c"
+        ]
+      ],
+      "rhs": [
+        "mul",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ],
+        "?c"
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "mul-associate-right",
+      "label": "mul associate left"
+    },
+    {
+      "id": "distribute",
+      "lhs": [
+        "mul",
+        "?a",
+        [
+          "add",
+          "?b",
+          "?c"
+        ]
+      ],
+      "rhs": [
+        "add",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ],
+        [
+          "mul",
+          "?a",
+          "?c"
+        ]
+      ],
+      "handle": [
+        1
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "factor",
+      "label": "distribute"
+    },
+    {
+      "id": "factor",
+      "lhs": [
+        "add",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ],
+        [
+          "mul",
+          "?a",
+          "?c"
+        ]
+      ],
+      "rhs": [
+        "mul",
+        "?a",
+        [
+          "add",
+          "?b",
+          "?c"
+        ]
+      ],
+      "handle": [
+        1,
+        1
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "distribute",
+      "label": "factor"
+    },
+    {
+      "id": "eq-subtract",
+      "lhs": [
+        "eq",
+        [
+          "add",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "eq",
+        "?x",
+        [
+          "sub",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "eq-add-back",
+      "label": "eq subtract"
+    },
+    {
+      "id": "eq-add-back",
+      "lhs": [
+        "eq",
+        "?x",
+        [
+          "sub",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "eq",
+        [
+          "add",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "eq-subtract",
+      "label": "eq add back"
+    },
+    {
+      "id": "eq-divide-nz",
+      "lhs": [
+        "eq",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "eq",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                0
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "contains",
+                  "args": [
+                    "?facts",
+                    [
+                      "nz",
+                      "?a"
+                    ]
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "pos",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        -1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "neg",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "eq-divide-nz-back",
+      "label": "eq divide nz",
+      "evidence": [
+        "nz",
+        "?a"
+      ]
+    },
+    {
+      "id": "eq-divide-nz-back",
+      "lhs": [
+        "eq",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "eq",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                0
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "contains",
+                  "args": [
+                    "?facts",
+                    [
+                      "nz",
+                      "?a"
+                    ]
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "pos",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        -1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "neg",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "eq-divide-nz",
+      "label": "eq divide nz back",
+      "evidence": [
+        "nz",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-subtract",
+      "lhs": [
+        "le",
+        [
+          "add",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "le",
+        "?x",
+        [
+          "sub",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-add-back",
+      "label": "le subtract"
+    },
+    {
+      "id": "le-add-back",
+      "lhs": [
+        "le",
+        "?x",
+        [
+          "sub",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "le",
+        [
+          "add",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-subtract",
+      "label": "le add back"
+    },
+    {
+      "id": "le-divide-pos",
+      "lhs": [
+        "le",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "le",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-divide-pos-back",
+      "label": "le divide pos",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-divide-pos-back",
+      "lhs": [
+        "le",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "le",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-divide-pos",
+      "label": "le divide pos back",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-divide-neg",
+      "lhs": [
+        "le",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "ge",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-divide-neg-back",
+      "label": "le divide neg",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-divide-neg-back",
+      "lhs": [
+        "ge",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "le",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-divide-neg",
+      "label": "le divide neg back",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-subtract",
+      "lhs": [
+        "ge",
+        [
+          "add",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "ge",
+        "?x",
+        [
+          "sub",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-add-back",
+      "label": "ge subtract"
+    },
+    {
+      "id": "ge-add-back",
+      "lhs": [
+        "ge",
+        "?x",
+        [
+          "sub",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "ge",
+        [
+          "add",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-subtract",
+      "label": "ge add back"
+    },
+    {
+      "id": "ge-divide-pos",
+      "lhs": [
+        "ge",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "ge",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-divide-pos-back",
+      "label": "ge divide pos",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-divide-pos-back",
+      "lhs": [
+        "ge",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "ge",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-divide-pos",
+      "label": "ge divide pos back",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-divide-neg",
+      "lhs": [
+        "ge",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "le",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "handle": [
+        1,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-divide-neg-back",
+      "label": "ge divide neg",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-divide-neg-back",
+      "lhs": [
+        "le",
+        "?x",
+        [
+          "div",
+          "?b",
+          "?a"
+        ]
+      ],
+      "rhs": [
+        "ge",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-divide-neg",
+      "label": "ge divide neg back",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "eq-clear-denominator-nz",
+      "lhs": [
+        "eq",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "eq",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                0
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "contains",
+                  "args": [
+                    "?facts",
+                    [
+                      "nz",
+                      "?a"
+                    ]
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "pos",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        -1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "neg",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "eq-clear-denominator-nz-back",
+      "label": "eq clear denominator nz",
+      "evidence": [
+        "nz",
+        "?a"
+      ]
+    },
+    {
+      "id": "eq-clear-denominator-nz-back",
+      "lhs": [
+        "eq",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "rhs": [
+        "eq",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                0
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "contains",
+                  "args": [
+                    "?facts",
+                    [
+                      "nz",
+                      "?a"
+                    ]
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "pos",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        -1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "neg",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "eq-clear-denominator-nz",
+      "label": "eq clear denominator nz back",
+      "evidence": [
+        "nz",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-clear-denominator-pos",
+      "lhs": [
+        "le",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "le",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-clear-denominator-pos-back",
+      "label": "le clear denominator pos",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-clear-denominator-pos-back",
+      "lhs": [
+        "le",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "rhs": [
+        "le",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-clear-denominator-pos",
+      "label": "le clear denominator pos back",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-clear-denominator-neg",
+      "lhs": [
+        "le",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "ge",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-clear-denominator-neg-back",
+      "label": "le clear denominator neg",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "le-clear-denominator-neg-back",
+      "lhs": [
+        "ge",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "rhs": [
+        "le",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "le-clear-denominator-neg",
+      "label": "le clear denominator neg back",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-clear-denominator-pos",
+      "lhs": [
+        "ge",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "ge",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-clear-denominator-pos-back",
+      "label": "ge clear denominator pos",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-clear-denominator-pos-back",
+      "lhs": [
+        "ge",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "rhs": [
+        "ge",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "pos",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-clear-denominator-pos",
+      "label": "ge clear denominator pos back",
+      "evidence": [
+        "pos",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-clear-denominator-neg",
+      "lhs": [
+        "ge",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "rhs": [
+        "le",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "handle": [
+        1,
+        2
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-clear-denominator-neg-back",
+      "label": "ge clear denominator neg",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "ge-clear-denominator-neg-back",
+      "lhs": [
+        "le",
+        "?x",
+        [
+          "mul",
+          "?a",
+          "?b"
+        ]
+      ],
+      "rhs": [
+        "ge",
+        [
+          "div",
+          "?x",
+          "?a"
+        ],
+        "?b"
+      ],
+      "handle": [
+        2,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                -1
+              ]
+            },
+            {
+              "op": "contains",
+              "args": [
+                "?facts",
+                [
+                  "neg",
+                  "?a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "ge-clear-denominator-neg",
+      "label": "ge clear denominator neg back",
+      "evidence": [
+        "neg",
+        "?a"
+      ]
+    },
+    {
+      "id": "cancel-factor",
+      "lhs": [
+        "div",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?a"
+      ],
+      "rhs": "?x",
+      "handle": [
+        1,
+        1
+      ],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                0
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "contains",
+                  "args": [
+                    "?facts",
+                    [
+                      "nz",
+                      "?a"
+                    ]
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "pos",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        -1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "neg",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "contains",
+          "args": [
+            {
+              "op": "get",
+              "args": [
+                "?config",
+                0
+              ]
+            },
+            "?a"
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "insert-cancel",
+      "label": "cancel factor"
+    },
+    {
+      "id": "insert-cancel",
+      "lhs": "?x",
+      "rhs": [
+        "div",
+        [
+          "mul",
+          "?a",
+          "?x"
+        ],
+        "?a"
+      ],
+      "handle": [],
+      "guards": [
+        {
+          "op": "if",
+          "args": [
+            {
+              "op": "isq",
+              "args": [
+                "?a"
+              ]
+            },
+            {
+              "op": "ne",
+              "args": [
+                {
+                  "op": "qcmp",
+                  "args": [
+                    "?a",
+                    [
+                      "q",
+                      "0",
+                      "1"
+                    ]
+                  ]
+                },
+                0
+              ]
+            },
+            {
+              "op": "or",
+              "args": [
+                {
+                  "op": "contains",
+                  "args": [
+                    "?facts",
+                    [
+                      "nz",
+                      "?a"
+                    ]
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "pos",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "isq",
+                      "args": [
+                        "?a"
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "op": "qcmp",
+                          "args": [
+                            "?a",
+                            [
+                              "q",
+                              "0",
+                              "1"
+                            ]
+                          ]
+                        },
+                        -1
+                      ]
+                    },
+                    {
+                      "op": "contains",
+                      "args": [
+                        "?facts",
+                        [
+                          "neg",
+                          "?a"
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?a",
+          "values": {
+            "op": "get",
+            "args": [
+              "?config",
+              0
+            ]
+          }
+        }
+      ],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "cancel-factor",
+      "label": "insert cancel"
+    },
+    {
+      "id": "evaluate-add",
+      "lhs": [
+        "add",
+        "?a",
+        "?b"
+      ],
+      "rhs": {
+        "op": "qadd",
+        "args": [
+          "?a",
+          "?b"
+        ]
+      },
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?a"
+          ]
+        },
+        {
+          "op": "isq",
+          "args": [
+            "?b"
+          ]
+        },
+        {
+          "op": "contains",
+          "args": [
+            "?palette",
+            [
+              "add",
+              "?a",
+              "?b"
+            ]
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "expand-add",
+      "label": "evaluate add"
+    },
+    {
+      "id": "expand-add",
+      "lhs": "?q",
+      "rhs": "?expression",
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?q"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "tag",
+              "args": [
+                "?expression"
+              ]
+            },
+            "add"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "qadd",
+              "args": [
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    1
+                  ]
+                },
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    2
+                  ]
+                }
+              ]
+            },
+            "?q"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?expression",
+          "values": "?palette"
+        }
+      ],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "evaluate-add",
+      "label": "expand add"
+    },
+    {
+      "id": "evaluate-sub",
+      "lhs": [
+        "sub",
+        "?a",
+        "?b"
+      ],
+      "rhs": {
+        "op": "qsub",
+        "args": [
+          "?a",
+          "?b"
+        ]
+      },
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?a"
+          ]
+        },
+        {
+          "op": "isq",
+          "args": [
+            "?b"
+          ]
+        },
+        {
+          "op": "contains",
+          "args": [
+            "?palette",
+            [
+              "sub",
+              "?a",
+              "?b"
+            ]
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "expand-sub",
+      "label": "evaluate sub"
+    },
+    {
+      "id": "expand-sub",
+      "lhs": "?q",
+      "rhs": "?expression",
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?q"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "tag",
+              "args": [
+                "?expression"
+              ]
+            },
+            "sub"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "qsub",
+              "args": [
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    1
+                  ]
+                },
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    2
+                  ]
+                }
+              ]
+            },
+            "?q"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?expression",
+          "values": "?palette"
+        }
+      ],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "evaluate-sub",
+      "label": "expand sub"
+    },
+    {
+      "id": "evaluate-mul",
+      "lhs": [
+        "mul",
+        "?a",
+        "?b"
+      ],
+      "rhs": {
+        "op": "qmul",
+        "args": [
+          "?a",
+          "?b"
+        ]
+      },
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?a"
+          ]
+        },
+        {
+          "op": "isq",
+          "args": [
+            "?b"
+          ]
+        },
+        {
+          "op": "contains",
+          "args": [
+            "?palette",
+            [
+              "mul",
+              "?a",
+              "?b"
+            ]
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "expand-mul",
+      "label": "evaluate mul"
+    },
+    {
+      "id": "expand-mul",
+      "lhs": "?q",
+      "rhs": "?expression",
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?q"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "tag",
+              "args": [
+                "?expression"
+              ]
+            },
+            "mul"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "qmul",
+              "args": [
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    1
+                  ]
+                },
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    2
+                  ]
+                }
+              ]
+            },
+            "?q"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?expression",
+          "values": "?palette"
+        }
+      ],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "evaluate-mul",
+      "label": "expand mul"
+    },
+    {
+      "id": "evaluate-div",
+      "lhs": [
+        "div",
+        "?a",
+        "?b"
+      ],
+      "rhs": {
+        "op": "qdiv",
+        "args": [
+          "?a",
+          "?b"
+        ]
+      },
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?a"
+          ]
+        },
+        {
+          "op": "isq",
+          "args": [
+            "?b"
+          ]
+        },
+        {
+          "op": "contains",
+          "args": [
+            "?palette",
+            [
+              "div",
+              "?a",
+              "?b"
+            ]
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "expand-div",
+      "label": "evaluate div"
+    },
+    {
+      "id": "expand-div",
+      "lhs": "?q",
+      "rhs": "?expression",
+      "handle": [],
+      "guards": [
+        {
+          "op": "isq",
+          "args": [
+            "?q"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "tag",
+              "args": [
+                "?expression"
+              ]
+            },
+            "div"
+          ]
+        },
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "qdiv",
+              "args": [
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    1
+                  ]
+                },
+                {
+                  "op": "get",
+                  "args": [
+                    "?expression",
+                    2
+                  ]
+                }
+              ]
+            },
+            "?q"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?expression",
+          "values": "?palette"
+        }
+      ],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "evaluate-div",
+      "label": "expand div"
+    }
+  ],
+  "problems": [
+    {
+      "id": "linear-equation",
+      "name": "Solve 3x + 3 = 15",
+      "initial": [
+        "eq",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "q",
+              "3",
+              "1"
+            ],
+            [
+              "v",
+              "x"
+            ]
+          ],
+          [
+            "q",
+            "3",
+            "1"
+          ]
+        ],
+        [
+          "q",
+          "15",
+          "1"
+        ]
+      ],
+      "goal": [
+        "eq",
+        [
+          "v",
+          "x"
+        ],
+        [
+          "q",
+          "4",
+          "1"
+        ]
+      ],
+      "facts": [],
+      "palette": [
+        [
+          "sub",
+          [
+            "q",
+            "15",
+            "1"
+          ],
+          [
+            "q",
+            "3",
+            "1"
+          ]
+        ],
+        [
+          "div",
+          [
+            "q",
+            "12",
+            "1"
+          ],
+          [
+            "q",
+            "3",
+            "1"
+          ]
+        ]
+      ],
+      "config": [
+        []
+      ],
+      "replay": [
+        {
+          "rule": "eq-subtract"
+        },
+        {
+          "rule": "evaluate-sub"
+        },
+        {
+          "rule": "eq-divide-nz"
+        },
+        {
+          "rule": "evaluate-div"
+        }
+      ]
+    },
+    {
+      "id": "negative-inequality",
+      "name": "Solve -3x + 6 <= 0",
+      "initial": [
+        "le",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "q",
+              "-3",
+              "1"
+            ],
+            [
+              "v",
+              "x"
+            ]
+          ],
+          [
+            "q",
+            "6",
+            "1"
+          ]
+        ],
+        [
+          "q",
+          "0",
+          "1"
+        ]
+      ],
+      "goal": [
+        "ge",
+        [
+          "v",
+          "x"
+        ],
+        [
+          "q",
+          "2",
+          "1"
+        ]
+      ],
+      "facts": [],
+      "palette": [
+        [
+          "sub",
+          [
+            "q",
+            "0",
+            "1"
+          ],
+          [
+            "q",
+            "6",
+            "1"
+          ]
+        ],
+        [
+          "div",
+          [
+            "q",
+            "-6",
+            "1"
+          ],
+          [
+            "q",
+            "-3",
+            "1"
+          ]
+        ]
+      ],
+      "config": [
+        []
+      ],
+      "replay": [
+        {
+          "rule": "le-subtract"
+        },
+        {
+          "rule": "evaluate-sub"
+        },
+        {
+          "rule": "le-divide-neg"
+        },
+        {
+          "rule": "evaluate-div"
+        }
+      ]
+    },
+    {
+      "id": "positive-inequality",
+      "name": "Divide a positive factor",
+      "initial": [
+        "le",
+        [
+          "mul",
+          [
+            "q",
+            "2",
+            "1"
+          ],
+          [
+            "v",
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "8",
+          "1"
+        ]
+      ],
+      "goal": [
+        "le",
+        [
+          "v",
+          "x"
+        ],
+        [
+          "q",
+          "4",
+          "1"
+        ]
+      ],
+      "facts": [],
+      "palette": [
+        [
+          "div",
+          [
+            "q",
+            "8",
+            "1"
+          ],
+          [
+            "q",
+            "2",
+            "1"
+          ]
+        ]
+      ],
+      "config": [
+        []
+      ],
+      "replay": [
+        {
+          "rule": "le-divide-pos"
+        },
+        {
+          "rule": "evaluate-div"
+        }
+      ]
+    },
+    {
+      "id": "unknown-sign",
+      "name": "Unknown sign: transport unavailable",
+      "initial": [
+        "le",
+        [
+          "mul",
+          [
+            "v",
+            "a"
+          ],
+          [
+            "v",
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "8",
+          "1"
+        ]
+      ],
+      "goal": [
+        "le",
+        [
+          "v",
+          "x"
+        ],
+        [
+          "div",
+          [
+            "q",
+            "8",
+            "1"
+          ],
+          [
+            "v",
+            "a"
+          ]
+        ]
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [
+        []
+      ],
+      "replay": []
+    },
+    {
+      "id": "zero-divisor",
+      "name": "Zero divisor: cancellation unavailable",
+      "initial": [
+        "eq",
+        [
+          "mul",
+          [
+            "q",
+            "0",
+            "1"
+          ],
+          [
+            "v",
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "0",
+          "1"
+        ]
+      ],
+      "goal": [
+        "eq",
+        [
+          "v",
+          "x"
+        ],
+        [
+          "q",
+          "0",
+          "1"
+        ]
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [
+        []
+      ],
+      "replay": []
+    },
+    {
+      "id": "symbolic-positive",
+      "name": "Certified positive symbolic factor",
+      "initial": [
+        "le",
+        [
+          "mul",
+          [
+            "v",
+            "a"
+          ],
+          [
+            "v",
+            "x"
+          ]
+        ],
+        [
+          "q",
+          "8",
+          "1"
+        ]
+      ],
+      "goal": [
+        "le",
+        [
+          "v",
+          "x"
+        ],
+        [
+          "div",
+          [
+            "q",
+            "8",
+            "1"
+          ],
+          [
+            "v",
+            "a"
+          ]
+        ]
+      ],
+      "facts": [
+        [
+          "pos",
+          [
+            "v",
+            "a"
+          ]
+        ]
+      ],
+      "palette": [],
+      "config": [
+        []
+      ],
+      "replay": [
+        {
+          "rule": "le-divide-pos"
+        }
+      ]
+    },
+    {
+      "id": "guarded-fraction",
+      "name": "Cancel a certified nonzero denominator",
+      "initial": [
+        "eq",
+        [
+          "div",
+          [
+            "mul",
+            [
+              "q",
+              "5",
+              "1"
+            ],
+            [
+              "v",
+              "x"
+            ]
+          ],
+          [
+            "q",
+            "5",
+            "1"
+          ]
+        ],
+        [
+          "q",
+          "9",
+          "1"
+        ]
+      ],
+      "goal": [
+        "eq",
+        [
+          "v",
+          "x"
+        ],
+        [
+          "q",
+          "9",
+          "1"
+        ]
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [
+        [
+          [
+            "q",
+            "5",
+            "1"
+          ]
+        ]
+      ],
+      "replay": [
+        {
+          "rule": "cancel-factor"
+        }
+      ]
+    },
+    {
+      "id": "distributivity",
+      "name": "Distribute then collect equal coefficients",
+      "initial": [
+        "eq",
+        [
+          "mul",
+          [
+            "q",
+            "2",
+            "1"
+          ],
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        [
+          "q",
+          "6",
+          "1"
+        ]
+      ],
+      "goal": [
+        "eq",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "q",
+              "2",
+              "1"
+            ],
+            [
+              "v",
+              "x"
+            ]
+          ],
+          [
+            "mul",
+            [
+              "q",
+              "2",
+              "1"
+            ],
+            [
+              "q",
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        [
+          "q",
+          "6",
+          "1"
+        ]
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [
+        []
+      ],
+      "replay": [
+        {
+          "rule": "distribute"
+        }
+      ]
+    },
+    {
+      "id": "linear-fractional-equation",
+      "name": "Clear a certified nonzero linear denominator",
+      "initial": [
+        "eq",
+        [
+          "div",
+          [
+            "add",
+            [
+              "mul",
+              [
+                "q",
+                "2",
+                "1"
+              ],
+              [
+                "v",
+                "x"
+              ]
+            ],
+            [
+              "q",
+              "1",
+              "1"
+            ]
+          ],
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ]
+        ],
+        [
+          "q",
+          "3",
+          "1"
+        ]
+      ],
+      "goal": [
+        "eq",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "q",
+              "2",
+              "1"
+            ],
+            [
+              "v",
+              "x"
+            ]
+          ],
+          [
+            "q",
+            "1",
+            "1"
+          ]
+        ],
+        [
+          "mul",
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ],
+          [
+            "q",
+            "3",
+            "1"
+          ]
+        ]
+      ],
+      "facts": [
+        [
+          "nz",
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "palette": [],
+      "config": [
+        []
+      ],
+      "replay": [
+        {
+          "rule": "eq-clear-denominator-nz"
+        }
+      ]
+    },
+    {
+      "id": "linear-fractional-negative",
+      "name": "A negative denominator reverses the inequality",
+      "initial": [
+        "le",
+        [
+          "div",
+          [
+            "add",
+            [
+              "mul",
+              [
+                "q",
+                "2",
+                "1"
+              ],
+              [
+                "v",
+                "x"
+              ]
+            ],
+            [
+              "q",
+              "1",
+              "1"
+            ]
+          ],
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ]
+        ],
+        [
+          "q",
+          "3",
+          "1"
+        ]
+      ],
+      "goal": [
+        "ge",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "q",
+              "2",
+              "1"
+            ],
+            [
+              "v",
+              "x"
+            ]
+          ],
+          [
+            "q",
+            "1",
+            "1"
+          ]
+        ],
+        [
+          "mul",
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ],
+          [
+            "q",
+            "3",
+            "1"
+          ]
+        ]
+      ],
+      "facts": [
+        [
+          "neg",
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ]
+        ]
+      ],
+      "palette": [],
+      "config": [
+        []
+      ],
+      "replay": [
+        {
+          "rule": "le-clear-denominator-neg"
+        }
+      ]
+    },
+    {
+      "id": "linear-fractional-unknown",
+      "name": "An uncertified denominator has no clearing target",
+      "initial": [
+        "le",
+        [
+          "div",
+          [
+            "add",
+            [
+              "mul",
+              [
+                "q",
+                "2",
+                "1"
+              ],
+              [
+                "v",
+                "x"
+              ]
+            ],
+            [
+              "q",
+              "1",
+              "1"
+            ]
+          ],
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ]
+        ],
+        [
+          "q",
+          "3",
+          "1"
+        ]
+      ],
+      "goal": [
+        "le",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "q",
+              "2",
+              "1"
+            ],
+            [
+              "v",
+              "x"
+            ]
+          ],
+          [
+            "q",
+            "1",
+            "1"
+          ]
+        ],
+        [
+          "mul",
+          [
+            "add",
+            [
+              "v",
+              "x"
+            ],
+            [
+              "q",
+              "2",
+              "1"
+            ]
+          ],
+          [
+            "q",
+            "3",
+            "1"
+          ]
+        ]
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [
+        []
+      ],
+      "replay": []
+    }
+  ],
+  "view": {
+    "kind": "tree",
+    "labels": {
+      "q": {
+        "op": "if",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "get",
+                "args": [
+                  "?term",
+                  2
+                ]
+              },
+              "1"
+            ]
+          },
+          {
+            "op": "get",
+            "args": [
+              "?term",
+              1
+            ]
+          },
+          {
+            "op": "strcat",
+            "args": [
+              {
+                "op": "get",
+                "args": [
+                  "?term",
+                  1
+                ]
+              },
+              "/",
+              {
+                "op": "get",
+                "args": [
+                  "?term",
+                  2
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "v": {
+        "op": "get",
+        "args": [
+          "?term",
+          1
+        ]
+      },
+      "add": "+",
+      "sub": "−",
+      "mul": "×",
+      "div": "÷",
+      "eq": "=",
+      "le": "≤",
+      "ge": "≥"
+    }
+  },
+  "notes": "Partial real expressions; every equivalence preserves definedness and value. Palette-limited literal evaluation has explicit inverse witnesses. Unknown sign is not inferred from appearance."
+}

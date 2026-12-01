@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "id": "crossed",
+      "instance": {
+        "value": 7
+      },
+      "scene": {
+        "groups": {
+          "strokes": [
+            "s",
+            "t"
+          ]
+        },
+        "points": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "c": [
+            0,
+            2
+          ],
+          "d": [
+            2,
+            0
+          ]
+        },
+        "polygons": {},
+        "segments": {
+          "s": [
+            "a",
+            "b"
+          ],
+          "t": [
+            "c",
+            "d"
+          ]
+        }
+      },
+      "symbols": {
+        "value": 7
+      }
+    },
+    {
+      "id": "uncrossed",
+      "instance": {
+        "value": 7
+      },
+      "scene": {
+        "groups": {
+          "strokes": [
+            "s",
+            "t"
+          ]
+        },
+        "points": {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "c": [
+            0,
+            2
+          ],
+          "d": [
+            2,
+            2
+          ]
+        },
+        "polygons": {},
+        "segments": {
+          "s": [
+            "a",
+            "b"
+          ],
+          "t": [
+            "c",
+            "d"
+          ]
+        }
+      },
+      "symbols": {
+        "value": 7
+      }
+    }
+  ],
+  "description": "Identical input and required numeric symbol in two legal layouts. Optional strokes cross in one layout. The promised task is constant, so its certificate is empty.",
+  "edges": [
+    [
+      "crossed",
+      "uncrossed"
+    ],
+    [
+      "uncrossed",
+      "crossed"
+    ]
+  ],
+  "mode": "finite",
+  "name": "layout_artifact_control",
+  "primitives": [
+    {
+      "count": 1,
+      "id": "crossing",
+      "kind": "crossings",
+      "relation": "ge",
+      "segments": [
+        "s",
+        "t"
+      ]
+    },
+    {
+      "group": "strokes",
+      "id": "stroke_contact",
+      "kind": "connected"
+    },
+    {
+      "id": "parallel",
+      "kind": "parallel",
+      "segments": [
+        "s",
+        "t"
+      ]
+    }
+  ],
+  "query": {
+    "args": [
+      {
+        "path": [
+          "value"
+        ]
+      },
+      7
+    ],
+    "op": "eq"
+  },
+  "salient": [
+    "geom:crossing",
+    "geom:stroke_contact",
+    "geom:parallel"
+  ],
+  "site_selectors": [
+    {
+      "id": "value",
+      "kind": "symbol",
+      "name": "value"
+    }
+  ]
+}

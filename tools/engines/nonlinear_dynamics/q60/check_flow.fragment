@@ -1,0 +1,524 @@
+# Independent planar-flow verifier.  This fragment imports no generator module.
+
+def _flow_matrix(text, symbols):
+    require(isinstance(text, list) and text and all(isinstance(row, list) for row in text),
+            'flow matrix must have rows')
+    require(len({len(row) for row in text}) == 1, 'flow matrix has unequal row lengths')
+    return sp.Matrix([[parse_expr(value, symbols) for value in row] for row in text])
+
+
+def _flow_equal_matrix(actual, expected):
+    require(actual.shape == expected.shape, 'flow matrix shape differs')
+    for a, b in zip(actual, expected):
+        equal(a, b)
+
+
+def _flow_variables(expressions, first=()):
+    free = set().union(*(sp.sympify(e).free_symbols for e in expressions))
+    return list(first) + sorted(free-set(first), key=str)
+
+
+def _flow_columns(columns, state):
+    rows = []
+    for component in range(len(columns[0])):
+        polynomials = [sp.Poly(sp.cancel(column[component]), *state) for column in columns]
+        monomials = set().union(*(set(polynomial.monoms()) for polynomial in polynomials))
+        for monomial in sorted(monomials, reverse=True):
+            row = [polynomial.coeff_monomial(monomial) for polynomial in polynomials]
+            if any(value != 0 for value in row):
+                rows.append(row)
+    require(bool(rows), 'empty flow coefficient map')
+    return sp.Matrix(rows)
+
+
+def _flow_lie(expression, field, state):
+    return clean(sum(sp.diff(expression, z)*f for z, f in zip(state, field)))
+
+
+def _flow_sign(expression, bounds):
+    expression = clean(expression)
+    if expression.is_positive is True:
+        return 1
+    if expression.is_negative is True:
+        return -1
+    try:
+        lower, upper = rational_interval(expression, bounds)
+    except (ValueError, TypeError, KeyError):
+        return None
+    return 1 if lower > 0 else -1 if upper < 0 else None
+
+
+def _flow_generic_kernel(matrix, raw_basis, symbols):
+    require(isinstance(raw_basis, list), 'kernel basis must be a list')
+    vectors = []
+    for row in raw_basis:
+        require(isinstance(row, list) and len(row) == matrix.cols, 'kernel vector has wrong length')
+        vector = sp.Matrix([parse_expr(value, symbols) for value in row])
+        for value in matrix*vector:
+            equal(value, 0)
+        vectors.append(vector)
+    canonical = matrix.nullspace()
+    require(len(vectors) == len(canonical), 'generic kernel dimension differs')
+    for supplied, expected in zip(vectors, canonical):
+        for actual, truth in zip(supplied, expected):
+            equal(actual, truth)
+    if vectors:
+        require(sp.Matrix.hstack(*vectors).rank() == len(vectors), 'kernel vectors are dependent')
+    return vectors
+
+
+def _flow_minor(matrix, witness, rank, factor, symbols, bounds):
+    keys(witness, ['rows', 'columns', 'determinant', 'nonzero_factor', 'quotient', 'quotient_sign'])
+    rows, columns = witness['rows'], witness['columns']
+    require(isinstance(rows, list) and isinstance(columns, list), 'minor indices must be lists')
+    require(len(rows) == len(columns) == rank, 'minor has wrong size')
+    require(len(set(rows)) == rank and len(set(columns)) == rank, 'minor indices repeat')
+    require(all(type(i) is int and 0 <= i < matrix.rows for i in rows), 'minor row out of range')
+    require(all(type(i) is int and 0 <= i < matrix.cols for i in columns), 'minor column out of range')
+    determinant = clean(matrix.extract(rows, columns).det()) if rank else sp.Integer(1)
+    equal(parse_expr(witness['determinant'], symbols), determinant)
+    equal(parse_expr(witness['nonzero_factor'], symbols), factor)
+    quotient = parse_expr(witness['quotient'], symbols)
+    equal(determinant, factor*quotient)
+    require(witness['quotient_sign'] in [-1, 1], 'minor quotient sign must be strict')
+    require(_flow_sign(quotient, bounds) == witness['quotient_sign'], 'minor quotient sign unproved')
+
+
+def _flow_symmetry(field, state, witness, symbols, bounds, anisotropy=None):
+    keys(witness, ['coefficient_matrix', 'strata'])
+    x, y = state
+    derivative = sp.Matrix(field).jacobian(state)
+    candidates = [sp.Matrix([x, 0]), sp.Matrix([y, 0]), sp.Matrix([0, x]), sp.Matrix([0, y])]
+    columns = [tuple(map(clean, derivative*candidate-candidate.jacobian(state)*sp.Matrix(field)))
+               for candidate in candidates]
+    matrix = _flow_columns(columns, state)
+    _flow_equal_matrix(_flow_matrix(witness['coefficient_matrix'], symbols), matrix)
+    if anisotropy is not None and anisotropy != 0 and anisotropy.free_symbols:
+        variables = _flow_variables(list(matrix)+[anisotropy])
+        ideal = sp.groebner([anisotropy], *variables, order='lex', domain=sp.QQ)
+        reduced = matrix.applyfunc(lambda value: clean(ideal.reduce(sp.expand(value))[1]))
+        expected = [('=0', anisotropy, reduced, sp.Integer(1)),
+                    ('!=0', anisotropy, matrix, anisotropy)]
+    else:
+        expected = [('all', sp.Integer(0), matrix, sp.Integer(1))]
+    require(isinstance(witness['strata'], list) and len(witness['strata']) == len(expected),
+            'symmetry rank strata were erased or added')
+    for stratum, (relation, polynomial, restricted, nonzero_factor) in zip(witness['strata'], expected):
+        keys(stratum, ['relation', 'polynomial', 'dimension', 'basis', 'minor'])
+        require(stratum['relation'] == relation, 'symmetry stratum relation differs')
+        equal(parse_expr(stratum['polynomial'], symbols), polynomial)
+        require(type(stratum['dimension']) is int and 0 <= stratum['dimension'] <= 4,
+                'symmetry dimension is invalid')
+        vectors = _flow_generic_kernel(restricted, stratum['basis'], symbols)
+        require(len(vectors) == stratum['dimension'], 'symmetry dimension does not match its basis')
+        # Canonical free-coordinate columns include an identity minor, so they
+        # remain independent at every specialization where their entries exist.
+        # A generic rank check alone would accept eps*J on the eps=0 stratum.
+        for vector in vectors:
+            for value in vector:
+                denominator = sp.denom(sp.cancel(value))
+                if relation == '=0':
+                    denominator = clean(ideal.reduce(sp.expand(denominator))[1])
+                require(_flow_sign(denominator, bounds) in [-1, 1],
+                        'symmetry basis denominator may vanish on its parameter stratum')
+        _flow_minor(restricted, stratum['minor'], 4-len(vectors), nonzero_factor, symbols, bounds)
+
+
+def _flow_view(spec, symbols, state):
+    view = spec.get('view', {})
+    require(isinstance(view, dict), 'flow view query must be a mapping')
+    values = view.get('parameters', {})
+    require(isinstance(values, dict), 'view parameters must be a mapping')
+    needed = set().union(*(parse_expr(expression, symbols).free_symbols for expression in spec['equations'])) - set(state)
+    require(set(values) == {str(z) for z in needed}, 'flow view parameter specialization is incomplete')
+    substitution = {}
+    for name, text in values.items():
+        value = parse_expr(text, symbols)
+        require(value.is_Rational is True, 'flow view parameter is not rational')
+        z = symbols[name]
+        for assumption, required in spec['symbols'][name].items():
+            require(getattr(value, 'is_'+assumption) is required,
+                    'flow view violates a declared '+assumption+' assumption')
+        require(not (z.is_positive is True and value <= 0), 'view violates positive parameter')
+        require(not (z.is_nonnegative is True and value < 0), 'view violates nonnegative parameter')
+        require(not (z.is_negative is True and value >= 0), 'view violates negative parameter')
+        require(not (z.is_nonzero is True and value == 0), 'view violates nonzero parameter')
+        if name in spec.get('parameter_bounds', {}):
+            lower, upper = map(lambda t: parse_expr(t, symbols), spec['parameter_bounds'][name])
+            require(lower <= value <= upper, 'flow view violates parameter bounds')
+        substitution[z] = value
+    return substitution
+
+
+def _flow_quadratic(spec, w, symbols, state, field, bounds):
+    keys(w, ['rule', 'quadratic', 'radius_squared', 'lie_quadratic', 'lie_radius', 'cofactor',
+             'growth', 'damping', 'linear_part', 'frequency_squared', 'frequency_interval',
+             'quadratic_search', 'coercive_bounds', 'equilibrium_ideal', 'linear_symmetry',
+             'annulus', 'dulac', 'circle', 'bifurcation'])
+    require(spec.get('domain', []) == [], 'quadratic full-plane theorem has the wrong domain')
+    x, y = state
+    require(all(not (set(spec['symbols'][str(z)])-{'real'}) and z.is_real is True for z in state),
+            'full-plane state variables have additional domain assumptions')
+    parse = lambda text: parse_expr(text, symbols)
+    radius = x*x+y*y
+    equal(parse(w['radius_squared']), radius)
+    origin = {x: 0, y: 0}
+    for f in field:
+        equal(f.subs(origin), 0)
+    jacobian = sp.Matrix(field).jacobian(state).subs(origin)
+    _flow_equal_matrix(_flow_matrix(w['linear_part'], symbols), jacobian)
+    growth = clean(sp.trace(jacobian)/2)
+    require(growth.is_Symbol and not (set(spec['symbols'][str(growth)])-{'real'})
+            and growth.is_real is True and str(growth) not in bounds,
+            'growth classification is not over an unrestricted real symbol')
+    equal(parse(w['growth']), growth)
+    equal(jacobian[0, 0], growth)
+    equal(jacobian[1, 1], growth)
+    damping = parse(w['damping'])
+    require(not damping.free_symbols & set(state), 'damping depends on the state')
+    require(_flow_sign(damping, bounds) == 1, 'radial damping is not positive')
+    linear = jacobian*sp.Matrix(state)
+    for f, linear_f, z in zip(field, linear, state):
+        equal(f, linear_f-damping*radius*z)
+    angular_a, angular_b = -jacobian[0, 1], jacobian[1, 0]
+    require(_flow_sign(angular_a, bounds) == 1 and _flow_sign(angular_b, bounds) == 1,
+            'angular coefficients are not positive')
+    frequency = clean(angular_a*angular_b)
+    equal(parse(w['frequency_squared']), frequency)
+    frequency_interval = rational_interval(frequency, bounds)
+    require(w['frequency_interval'] == list(map(str, frequency_interval)), 'frequency interval differs')
+    require(frequency_interval[0] > 0, 'frequency interval includes zero')
+    equal(jacobian.det(), growth*growth+frequency)
+
+    search = w['quadratic_search']
+    keys(search, ['basis', 'matrix', 'nullspace', 'coefficients'])
+    basis = [x*x, x*y, y*y]
+    require(len(search['basis']) == len(search['coefficients']) == 3, 'quadratic ansatz has wrong size')
+    for actual, expected in zip(search['basis'], basis):
+        equal(parse(actual), expected)
+    matrix = _flow_columns([(_flow_lie(b, linear, state)-2*growth*b,) for b in basis], state)
+    _flow_equal_matrix(_flow_matrix(search['matrix'], symbols), matrix)
+    vectors = _flow_generic_kernel(matrix, search['nullspace'], symbols)
+    require(len(vectors) == 1, 'elliptic linear flow must have one quadratic invariant direction')
+    coefficients = list(map(parse, search['coefficients']))
+    for value in matrix*sp.Matrix(coefficients):
+        equal(value, 0)
+    equal(coefficients[1], 0)
+    quadratic = parse(w['quadratic'])
+    equal(quadratic, sum(c*b for c, b in zip(coefficients, basis)))
+    coercive = w['coercive_bounds']
+    keys(coercive, ['lower', 'upper', 'coefficient_intervals'])
+    intervals = [rational_interval(coefficients[0], bounds), rational_interval(coefficients[2], bounds)]
+    require(coercive['coefficient_intervals'] == [list(map(str, pair)) for pair in intervals],
+            'quadratic coefficient intervals differ')
+    lower, upper = min(pair[0] for pair in intervals), max(pair[1] for pair in intervals)
+    require(lower > 0, 'quadratic witness is not positive definite')
+    require(coercive['lower'] == str(lower) and coercive['upper'] == str(upper),
+            'coercive quadratic bounds differ')
+    m, big_m = sp.Rational(str(lower)), sp.Rational(str(upper))
+    lie_quadratic = _flow_lie(quadratic, field, state)
+    cofactor = 2*(growth-damping*radius)
+    equal(parse(w['cofactor']), cofactor)
+    equal(parse(w['lie_quadratic']), lie_quadratic)
+    equal(lie_quadratic, cofactor*quadratic)
+    lie_radius = _flow_lie(radius, field, state)
+    equal(parse(w['lie_radius']), lie_radius)
+
+    eq = w['equilibrium_ideal']
+    keys(eq, ['point', 'target', 'multipliers', 'variables', 'basis', 'remainder', 'orientation_scale'])
+    require(eq['point'] == ['0', '0'], 'the equilibrium witness point differs')
+    equal(parse(eq['target']), quadratic)
+    require(len(eq['multipliers']) == 2, 'equilibrium ideal multiplier count differs')
+    scale = parse(eq['orientation_scale'])
+    require(not scale.free_symbols & set(state) and _flow_sign(scale, bounds) == 1,
+            'angular ideal multiplier is not strictly positive')
+    multipliers = list(map(parse, eq['multipliers']))
+    equal(multipliers[0], -scale*y)
+    equal(multipliers[1], scale*x)
+    equal(quadratic, sum(multiplier*f for multiplier, f in zip(multipliers, field)))
+    variables = _flow_variables(field, state)
+    require(eq['variables'] == list(map(str, variables)), 'ideal variable order differs')
+    ideal = sp.groebner(field, *variables, order='lex', domain=sp.QQ)
+    require(len(eq['basis']) == len(ideal.polys), 'equilibrium Groebner basis length differs')
+    for actual, expected in zip(eq['basis'], ideal.polys):
+        equal(parse(actual), expected.as_expr())
+    equal(parse(eq['remainder']), 0)
+    equal(ideal.reduce(sp.expand(quadratic))[1], 0)
+
+    anisotropy = clean(angular_a-angular_b)
+    _flow_symmetry(field, state, w['linear_symmetry'], symbols, bounds, anisotropy)
+    annulus = w['annulus']
+    keys(annulus, ['growth_sign', 'lower_level', 'upper_level', 'inner_lie_lower', 'outer_lie_upper'])
+    require(annulus['growth_sign'] == 1, 'annulus requires the strictly positive growth stratum')
+    lower_level, upper_level = m*growth/(2*damping), 2*big_m*growth/damping
+    equal(parse(annulus['lower_level']), lower_level)
+    equal(parse(annulus['upper_level']), upper_level)
+    equal(parse(annulus['inner_lie_lower']), growth*lower_level)
+    equal(parse(annulus['outer_lie_upper']), -2*growth*upper_level)
+    # On Q=lower_level, R<=Q/m; on Q=upper_level, R>=Q/big_m.
+    # The displayed lower and upper derivatives are therefore strict when growth>0.
+    dulac = w['dulac']
+    keys(dulac, ['multiplier', 'divergence', 'log_floquet_integrand'])
+    equal(parse(dulac['multiplier']), 1/quadratic)
+    divergence = clean(sum(sp.diff(f/quadratic, z) for f, z in zip(field, state)))
+    equal(parse(dulac['divergence']), divergence)
+    equal(divergence, -2*damping*radius/quadratic)
+    equal(parse(dulac['log_floquet_integrand']), -2*damping*radius)
+    equal(sum(sp.diff(f, z) for f, z in zip(field, state))-lie_quadratic/quadratic,
+          -2*damping*radius)
+
+    circle = w['circle']
+    keys(circle, ['condition', 'relation', 'level', 'angular_speed', 'noncircular_obstruction'])
+    equal(parse(circle['condition']), anisotropy)
+    require(circle['relation'] == '=0', 'circularity equality stratum differs')
+    equal(parse(circle['level']), growth/damping)
+    equal(parse(circle['angular_speed']), angular_b)
+    equal(parse(circle['noncircular_obstruction']), lie_radius-2*radius*(growth-damping*radius))
+    equal(parse(circle['noncircular_obstruction']), -2*anisotropy*x*y)
+    bifurcation = w['bifurcation']
+    keys(bifurcation, ['parameter', 'critical_value', 'transversality', 'strata'])
+    equal(parse(bifurcation['parameter']), growth)
+    equal(parse(bifurcation['critical_value']), 0)
+    equal(parse(bifurcation['transversality']), sp.diff(growth, growth))
+    require(bifurcation['strata'] == [
+        {'sign': -1, 'origin': 'globally_asymptotically_stable', 'periodic_orbits': 0},
+        {'sign': 0, 'origin': 'nonhyperbolic_globally_asymptotically_stable', 'periodic_orbits': 0},
+        {'sign': 1, 'origin': 'unstable', 'periodic_orbits': 1}],
+        'growth classification strata were changed')
+    _flow_view(spec, symbols, state)
+    claims = ['unique_equilibrium', 'positive_quadratic_darboux_identity',
+              'complete_homogeneous_linear_symmetry_strata', 'exact_growth_bifurcation_strata',
+              'strict_invariant_annulus_when_growth_positive',
+              'unique_attracting_periodic_orbit_when_growth_positive',
+              'supercritical_cycle_birth_at_growth_zero']
+    if anisotropy == 0:
+        claims.append('exact_periodic_circle_when_growth_positive_and_anisotropy_zero')
+    else:
+        claims.extend(['noncircular_when_anisotropy_nonzero',
+                       'exact_periodic_circle_when_growth_positive_and_anisotropy_zero'])
+    return {'claims': claims,
+            'data': {'equilibrium': ['0', '0'], 'quadratic': w['quadratic'],
+                     'radius_squared': w['radius_squared'], 'lie_quadratic': w['lie_quadratic'],
+                     'lie_radius': w['lie_radius'], 'annulus': annulus, 'circle': circle,
+                     'bifurcation': bifurcation, 'linear_symmetry': w['linear_symmetry']}}
+
+
+def _flow_level_box(spec, w, symbols, state, equilibrium, weights):
+    keys(w, ['level', 'normalized_bounds', 'absolute_bounds', 'barrier_values'])
+    substitution = _flow_view(spec, symbols, state)
+    level = parse_expr(spec.get('view', {}).get('level', '1'), symbols)
+    require(level.is_Rational is True and level > 0, 'level query must be positive rational')
+    equal(parse_expr(w['level'], symbols), level)
+    require(all(isinstance(w[name], list) and len(w[name]) == 2
+                for name in ['normalized_bounds', 'absolute_bounds', 'barrier_values']),
+            'logarithmic level box dimension differs')
+    for i, (center, weight) in enumerate(zip(equilibrium, weights)):
+        center, weight = clean(center.subs(substitution)), clean(weight.subs(substitution))
+        require(center.is_Rational is True and center > 0 and weight.is_Rational is True and weight > 0,
+                'level box center and weight are not positive rational')
+        require(all(len(w[name][i]) == 2 for name in ['normalized_bounds', 'absolute_bounds', 'barrier_values']),
+                'level box endpoint pair differs')
+        endpoints = [parse_expr(text, symbols) for text in w['normalized_bounds'][i]]
+        require(all(endpoint.is_Rational is True for endpoint in endpoints), 'level box endpoints are not rational')
+        require(0 < endpoints[0] < 1 < endpoints[1], 'level box endpoints do not bracket the minimizer')
+        for j, endpoint in enumerate(endpoints):
+            equal(parse_expr(w['absolute_bounds'][i][j], symbols), center*endpoint)
+            record = w['barrier_values'][i][j]
+            keys(record, ['expression', 'interval'])
+            expression = weight*(endpoint-1-sp.log(endpoint))
+            equal(parse_expr(record['expression'], symbols), expression)
+            interval = rational_interval(expression)
+            require(record['interval'] == list(map(str, interval)), 'logarithmic barrier interval differs')
+            require(interval[0] > Fraction(str(level)), 'the level box barrier is not strictly above the queried level')
+
+
+def _flow_logarithmic(spec, w, symbols, state, field, bounds):
+    keys(w, ['rule', 'per_capita', 'coefficients', 'equilibrium', 'equilibrium_ideal',
+             'potential_search', 'potential', 'centered_potential', 'lie_potential', 'hessian',
+             'dissipation', 'linear_symmetry', 'spectral', 'bifurcation', 'level_box'])
+    x, y = state
+    expected_domain = [{'expression': str(z), 'relation': '>0'} for z in state]
+    require(spec.get('domain') == expected_domain and all(z.is_positive is True for z in state),
+            'logarithmic theorem requires the declared positive quadrant')
+    parse = lambda text: parse_expr(text, symbols)
+    percap = [clean(f/z) for f, z in zip(field, state)]
+    require(len(w['per_capita']) == 2, 'per-capita equation count differs')
+    for actual, expected in zip(w['per_capita'], percap):
+        equal(parse(actual), expected)
+        require(sp.Poly(expected, *state).total_degree() <= 1, 'per-capita equation is not affine')
+    b, c = clean(-sp.diff(percap[0], y)), clean(sp.diff(percap[1], x))
+    damping = clean(-sp.diff(percap[0], x))
+    d = clean(-percap[1].subs({x: 0, y: 0}))
+    equal(sp.diff(percap[1], y), 0)
+    require(damping == 0 or damping.is_nonnegative is True, 'logistic damping is not nonnegative')
+    require(all(_flow_sign(value, bounds) == 1 for value in [b, c, d]),
+            'predator-prey coefficient signs are not positive')
+    a = clean(percap[0].subs({x: 0, y: 0})-damping*d/c)
+    require(_flow_sign(a, bounds) == 1, 'coexistence growth is not positive')
+    coefficient_names = ['growth_at_coexistence', 'prey_effect', 'predator_effect', 'predator_loss', 'damping']
+    keys(w['coefficients'], coefficient_names)
+    for name, value in zip(coefficient_names, [a, b, c, d, damping]):
+        equal(parse(w['coefficients'][name]), value)
+    equal(field[0], x*(a+damping*d/c-b*y-damping*x))
+    equal(field[1], y*(c*x-d))
+    equilibrium = [clean(d/c), clean(a/b)]
+    require(len(w['equilibrium']) == 2, 'equilibrium has wrong dimension')
+    for actual, expected in zip(w['equilibrium'], equilibrium):
+        equal(parse(actual), expected)
+    substitution = dict(zip(state, equilibrium))
+    for f in field:
+        equal(f.subs(substitution), 0)
+
+    eq = w['equilibrium_ideal']
+    keys(eq, ['inverse_symbols', 'variables', 'generators', 'basis', 'targets',
+              'positive_prefactors', 'relations', 'relation_multipliers'])
+    require(eq['inverse_symbols'] == ['inv_state_0', 'inv_state_1'], 'saturation inverse symbols differ')
+    require(not set(eq['inverse_symbols']) & set(symbols), 'saturation names collide with input symbols')
+    inverses = [sp.Symbol(name) for name in eq['inverse_symbols']]
+    local_symbols = dict(symbols)
+    local_symbols.update({str(z): z for z in inverses})
+    local_parse = lambda text: parse_expr(text, local_symbols)
+    cleared = [sp.cancel(f).as_numer_denom() for f in field]
+    for numerator, denominator in cleared:
+        require(not denominator.free_symbols & set(state) and _flow_sign(denominator, bounds) == 1,
+                'raw equation denominator is not state independent and positive')
+    generators = [pair[0] for pair in cleared]+[inverse*z-1 for inverse, z in zip(inverses, state)]
+    require(len(eq['generators']) == len(generators), 'saturated ideal generator count differs')
+    for actual, expected in zip(eq['generators'], generators):
+        equal(local_parse(actual), expected)
+    variables = _flow_variables(generators, inverses+list(state))
+    require(eq['variables'] == list(map(str, variables)), 'saturated ideal variable order differs')
+    ideal = sp.groebner(generators, *variables, order='lex', domain=sp.QQ)
+    require(len(eq['basis']) == len(ideal.polys), 'saturated Groebner basis length differs')
+    for actual, expected in zip(eq['basis'], ideal.polys):
+        equal(local_parse(actual), expected.as_expr())
+    require(len(eq['targets']) == len(eq['positive_prefactors']) == 2, 'equilibrium completeness targets differ')
+    for target_text, prefactor_text, z, center in zip(eq['targets'], eq['positive_prefactors'], state, equilibrium):
+        target, prefactor = local_parse(target_text), parse(prefactor_text)
+        require(not prefactor.free_symbols & set(state) and _flow_sign(prefactor, bounds) == 1,
+                'equilibrium target prefactor is not strictly positive')
+        equal(target, prefactor*(z-center))
+        equal(ideal.reduce(sp.expand(target))[1], 0)
+    require(len(eq['relations']) == len(eq['relation_multipliers']) == 2, 'domain ideal relation count differs')
+    for relation_text, multiplier_texts, expected in zip(eq['relations'], eq['relation_multipliers'], [c*x-d, b*y-a]):
+        require(len(multiplier_texts) == 2, 'domain ideal multiplier count differs')
+        relation, multipliers = parse(relation_text), list(map(parse, multiplier_texts))
+        equal(relation, expected)
+        equal(relation, sum(multiplier*f for multiplier, f in zip(multipliers, field)))
+        for multiplier in multipliers:
+            require(_flow_sign(sp.denom(sp.cancel(multiplier)), bounds) == 1,
+                    'domain ideal multiplier has an unguarded denominator')
+
+    search = w['potential_search']
+    keys(search, ['basis', 'matrix', 'nullspace', 'coefficient_vector'])
+    basis = [x, y, sp.log(x), sp.log(y)]
+    require(len(search['basis']) == len(search['coefficient_vector']) == 4, 'logarithmic ansatz has wrong size')
+    for actual, expected in zip(search['basis'], basis):
+        equal(parse(actual), expected)
+    columns = []
+    for expression in basis:
+        columns.append((sp.diff(_flow_lie(expression, field, state), y),
+                        sp.diff(expression, x).subs(substitution),
+                        sp.diff(expression, y).subs(substitution)))
+    matrix = _flow_columns(columns, state)
+    _flow_equal_matrix(_flow_matrix(search['matrix'], symbols), matrix)
+    vectors = _flow_generic_kernel(matrix, search['nullspace'], symbols)
+    require(len(vectors) == 1, 'stationary logarithmic ansatz kernel is not one dimensional')
+    coefficients = list(map(parse, search['coefficient_vector']))
+    for actual, expected in zip(coefficients, [c, b, -d, -a]):
+        equal(actual, expected)
+    for value in matrix*sp.Matrix(coefficients):
+        equal(value, 0)
+    potential = parse(w['potential'])
+    equal(potential, sum(coefficient*expression for coefficient, expression in zip(coefficients, basis)))
+    centered = d*(x/equilibrium[0]-1-sp.log(x/equilibrium[0]))+a*(y/equilibrium[1]-1-sp.log(y/equilibrium[1]))
+    equal(parse(w['centered_potential']), centered)
+    equal(centered, potential-potential.subs(substitution))
+    lie_potential = _flow_lie(potential, field, state)
+    equal(parse(w['lie_potential']), lie_potential)
+    equal(lie_potential, -c*damping*(x-equilibrium[0])**2)
+    hessian = sp.hessian(potential, state)
+    _flow_equal_matrix(_flow_matrix(w['hessian'], symbols), hessian)
+    _flow_equal_matrix(hessian, sp.diag(d/x**2, a/y**2))
+    dissipation = w['dissipation']
+    keys(dissipation, ['coefficient', 'square', 'zero_set_coordinate', 'invariant_restriction',
+                       'dulac_multiplier', 'dulac_divergence'])
+    equal(parse(dissipation['coefficient']), c*damping)
+    equal(parse(dissipation['square']), x-equilibrium[0])
+    require(dissipation['zero_set_coordinate'] == str(x), 'dissipation zero coordinate differs')
+    restriction = clean(field[0].subs(x, equilibrium[0]))
+    equal(parse(dissipation['invariant_restriction']), restriction)
+    equal(restriction, b*equilibrium[0]*(equilibrium[1]-y))
+    equal(parse(dissipation['dulac_multiplier']), 1/(x*y))
+    dulac_divergence = clean(sum(sp.diff(f/(x*y), z) for f, z in zip(field, state)))
+    equal(parse(dissipation['dulac_divergence']), dulac_divergence)
+    equal(dulac_divergence, -damping/y)
+    _flow_symmetry(field, state, w['linear_symmetry'], symbols, bounds)
+
+    spectral = w['spectral']
+    keys(spectral, ['trace', 'determinant', 'discriminant', 'positive_damping_transition'])
+    jacobian = sp.Matrix(field).jacobian(state).subs(substitution)
+    trace, determinant = clean(sp.trace(jacobian)), clean(jacobian.det())
+    equal(parse(spectral['trace']), trace)
+    equal(parse(spectral['determinant']), determinant)
+    equal(parse(spectral['discriminant']), trace**2-4*determinant)
+    equal(trace, -damping*d/c)
+    equal(determinant, a*d)
+    threshold = 2*c*sp.sqrt(a/d)
+    equal(parse(spectral['positive_damping_transition']), threshold)
+    require(_flow_sign(threshold, bounds) == 1, 'spectral threshold is not positive')
+    equal(threshold**2*d*d/(c*c), 4*a*d)
+    bifurcation = w['bifurcation']
+    keys(bifurcation, ['parameter_expression', 'critical_value', 'strata'])
+    equal(parse(bifurcation['parameter_expression']), damping)
+    equal(parse(bifurcation['critical_value']), 0)
+    expected_strata = ([{'sign': 0, 'type': 'center_with_periodic_regular_levels'}] if damping == 0 else
+                       [{'sign': 0, 'type': 'center_with_periodic_regular_levels'},
+                        {'sign': 1, 'type': 'globally_asymptotically_stable_no_cycles'}])
+    require(bifurcation['strata'] == expected_strata, 'damping classification strata differ')
+    _flow_level_box(spec, w['level_box'], symbols, state, equilibrium, [d, a])
+    claims = ['unique_positive_equilibrium', 'complete_homogeneous_linear_symmetry_search',
+              'strictly_convex_proper_logarithmic_potential', 'certified_logarithmic_level_box']
+    if damping == 0:
+        claims.extend(['exact_logarithmic_first_integral', 'every_positive_regular_level_is_periodic'])
+    else:
+        claims.extend(['exact_negative_square_dissipation',
+                       'periodic_regular_levels_when_damping_zero',
+                       'global_positive_quadrant_convergence_when_damping_positive',
+                       'no_positive_quadrant_cycles_when_damping_positive',
+                       'exact_center_to_damped_strata'])
+    return {'claims': claims,
+            'data': {'equilibrium': w['equilibrium'], 'potential': w['potential'],
+                     'centered_potential': w['centered_potential'], 'lie_potential': w['lie_potential'],
+                     'dissipation': dissipation, 'spectral': spectral, 'bifurcation': bifurcation,
+                     'level_box': w['level_box'], 'linear_symmetry': w['linear_symmetry']}}
+
+
+def check_flow(spec, w):
+    keys(spec, ['kind', 'symbols', 'state', 'equations', 'domain', 'parameter_bounds', 'queries', 'view'],
+         ['id', 'title', 'description'])
+    keys(spec['view'], ['parameters'], ['level', 'initial_points'])
+    require(isinstance(spec['queries'], list) and spec['queries']
+            and all(isinstance(q, str) for q in spec['queries']), 'flow queries must be a nonempty list')
+    require(spec.get('kind') == 'flow' and isinstance(spec['state'], list) and isinstance(spec['equations'], list)
+            and len(spec['state']) == 2 and len(spec['equations']) == 2,
+            'expected two-dimensional raw flow equations')
+    symbols = symbol_table(spec)
+    state = [parse_expr(text, symbols) for text in spec['state']]
+    require(len(set(state)) == 2 and all(z.is_Symbol for z in state), 'flow state variables are invalid')
+    field = [parse_expr(text, symbols) for text in spec['equations']]
+    bounds = spec.get('parameter_bounds', {})
+    require(isinstance(bounds, dict), 'parameter bounds must be a mapping')
+    for name, pair in bounds.items():
+        require(name in symbols and symbols[name] not in state and isinstance(pair, list) and len(pair) == 2,
+                'invalid flow parameter interval')
+        lower, upper = [parse_expr(text, symbols) for text in pair]
+        require(lower.is_Rational and upper.is_Rational and lower <= upper, 'flow parameter endpoints are not rational and ordered')
+    allowed = {'equilibria', 'linear_symmetries', 'lyapunov_or_integral', 'bifurcation', 'periodic_enclosure'}
+    require(not set(spec.get('queries', []))-allowed, 'flow certificate omitted an unknown query')
+    require(isinstance(w, dict), 'flow witness must be a mapping')
+    if w.get('rule') == 'positive_quadratic_darboux_planar':
+        return _flow_quadratic(spec, w, symbols, state, field, bounds)
+    if w.get('rule') == 'separable_logarithmic_planar':
+        return _flow_logarithmic(spec, w, symbols, state, field, bounds)
+    raise ValueError('unknown mathematical flow proof rule')

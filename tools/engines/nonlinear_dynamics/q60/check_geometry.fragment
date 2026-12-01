@@ -1,0 +1,475 @@
+# Independent convex and regular plane-curve checking. No sibling imports.
+
+def _cg_schema(spec,kind):
+    common=['kind','symbols','audit']
+    optional=['id','title','description','positive','query']
+    required=common+(['variable','dual_variable','expression','domain'] if kind=='convex'
+                     else ['parameter','coordinates','curve','parameter_domain','periodic'])
+    if kind=='curve':optional.append('circle_symbols')
+    keys(spec,required,optional)
+    require(spec['kind']==kind,'input mathematical kind differs')
+
+def _cg_coordinate_domain(spec,name,allow_nonnegative=False):
+    flags=spec['symbols'][name]
+    allowed={'real','nonnegative'} if allow_nonnegative else {'real'}
+    require(set(flags)<=allowed and all(value is True for value in flags.values()),
+            'a coordinate assumption narrows the quantified input domain')
+
+def _cg_positive(expression, premises):
+    value = sp.factor(sp.simplify(expression))
+    if value.is_positive is True:
+        return True
+    if any(sp.simplify(value-premise) == 0 for premise in premises):
+        return True
+    try:
+        return sp.ask(sp.Q.positive(value), sp.And(*[sp.Q.positive(p) for p in premises])) is True
+    except (ValueError, TypeError):
+        return False
+
+
+def _cg_sign(expression, premises):
+    value = sp.factor(sp.simplify(expression))
+    if value == 0:
+        return 0
+    if _cg_positive(value, premises):
+        return 1
+    if _cg_positive(-value, premises):
+        return -1
+    return None
+
+
+def _cg_premises(spec, table, forbidden):
+    require(isinstance(spec.get('positive', []), list), 'invalid positivity domain')
+    premises = [parse_expr(value, table) for value in spec.get('positive', [])]
+    require(all(symbol.is_real is True for value in premises for symbol in value.free_symbols),
+            'positive parameter premises use non-real symbols')
+    require(all(not (value.free_symbols & set(forbidden)) for value in premises),
+            'parameter positivity may not restrict optimization or curve coordinates')
+    return premises
+
+
+def _cg_substitutions(spec, table, premises):
+    keys(spec['audit'], ['substitutions'])
+    raw = spec['audit']['substitutions']
+    require(isinstance(raw, dict) and set(raw) <= set(table), 'invalid exact audit assignment')
+    subs = {table[name]: parse_expr(value, table) for name,value in raw.items()}
+    for symbol,value in subs.items():
+        require(not value.free_symbols and value.is_real is True, 'audit values must be exact real constants')
+        for attribute,claimed in spec['symbols'][str(symbol)].items():
+            require(getattr(value,'is_'+attribute) is claimed,
+                    'audit does not satisfy every explicit symbol assumption')
+        for attribute,allowed in [('positive', (1,)), ('nonnegative', (0,1)),
+                                  ('negative', (-1,)), ('nonzero', (-1,1))]:
+            if getattr(symbol, 'is_'+attribute) is True:
+                require(_cg_sign(value, []) in allowed, 'audit violates a declared symbol assumption')
+    require(all(_cg_sign(value.subs(subs), []) == 1 for value in premises),
+            'the audit fails to exhibit a point in the asserted parameter domain')
+    return subs
+
+
+def _cg_audit(spec, witness, expression, substitutions, table):
+    keys(witness, ['expression', 'substitutions', 'interval'])
+    require(witness['substitutions'] == spec['audit']['substitutions'], 'audit is not bound to the input query')
+    value = clean(expression.subs(substitutions))
+    require(not value.free_symbols, 'audit leaves parameters unspecified')
+    equal(parse_expr(witness['expression'], table), value)
+    bracket = rational_interval(value)
+    require(witness['interval'] == [str(bound) for bound in bracket], 'wrong exact audit enclosure')
+
+
+def _cg_expr_list(values, expected, table):
+    require(isinstance(values, list) and len(values) == len(expected), 'wrong expression-list length')
+    for supplied,truth in zip(values, expected):
+        equal(parse_expr(supplied, table), truth)
+
+
+def _cg_power(spec, w, table, x, y, f, premises):
+    keys(w, ['rule','coefficient','exponent','derivative','second_derivative','dual_exponent',
+             'dual_branches','support_positive','stationary_positive','contact','audit','absorptions'])
+    require(w['rule'] == 'monotone_power_conjugacy', 'wrong mathematical rule')
+    require(spec['domain'] == ['0', None], 'arbitrary real powers require the nonnegative primal domain')
+    coefficient = parse_expr(w['coefficient'], table)
+    exponent = parse_expr(w['exponent'], table)
+    require(not ({x,y} & (coefficient.free_symbols | exponent.free_symbols)), 'invalid monomial parameters')
+    equal(f, coefficient*x**exponent)
+    require(_cg_positive(coefficient, premises), 'coefficient is not proved positive')
+    require(_cg_positive(exponent-1, premises), 'exponent is not proved greater than one')
+    # This inference rule is real-power calculus on positive bases: z^r is
+    # strictly increasing for r>0, and d(z^r)/dz=r*z^(r-1). The value at zero
+    # is checked by the r>1 limit, not by dividing by zero in an expression.
+    derivative = sp.diff(f, x)
+    second = sp.diff(f, x, 2)
+    equal(parse_expr(w['derivative'], table), derivative)
+    equal(parse_expr(w['second_derivative'], table), second)
+    equal(derivative, coefficient*exponent*x**(exponent-1))
+    equal(second, coefficient*exponent*(exponent-1)*x**(exponent-2))
+    q = exponent/(exponent-1)
+    inverse_exponent = 1/(exponent-1)
+    equal(parse_expr(w['dual_exponent'], table), q)
+    equal(q, 1+inverse_exponent)
+    equal(inverse_exponent*(exponent-1), sp.Integer(1))
+    optimizer = (y/(coefficient*exponent))**inverse_exponent
+    conjugate = coefficient*(exponent-1)*(y/(coefficient*exponent))**q
+    branches = w['dual_branches']
+    require(isinstance(branches,list) and len(branches)==2, 'incomplete dual-domain partition')
+    require(branches[0] == {'condition':'nonpositive','value':'0','optimizer':'0'},
+            'missing nonpositive-slope boundary optimum')
+    keys(branches[1], ['condition','value','optimizer'])
+    require(branches[1]['condition']=='positive', 'wrong interior dual domain')
+    equal(parse_expr(branches[1]['value'], table), conjugate)
+    equal(parse_expr(branches[1]['optimizer'], table), optimizer)
+    # For y>0, objective derivative y-c*r*x^(r-1) changes sign once at
+    # optimizer; for y<=0 it is negative at every x>0. These signs prove a
+    # global supremum, attainment, and the complete equality relation.
+    equal(parse_expr(w['support_positive'],table), x*y-conjugate)
+    equal(parse_expr(w['stationary_positive'],table), x-sp.diff(conjugate,y))
+    keys(w['contact'], ['positive_primal_slope','zero_primal_dual_upper'])
+    equal(parse_expr(w['contact']['positive_primal_slope'],table), derivative)
+    equal(parse_expr(w['contact']['zero_primal_dual_upper'],table), sp.Integer(0))
+    require(w['absorptions']==['fenchel_gap','support_contact','support_supremum'], 'unproved law-absorption claim')
+    subs = _cg_substitutions(spec, table, premises)
+    require(x in subs and y in subs and _cg_sign(subs[x],[]) in (0,1), 'invalid primal audit point')
+    branch_value = conjugate if _cg_sign(subs[y],[])==1 else sp.Integer(0)
+    _cg_audit(spec,w['audit'],f+branch_value-x*y,subs,table)
+    return {'claims':['strict convexity on the stated half-line', 'full attained Legendre-Fenchel conjugate',
+                      'complete supporting-line envelope and equality relation', 'exact rational Fenchel-gap audit'],
+            'data':w}
+
+
+def _cg_polyhedral(spec, w, table, x, y, f, premises):
+    keys(w,['rule','clauses','pieces','vertices','dual_domain','dual_branches','contact_pieces',
+            'contact_vertices','unbounded_rays','support_branches','audit','absorptions'])
+    require(w['rule']=='max_affine_conjugacy', 'wrong mathematical rule')
+    require(spec['domain']==[None,None], 'polyhedral rule requires the whole primal line')
+    clauses = [f.args[0],-f.args[0]] if f.func==sp.Abs else list(f.args) if f.func==sp.Max else [f]
+    raw_lines = []
+    for clause in clauses:
+        slope = sp.diff(clause,x)
+        intercept = clean(clause-slope*x)
+        require(slope.is_Rational and intercept.is_Rational, 'nonrational or nonaffine clause')
+        equal(sp.diff(slope,x), sp.Integer(0))
+        equal(clause,slope*x+intercept)
+        raw_lines.append((slope,intercept))
+    raw_lines = sorted(set(raw_lines))
+    require(len(w['clauses'])==len(raw_lines), 'wrong affine-clause count')
+    for item,(m,b) in zip(w['clauses'],raw_lines):
+        keys(item,['slope','intercept'])
+        equal(parse_expr(item['slope'],table),m)
+        equal(parse_expr(item['intercept'],table),b)
+    require(isinstance(w['pieces'],list) and w['pieces'], 'empty primal partition')
+    pieces=[]
+    for i,item in enumerate(w['pieces']):
+        keys(item,['lower','upper','slope','intercept'])
+        lo=None if item['lower'] is None else parse_expr(item['lower'],table)
+        hi=None if item['upper'] is None else parse_expr(item['upper'],table)
+        m,b=parse_expr(item['slope'],table),parse_expr(item['intercept'],table)
+        require((m,b) in raw_lines, 'a claimed affine piece is absent from the raw maximum')
+        require((lo is None or lo.is_Rational) and (hi is None or hi.is_Rational), 'nonrational breakpoint')
+        require((lo is None)==(i==0) and (hi is None)==(i==len(w['pieces'])-1), 'primal rays do not cover the line')
+        require(lo is None or hi is None or lo<hi, 'empty or reversed primal piece')
+        if pieces:
+            equal(lo,pieces[-1][1])
+            require(m>pieces[-1][2], 'affine pieces are not maximally merged in convex order')
+            equal(m*lo+b,pieces[-1][2]*lo+pieces[-1][3])
+        # A linear difference is nonnegative throughout an interval iff its
+        # finite endpoint values and its directions on unbounded rays are.
+        for other_m,other_b in raw_lines:
+            dm,db=m-other_m,b-other_b
+            if lo is None:
+                require(dm<=0, 'false domination on the left ray')
+            else:
+                require(dm*lo+db>=0, 'a raw affine clause exceeds the supplied envelope')
+            if hi is None:
+                require(dm>=0, 'false domination on the right ray')
+            else:
+                require(dm*hi+db>=0, 'a raw affine clause exceeds the supplied envelope')
+            if lo is None and hi is None:
+                require(db>=0, 'false global affine domination')
+        pieces.append((lo,hi,m,b))
+    vertices=[(pieces[i][1],pieces[i][2]*pieces[i][1]+pieces[i][3]) for i in range(len(pieces)-1)]
+    require(len(w['vertices'])==len(vertices), 'missing or extraneous primal vertex')
+    for item,(point,value) in zip(w['vertices'],vertices):
+        keys(item,['x','value'])
+        equal(parse_expr(item['x'],table),point)
+        equal(parse_expr(item['value'],table),value)
+    _cg_expr_list(w['dual_domain'],[pieces[0][2],pieces[-1][2]],table)
+    expected_branches=[(pieces[i][2],pieces[i+1][2],y*point-value) for i,(point,value) in enumerate(vertices)]
+    if not expected_branches:
+        expected_branches=[(pieces[0][2],pieces[0][2],-pieces[0][3])]
+    require(len(w['dual_branches'])==len(expected_branches), 'incomplete finite dual envelope')
+    for item,(lo,hi,value) in zip(w['dual_branches'],expected_branches):
+        keys(item,['lower','upper','value'])
+        for name,truth in [('lower',lo),('upper',hi),('value',value)]:
+            equal(parse_expr(item[name],table),truth)
+    # Every affine primal interval contacts the support with its own slope;
+    # every vertex contacts all slopes between its two adjacent slopes.
+    require(len(w['contact_pieces'])==len(pieces), 'omitted affine contact interval or ray')
+    for item,(lo,hi,m,b) in zip(w['contact_pieces'],pieces):
+        keys(item,['lower','upper','slope'])
+        for name,truth in [('lower',lo),('upper',hi)]:
+            if truth is None:
+                require(item[name] is None,'truncated unbounded contact ray')
+            else:
+                equal(parse_expr(item[name],table),truth)
+        equal(parse_expr(item['slope'],table),m)
+    require(len(w['contact_vertices'])==len(vertices), 'omitted vertex subdifferential')
+    for i,(item,(point,value)) in enumerate(zip(w['contact_vertices'],vertices)):
+        keys(item,['x','lower','upper'])
+        for name,truth in [('x',point),('lower',pieces[i][2]),('upper',pieces[i+1][2])]:
+            equal(parse_expr(item[name],table),truth)
+    keys(w['unbounded_rays'],['below','above'])
+    for name,coefficient,constant in [('below',pieces[0][2]-y,-pieces[0][3]),
+                                      ('above',y-pieces[-1][2],-pieces[-1][3])]:
+        ray=w['unbounded_rays'][name]
+        keys(ray,['coefficient','constant'])
+        equal(parse_expr(ray['coefficient'],table),coefficient)
+        equal(parse_expr(ray['constant'],table),constant)
+    _cg_expr_list(w['support_branches'],[x*y-value for lo,hi,value in expected_branches],table)
+    require(w['absorptions']==['fenchel_gap','support_contact','support_supremum'], 'unproved law-absorption claim')
+    subs=_cg_substitutions(spec,table,premises)
+    require(x in subs and y in subs,'missing primal or dual audit coordinate')
+    require(_cg_sign(subs[y]-pieces[0][2],[]) in (0,1) and
+            _cg_sign(pieces[-1][2]-subs[y],[]) in (0,1),'finite audit lies outside the dual domain')
+    candidate_values=[subs[y]*point-value for point,value in vertices]
+    dual_value=max(candidate_values) if candidate_values else -pieces[0][3]
+    _cg_audit(spec,w['audit'],f+dual_value-x*y,subs,table)
+    return {'claims':['complete max-affine primal partition', 'exact extended-real convex conjugate',
+                      'all affine and vertex contact relations', 'support envelope including boundary rays',
+                      'exact rational Fenchel-gap audit'], 'data':w}
+
+
+def check_convex(spec,w):
+    _cg_schema(spec,'convex')
+    queries=spec.get('query',[])
+    require(isinstance(queries,list) and all(isinstance(query,str) and query in
+            {'conjugate','support_envelope','equality','law_absorption'} for query in queries),
+            'unimplemented convex query')
+    table=symbol_table(spec)
+    require(spec['kind']=='convex','input mathematical kind changed')
+    x,y=table[spec['variable']],table[spec['dual_variable']]
+    _cg_coordinate_domain(spec,spec['dual_variable'])
+    _cg_coordinate_domain(spec,spec['variable'],allow_nonnegative=spec['domain']==['0',None])
+    require(x!=y,'primal and dual variables must differ')
+    f=parse_expr(spec['expression'],table)
+    require(all(symbol.is_real is True for symbol in f.free_symbols),'convex function uses non-real parameters')
+    require(y not in f.free_symbols,'the primal depends on the dual variable')
+    premises=_cg_premises(spec,table,[x,y])
+    if f.func in (sp.Max,sp.Abs) or clean(sp.diff(f,x,2))==0:
+        return _cg_polyhedral(spec,w,table,x,y,f,premises)
+    return _cg_power(spec,w,table,x,y,f,premises)
+
+
+def _cg_curve_lift(spec,table,parameter,curve):
+    if any(value.has(sp.sin,sp.cos) for value in curve):
+        require(spec.get('periodic') is True and spec['parameter_domain']==['0','2*pi'],
+                'the circle lift does not cover the input parameter domain')
+        names=spec.get('circle_symbols')
+        require(isinstance(names,list) and len(names)==2 and len(set(names))==2,'invalid circle coordinates')
+        c,s=[table[name] for name in names]
+        for name in names:
+            _cg_coordinate_domain(spec,name)
+        require(not ({c,s}&({parameter}|{table[name] for name in spec['coordinates']})),
+                'circle coordinates alias curve or ambient coordinates')
+        require(not ({c,s}&set().union(*(value.free_symbols for value in curve))), 'circle variables are not fresh')
+        def lift(value):
+            result=sp.expand_trig(value).subs({sp.cos(parameter):c,sp.sin(parameter):s})
+            require(parameter not in result.free_symbols and not result.has(sp.sin,sp.cos),
+                    'incomplete algebraization of the trigonometric parameter')
+            return sp.factor(result)
+        return [c,s],[c*c+s*s-1],lift
+    require(spec.get('periodic') is False,'an ordinary rational parameter domain is required')
+    require(all(value.is_rational_function(parameter) for value in curve),'unsupported curve-expression class')
+    return [parameter],[],lambda value:sp.factor(value)
+
+
+def _cg_critical_roots(spec,elimination,variables,relations,derivatives,lift,table,premises):
+    keys(elimination,['variables','scales','polynomials','basis','solutions'])
+    require(elimination['variables']==[str(v) for v in variables],'wrong critical elimination variables')
+    require(len(elimination['scales'])==len(derivatives),'missing critical-equation witness')
+    equations=list(relations)
+    for record,derivative in zip(elimination['scales'],derivatives):
+        keys(record,['numerator','denominator','scale','primitive'])
+        actual_num,actual_den=sp.fraction(sp.cancel(lift(derivative)))
+        numerator,denominator,scale,primitive=[parse_expr(record[key],table)
+                                               for key in ['numerator','denominator','scale','primitive']]
+        equal(numerator,actual_num)
+        equal(denominator,actual_den)
+        equal(numerator,scale*primitive)
+        require(_cg_sign(scale,premises) in (-1,1),'a zero parameter factor was discarded')
+        require(primitive.free_symbols<=set(variables),'parameter-dependent critical equation is outside the solver')
+        sp.Poly(primitive,*variables,domain=sp.QQ)
+        if primitive!=0:
+            equations.append(primitive)
+    _cg_expr_list(elimination['polynomials'],equations,table)
+    ideal=sp.groebner(equations,*variables,order='lex',domain=sp.QQ)
+    _cg_expr_list(elimination['basis'],[poly.as_expr() for poly in ideal.polys],table)
+    if list(ideal)==[1]:
+        roots=[]
+    else:
+        require(ideal.is_zero_dimensional,'unresolved nonisolated critical set')
+        complete=sp.solve_poly_system([poly.as_expr() for poly in ideal.polys],*variables,strict=True) or []
+        roots=[]
+        for root in complete:
+            if any(value.is_real is False for value in root):
+                continue
+            require(all(value.is_real is True for value in root),'unresolved algebraic root reality')
+            if len(variables)==1:
+                lower,upper=spec['parameter_domain']
+                lo_sign=1 if lower is None else _cg_sign(root[0]-parse_expr(lower,table),[])
+                hi_sign=1 if upper is None else _cg_sign(parse_expr(upper,table)-root[0],[])
+                require(lo_sign is not None and hi_sign is not None,'undecided parameter-domain membership')
+                if lo_sign<0 or hi_sign<0:
+                    continue
+            roots.append(root)
+        roots.sort(key=lambda root:tuple(sp.default_sort_key(value) for value in root))
+    require(len(elimination['solutions'])==len(roots),'incomplete real stationary set')
+    for supplied,root in zip(elimination['solutions'],roots):
+        _cg_expr_list(supplied,list(root),table)
+    return roots
+
+
+def check_curve(spec,w):
+    _cg_schema(spec,'curve')
+    queries=spec.get('query',[])
+    require(isinstance(queries,list) and all(isinstance(query,str) and query in
+            {'curvature','normal_envelope','singularities','curvature_extrema'} for query in queries),
+            'unimplemented curve query')
+    keys(w,['rule','orientation','velocity','acceleration','speed_squared','determinant',
+            'phi','phi_t','phi_tt','phi_ttt','center','center_derivative','curvature','curvature_derivative',
+            'curvature_second_derivative','critical_mode','elimination','singularities',
+            'ordinary_cusp_count','curvature_range','audit'])
+    require(spec['kind']=='curve' and w['rule']=='regular_normal_envelope','wrong mathematical rule')
+    table=symbol_table(spec)
+    parameter=table[spec['parameter']]
+    require(len(spec['curve'])==2 and len(spec['coordinates'])==2,'not a plane-curve specification')
+    coordinates=[table[name] for name in spec['coordinates']]
+    for name in [spec['parameter']]+spec['coordinates']:
+        _cg_coordinate_domain(spec,name)
+    require(len(set([parameter]+coordinates))==3,'non-distinct parameter and ambient coordinates')
+    curve=[parse_expr(value,table) for value in spec['curve']]
+    require(all(symbol.is_real is True for value in curve for symbol in value.free_symbols),
+            'plane curve uses non-real parameters')
+    require(not (set(coordinates)&set().union(*(value.free_symbols for value in curve))),
+            'raw curve depends on ambient query coordinates')
+    premises=_cg_premises(spec,table,[parameter]+coordinates)
+    for value in curve:
+        require(_cg_sign(sp.denom(sp.together(value)),premises) in (-1,1), 'raw-curve denominator may vanish')
+    velocity=[clean(sp.diff(value,parameter)) for value in curve]
+    acceleration=[clean(sp.diff(value,parameter)) for value in velocity]
+    speed=clean(sum(value**2 for value in velocity))
+    determinant=clean(velocity[0]*acceleration[1]-velocity[1]*acceleration[0])
+    orientation=_cg_sign(determinant,premises)
+    require(orientation in (-1,1) and type(w['orientation']) is int and w['orientation']==orientation,
+            'nonzero signed curvature has not been proved globally')
+    _cg_expr_list(w['velocity'],velocity,table)
+    _cg_expr_list(w['acceleration'],acceleration,table)
+    equal(parse_expr(w['speed_squared'],table),speed)
+    equal(parse_expr(w['determinant'],table),determinant)
+    phi=sum((coordinates[i]-curve[i])*velocity[i] for i in range(2))
+    phi_t=sp.diff(phi,parameter)
+    phi_tt=sp.diff(phi,parameter,2)
+    phi_ttt=sp.diff(phi,parameter,3)
+    for name,value in [('phi',phi),('phi_t',phi_t),('phi_tt',phi_tt),('phi_ttt',phi_ttt)]:
+        equal(parse_expr(w[name],table),value)
+    # Cramer's rule independently eliminates the two ambient coordinates
+    # from Phi=Phi_t=0. det[v;a]!=0 proves existence AND uniqueness.
+    rhs0=sum(curve[i]*velocity[i] for i in range(2))
+    rhs1=speed+sum(curve[i]*acceleration[i] for i in range(2))
+    center=[clean((rhs0*acceleration[1]-velocity[1]*rhs1)/determinant),
+            clean((velocity[0]*rhs1-rhs0*acceleration[0])/determinant)]
+    _cg_expr_list(w['center'],center,table)
+    normal_subs=dict(zip(coordinates,center))
+    equal(phi.subs(normal_subs),sp.Integer(0))
+    equal(phi_t.subs(normal_subs),sp.Integer(0))
+    curvature=clean(orientation*determinant/speed**sp.Rational(3,2))
+    curvature_first=clean(sp.diff(curvature,parameter))
+    curvature_second=clean(sp.diff(curvature,parameter,2))
+    for name,value in [('curvature',curvature),('curvature_derivative',curvature_first),
+                       ('curvature_second_derivative',curvature_second)]:
+        equal(parse_expr(w[name],table),value)
+    first=[clean(sp.diff(value,parameter)) for value in center]
+    second=[clean(sp.diff(value,parameter,2)) for value in center]
+    third=[clean(sp.diff(value,parameter,3)) for value in center]
+    _cg_expr_list(w['center_derivative'],first,table)
+    normal=[-velocity[1],velocity[0]]
+    for i in range(2):
+        equal(first[i]+orientation*curvature_first*normal[i]/(curvature**2*sp.sqrt(speed)),sp.Integer(0))
+    variables,relations,lift=_cg_curve_lift(spec,table,parameter,curve)
+    require(all(not (value.free_symbols&set(variables)) for value in premises),
+            'a parameter inequality restricts the algebraic circle')
+    require(isinstance(w['singularities'],list),'invalid singularity list')
+    if all(value==0 for value in first):
+        require(w['critical_mode']=='all' and w['elimination'] is None and w['singularities']==[],
+                'a constant envelope is not a finite set of ordinary cusps')
+        equal(curvature_first,sp.Integer(0))
+        expected_range=[curvature,curvature] if spec.get('periodic') else None
+    else:
+        require(w['critical_mode']=='finite','stationary set was not classified')
+        roots=_cg_critical_roots(spec,w['elimination'],variables,relations,first,lift,table,premises)
+        require(len(w['singularities'])==len(roots),'missing stationary parameter or added singularity')
+        curvature_values=[]
+        for item,root in zip(w['singularities'],roots):
+            keys(item,['parameter_point','point','second','third','jet_determinant','kind',
+                       'curvature','curvature_second','extremum'])
+            keys(item['parameter_point'],[str(variable) for variable in variables])
+            assignment=dict(zip(variables,root))
+            ev=lambda value:clean(lift(value).subs(assignment))
+            for variable,value in assignment.items():
+                equal(parse_expr(item['parameter_point'][str(variable)],table),value)
+            _cg_expr_list(item['point'],[ev(value) for value in center],table)
+            _cg_expr_list(item['second'],[ev(value) for value in second],table)
+            _cg_expr_list(item['third'],[ev(value) for value in third],table)
+            for value in first:
+                equal(ev(value),sp.Integer(0))
+            equal(ev(curvature_first),sp.Integer(0))
+            equal(ev(phi_tt.subs(normal_subs)),sp.Integer(0))
+            jet=clean(ev(second[0])*ev(third[1])-ev(second[1])*ev(third[0]))
+            equal(parse_expr(item['jet_determinant'],table),jet)
+            jet_sign=_cg_sign(jet,premises)
+            require(jet_sign is not None,'unproved jet nondegeneracy stratum')
+            boundary=len(variables)==1 and any(endpoint is not None and clean(root[0]-parse_expr(endpoint,table))==0
+                                               for endpoint in spec['parameter_domain'])
+            expected_kind='boundary_stationary' if boundary else 'ordinary_cusp' if jet_sign else 'degenerate'
+            require(item['kind']==expected_kind,'wrong stationary-parameter singularity type')
+            if expected_kind=='ordinary_cusp':
+                require(_cg_sign(ev(phi_ttt.subs(normal_subs)),premises) in (-1,1),
+                        'ordinary envelope cusp has no nonzero third partial derivative')
+            curvature_value=ev(curvature)
+            second_value=ev(curvature_second)
+            equal(parse_expr(item['curvature'],table),curvature_value)
+            equal(parse_expr(item['curvature_second'],table),second_value)
+            second_sign=_cg_sign(second_value,premises)
+            require(second_sign is not None,'unclassified curvature critical point')
+            require(item['extremum']=={-1:'maximum',0:'degenerate',1:'minimum'}[second_sign],
+                    'wrong curvature-extremum classification')
+            curvature_values.append(curvature_value)
+        expected_range=None
+        if spec.get('periodic'):
+            require(curvature_values,'nonconstant periodic curvature lacks extrema')
+            minimum=maximum=curvature_values[0]
+            for value in curvature_values[1:]:
+                low_sign,high_sign=_cg_sign(value-minimum,premises),_cg_sign(value-maximum,premises)
+                require(low_sign is not None and high_sign is not None,'curvature range ordering is unproved')
+                if low_sign<0:minimum=value
+                if high_sign>0:maximum=value
+            expected_range=[minimum,maximum]
+    if expected_range is None:
+        require(w['curvature_range'] is None,'unsupported global curvature-range claim')
+    else:
+        _cg_expr_list(w['curvature_range'],expected_range,table)
+    ordinary=[item for item in w['singularities'] if item['kind']=='ordinary_cusp']
+    require(type(w['ordinary_cusp_count']) is int and w['ordinary_cusp_count']==len(ordinary),'wrong ordinary-cusp count')
+    for i,item in enumerate(ordinary):
+        for other in ordinary[:i]:
+            require(any(_cg_sign(parse_expr(a,table)-parse_expr(b,table),premises) in (-1,1)
+                        for a,b in zip(item['point'],other['point'])), 'ordinary-cusp image distinctness is unproved')
+    subs=_cg_substitutions(spec,table,premises)
+    require(parameter in subs,'missing curve audit parameter')
+    for endpoint,direction in zip(spec['parameter_domain'],[1,-1]):
+        if endpoint is not None:
+            require(_cg_sign(direction*(subs[parameter]-parse_expr(endpoint,table)),[]) in (0,1),
+                    'curve audit is outside the parameter domain')
+    _cg_audit(spec,w['audit'],curvature,subs,table)
+    return {'claims':['globally regular curve with nonzero curvature', 'exact and complete normal-line envelope',
+                      'complete stationary-parameter classification and ordinary-cusp jets',
+                      'curvature extrema and constant-envelope degeneracy', 'exact rational curvature audit'], 'data':w}

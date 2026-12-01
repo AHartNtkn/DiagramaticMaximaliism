@@ -1,0 +1,294 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "projective_restore",
+      "kind": "projective",
+      "matrix": [
+        [
+          "128",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "128",
+          "0"
+        ],
+        [
+          "-16256",
+          "0",
+          "128"
+        ]
+      ]
+    },
+    {
+      "id": "affine_horizontal",
+      "kind": "affine",
+      "matrix": [
+        [
+          "128",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    3,
+    8,
+    32,
+    128,
+    1024,
+    4096
+  ],
+  "id": "projective_square_128",
+  "lines": [
+    {
+      "abc": [
+        "0",
+        "1/128",
+        "0"
+      ],
+      "id": "f0"
+    },
+    {
+      "abc": [
+        "-1/128",
+        "0",
+        "1/16384"
+      ],
+      "id": "f1"
+    },
+    {
+      "abc": [
+        "-127/128",
+        "-1/128",
+        "1/128"
+      ],
+      "id": "f2"
+    },
+    {
+      "abc": [
+        "1",
+        "0",
+        "0"
+      ],
+      "id": "f3"
+    }
+  ],
+  "notes": "Positive-chart projective transport preserves segment incidence and the face lattice. It does not preserve barycentric coefficients; affine_combination is deliberately not a required law in this system.",
+  "points": [
+    {
+      "id": "a",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "b",
+      "xy": [
+        "1/128",
+        "0"
+      ]
+    },
+    {
+      "id": "c",
+      "xy": [
+        "1/128",
+        "1/128"
+      ]
+    },
+    {
+      "id": "d",
+      "xy": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "a_f1",
+      "kind": "line_side",
+      "line": "f1",
+      "point": "a",
+      "sign": 1
+    },
+    {
+      "id": "a_f2",
+      "kind": "line_side",
+      "line": "f2",
+      "point": "a",
+      "sign": 1
+    },
+    {
+      "id": "b_f2",
+      "kind": "line_side",
+      "line": "f2",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "id": "b_f3",
+      "kind": "line_side",
+      "line": "f3",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "id": "c_f0",
+      "kind": "line_side",
+      "line": "f0",
+      "point": "c",
+      "sign": 1
+    },
+    {
+      "id": "c_f3",
+      "kind": "line_side",
+      "line": "f3",
+      "point": "c",
+      "sign": 1
+    },
+    {
+      "id": "d_f0",
+      "kind": "line_side",
+      "line": "f0",
+      "point": "d",
+      "sign": 1
+    },
+    {
+      "id": "d_f1",
+      "kind": "line_side",
+      "line": "f1",
+      "point": "d",
+      "sign": 1
+    },
+    {
+      "id": "o0",
+      "kind": "orientation",
+      "points": [
+        "a",
+        "b",
+        "c"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "o1",
+      "kind": "orientation",
+      "points": [
+        "a",
+        "b",
+        "d"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "o2",
+      "kind": "orientation",
+      "points": [
+        "a",
+        "c",
+        "d"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "o3",
+      "kind": "orientation",
+      "points": [
+        "b",
+        "c",
+        "d"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "targets",
+      "kind": "d2",
+      "sites": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    }
+  ],
+  "programs": [],
+  "regions": [],
+  "required_laws": [
+    "incidence",
+    "face_lattice",
+    "convexity"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [
+    {
+      "kind": "incidences",
+      "pairs": [
+        [
+          "a",
+          "f0"
+        ],
+        [
+          "a",
+          "f3"
+        ],
+        [
+          "b",
+          "f0"
+        ],
+        [
+          "b",
+          "f1"
+        ],
+        [
+          "c",
+          "f1"
+        ],
+        [
+          "c",
+          "f2"
+        ],
+        [
+          "d",
+          "f2"
+        ],
+        [
+          "d",
+          "f3"
+        ]
+      ]
+    }
+  ],
+  "title": "Projective face lattice \u00b7 compressed trapezoid",
+  "world": "W1"
+}

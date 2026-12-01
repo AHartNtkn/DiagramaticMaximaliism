@@ -1,0 +1,189 @@
+{
+  "schema": "q72-holdout-record-1",
+  "selected_utc": "2026-12-01T15:18:29.732730+00:00",
+  "id": "holdout_overlapping_discs",
+  "input_path": "worlds/holdout_overlapping_discs.json",
+  "input_sha256": "c1e4a5285c473489a3fb71dc0e4bf646c8ea0fd758100bdd4b92aca246ba2339",
+  "freeze_manifest_sha256": "15de14f7eb9934d85f754efe6a06dca9fa3f6f95e3c425d297d77ccf7cc12ae5",
+  "freeze_aggregate_sha256": "4f945062b94aa6a73cc6899c1fa954e527d4dffb1097c07cb1e4813a4cb292c3",
+  "selected_by": "blind_holdout agent after verifying the frozen manifest",
+  "mathematical_system": "Arrangement of two equal circular sensor regions centered at (-3/4,0) and (3/4,0), radius 5/4, with exact occupancy transport.",
+  "rationale": "Contrasts with declared controls through two compact curved hypersurfaces, two transverse circle intersections, four connected chambers, positive and negative closed-interval clearance checks, irrational crossings, double-root tangencies, atomic two-wall hysteresis, and path-bound commuting occupancy actions.",
+  "predicted_checks": {
+    "open_connected_chambers": 4,
+    "wall_arcs": 4,
+    "wall_intersection_points": 2,
+    "walls": 2,
+    "samples": 14,
+    "positive_radius_patches": 6,
+    "paths": 14,
+    "legal_paths": 10,
+    "homotopies": 3,
+    "fine_grid_candidate_count": 48,
+    "fine_grid_first_legal_index": 14,
+    "coarse_grid_has_legal_candidate": false,
+    "exclusive_transfer_has_legal_candidate": false,
+    "corners": 3,
+    "path_bound_corners": 2,
+    "hysteresis_traces": 5,
+    "hysteresis_samples": 34
+  },
+  "boundaries": [
+    "The independent checker proves polynomial expansions, local patches, full affine-segment predicates, finite catalogue outcomes, sampled hysteresis, and declared finite actions.",
+    "The global connected-chamber classification and global exclusive-transfer obstruction require the independent proofs in HOLDOUT.md; they are not outputs of a general arrangement or topology solver.",
+    "The coarse catalogue failure does not imply global nonexistence.",
+    "The two path-bound action equalities do not certify contraction of the geometric loop in any punctured parameter space.",
+    "The scene polygons and sampled wall drawing are approximate; exact predicates use the circle equations.",
+    "The one unbound nonidentity action diagnostic is not a geometric path certificate."
+  ],
+  "results_status": "passed one-spec frozen synthesis, isolated checker, exact JavaScript/runtime replay, and checked HTML generation; independent mathematical proofs recorded in HOLDOUT.md",
+  "result_files": {
+    "certificate": "certificates/holdout_overlapping_discs.json",
+    "node_replay": "reports/holdout-node-replay.json",
+    "standalone_html": "reports/holdout.html",
+    "mathematical_proof": "HOLDOUT.md"
+  },
+  "actual_results": {
+    "walls": 2,
+    "samples": 14,
+    "positive_radius_patches": 6,
+    "paths": 14,
+    "legal_paths": 10,
+    "illegal_paths": 4,
+    "path_edges": 21,
+    "path_joint_events": 28,
+    "path_event_action_statuses": {
+      "ordered": 20,
+      "none": 7,
+      "ambiguous_simultaneous": 1
+    },
+    "path_wall_roots": 29,
+    "path_wall_root_types": {
+      "crossing": 22,
+      "endpoint": 3,
+      "tangency": 4
+    },
+    "homotopies": 3,
+    "homotopies_selected": 1,
+    "homotopy_candidates": 68,
+    "homotopy_edges": 133,
+    "homotopy_joint_events": 200,
+    "homotopy_event_action_statuses": {
+      "ordered": 180,
+      "ambiguous_simultaneous": 4,
+      "none": 16
+    },
+    "homotopy_results": [
+      {
+        "id": "fine_grid_exterior_detour",
+        "candidates": 48,
+        "legal_candidates": 6,
+        "selected": 14,
+        "status": "certified"
+      },
+      {
+        "id": "coarse_grid_exterior_failure",
+        "candidates": 10,
+        "legal_candidates": 0,
+        "selected": null,
+        "status": "no_legal_candidate"
+      },
+      {
+        "id": "exclusive_transfer_obstruction",
+        "candidates": 10,
+        "legal_candidates": 0,
+        "selected": null,
+        "status": "no_legal_candidate"
+      }
+    ],
+    "corners": 3,
+    "corner_assertions_holding": 3,
+    "path_bound_corners": 2,
+    "hysteresis_traces": 5,
+    "hysteresis_samples": 34,
+    "hysteresis_initializations": 5,
+    "hysteresis_post_initial_updates": 10,
+    "hysteresis_actual_retained_disagreements": 16,
+    "trace_results": [
+      {
+        "id": "left_boundary_chatter",
+        "samples": 8,
+        "initializations": 1,
+        "post_initial_updates": 2,
+        "actual_retained_disagreements": 4
+      },
+      {
+        "id": "atomic_upper_corner",
+        "samples": 11,
+        "initializations": 1,
+        "post_initial_updates": 2,
+        "actual_retained_disagreements": 8
+      },
+      {
+        "id": "initial_double_stratum",
+        "samples": 5,
+        "initializations": 1,
+        "post_initial_updates": 2,
+        "actual_retained_disagreements": 2
+      },
+      {
+        "id": "full_loop_replay",
+        "samples": 5,
+        "initializations": 1,
+        "post_initial_updates": 4,
+        "actual_retained_disagreements": 0
+      },
+      {
+        "id": "tangent_trace",
+        "samples": 5,
+        "initializations": 1,
+        "post_initial_updates": 0,
+        "actual_retained_disagreements": 2
+      }
+    ],
+    "node_passed": true,
+    "node_exact_samples": 34,
+    "node_pointer_samples": 34,
+    "node_certificate_edges": 154,
+    "node_live_segments": 29,
+    "node_playbacks": 5,
+    "independently_proved_open_chambers": 4,
+    "independently_proved_circle_wall_arcs": 4,
+    "independently_proved_circle_wall_intersections": 2,
+    "raw_mathematical_semantics": "The squared-distance interpretation, global chamber connectivity, circle-wall strata, global exclusive-transfer obstruction, catalogue minima, and corner crossing/action claims have independent analytic proofs in HOLDOUT.md. The generic checker does not itself infer those global theorems."
+  },
+  "commands_run": [
+    {
+      "command": "python freeze.py verify freeze-manifest.json",
+      "result": "pass before selection; 30 frozen files match"
+    },
+    {
+      "command": "python synthesizer.py worlds/holdout_overlapping_discs.json certificates/holdout_overlapping_discs.json",
+      "result": "pass"
+    },
+    {
+      "command": "python -I checker.py worlds/holdout_overlapping_discs.json certificates/holdout_overlapping_discs.json",
+      "result": "pass"
+    },
+    {
+      "command": "node replay.js --spec worlds/holdout_overlapping_discs.json --certificate certificates/holdout_overlapping_discs.json --report reports/holdout-node-replay.json",
+      "result": "pass"
+    },
+    {
+      "command": "python generate_html.py --specs worlds/holdout_overlapping_discs.json --certificates certificates/holdout_overlapping_discs.json --output reports/holdout.html",
+      "result": "pass; 1 independently verified certificate, 391075 bytes"
+    },
+    {
+      "command": "python freeze.py verify freeze-manifest.json",
+      "result": "pass after all holdout work; same 30 frozen files and source aggregate"
+    }
+  ],
+  "certificate_sha256": "bbf84f1821d66942fcc10445564c539970db1a6f982374fdb23271f8b33b9052",
+  "final_freeze_verification": {
+    "verified": true,
+    "files": 30,
+    "aggregate_sha256": "4f945062b94aa6a73cc6899c1fa954e527d4dffb1097c07cb1e4813a4cb292c3",
+    "manifest_sha256": "15de14f7eb9934d85f754efe6a06dca9fa3f6f95e3c425d297d77ccf7cc12ae5"
+  },
+  "one_spec_verification_completed_utc": "2026-12-01T15:30:32.800313+00:00"
+}

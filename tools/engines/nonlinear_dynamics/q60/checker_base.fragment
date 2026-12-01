@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""Q60 independent certificate checker. No generator/renderer/sibling imports.
+
+This file is assembled before the freeze from reviewable source fragments.
+It needs only Python and the pinned, externally installed SymPy dependency.
+"""
+import ast
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+from fractions import Fraction
+from math import isqrt
+from collections import Counter
+import sympy as sp
+
+
+def require(condition,message='certificate obligation failed'):
+    if not condition:
+        raise ValueError(message)
+
+
+def keys(mapping,required,optional=()):
+    require(isinstance(mapping,dict),'expected mapping')
+    require(set(required)<=set(mapping),'missing witness fields: '+str(sorted(set(required)-set(mapping))))
+    require(set(mapping)<=set(required)|set(optional),'unexpected witness fields: '+str(sorted(set(mapping)-set(required)-set(optional))))
+
+
+def symbol_table(spec):
+    decl=spec.get('symbols',{})
+    require(isinstance(decl,dict) and len(decl)<=64,'invalid symbol declarations')
+    table={}
+    for name,attributes in decl.items():
+        require(isinstance(name,str) and re.fullmatch('[A-Za-z][A-Za-z0-9_]*',name),'invalid symbol')
+        require(name not in {'log','exp','sin','cos','sqrt','Abs','Max','Min','pi','E','oo'},'reserved symbol')
+        require(isinstance(attributes,dict),'invalid assumptions')
+        require(set(attributes)<={'real','positive','nonnegative','negative','nonzero','integer'},'unsupported assumption')
+        require(all(type(v) is bool for v in attributes.values()),'nonboolean assumption')
+        require(attributes.get('real',True) is True,'non-real symbol in a real-continuous specification')
+        table[name]=sp.Symbol(name,**({'real':True}|attributes))
+    return table
+
+
+class ArithmeticReader(ast.NodeVisitor):
+    def __init__(self,names): self.names=names
+    def generic_visit(self,node): raise ValueError('disallowed arithmetic syntax '+type(node).__name__)
+    def visit_Expression(self,node): return self.visit(node.body)
+    def visit_Constant(self,node):
+        require(type(node.value) is int,'only exact integer literals are accepted')
+        return sp.Integer(node.value)
+    def visit_Name(self,node):
+        constants={'pi':sp.pi,'E':sp.E,'oo':sp.oo}
+        require(node.id in self.names or node.id in constants,'undeclared symbol '+node.id)
+        return self.names[node.id] if node.id in self.names else constants[node.id]
+    def visit_UnaryOp(self,node):
+        require(type(node.op) in (ast.USub,ast.UAdd),'invalid unary operator')
+        return self.visit(node.operand)*(-1 if type(node.op) is ast.USub else 1)
+    def visit_BinOp(self,node):
+        left,right=self.visit(node.left),self.visit(node.right)
+        operators={ast.Add:lambda:left+right,ast.Sub:lambda:left-right,
+                   ast.Mult:lambda:left*right,ast.Div:lambda:left/right,ast.Pow:lambda:left**right}
+        require(type(node.op) in operators,'invalid binary operator')
+        result=operators[type(node.op)]()
+        require(not result.has(sp.zoo,sp.nan),'undefined arithmetic')
+        return result
+    def visit_Call(self,node):
+        functions={'log':sp.log,'exp':sp.exp,'sin':sp.sin,'cos':sp.cos,'sqrt':sp.sqrt,'Abs':sp.Abs,'Max':sp.Max,'Min':sp.Min}
+        require(isinstance(node.func,ast.Name) and node.func.id in functions and not node.keywords,'invalid function call')
+        return functions[node.func.id](*[self.visit(arg) for arg in node.args])
+
+
+def parse_expr(text,symbols):
+    require(type(text) in (str,int),'expression must be string or integer')
+    if type(text) is int: return sp.Integer(text)
+    require(len(text)<=100000,'expression too long')
+    tree=ast.parse(text,mode='eval')
+    require(sum(1 for _ in ast.walk(tree))<=30000,'expression too complex')
+    return ArithmeticReader(symbols).visit(tree)
+
+
+def clean(expr): return sp.factor(sp.trigsimp(sp.simplify(expr)))
+
+
+def equal(a,b):
+    require(clean(a-b)==0,'symbolic equality failed: '+str(a)+' != '+str(b))
+
+
+def check_raw_domains(spec):
+    names=symbol_table(spec)
+    p=lambda text:parse_expr(text,names)
+    facts=[sp.Q.positive(p(text)) for text in spec.get('positive',[])]
+    for item in spec.get('domain',[]):
+        if isinstance(item,dict) and item.get('relation')=='>0':facts.append(sp.Q.positive(p(item['expression'])))
+    bounds=dict(spec.get('parameter_bounds',{}))
+    name=spec.get('variable') if spec.get('kind')=='convex' else spec.get('parameter')
+    domain=spec.get('domain') if spec.get('kind')=='convex' else spec.get('parameter_domain')
+    if name in names and isinstance(domain,list) and len(domain)==2 and all(not isinstance(x,dict) for x in domain):
+        lo,hi=[None if x is None else p(x) for x in domain]
+        if lo is not None:
+            if lo.is_positive:facts.append(sp.Q.positive(names[name]))
+            elif lo.is_nonnegative:facts.append(sp.Q.nonnegative(names[name]))
+        if hi is not None:
+            if hi.is_negative:facts.append(sp.Q.negative(names[name]))
+            elif hi.is_nonpositive:facts.append(sp.Q.nonpositive(names[name]))
+        if lo is not None and hi is not None and lo.is_Rational and hi.is_Rational:bounds[name]=[str(lo),str(hi)]
+    def established(expression,kind):
+        predicates={'positive':sp.Q.positive,'nonnegative':sp.Q.nonnegative,'nonzero':sp.Q.nonzero}
+        try:
+            if sp.ask(predicates[kind](expression),sp.And(*facts)) is True:return True
+        except (ValueError,TypeError):pass
+        try:
+            low,high=rational_interval(expression,bounds)
+            return (low>0 if kind=='positive' else low>=0 if kind=='nonnegative' else not low<=0<=high)
+        except (ValueError,TypeError,KeyError):return False
+    sources=[]
+    for field in ['equations','curve','p']:sources.extend(spec.get(field,[]))
+    sources.extend(spec.get('positive',[]))
+    if 'expression' in spec:sources.append(spec['expression'])
+    for source in sources:
+        parsed=ast.parse(str(source),mode='eval')
+        for node in ast.walk(parsed):
+            if isinstance(node,ast.BinOp) and type(node.op) is ast.Div:
+                require(established(p(ast.unparse(node.right)),'nonzero'),'raw denominator loses an unproved domain restriction')
+            elif isinstance(node,ast.BinOp) and type(node.op) is ast.Pow:
+                b,e=p(ast.unparse(node.left)),p(ast.unparse(node.right))
+                if e.is_integer:
+                    require(e.is_nonnegative is True or established(b,'nonzero'),'raw integer power has an unguarded pole')
+                else:
+                    require(established(b,'positive') or (established(b,'nonnegative') and established(e,'positive')),'raw real power has an unproved domain')
+            elif isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in ('log','sqrt'):
+                require(len(node.args)==1,'unary real analytic function required')
+                require(established(p(ast.unparse(node.args[0])),'positive' if node.func.id=='log' else 'nonnegative'),'raw analytic argument outside real domain')
+
+
+def _ilog(value,terms=48):
+    value=Fraction(value)
+    require(value>0,'logarithm domain violation')
+    shift=0
+    while value<1: value*=2; shift-=1
+    while value>=2: value/=2; shift+=1
+    def expansion(arg):
+        z=(arg-1)/(arg+1)
+        total=sum((2*z**(2*j+1)/Fraction(2*j+1) for j in range(terms)),Fraction(0))
+        tail=2*z**(2*terms+1)/(Fraction(2*terms+1)*(1-z*z))
+        return total,total+tail
+    l,h=expansion(value)
+    a,b=expansion(Fraction(2))
+    return (l+shift*a,h+shift*b) if shift>=0 else (l+shift*b,h+shift*a)
+
+
+def _iroot(value,degree,bits=80):
+    value=Fraction(value)
+    require(value>=0,'root domain violation')
+    def floorroot(number):
+        if degree==2:return isqrt(number)
+        left,right=0,2**((number.bit_length()+degree-1)//degree)
+        while left+1<right:
+            middle=(left+right)//2
+            if middle**degree<=number:left=middle
+            else:right=middle
+        return right if right**degree<=number else left
+    a,b=floorroot(value.numerator),floorroot(value.denominator)
+    if a**degree==value.numerator and b**degree==value.denominator:
+        return Fraction(a,b),Fraction(a,b)
+    denominator=2**bits
+    lower=floorroot(value.numerator*denominator**degree//value.denominator)
+    return Fraction(lower,denominator),Fraction(lower+1,denominator)
+
+
+def rational_interval(expression,bounds=None):
+    bounds=bounds or {}
+    def product(left,right):
+        values=[a*b for a in left for b in right]
+        return min(values),max(values)
+    def integral_power(interval,power):
+        if power<0:
+            low,high=integral_power(interval,-power)
+            require(not low<=0<=high,'interval denominator meets zero')
+            return 1/high,1/low
+        if power==0:return Fraction(1),Fraction(1)
+        candidates=[interval[0]**power,interval[1]**power]
+        if power%2==0 and interval[0]<=0<=interval[1]:candidates.append(Fraction(0))
+        return min(candidates),max(candidates)
+    def rec(expr):
+        if expr.is_Rational:
+            r=Fraction(int(expr.p),int(expr.q));return r,r
+        if expr.is_Symbol:
+            require(str(expr) in bounds,'missing interval bound')
+            l,h=(Fraction(x) for x in bounds[str(expr)])
+            require(l<=h,'reversed bounds');return l,h
+        if expr.func==sp.Add:
+            values=[rec(x) for x in expr.args]
+            return sum((x[0] for x in values),Fraction(0)),sum((x[1] for x in values),Fraction(0))
+        if expr.func==sp.Mul:
+            result=(Fraction(1),Fraction(1))
+            for factor in expr.args:result=product(result,rec(factor))
+            return result
+        if expr.func==sp.Pow:
+            interval=rec(expr.base);power=expr.exp
+            if power.is_Integer:return integral_power(interval,int(power))
+            require(power.is_Rational and interval[0]>=0,'unsupported interval exponent')
+            root=(_iroot(interval[0],int(power.q))[0],_iroot(interval[1],int(power.q))[1])
+            return integral_power(root,int(power.p))
+        if expr.func==sp.log:
+            low,high=rec(expr.args[0]);return _ilog(low)[0],_ilog(high)[1]
+        if expr.func==sp.Abs:
+            low,high=rec(expr.args[0]);values=[abs(low),abs(high)]
+            if low<=0<=high:values.append(Fraction(0))
+            return min(values),max(values)
+        if expr.func in (sp.Min,sp.Max):
+            values=[rec(x) for x in expr.args];op=min if expr.func==sp.Min else max
+            return op(x[0] for x in values),op(x[1] for x in values)
+        raise ValueError('unsupported interval expression '+str(expr))
+    low,high=rec(expression)
+    if low==high:return low,high
+    scale=2**80
+    floor=low.numerator*scale//low.denominator
+    ceiling=-((-high.numerator*scale)//high.denominator)
+    return Fraction(floor,scale),Fraction(ceiling,scale)
+
+
+def check_trace(spec,trace):
+    require(isinstance(trace,list) and trace,'empty primitive trace')
+    table=symbol_table(spec)
+    def p(value):return parse_expr(value,table)
+    def matrix(rows):return sp.Matrix([[p(x) for x in row] for row in rows])
+    for record in trace:
+        require(isinstance(record,dict) and 'op' in record,'invalid primitive record')
+        op=record['op']
+        if op=='identity':
+            keys(record,['op','lhs','rhs']);equal(p(record['lhs']),p(record['rhs']))
+        elif op=='differentiate':
+            keys(record,['op','expression','variable','result'])
+            require(record['variable'] in table,'undeclared derivative variable')
+            equal(sp.diff(p(record['expression']),table[record['variable']]),p(record['result']))
+        elif op=='nullspace':
+            keys(record,['op','matrix','basis','field_generators','specialization'])
+            a=matrix(record['matrix'])
+            parameters=sorted(set().union(*(e.free_symbols for e in a)),key=str)
+            require(record['field_generators']==list(map(str,parameters)),'nullspace coefficient field mismatch')
+            require(record['specialization']==('generic_only' if parameters else 'constant_matrix'),'generic nullspace cannot claim all parameter specializations')
+            require(all(e.is_rational_function(*parameters) if parameters else e.is_Rational for e in a),'nonrational nullspace coefficients')
+            vectors=[sp.Matrix([p(x) for x in row]) for row in record['basis']]
+            require(all(v.rows==a.cols and v.cols==1 for v in vectors),'invalid nullspace vector size')
+            for v in vectors:
+                require(all(clean(x)==0 for x in a*v),'not a null vector')
+            require(len(vectors)==a.cols-a.rank(),'incomplete nullspace')
+            require(not vectors or sp.Matrix.hstack(*vectors).rank()==len(vectors),'dependent nullspace basis')
+            expected=a.nullspace()
+            require(len(expected)==len(vectors),'wrong canonical nullspace size')
+            for u,v in zip(expected,vectors):
+                for x,y in zip(u,v):equal(x,y)
+        elif op=='eliminate':
+            keys(record,['op','polynomials','variables','basis'])
+            require(len(record['variables'])==len(set(record['variables'])),'duplicate polynomial variable')
+            for name in record['variables']:
+                if name not in table:
+                    require(bool(re.fullmatch('[A-Za-z][A-Za-z0-9_]*',name)),'invalid auxiliary symbol')
+                    require(name not in {'log','exp','sin','cos','sqrt','Abs','Max','Min','pi','E','oo'},'reserved auxiliary name')
+                    table[name]=sp.Symbol(name,real=True)
+            variables=[table[n] for n in record['variables']]
+            polys=[p(x) for x in record['polynomials']]
+            require(set().union(*(e.free_symbols for e in polys))<=set(variables),'missing polynomial parameter')
+            expected=sp.groebner(polys,*variables,order='lex',domain=sp.QQ)
+            require(len(expected.polys)==len(record['basis']),'wrong ideal basis length')
+            for a,b in zip(expected.polys,record['basis']):equal(a.as_expr(),p(b))
+        elif op=='interval':
+            keys(record,['op','expression','bounds','result'])
+            expected=rational_interval(p(record['expression']),record['bounds'])
+            require([str(x) for x in expected]==record['result'],'noncanonical or incorrect rational interval')
+        else:raise ValueError('unknown primitive '+str(op))
+    return dict(sorted(Counter(r['op'] for r in trace).items()))
+
+
+def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True)
+def digest(value):return hashlib.sha256(canonical(value).encode()).hexdigest()
+
+
+def _unique_pairs(pairs):
+    result={}
+    for name,value in pairs:
+        require(name not in result,'duplicate JSON key')
+        result[name]=value
+    return result
+
+
+def load_json(path):
+    return json.loads(Path(path).read_text(),object_pairs_hook=_unique_pairs,
+                      parse_constant=lambda x:(_ for _ in ()).throw(ValueError('nonfinite JSON')))
+

@@ -1,0 +1,1066 @@
+{
+  "operations": [
+    {
+      "id": "p2",
+      "inputs": [
+        "v3",
+        "v3"
+      ],
+      "output": "v3",
+      "table": [
+        {
+          "args": [
+            "n9",
+            "n9"
+          ],
+          "value": "n9"
+        },
+        {
+          "args": [
+            "n9",
+            "r8"
+          ],
+          "value": "n9"
+        },
+        {
+          "args": [
+            "w4",
+            "n9"
+          ],
+          "value": "w4"
+        },
+        {
+          "args": [
+            "w4",
+            "r8"
+          ],
+          "value": "w4"
+        },
+        {
+          "args": [
+            "w4",
+            "j1"
+          ],
+          "value": "c5"
+        },
+        {
+          "args": [
+            "j1",
+            "w4"
+          ],
+          "value": "n9"
+        },
+        {
+          "args": [
+            "c5",
+            "c5"
+          ],
+          "value": "c5"
+        },
+        {
+          "args": [
+            "r8",
+            "j1"
+          ],
+          "value": "j1"
+        },
+        {
+          "args": [
+            "r8",
+            "n9"
+          ],
+          "value": "n9"
+        },
+        {
+          "args": [
+            "n9",
+            "j1"
+          ],
+          "value": "j1"
+        },
+        {
+          "args": [
+            "r8",
+            "r8"
+          ],
+          "value": "r8"
+        },
+        {
+          "args": [
+            "c5",
+            "w4"
+          ],
+          "value": "w4"
+        },
+        {
+          "args": [
+            "j1",
+            "c5"
+          ],
+          "value": "j1"
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "inputs": [
+        "v3"
+      ],
+      "output": "q7",
+      "table": [
+        {
+          "args": [
+            "r8"
+          ],
+          "value": "u6"
+        },
+        {
+          "args": [
+            "c5"
+          ],
+          "value": "k2"
+        },
+        {
+          "args": [
+            "j1"
+          ],
+          "value": "u6"
+        },
+        {
+          "args": [
+            "w4"
+          ],
+          "value": "k2"
+        },
+        {
+          "args": [
+            "n9"
+          ],
+          "value": "u6"
+        }
+      ]
+    },
+    {
+      "id": "d8",
+      "inputs": [
+        "v3"
+      ],
+      "output": "q7",
+      "table": [
+        {
+          "args": [
+            "w4"
+          ],
+          "value": "u6"
+        },
+        {
+          "args": [
+            "c5"
+          ],
+          "value": "k2"
+        },
+        {
+          "args": [
+            "n9"
+          ],
+          "value": "u6"
+        },
+        {
+          "args": [
+            "r8"
+          ],
+          "value": "u6"
+        },
+        {
+          "args": [
+            "j1"
+          ],
+          "value": "k2"
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "inputs": [
+        "q7"
+      ],
+      "output": "v3",
+      "table": [
+        {
+          "args": [
+            "k2"
+          ],
+          "value": "c5"
+        },
+        {
+          "args": [
+            "u6"
+          ],
+          "value": "n9"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "sorts": [
+    {
+      "elements": [
+        "j1",
+        "w4",
+        "c5",
+        "r8",
+        "n9"
+      ],
+      "id": "v3"
+    },
+    {
+      "elements": [
+        "k2",
+        "u6"
+      ],
+      "id": "q7"
+    }
+  ],
+  "tasks": [
+    {
+      "expression": {
+        "forall": {
+          "body": {
+            "exists": {
+              "body": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "a7"
+                            },
+                            {
+                              "var": "b4"
+                            }
+                          ],
+                          "symbol": "p2"
+                        }
+                      },
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "op": {
+                                "args": [
+                                  {
+                                    "var": "a7"
+                                  }
+                                ],
+                                "symbol": "m6"
+                              }
+                            }
+                          ],
+                          "symbol": "n4"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "b4"
+                            },
+                            {
+                              "var": "a7"
+                            }
+                          ],
+                          "symbol": "p2"
+                        }
+                      },
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "op": {
+                                "args": [
+                                  {
+                                    "var": "a7"
+                                  }
+                                ],
+                                "symbol": "d8"
+                              }
+                            }
+                          ],
+                          "symbol": "n4"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "sort": "v3",
+              "var": "b4"
+            }
+          },
+          "sort": "v3",
+          "var": "a7"
+        }
+      },
+      "id": "t28",
+      "variables": []
+    },
+    {
+      "expression": {
+        "and": [
+          {
+            "eq": [
+              {
+                "op": {
+                  "args": [
+                    {
+                      "var": "a7"
+                    },
+                    {
+                      "var": "a7"
+                    }
+                  ],
+                  "symbol": "p2"
+                }
+              },
+              {
+                "var": "a7"
+              }
+            ]
+          },
+          {
+            "not": {
+              "eq": [
+                {
+                  "var": "a7"
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "a7"
+                            }
+                          ],
+                          "symbol": "d8"
+                        }
+                      }
+                    ],
+                    "symbol": "n4"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "id": "t41",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "a7"
+                            }
+                          ],
+                          "symbol": "m6"
+                        }
+                      }
+                    ],
+                    "symbol": "n4"
+                  }
+                },
+                {
+                  "var": "a7"
+                }
+              ],
+              "symbol": "p2"
+            }
+          },
+          {
+            "var": "a7"
+          }
+        ]
+      },
+      "id": "t15",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "op": {
+          "args": [
+            {
+              "var": "a7"
+            },
+            {
+              "var": "b2"
+            }
+          ],
+          "symbol": "p2"
+        }
+      },
+      "id": "t46",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        },
+        {
+          "id": "b2",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "op": {
+          "args": [
+            {
+              "var": "a7"
+            }
+          ],
+          "symbol": "m6"
+        }
+      },
+      "id": "t23",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "a7"
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "a7"
+                            }
+                          ],
+                          "symbol": "d8"
+                        }
+                      }
+                    ],
+                    "symbol": "n4"
+                  }
+                }
+              ],
+              "symbol": "p2"
+            }
+          },
+          {
+            "var": "a7"
+          }
+        ]
+      },
+      "id": "t72",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "a7"
+                      },
+                      {
+                        "var": "b2"
+                      }
+                    ],
+                    "symbol": "p2"
+                  }
+                },
+                {
+                  "var": "c9"
+                }
+              ],
+              "symbol": "p2"
+            }
+          },
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "a7"
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "b2"
+                      },
+                      {
+                        "var": "c9"
+                      }
+                    ],
+                    "symbol": "p2"
+                  }
+                }
+              ],
+              "symbol": "p2"
+            }
+          }
+        ]
+      },
+      "id": "t87",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        },
+        {
+          "id": "b2",
+          "sort": "v3"
+        },
+        {
+          "id": "c9",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "exists": {
+          "body": {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "op": {
+                      "args": [
+                        {
+                          "var": "a7"
+                        },
+                        {
+                          "var": "b4"
+                        }
+                      ],
+                      "symbol": "p2"
+                    }
+                  },
+                  {
+                    "op": {
+                      "args": [
+                        {
+                          "op": {
+                            "args": [
+                              {
+                                "var": "a7"
+                              }
+                            ],
+                            "symbol": "m6"
+                          }
+                        }
+                      ],
+                      "symbol": "n4"
+                    }
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "op": {
+                      "args": [
+                        {
+                          "var": "b4"
+                        },
+                        {
+                          "var": "a7"
+                        }
+                      ],
+                      "symbol": "p2"
+                    }
+                  },
+                  {
+                    "op": {
+                      "args": [
+                        {
+                          "op": {
+                            "args": [
+                              {
+                                "var": "a7"
+                              }
+                            ],
+                            "symbol": "d8"
+                          }
+                        }
+                      ],
+                      "symbol": "n4"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "sort": "v3",
+          "var": "b4"
+        }
+      },
+      "id": "t06",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "op": {
+          "args": [
+            {
+              "var": "a7"
+            }
+          ],
+          "symbol": "d8"
+        }
+      },
+      "id": "t68",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "forall": {
+          "body": {
+            "or": [
+              {
+                "not": {
+                  "eq": [
+                    {
+                      "op": {
+                        "args": [
+                          {
+                            "var": "a7"
+                          },
+                          {
+                            "var": "a7"
+                          }
+                        ],
+                        "symbol": "p2"
+                      }
+                    },
+                    {
+                      "var": "a7"
+                    }
+                  ]
+                }
+              },
+              {
+                "exists": {
+                  "body": {
+                    "exists": {
+                      "body": {
+                        "exists": {
+                          "body": {
+                            "and": [
+                              {
+                                "eq": [
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "g8"
+                                        }
+                                      ],
+                                      "symbol": "d8"
+                                    }
+                                  },
+                                  {
+                                    "var": "f1"
+                                  }
+                                ]
+                              },
+                              {
+                                "eq": [
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "g8"
+                                        }
+                                      ],
+                                      "symbol": "m6"
+                                    }
+                                  },
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "a7"
+                                        }
+                                      ],
+                                      "symbol": "d8"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "eq": [
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "h5"
+                                        }
+                                      ],
+                                      "symbol": "d8"
+                                    }
+                                  },
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "a7"
+                                        }
+                                      ],
+                                      "symbol": "d8"
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "eq": [
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "h5"
+                                        }
+                                      ],
+                                      "symbol": "m6"
+                                    }
+                                  },
+                                  {
+                                    "var": "f1"
+                                  }
+                                ]
+                              },
+                              {
+                                "eq": [
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "g8"
+                                        },
+                                        {
+                                          "var": "h5"
+                                        }
+                                      ],
+                                      "symbol": "p2"
+                                    }
+                                  },
+                                  {
+                                    "var": "a7"
+                                  }
+                                ]
+                              },
+                              {
+                                "eq": [
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "h5"
+                                        },
+                                        {
+                                          "var": "g8"
+                                        }
+                                      ],
+                                      "symbol": "p2"
+                                    }
+                                  },
+                                  {
+                                    "op": {
+                                      "args": [
+                                        {
+                                          "var": "f1"
+                                        }
+                                      ],
+                                      "symbol": "n4"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "sort": "v3",
+                          "var": "h5"
+                        }
+                      },
+                      "sort": "v3",
+                      "var": "g8"
+                    }
+                  },
+                  "sort": "q7",
+                  "var": "f1"
+                }
+              }
+            ]
+          },
+          "sort": "v3",
+          "var": "a7"
+        }
+      },
+      "id": "t97",
+      "variables": []
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "a7"
+                },
+                {
+                  "var": "a7"
+                }
+              ],
+              "symbol": "p2"
+            }
+          },
+          {
+            "var": "a7"
+          }
+        ]
+      },
+      "id": "t52",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "and": [
+          {
+            "eq": [
+              {
+                "op": {
+                  "args": [
+                    {
+                      "var": "a7"
+                    },
+                    {
+                      "var": "b2"
+                    }
+                  ],
+                  "symbol": "p2"
+                }
+              },
+              {
+                "op": {
+                  "args": [
+                    {
+                      "op": {
+                        "args": [
+                          {
+                            "var": "a7"
+                          }
+                        ],
+                        "symbol": "m6"
+                      }
+                    }
+                  ],
+                  "symbol": "n4"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "eq": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "b2"
+                      },
+                      {
+                        "var": "a7"
+                      }
+                    ],
+                    "symbol": "p2"
+                  }
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "b2"
+                            }
+                          ],
+                          "symbol": "m6"
+                        }
+                      }
+                    ],
+                    "symbol": "n4"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "id": "t79",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        },
+        {
+          "id": "b2",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "exists": {
+              "body": {
+                "eq": [
+                  {
+                    "op": {
+                      "args": [
+                        {
+                          "var": "a7"
+                        },
+                        {
+                          "var": "b2"
+                        }
+                      ],
+                      "symbol": "p2"
+                    }
+                  },
+                  {
+                    "var": "e6"
+                  }
+                ]
+              },
+              "sort": "v3",
+              "var": "e6"
+            }
+          },
+          {
+            "eq": [
+              {
+                "op": {
+                  "args": [
+                    {
+                      "var": "a7"
+                    }
+                  ],
+                  "symbol": "d8"
+                }
+              },
+              {
+                "op": {
+                  "args": [
+                    {
+                      "var": "b2"
+                    }
+                  ],
+                  "symbol": "m6"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "id": "t34",
+      "variables": [
+        {
+          "id": "a7",
+          "sort": "v3"
+        },
+        {
+          "id": "b2",
+          "sort": "v3"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "op": {
+          "args": [
+            {
+              "var": "d3"
+            }
+          ],
+          "symbol": "n4"
+        }
+      },
+      "id": "t91",
+      "variables": [
+        {
+          "id": "d3",
+          "sort": "q7"
+        }
+      ]
+    }
+  ]
+}

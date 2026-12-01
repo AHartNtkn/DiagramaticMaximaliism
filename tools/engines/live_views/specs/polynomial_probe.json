@@ -1,0 +1,19 @@
+{
+  "id": "polynomial_probe", "title": "Polynomial proof-kernel regression probe",
+  "kind": "polynomial_path", "layout_enabled": false,
+  "domain": ["-2", "2"], "initial": "0",
+  "points": [
+    {"id":"A","x":["0"],"y":["0"]},
+    {"id":"B","x":["1"],"y":["0"]},
+    {"id":"C","x":["0"],"y":["4","0","-4","0","1"]},
+    {"id":"D","x":["-1"],"y":["0"]}
+  ],
+  "predicates": [
+    {"id":"above","type":"orientation","points":["A","B","C"],"relation":"positive"},
+    {"id":"flat","type":"collinear","points":["A","B","C"]},
+    {"id":"fixed","type":"coincident","points":["A","A"]},
+    {"id":"parallel","type":"parallel","segments":[["A","B"],["A","C"]]},
+    {"id":"mirror","type":"reflection","pairs":[["A","A"],["B","D"],["C","C"]],"axis":"vertical"}
+  ],
+  "task": {"predicate":"fixed"}
+}

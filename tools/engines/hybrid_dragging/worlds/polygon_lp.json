@@ -1,0 +1,1573 @@
+{
+  "schema": "q72-1",
+  "id": "polygon_lp",
+  "title": "Polygon LP \u00b7 objective fan and optimizer discontinuity",
+  "variables": [
+    "u",
+    "v",
+    "t"
+  ],
+  "bounds": [
+    [
+      -3,
+      3
+    ],
+    [
+      -3,
+      3
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "eta": "1/8",
+  "walls": [
+    {
+      "id": "g0_1",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            1
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ]
+      ],
+      "scale": 3
+    },
+    {
+      "id": "g0_2",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ]
+      ],
+      "scale": 6
+    },
+    {
+      "id": "g0_3",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            0
+          ],
+          [
+            "mul",
+            "v",
+            2
+          ]
+        ]
+      ],
+      "scale": 5
+    },
+    {
+      "id": "g0_4",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ]
+      ],
+      "scale": 2
+    },
+    {
+      "id": "g1_2",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            1
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ]
+      ],
+      "scale": 3
+    },
+    {
+      "id": "g1_3",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            1
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            0
+          ],
+          [
+            "mul",
+            "v",
+            2
+          ]
+        ]
+      ],
+      "scale": 4
+    },
+    {
+      "id": "g1_4",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            1
+          ],
+          [
+            "mul",
+            "v",
+            -1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ]
+      ],
+      "scale": 5
+    },
+    {
+      "id": "g2_3",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            0
+          ],
+          [
+            "mul",
+            "v",
+            2
+          ]
+        ]
+      ],
+      "scale": 3
+    },
+    {
+      "id": "g2_4",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ]
+      ],
+      "scale": 4
+    },
+    {
+      "id": "g3_4",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            0
+          ],
+          [
+            "mul",
+            "v",
+            2
+          ]
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "u",
+            -2
+          ],
+          [
+            "mul",
+            "v",
+            1
+          ]
+        ]
+      ],
+      "scale": 3
+    }
+  ],
+  "facts": [
+    {
+      "id": "optimal_vertex_0",
+      "guard": {
+        "all": [
+          {
+            "wall": "g0_1",
+            "in": [
+              0,
+              1
+            ]
+          },
+          {
+            "wall": "g0_2",
+            "in": [
+              0,
+              1
+            ]
+          },
+          {
+            "wall": "g0_3",
+            "in": [
+              0,
+              1
+            ]
+          },
+          {
+            "wall": "g0_4",
+            "in": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "optimal_vertex_1",
+      "guard": {
+        "all": [
+          {
+            "wall": "g0_1",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g1_2",
+            "in": [
+              0,
+              1
+            ]
+          },
+          {
+            "wall": "g1_3",
+            "in": [
+              0,
+              1
+            ]
+          },
+          {
+            "wall": "g1_4",
+            "in": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "optimal_vertex_2",
+      "guard": {
+        "all": [
+          {
+            "wall": "g0_2",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g1_2",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g2_3",
+            "in": [
+              0,
+              1
+            ]
+          },
+          {
+            "wall": "g2_4",
+            "in": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "optimal_vertex_3",
+      "guard": {
+        "all": [
+          {
+            "wall": "g0_3",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g1_3",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g2_3",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g3_4",
+            "in": [
+              0,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "optimal_vertex_4",
+      "guard": {
+        "all": [
+          {
+            "wall": "g0_4",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g1_4",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g2_4",
+            "in": [
+              0,
+              -1
+            ]
+          },
+          {
+            "wall": "g3_4",
+            "in": [
+              0,
+              -1
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "direction_0",
+      "point": [
+        2,
+        1,
+        "1/2"
+      ]
+    },
+    {
+      "id": "direction_1",
+      "point": [
+        1,
+        2,
+        "1/2"
+      ]
+    },
+    {
+      "id": "direction_2",
+      "point": [
+        -1,
+        2,
+        "1/2"
+      ]
+    },
+    {
+      "id": "direction_3",
+      "point": [
+        -2,
+        1,
+        "1/2"
+      ]
+    },
+    {
+      "id": "direction_4",
+      "point": [
+        -2,
+        -1,
+        "1/2"
+      ]
+    },
+    {
+      "id": "direction_5",
+      "point": [
+        -1,
+        -2,
+        "1/2"
+      ]
+    },
+    {
+      "id": "direction_6",
+      "point": [
+        1,
+        -2,
+        "1/2"
+      ]
+    },
+    {
+      "id": "direction_7",
+      "point": [
+        2,
+        -1,
+        "1/2"
+      ]
+    },
+    {
+      "id": "all_vertices_tied",
+      "point": [
+        0,
+        0,
+        "1/2"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "normal_fan_loop",
+      "vertices": [
+        [
+          2,
+          1,
+          "1/2"
+        ],
+        [
+          1,
+          2,
+          "1/2"
+        ],
+        [
+          -1,
+          2,
+          "1/2"
+        ],
+        [
+          -2,
+          1,
+          "1/2"
+        ],
+        [
+          -2,
+          -1,
+          "1/2"
+        ],
+        [
+          -1,
+          -2,
+          "1/2"
+        ],
+        [
+          1,
+          -2,
+          "1/2"
+        ],
+        [
+          2,
+          -1,
+          "1/2"
+        ],
+        [
+          2,
+          1,
+          "1/2"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "t_lower",
+          "expr": "t",
+          "relation": ">="
+        },
+        {
+          "id": "t_upper",
+          "expr": [
+            "sub",
+            1,
+            "t"
+          ],
+          "relation": ">="
+        }
+      ]
+    },
+    {
+      "id": "zero_objective",
+      "vertices": [
+        [
+          1,
+          1,
+          "1/2"
+        ],
+        [
+          0,
+          0,
+          "1/2"
+        ],
+        [
+          -1,
+          -1,
+          "1/2"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "t_lower",
+          "expr": "t",
+          "relation": ">="
+        },
+        {
+          "id": "t_upper",
+          "expr": [
+            "sub",
+            1,
+            "t"
+          ],
+          "relation": ">="
+        }
+      ]
+    }
+  ],
+  "homotopies": [
+    {
+      "id": "optimal_face_motion",
+      "candidates": [
+        {
+          "vertices": [
+            [
+              0,
+              -1,
+              0
+            ],
+            [
+              0,
+              -1,
+              1
+            ]
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "id": "optimality_gap_0",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                -2
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_1",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                1
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_2",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                2
+              ],
+              [
+                "mul",
+                "v",
+                1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_3",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                0
+              ],
+              [
+                "mul",
+                "v",
+                2
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_4",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                -2
+              ],
+              [
+                "mul",
+                "v",
+                1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "t_lower",
+          "expr": "t",
+          "relation": ">="
+        },
+        {
+          "id": "t_upper",
+          "expr": [
+            "sub",
+            1,
+            "t"
+          ],
+          "relation": ">="
+        }
+      ]
+    },
+    {
+      "id": "forced_continuous_optimizer",
+      "candidates": [
+        {
+          "vertices": [
+            [
+              "-1/4",
+              -1,
+              0
+            ],
+            [
+              "1/4",
+              -1,
+              1
+            ]
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "id": "optimality_gap_0",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                -2
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_1",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                1
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_2",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                2
+              ],
+              [
+                "mul",
+                "v",
+                1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_3",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                0
+              ],
+              [
+                "mul",
+                "v",
+                2
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "optimality_gap_4",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                [
+                  "add",
+                  -2,
+                  [
+                    "mul",
+                    3,
+                    "t"
+                  ]
+                ]
+              ],
+              [
+                "mul",
+                "v",
+                -1
+              ]
+            ],
+            [
+              "add",
+              [
+                "mul",
+                "u",
+                -2
+              ],
+              [
+                "mul",
+                "v",
+                1
+              ]
+            ]
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "t_lower",
+          "expr": "t",
+          "relation": ">="
+        },
+        {
+          "id": "t_upper",
+          "expr": [
+            "sub",
+            1,
+            "t"
+          ],
+          "relation": ">="
+        }
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "normal_fan_loop",
+      "points": [
+        [
+          2,
+          1,
+          "1/2"
+        ],
+        [
+          1,
+          2,
+          "1/2"
+        ],
+        [
+          -1,
+          2,
+          "1/2"
+        ],
+        [
+          -2,
+          1,
+          "1/2"
+        ],
+        [
+          -2,
+          -1,
+          "1/2"
+        ],
+        [
+          -1,
+          -2,
+          "1/2"
+        ],
+        [
+          1,
+          -2,
+          "1/2"
+        ],
+        [
+          2,
+          -1,
+          "1/2"
+        ],
+        [
+          2,
+          1,
+          "1/2"
+        ]
+      ]
+    },
+    {
+      "id": "optimality_delay",
+      "points": [
+        [
+          "-1/4",
+          -1,
+          "1/2"
+        ],
+        [
+          "1/32",
+          -1,
+          "1/2"
+        ],
+        [
+          "-1/32",
+          -1,
+          "1/2"
+        ],
+        [
+          "1/4",
+          -1,
+          "1/2"
+        ]
+      ]
+    }
+  ],
+  "corners": [],
+  "scene": {
+    "points": [
+      {
+        "id": "V0",
+        "xy": [
+          -2,
+          -1
+        ],
+        "label": "v0"
+      },
+      {
+        "id": "Opt0",
+        "xy": [
+          -2,
+          -1
+        ],
+        "label": "optimal v0",
+        "guard": {
+          "all": [
+            {
+              "wall": "g0_1",
+              "in": [
+                0,
+                1
+              ]
+            },
+            {
+              "wall": "g0_2",
+              "in": [
+                0,
+                1
+              ]
+            },
+            {
+              "wall": "g0_3",
+              "in": [
+                0,
+                1
+              ]
+            },
+            {
+              "wall": "g0_4",
+              "in": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "V1",
+        "xy": [
+          1,
+          -1
+        ],
+        "label": "v1"
+      },
+      {
+        "id": "Opt1",
+        "xy": [
+          1,
+          -1
+        ],
+        "label": "optimal v1",
+        "guard": {
+          "all": [
+            {
+              "wall": "g0_1",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g1_2",
+              "in": [
+                0,
+                1
+              ]
+            },
+            {
+              "wall": "g1_3",
+              "in": [
+                0,
+                1
+              ]
+            },
+            {
+              "wall": "g1_4",
+              "in": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "V2",
+        "xy": [
+          2,
+          1
+        ],
+        "label": "v2"
+      },
+      {
+        "id": "Opt2",
+        "xy": [
+          2,
+          1
+        ],
+        "label": "optimal v2",
+        "guard": {
+          "all": [
+            {
+              "wall": "g0_2",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g1_2",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g2_3",
+              "in": [
+                0,
+                1
+              ]
+            },
+            {
+              "wall": "g2_4",
+              "in": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "V3",
+        "xy": [
+          0,
+          2
+        ],
+        "label": "v3"
+      },
+      {
+        "id": "Opt3",
+        "xy": [
+          0,
+          2
+        ],
+        "label": "optimal v3",
+        "guard": {
+          "all": [
+            {
+              "wall": "g0_3",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g1_3",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g2_3",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g3_4",
+              "in": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "V4",
+        "xy": [
+          -2,
+          1
+        ],
+        "label": "v4"
+      },
+      {
+        "id": "Opt4",
+        "xy": [
+          -2,
+          1
+        ],
+        "label": "optimal v4",
+        "guard": {
+          "all": [
+            {
+              "wall": "g0_4",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g1_4",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g2_4",
+              "in": [
+                0,
+                -1
+              ]
+            },
+            {
+              "wall": "g3_4",
+              "in": [
+                0,
+                -1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "objective",
+        "xy": [
+          "u",
+          "v"
+        ],
+        "label": "c"
+      },
+      {
+        "id": "probe",
+        "xy": [
+          [
+            "add",
+            -2,
+            [
+              "mul",
+              3,
+              "t"
+            ]
+          ],
+          -1
+        ],
+        "label": "primal probe"
+      }
+    ],
+    "segments": [],
+    "polygons": [
+      {
+        "id": "feasible_polygon",
+        "vertices": [
+          "V0",
+          "V1",
+          "V2",
+          "V3",
+          "V4"
+        ]
+      }
+    ],
+    "handles": [
+      {
+        "point": "objective",
+        "variables": [
+          0,
+          1
+        ]
+      }
+    ],
+    "view": [
+      -4,
+      4,
+      -4,
+      4
+    ]
+  },
+  "notes": [
+    "Only tied maximizing scores define active normal-fan walls; other pairwise equalities are auxiliary cuts.",
+    "At c=(0,-1), the full bottom edge is optimal and supports a legal between path.",
+    "Across c1=0, a unique-vertex optimizer cannot move continuously while staying exactly optimal. Hysteresis labels can be nonoptimal."
+  ]
+}

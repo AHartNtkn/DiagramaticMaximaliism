@@ -1,0 +1,249 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "base": "2",
+      "exponent_max": 0,
+      "exponent_min": -16,
+      "id": "logarithmic",
+      "kind": "log_x"
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    3,
+    8,
+    32,
+    128,
+    1024,
+    65536,
+    1000000
+  ],
+  "id": "powers_two_16",
+  "lines": [],
+  "notes": "All source x values are verified integral powers of the rational base, so logarithmic output is exact rational. Products correspond to sums after the disclosed offset/scale; barycentric mixtures and metric ratios are changed.",
+  "points": [
+    {
+      "id": "p0",
+      "xy": [
+        "1/65536",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p1",
+      "xy": [
+        "1/16384",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p2",
+      "xy": [
+        "1/4096",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p3",
+      "xy": [
+        "1/1024",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p4",
+      "xy": [
+        "1/256",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p5",
+      "xy": [
+        "1/64",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p6",
+      "xy": [
+        "1/16",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p7",
+      "xy": [
+        "1/4",
+        "1/2"
+      ]
+    },
+    {
+      "id": "p8",
+      "xy": [
+        "1",
+        "1/2"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "axis": 0,
+      "id": "order_0",
+      "kind": "order",
+      "left": "p0",
+      "right": "p1"
+    },
+    {
+      "axis": 0,
+      "id": "order_1",
+      "kind": "order",
+      "left": "p1",
+      "right": "p2"
+    },
+    {
+      "axis": 0,
+      "id": "order_2",
+      "kind": "order",
+      "left": "p2",
+      "right": "p3"
+    },
+    {
+      "axis": 0,
+      "id": "order_3",
+      "kind": "order",
+      "left": "p3",
+      "right": "p4"
+    },
+    {
+      "axis": 0,
+      "id": "order_4",
+      "kind": "order",
+      "left": "p4",
+      "right": "p5"
+    },
+    {
+      "axis": 0,
+      "id": "order_5",
+      "kind": "order",
+      "left": "p5",
+      "right": "p6"
+    },
+    {
+      "axis": 0,
+      "id": "order_6",
+      "kind": "order",
+      "left": "p6",
+      "right": "p7"
+    },
+    {
+      "axis": 0,
+      "id": "order_7",
+      "kind": "order",
+      "left": "p7",
+      "right": "p8"
+    },
+    {
+      "id": "targets",
+      "kind": "d2",
+      "sites": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "A": [
+        [
+          "8",
+          "0"
+        ],
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "-1/2",
+          "1"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "b": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "c": [
+        "0",
+        "1"
+      ],
+      "id": "ordered_row_spacing"
+    }
+  ],
+  "regions": [],
+  "required_laws": [
+    "order_x"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [
+    {
+      "base": "2",
+      "exponents": [
+        -16,
+        -14,
+        -12,
+        -10,
+        -8,
+        -6,
+        -4,
+        -2,
+        0
+      ],
+      "kind": "geometric_sequence",
+      "points": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ]
+    }
+  ],
+  "title": "Geometric scales \u00b7 base 2",
+  "world": "W3"
+}

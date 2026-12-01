@@ -1,0 +1,559 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "deshear_only",
+      "kind": "affine",
+      "matrix": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "-2/3",
+          "1"
+        ]
+      ],
+      "offset": [
+        "-2/5",
+        "101/420"
+      ]
+    },
+    {
+      "id": "transverse_preconditioner",
+      "kind": "affine",
+      "matrix": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "-20014/3",
+          "10007"
+        ]
+      ],
+      "offset": [
+        "-2/5",
+        "-10007/105"
+      ]
+    },
+    {
+      "id": "orientation_reversing_reflection",
+      "kind": "affine",
+      "matrix": [
+        [
+          "-1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    12,
+    16,
+    24,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    10007,
+    16384,
+    32768,
+    65536,
+    131072
+  ],
+  "id": "holdout_oblique_quadrilateral_10007",
+  "lines": [
+    {
+      "abc": [
+        "-50037/200140",
+        "3/8",
+        "-200203/56039200"
+      ],
+      "id": "ab"
+    },
+    {
+      "abc": [
+        "24977/600420",
+        "-1/16",
+        "430037/672470400"
+      ],
+      "id": "bc"
+    },
+    {
+      "abc": [
+        "73393/400280",
+        "-11/40",
+        "73723/28019600"
+      ],
+      "id": "cd"
+    },
+    {
+      "abc": [
+        "30089/1200840",
+        "-3/80",
+        "9601/28019600"
+      ],
+      "id": "da"
+    }
+  ],
+  "notes": "Let (u,v) be a vertex of the explicitly listed asymmetric target quadrilateral. The raw affine embedding is x=1/5+u/2 and y=1/7+u/3+v/10007. The accepted transverse preconditioner is its exact inverse. All eight boundary incidences are structural equalities. Eight strict supporting-line tests, eight vertex-edge separations, four orientations, three horizontal orders, two opposite-edge disjointness tests and one fixed-site D2 family are recomputed in every admitted chart. The two region programs are the exact raw polygon and its inverse-chart image; each optimizes an L-infinity square radius within the unit viewport.",
+  "points": [
+    {
+      "id": "a",
+      "xy": [
+        "21/80",
+        "1551169/8405880"
+      ]
+    },
+    {
+      "id": "b",
+      "xy": [
+        "51/80",
+        "3652723/8405880"
+      ]
+    },
+    {
+      "id": "c",
+      "xy": [
+        "23/40",
+        "220203/560392"
+      ]
+    },
+    {
+      "id": "d",
+      "xy": [
+        "3/10",
+        "73408/350245"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "c_inside_ab",
+      "kind": "line_side",
+      "line": "ab",
+      "point": "c",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "a",
+        "b"
+      ],
+      "id": "c_separate_ab",
+      "kind": "vertex_edge",
+      "point": "c"
+    },
+    {
+      "id": "d_inside_ab",
+      "kind": "line_side",
+      "line": "ab",
+      "point": "d",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "a",
+        "b"
+      ],
+      "id": "d_separate_ab",
+      "kind": "vertex_edge",
+      "point": "d"
+    },
+    {
+      "id": "a_inside_bc",
+      "kind": "line_side",
+      "line": "bc",
+      "point": "a",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "b",
+        "c"
+      ],
+      "id": "a_separate_bc",
+      "kind": "vertex_edge",
+      "point": "a"
+    },
+    {
+      "id": "d_inside_bc",
+      "kind": "line_side",
+      "line": "bc",
+      "point": "d",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "b",
+        "c"
+      ],
+      "id": "d_separate_bc",
+      "kind": "vertex_edge",
+      "point": "d"
+    },
+    {
+      "id": "a_inside_cd",
+      "kind": "line_side",
+      "line": "cd",
+      "point": "a",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "c",
+        "d"
+      ],
+      "id": "a_separate_cd",
+      "kind": "vertex_edge",
+      "point": "a"
+    },
+    {
+      "id": "b_inside_cd",
+      "kind": "line_side",
+      "line": "cd",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "c",
+        "d"
+      ],
+      "id": "b_separate_cd",
+      "kind": "vertex_edge",
+      "point": "b"
+    },
+    {
+      "id": "b_inside_da",
+      "kind": "line_side",
+      "line": "da",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "d",
+        "a"
+      ],
+      "id": "b_separate_da",
+      "kind": "vertex_edge",
+      "point": "b"
+    },
+    {
+      "id": "c_inside_da",
+      "kind": "line_side",
+      "line": "da",
+      "point": "c",
+      "sign": 1
+    },
+    {
+      "edge": [
+        "d",
+        "a"
+      ],
+      "id": "c_separate_da",
+      "kind": "vertex_edge",
+      "point": "c"
+    },
+    {
+      "id": "ccw_abc",
+      "kind": "orientation",
+      "points": [
+        "a",
+        "b",
+        "c"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "ccw_acd",
+      "kind": "orientation",
+      "points": [
+        "a",
+        "c",
+        "d"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "ccw_abd",
+      "kind": "orientation",
+      "points": [
+        "a",
+        "b",
+        "d"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "ccw_bcd",
+      "kind": "orientation",
+      "points": [
+        "b",
+        "c",
+        "d"
+      ],
+      "sign": 1
+    },
+    {
+      "axis": 0,
+      "id": "x_a_before_d",
+      "kind": "order",
+      "left": "a",
+      "right": "d"
+    },
+    {
+      "axis": 0,
+      "id": "x_d_before_c",
+      "kind": "order",
+      "left": "d",
+      "right": "c"
+    },
+    {
+      "axis": 0,
+      "id": "x_c_before_b",
+      "kind": "order",
+      "left": "c",
+      "right": "b"
+    },
+    {
+      "edges": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ],
+      "id": "ab_disjoint_cd",
+      "kind": "edge_edge"
+    },
+    {
+      "edges": [
+        [
+          "b",
+          "c"
+        ],
+        [
+          "d",
+          "a"
+        ]
+      ],
+      "id": "bc_disjoint_da",
+      "kind": "edge_edge"
+    },
+    {
+      "id": "four_fixed_targets",
+      "kind": "d2",
+      "sites": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    }
+  ],
+  "programs": [],
+  "provenance": {
+    "raw_embedding": {
+      "matrix": [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "1/3",
+          "1/10007"
+        ]
+      ],
+      "offset": [
+        "1/5",
+        "1/7"
+      ]
+    },
+    "selection_manifest_sha256": "a21a6e14f2adbec932c80ae421623cba829a669b53097c8a8327635710857729",
+    "selection_nonce": "22d9c3b1b4144f86d9017453808d245515e4b2483f1f6ee1",
+    "selection_protocol": "Parameters chosen after freeze.py verify and freeze.py begin-holdout by a separately dispatched selector. Existing instances and reports were not read. This is procedural blindness and supplies no independently signed time attestation.",
+    "target_vertices": {
+      "a": [
+        "1/8",
+        "1/10"
+      ],
+      "b": [
+        "7/8",
+        "1/5"
+      ],
+      "c": [
+        "3/4",
+        "7/8"
+      ],
+      "d": [
+        "1/5",
+        "2/3"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "halfplanes": [
+        {
+          "a": [
+            "50037/200140",
+            "-3/8"
+          ],
+          "b": "-200203/56039200"
+        },
+        {
+          "a": [
+            "-24977/600420",
+            "1/16"
+          ],
+          "b": "430037/672470400"
+        },
+        {
+          "a": [
+            "-73393/400280",
+            "11/40"
+          ],
+          "b": "73723/28019600"
+        },
+        {
+          "a": [
+            "-30089/1200840",
+            "3/80"
+          ],
+          "b": "9601/28019600"
+        }
+      ],
+      "id": "raw_oblique_sliver"
+    },
+    {
+      "halfplanes": [
+        {
+          "a": [
+            "1/10",
+            "-3/4"
+          ],
+          "b": "-1/16"
+        },
+        {
+          "a": [
+            "27/40",
+            "1/8"
+          ],
+          "b": "197/320"
+        },
+        {
+          "a": [
+            "-5/24",
+            "11/20"
+          ],
+          "b": "13/40"
+        },
+        {
+          "a": [
+            "-17/30",
+            "3/40"
+          ],
+          "b": "-19/300"
+        }
+      ],
+      "id": "preconditioned_quadrilateral"
+    }
+  ],
+  "required_laws": [
+    "incidence",
+    "collinearity",
+    "convexity",
+    "face_lattice",
+    "affine_combination",
+    "segment_topology",
+    "orientation",
+    "order_x"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [
+    {
+      "kind": "incidences",
+      "pairs": [
+        [
+          "a",
+          "ab"
+        ],
+        [
+          "b",
+          "ab"
+        ],
+        [
+          "b",
+          "bc"
+        ],
+        [
+          "c",
+          "bc"
+        ],
+        [
+          "c",
+          "cd"
+        ],
+        [
+          "d",
+          "cd"
+        ],
+        [
+          "d",
+          "da"
+        ],
+        [
+          "a",
+          "da"
+        ]
+      ]
+    }
+  ],
+  "title": "Blind asymmetric oblique feasible sliver (transverse scale 1/10007)",
+  "world": "W4"
+}

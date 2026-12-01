@@ -1,0 +1,173 @@
+{
+  "operations": [],
+  "relations": [
+    {
+      "id": "ad00",
+      "sorts": [
+        "aa00",
+        "aa01"
+      ],
+      "tuples": [
+        [
+          "aa10",
+          "ab04"
+        ],
+        [
+          "aa10",
+          "ab06"
+        ],
+        [
+          "aa11",
+          "ab05"
+        ],
+        [
+          "aa11",
+          "ab06"
+        ],
+        [
+          "aa12",
+          "ab01"
+        ],
+        [
+          "aa12",
+          "ab03"
+        ],
+        [
+          "aa12",
+          "ab04"
+        ],
+        [
+          "aa12",
+          "ab05"
+        ],
+        [
+          "aa12",
+          "ab06"
+        ],
+        [
+          "aa13",
+          "ab02"
+        ],
+        [
+          "aa13",
+          "ab03"
+        ],
+        [
+          "aa13",
+          "ab04"
+        ],
+        [
+          "aa13",
+          "ab05"
+        ],
+        [
+          "aa13",
+          "ab06"
+        ]
+      ]
+    }
+  ],
+  "sorts": [
+    {
+      "elements": [
+        "aa10",
+        "aa11",
+        "aa12",
+        "aa13"
+      ],
+      "id": "aa00"
+    },
+    {
+      "elements": [
+        "ab00",
+        "ab01",
+        "ab02",
+        "ab03",
+        "ab04",
+        "ab05",
+        "ab06"
+      ],
+      "id": "aa01"
+    }
+  ],
+  "tasks": [
+    {
+      "expression": {
+        "rel": {
+          "args": [
+            {
+              "var": "af00"
+            },
+            {
+              "var": "af01"
+            }
+          ],
+          "symbol": "ad00"
+        }
+      },
+      "id": "ae00",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af01",
+          "sort": "aa01"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "row_leq": {
+          "args": [
+            {
+              "var": "af00"
+            },
+            {
+              "var": "af01"
+            }
+          ],
+          "symbol": "ad00"
+        }
+      },
+      "id": "ae01",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af01",
+          "sort": "aa00"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "adherence": {
+          "args": [
+            {
+              "var": "af00"
+            },
+            {
+              "var": "af02"
+            }
+          ],
+          "symbol": "ad00"
+        }
+      },
+      "id": "ae02",
+      "variables": [
+        {
+          "id": "af00",
+          "sort": "aa00"
+        },
+        {
+          "id": "af02",
+          "subsets": "aa00"
+        }
+      ]
+    }
+  ]
+}

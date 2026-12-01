@@ -1,0 +1,12 @@
+{
+  "kind": "convex",
+  "title": "Power function and its supporting-line envelope",
+  "symbols": {"x": {"nonnegative": true}, "y": {"real": true}, "p": {"real": true}},
+  "variable": "x",
+  "dual_variable": "y",
+  "expression": "x**p/p",
+  "domain": ["0", null],
+  "positive": ["p-1"],
+  "query": ["conjugate", "support_envelope", "equality", "law_absorption"],
+  "audit": {"substitutions": {"p": "3/2", "x": "4", "y": "3"}}
+}

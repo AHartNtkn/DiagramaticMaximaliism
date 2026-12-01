@@ -1,11 +1,29 @@
 # Run a diagram analysis
 
-Use Python 3.10 or later and run these commands from the repository root. Every tool uses the Python standard library only (Node.js is optional and used only for JavaScript viewer and prototype tests). All CLI solvers print JSON to stdout and support `--self-test`.
+Use Python 3.10 or later and run these commands from the repository root. The core toolkit (`dm.py`, `pipeline.py`, `substrate_synthesizer/`, `refinement_diagrams/`, `14` integrated engines in `tools/engines/`, and all top-level finite solvers) uses the **Python standard library only** (Node.js is optional for JS/DOM viewer checks, and `sympy` is optional for the `4` continuous/symbolic engines).
+
+## Unified CLI & cross-module pipeline (`dm.py` + `pipeline.py`)
+
+Use [`dm.py`](dm.py) as the single entry point across all **20 integrated engines** (`Q54`–`Q67`, `Q69`–`Q75`) and [`pipeline.py`](pipeline.py) to compose synthesis, isolated verification, `D2` Voronoi draggability (`Q69`), and finite-resolution chart conditioning (`Q75`) in one end-to-end command:
+
+```sh
+python3 tools/dm.py list
+python3 tools/dm.py doctor
+python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/transfer_05.json --engine q59
+python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/loop5.json --engine q55
+python3 tools/dm.py test all
+```
+
+- `dm.py pipeline` runs compositional (`Q59`) or uniform (`Q55`) synthesis, verifies the emitted bundle via isolated `python3 -I checker.py`, extracts every scene's exact rational target coordinates, computes exact `Q69` Voronoi drag margins $\delta/2$ and collision checks, computes `Q75` scale-normalized margins $\mu_\Phi$, condition numbers $\kappa_\Phi$, safe quantization grid steps $\varepsilon_{\max}$, and lawful anisotropic affine preconditioning gains $\mu_{\Phi'}/\mu_\Phi$, and returns the joint Pareto frontier across law absorption, spatial cost, and finite-resolution conditioning.
+- `dm.py run <engine> [args...]` and `dm.py check <engine> [args...]` dispatch directly to any integrated engine or its isolated `python3 -I checker.py` in [`tools/engines/`](engines/README.md).
 
 | What do you have? | What do you want to find? | Program |
 | --- | --- | --- |
-| Any tag-free finite multi-sorted structure (opaque sorts, relations, operations, formal tasks) | Discover congruences, products, loops/translations, formal concepts/topologies, or partial-cube cuts; synthesize 10 law-absorbing carriers (+ 3 disqualified baselines) with universal law-absorption ledgers, countercodes, 11 parallel spatial metrics across 3 Pareto fronts, and isolated `-I` verification | [Uniform multi-substrate synthesizer](#synthesize-competing-substrates-from-one-uniform-schema) |
-| A finite Boolean table, a rational symmetric matrix, or a finite surjection with partial edits | Generate a diagram, exact auxiliary construction, SVG/HTML views and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
+| Any tag-free finite multi-sorted structure (algebras, partial categories, quandles, actions) | End-to-end synthesis (`Q55`/`Q59`) -> isolated `-I` check -> exact `Q69` `D2` Voronoi & `Q75` conditioning / preconditioning audit | [`dm.py pipeline`](pipeline.py) · [Integrated engines](engines/README.md) |
+| Any tag-free finite multi-sorted structure (up to 8 elements/sort) | Discover congruences, products, loops, formal concepts/topologies, or partial-cube cuts; lower into 10 law-absorbing carriers (+ 32 compositional combinators in `Q59`) | [Uniform multi-substrate synthesizer](#synthesize-competing-substrates-from-one-uniform-schema) · [`engines/compositional_synthesizer/`](engines/README.md) |
+| A finite Boolean table, a rational symmetric matrix, or a finite surjection with partial edits | Generate a residual-refinement diagram, exact auxiliary construction, SVG/HTML views and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
+| Multivariate polynomials, conjectures, MLL proof nets, or nonlinear ODEs | Prove positivity via exact rational SONC/SOS (`Q70`), synthesize Pareto visual counterexamples & refutation drag paths (`Q74`), check MLL Danos–Regnier & sharing/DPO confluence (`Q65`), or certify nonlinear/auxiliary/game systems (`Q57`/`Q60`/`Q62`/`Q66`) | [`dm.py run`](engines/README.md) |
+| Interactive diagrams, `D2` draggable specs, deductive calculi, or multi-view lenses | Certify `D2` Voronoi/reach (`Q69`), hybrid polynomial wall-crossing & atomic hysteresis (`Q72`), proof-by-dragging compilers (`Q71`), bidirectional lenses & counterfactuals (`Q73`), or finite-resolution preconditioning (`Q75`) | [`dm.py run`](engines/README.md) |
 | A finite edit graph, legal configuration table, operation table, incidence table, transition graph, or relational structure | Derive partial-cube edit cuts, independent coordinate factors, coarsest operation-compatible congruences, formal concept lattices, minimal elementary Petri nets, or automorphism orbits | [Finite structure discovery](#discover-structure-in-finite-models) |
 | Operation tables for a model and a system | Which measurements distinguish states and which proposed readings can coexist? | [Finite measurements](#derive-and-check-state-measurements) |
 | Finite Boolean relations with a clockwise port order | How many pinned terminals can a user need to explain an impossible setting? | [Pin conflicts](#bound-the-size-of-a-conflict-explanation) |
@@ -23,7 +41,7 @@ python3 -I tools/substrate_synthesizer/checker.py tools/substrate_synthesizer/in
 python3 -m unittest discover -s tools/substrate_synthesizer -v
 ```
 
-See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), universal law-absorption proofs (`PROOFS.md`), contract (`CONTRACT.md`), 14-input reproduction (`reproduce.py`), and blind post-freeze transfers (`transfer_05` split-retraction category negative boundary and `transfer_06` tetrahedral quandle positive transfer). Larger and specialized verified executable packages from closed studies (`Q57-resolution.zip`, `Q58-analyzer.zip`, `Q59-compositional-synthesis.zip`, `Q60-resolution.zip`, `Q61-resolution.zip`, `Q62-resolution.zip`, `Q64-executable.zip`, `Q66-complete.zip`, `Q67-deliverables.zip`, `Q69-certified-dragging.zip`, `Q70-bundle.zip`, `Q71-complete.zip`, `Q73-complete.zip`, `Q74-resolution.zip`, `Q75-certified-robustness.zip`) are preserved byte-for-byte in [archive/docs/research/responses/incorporated/](../archive/docs/research/responses/incorporated/README.md) so `tools/` stays lean and strictly Python-stdlib-only.
+See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), universal law-absorption proofs (`PROOFS.md`), contract (`CONTRACT.md`), and 14-input reproduction (`reproduce.py`). Its 32-primitive compositional extension (`Q59`) lives directly in [`tools/engines/compositional_synthesizer/`](engines/README.md) (building directly on `tools/substrate_synthesizer/` without duplicating code), alongside all other integrated engines (`Q56`–`Q67`, `Q69`–`Q75`). Verbatim frozen researcher archives remain preserved byte-for-byte in [archive/docs/research/responses/incorporated/](../archive/docs/research/responses/incorporated/README.md).
 
 ## Generate certified refinement diagrams
 

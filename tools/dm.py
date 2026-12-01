@@ -1,0 +1,437 @@
+#!/usr/bin/env python3
+"""Unified CLI for the Diagrammatic Maximalism toolkit (`tools/`).
+
+Provides one discoverable entry point across all live tools, integrated
+research engines (`tools/engines/`), and the cross-module synthesis-to-
+conditioning pipeline (`tools/pipeline.py`).
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import shutil
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+TOOLS_DIR = Path(__file__).resolve().parent
+ENGINES_DIR = TOOLS_DIR / "engines"
+
+
+@dataclass(frozen=True)
+class EngineSpec:
+    name: str
+    stage: str
+    origin: str
+    rel_dir: str
+    entrypoint: str
+    checker: str | None
+    test_cmd: tuple[str, ...]
+    optional_deps: tuple[str, ...]
+    summary: str
+
+
+REGISTRY: tuple[EngineSpec, ...] = (
+    # Core standalone & promoted tools
+    EngineSpec(
+        name="substrate_synthesizer",
+        stage="Discovery & Synthesis",
+        origin="Q55",
+        rel_dir="substrate_synthesizer",
+        entrypoint="synth.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "."),
+        optional_deps=(),
+        summary="Tag-free 10-carrier uniform synthesizer with Q56 law ledgers & Q58 parallel fronts",
+    ),
+    EngineSpec(
+        name="compositional_synthesizer",
+        stage="Discovery & Synthesis",
+        origin="Q59",
+        rel_dir="engines/compositional_synthesizer",
+        entrypoint="synth.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "tests/test_kernel.py", "tests/test_horn.py", "tests/test_conjugation_equations.py", "tests/test_checker_extension.py"),
+        optional_deps=(),
+        summary="32-primitive compositional carrier algebra resolving partial categories, quandles & actions",
+    ),
+    EngineSpec(
+        name="coupled_dualities",
+        stage="Discovery & Synthesis",
+        origin="Q64",
+        rel_dir="engines/coupled_dualities",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_engine.py", "test_fixtures.py", "test_invariance.py"),
+        optional_deps=(),
+        summary="Tag-free Galois, cyclotomic character, Alexandrov & graph-cut duality synthesizer",
+    ),
+    EngineSpec(
+        name="law_absorption",
+        stage="Law Absorption & Quality",
+        origin="Q56 + Q67",
+        rel_dir="engines/law_absorption",
+        entrypoint="Q67-verifier.py",
+        checker="q56_verify.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "tests"),
+        optional_deps=(),
+        summary="Forward A/L/E/U absorption & inverse universal-substrate verifier (Latin, submodular, leaf quotients)",
+    ),
+    EngineSpec(
+        name="spatial_quality",
+        stage="Law Absorption & Quality",
+        origin="Q58",
+        rel_dir="engines/spatial_quality",
+        entrypoint="analyze.py",
+        checker="checker/check.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_finite.py", "test_geometry.py", "test_quality.py"),
+        optional_deps=(),
+        summary="Parallel spatial reader, visual warrant & manipulative invariant exposure analyzer",
+    ),
+    EngineSpec(
+        name="crossing_topology",
+        stage="Law Absorption & Quality",
+        origin="Q63",
+        rel_dir="engines/crossing_topology",
+        entrypoint="analyzer.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_braid.py", "test_incidence.py"),
+        optional_deps=(),
+        summary="3-term crossing/curvature burden decomposition, Sylvester-Gallai, Fano, graph genus & braids",
+    ),
+    EngineSpec(
+        name="chart_conditioning",
+        stage="Law Absorption & Quality",
+        origin="Q75",
+        rel_dir="engines/chart_conditioning",
+        entrypoint="analyzer.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "tests/test_analyzer.py", "tests/test_math_witnesses.py", "tests/test_worlds.py"),
+        optional_deps=(),
+        summary="Scale-normalized epsilon-robust margins, condition numbers, LP optima & chart preconditioning",
+    ),
+    EngineSpec(
+        name="dragology",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q69",
+        rel_dir="engines/dragology",
+        entrypoint="synthesize.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "tests"),
+        optional_deps=(),
+        summary="Declarative Dragging (D2) well-posedness: Voronoi delta/2, Federer reach & render-for-draggability",
+    ),
+    EngineSpec(
+        name="hybrid_dragging",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q72",
+        rel_dir="engines/hybrid_dragging",
+        entrypoint="synthesizer.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "tests"),
+        optional_deps=(),
+        summary="Hybrid continuous-discrete D2 wall-crossing Sturm events, atomic hysteresis & between homotopies",
+    ),
+    EngineSpec(
+        name="proof_dragging",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q71",
+        rel_dir="engines/proof_dragging",
+        entrypoint="generate.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "tests"),
+        optional_deps=(),
+        summary="Sound, separated, paginated D2 proof-by-dragging workbench compiler with history/canonical certs",
+    ),
+    EngineSpec(
+        name="bidirectional_lenses",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q73",
+        rel_dir="engines/bidirectional_lenses",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_core.py", "test_worlds.py", "test_lp.py"),
+        optional_deps=(),
+        summary="Certified bidirectional multi-view lenses (PutGet/GetPut/PutPut), lift obstructions & counterfactuals",
+    ),
+    EngineSpec(
+        name="live_views",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q61",
+        rel_dir="engines/live_views",
+        entrypoint="compile_html.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "tests"),
+        optional_deps=(),
+        summary="Certified live draggable multi-view HTML/SVG synthesizer with jump strata & law-survival verdicts",
+    ),
+    EngineSpec(
+        name="refinement_diagrams",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q54",
+        rel_dir="refinement_diagrams",
+        entrypoint="generator.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "."),
+        optional_deps=(),
+        summary="Residual-refinement proof & linked-view generator for finite implications, quadratics & surjections",
+    ),
+    EngineSpec(
+        name="sonc_proofs",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q70",
+        rel_dir="engines/sonc_proofs",
+        entrypoint="synthesizer.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "."),
+        optional_deps=(),
+        summary="Exact rational Newton-polytope / SONC circuit prover, rational-SOS fallback & cone obstructions",
+    ),
+    EngineSpec(
+        name="visual_counterexamples",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q74",
+        rel_dir="engines/visual_counterexamples",
+        entrypoint="synth.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "."),
+        optional_deps=(),
+        summary="Pareto-optimal visual counterexample synthesis, critical obstructions & refutation-by-dragging",
+    ),
+    EngineSpec(
+        name="proof_nets",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q65",
+        rel_dir="engines/proof_nets",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "tests/test_mll.py", "tests/test_sharing.py", "tests/test_rewrite.py"),
+        optional_deps=(),
+        summary="MLL Danos-Regnier proof nets, 1-call spatial witnesses, sharing graphs & DPO confluence boundary",
+    ),
+    EngineSpec(
+        name="continuous_proofs",
+        stage="Continuous & Symbolic (Optional SymPy)",
+        origin="Q57",
+        rel_dir="engines/continuous_proofs",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "tests/test_analytic.py", "tests/test_engine.py"),
+        optional_deps=("sympy",),
+        summary="Equation-to-geometry synthesizer for means, 3-var Venn/SSA & conservative/damped quartic ODEs",
+    ),
+    EngineSpec(
+        name="nonlinear_dynamics",
+        stage="Continuous & Symbolic (Optional SymPy)",
+        origin="Q60",
+        rel_dir="engines/nonlinear_dynamics/q60",
+        entrypoint="synthesize.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "tests/test_kernel.py", "tests/test_contract.py"),
+        optional_deps=("sympy",),
+        summary="Nonlinear Hopf/Lotka-Volterra cycles, Legendre-Fenchel duals, evolute caustics & Delta_7 fibers",
+    ),
+    EngineSpec(
+        name="auxiliary_proofs",
+        stage="Continuous & Symbolic (Optional SymPy)",
+        origin="Q62",
+        rel_dir="engines/auxiliary_proofs",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "tests/test_real_checker.py", "tests/test_count_checker.py", "tests/test_linear.py"),
+        optional_deps=("sympy",),
+        summary="Claim-only automated auxiliary-construction discovery across real, tiling & incidence claims",
+    ),
+    EngineSpec(
+        name="game_bifurcations",
+        stage="Continuous & Symbolic (Optional SymPy)",
+        origin="Q66",
+        rel_dir="engines/game_bifurcations",
+        entrypoint="build_reports.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_synth.py", "test_checker.py", "test_parameters.py", "test_quality.py"),
+        optional_deps=("sympy",),
+        summary="Linked 2-player game tree, envelope, Nash & correlated-equilibrium algebraic bifurcations",
+    ),
+)
+
+BY_NAME: dict[str, EngineSpec] = {spec.name: spec for spec in REGISTRY}
+
+
+def _has_dep(pkg: str) -> bool:
+    return importlib.util.find_spec(pkg) is not None
+
+
+def _resolve_entry(spec: EngineSpec) -> Path:
+    return TOOLS_DIR / spec.rel_dir / spec.entrypoint
+
+
+def _resolve_checker(spec: EngineSpec) -> Path | None:
+    if spec.checker is None:
+        return None
+    return TOOLS_DIR / spec.rel_dir / spec.checker
+
+
+def cmd_list(as_json: bool = False) -> int:
+    if as_json:
+        payload = [
+            {
+                "name": s.name,
+                "stage": s.stage,
+                "origin": s.origin,
+                "dir": f"tools/{s.rel_dir}",
+                "entrypoint": s.entrypoint,
+                "checker": s.checker,
+                "optional_deps": list(s.optional_deps),
+                "available": all(_has_dep(d) for d in s.optional_deps),
+                "summary": s.summary,
+            }
+            for s in REGISTRY
+        ]
+        print(json.dumps(payload, indent=2))
+        return 0
+    current_stage = None
+    for s in REGISTRY:
+        if s.stage != current_stage:
+            current_stage = s.stage
+            print(f"\n== {current_stage} ==")
+        deps = f" [requires: {', '.join(s.optional_deps)}]" if s.optional_deps else " [pure stdlib]"
+        print(f"  {s.name:26s} ({s.origin:9s}){deps}")
+        print(f"      {s.summary}")
+    print("\nCross-module pipeline: python3 tools/dm.py pipeline <input.json> [--engine q59|q55]")
+    return 0
+
+
+def cmd_doctor() -> int:
+    has_node = shutil.which("node") is not None
+    has_sympy = _has_dep("sympy")
+    missing: list[str] = []
+    entries: list[dict[str, Any]] = []
+    for s in REGISTRY:
+        ep = _resolve_entry(s)
+        ck = _resolve_checker(s)
+        ep_ok = ep.is_file()
+        ck_ok = (ck is None) or ck.is_file()
+        if not ep_ok:
+            missing.append(str(ep))
+        if ck is not None and not ck_ok:
+            missing.append(str(ck))
+        entries.append(
+            {
+                "name": s.name,
+                "origin": s.origin,
+                "entrypoint_ok": ep_ok,
+                "checker_ok": ck_ok,
+                "deps_ready": all(_has_dep(d) for d in s.optional_deps),
+            }
+        )
+    report = {
+        "ok": len(missing) == 0,
+        "python": sys.version.split()[0],
+        "node_available": has_node,
+        "sympy_available": has_sympy,
+        "engine_count": len(REGISTRY),
+        "missing_files": missing,
+        "engines": entries,
+    }
+    print(json.dumps(report, indent=2))
+    return 0 if report["ok"] else 1
+
+
+def cmd_run(engine_name: str, extra_args: list[str], use_checker: bool = False) -> int:
+    if engine_name not in BY_NAME:
+        print(f"Unknown engine {engine_name!r}. Run `python3 tools/dm.py list`.", file=sys.stderr)
+        return 2
+    spec = BY_NAME[engine_name]
+    missing_deps = [d for d in spec.optional_deps if not _has_dep(d)]
+    if missing_deps and not use_checker:
+        print(f"Engine {engine_name!r} requires optional package(s): {', '.join(missing_deps)}", file=sys.stderr)
+        return 2
+    target = _resolve_checker(spec) if use_checker else _resolve_entry(spec)
+    if target is None or not target.is_file():
+        print(f"Target script not found: {target}", file=sys.stderr)
+        return 2
+    cmd = [sys.executable] + (["-I"] if use_checker else []) + [str(target)] + extra_args
+    proc = subprocess.run(cmd, cwd=TOOLS_DIR / spec.rel_dir)
+    return proc.returncode
+
+
+def cmd_test(target: str) -> int:
+    specs = list(REGISTRY) if target == "all" else [BY_NAME[target]] if target in BY_NAME else None
+    if specs is None:
+        print(f"Unknown engine {target!r}. Use 'all' or run `python3 tools/dm.py list`.", file=sys.stderr)
+        return 2
+    failures = 0
+    for s in specs:
+        missing_deps = [d for d in s.optional_deps if not _has_dep(d)]
+        if missing_deps:
+            print(f"[SKIP] {s.name:26s} (missing optional deps: {', '.join(missing_deps)})")
+            continue
+        res = subprocess.run(list(s.test_cmd), cwd=TOOLS_DIR / s.rel_dir, capture_output=True, text=True)
+        if res.returncode == 0:
+            print(f"[PASS] {s.name:26s} ({s.origin})")
+        else:
+            failures += 1
+            print(f"[FAIL] {s.name:26s} ({s.origin}) rc={res.returncode}")
+            tail = (res.stderr or res.stdout).strip().splitlines()[-8:]
+            for line in tail:
+                print(f"       {line}")
+    return 0 if failures == 0 else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="dm.py",
+        description="Unified CLI for the Diagrammatic Maximalism toolkit.",
+    )
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_list = sub.add_parser("list", help="List all integrated engines and capabilities.")
+    p_list.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
+
+    sub.add_parser("doctor", help="Check environment and verify all integrated engine files exist.")
+
+    p_pipe = sub.add_parser("pipeline", help="Run cross-module synthesis + Q69/Q75 geometric conditioning pipeline.")
+    p_pipe.add_argument("input", type=Path, help="Finite multi-sorted structure JSON input.")
+    p_pipe.add_argument("--engine", choices=("q59", "q55"), default="q59")
+    p_pipe.add_argument("--out", type=Path, default=None)
+    p_pipe.add_argument("--no-verify", action="store_true")
+
+    p_run = sub.add_parser("run", help="Run an integrated engine entrypoint directly.")
+    p_run.add_argument("engine", help="Engine name (see `list`).")
+    p_run.add_argument("args", nargs=argparse.REMAINDER, help="Arguments passed through to the engine.")
+
+    p_chk = sub.add_parser("check", help="Run an integrated engine's isolated `python3 -I` checker.")
+    p_chk.add_argument("engine", help="Engine name (see `list`).")
+    p_chk.add_argument("args", nargs=argparse.REMAINDER, help="Arguments passed through to checker.py.")
+
+    p_test = sub.add_parser("test", help="Run unit tests for one engine or `all`.")
+    p_test.add_argument("target", nargs="?", default="all", help="Engine name or `all`.")
+
+    args = parser.parse_args(argv)
+    if args.cmd == "list":
+        return cmd_list(as_json=args.json)
+    if args.cmd == "doctor":
+        return cmd_doctor()
+    if args.cmd == "pipeline":
+        from pipeline import run_pipeline
+        report = run_pipeline(args.input, engine_name=args.engine, out_dir=args.out, verify=not args.no_verify)
+        print(json.dumps(report, indent=2))
+        return 0 if (args.no_verify or report["isolated_checker_verified"]) else 1
+    if args.cmd == "run":
+        extra = args.args[1:] if args.args and args.args[0] == "--" else args.args
+        return cmd_run(args.engine, extra, use_checker=False)
+    if args.cmd == "check":
+        extra = args.args[1:] if args.args and args.args[0] == "--" else args.args
+        return cmd_run(args.engine, extra, use_checker=True)
+    if args.cmd == "test":
+        return cmd_test(args.target)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

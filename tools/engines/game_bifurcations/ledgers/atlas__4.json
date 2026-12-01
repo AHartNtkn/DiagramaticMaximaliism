@@ -1,0 +1,164 @@
+{
+  "schema": "q66/ledger1",
+  "primary_certificate": "certificates/atlas__4.json",
+  "primary_sha256": "9af1a72b5e095743e6d5819394c113d7c9d2246b93b9cb359e44f9c5d7e4fa50",
+  "laws": [
+    {
+      "law": "probability_normalization",
+      "view": "strategy simplices",
+      "tier": "A",
+      "native_protocol": "choose a point of the standard simplex; take convex combinations",
+      "statement": "Every coordinate is nonnegative and the coordinate sum is one.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "upper_envelope_convexity",
+      "view": "best-response envelope",
+      "tier": "A",
+      "native_protocol": "maximum of attached affine payoff functions over the opponent simplex",
+      "statement": "The envelope is convex; each named best-response region is a convex halfspace intersection.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "strict_mixed_domination_equivalence",
+      "view": "best-response subdivision",
+      "tier": "A",
+      "native_protocol": "exact convex intersection and finite minimax separation",
+      "statement": "A pure strategy has an empty best-response region iff a mixed strategy strictly dominates it.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "correlated_convexity",
+      "view": "correlated-equilibrium polytope",
+      "tier": "A",
+      "native_protocol": "intersect the joint simplex with linear obedience halfspaces",
+      "statement": "Every convex combination of feasible joint laws satisfies all obedience inequalities.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "nash_independence",
+      "view": "product of strategy simplices",
+      "tier": "A",
+      "native_protocol": "map (x,y) to the joint law with entries x_i*y_j",
+      "statement": "The two marginals are independent; marginalization recovers x and y.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "nash_best_response_conditions",
+      "view": "union of support-polytope products",
+      "tier": "A",
+      "native_protocol": "choose a stored support pair and points in its two certified convex hulls",
+      "statement": "Every strategy with positive probability is a best response; closure vertices do not replace the full hull.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "source_payoff_binding",
+      "view": "all linked views",
+      "tier": "E",
+      "native_protocol": "independent reconstruction from raw payoffs and exact tree evaluation",
+      "statement": "Geometry coefficients and terminal laws must agree with the specified game.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "bifurcation_completeness",
+      "view": "parameter stratification",
+      "tier": "E",
+      "native_protocol": "enumerate projection minors; isolate every real root; test point and interval signatures",
+      "statement": "Only changes in declared predicates enter Sigma; incidental determinant roots are removed.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    },
+    {
+      "law": "inverse_tree_recovery",
+      "view": "raw normal-form input",
+      "tier": "U",
+      "native_protocol": "none",
+      "statement": "The historical extensive tree is not determined by a normal payoff tensor; any displayed tree is declared as a chosen realization.",
+      "proof": "PROOFS.md",
+      "preparation": "E: the independently checked source-to-view construction fixes every payoff-dependent coefficient."
+    }
+  ],
+  "local_rewrite_laws": [],
+  "tier_scope": "A refers to the declared native mathematical construction after E preparation, not arbitrary pixels or unaudited JSON.",
+  "evidence": {
+    "empty_best_response_regions": [],
+    "strictly_dominated_strategies": [],
+    "ce_dimension": 3,
+    "nash_cardinality": 3,
+    "welfare_separation": {
+      "nash_max": "8",
+      "ce_max": "8",
+      "witness": null,
+      "gap": "0"
+    },
+    "nash_nonconvexity_witness": {
+      "space": "product of marginal simplices",
+      "first": {
+        "x": [
+          "0",
+          "1"
+        ],
+        "y": [
+          "0",
+          "1"
+        ],
+        "payoffs": [
+          "2",
+          "2"
+        ],
+        "joint": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "second": {
+        "x": [
+          "2/3",
+          "1/3"
+        ],
+        "y": [
+          "2/3",
+          "1/3"
+        ],
+        "payoffs": [
+          "8/3",
+          "8/3"
+        ],
+        "joint": [
+          "4/9",
+          "2/9",
+          "2/9",
+          "1/9"
+        ]
+      },
+      "second_weight": "1/5",
+      "x": [
+        "2/15",
+        "13/15"
+      ],
+      "y": [
+        "2/15",
+        "13/15"
+      ],
+      "unilateral_regrets": [
+        "16/75",
+        "16/75"
+      ]
+    }
+  },
+  "synchronization": {
+    "nash_to_joint": "injective product map (x,y)->(x_i*y_j); inverse on its image is marginalization",
+    "joint_to_terminal": "joint entries label leaves of the declared simultaneous realization",
+    "tree_to_reduced": null,
+    "information_merge": null
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "cases": [
+    {
+      "front": [
+        {
+          "depth": 1,
+          "margin": "3",
+          "simplicity": 1
+        },
+        {
+          "depth": 1,
+          "margin": "8",
+          "simplicity": 3
+        }
+      ],
+      "input": "claims/world1.json",
+      "isolated": {
+        "front_size": 2,
+        "kind": "polynomial",
+        "ok": true
+      },
+      "result": "results/world1.json",
+      "result_sha256": "a4df30a7470757ba2f06c0c43d396943a3afba937f218fc9c6b3caa8d948921f",
+      "search": {
+        "candidates": 121,
+        "negative": 46
+      },
+      "status": "refuted"
+    },
+    {
+      "front": [
+        {
+          "depth": 1,
+          "margin": "1",
+          "simplicity": 3
+        }
+      ],
+      "input": "claims/world2.json",
+      "isolated": {
+        "front_size": 1,
+        "kind": "graph",
+        "ok": true
+      },
+      "result": "results/world2.json",
+      "result_sha256": "d6e9da0b9eb71bcef28a194691c8883cb8d54668aedbc783ea0260fa70d756df",
+      "search": {
+        "critical": 13,
+        "eligible": 306,
+        "false_graphs": 37,
+        "graphs": 1100
+      },
+      "status": "refuted"
+    },
+    {
+      "front": [
+        {
+          "depth": 1,
+          "margin": "1/3",
+          "simplicity": 1
+        },
+        {
+          "depth": 1,
+          "margin": "1/2",
+          "simplicity": 3
+        }
+      ],
+      "input": "claims/world3.json",
+      "isolated": {
+        "front_size": 2,
+        "kind": "polygons",
+        "ok": true
+      },
+      "result": "results/world3.json",
+      "result_sha256": "6af6fd608f143c36aa229939bea67ddb127ef64c99efdaf2a6fb46ed5f094596",
+      "search": {
+        "candidates": 11,
+        "negative": 5,
+        "pairwise_strict": 11
+      },
+      "status": "refuted"
+    },
+    {
+      "front": [
+        {
+          "depth": 2,
+          "margin": "113/140",
+          "simplicity": 2
+        },
+        {
+          "depth": 2,
+          "margin": "571/315",
+          "simplicity": 3
+        }
+      ],
+      "input": "blind/false-claim.json",
+      "isolated": {
+        "front_size": 2,
+        "kind": "polynomial",
+        "ok": true
+      },
+      "result": "blind/false-result.json",
+      "result_sha256": "9597808b1bdf3a567d4b26b8a6e565e7922ed2fc6daa50ff154bd007e7f3a930",
+      "search": {
+        "candidates": 49,
+        "negative": 10
+      },
+      "status": "refuted"
+    },
+    {
+      "front": [],
+      "input": "blind/true-claim.json",
+      "isolated": {
+        "front_size": 0,
+        "kind": "polynomial",
+        "ok": true
+      },
+      "result": "blind/true-result.json",
+      "result_sha256": "1dc866f78e5fcc83a68f467bdccd0a73ea3cc86fe9cee426f1a001b8dc11f521",
+      "search": {
+        "candidates": 49,
+        "negative": 0
+      },
+      "status": "proved"
+    }
+  ],
+  "checker_imports": [
+    "argparse",
+    "fractions",
+    "functools",
+    "hashlib",
+    "itertools",
+    "json",
+    "math",
+    "re",
+    "sys"
+  ],
+  "completed_utc": "2026-12-01T15:12:35.084736+00:00",
+  "freeze_after": {
+    "files": 20,
+    "frozen_utc": "2026-12-01T15:07:40.162305+00:00",
+    "manifest_sha256": "b9037b5584e32d90d5af2ec7ade1ba61af939f54798952adec6ec541b0ed95dd",
+    "ok": true
+  },
+  "freeze_before": {
+    "files": 20,
+    "frozen_utc": "2026-12-01T15:07:40.162305+00:00",
+    "manifest_sha256": "b9037b5584e32d90d5af2ec7ade1ba61af939f54798952adec6ec541b0ed95dd",
+    "ok": true
+  },
+  "html_sha256": "9efe88692f14de1d81409793ca971fe5f2c9e506ae9fd01bfd9d53c53fdfb462",
+  "node": "{\"ok\":true,\"result_count\":5,\"worlds\":[\"graph\",\"polygons\",\"polynomial\"],\"fronts\":7,\"exact_checker_states\":4344,\"bound_handler_states\":4952,\"embedded_bytes\":34257,\"malicious_title_escaped\":true,\"invalid_renderer_inputs_rejected\":4,\"tiny_geometry_regressions\":2}",
+  "node_version": "v24.22.3",
+  "ok": true,
+  "python": "3.12.14",
+  "schema": "q74-replay-v1",
+  "selection": {
+    "blindness_statement": "This selector has not inspected prior Q74 training claims, prior results, synth.py, checker.py, viewer.js, tests, PROOFS.md, or prior review files. Only the schema and frozen manifest were read for the task protocol. The false witness and true proof were calculated independently of the implementation.",
+    "canonical_json": "json.dumps(claim,sort_keys=True,separators=(comma,colon),ensure_ascii=True), encoded as UTF-8",
+    "false_claim_sha256": "b6c4fb8b308810ed769ada116d95738529e84dc056d48f9043c84c812545e0f8",
+    "false_rational_witness_for_height": [
+      "1/2",
+      "-1/2"
+    ],
+    "false_value_at_deceptive": "1/7",
+    "false_value_at_independent_witness": "-113/140",
+    "frozen_utc": "2026-12-01T15:07:40.162305+00:00",
+    "manifest_sha256": "b9037b5584e32d90d5af2ec7ade1ba61af939f54798952adec6ec541b0ed95dd",
+    "schema": "q74-blind-selection-v1",
+    "selected_utc": "2026-12-01T15:10:20.671877+00:00",
+    "selection_process": "After reading only SCHEMA.md and freeze-manifest.json from Q74, independently selected a mixed cubic with a rational negative witness and a globally positive quadratic with an explicit affine-square decomposition. Chose height 3 before any synthesis. Finalized both claim files, canonical claim digests, and independent proofs in one write step. No alternatives were disclosed and no engine outputs were inspected before selection. Claims will not be retried, tuned, or reselected after execution.",
+    "selector": "/root/blind_selection",
+    "true_claim_sha256": "f3d7de265bf42d6743133935dfe1003fadef2199abb7ec02063a4613ecd788fa",
+    "true_global_lower_bound": "1/11",
+    "true_value_at_deceptive": "896/2475"
+  },
+  "started_utc": "2026-12-01T15:12:14.245566+00:00",
+  "unit_summary": [
+    "Ran 89 tests in 14.239s",
+    "OK"
+  ]
+}

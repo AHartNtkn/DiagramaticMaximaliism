@@ -1,0 +1,38 @@
+$ python3 synthesize.py data/holdout_chip_firing.json --output reports/holdout_chip_firing.json
+exit_code=0
+{"system": "holdout-triangle-chip-firing", "candidates": 3, "pareto": ["fixed-graph", "count-heights", "barycentric-simplex"]}
+
+$ node test_pointer.cjs data/holdout_chip_firing.json
+exit_code=0
+PASS BigInt fractions distinguish negative midpoint epsilon and decimal exponent coordinates
+PASS Unicode tie order agrees with Python code-point order, including supplementary characters
+PASS coarse view queries expose zero/multiple lifts and apply only a unique lift
+PASS frozen source and handle survive preview changes; return cancels; all panes synchronize
+PASS alias ties, exact midpoint epsilon, commit, asymmetric reverse and rewind
+PASS pointercancel and lost capture restore committed state; foreign pointers have no effect
+PASS exact clipped cells include closed ties and identify coincident-site aliases
+PASS continuous exact decisions expose medial sets and preserve covering sheet memory
+PASS checker trajectories holdout-triangle-chip-firing / fixed-graph
+PASS checker trajectories holdout-triangle-chip-firing / count-heights
+PASS checker trajectories holdout-triangle-chip-firing / barycentric-simplex
+PASS compiler embeds all inputs and needs no external resources
+PASS compiler preserves own __proto__ records and literal script-like text
+PASS compiler rejects duplicate keys, noncanonical rationals, missing handles and queryless invalid geometry
+{"ok":true,"scope":"real runtime handler functions with synthetic PointerEvent-shaped inputs; independent Python decision oracle","events":41,"independent_pointer_calls":40,"continuous_query_calls":0}
+
+$ python3 compile_demo.py data/holdout_chip_firing.json --output holdout/demo.html --title 'Blind holdout: triangle chip-firing'
+exit_code=0
+{"output": "holdout/demo.html", "systems": 1, "bytes": 113822, "external_resources": 0}
+
+$ python3 -I checker.py data/holdout_chip_firing.json reports/holdout_chip_firing.json
+exit_code=0
+{"candidates": 3, "pareto": ["fixed-graph", "count-heights", "barycentric-simplex"], "system": "holdout-triangle-chip-firing", "verified": true}
+
+$ node ui_tests.cjs --dom holdout/demo.html
+exit_code=0
+{"ok":true,"scope":"compiled-page runtime through minimal DOM test double; synthetic SVG CTM; no browser paint","systems":1,"renderings":3,"routed_gestures":1,"independent_decisions":5,"continuous_event_decisions":0,"lift_query_clicks":8,"continuous_query_clicks":0,"serialized_svg":0}
+
+$ python3 freeze.py verify
+exit_code=0
+{"files": 20, "manifest_sha256": "0a4e5b1b4a3bc6bc0aae0764161bb8e1fd207a465db3b9b01d627f26b8269eba", "status": "ok"}
+

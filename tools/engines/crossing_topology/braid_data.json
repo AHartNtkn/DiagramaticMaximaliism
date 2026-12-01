@@ -1,0 +1,2795 @@
+{
+  "artin_convention": {
+    "burau_json": "matrix of exponent-string to nonzero integer coefficient maps",
+    "burau_positive_block": "[[1-t,t],[1,0]] over Z[t,t^-1]",
+    "closure": "standard_oriented_braid_closure",
+    "composition": "rho(a1...ak)=rho(a1) o ... o rho(ak); rightmost acts first",
+    "permutation": "bottom_slot_to_top_label",
+    "positive_action": "x_i->x_(i+1); x_(i+1)->x_(i+1)^-1 x_i x_(i+1)",
+    "positive_overstrand": "right_incoming_strand",
+    "word_order": "left_to_right_top_to_bottom"
+  },
+  "boundaries": {
+    "Alexander_Garside_implemented": false,
+    "Artin_action_complete_for_fixed_n_braid_equality": true,
+    "Artin_action_complete_for_link_closure_equivalence": false,
+    "B3_far_commutativity_has_instantiation": false,
+    "Burau_equality_used_as_complete_decider": false,
+    "Burau_implemented": true,
+    "bounded_shortest_braid_synthesis": "EXACT_or_UNKNOWN; default word-length cap 8",
+    "individual_edit_sensitivity_partitions_crossing_minimum": false,
+    "linking_requires_oriented_closure_or_pure_braid_convention": true,
+    "writhe_is_unframed_knot_invariant": false
+  },
+  "closure_linking": [
+    {
+      "closure": "standard_oriented_braid_closure",
+      "cycles": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "id": "three_component_unlink",
+      "n": 3,
+      "pairwise_linking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "word": []
+    },
+    {
+      "closure": "standard_oriented_braid_closure",
+      "cycles": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "id": "Hopf_plus_unknot",
+      "n": 3,
+      "pairwise_linking": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "word": [
+        1,
+        1
+      ]
+    },
+    {
+      "closure": "standard_oriented_braid_closure",
+      "cycles": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "id": "pure_commutator",
+      "n": 3,
+      "pairwise_linking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "word": [
+        1,
+        1,
+        2,
+        2,
+        -1,
+        -1,
+        -2,
+        -2
+      ]
+    },
+    {
+      "closure": "standard_oriented_braid_closure",
+      "cycles": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "id": "one_component_closure",
+      "n": 3,
+      "pairwise_linking": [
+        [
+          0
+        ]
+      ],
+      "word": [
+        1,
+        2
+      ]
+    },
+    {
+      "closure": "standard_oriented_braid_closure",
+      "cycles": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "id": "four_strand_mixed",
+      "n": 4,
+      "pairwise_linking": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "word": [
+        1,
+        1,
+        -3,
+        -3
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "ambient": "boundary-fixed orientation-preserving planar ambient isotopy of signed strand diagrams",
+      "equal_height_disjoint_crossings_allowed": true,
+      "external_complete_equality": "faithful_Artin_free_group_action",
+      "id": "plane_signed_projection",
+      "local_rules": [
+        "r2_insert",
+        "r2_delete",
+        "r3"
+      ],
+      "native_word_rules": [
+        "far_commute"
+      ]
+    },
+    {
+      "ambient": "boundary-fixed isotopy through disjoint height-monotone strands in D2 times [0,1]",
+      "equal_height_disjoint_crossings_allowed": true,
+      "external_complete_equality": "faithful_Artin_free_group_action",
+      "id": "spatial_geometric_braid",
+      "local_rules": [],
+      "native_word_rules": [
+        "far_commute",
+        "r2_insert",
+        "r2_delete",
+        "r3"
+      ]
+    }
+  ],
+  "counterexamples": [
+    {
+      "batch_deleted_positions": [
+        0,
+        1
+      ],
+      "batch_semantic": false,
+      "individual_deletion_semantic": [
+        true,
+        true
+      ],
+      "individual_sign_flip_semantic": [
+        true,
+        true
+      ],
+      "kind": "R2_individual_vs_batch",
+      "minimum_crossings": 0,
+      "n": 3,
+      "word": [
+        1,
+        -1
+      ]
+    },
+    {
+      "braid_equal": false,
+      "closure_linking_equal": true,
+      "kind": "writhe_and_linking_incomplete",
+      "left": [],
+      "n": 3,
+      "permutation_equal": true,
+      "right": [
+        1,
+        1,
+        2,
+        2,
+        -1,
+        -1,
+        -2,
+        -2
+      ],
+      "writhe_equal": true
+    },
+    {
+      "braid_equal": false,
+      "kind": "symmetric_sign_quotient",
+      "left": [
+        2
+      ],
+      "n": 4,
+      "permutation_equal": true,
+      "right": [
+        -2
+      ]
+    },
+    {
+      "after_gauss": [
+        [
+          1,
+          "O",
+          1
+        ],
+        [
+          1,
+          "U",
+          1
+        ]
+      ],
+      "before_gauss": [],
+      "kind": "knot_R1_writhe",
+      "knot_type_preserved": true,
+      "scope": "single certified Reidemeister-I curl; no general knot-equivalence algorithm",
+      "writhe_after": 1,
+      "writhe_before": 0
+    }
+  ],
+  "examples": [
+    {
+      "artin_images": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 0,
+        "lower_method": "elementary",
+        "nonidentity": false,
+        "permutation_inversions": 0,
+        "upper": 0,
+        "upper_witness": [],
+        "writhe_abs": 0
+      },
+      "crossing_count": 0,
+      "edit_probes": [],
+      "id": "B3_identity",
+      "n": 3,
+      "permutation_bottom_labels": [
+        1,
+        2,
+        3
+      ],
+      "word": [],
+      "writhe": 0
+    },
+    {
+      "artin_images": [
+        [
+          2
+        ],
+        [
+          -2,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {}
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 1,
+        "lower_method": "elementary",
+        "nonidentity": true,
+        "permutation_inversions": 1,
+        "upper": 1,
+        "upper_witness": [
+          1
+        ],
+        "writhe_abs": 1
+      },
+      "crossing_count": 1,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B3_positive_generator",
+      "n": 3,
+      "permutation_bottom_labels": [
+        2,
+        1,
+        3
+      ],
+      "word": [
+        1
+      ],
+      "writhe": 1
+    },
+    {
+      "artin_images": [
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {
+            "-1": 1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 1,
+        "lower_method": "elementary",
+        "nonidentity": true,
+        "permutation_inversions": 1,
+        "upper": 1,
+        "upper_witness": [
+          -1
+        ],
+        "writhe_abs": 1
+      },
+      "crossing_count": 1,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B3_negative_generator",
+      "n": 3,
+      "permutation_bottom_labels": [
+        2,
+        1,
+        3
+      ],
+      "word": [
+        -1
+      ],
+      "writhe": -1
+    },
+    {
+      "artin_images": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 0,
+        "lower_method": "elementary",
+        "nonidentity": false,
+        "permutation_inversions": 0,
+        "upper": 0,
+        "upper_witness": [],
+        "writhe_abs": 0
+      },
+      "crossing_count": 2,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 1,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B3_removable_R2_pair",
+      "n": 3,
+      "permutation_bottom_labels": [
+        1,
+        2,
+        3
+      ],
+      "word": [
+        1,
+        -1
+      ],
+      "writhe": 0
+    },
+    {
+      "artin_images": [
+        [
+          3
+        ],
+        [
+          -3,
+          2,
+          3
+        ],
+        [
+          -3,
+          -2,
+          1,
+          2,
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1,
+            "2": -1
+          },
+          {
+            "2": 1
+          }
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {}
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 3,
+        "lower_method": "elementary",
+        "nonidentity": true,
+        "permutation_inversions": 3,
+        "upper": 3,
+        "upper_witness": [
+          1,
+          2,
+          1
+        ],
+        "writhe_abs": 3
+      },
+      "crossing_count": 3,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 1,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 2,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B3_positive_R3",
+      "n": 3,
+      "permutation_bottom_labels": [
+        3,
+        2,
+        1
+      ],
+      "word": [
+        1,
+        2,
+        1
+      ],
+      "writhe": 3
+    },
+    {
+      "artin_images": [
+        [
+          1,
+          2,
+          3,
+          -2,
+          -1
+        ],
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ],
+        [
+          {},
+          {
+            "-1": 1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ],
+        [
+          {
+            "-2": 1
+          },
+          {
+            "-1": 1,
+            "-2": -1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 3,
+        "lower_method": "elementary",
+        "nonidentity": true,
+        "permutation_inversions": 3,
+        "upper": 3,
+        "upper_witness": [
+          -1,
+          -2,
+          -1
+        ],
+        "writhe_abs": 3
+      },
+      "crossing_count": 3,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 1,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 2,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B3_negative_R3",
+      "n": 3,
+      "permutation_bottom_labels": [
+        3,
+        2,
+        1
+      ],
+      "word": [
+        -1,
+        -2,
+        -1
+      ],
+      "writhe": -3
+    },
+    {
+      "artin_images": [
+        [
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          2,
+          1,
+          2,
+          3,
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2
+        ],
+        [
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          -3,
+          -2,
+          -1,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          1,
+          2,
+          3,
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          -3,
+          -2,
+          -1,
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          2,
+          1,
+          2,
+          3,
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2
+        ],
+        [
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          -3,
+          -2,
+          -1,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          1,
+          2,
+          3,
+          -2,
+          1,
+          2,
+          -3,
+          -2,
+          -1,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 2,
+            "1": -3,
+            "2": 3,
+            "3": -1
+          },
+          {
+            "-1": -1,
+            "0": 2,
+            "1": -1
+          },
+          {
+            "-1": 1,
+            "0": -3,
+            "1": 4,
+            "2": -3,
+            "3": 1
+          }
+        ],
+        [
+          {
+            "0": 1,
+            "1": -2,
+            "2": 1
+          },
+          {
+            "0": 1
+          },
+          {
+            "0": -1,
+            "1": 2,
+            "2": -1
+          }
+        ],
+        [
+          {
+            "-1": 2,
+            "-2": -1,
+            "0": -1
+          },
+          {
+            "-1": 1,
+            "-2": -2,
+            "-3": 1
+          },
+          {
+            "-1": -3,
+            "-2": 3,
+            "-3": -1,
+            "0": 2
+          }
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": {
+          "artin_evaluations": 10,
+          "candidate_count": 667,
+          "cap": 8,
+          "elementary_lower": 2,
+          "linking_survivors": 10,
+          "lower": 6,
+          "permutation_survivors": 55,
+          "status": "EXACT",
+          "upper": 6,
+          "word": [
+            1,
+            -2,
+            1,
+            -2,
+            1,
+            -2
+          ],
+          "writhe_survivors": 155
+        },
+        "lower": 6,
+        "lower_method": "bounded_exhaustion",
+        "nonidentity": true,
+        "permutation_inversions": 0,
+        "upper": 6,
+        "upper_witness": [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "writhe_abs": 0
+      },
+      "crossing_count": 8,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 1,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 2,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 3,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 4,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 5,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 6,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 7,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B3_pure_commutator",
+      "n": 3,
+      "permutation_bottom_labels": [
+        1,
+        2,
+        3
+      ],
+      "word": [
+        1,
+        1,
+        2,
+        2,
+        -1,
+        -1,
+        -2,
+        -2
+      ],
+      "writhe": 0
+    },
+    {
+      "artin_images": [
+        [
+          2
+        ],
+        [
+          -2,
+          1,
+          2
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          3,
+          4
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          }
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 2,
+        "lower_method": "elementary",
+        "nonidentity": true,
+        "permutation_inversions": 2,
+        "upper": 2,
+        "upper_witness": [
+          1,
+          3
+        ],
+        "writhe_abs": 2
+      },
+      "crossing_count": 2,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 1,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B4_far_commutation",
+      "n": 4,
+      "permutation_bottom_labels": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "word": [
+        1,
+        3
+      ],
+      "writhe": 2
+    },
+    {
+      "artin_images": [
+        [
+          2
+        ],
+        [
+          -2,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          -3
+        ],
+        [
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ],
+        [
+          {},
+          {},
+          {
+            "-1": 1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 2,
+        "lower_method": "elementary",
+        "nonidentity": true,
+        "permutation_inversions": 2,
+        "upper": 2,
+        "upper_witness": [
+          1,
+          -3
+        ],
+        "writhe_abs": 0
+      },
+      "crossing_count": 2,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 1,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B4_mixed_far_commutation",
+      "n": 4,
+      "permutation_bottom_labels": [
+        2,
+        1,
+        4,
+        3
+      ],
+      "word": [
+        1,
+        -3
+      ],
+      "writhe": 0
+    },
+    {
+      "artin_images": [
+        [
+          4
+        ],
+        [
+          -4,
+          2,
+          4
+        ],
+        [
+          -4,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          4
+        ],
+        [
+          -4,
+          -2,
+          1,
+          2,
+          4
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1,
+            "2": -1
+          },
+          {},
+          {
+            "2": 1
+          }
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {},
+          {
+            "0": 1
+          },
+          {
+            "0": -1,
+            "1": 1
+          }
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {},
+          {}
+        ]
+      ],
+      "crossing_bounds": {
+        "exact": true,
+        "exhaustion": null,
+        "lower": 5,
+        "lower_method": "elementary",
+        "nonidentity": true,
+        "permutation_inversions": 5,
+        "upper": 5,
+        "upper_witness": [
+          3,
+          1,
+          2,
+          1,
+          -3
+        ],
+        "writhe_abs": 3
+      },
+      "crossing_count": 5,
+      "edit_probes": [
+        {
+          "deletion_semantic": true,
+          "position": 0,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 1,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 2,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 3,
+          "sign_flip_semantic": true
+        },
+        {
+          "deletion_semantic": true,
+          "position": 4,
+          "sign_flip_semantic": true
+        }
+      ],
+      "id": "B4_contextual_R3",
+      "n": 4,
+      "permutation_bottom_labels": [
+        4,
+        2,
+        3,
+        1
+      ],
+      "word": [
+        3,
+        1,
+        2,
+        1,
+        -3
+      ],
+      "writhe": 3
+    }
+  ],
+  "law_ledger": [
+    {
+      "law": "far_commutativity",
+      "medium": "plane_signed_projection",
+      "tier": "A"
+    },
+    {
+      "law": "inverse_cancellation",
+      "medium": "plane_signed_projection",
+      "tier": "L"
+    },
+    {
+      "law": "Artin_R3",
+      "medium": "plane_signed_projection",
+      "tier": "L"
+    },
+    {
+      "complete_braid_invariant": false,
+      "medium": "plane_signed_projection",
+      "query": "writhe",
+      "tier": "E"
+    },
+    {
+      "complete_braid_invariant": false,
+      "medium": "plane_signed_projection",
+      "query": "closure_pairwise_linking",
+      "tier": "E"
+    },
+    {
+      "complete_braid_invariant": true,
+      "medium": "plane_signed_projection",
+      "query": "braid_equality_Artin_action",
+      "tier": "E"
+    },
+    {
+      "completeness_claim": "not_used_to_decide_braid_equality",
+      "medium": "plane_signed_projection",
+      "query": "unreduced_Burau_Laurent_matrix",
+      "tier": "E"
+    },
+    {
+      "law": "far_commutativity",
+      "medium": "spatial_geometric_braid",
+      "tier": "A"
+    },
+    {
+      "law": "inverse_cancellation",
+      "medium": "spatial_geometric_braid",
+      "tier": "A"
+    },
+    {
+      "law": "Artin_R3",
+      "medium": "spatial_geometric_braid",
+      "tier": "A"
+    },
+    {
+      "complete_braid_invariant": false,
+      "medium": "spatial_geometric_braid",
+      "query": "writhe",
+      "tier": "E"
+    },
+    {
+      "complete_braid_invariant": false,
+      "medium": "spatial_geometric_braid",
+      "query": "closure_pairwise_linking",
+      "tier": "E"
+    },
+    {
+      "complete_braid_invariant": true,
+      "medium": "spatial_geometric_braid",
+      "query": "braid_equality_Artin_action",
+      "tier": "E"
+    },
+    {
+      "completeness_claim": "not_used_to_decide_braid_equality",
+      "medium": "spatial_geometric_braid",
+      "query": "unreduced_Burau_Laurent_matrix",
+      "tier": "E"
+    }
+  ],
+  "permutation_controls": [
+    {
+      "deletion_semantic": [
+        true
+      ],
+      "id": "S3_generator",
+      "minimum_crossings": 1,
+      "n": 3,
+      "permutation_bottom_labels": [
+        2,
+        1,
+        3
+      ],
+      "shortest_unsigned_word": [
+        1
+      ],
+      "sign_flip_semantic": [
+        false
+      ],
+      "word": [
+        1
+      ]
+    },
+    {
+      "deletion_semantic": [
+        true,
+        true
+      ],
+      "id": "S3_square",
+      "minimum_crossings": 0,
+      "n": 3,
+      "permutation_bottom_labels": [
+        1,
+        2,
+        3
+      ],
+      "shortest_unsigned_word": [],
+      "sign_flip_semantic": [
+        false,
+        false
+      ],
+      "word": [
+        1,
+        1
+      ]
+    },
+    {
+      "deletion_semantic": [
+        true,
+        true,
+        true
+      ],
+      "id": "S3_R3",
+      "minimum_crossings": 3,
+      "n": 3,
+      "permutation_bottom_labels": [
+        3,
+        2,
+        1
+      ],
+      "shortest_unsigned_word": [
+        2,
+        1,
+        2
+      ],
+      "sign_flip_semantic": [
+        false,
+        false,
+        false
+      ],
+      "word": [
+        -1,
+        2,
+        -1
+      ]
+    },
+    {
+      "deletion_semantic": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "id": "S4_mixed",
+      "minimum_crossings": 3,
+      "n": 4,
+      "permutation_bottom_labels": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "shortest_unsigned_word": [
+        3,
+        2,
+        1
+      ],
+      "sign_flip_semantic": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "word": [
+        1,
+        -3,
+        2,
+        -1,
+        2
+      ]
+    },
+    {
+      "deletion_semantic": [
+        true,
+        true
+      ],
+      "id": "S4_square",
+      "minimum_crossings": 0,
+      "n": 4,
+      "permutation_bottom_labels": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "shortest_unsigned_word": [],
+      "sign_flip_semantic": [
+        false,
+        false
+      ],
+      "word": [
+        -2,
+        -2
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "artin_images": [
+        [
+          3
+        ],
+        [
+          -3,
+          1,
+          3,
+          4,
+          -3,
+          -1,
+          3
+        ],
+        [
+          -3,
+          1,
+          3
+        ],
+        [
+          -4,
+          -3,
+          2,
+          3,
+          4
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {},
+          {
+            "1": 1
+          },
+          {}
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "0": -1,
+            "1": 2,
+            "2": -1
+          },
+          {
+            "2": 1
+          }
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "-1": 1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          },
+          {}
+        ]
+      ],
+      "final": [
+        2,
+        3,
+        1,
+        -2
+      ],
+      "id": "B4_far_positive_context",
+      "initial": [
+        2,
+        1,
+        3,
+        -2
+      ],
+      "medium": "plane_signed_projection",
+      "n": 4,
+      "steps": [
+        {
+          "after": [
+            2,
+            3,
+            1,
+            -2
+          ],
+          "offset": 1,
+          "rule": "far_commute",
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          1,
+          2,
+          3,
+          -2,
+          -1
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          1,
+          4
+        ],
+        [
+          -4,
+          2,
+          4
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {},
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {}
+        ],
+        [
+          {},
+          {
+            "0": 1,
+            "1": -1
+          },
+          {},
+          {
+            "1": 1
+          }
+        ],
+        [
+          {
+            "-2": 1
+          },
+          {
+            "-1": 1,
+            "-2": -1,
+            "0": 1,
+            "1": -1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          },
+          {
+            "0": -1,
+            "1": 1
+          }
+        ],
+        [
+          {},
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ]
+      ],
+      "final": [
+        -2,
+        3,
+        -1,
+        2
+      ],
+      "id": "B4_far_mixed_context",
+      "initial": [
+        -2,
+        -1,
+        3,
+        2
+      ],
+      "medium": "plane_signed_projection",
+      "n": 4,
+      "steps": [
+        {
+          "after": [
+            -2,
+            3,
+            -1,
+            2
+          ],
+          "offset": 1,
+          "rule": "far_commute",
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ]
+      ],
+      "final": [],
+      "id": "B3_R2_delete",
+      "initial": [
+        1,
+        -1
+      ],
+      "medium": "plane_signed_projection",
+      "n": 3,
+      "steps": [
+        {
+          "after": [],
+          "offset": 0,
+          "rule": "r2_delete",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          -4,
+          -3,
+          2,
+          3,
+          4
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1
+          },
+          {},
+          {},
+          {}
+        ],
+        [
+          {},
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1,
+            "2": -1
+          },
+          {
+            "2": 1
+          }
+        ],
+        [
+          {},
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ]
+      ],
+      "final": [
+        2,
+        3
+      ],
+      "id": "B4_R2_insert_delete_context",
+      "initial": [
+        2,
+        3
+      ],
+      "medium": "plane_signed_projection",
+      "n": 4,
+      "steps": [
+        {
+          "after": [
+            2,
+            -1,
+            1,
+            3
+          ],
+          "offset": 1,
+          "rule": "r2_insert",
+          "tier": "L"
+        },
+        {
+          "after": [
+            2,
+            3
+          ],
+          "offset": 1,
+          "rule": "r2_delete",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          4
+        ],
+        [
+          -4,
+          2,
+          4
+        ],
+        [
+          -4,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          4
+        ],
+        [
+          -4,
+          -2,
+          1,
+          2,
+          4
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1,
+            "2": -1
+          },
+          {},
+          {
+            "2": 1
+          }
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {},
+          {
+            "0": 1
+          },
+          {
+            "0": -1,
+            "1": 1
+          }
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {},
+          {}
+        ]
+      ],
+      "final": [
+        3,
+        2,
+        1,
+        2,
+        -3
+      ],
+      "id": "B4_contextual_positive_R3",
+      "initial": [
+        3,
+        1,
+        2,
+        1,
+        -3
+      ],
+      "medium": "plane_signed_projection",
+      "n": 4,
+      "steps": [
+        {
+          "after": [
+            3,
+            2,
+            1,
+            2,
+            -3
+          ],
+          "offset": 1,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          1,
+          2,
+          3,
+          4,
+          -3,
+          -2,
+          -1
+        ],
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          3
+        ],
+        [
+          -3,
+          1,
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {},
+          {},
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          }
+        ],
+        [
+          {},
+          {
+            "-1": 1
+          },
+          {
+            "-1": -1,
+            "0": 2,
+            "1": -1
+          },
+          {
+            "0": -1,
+            "1": 1
+          }
+        ],
+        [
+          {},
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {
+            "-3": 1
+          },
+          {
+            "-2": 1,
+            "-3": -1
+          },
+          {
+            "-1": 1,
+            "-2": -1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ]
+      ],
+      "final": [
+        -3,
+        -2,
+        -1,
+        -2,
+        3
+      ],
+      "id": "B4_contextual_negative_R3",
+      "initial": [
+        -3,
+        -1,
+        -2,
+        -1,
+        3
+      ],
+      "medium": "plane_signed_projection",
+      "n": 4,
+      "steps": [
+        {
+          "after": [
+            -3,
+            -2,
+            -1,
+            -2,
+            3
+          ],
+          "offset": 1,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          4
+        ],
+        [
+          -4,
+          2,
+          4
+        ],
+        [
+          -4,
+          -2,
+          1,
+          2,
+          3,
+          -2,
+          -1,
+          2,
+          4
+        ],
+        [
+          -4,
+          -2,
+          1,
+          2,
+          4
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1,
+            "2": -1
+          },
+          {},
+          {
+            "2": 1
+          }
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {},
+          {}
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {},
+          {
+            "0": 1
+          },
+          {
+            "0": -1,
+            "1": 1
+          }
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {},
+          {}
+        ]
+      ],
+      "final": [
+        3,
+        2,
+        2,
+        -2,
+        1,
+        2,
+        -3
+      ],
+      "id": "B4_spatial_R2_R3",
+      "initial": [
+        3,
+        1,
+        2,
+        1,
+        -3
+      ],
+      "medium": "spatial_geometric_braid",
+      "n": 4,
+      "steps": [
+        {
+          "after": [
+            3,
+            2,
+            1,
+            2,
+            -3
+          ],
+          "offset": 1,
+          "rule": "r3",
+          "tier": "A"
+        },
+        {
+          "after": [
+            3,
+            2,
+            2,
+            -2,
+            1,
+            2,
+            -3
+          ],
+          "offset": 2,
+          "rule": "r2_insert",
+          "tier": "A"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          3
+        ],
+        [
+          -3,
+          2,
+          3
+        ],
+        [
+          -3,
+          -2,
+          1,
+          2,
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1,
+            "2": -1
+          },
+          {
+            "2": 1
+          }
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          },
+          {}
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ]
+      ],
+      "final": [
+        2,
+        1,
+        2
+      ],
+      "id": "B3_R3_ppp",
+      "initial": [
+        1,
+        2,
+        1
+      ],
+      "medium": "plane_signed_projection",
+      "n": 3,
+      "steps": [
+        {
+          "after": [
+            2,
+            1,
+            2
+          ],
+          "offset": 0,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          2,
+          3,
+          -2
+        ],
+        [
+          2
+        ],
+        [
+          -3,
+          -2,
+          1,
+          2,
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1,
+            "2": -1
+          },
+          {
+            "2": 1
+          }
+        ],
+        [
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {
+            "-1": 1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          },
+          {}
+        ]
+      ],
+      "final": [
+        -2,
+        1,
+        2
+      ],
+      "id": "B3_R3_ppm",
+      "initial": [
+        1,
+        2,
+        -1
+      ],
+      "medium": "plane_signed_projection",
+      "n": 3,
+      "steps": [
+        {
+          "after": [
+            -2,
+            1,
+            2
+          ],
+          "offset": 0,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          1,
+          2,
+          3,
+          -2,
+          -1
+        ],
+        [
+          2
+        ],
+        [
+          -2,
+          1,
+          2
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {},
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "1": 1
+          }
+        ],
+        [
+          {},
+          {
+            "0": 1
+          },
+          {}
+        ],
+        [
+          {
+            "-2": 1
+          },
+          {
+            "-1": 1,
+            "-2": -1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ]
+      ],
+      "final": [
+        -2,
+        -1,
+        2
+      ],
+      "id": "B3_R3_pmm",
+      "initial": [
+        1,
+        -2,
+        -1
+      ],
+      "medium": "plane_signed_projection",
+      "n": 3,
+      "steps": [
+        {
+          "after": [
+            -2,
+            -1,
+            2
+          ],
+          "offset": 0,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          3
+        ],
+        [
+          -3,
+          1,
+          2,
+          -1,
+          3
+        ],
+        [
+          -3,
+          1,
+          3
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {},
+          {
+            "1": 1
+          }
+        ],
+        [
+          {
+            "0": 1,
+            "1": -1
+          },
+          {
+            "0": 1
+          },
+          {
+            "0": -1,
+            "1": 1
+          }
+        ],
+        [
+          {
+            "0": 1
+          },
+          {},
+          {}
+        ]
+      ],
+      "final": [
+        2,
+        1,
+        -2
+      ],
+      "id": "B3_R3_mpp",
+      "initial": [
+        -1,
+        2,
+        1
+      ],
+      "medium": "plane_signed_projection",
+      "n": 3,
+      "steps": [
+        {
+          "after": [
+            2,
+            1,
+            -2
+          ],
+          "offset": 0,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          1,
+          3,
+          -1
+        ],
+        [
+          1,
+          -3,
+          2,
+          3,
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ],
+        [
+          {
+            "-1": 1,
+            "0": -1
+          },
+          {
+            "0": 1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ],
+        [
+          {
+            "-1": 1
+          },
+          {},
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ]
+      ],
+      "final": [
+        2,
+        -1,
+        -2
+      ],
+      "id": "B3_R3_mmp",
+      "initial": [
+        -1,
+        -2,
+        1
+      ],
+      "medium": "plane_signed_projection",
+      "n": 3,
+      "steps": [
+        {
+          "after": [
+            2,
+            -1,
+            -2
+          ],
+          "offset": 0,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    },
+    {
+      "artin_images": [
+        [
+          1,
+          2,
+          3,
+          -2,
+          -1
+        ],
+        [
+          1,
+          2,
+          -1
+        ],
+        [
+          1
+        ]
+      ],
+      "burau_matrix": [
+        [
+          {},
+          {},
+          {
+            "0": 1
+          }
+        ],
+        [
+          {},
+          {
+            "-1": 1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ],
+        [
+          {
+            "-2": 1
+          },
+          {
+            "-1": 1,
+            "-2": -1
+          },
+          {
+            "-1": -1,
+            "0": 1
+          }
+        ]
+      ],
+      "final": [
+        -2,
+        -1,
+        -2
+      ],
+      "id": "B3_R3_mmm",
+      "initial": [
+        -1,
+        -2,
+        -1
+      ],
+      "medium": "plane_signed_projection",
+      "n": 3,
+      "steps": [
+        {
+          "after": [
+            -2,
+            -1,
+            -2
+          ],
+          "offset": 0,
+          "rule": "r3",
+          "tier": "L"
+        }
+      ]
+    }
+  ],
+  "schema": "q63-braid-v1"
+}

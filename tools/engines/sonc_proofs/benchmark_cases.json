@@ -1,0 +1,710 @@
+{
+  "cases": [
+    {
+      "id": "motzkin",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            "-3"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "choi_lam",
+      "problem": {
+        "nvars": 3,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              1
+            ],
+            "-4"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "adjacent_triangles",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            "2"
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "2"
+          ],
+          [
+            [
+              6,
+              6
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            "-3"
+          ],
+          [
+            [
+              4,
+              4
+            ],
+            "-3"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "motzkin_strict",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            "-2"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "motzkin_false",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            "-31/10"
+          ]
+        ]
+      },
+      "expected": "counterexample",
+      "disable": []
+    },
+    {
+      "id": "sos_not_sonc",
+      "problem": {
+        "nvars": 3,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1,
+              0
+            ],
+            "2"
+          ],
+          [
+            [
+              1,
+              0,
+              1
+            ],
+            "2"
+          ],
+          [
+            [
+              0,
+              1,
+              1
+            ],
+            "2"
+          ]
+        ]
+      },
+      "expected": "proved_sos",
+      "disable": []
+    },
+    {
+      "id": "binomial_square_is_sonc",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              4,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            "-2"
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            "1"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "motzkin_rational",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            "-3"
+          ]
+        ]
+      },
+      "expected": "proved_rational_sos",
+      "disable": [
+        "sonc",
+        "sos"
+      ]
+    },
+    {
+      "id": "translated_motzkin",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            "-2"
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            "-2"
+          ],
+          [
+            [
+              1,
+              4
+            ],
+            "2"
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            "3"
+          ],
+          [
+            [
+              2,
+              4
+            ],
+            "1"
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            "4"
+          ],
+          [
+            [
+              4,
+              2
+            ],
+            "1"
+          ]
+        ]
+      },
+      "expected": "proved_rational_sos",
+      "disable": []
+    },
+    {
+      "id": "nonnegative_odd_outer",
+      "problem": {
+        "nvars": 2,
+        "domain": "nonnegative",
+        "terms": [
+          [
+            [
+              3,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "-3"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "same_odd_polynomial_on_R",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              3,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "-3"
+          ]
+        ]
+      },
+      "expected": "counterexample",
+      "disable": []
+    },
+    {
+      "id": "positive_odd_tail",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              2,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "2"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "strict_bound_boundary_zero",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              2,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            "1"
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            "-1"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "zero_polynomial",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": []
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "positive_constant",
+      "problem": {
+        "nvars": 2,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0
+            ],
+            "3"
+          ]
+        ]
+      },
+      "expected": "proved_sonc",
+      "disable": []
+    },
+    {
+      "id": "degree_limit_unknown",
+      "problem": {
+        "nvars": 1,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              34
+            ],
+            "1"
+          ]
+        ]
+      },
+      "expected": "unknown",
+      "disable": []
+    },
+    {
+      "id": "robinson",
+      "problem": {
+        "nvars": 3,
+        "domain": "R",
+        "terms": [
+          [
+            [
+              0,
+              0,
+              6
+            ],
+            "1"
+          ],
+          [
+            [
+              0,
+              2,
+              4
+            ],
+            "-1"
+          ],
+          [
+            [
+              0,
+              4,
+              2
+            ],
+            "-1"
+          ],
+          [
+            [
+              0,
+              6,
+              0
+            ],
+            "1"
+          ],
+          [
+            [
+              2,
+              0,
+              4
+            ],
+            "-1"
+          ],
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            "3"
+          ],
+          [
+            [
+              2,
+              4,
+              0
+            ],
+            "-1"
+          ],
+          [
+            [
+              4,
+              0,
+              2
+            ],
+            "-1"
+          ],
+          [
+            [
+              4,
+              2,
+              0
+            ],
+            "-1"
+          ],
+          [
+            [
+              6,
+              0,
+              0
+            ],
+            "1"
+          ]
+        ]
+      },
+      "expected": "proved_rational_sos",
+      "disable": []
+    }
+  ]
+}

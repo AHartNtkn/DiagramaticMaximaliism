@@ -1,0 +1,2330 @@
+{
+  "schema": "q72-1",
+  "id": "holdout_overlapping_discs",
+  "title": "Overlapping circular coverage · four chambers and commuting corner transport",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "bounds": [
+    [
+      -4,
+      4
+    ],
+    [
+      -4,
+      4
+    ]
+  ],
+  "eta": "1/8",
+  "walls": [
+    {
+      "id": "left_circle",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "pow",
+            [
+              "add",
+              "x",
+              "3/4"
+            ],
+            2
+          ],
+          [
+            "pow",
+            "y",
+            2
+          ]
+        ],
+        "25/16"
+      ],
+      "scale": 1
+    },
+    {
+      "id": "right_circle",
+      "expr": [
+        "sub",
+        [
+          "add",
+          [
+            "pow",
+            [
+              "sub",
+              "x",
+              "3/4"
+            ],
+            2
+          ],
+          [
+            "pow",
+            "y",
+            2
+          ]
+        ],
+        "25/16"
+      ],
+      "scale": 1
+    }
+  ],
+  "facts": [
+    {
+      "id": "left_covered",
+      "guard": {
+        "wall": "left_circle",
+        "in": [
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "right_covered",
+      "guard": {
+        "wall": "right_circle",
+        "in": [
+          -1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "left_contact",
+      "guard": {
+        "wall": "left_circle",
+        "in": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "right_contact",
+      "guard": {
+        "wall": "right_circle",
+        "in": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "zero_coverage",
+      "guard": {
+        "all": [
+          {
+            "wall": "left_circle",
+            "in": [
+              1
+            ]
+          },
+          {
+            "wall": "right_circle",
+            "in": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "left_only",
+      "guard": {
+        "all": [
+          {
+            "wall": "left_circle",
+            "in": [
+              -1,
+              0
+            ]
+          },
+          {
+            "wall": "right_circle",
+            "in": [
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "right_only",
+      "guard": {
+        "all": [
+          {
+            "wall": "left_circle",
+            "in": [
+              1
+            ]
+          },
+          {
+            "wall": "right_circle",
+            "in": [
+              -1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "double_coverage",
+      "guard": {
+        "all": [
+          {
+            "wall": "left_circle",
+            "in": [
+              -1,
+              0
+            ]
+          },
+          {
+            "wall": "right_circle",
+            "in": [
+              -1,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "circle_intersection",
+      "guard": {
+        "all": [
+          {
+            "wall": "left_circle",
+            "in": [
+              0
+            ]
+          },
+          {
+            "wall": "right_circle",
+            "in": [
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "event_rules": [
+    {
+      "wall": "left_circle",
+      "before": {
+        "wall": "left_circle",
+        "in": [
+          -1
+        ]
+      },
+      "at": {
+        "wall": "left_circle",
+        "in": [
+          0
+        ]
+      },
+      "after": {
+        "wall": "left_circle",
+        "in": [
+          1
+        ]
+      },
+      "action": "flip_left"
+    },
+    {
+      "wall": "left_circle",
+      "before": {
+        "wall": "left_circle",
+        "in": [
+          1
+        ]
+      },
+      "at": {
+        "wall": "left_circle",
+        "in": [
+          0
+        ]
+      },
+      "after": {
+        "wall": "left_circle",
+        "in": [
+          -1
+        ]
+      },
+      "action": "flip_left"
+    },
+    {
+      "wall": "right_circle",
+      "before": {
+        "wall": "right_circle",
+        "in": [
+          -1
+        ]
+      },
+      "at": {
+        "wall": "right_circle",
+        "in": [
+          0
+        ]
+      },
+      "after": {
+        "wall": "right_circle",
+        "in": [
+          1
+        ]
+      },
+      "action": "flip_right"
+    },
+    {
+      "wall": "right_circle",
+      "before": {
+        "wall": "right_circle",
+        "in": [
+          1
+        ]
+      },
+      "at": {
+        "wall": "right_circle",
+        "in": [
+          0
+        ]
+      },
+      "after": {
+        "wall": "right_circle",
+        "in": [
+          -1
+        ]
+      },
+      "action": "flip_right"
+    }
+  ],
+  "samples": [
+    {
+      "id": "outside_above",
+      "point": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "outside_below",
+      "point": [
+        0,
+        -2
+      ]
+    },
+    {
+      "id": "left_crescent",
+      "point": [
+        "-3/4",
+        0
+      ]
+    },
+    {
+      "id": "right_crescent",
+      "point": [
+        "3/4",
+        0
+      ]
+    },
+    {
+      "id": "overlap",
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "upper_overlap",
+      "point": [
+        0,
+        "3/4"
+      ]
+    },
+    {
+      "id": "left_outer_contact",
+      "point": [
+        -2,
+        0
+      ]
+    },
+    {
+      "id": "left_inner_contact",
+      "point": [
+        "1/2",
+        0
+      ]
+    },
+    {
+      "id": "right_outer_contact",
+      "point": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "right_inner_contact",
+      "point": [
+        "-1/2",
+        0
+      ]
+    },
+    {
+      "id": "upper_intersection",
+      "point": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "lower_intersection",
+      "point": [
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "left_top_tangency",
+      "point": [
+        "-3/4",
+        "5/4"
+      ]
+    },
+    {
+      "id": "right_top_tangency",
+      "point": [
+        "3/4",
+        "5/4"
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "exterior_direct_illegal",
+      "vertices": [
+        [
+          -3,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "strictly_outside_left_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "strictly_outside_right_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "exterior_rectangular_detour",
+      "vertices": [
+        [
+          -3,
+          0
+        ],
+        [
+          -3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "strictly_outside_left_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "strictly_outside_right_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "coverage_axis_scan",
+      "vertices": [
+        [
+          -2,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "horizontal_scan_extent",
+          "expr": [
+            "sub",
+            4,
+            [
+              "pow",
+              "x",
+              2
+            ]
+          ],
+          "relation": ">="
+        }
+      ]
+    },
+    {
+      "id": "tangent_inclusive",
+      "vertices": [
+        [
+          -2,
+          "5/4"
+        ],
+        [
+          2,
+          "5/4"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "outside_left_disc_interior",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">="
+        },
+        {
+          "id": "outside_right_disc_interior",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">="
+        }
+      ]
+    },
+    {
+      "id": "tangent_strict_illegal",
+      "vertices": [
+        [
+          -2,
+          "5/4"
+        ],
+        [
+          2,
+          "5/4"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "strictly_outside_left_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "strictly_outside_right_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "irrational_chords",
+      "vertices": [
+        [
+          -2,
+          "1/2"
+        ],
+        [
+          2,
+          "1/2"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "fixed_height",
+          "expr": [
+            "sub",
+            "y",
+            "1/2"
+          ],
+          "relation": "="
+        }
+      ]
+    },
+    {
+      "id": "upper_corner_left_then_right",
+      "vertices": [
+        [
+          0,
+          "3/4"
+        ],
+        [
+          "1/4",
+          1
+        ],
+        [
+          0,
+          "5/4"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "above_half",
+          "expr": [
+            "sub",
+            "y",
+            "1/2"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "below_three_halves",
+          "expr": [
+            "sub",
+            "3/2",
+            "y"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "horizontal_locality",
+          "expr": [
+            "sub",
+            "1/4",
+            [
+              "pow",
+              "x",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "upper_corner_right_then_left",
+      "vertices": [
+        [
+          0,
+          "3/4"
+        ],
+        [
+          "-1/4",
+          1
+        ],
+        [
+          0,
+          "5/4"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "above_half",
+          "expr": [
+            "sub",
+            "y",
+            "1/2"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "below_three_halves",
+          "expr": [
+            "sub",
+            "3/2",
+            "y"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "horizontal_locality",
+          "expr": [
+            "sub",
+            "1/4",
+            [
+              "pow",
+              "x",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "upper_corner_loop",
+      "vertices": [
+        [
+          0,
+          "3/4"
+        ],
+        [
+          "1/4",
+          1
+        ],
+        [
+          0,
+          "5/4"
+        ],
+        [
+          "-1/4",
+          1
+        ],
+        [
+          0,
+          "3/4"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "above_half",
+          "expr": [
+            "sub",
+            "y",
+            "1/2"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "below_three_halves",
+          "expr": [
+            "sub",
+            "3/2",
+            "y"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "horizontal_locality",
+          "expr": [
+            "sub",
+            "1/4",
+            [
+              "pow",
+              "x",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "stationary_overlap",
+      "vertices": [
+        [
+          0,
+          "3/4"
+        ],
+        [
+          0,
+          "3/4"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "above_half",
+          "expr": [
+            "sub",
+            "y",
+            "1/2"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "below_three_halves",
+          "expr": [
+            "sub",
+            "3/2",
+            "y"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "horizontal_locality",
+          "expr": [
+            "sub",
+            "1/4",
+            [
+              "pow",
+              "x",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "upper_corner_simultaneous",
+      "vertices": [
+        [
+          0,
+          "3/4"
+        ],
+        [
+          0,
+          "5/4"
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "above_half",
+          "expr": [
+            "sub",
+            "y",
+            "1/2"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "below_three_halves",
+          "expr": [
+            "sub",
+            "3/2",
+            "y"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "horizontal_locality",
+          "expr": [
+            "sub",
+            "1/4",
+            [
+              "pow",
+              "x",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "exclusive_transfer_illegal",
+      "vertices": [
+        [
+          "-3/4",
+          0
+        ],
+        [
+          "3/4",
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "strictly_one_disc",
+          "expr": [
+            "mul",
+            [
+              "sub",
+              [
+                "add",
+                [
+                  "pow",
+                  [
+                    "add",
+                    "x",
+                    "3/4"
+                  ],
+                  2
+                ],
+                [
+                  "pow",
+                  "y",
+                  2
+                ]
+              ],
+              "25/16"
+            ],
+            [
+              "sub",
+              [
+                "add",
+                [
+                  "pow",
+                  [
+                    "sub",
+                    "x",
+                    "3/4"
+                  ],
+                  2
+                ],
+                [
+                  "pow",
+                  "y",
+                  2
+                ]
+              ],
+              "25/16"
+            ]
+          ],
+          "relation": "<"
+        }
+      ]
+    },
+    {
+      "id": "strict_endpoint_failure",
+      "vertices": [
+        [
+          "1/2",
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "strict_left_clearance",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "inside_right_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": "<"
+        }
+      ]
+    },
+    {
+      "id": "constant_left_wall_stratum",
+      "vertices": [
+        [
+          "1/2",
+          0
+        ],
+        [
+          "1/2",
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "on_left_circle",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": "="
+        },
+        {
+          "id": "inside_right_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": "<"
+        }
+      ]
+    }
+  ],
+  "homotopies": [
+    {
+      "id": "fine_grid_exterior_detour",
+      "search": {
+        "start": [
+          -3,
+          0
+        ],
+        "end": [
+          3,
+          0
+        ],
+        "subdivisions": 8
+      },
+      "invariants": [
+        {
+          "id": "strictly_outside_left_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "strictly_outside_right_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "coarse_grid_exterior_failure",
+      "search": {
+        "start": [
+          -3,
+          0
+        ],
+        "end": [
+          3,
+          0
+        ],
+        "subdivisions": 4
+      },
+      "invariants": [
+        {
+          "id": "strictly_outside_left_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "add",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        },
+        {
+          "id": "strictly_outside_right_disc",
+          "expr": [
+            "sub",
+            [
+              "add",
+              [
+                "pow",
+                [
+                  "sub",
+                  "x",
+                  "3/4"
+                ],
+                2
+              ],
+              [
+                "pow",
+                "y",
+                2
+              ]
+            ],
+            "25/16"
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "exclusive_transfer_obstruction",
+      "search": {
+        "start": [
+          "-3/4",
+          0
+        ],
+        "end": [
+          "3/4",
+          0
+        ],
+        "subdivisions": 4
+      },
+      "invariants": [
+        {
+          "id": "strictly_one_disc",
+          "expr": [
+            "mul",
+            [
+              "sub",
+              [
+                "add",
+                [
+                  "pow",
+                  [
+                    "add",
+                    "x",
+                    "3/4"
+                  ],
+                  2
+                ],
+                [
+                  "pow",
+                  "y",
+                  2
+                ]
+              ],
+              "25/16"
+            ],
+            [
+              "sub",
+              [
+                "add",
+                [
+                  "pow",
+                  [
+                    "sub",
+                    "x",
+                    "3/4"
+                  ],
+                  2
+                ],
+                [
+                  "pow",
+                  "y",
+                  2
+                ]
+              ],
+              "25/16"
+            ]
+          ],
+          "relation": "<"
+        }
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "left_boundary_chatter",
+      "points": [
+        [
+          "1/4",
+          0
+        ],
+        [
+          "1/2",
+          0
+        ],
+        [
+          "17/32",
+          0
+        ],
+        [
+          "9/16",
+          0
+        ],
+        [
+          "1/2",
+          0
+        ],
+        [
+          "15/32",
+          0
+        ],
+        [
+          "7/16",
+          0
+        ],
+        [
+          "1/4",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "atomic_upper_corner",
+      "points": [
+        [
+          0,
+          "3/4"
+        ],
+        [
+          "1/32",
+          1
+        ],
+        [
+          0,
+          "33/32"
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          "1/16",
+          "17/16"
+        ],
+        [
+          0,
+          "17/16"
+        ],
+        [
+          "-1/32",
+          1
+        ],
+        [
+          "-1/16",
+          "15/16"
+        ],
+        [
+          0,
+          "31/32"
+        ],
+        [
+          0,
+          "15/16"
+        ],
+        [
+          0,
+          "7/8"
+        ]
+      ]
+    },
+    {
+      "id": "initial_double_stratum",
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          "33/32"
+        ],
+        [
+          0,
+          "17/16"
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          "7/8"
+        ]
+      ]
+    },
+    {
+      "id": "full_loop_replay",
+      "points": [
+        [
+          0,
+          "3/4"
+        ],
+        [
+          "1/4",
+          1
+        ],
+        [
+          0,
+          "5/4"
+        ],
+        [
+          "-1/4",
+          1
+        ],
+        [
+          0,
+          "3/4"
+        ]
+      ]
+    },
+    {
+      "id": "tangent_trace",
+      "points": [
+        [
+          -2,
+          "5/4"
+        ],
+        [
+          "-3/4",
+          "5/4"
+        ],
+        [
+          0,
+          "5/4"
+        ],
+        [
+          "3/4",
+          "5/4"
+        ],
+        [
+          2,
+          "5/4"
+        ]
+      ]
+    }
+  ],
+  "corners": [
+    {
+      "id": "upper_intersection_commutes",
+      "kind": "finite_action",
+      "degree": 4,
+      "generators": {
+        "flip_left": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "flip_right": [
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "inverses": [
+        [
+          "flip_left",
+          "flip_left"
+        ],
+        [
+          "flip_right",
+          "flip_right"
+        ]
+      ],
+      "lhs": [
+        "flip_left",
+        "flip_right"
+      ],
+      "rhs": [
+        "flip_right",
+        "flip_left"
+      ],
+      "expect": "equal",
+      "lhs_path": "upper_corner_left_then_right",
+      "rhs_path": "upper_corner_right_then_left",
+      "explanation": "Register index is left occupancy bit plus twice right occupancy bit. Transverse circle crossings toggle the corresponding bit. The two bound paths have the same endpoints and pass on opposite sides of the upper circle intersection."
+    },
+    {
+      "id": "upper_corner_loop_is_identity",
+      "kind": "finite_action",
+      "degree": 4,
+      "generators": {
+        "flip_left": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "flip_right": [
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "inverses": [
+        [
+          "flip_left",
+          "flip_left"
+        ],
+        [
+          "flip_right",
+          "flip_right"
+        ]
+      ],
+      "lhs": [
+        "flip_left",
+        "flip_right",
+        "flip_left",
+        "flip_right"
+      ],
+      "rhs": [],
+      "expect": "equal",
+      "lhs_path": "upper_corner_loop",
+      "rhs_path": "stationary_overlap",
+      "explanation": "The bound closed parameter loop crosses left, right, left, right. The occupancy action is identity on all four register values; this is not a claim that the loop contracts while excluding the circle intersection."
+    },
+    {
+      "id": "unbound_left_flip_is_nonidentity",
+      "kind": "finite_action",
+      "degree": 4,
+      "generators": {
+        "flip_left": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "flip_right": [
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "inverses": [
+        [
+          "flip_left",
+          "flip_left"
+        ],
+        [
+          "flip_right",
+          "flip_right"
+        ]
+      ],
+      "lhs": [
+        "flip_left"
+      ],
+      "rhs": [],
+      "expect": "different",
+      "explanation": "An unbound algebraic action diagnostic: toggling one occupancy bit is not identity. No geometric same-endpoint path claim is attached."
+    }
+  ],
+  "scene": {
+    "points": [
+      {
+        "id": "left_center",
+        "xy": [
+          "-3/4",
+          0
+        ],
+        "label": "L"
+      },
+      {
+        "id": "right_center",
+        "xy": [
+          "3/4",
+          0
+        ],
+        "label": "R"
+      },
+      {
+        "id": "target",
+        "xy": [
+          "x",
+          "y"
+        ],
+        "label": "target"
+      },
+      {
+        "id": "upper_corner",
+        "xy": [
+          0,
+          1
+        ],
+        "label": "upper intersection"
+      },
+      {
+        "id": "lower_corner",
+        "xy": [
+          0,
+          -1
+        ],
+        "label": "lower intersection"
+      },
+      {
+        "id": "left_circle_0",
+        "xy": [
+          "1/2",
+          "0"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_1",
+        "xy": [
+          "6/13",
+          "4/13"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_2",
+        "xy": [
+          "6/17",
+          "10/17"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_3",
+        "xy": [
+          "14/73",
+          "60/73"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_4",
+        "xy": [
+          "0",
+          "1"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_5",
+        "xy": [
+          "-18/89",
+          "100/89"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_6",
+        "xy": [
+          "-2/5",
+          "6/5"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_7",
+        "xy": [
+          "-66/113",
+          "140/113"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_8",
+        "xy": [
+          "-3/4",
+          "5/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_9",
+        "xy": [
+          "-55/52",
+          "63/52"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_10",
+        "xy": [
+          "-91/68",
+          "75/68"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_11",
+        "xy": [
+          "-459/292",
+          "275/292"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_12",
+        "xy": [
+          "-7/4",
+          "3/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_13",
+        "xy": [
+          "-667/356",
+          "195/356"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_14",
+        "xy": [
+          "-39/20",
+          "7/20"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_15",
+        "xy": [
+          "-899/452",
+          "75/452"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_16",
+        "xy": [
+          "-2",
+          "0"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_17",
+        "xy": [
+          "-51/26",
+          "-4/13"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_18",
+        "xy": [
+          "-63/34",
+          "-10/17"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_19",
+        "xy": [
+          "-247/146",
+          "-60/73"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_20",
+        "xy": [
+          "-3/2",
+          "-1"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_21",
+        "xy": [
+          "-231/178",
+          "-100/89"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_22",
+        "xy": [
+          "-11/10",
+          "-6/5"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_23",
+        "xy": [
+          "-207/226",
+          "-140/113"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_24",
+        "xy": [
+          "-3/4",
+          "-5/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_25",
+        "xy": [
+          "-23/52",
+          "-63/52"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_26",
+        "xy": [
+          "-11/68",
+          "-75/68"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_27",
+        "xy": [
+          "21/292",
+          "-275/292"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_28",
+        "xy": [
+          "1/4",
+          "-3/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_29",
+        "xy": [
+          "133/356",
+          "-195/356"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_30",
+        "xy": [
+          "9/20",
+          "-7/20"
+        ],
+        "label": ""
+      },
+      {
+        "id": "left_circle_31",
+        "xy": [
+          "221/452",
+          "-75/452"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_0",
+        "xy": [
+          "2",
+          "0"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_1",
+        "xy": [
+          "51/26",
+          "4/13"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_2",
+        "xy": [
+          "63/34",
+          "10/17"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_3",
+        "xy": [
+          "247/146",
+          "60/73"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_4",
+        "xy": [
+          "3/2",
+          "1"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_5",
+        "xy": [
+          "231/178",
+          "100/89"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_6",
+        "xy": [
+          "11/10",
+          "6/5"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_7",
+        "xy": [
+          "207/226",
+          "140/113"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_8",
+        "xy": [
+          "3/4",
+          "5/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_9",
+        "xy": [
+          "23/52",
+          "63/52"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_10",
+        "xy": [
+          "11/68",
+          "75/68"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_11",
+        "xy": [
+          "-21/292",
+          "275/292"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_12",
+        "xy": [
+          "-1/4",
+          "3/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_13",
+        "xy": [
+          "-133/356",
+          "195/356"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_14",
+        "xy": [
+          "-9/20",
+          "7/20"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_15",
+        "xy": [
+          "-221/452",
+          "75/452"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_16",
+        "xy": [
+          "-1/2",
+          "0"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_17",
+        "xy": [
+          "-6/13",
+          "-4/13"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_18",
+        "xy": [
+          "-6/17",
+          "-10/17"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_19",
+        "xy": [
+          "-14/73",
+          "-60/73"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_20",
+        "xy": [
+          "0",
+          "-1"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_21",
+        "xy": [
+          "18/89",
+          "-100/89"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_22",
+        "xy": [
+          "2/5",
+          "-6/5"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_23",
+        "xy": [
+          "66/113",
+          "-140/113"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_24",
+        "xy": [
+          "3/4",
+          "-5/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_25",
+        "xy": [
+          "55/52",
+          "-63/52"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_26",
+        "xy": [
+          "91/68",
+          "-75/68"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_27",
+        "xy": [
+          "459/292",
+          "-275/292"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_28",
+        "xy": [
+          "7/4",
+          "-3/4"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_29",
+        "xy": [
+          "667/356",
+          "-195/356"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_30",
+        "xy": [
+          "39/20",
+          "-7/20"
+        ],
+        "label": ""
+      },
+      {
+        "id": "right_circle_31",
+        "xy": [
+          "899/452",
+          "-75/452"
+        ],
+        "label": ""
+      }
+    ],
+    "segments": [
+      {
+        "id": "left_range",
+        "a": "left_center",
+        "b": "target",
+        "guard": {
+          "wall": "left_circle",
+          "in": [
+            -1,
+            0
+          ]
+        }
+      },
+      {
+        "id": "right_range",
+        "a": "right_center",
+        "b": "target",
+        "guard": {
+          "wall": "right_circle",
+          "in": [
+            -1,
+            0
+          ]
+        }
+      }
+    ],
+    "polygons": [
+      {
+        "id": "left_disc_drawing",
+        "vertices": [
+          "left_circle_0",
+          "left_circle_1",
+          "left_circle_2",
+          "left_circle_3",
+          "left_circle_4",
+          "left_circle_5",
+          "left_circle_6",
+          "left_circle_7",
+          "left_circle_8",
+          "left_circle_9",
+          "left_circle_10",
+          "left_circle_11",
+          "left_circle_12",
+          "left_circle_13",
+          "left_circle_14",
+          "left_circle_15",
+          "left_circle_16",
+          "left_circle_17",
+          "left_circle_18",
+          "left_circle_19",
+          "left_circle_20",
+          "left_circle_21",
+          "left_circle_22",
+          "left_circle_23",
+          "left_circle_24",
+          "left_circle_25",
+          "left_circle_26",
+          "left_circle_27",
+          "left_circle_28",
+          "left_circle_29",
+          "left_circle_30",
+          "left_circle_31"
+        ]
+      },
+      {
+        "id": "right_disc_drawing",
+        "vertices": [
+          "right_circle_0",
+          "right_circle_1",
+          "right_circle_2",
+          "right_circle_3",
+          "right_circle_4",
+          "right_circle_5",
+          "right_circle_6",
+          "right_circle_7",
+          "right_circle_8",
+          "right_circle_9",
+          "right_circle_10",
+          "right_circle_11",
+          "right_circle_12",
+          "right_circle_13",
+          "right_circle_14",
+          "right_circle_15",
+          "right_circle_16",
+          "right_circle_17",
+          "right_circle_18",
+          "right_circle_19",
+          "right_circle_20",
+          "right_circle_21",
+          "right_circle_22",
+          "right_circle_23",
+          "right_circle_24",
+          "right_circle_25",
+          "right_circle_26",
+          "right_circle_27",
+          "right_circle_28",
+          "right_circle_29",
+          "right_circle_30",
+          "right_circle_31"
+        ]
+      }
+    ],
+    "handles": [
+      {
+        "point": "target",
+        "variables": [
+          0,
+          1
+        ]
+      }
+    ],
+    "view": [
+      -4,
+      4,
+      -4,
+      4
+    ]
+  },
+  "notes": [
+    "Selected after the executable-source freeze. Closed sensor discs have centers (-3/4,0),(3/4,0) and radius 5/4; exact squared-distance predicates determine coverage.",
+    "The two circle walls intersect at (0,1) and (0,-1). Four connected open chambers are proved separately in HOLDOUT.md; the certificate reports only finitely many positive-radius sample patches.",
+    "Scene polygons join 32 exact rational points on each circle and are approximate drawings. Coverage and wall events use the exact circle polynomials.",
+    "Strict exclusion forbids tangency and contact endpoints; exclusion of open interiors allows tangency. The same affine path is certified under both contracts with different results.",
+    "The fine grid supplies a strict exterior detour. The coarse grid has no legal candidate although a continuous exterior detour exists. A separate exclusive-coverage transfer has a global intermediate-value obstruction proved in HOLDOUT.md.",
+    "Occupancy register index is left bit + 2*right bit. Path-bound circle crossings commute. Simultaneous two-wall events remain explicitly ambiguous rather than receiving an invented order.",
+    "Hysteresis uses normalized polynomial values, not Euclidean signed distance. Actual coverage, delayed retained state, and transported branch registers have distinct semantics.",
+    "The stationary point on the left circle is a wall-following stratum. No nonconstant affine segment lies on either circle."
+  ]
+}

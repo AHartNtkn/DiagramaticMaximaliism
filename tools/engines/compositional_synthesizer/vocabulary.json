@@ -1,0 +1,742 @@
+{
+  "address_constructors": [
+    {
+      "addresses": "Positive `n`, nonnegative `arity`; all tuples of that arity over `Fin(n)`, in lexicographic order. Arity zero has the one empty tuple.",
+      "fields": [
+        "op",
+        "n",
+        "arity"
+      ],
+      "op": "power"
+    },
+    {
+      "addresses": "A list `sizes` of positive cardinalities; the complete Cartesian product, in lexicographic order.",
+      "fields": [
+        "op",
+        "sizes"
+      ],
+      "op": "rectangle"
+    },
+    {
+      "addresses": "Positive `n`, Boolean `strict`; pairs `(a,b)` with `a\u2264b`, or `a<b` when strict.",
+      "fields": [
+        "op",
+        "n",
+        "strict"
+      ],
+      "op": "pairs"
+    }
+  ],
+  "base_observations": {
+    "arithmetic": "free",
+    "cache": false,
+    "comparison": "minimize each cost; maximize each benefit; no scalar weights",
+    "costs": {
+      "cut_adjacency_or_distance": "2*d",
+      "distance_cell": 1,
+      "fibre_operation": "arity+3",
+      "graph_adjacency": 1,
+      "graph_distance": "n*(n-1)/2",
+      "matrix_cell": 1,
+      "order_hasse_incidence": "1+k+k*(k-1)/2",
+      "order_regions_incidence": "1+k+2*k*site_count",
+      "product_operation": "arity+3",
+      "table_cell": 1,
+      "translation_matching_operation": 2
+    },
+    "forced_crossings": {
+      "order_hasse": "exact minimum over class permutations within each existing equal-height level's geometric slots",
+      "other": "zero universal lower bound, not a template crossing minimum",
+      "simple_graph": "exact minimum over all convex vertex orders"
+    },
+    "joint_benefit_axes": [
+      "enclosure_pairs",
+      "reflection_matches",
+      "translation_matches",
+      "grid_alignment_pairs",
+      "convex_regions",
+      "compactness_sum",
+      "crossing_free_reach_pairs"
+    ],
+    "joint_cost_axes": [
+      "collapsed_pairs",
+      "omitted_entries",
+      "unsupported_cases",
+      "total_probes",
+      "worst_probes",
+      "marks",
+      "proper_crossings",
+      "node_edge_hits",
+      "coincidences",
+      "forced_crossings"
+    ],
+    "model": "finite-probes-v2",
+    "quantifiers": "all assignments, including after a decisive witness",
+    "query_identifiers": "given; equality requires zero probes even for an omitted sort",
+    "sequential_cost_axes": [
+      "collapsed_pairs",
+      "omitted_entries",
+      "unsupported_cases",
+      "total_probes",
+      "worst_probes"
+    ],
+    "short_circuit": false,
+    "unit": "one cell, site, or edge-slot observation",
+    "unsupported": {
+      "answers": null,
+      "comparison": "probe axes use zero lower bounds; unsupported_cases equals cases",
+      "costs": null,
+      "total": null,
+      "worst": null
+    }
+  },
+  "compatibility_laws": [
+    "antisymmetric",
+    "associative",
+    "bipartite",
+    "column_bijective",
+    "commutative",
+    "congruence_compatible",
+    "connected",
+    "coordinate_consistent",
+    "display_exact_distance",
+    "display_triangle",
+    "distance_isometric",
+    "factor_independent",
+    "idempotent",
+    "incidence_upward",
+    "irreflexive",
+    "reflexive",
+    "row_bijective",
+    "row_order_exact",
+    "symmetric",
+    "topology",
+    "transitive",
+    "translation_closure",
+    "two_sided_identity"
+  ],
+  "compatibility_proof_rules": [
+    {
+      "definition": "Injectivity and n=2^d force all binary d-tuples to occur. Flipping each differing coordinate once gives a path of Hamming length; every edge changes only one coordinate, giving the matching lower bound. Thus the graph is connected and isometric.",
+      "rule": "complete_cube"
+    },
+    {
+      "definition": "The coordinate map is a bijection onto the full Cartesian product. Each output coordinate is computed solely from the matching input coordinates by its factor table. Both coordinate kernels are congruences and all coordinate combinations are independent.",
+      "rule": "coordinatewise_product"
+    },
+    {
+      "definition": "At step j the digit chooses one of the n-j unused values and deletes it. Induction gives n distinct selected values, hence a permutation and injective row translation for every row.",
+      "rule": "deletion_permutation"
+    },
+    {
+      "definition": "The residual index selects a member of the quotient-selected output block. Hence pi(f(a))=q(pi(a)) for every argument tuple, and equal input classes force equal output classes.",
+      "rule": "dependent_output_fibre"
+    },
+    {
+      "definition": "Native order is finite-set inclusion, which is reflexive and transitive. Mutual inclusion means equal masks; pairwise distinct masks then identify the same class.",
+      "rule": "distinct_mask_inclusion"
+    },
+    {
+      "definition": "Each vertex has one injectively assigned global binary coordinate row. Adjacency is equality of the symmetric Hamming distance to one, excluding self-adjacency and giving a consistent value for every cut membership.",
+      "rule": "hamming_one_coordinates"
+    },
+    {
+      "definition": "A Hamming-one edge changes exactly one bit, so the parity of the sum of bits changes. The two parities partition all vertices into independent sets.",
+      "rule": "hamming_parity"
+    },
+    {
+      "definition": "The diagonal is fixed to zero and each strict unordered pair stores one positive distance used in both directions. Adjacency at value one is therefore symmetric and irreflexive.",
+      "rule": "mirrored_positive_distance"
+    },
+    {
+      "definition": "Native order is reflexive transitive reachability. Every proper edge strictly increases integer height, so no nonempty directed cycle exists; mutual reachability therefore identifies the same class.",
+      "rule": "strict_height_reachability"
+    },
+    {
+      "definition": "The address (min(a,b),max(a,b)) is unchanged by exchanging a and b, so every assignment to those addresses decodes a commutative operation.",
+      "rule": "unordered_arguments"
+    },
+    {
+      "definition": "Each edge address is a strict unordered pair u<v. Its decoded membership is unchanged by endpoint exchange, and no diagonal address exists.",
+      "rule": "unordered_edges"
+    },
+    {
+      "definition": "If p is incident because some generator g is below class(p), and class(p) is below class(q), transitivity puts g below class(q), so q is incident too.",
+      "rule": "upward_generation"
+    }
+  ],
+  "constructors": [
+    {
+      "fields": [
+        "op",
+        "bits"
+      ],
+      "law_propagation": "Injective binary coordinates.",
+      "op": "bit_injection",
+      "wellformed_and_decode": "Nonempty equal-length positive-width bit rows, all distinct; entries are integer zero or one."
+    },
+    {
+      "fields": [
+        "op",
+        "domain",
+        "output",
+        "values"
+      ],
+      "law_propagation": "Typed functionality only; no structural qualification by itself.",
+      "op": "cells",
+      "wellformed_and_decode": "Exactly one correctly typed scalar per declared address."
+    },
+    {
+      "fields": [
+        "op",
+        "child",
+        "digits"
+      ],
+      "law_propagation": "Composable-domain and output-endpoint laws; identities also hold after `erase_units`. Associativity requires a countercode or a stronger construction.",
+      "op": "choose",
+      "wellformed_and_decode": "Child is a pullback, marked pullback, or unit-erasing pullback. For each nonreserved composable pair, choose one arrow from `Hom(source[a],target[b])` by its local index. Exact digit count is required."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "All four category predicates: composability, endpoint correctness, identities, associativity.",
+      "op": "closure",
+      "wellformed_and_decode": "Child is `functions`. Add the identity function at each vertex, then saturate under every composable ordered pair of actual functions. Equality uses the complete typed function record."
+    },
+    {
+      "fields": [
+        "op",
+        "child",
+        "order"
+      ],
+      "law_propagation": "Row bijectivity, idempotence, left self-distributivity.",
+      "op": "conjugate",
+      "wellformed_and_decode": "Child is `saturate`. `order` is a bijection of the complete saturated matching set. Elements are those ordered matchings; output is the unique matching equal to `p q p\u207b\u00b9`."
+    },
+    {
+      "fields": [
+        "op",
+        "values"
+      ],
+      "law_propagation": "Zero structural A entries; nonqualifying even when it displays true source facts.",
+      "op": "diagnostic",
+      "wellformed_and_decode": "A list of Boolean marks with no operation or relation binding."
+    },
+    {
+      "fields": [
+        "op",
+        "sites",
+        "masks"
+      ],
+      "law_propagation": "Distinct set denotations. No arbitrary externally supplied order matrix.",
+      "op": "distinct_masks",
+      "wellformed_and_decode": "Positive site count; nonempty pairwise distinct masks, each a strictly ordered nonempty site subset."
+    },
+    {
+      "fields": [
+        "op",
+        "value",
+        "child"
+      ],
+      "law_propagation": "No blanket law. For threshold value one after Hamming, symmetry, irreflexivity, and parity bipartiteness follow.",
+      "op": "equal_value",
+      "wellformed_and_decode": "Boolean relation holding where the child's value equals the declared integer."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "Identity equations; these outputs have no writable choice digit.",
+      "op": "erase_units",
+      "wellformed_and_decode": "Child is `mark_units`. Mark unit-containing composable pairs as having a derived output equal to the other argument."
+    },
+    {
+      "fields": [
+        "op",
+        "children"
+      ],
+      "law_propagation": "Row bijectivity; also idempotence for the fixed family.",
+      "op": "family",
+      "wellformed_and_decode": "A nonempty list of equal-degree positive matchings, either all free or all `fix`. A fixed family has exactly `n` rows and row `a` fixes point `a`. Application is `f(a,b)=child_a(b)`."
+    },
+    {
+      "fields": [
+        "op",
+        "partition",
+        "quotient",
+        "residual"
+      ],
+      "law_propagation": "Compatibility with the selected quotient is universal. Source associativity does not follow merely from quotient associativity.",
+      "op": "fibre",
+      "wellformed_and_decode": "Compute the quotient output class from projected arguments. Interpret the residual value only as an index into that selected output block."
+    },
+    {
+      "fields": [
+        "op",
+        "point",
+        "child"
+      ],
+      "law_propagation": "Bijection and the designated fixed point.",
+      "op": "fix",
+      "wellformed_and_decode": "Child is a matching of degree `n-1`; `point\u2208Fin(n)`. Transport the child along the ordered complement of `point` and extend by `point\u21a6point`."
+    },
+    {
+      "fields": [
+        "op",
+        "sizes",
+        "generators"
+      ],
+      "law_propagation": "Typed total finite functions; no target-theory test.",
+      "op": "functions",
+      "wellformed_and_decode": "A nonempty list of positive token-set sizes. Each distinct generator has exactly `source`, `target`, and one `values` target index per source token. Several source tokens may have the same target."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "Symmetry, zero diagonal, triangle inequality, and separation for injective rows.",
+      "op": "hamming",
+      "wellformed_and_decode": "Count differing coordinates of each pair of bit rows."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "Native partial-order laws. Distinctness is necessary for antisymmetry on mask indices.",
+      "op": "inclusion",
+      "wellformed_and_decode": "Compare the finite masks by subset inclusion."
+    },
+    {
+      "fields": [
+        "op",
+        "child",
+        "arrows"
+      ],
+      "law_propagation": "Supplies typed identity candidates; it does not force their identity equations.",
+      "op": "mark_units",
+      "wellformed_and_decode": "Child is `pullback`; exactly one arrow per vertex, and that arrow is a loop at the vertex."
+    },
+    {
+      "fields": [
+        "op",
+        "digits"
+      ],
+      "law_propagation": "The output is a bijection by deletion induction. Empty matching is allowed as the complement used by `fix`; a family degree must be positive.",
+      "op": "matching",
+      "wellformed_and_decode": "With `n=len(digits)`, digit `j` lies in `Fin(n-j)`. Delete that indexed token from the unused-token list. Result is a function `Fin(n)\u2192Fin(n)`."
+    },
+    {
+      "fields": [
+        "op",
+        "diagonal",
+        "child"
+      ],
+      "law_propagation": "Symmetry, specified diagonal, and, for positive distances, separation of distinct indices. Triangle inequalities are external.",
+      "op": "mirror",
+      "wellformed_and_decode": "Child has one Boolean or positive scalar per strict unordered pair. Mirror it to both ordered pairs and derive the diagonal. Boolean diagonal is declared; positive off-diagonal values use diagonal zero and yield nonnegative values."
+    },
+    {
+      "fields": [
+        "op",
+        "children"
+      ],
+      "law_propagation": "Union of child A laws, with a common interpretation. E requires a countercode satisfying the entire overlay.",
+      "op": "overlay",
+      "wellformed_and_decode": "Exactly two operation expressions with equal signatures and equal complete decoded operations. Both expressions remain explicit. Return their one common operation."
+    },
+    {
+      "fields": [
+        "op",
+        "blocks"
+      ],
+      "law_propagation": "A genuine equivalence relation and exact quotient map. It does not by itself make arbitrary operations compatible.",
+      "op": "partition",
+      "wellformed_and_decode": "A nonempty list of nonempty disjoint finite blocks whose union is `Fin(n)`; every block is strictly ordered. Derive the quotient projection and local block indices."
+    },
+    {
+      "fields": [
+        "op",
+        "partition",
+        "child"
+      ],
+      "law_propagation": "Equal quotient classes have equal rows; original point identities remain distinct indices. Other preservation needs an explicit rule.",
+      "op": "preimage",
+      "wellformed_and_decode": "Pull a binary relation on quotient classes back along the partition map in its first input."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "Exact composability domain.",
+      "op": "pullback",
+      "wellformed_and_decode": "Child is `quiver`. Derive exactly the ordered pairs `(a,b)` with `target[a]=source[b]`. No other pair has an address."
+    },
+    {
+      "fields": [
+        "op",
+        "vertices",
+        "source",
+        "target"
+      ],
+      "law_propagation": "Supplies typed incidence only. No category equation follows merely from an endpoint drawing.",
+      "op": "quiver",
+      "wellformed_and_decode": "Positive vertex count; equal nonempty arrow endpoint lists; every endpoint is a vertex index. Parallel arrows retain different arrow indices."
+    },
+    {
+      "fields": [
+        "op",
+        "heights",
+        "edges"
+      ],
+      "law_propagation": "Acyclicity.",
+      "op": "ranked_edges",
+      "wellformed_and_decode": "Nonempty integer-height list; distinct sorted directed edges, each strictly increasing height."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "Native reflexivity, antisymmetry, transitivity.",
+      "op": "reach",
+      "wellformed_and_decode": "Child is `ranked_edges`; derive reflexive transitive reachability."
+    },
+    {
+      "fields": [
+        "op",
+        "child",
+        "order"
+      ],
+      "law_propagation": "Preserve every category law and all retained distinctions.",
+      "op": "reindex",
+      "wellformed_and_decode": "Child is `closure`; `order` is a bijection of its complete function-record list. Transport arrow indices, all composites, and units."
+    },
+    {
+      "fields": [
+        "op",
+        "children"
+      ],
+      "law_propagation": "Produces precisely the union of their conjugacy orbits under the generated permutation group. It is closed under conjugation by every resulting matching.",
+      "op": "saturate",
+      "wellformed_and_decode": "A nonempty list of distinct equal-positive-degree matching seeds. Close under conjugation by each seed and its inverse. Deduplicate by extensional matching equality."
+    },
+    {
+      "fields": [
+        "op",
+        "children"
+      ],
+      "law_propagation": "Both projection kernels are congruences; coordinate independence. Common equational/Horn laws propagate when proved for both factors.",
+      "op": "tensor",
+      "wellformed_and_decode": "Two equal-arity homogeneous finite operation expressions. Apply each operation to its own input coordinates."
+    },
+    {
+      "fields": [
+        "op",
+        "coordinates",
+        "child"
+      ],
+      "law_propagation": "Isomorphism transports all law statuses with their scopes and witnesses.",
+      "op": "transport",
+      "wellformed_and_decode": "Child is `tensor`. `coordinates` is a bijection onto the entire Cartesian product. Decode by coordinate conversion, child application, and inverse conversion."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "Swap row/column bijectivity and left/right self-distributivity. Preserve idempotence, commutativity, associativity, and two-sided-identity status where well-typed.",
+      "op": "transpose",
+      "wellformed_and_decode": "Child is a binary operation. Exchange the two input positions and transpose its decoded table; output sort is retained."
+    },
+    {
+      "fields": [
+        "op",
+        "child"
+      ],
+      "law_propagation": "Symmetry/commutativity: reversed arguments select the identical stored parameter. Other laws require countercodes.",
+      "op": "unordered",
+      "wellformed_and_decode": "Child has all upper-pair addresses including the diagonal. Application reads the address obtained by sorting its two arguments."
+    },
+    {
+      "fields": [
+        "op",
+        "order",
+        "generators"
+      ],
+      "law_propagation": "Upward incidence. Does not force the selected column family to be a topology.",
+      "op": "upper",
+      "wellformed_and_decode": "`order` is native reachability or inclusion. Each column has a finite generator subset. `R(x,u)` means some generator is below `x`."
+    }
+  ],
+  "core_category_laws": [
+    "composable_domain",
+    "endpoint_output",
+    "identities",
+    "associative"
+  ],
+  "core_operation_laws": [
+    "row_bijective",
+    "column_bijective",
+    "idempotent",
+    "commutative",
+    "associative",
+    "left_self_distributive",
+    "right_self_distributive",
+    "two_sided_identity"
+  ],
+  "countercodes": {
+    "bank": "counter_bank.json",
+    "bank_records": 52,
+    "compatibility_constructor": "expansion.complete_ledger",
+    "core_constructor": "kernel.countercodes",
+    "largest_explicit_algebra_fixture": 15,
+    "scope": "same parametric grammar and law signature; size may differ from input",
+    "whole_overlay_required": true
+  },
+  "format": "Q59-vocabulary-1",
+  "geometry_predicates": [
+    {
+      "definition": "Number of nodes and cells, plus edge records, plus region tiles.",
+      "direction": "Smaller",
+      "predicate": "marks"
+    },
+    {
+      "definition": "Unordered pairs of nonincident edge records crossing transversely in both segment interiors.",
+      "direction": "Smaller",
+      "predicate": "proper_crossings"
+    },
+    {
+      "definition": "A node distinct from both declared endpoint records lies on an edge segment.",
+      "direction": "Smaller",
+      "predicate": "node_edge_hits"
+    },
+    {
+      "definition": "Unordered pairs of node/cell records having equal coordinates.",
+      "direction": "Smaller",
+      "predicate": "coincidences"
+    },
+    {
+      "definition": "Ordered pairs of nonempty region unions with strict set inclusion, checked by exact rational area and intersection.",
+      "direction": "Larger",
+      "predicate": "enclosure_pairs"
+    },
+    {
+      "definition": "Nonempty rectangle unions whose area equals their convex-hull area.",
+      "direction": "Larger",
+      "predicate": "convex_regions"
+    },
+    {
+      "definition": "Sum over nonempty regions of exact union area divided by convex-hull area.",
+      "direction": "Larger",
+      "predicate": "compactness_sum"
+    },
+    {
+      "definition": "Within each pane, unordered site pairs agreeing in x or y; sum over panes.",
+      "direction": "Larger",
+      "predicate": "grid_alignment_pairs"
+    },
+    {
+      "definition": "Per pane, maximum decorated multiset agreement under the four horizontal, vertical, and diagonal reflections through its bounding-box center; sum over panes.",
+      "direction": "Larger",
+      "predicate": "reflection_matches"
+    },
+    {
+      "definition": "Per pane, maximum decorated multiset agreement under a nonzero vector equal to a difference of equally decorated sites; sum over panes.",
+      "direction": "Larger",
+      "predicate": "translation_matches"
+    },
+    {
+      "definition": "Remove every edge with a proper crossing or nonincident node hit; count unordered vertex pairs connected by remaining edges, ignoring direction.",
+      "direction": "Larger",
+      "predicate": "crossing_free_reach_pairs"
+    }
+  ],
+  "input_dispatch": "typed anonymous signatures and finite values only; no identifier or filename branching",
+  "input_fields": [
+    "sorts",
+    "relations",
+    "operations",
+    "tasks"
+  ],
+  "local_rewrite_rules": [],
+  "logic_solvers": [
+    {
+      "result": "replayable proof or complete finite native countercode",
+      "scope": "all equality Horn clauses in one row-bijective operation, optionally idempotent",
+      "source": "horn.py"
+    },
+    {
+      "result": "free-word proof or finite permutation countercode; optional resource limit gives no verdict",
+      "scope": "all equations for the unbounded finite conjugation constructor",
+      "source": "conjugation_equations.py"
+    }
+  ],
+  "native_observations": {
+    "category_composition": "nodes + cells + edges in the native scene",
+    "category_identity": "1",
+    "category_source": "2",
+    "category_target": "2",
+    "conjugate": "2 * degree * (matching_count + 2)",
+    "family": "2",
+    "overlay": "minimum declared child reading cost; geometry measures both projections"
+  },
+  "proof_rules": [
+    {
+      "conclusion": "Bijection",
+      "premise": "Legal matching digits",
+      "rule": "Deletion induction"
+    },
+    {
+      "conclusion": "Bijection fixing its inserted point",
+      "premise": "Bijection on a complement",
+      "rule": "Fixed-point insertion"
+    },
+    {
+      "conclusion": "Row bijectivity; fixed diagonal when row `a` fixes `a`",
+      "premise": "Each row is a matching",
+      "rule": "Indexed family"
+    },
+    {
+      "conclusion": "The law-transport map in \u00a72",
+      "premise": "A bound binary operation",
+      "rule": "Opposite"
+    },
+    {
+      "conclusion": "Closure under conjugation by every generated matching",
+      "premise": "Matching seeds and closure under seed/inverse conjugation",
+      "rule": "Conjugacy saturation"
+    },
+    {
+      "conclusion": "Row bijectivity, idempotence, left self-distributivity",
+      "premise": "Saturated matching domain",
+      "rule": "Native conjugation"
+    },
+    {
+      "conclusion": "Every child A law for that common operation",
+      "premise": "Equal full decoded operations",
+      "rule": "Interpretation overlay"
+    },
+    {
+      "conclusion": "Exact composable-domain addresses",
+      "premise": "Typed endpoint maps",
+      "rule": "Endpoint pullback"
+    },
+    {
+      "conclusion": "Endpoint-output law",
+      "premise": "Output digit belongs to the required hom-set",
+      "rule": "Dependent output selection"
+    },
+    {
+      "conclusion": "Identity laws",
+      "premise": "Reserved unit-pair outputs are the other argument",
+      "rule": "Derived unit outputs"
+    },
+    {
+      "conclusion": "All category laws",
+      "premise": "Typed finite functions, identities, compositional saturation",
+      "rule": "Function closure"
+    },
+    {
+      "conclusion": "Projection congruences and independence; common equations/Horn laws",
+      "premise": "Coordinatewise operations",
+      "rule": "Coordinate tensor"
+    },
+    {
+      "conclusion": "Preserve law truth and witnesses",
+      "premise": "A full bijection and transported operations",
+      "rule": "Isomorphic transport"
+    },
+    {
+      "conclusion": "Universal Horn preservation through a subalgebra of a product",
+      "premise": "Homomorphisms, equality of images, and a nonempty result in every required sort",
+      "rule": "Algebraic pullback"
+    },
+    {
+      "conclusion": "Quotient homomorphism equations",
+      "premise": "A dependent output-fiber expression",
+      "rule": "Quotient compatibility"
+    },
+    {
+      "conclusion": "Equational preservation; no blanket Horn preservation",
+      "premise": "A genuine congruence and decoded quotient",
+      "rule": "Homomorphic quotient"
+    },
+    {
+      "conclusion": "Partial-order laws",
+      "premise": "Strict-height edges",
+      "rule": "Ranked reachability"
+    },
+    {
+      "conclusion": "Partial-order laws",
+      "premise": "Pairwise distinct finite sets",
+      "rule": "Distinct-mask inclusion"
+    },
+    {
+      "conclusion": "Upward closure of each generated column",
+      "premise": "A transitive native order",
+      "rule": "Upper generation"
+    },
+    {
+      "conclusion": "Symmetry/commutativity",
+      "premise": "One parameter per unordered input pair",
+      "rule": "Unordered address"
+    },
+    {
+      "conclusion": "Symmetry and the diagonal law",
+      "premise": "Strict pair parameters and fixed diagonal",
+      "rule": "Mirroring"
+    },
+    {
+      "conclusion": "Simple bipartite relation; full-cube hypotheses additionally imply connectivity and isometry",
+      "premise": "Distinct bit rows and distance-one adjacency",
+      "rule": "Hamming parity"
+    }
+  ],
+  "qualification": "at least one structural A law; raw cells, raw matrices and diagnostic rails do not qualify by generic typing",
+  "rendering": {
+    "arbitrary_extra_marks": false,
+    "compatibility_layout": "baseline.synth.build_geometry",
+    "label_semantics": "labels are annotations; checked geometry uses exact numeric port references",
+    "native_layout": "engine.build_geometry"
+  },
+  "resource_limits": {
+    "canonical_trials": 250000,
+    "closure_records": 4096,
+    "input_sort_size": 8,
+    "meaning": "computational rejection, not mathematical nonrealizability",
+    "term_depth": 32
+  },
+  "scalar_types": [
+    {
+      "finite": "positive cardinality"
+    },
+    "boolean",
+    "natural",
+    "positive"
+  ],
+  "search": {
+    "category": [
+      "all typed distinct-symbol endpoint/composition bindings",
+      "loop-valued unit marks",
+      "dependent endpoint choices",
+      "derived unit products",
+      "faithful regular finite-function closure"
+    ],
+    "compatibility": "transparent expansion of every pinned structural candidate",
+    "coverage": "exhaustive for these productions, not arbitrary AST enumeration",
+    "operation": [
+      "row matching family",
+      "diagonal fixed matching family",
+      "faithful conjugation saturation",
+      "opposite of each basic construction",
+      "all pairs with incomparable A sets"
+    ],
+    "selection": "source-scoped A-set inclusion together with all unweighted joint spatial and task axes"
+  }
+}

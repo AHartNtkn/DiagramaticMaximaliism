@@ -1,0 +1,41 @@
+{
+  "schema": "cg/1",
+  "name": "Weighted asymmetric quadratic mean",
+  "states": [
+    "a",
+    "b",
+    "h"
+  ],
+  "parameters": [
+    "w"
+  ],
+  "domain": [
+    "a > 0",
+    "b > 0",
+    "h >= 0",
+    "w > 0",
+    "w < 1"
+  ],
+  "equations": [
+    "h**2-w*a**2-(1-w)*b**2"
+  ],
+  "functionals": {},
+  "fields": {},
+  "tasks": [
+    {
+      "kind": "inequality",
+      "lhs": "h",
+      "rhs": "w*a+(1-w)*b",
+      "relation": ">=",
+      "variables": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "display": {
+    "parameters": {
+      "w": "1/3"
+    }
+  }
+}

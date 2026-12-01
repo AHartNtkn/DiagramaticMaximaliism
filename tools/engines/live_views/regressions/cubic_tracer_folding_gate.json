@@ -1,0 +1,201 @@
+{
+  "id": "cubic_tracer_folding_gate",
+  "title": "Cubic tracer and folding quadratic gate",
+  "kind": "polynomial_path",
+  "layout_enabled": false,
+  "domain": [
+    "-2",
+    "2"
+  ],
+  "initial": "-1",
+  "points": [
+    {
+      "id": "O",
+      "x": [
+        "0"
+      ],
+      "y": [
+        "0"
+      ]
+    },
+    {
+      "id": "A",
+      "x": [
+        "-1"
+      ],
+      "y": [
+        "0"
+      ]
+    },
+    {
+      "id": "B",
+      "x": [
+        "1"
+      ],
+      "y": [
+        "0"
+      ]
+    },
+    {
+      "id": "C",
+      "x": [
+        "0"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    {
+      "id": "P",
+      "x": [
+        "0",
+        "1"
+      ],
+      "y": [
+        "0",
+        "-2",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "Q",
+      "x": [
+        "0",
+        "-1"
+      ],
+      "y": [
+        "-1",
+        "-2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "U",
+      "x": [
+        "-3",
+        "0",
+        "1"
+      ],
+      "y": [
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "V",
+      "x": [
+        "3",
+        "0",
+        "-1"
+      ],
+      "y": [
+        "-1",
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "tracer_above_axis",
+      "type": "orientation",
+      "points": [
+        "A",
+        "B",
+        "P"
+      ],
+      "relation": "positive"
+    },
+    {
+      "id": "baseline_collinear",
+      "type": "collinear",
+      "points": [
+        "A",
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "labelled_mirror",
+      "type": "reflection",
+      "pairs": [
+        [
+          "O",
+          "O"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "C"
+        ],
+        [
+          "P",
+          "Q"
+        ],
+        [
+          "U",
+          "V"
+        ]
+      ],
+      "axis": "vertical"
+    },
+    {
+      "id": "gate_on_axis",
+      "type": "collinear",
+      "points": [
+        "A",
+        "B",
+        "U"
+      ]
+    },
+    {
+      "id": "gate_parallel",
+      "type": "parallel",
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "U",
+          "V"
+        ]
+      ]
+    },
+    {
+      "id": "gate_positive_orientation",
+      "type": "orientation",
+      "points": [
+        "O",
+        "U",
+        "V"
+      ],
+      "relation": "positive"
+    },
+    {
+      "id": "gate_collapsed",
+      "type": "coincident",
+      "points": [
+        "U",
+        "V"
+      ]
+    },
+    {
+      "id": "tracer_at_origin",
+      "type": "coincident",
+      "points": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "task": {
+    "predicate": "tracer_above_axis"
+  }
+}

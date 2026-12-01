@@ -1,0 +1,966 @@
+{
+  "format": "q71-calculus-v1",
+  "id": "w4",
+  "name": "Classical resolution by clause saturation",
+  "root_sort": "State",
+  "signature": {
+    "cnf": {
+      "result": "State",
+      "args": [
+        "ClauseSet"
+      ]
+    },
+    "clauses": {
+      "result": "ClauseSet",
+      "variadic": "Clause"
+    },
+    "clause": {
+      "result": "Clause",
+      "variadic": "$int"
+    }
+  },
+  "rules": [
+    {
+      "id": "resolve",
+      "label": "resolve complementary literals",
+      "lhs": [
+        "cnf",
+        "?S"
+      ],
+      "rhs": [
+        "cnf",
+        {
+          "op": "concat",
+          "args": [
+            [
+              "clauses"
+            ],
+            {
+              "op": "unique",
+              "args": [
+                {
+                  "op": "append",
+                  "args": [
+                    {
+                      "op": "slice",
+                      "args": [
+                        "?S",
+                        1
+                      ]
+                    },
+                    "?R"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?C",
+          "values": {
+            "op": "slice",
+            "args": [
+              "?S",
+              1
+            ]
+          }
+        },
+        {
+          "name": "?D",
+          "values": {
+            "op": "slice",
+            "args": [
+              "?S",
+              1
+            ]
+          }
+        },
+        {
+          "name": "?pivot",
+          "values": {
+            "op": "filter",
+            "args": [
+              {
+                "op": "slice",
+                "args": [
+                  "?C",
+                  1
+                ]
+              }
+            ],
+            "bind": "?lit",
+            "body": {
+              "op": "gt",
+              "args": [
+                "?lit",
+                0
+              ]
+            }
+          }
+        },
+        {
+          "name": "?R",
+          "values": [
+            {
+              "op": "concat",
+              "args": [
+                [
+                  "clause"
+                ],
+                {
+                  "op": "unique",
+                  "args": [
+                    {
+                      "op": "concat",
+                      "args": [
+                        {
+                          "op": "filter",
+                          "args": [
+                            {
+                              "op": "slice",
+                              "args": [
+                                "?C",
+                                1
+                              ]
+                            }
+                          ],
+                          "bind": "?lit",
+                          "body": {
+                            "op": "ne",
+                            "args": [
+                              "?lit",
+                              "?pivot"
+                            ]
+                          }
+                        },
+                        {
+                          "op": "filter",
+                          "args": [
+                            {
+                              "op": "slice",
+                              "args": [
+                                "?D",
+                                1
+                              ]
+                            }
+                          ],
+                          "bind": "?lit",
+                          "body": {
+                            "op": "ne",
+                            "args": [
+                              "?lit",
+                              {
+                                "op": "neg",
+                                "args": [
+                                  "?pivot"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "guards": [
+        {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "slice",
+                  "args": [
+                    "?S",
+                    1
+                  ]
+                },
+                {
+                  "op": "unique",
+                  "args": [
+                    {
+                      "op": "slice",
+                      "args": [
+                        "?S",
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "all",
+              "args": [
+                {
+                  "op": "slice",
+                  "args": [
+                    "?S",
+                    1
+                  ]
+                }
+              ],
+              "bind": "?A",
+              "body": {
+                "op": "and",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "slice",
+                        "args": [
+                          "?A",
+                          1
+                        ]
+                      },
+                      {
+                        "op": "unique",
+                        "args": [
+                          {
+                            "op": "slice",
+                            "args": [
+                              "?A",
+                              1
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "op": "all",
+                    "args": [
+                      {
+                        "op": "slice",
+                        "args": [
+                          "?A",
+                          1
+                        ]
+                      }
+                    ],
+                    "bind": "?lit",
+                    "body": {
+                      "op": "and",
+                      "args": [
+                        {
+                          "op": "ne",
+                          "args": [
+                            "?lit",
+                            0
+                          ]
+                        },
+                        {
+                          "op": "not",
+                          "args": [
+                            {
+                              "op": "contains",
+                              "args": [
+                                {
+                                  "op": "slice",
+                                  "args": [
+                                    "?A",
+                                    1
+                                  ]
+                                },
+                                {
+                                  "op": "neg",
+                                  "args": [
+                                    "?lit"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "op": "ne",
+          "args": [
+            "?C",
+            "?D"
+          ]
+        },
+        {
+          "op": "contains",
+          "args": [
+            {
+              "op": "slice",
+              "args": [
+                "?D",
+                1
+              ]
+            },
+            {
+              "op": "neg",
+              "args": [
+                "?pivot"
+              ]
+            }
+          ]
+        },
+        {
+          "op": "all",
+          "args": [
+            {
+              "op": "slice",
+              "args": [
+                "?R",
+                1
+              ]
+            }
+          ],
+          "bind": "?lit",
+          "body": {
+            "op": "not",
+            "args": [
+              {
+                "op": "contains",
+                "args": [
+                  {
+                    "op": "slice",
+                    "args": [
+                      "?R",
+                      1
+                    ]
+                  },
+                  {
+                    "op": "neg",
+                    "args": [
+                      "?lit"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "not",
+          "args": [
+            {
+              "op": "contains",
+              "args": [
+                {
+                  "op": "slice",
+                  "args": [
+                    "?S",
+                    1
+                  ]
+                },
+                "?R"
+              ]
+            }
+          ]
+        }
+      ],
+      "handle": [],
+      "semantic": "equivalence",
+      "search": "forward",
+      "inverse": null,
+      "evidence": [
+        "resolution",
+        "?pivot",
+        "?C",
+        "?D",
+        "?R"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "chain-refutation",
+      "name": "Three-link refutation",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause",
+            -1,
+            2
+          ],
+          [
+            "clause",
+            -2,
+            3
+          ],
+          [
+            "clause",
+            -3
+          ],
+          [
+            "clause",
+            1
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              1
+            ],
+            "?D": [
+              "clause",
+              -1,
+              2
+            ],
+            "?pivot": 1
+          }
+        },
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              2
+            ],
+            "?D": [
+              "clause",
+              -2,
+              3
+            ],
+            "?pivot": 2
+          }
+        },
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              3
+            ],
+            "?D": [
+              "clause",
+              -3
+            ],
+            "?pivot": 3
+          }
+        }
+      ],
+      "description": "Propagate 1 to 2 to 3, then resolve 3 against -3. Each deduction adds a clause and preserves every satisfying assignment.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "diamond-refutation",
+      "name": "Two derived units contradict",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause",
+            -1,
+            -2
+          ],
+          [
+            "clause",
+            -1,
+            2
+          ],
+          [
+            "clause",
+            -2,
+            1
+          ],
+          [
+            "clause",
+            1,
+            2
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              1,
+              2
+            ],
+            "?D": [
+              "clause",
+              -2,
+              1
+            ],
+            "?pivot": 2
+          }
+        },
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              -1,
+              2
+            ],
+            "?D": [
+              "clause",
+              -1,
+              -2
+            ],
+            "?pivot": 2
+          }
+        },
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              1
+            ],
+            "?D": [
+              "clause",
+              -1
+            ],
+            "?pivot": 1
+          }
+        }
+      ],
+      "description": "Derive both 1 and -1 from four binary clauses, then derive the empty clause. Reversing the order of the two unit derivations gives the same final clause set and a different canonical derivation.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "multipage-refutation",
+      "name": "Five legal targets on one handle",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause",
+            -1,
+            -2
+          ],
+          [
+            "clause",
+            -1,
+            2
+          ],
+          [
+            "clause",
+            -1
+          ],
+          [
+            "clause",
+            -2,
+            1
+          ],
+          [
+            "clause",
+            1,
+            2
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              1,
+              2
+            ],
+            "?D": [
+              "clause",
+              -2,
+              1
+            ],
+            "?pivot": 2
+          }
+        },
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              1
+            ],
+            "?D": [
+              "clause",
+              -1
+            ],
+            "?pivot": 1
+          }
+        }
+      ],
+      "description": "The root initially has exactly five resolution instances. The unit 1 is the fifth target, reached on page 2; it then resolves with -1. Different parent selections can also derive the same unit 2.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "satisfiable-moving",
+      "name": "A dead end with a legal consequence",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause",
+            -1,
+            2
+          ],
+          [
+            "clause",
+            1,
+            2
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "resolve",
+          "path": [],
+          "handle": [],
+          "params": {
+            "?C": [
+              "clause",
+              1,
+              2
+            ],
+            "?D": [
+              "clause",
+              -1,
+              2
+            ],
+            "?pivot": 1
+          }
+        }
+      ],
+      "description": "Derive 2, then saturate. Assigning variable 2 true satisfies every state, so no sequence can derive the empty clause.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "tautological-resolvents",
+      "name": "Two pivots, both resolvents tautological",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause",
+            -1,
+            -2
+          ],
+          [
+            "clause",
+            1,
+            2
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [],
+      "description": "Resolving on 1 leaves both signs of 2; resolving on 2 leaves both signs of 1. Both proposed additions are excluded before target presentation.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "no-complement",
+      "name": "No complementary pivot",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause",
+            1,
+            2
+          ],
+          [
+            "clause",
+            1,
+            3
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [],
+      "description": "Both clauses use only positive literals. No complementary-pivot resolution instance exists.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "already-known",
+      "name": "The only resolvent is already stored",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause",
+            -1,
+            2
+          ],
+          [
+            "clause",
+            1,
+            2
+          ],
+          [
+            "clause",
+            2
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [],
+      "description": "The parents entail 2, but 2 already belongs to the clause set. The fresh-clause guard removes the identity transition.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "empty-conjunction",
+      "name": "Empty conjunction is true",
+      "initial": [
+        "cnf",
+        [
+          "clauses"
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [],
+      "description": "With no clauses, every valuation satisfies the conjunction. There are no inference targets and no refutation.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    },
+    {
+      "id": "empty-clause",
+      "name": "Empty clause is already false",
+      "initial": [
+        "cnf",
+        [
+          "clauses",
+          [
+            "clause"
+          ]
+        ]
+      ],
+      "goal_test": {
+        "op": "contains",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              "?state",
+              1
+            ]
+          },
+          [
+            "clause"
+          ]
+        ]
+      },
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [],
+      "description": "The empty clause is false under every valuation. This problem begins at the refutation goal and needs zero deductions.",
+      "goal_description": "Derive the empty clause (shown as clause with no literals). Signed integer k means variable |k|, positive for true and negative for negated."
+    }
+  ],
+  "view": {
+    "kind": "tree",
+    "labels": {
+      "cnf": "CNF",
+      "clauses": "clause set",
+      "clause": {
+        "op": "if",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "op": "len",
+                "args": [
+                  "?term"
+                ]
+              },
+              1
+            ]
+          },
+          "empty clause",
+          {
+            "op": "slice",
+            "args": [
+              "?term",
+              1
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "notes": "This post-freeze holdout uses classical clause sets and forward resolution, not positive intuitionistic backward sequent obligations. A clause node lists signed integer literals separated by commas; its literals are disjoined. Clause nodes are conjoined. The one uniform rule preserves the full model set and admits no exact reverse. Every finite valid CNF is refutable exactly when unsatisfiable; finite-budget graph analysis may still report unknown. See HOLDOUT.md for domain guards, proof, branching bounds, and exact certificate identity limitations."
+}

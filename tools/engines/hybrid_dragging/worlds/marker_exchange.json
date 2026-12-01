@@ -1,0 +1,331 @@
+{
+  "schema": "q72-1",
+  "id": "marker_exchange",
+  "title": "Marker exchange \u00b7 illegal straight line and legal detour",
+  "variables": [
+    "u",
+    "v"
+  ],
+  "bounds": [
+    [
+      -2,
+      2
+    ],
+    [
+      -2,
+      2
+    ]
+  ],
+  "eta": "1/8",
+  "walls": [
+    {
+      "id": "horizontal_order",
+      "expr": "u",
+      "scale": 1
+    },
+    {
+      "id": "collision",
+      "expr": [
+        "add",
+        [
+          "pow",
+          [
+            "sub",
+            "u",
+            [
+              "neg",
+              "u"
+            ]
+          ],
+          2
+        ],
+        [
+          "pow",
+          [
+            "sub",
+            "v",
+            [
+              "neg",
+              "v"
+            ]
+          ],
+          2
+        ]
+      ],
+      "scale": 1
+    }
+  ],
+  "facts": [
+    {
+      "id": "A_left",
+      "guard": {
+        "wall": "horizontal_order",
+        "in": [
+          -1
+        ]
+      }
+    },
+    {
+      "id": "A_right",
+      "guard": {
+        "wall": "horizontal_order",
+        "in": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "illegal_collision",
+      "guard": {
+        "wall": "collision",
+        "in": [
+          0
+        ]
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "left",
+      "point": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "collision",
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "right",
+      "point": [
+        1,
+        0
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "naive_between",
+      "vertices": [
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "markers_separated",
+          "expr": [
+            "add",
+            [
+              "pow",
+              [
+                "sub",
+                "u",
+                [
+                  "neg",
+                  "u"
+                ]
+              ],
+              2
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "v",
+                [
+                  "neg",
+                  "v"
+                ]
+              ],
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "detour",
+      "vertices": [
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "markers_separated",
+          "expr": [
+            "add",
+            [
+              "pow",
+              [
+                "sub",
+                "u",
+                [
+                  "neg",
+                  "u"
+                ]
+              ],
+              2
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "v",
+                [
+                  "neg",
+                  "v"
+                ]
+              ],
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    }
+  ],
+  "homotopies": [
+    {
+      "id": "exchange",
+      "search": {
+        "start": [
+          -1,
+          0
+        ],
+        "end": [
+          1,
+          0
+        ],
+        "subdivisions": 4
+      },
+      "invariants": [
+        {
+          "id": "markers_separated",
+          "expr": [
+            "add",
+            [
+              "pow",
+              [
+                "sub",
+                "u",
+                [
+                  "neg",
+                  "u"
+                ]
+              ],
+              2
+            ],
+            [
+              "pow",
+              [
+                "sub",
+                "v",
+                [
+                  "neg",
+                  "v"
+                ]
+              ],
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "detour",
+      "points": [
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "corners": [],
+  "scene": {
+    "points": [
+      {
+        "id": "A",
+        "xy": [
+          "u",
+          "v"
+        ],
+        "label": "A"
+      },
+      {
+        "id": "B",
+        "xy": [
+          [
+            "neg",
+            "u"
+          ],
+          [
+            "neg",
+            "v"
+          ]
+        ],
+        "label": "B"
+      }
+    ],
+    "segments": [],
+    "polygons": [],
+    "handles": [
+      {
+        "point": "A",
+        "variables": [
+          0,
+          1
+        ]
+      }
+    ],
+    "view": [
+      -4,
+      4,
+      -4,
+      4
+    ]
+  },
+  "notes": [
+    "At t=1/2, straight exchange gives A=B=(0,0). An exact grid search synthesizes a legal one-waypoint detour from the endpoints alone."
+  ]
+}

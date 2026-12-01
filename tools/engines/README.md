@@ -1,0 +1,42 @@
+# Integrated Diagrammatic Engines (`tools/engines/`)
+
+Every verified executable engine from the closed foundational studies (`Q56`–`Q67`, `Q69`–`Q75`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
+
+Full mathematical proofs, freeze manifests, and verbatim researcher bundles remain preserved byte-for-byte in [`archive/docs/research/responses/incorporated/`](../../archive/docs/research/responses/incorporated/README.md).
+
+## Pure Standard-Library Engines (Python 3.12 + optional Node 22)
+
+| Engine directory | Origin | Capability | Review record |
+| --- | --- | --- | --- |
+| `compositional_synthesizer/` | `Q59` | 32-primitive compositional carrier algebra built directly on `tools/substrate_synthesizer/` (resolving partial categories, quandles & group actions) | [Q59](../../archive/docs/research/addressed/Q59.md) |
+| `coupled_dualities/` | `Q64` | Tag-free Galois, cyclotomic character, Alexandrov & graph-cut duality synthesis | [Q64](../../archive/docs/research/addressed/Q64.md) |
+| `law_absorption/` | `Q56`, `Q67` | Forward $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ law-absorption & inverse universal-substrate verifiers | [Q56](../../archive/docs/research/addressed/Q56.md) · [Q67](../../archive/docs/research/addressed/Q67.md) |
+| `spatial_quality/` | `Q58` | Parallel spatial reader, visual warrant & manipulative invariant exposure analyzer | [Q58](../../archive/docs/research/addressed/Q58.md) |
+| `crossing_topology/` | `Q63` | 3-term crossing/curvature burden decomposition, Sylvester–Gallai, Fano, graph genus & braids | [Q63](../../archive/docs/research/addressed/Q63.md) |
+| `chart_conditioning/` | `Q75` | Scale-normalized $\varepsilon$-robust margins, condition numbers, LP optima & lawful chart preconditioning | [Q75](../../archive/docs/research/addressed/Q75.md) |
+| `dragology/` | `Q69` | Declarative Dragging (`D2`) well-posedness: Voronoi $\delta/2$, Federer reach & render-for-draggability | [Q69](../../archive/docs/research/addressed/Q69.md) |
+| `hybrid_dragging/` | `Q72` | Hybrid continuous–discrete polynomial wall-crossing `D2`, atomic hysteresis & `between` homotopies | [Q72](../../archive/docs/research/addressed/Q72.md) |
+| `proof_dragging/` | `Q71` | Sound, separated, paginated `D2` proof-by-dragging workbench compiler & certificate checker | [Q71](../../archive/docs/research/addressed/Q71.md) |
+| `bidirectional_lenses/` | `Q73` | Certified bidirectional multi-view lenses (`PutGet`/`GetPut`/`PutPut`), lift obstructions & counterfactuals | [Q73](../../archive/docs/research/addressed/Q73.md) |
+| `live_views/` | `Q61` | Certified live draggable multi-view HTML/SVG synthesizer with jump strata & law-survival verdicts | [Q61](../../archive/docs/research/addressed/Q61.md) |
+| `sonc_proofs/` | `Q70` | Exact rational Newton-polytope / SONC circuit prover, rational-SOS fallback & cone obstructions | [Q70](../../archive/docs/research/addressed/Q70.md) |
+| `visual_counterexamples/` | `Q74` | Pareto-optimal visual counterexample synthesis, critical obstructions & refutation-by-dragging | [Q74](../../archive/docs/research/addressed/Q74.md) |
+| `proof_nets/` | `Q65` | MLL Danos–Regnier proof nets, 1-call spatial witnesses, sharing graphs & DPO confluence boundary | [Q65](../../archive/docs/research/addressed/Q65.md) |
+
+## Optional-SymPy Symbolic & Continuous Engines
+
+| Engine directory | Origin | Capability | Review record |
+| --- | --- | --- | --- |
+| `continuous_proofs/` | `Q57` | Equation-to-geometry synthesizer for means, 3-variable Venn/SSA & conservative/damped quartic ODEs | [Q57](../../archive/docs/research/addressed/Q57.md) |
+| `nonlinear_dynamics/` | `Q60` | Nonlinear Hopf/Lotka–Volterra cycles, Legendre–Fenchel duals, evolute caustics & $\Delta_7$ fibers | [Q60](../../archive/docs/research/addressed/Q60.md) |
+| `auxiliary_proofs/` | `Q62` | Claim-only automated auxiliary-construction discovery across real, tiling & incidence claims | [Q62](../../archive/docs/research/addressed/Q62.md) |
+| `game_bifurcations/` | `Q66` | Linked 2-player game tree, envelope, Nash & correlated-equilibrium algebraic bifurcations | [Q66](../../archive/docs/research/addressed/Q66.md) |
+
+## Quick commands
+
+```sh
+python3 tools/dm.py list
+python3 tools/dm.py doctor
+python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/transfer_05.json --engine q59
+python3 tools/dm.py test all
+```

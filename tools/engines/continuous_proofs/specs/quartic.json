@@ -1,0 +1,61 @@
+{
+  "schema": "cg/1",
+  "name": "Quartic energy under conservative and dissipative flow",
+  "states": [
+    "q",
+    "p"
+  ],
+  "parameters": [
+    "gamma"
+  ],
+  "domain": [
+    "gamma > 0"
+  ],
+  "equations": [],
+  "functionals": {
+    "energy": "p**2/2+q**4/4-q**2/2"
+  },
+  "fields": {
+    "conservative": {
+      "q": "p",
+      "p": "q-q**3"
+    },
+    "damped": {
+      "q": "p",
+      "p": "q-q**3-gamma*p"
+    }
+  },
+  "tasks": [
+    {
+      "kind": "decompose",
+      "functionals": [
+        "energy"
+      ],
+      "fields": [
+        "conservative",
+        "damped"
+      ]
+    }
+  ],
+  "display": {
+    "parameters": {
+      "gamma": 1
+    },
+    "ranges": {
+      "q": [
+        -2,
+        2
+      ],
+      "p": [
+        -2,
+        2
+      ]
+    },
+    "levels": [
+      "-1/4",
+      "-3/16",
+      0,
+      "1/2"
+    ]
+  }
+}

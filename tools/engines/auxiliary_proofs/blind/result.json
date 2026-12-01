@@ -1,0 +1,142 @@
+{
+  "status": "unknown",
+  "reason": "no certificate in the completed finite proposal search; no general non-existence inferred",
+  "trace": [],
+  "search": {
+    "rational_grid_limit": 20000,
+    "completed_proposal_rules": [
+      "R_NORMALIZE",
+      "R_LIFT",
+      "R_ORTHOGONAL",
+      "R_SYMMETRY",
+      "R_SHEAR",
+      "R_DUAL",
+      "R_PARTITION"
+    ]
+  },
+  "schema": "q62.certificate.v1",
+  "claim": {
+    "kind": "real",
+    "variables": {
+      "x": "real",
+      "y": "real"
+    },
+    "hypotheses": [],
+    "conclusion": {
+      "rel": "ge",
+      "left": [
+        "add",
+        [
+          "mul",
+          [
+            "pow",
+            "x",
+            4
+          ],
+          [
+            "pow",
+            "y",
+            2
+          ]
+        ],
+        [
+          "mul",
+          [
+            "pow",
+            "x",
+            2
+          ],
+          [
+            "pow",
+            "y",
+            4
+          ]
+        ],
+        1
+      ],
+      "right": [
+        "mul",
+        3,
+        [
+          "pow",
+          "x",
+          2
+        ],
+        [
+          "pow",
+          "y",
+          2
+        ]
+      ]
+    }
+  },
+  "claim_sha256": "5e7a343248f2533c06b882456c33e862e9a80665392affceb361fa3143defe9e",
+  "disabled_rules": [],
+  "rules_used": [],
+  "accounting": {
+    "supplied_by_claim": {
+      "kind": "real",
+      "variables": {
+        "x": "real",
+        "y": "real"
+      },
+      "hypotheses": [],
+      "conclusion": {
+        "rel": "ge",
+        "left": [
+          "add",
+          [
+            "mul",
+            [
+              "pow",
+              "x",
+              4
+            ],
+            [
+              "pow",
+              "y",
+              2
+            ]
+          ],
+          [
+            "mul",
+            [
+              "pow",
+              "x",
+              2
+            ],
+            [
+              "pow",
+              "y",
+              4
+            ]
+          ],
+          1
+        ],
+        "right": [
+          "mul",
+          3,
+          [
+            "pow",
+            "x",
+            2
+          ],
+          [
+            "pow",
+            "y",
+            2
+          ]
+        ]
+      }
+    },
+    "derived_by_engine": {
+      "certificate_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "rules": []
+    },
+    "supplied_by_medium": {
+      "primitive": "none",
+      "scope": "No mathematical conclusion certified."
+    },
+    "scope_warrant": "uncertified search failure"
+  }
+}

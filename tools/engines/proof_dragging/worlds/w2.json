@@ -1,0 +1,1126 @@
+{
+  "format": "q71-calculus-v1",
+  "id": "w2",
+  "name": "Positive intuitionistic sequents",
+  "root_sort": "S",
+  "signature": {
+    "atom": {
+      "result": "F",
+      "args": [
+        "$text"
+      ]
+    },
+    "and": {
+      "result": "F",
+      "args": [
+        "F",
+        "F"
+      ]
+    },
+    "or": {
+      "result": "F",
+      "args": [
+        "F",
+        "F"
+      ]
+    },
+    "imp": {
+      "result": "F",
+      "args": [
+        "F",
+        "F"
+      ]
+    },
+    "ctx": {
+      "result": "G",
+      "variadic": "F"
+    },
+    "seq": {
+      "result": "S",
+      "args": [
+        "G",
+        "F"
+      ]
+    },
+    "all": {
+      "result": "S",
+      "args": [
+        "S",
+        "S"
+      ]
+    },
+    "done": {
+      "result": "S",
+      "args": []
+    }
+  },
+  "rules": [
+    {
+      "id": "identity",
+      "lhs": [
+        "seq",
+        "?G",
+        "?C"
+      ],
+      "rhs": [
+        "done"
+      ],
+      "handle": [
+        1,
+        {
+          "op": "indexOf",
+          "args": [
+            "?G",
+            "?C"
+          ]
+        }
+      ],
+      "guards": [
+        {
+          "op": "contains",
+          "args": [
+            "?G",
+            "?C"
+          ]
+        }
+      ],
+      "params": [],
+      "semantic": "refinement",
+      "search": "invertible",
+      "inverse": null,
+      "label": "identity"
+    },
+    {
+      "id": "and-right",
+      "lhs": [
+        "seq",
+        "?G",
+        [
+          "and",
+          "?A",
+          "?B"
+        ]
+      ],
+      "rhs": [
+        "all",
+        [
+          "seq",
+          "?G",
+          "?A"
+        ],
+        [
+          "seq",
+          "?G",
+          "?B"
+        ]
+      ],
+      "handle": [
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "refinement",
+      "search": "invertible",
+      "inverse": null,
+      "label": "and right"
+    },
+    {
+      "id": "or-right-left",
+      "lhs": [
+        "seq",
+        "?G",
+        [
+          "or",
+          "?A",
+          "?B"
+        ]
+      ],
+      "rhs": [
+        "seq",
+        "?G",
+        "?A"
+      ],
+      "handle": [
+        2,
+        1
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "refinement",
+      "search": "choice",
+      "inverse": null,
+      "label": "or right left"
+    },
+    {
+      "id": "or-right-right",
+      "lhs": [
+        "seq",
+        "?G",
+        [
+          "or",
+          "?A",
+          "?B"
+        ]
+      ],
+      "rhs": [
+        "seq",
+        "?G",
+        "?B"
+      ],
+      "handle": [
+        2,
+        2
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "refinement",
+      "search": "choice",
+      "inverse": null,
+      "label": "or right right"
+    },
+    {
+      "id": "imp-right",
+      "lhs": [
+        "seq",
+        "?G",
+        [
+          "imp",
+          "?A",
+          "?B"
+        ]
+      ],
+      "rhs": [
+        "seq",
+        {
+          "op": "concat",
+          "args": [
+            [
+              "ctx"
+            ],
+            {
+              "op": "unique",
+              "args": [
+                {
+                  "op": "concat",
+                  "args": [
+                    {
+                      "op": "slice",
+                      "args": [
+                        "?G",
+                        1
+                      ]
+                    },
+                    [
+                      "?A"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "?B"
+      ],
+      "handle": [
+        2,
+        1
+      ],
+      "guards": [],
+      "params": [],
+      "semantic": "refinement",
+      "search": "invertible",
+      "inverse": null,
+      "label": "imp right"
+    },
+    {
+      "id": "and-left",
+      "lhs": [
+        "seq",
+        "?G",
+        "?C"
+      ],
+      "rhs": [
+        "seq",
+        {
+          "op": "concat",
+          "args": [
+            [
+              "ctx"
+            ],
+            {
+              "op": "unique",
+              "args": [
+                {
+                  "op": "concat",
+                  "args": [
+                    {
+                      "op": "filter",
+                      "args": [
+                        {
+                          "op": "slice",
+                          "args": [
+                            "?G",
+                            1
+                          ]
+                        }
+                      ],
+                      "bind": "?f",
+                      "body": {
+                        "op": "ne",
+                        "args": [
+                          "?f",
+                          "?H"
+                        ]
+                      }
+                    },
+                    [
+                      {
+                        "op": "get",
+                        "args": [
+                          "?H",
+                          1
+                        ]
+                      },
+                      {
+                        "op": "get",
+                        "args": [
+                          "?H",
+                          2
+                        ]
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "?C"
+      ],
+      "handle": [
+        1,
+        {
+          "op": "indexOf",
+          "args": [
+            "?G",
+            "?H"
+          ]
+        }
+      ],
+      "guards": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "tag",
+              "args": [
+                "?H"
+              ]
+            },
+            "and"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?H",
+          "values": {
+            "op": "slice",
+            "args": [
+              "?G",
+              1
+            ]
+          }
+        }
+      ],
+      "semantic": "refinement",
+      "search": "invertible",
+      "inverse": null,
+      "label": "and left"
+    },
+    {
+      "id": "or-left",
+      "lhs": [
+        "seq",
+        "?G",
+        "?C"
+      ],
+      "rhs": [
+        "all",
+        [
+          "seq",
+          {
+            "op": "concat",
+            "args": [
+              [
+                "ctx"
+              ],
+              {
+                "op": "unique",
+                "args": [
+                  {
+                    "op": "concat",
+                    "args": [
+                      {
+                        "op": "filter",
+                        "args": [
+                          {
+                            "op": "slice",
+                            "args": [
+                              "?G",
+                              1
+                            ]
+                          }
+                        ],
+                        "bind": "?f",
+                        "body": {
+                          "op": "ne",
+                          "args": [
+                            "?f",
+                            "?H"
+                          ]
+                        }
+                      },
+                      [
+                        {
+                          "op": "get",
+                          "args": [
+                            "?H",
+                            1
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "?C"
+        ],
+        [
+          "seq",
+          {
+            "op": "concat",
+            "args": [
+              [
+                "ctx"
+              ],
+              {
+                "op": "unique",
+                "args": [
+                  {
+                    "op": "concat",
+                    "args": [
+                      {
+                        "op": "filter",
+                        "args": [
+                          {
+                            "op": "slice",
+                            "args": [
+                              "?G",
+                              1
+                            ]
+                          }
+                        ],
+                        "bind": "?f",
+                        "body": {
+                          "op": "ne",
+                          "args": [
+                            "?f",
+                            "?H"
+                          ]
+                        }
+                      },
+                      [
+                        {
+                          "op": "get",
+                          "args": [
+                            "?H",
+                            2
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "?C"
+        ]
+      ],
+      "handle": [
+        1,
+        {
+          "op": "indexOf",
+          "args": [
+            "?G",
+            "?H"
+          ]
+        }
+      ],
+      "guards": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "tag",
+              "args": [
+                "?H"
+              ]
+            },
+            "or"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?H",
+          "values": {
+            "op": "slice",
+            "args": [
+              "?G",
+              1
+            ]
+          }
+        }
+      ],
+      "semantic": "refinement",
+      "search": "invertible",
+      "inverse": null,
+      "label": "or left"
+    },
+    {
+      "id": "imp-left",
+      "lhs": [
+        "seq",
+        "?G",
+        "?C"
+      ],
+      "rhs": [
+        "all",
+        [
+          "seq",
+          "?G",
+          {
+            "op": "get",
+            "args": [
+              "?H",
+              1
+            ]
+          }
+        ],
+        [
+          "seq",
+          {
+            "op": "concat",
+            "args": [
+              [
+                "ctx"
+              ],
+              {
+                "op": "unique",
+                "args": [
+                  {
+                    "op": "concat",
+                    "args": [
+                      {
+                        "op": "filter",
+                        "args": [
+                          {
+                            "op": "slice",
+                            "args": [
+                              "?G",
+                              1
+                            ]
+                          }
+                        ],
+                        "bind": "?f",
+                        "body": {
+                          "op": "ne",
+                          "args": [
+                            "?f",
+                            "?H"
+                          ]
+                        }
+                      },
+                      [
+                        {
+                          "op": "get",
+                          "args": [
+                            "?H",
+                            2
+                          ]
+                        }
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "?C"
+        ]
+      ],
+      "handle": [
+        1,
+        {
+          "op": "indexOf",
+          "args": [
+            "?G",
+            "?H"
+          ]
+        }
+      ],
+      "guards": [
+        {
+          "op": "eq",
+          "args": [
+            {
+              "op": "tag",
+              "args": [
+                "?H"
+              ]
+            },
+            "imp"
+          ]
+        }
+      ],
+      "params": [
+        {
+          "name": "?H",
+          "values": {
+            "op": "slice",
+            "args": [
+              "?G",
+              1
+            ]
+          }
+        }
+      ],
+      "semantic": "refinement",
+      "search": "choice",
+      "inverse": null,
+      "label": "imp left"
+    },
+    {
+      "id": "weaken-backward",
+      "lhs": [
+        "seq",
+        "?G",
+        "?C"
+      ],
+      "rhs": [
+        "seq",
+        {
+          "op": "concat",
+          "args": [
+            [
+              "ctx"
+            ],
+            {
+              "op": "unique",
+              "args": [
+                {
+                  "op": "concat",
+                  "args": [
+                    {
+                      "op": "filter",
+                      "args": [
+                        {
+                          "op": "slice",
+                          "args": [
+                            "?G",
+                            1
+                          ]
+                        }
+                      ],
+                      "bind": "?f",
+                      "body": {
+                        "op": "ne",
+                        "args": [
+                          "?f",
+                          "?H"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "?C"
+      ],
+      "handle": [
+        1,
+        {
+          "op": "indexOf",
+          "args": [
+            "?G",
+            "?H"
+          ]
+        }
+      ],
+      "guards": [],
+      "params": [
+        {
+          "name": "?H",
+          "values": {
+            "op": "slice",
+            "args": [
+              "?G",
+              1
+            ]
+          }
+        }
+      ],
+      "semantic": "refinement",
+      "search": "choice",
+      "inverse": null,
+      "label": "weaken backward"
+    },
+    {
+      "id": "close-pair",
+      "lhs": [
+        "all",
+        [
+          "done"
+        ],
+        [
+          "done"
+        ]
+      ],
+      "rhs": [
+        "done"
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "refinement",
+      "search": "invertible",
+      "inverse": null,
+      "label": "close pair"
+    },
+    {
+      "id": "swap-goals",
+      "lhs": [
+        "all",
+        "?A",
+        "?B"
+      ],
+      "rhs": [
+        "all",
+        "?B",
+        "?A"
+      ],
+      "handle": [],
+      "guards": [],
+      "params": [],
+      "semantic": "equivalence",
+      "search": "invertible",
+      "inverse": "swap-goals",
+      "label": "swap goals"
+    }
+  ],
+  "problems": [
+    {
+      "id": "modus-ponens",
+      "name": "Combine a hypothesis with an implication",
+      "initial": [
+        "seq",
+        [
+          "ctx",
+          [
+            "atom",
+            "p"
+          ],
+          [
+            "imp",
+            [
+              "atom",
+              "p"
+            ],
+            [
+              "atom",
+              "q"
+            ]
+          ]
+        ],
+        [
+          "atom",
+          "q"
+        ]
+      ],
+      "goal": [
+        "done"
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "imp-left"
+        },
+        {
+          "rule": "identity",
+          "path": [
+            1
+          ]
+        },
+        {
+          "rule": "identity",
+          "path": [
+            2
+          ]
+        },
+        {
+          "rule": "close-pair"
+        }
+      ]
+    },
+    {
+      "id": "implication-introduction",
+      "name": "Discharge a hypothesis: p -> (q -> p)",
+      "initial": [
+        "seq",
+        [
+          "ctx"
+        ],
+        [
+          "imp",
+          [
+            "atom",
+            "p"
+          ],
+          [
+            "imp",
+            [
+              "atom",
+              "q"
+            ],
+            [
+              "atom",
+              "p"
+            ]
+          ]
+        ]
+      ],
+      "goal": [
+        "done"
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "imp-right"
+        },
+        {
+          "rule": "imp-right"
+        },
+        {
+          "rule": "identity"
+        }
+      ]
+    },
+    {
+      "id": "conjunction-symmetry",
+      "name": "Prove (p & q) -> (q & p)",
+      "initial": [
+        "seq",
+        [
+          "ctx"
+        ],
+        [
+          "imp",
+          [
+            "and",
+            [
+              "atom",
+              "p"
+            ],
+            [
+              "atom",
+              "q"
+            ]
+          ],
+          [
+            "and",
+            [
+              "atom",
+              "q"
+            ],
+            [
+              "atom",
+              "p"
+            ]
+          ]
+        ]
+      ],
+      "goal": [
+        "done"
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "imp-right"
+        },
+        {
+          "rule": "and-left"
+        },
+        {
+          "rule": "and-right"
+        },
+        {
+          "rule": "identity",
+          "path": [
+            1
+          ]
+        },
+        {
+          "rule": "identity",
+          "path": [
+            2
+          ]
+        },
+        {
+          "rule": "close-pair"
+        }
+      ]
+    },
+    {
+      "id": "choose-disjunct",
+      "name": "A valid choice and a dead alternative",
+      "initial": [
+        "seq",
+        [
+          "ctx",
+          [
+            "atom",
+            "p"
+          ]
+        ],
+        [
+          "or",
+          [
+            "atom",
+            "p"
+          ],
+          [
+            "atom",
+            "q"
+          ]
+        ]
+      ],
+      "goal": [
+        "done"
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "or-right-left"
+        },
+        {
+          "rule": "identity"
+        }
+      ]
+    },
+    {
+      "id": "distinct-proofs",
+      "name": "Distinct injections prove the same goal",
+      "initial": [
+        "seq",
+        [
+          "ctx"
+        ],
+        [
+          "imp",
+          [
+            "atom",
+            "p"
+          ],
+          [
+            "or",
+            [
+              "atom",
+              "p"
+            ],
+            [
+              "atom",
+              "p"
+            ]
+          ]
+        ]
+      ],
+      "goal": [
+        "done"
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "imp-right"
+        },
+        {
+          "rule": "or-right-left"
+        },
+        {
+          "rule": "identity"
+        }
+      ]
+    },
+    {
+      "id": "order-transitivity",
+      "name": "Implication composition",
+      "initial": [
+        "seq",
+        [
+          "ctx",
+          [
+            "imp",
+            [
+              "atom",
+              "p"
+            ],
+            [
+              "atom",
+              "q"
+            ]
+          ],
+          [
+            "imp",
+            [
+              "atom",
+              "q"
+            ],
+            [
+              "atom",
+              "r"
+            ]
+          ]
+        ],
+        [
+          "imp",
+          [
+            "atom",
+            "p"
+          ],
+          [
+            "atom",
+            "r"
+          ]
+        ]
+      ],
+      "goal": [
+        "done"
+      ],
+      "facts": [],
+      "palette": [],
+      "config": [],
+      "replay": [
+        {
+          "rule": "imp-right"
+        },
+        {
+          "rule": "imp-left",
+          "params": {
+            "?H": [
+              "imp",
+              [
+                "atom",
+                "q"
+              ],
+              [
+                "atom",
+                "r"
+              ]
+            ]
+          }
+        },
+        {
+          "rule": "imp-left",
+          "path": [
+            1
+          ],
+          "params": {
+            "?H": [
+              "imp",
+              [
+                "atom",
+                "p"
+              ],
+              [
+                "atom",
+                "q"
+              ]
+            ]
+          }
+        },
+        {
+          "rule": "identity",
+          "path": [
+            1,
+            1
+          ]
+        },
+        {
+          "rule": "identity",
+          "path": [
+            1,
+            2
+          ]
+        },
+        {
+          "rule": "close-pair",
+          "path": [
+            1
+          ]
+        },
+        {
+          "rule": "identity",
+          "path": [
+            2
+          ]
+        },
+        {
+          "rule": "close-pair"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "kind": "tree",
+    "labels": {
+      "atom": {
+        "op": "get",
+        "args": [
+          "?term",
+          1
+        ]
+      },
+      "and": "∧",
+      "or": "∨",
+      "imp": "→",
+      "ctx": "hypotheses",
+      "seq": "⊢",
+      "all": "all goals",
+      "done": "✓"
+    }
+  },
+  "analysis": {
+    "mode": "obligations",
+    "atom_tag": "seq",
+    "and_tag": "all",
+    "closed": [
+      "done"
+    ]
+  },
+  "notes": "Backward proof search. A refinement is justified when its successor obligations imply its source obligation. Invertibility, reverse drags and Undo are distinct. Propositional formulas have no variable binders."
+}

@@ -1,0 +1,876 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "affine_normalize",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "64"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "projective",
+      "kind": "projective",
+      "matrix": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "64",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "horizon",
+      "kind": "projective",
+      "matrix": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "-1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    3,
+    8,
+    32,
+    128,
+    1024,
+    4096
+  ],
+  "id": "desargues_64",
+  "lines": [
+    {
+      "abc": [
+        "0",
+        "1/12",
+        "-7/11520"
+      ],
+      "id": "L0"
+    },
+    {
+      "abc": [
+        "-1/960",
+        "0",
+        "1/1440"
+      ],
+      "id": "L1"
+    },
+    {
+      "abc": [
+        "-1/480",
+        "1/12",
+        "1/1280"
+      ],
+      "id": "L2"
+    },
+    {
+      "abc": [
+        "-1/960",
+        "-1/12",
+        "1/720"
+      ],
+      "id": "L3"
+    },
+    {
+      "abc": [
+        "-1/320",
+        "-1/6",
+        "11/2880"
+      ],
+      "id": "L4"
+    },
+    {
+      "abc": [
+        "-1/960",
+        "1/12",
+        "0"
+      ],
+      "id": "L5"
+    },
+    {
+      "abc": [
+        "-1/192",
+        "1/3",
+        "0"
+      ],
+      "id": "L6"
+    },
+    {
+      "abc": [
+        "-1/480",
+        "0",
+        "1/640"
+      ],
+      "id": "L7"
+    },
+    {
+      "abc": [
+        "-1/120",
+        "1/6",
+        "11/1920"
+      ],
+      "id": "L8"
+    },
+    {
+      "abc": [
+        "1/240",
+        "-1",
+        "0"
+      ],
+      "id": "L9"
+    }
+  ],
+  "notes": "Every point-line pair is classified by exact substitution. The n_3 incidence equations are structural. The reported nonincidence radius lets each point move with the supporting lines fixed; arbitrary independent noise on true incidences has radius zero.",
+  "points": [
+    {
+      "id": "O",
+      "xy": [
+        "2/3",
+        "7/960"
+      ]
+    },
+    {
+      "id": "A",
+      "xy": [
+        "3/4",
+        "7/960"
+      ]
+    },
+    {
+      "id": "B",
+      "xy": [
+        "2/3",
+        "1/120"
+      ]
+    },
+    {
+      "id": "C",
+      "xy": [
+        "3/4",
+        "3/320"
+      ]
+    },
+    {
+      "id": "a",
+      "xy": [
+        "5/6",
+        "7/960"
+      ]
+    },
+    {
+      "id": "b",
+      "xy": [
+        "2/3",
+        "1/96"
+      ]
+    },
+    {
+      "id": "c",
+      "xy": [
+        "1",
+        "1/64"
+      ]
+    },
+    {
+      "id": "X",
+      "xy": [
+        "1",
+        "1/240"
+      ]
+    },
+    {
+      "id": "Y",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "Z",
+      "xy": [
+        "3/4",
+        "1/320"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "O_L3",
+      "kind": "line_side",
+      "line": "L3",
+      "point": "O",
+      "sign": 1
+    },
+    {
+      "id": "O_L4",
+      "kind": "line_side",
+      "line": "L4",
+      "point": "O",
+      "sign": 1
+    },
+    {
+      "id": "O_L5",
+      "kind": "line_side",
+      "line": "L5",
+      "point": "O",
+      "sign": -1
+    },
+    {
+      "id": "O_L6",
+      "kind": "line_side",
+      "line": "L6",
+      "point": "O",
+      "sign": -1
+    },
+    {
+      "id": "O_L7",
+      "kind": "line_side",
+      "line": "L7",
+      "point": "O",
+      "sign": 1
+    },
+    {
+      "id": "O_L8",
+      "kind": "line_side",
+      "line": "L8",
+      "point": "O",
+      "sign": 1
+    },
+    {
+      "id": "O_L9",
+      "kind": "line_side",
+      "line": "L9",
+      "point": "O",
+      "sign": -1
+    },
+    {
+      "id": "A_L1",
+      "kind": "line_side",
+      "line": "L1",
+      "point": "A",
+      "sign": -1
+    },
+    {
+      "id": "A_L2",
+      "kind": "line_side",
+      "line": "L2",
+      "point": "A",
+      "sign": -1
+    },
+    {
+      "id": "A_L4",
+      "kind": "line_side",
+      "line": "L4",
+      "point": "A",
+      "sign": 1
+    },
+    {
+      "id": "A_L5",
+      "kind": "line_side",
+      "line": "L5",
+      "point": "A",
+      "sign": -1
+    },
+    {
+      "id": "A_L6",
+      "kind": "line_side",
+      "line": "L6",
+      "point": "A",
+      "sign": -1
+    },
+    {
+      "id": "A_L8",
+      "kind": "line_side",
+      "line": "L8",
+      "point": "A",
+      "sign": 1
+    },
+    {
+      "id": "A_L9",
+      "kind": "line_side",
+      "line": "L9",
+      "point": "A",
+      "sign": -1
+    },
+    {
+      "id": "B_L0",
+      "kind": "line_side",
+      "line": "L0",
+      "point": "B",
+      "sign": 1
+    },
+    {
+      "id": "B_L2",
+      "kind": "line_side",
+      "line": "L2",
+      "point": "B",
+      "sign": 1
+    },
+    {
+      "id": "B_L4",
+      "kind": "line_side",
+      "line": "L4",
+      "point": "B",
+      "sign": 1
+    },
+    {
+      "id": "B_L6",
+      "kind": "line_side",
+      "line": "L6",
+      "point": "B",
+      "sign": -1
+    },
+    {
+      "id": "B_L7",
+      "kind": "line_side",
+      "line": "L7",
+      "point": "B",
+      "sign": 1
+    },
+    {
+      "id": "B_L8",
+      "kind": "line_side",
+      "line": "L8",
+      "point": "B",
+      "sign": 1
+    },
+    {
+      "id": "B_L9",
+      "kind": "line_side",
+      "line": "L9",
+      "point": "B",
+      "sign": -1
+    },
+    {
+      "id": "C_L0",
+      "kind": "line_side",
+      "line": "L0",
+      "point": "C",
+      "sign": 1
+    },
+    {
+      "id": "C_L1",
+      "kind": "line_side",
+      "line": "L1",
+      "point": "C",
+      "sign": -1
+    },
+    {
+      "id": "C_L3",
+      "kind": "line_side",
+      "line": "L3",
+      "point": "C",
+      "sign": -1
+    },
+    {
+      "id": "C_L4",
+      "kind": "line_side",
+      "line": "L4",
+      "point": "C",
+      "sign": -1
+    },
+    {
+      "id": "C_L6",
+      "kind": "line_side",
+      "line": "L6",
+      "point": "C",
+      "sign": -1
+    },
+    {
+      "id": "C_L8",
+      "kind": "line_side",
+      "line": "L8",
+      "point": "C",
+      "sign": 1
+    },
+    {
+      "id": "C_L9",
+      "kind": "line_side",
+      "line": "L9",
+      "point": "C",
+      "sign": -1
+    },
+    {
+      "id": "a_L1",
+      "kind": "line_side",
+      "line": "L1",
+      "point": "a",
+      "sign": -1
+    },
+    {
+      "id": "a_L2",
+      "kind": "line_side",
+      "line": "L2",
+      "point": "a",
+      "sign": -1
+    },
+    {
+      "id": "a_L3",
+      "kind": "line_side",
+      "line": "L3",
+      "point": "a",
+      "sign": -1
+    },
+    {
+      "id": "a_L5",
+      "kind": "line_side",
+      "line": "L5",
+      "point": "a",
+      "sign": -1
+    },
+    {
+      "id": "a_L6",
+      "kind": "line_side",
+      "line": "L6",
+      "point": "a",
+      "sign": -1
+    },
+    {
+      "id": "a_L7",
+      "kind": "line_side",
+      "line": "L7",
+      "point": "a",
+      "sign": -1
+    },
+    {
+      "id": "a_L9",
+      "kind": "line_side",
+      "line": "L9",
+      "point": "a",
+      "sign": -1
+    },
+    {
+      "id": "b_L0",
+      "kind": "line_side",
+      "line": "L0",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "id": "b_L2",
+      "kind": "line_side",
+      "line": "L2",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "id": "b_L3",
+      "kind": "line_side",
+      "line": "L3",
+      "point": "b",
+      "sign": -1
+    },
+    {
+      "id": "b_L5",
+      "kind": "line_side",
+      "line": "L5",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "id": "b_L7",
+      "kind": "line_side",
+      "line": "L7",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "id": "b_L8",
+      "kind": "line_side",
+      "line": "L8",
+      "point": "b",
+      "sign": 1
+    },
+    {
+      "id": "b_L9",
+      "kind": "line_side",
+      "line": "L9",
+      "point": "b",
+      "sign": -1
+    },
+    {
+      "id": "c_L0",
+      "kind": "line_side",
+      "line": "L0",
+      "point": "c",
+      "sign": 1
+    },
+    {
+      "id": "c_L1",
+      "kind": "line_side",
+      "line": "L1",
+      "point": "c",
+      "sign": -1
+    },
+    {
+      "id": "c_L3",
+      "kind": "line_side",
+      "line": "L3",
+      "point": "c",
+      "sign": -1
+    },
+    {
+      "id": "c_L4",
+      "kind": "line_side",
+      "line": "L4",
+      "point": "c",
+      "sign": -1
+    },
+    {
+      "id": "c_L5",
+      "kind": "line_side",
+      "line": "L5",
+      "point": "c",
+      "sign": 1
+    },
+    {
+      "id": "c_L7",
+      "kind": "line_side",
+      "line": "L7",
+      "point": "c",
+      "sign": -1
+    },
+    {
+      "id": "c_L9",
+      "kind": "line_side",
+      "line": "L9",
+      "point": "c",
+      "sign": -1
+    },
+    {
+      "id": "X_L0",
+      "kind": "line_side",
+      "line": "L0",
+      "point": "X",
+      "sign": -1
+    },
+    {
+      "id": "X_L1",
+      "kind": "line_side",
+      "line": "L1",
+      "point": "X",
+      "sign": -1
+    },
+    {
+      "id": "X_L2",
+      "kind": "line_side",
+      "line": "L2",
+      "point": "X",
+      "sign": -1
+    },
+    {
+      "id": "X_L5",
+      "kind": "line_side",
+      "line": "L5",
+      "point": "X",
+      "sign": -1
+    },
+    {
+      "id": "X_L6",
+      "kind": "line_side",
+      "line": "L6",
+      "point": "X",
+      "sign": -1
+    },
+    {
+      "id": "X_L7",
+      "kind": "line_side",
+      "line": "L7",
+      "point": "X",
+      "sign": -1
+    },
+    {
+      "id": "X_L8",
+      "kind": "line_side",
+      "line": "L8",
+      "point": "X",
+      "sign": -1
+    },
+    {
+      "id": "Y_L0",
+      "kind": "line_side",
+      "line": "L0",
+      "point": "Y",
+      "sign": -1
+    },
+    {
+      "id": "Y_L1",
+      "kind": "line_side",
+      "line": "L1",
+      "point": "Y",
+      "sign": 1
+    },
+    {
+      "id": "Y_L2",
+      "kind": "line_side",
+      "line": "L2",
+      "point": "Y",
+      "sign": 1
+    },
+    {
+      "id": "Y_L3",
+      "kind": "line_side",
+      "line": "L3",
+      "point": "Y",
+      "sign": 1
+    },
+    {
+      "id": "Y_L4",
+      "kind": "line_side",
+      "line": "L4",
+      "point": "Y",
+      "sign": 1
+    },
+    {
+      "id": "Y_L7",
+      "kind": "line_side",
+      "line": "L7",
+      "point": "Y",
+      "sign": 1
+    },
+    {
+      "id": "Y_L8",
+      "kind": "line_side",
+      "line": "L8",
+      "point": "Y",
+      "sign": 1
+    },
+    {
+      "id": "Z_L0",
+      "kind": "line_side",
+      "line": "L0",
+      "point": "Z",
+      "sign": -1
+    },
+    {
+      "id": "Z_L1",
+      "kind": "line_side",
+      "line": "L1",
+      "point": "Z",
+      "sign": -1
+    },
+    {
+      "id": "Z_L2",
+      "kind": "line_side",
+      "line": "L2",
+      "point": "Z",
+      "sign": -1
+    },
+    {
+      "id": "Z_L3",
+      "kind": "line_side",
+      "line": "L3",
+      "point": "Z",
+      "sign": 1
+    },
+    {
+      "id": "Z_L4",
+      "kind": "line_side",
+      "line": "L4",
+      "point": "Z",
+      "sign": 1
+    },
+    {
+      "id": "Z_L5",
+      "kind": "line_side",
+      "line": "L5",
+      "point": "Z",
+      "sign": -1
+    },
+    {
+      "id": "Z_L6",
+      "kind": "line_side",
+      "line": "L6",
+      "point": "Z",
+      "sign": -1
+    }
+  ],
+  "programs": [],
+  "regions": [],
+  "required_laws": [
+    "incidence",
+    "collinearity"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [
+    {
+      "kind": "incidences",
+      "pairs": [
+        [
+          "O",
+          "L0"
+        ],
+        [
+          "O",
+          "L1"
+        ],
+        [
+          "O",
+          "L2"
+        ],
+        [
+          "A",
+          "L0"
+        ],
+        [
+          "A",
+          "L3"
+        ],
+        [
+          "A",
+          "L7"
+        ],
+        [
+          "B",
+          "L1"
+        ],
+        [
+          "B",
+          "L3"
+        ],
+        [
+          "B",
+          "L5"
+        ],
+        [
+          "C",
+          "L2"
+        ],
+        [
+          "C",
+          "L5"
+        ],
+        [
+          "C",
+          "L7"
+        ],
+        [
+          "a",
+          "L0"
+        ],
+        [
+          "a",
+          "L4"
+        ],
+        [
+          "a",
+          "L8"
+        ],
+        [
+          "b",
+          "L1"
+        ],
+        [
+          "b",
+          "L4"
+        ],
+        [
+          "b",
+          "L6"
+        ],
+        [
+          "c",
+          "L2"
+        ],
+        [
+          "c",
+          "L6"
+        ],
+        [
+          "c",
+          "L8"
+        ],
+        [
+          "X",
+          "L3"
+        ],
+        [
+          "X",
+          "L4"
+        ],
+        [
+          "X",
+          "L9"
+        ],
+        [
+          "Y",
+          "L5"
+        ],
+        [
+          "Y",
+          "L6"
+        ],
+        [
+          "Y",
+          "L9"
+        ],
+        [
+          "Z",
+          "L7"
+        ],
+        [
+          "Z",
+          "L8"
+        ],
+        [
+          "Z",
+          "L9"
+        ]
+      ]
+    }
+  ],
+  "title": "Desargues incidence \u00b7 vertical scale 1/64",
+  "world": "W1"
+}

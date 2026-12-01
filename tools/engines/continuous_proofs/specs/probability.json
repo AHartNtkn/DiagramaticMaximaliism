@@ -1,0 +1,212 @@
+{
+  "schema": "cg/1",
+  "name": "Three binary variables on the probability simplex",
+  "states": [
+    "p000",
+    "p001",
+    "p010",
+    "p011",
+    "p100",
+    "p101",
+    "p110",
+    "p111"
+  ],
+  "parameters": [],
+  "domain": [
+    "p000 >= 0",
+    "p001 >= 0",
+    "p010 >= 0",
+    "p011 >= 0",
+    "p100 >= 0",
+    "p101 >= 0",
+    "p110 >= 0",
+    "p111 >= 0",
+    "p000+p001+p010+p011+p100+p101+p110+p111 == 1"
+  ],
+  "equations": [],
+  "probability": {
+    "axes": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "shape": [
+      2,
+      2,
+      2
+    ],
+    "coordinates": [
+      "p000",
+      "p001",
+      "p010",
+      "p011",
+      "p100",
+      "p101",
+      "p110",
+      "p111"
+    ]
+  },
+  "functionals": {
+    "HX": "H(X)",
+    "HY": "H(Y)",
+    "HZ": "H(Z)",
+    "HXY": "H(X,Y)",
+    "HXZ": "H(X,Z)",
+    "HYZ": "H(Y,Z)",
+    "HXYZ": "H(X,Y,Z)",
+    "mutual": "H(X)+H(Y)-H(X,Y)",
+    "conditional": "H(X,Z)+H(Y,Z)-H(Z)-H(X,Y,Z)",
+    "interaction": "H(X)+H(Y)+H(Z)-H(X,Y)-H(X,Z)-H(Y,Z)+H(X,Y,Z)"
+  },
+  "fields": {},
+  "tasks": [
+    {
+      "kind": "obstruction",
+      "substrate": "nonnegative_union_measure",
+      "axes": [
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    {
+      "kind": "inequality",
+      "lhs": "0",
+      "rhs": "H(X,Z)+H(Y,Z)-H(Z)-H(X,Y,Z)",
+      "relation": "<="
+    },
+    {
+      "kind": "decompose",
+      "functionals": [
+        "interaction"
+      ],
+      "fields": []
+    }
+  ],
+  "points": [
+    {
+      "name": "XOR",
+      "values": {
+        "p000": "1/4",
+        "p001": "0/4",
+        "p010": "0/4",
+        "p011": "1/4",
+        "p100": "0/4",
+        "p101": "1/4",
+        "p110": "1/4",
+        "p111": "0/4"
+      }
+    },
+    {
+      "name": "Copy",
+      "values": {
+        "p000": "2/4",
+        "p001": "0/4",
+        "p010": "0/4",
+        "p011": "0/4",
+        "p100": "0/4",
+        "p101": "0/4",
+        "p110": "0/4",
+        "p111": "2/4"
+      }
+    },
+    {
+      "name": "AND",
+      "values": {
+        "p000": "1/4",
+        "p001": "0/4",
+        "p010": "1/4",
+        "p011": "0/4",
+        "p100": "1/4",
+        "p101": "0/4",
+        "p110": "0/4",
+        "p111": "1/4"
+      }
+    },
+    {
+      "name": "Independent",
+      "values": {
+        "p000": "1/8",
+        "p001": "1/8",
+        "p010": "1/8",
+        "p011": "1/8",
+        "p100": "1/8",
+        "p101": "1/8",
+        "p110": "1/8",
+        "p111": "1/8"
+      }
+    }
+  ],
+  "slices": [
+    {
+      "name": "XOR-Copy edge",
+      "parameters": [
+        "t"
+      ],
+      "vertices": [
+        "XOR",
+        "Copy"
+      ]
+    },
+    {
+      "name": "Independent-XOR edge",
+      "parameters": [
+        "s"
+      ],
+      "vertices": [
+        "Independent",
+        "XOR"
+      ]
+    },
+    {
+      "name": "Independent-Copy edge",
+      "parameters": [
+        "t"
+      ],
+      "vertices": [
+        "Independent",
+        "Copy"
+      ]
+    },
+    {
+      "name": "Independent-AND edge",
+      "parameters": [
+        "u"
+      ],
+      "vertices": [
+        "Independent",
+        "AND"
+      ]
+    },
+    {
+      "name": "Independent-XOR-Copy triangle",
+      "parameters": [
+        "s",
+        "t"
+      ],
+      "vertices": [
+        "Independent",
+        "XOR",
+        "Copy"
+      ]
+    },
+    {
+      "name": "Independent-XOR-AND triangle",
+      "parameters": [
+        "s",
+        "u"
+      ],
+      "vertices": [
+        "Independent",
+        "XOR",
+        "AND"
+      ]
+    }
+  ],
+  "display": {
+    "parameters": {
+      "s": "1/4",
+      "t": "1/4"
+    }
+  }
+}

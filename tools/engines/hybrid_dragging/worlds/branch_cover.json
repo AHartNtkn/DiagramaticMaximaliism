@@ -1,0 +1,623 @@
+{
+  "schema": "q72-1",
+  "id": "branch_cover",
+  "title": "Punctured plane \u00b7 explicit finite-cover monodromy",
+  "variables": [
+    "u",
+    "v"
+  ],
+  "bounds": [
+    [
+      -2,
+      2
+    ],
+    [
+      -2,
+      2
+    ]
+  ],
+  "eta": "1/8",
+  "walls": [
+    {
+      "id": "x_zero",
+      "expr": "u",
+      "scale": 1
+    },
+    {
+      "id": "y_zero",
+      "expr": "v",
+      "scale": 1
+    },
+    {
+      "id": "branch_point",
+      "expr": [
+        "add",
+        [
+          "pow",
+          "u",
+          2
+        ],
+        [
+          "pow",
+          "v",
+          2
+        ]
+      ],
+      "scale": 1
+    }
+  ],
+  "facts": [
+    {
+      "id": "off_branch_point",
+      "guard": {
+        "wall": "branch_point",
+        "in": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "branch_point",
+      "guard": {
+        "wall": "branch_point",
+        "in": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "negative_ray_cut",
+      "guard": {
+        "all": [
+          {
+            "wall": "x_zero",
+            "in": [
+              -1
+            ]
+          },
+          {
+            "wall": "y_zero",
+            "in": [
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "samples": [
+    {
+      "id": "start",
+      "point": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "singular",
+      "point": [
+        0,
+        0
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "one_turn",
+      "vertices": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "avoid_origin",
+          "expr": [
+            "add",
+            [
+              "pow",
+              "u",
+              2
+            ],
+            [
+              "pow",
+              "v",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "two_turns",
+      "vertices": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "avoid_origin",
+          "expr": [
+            "add",
+            [
+              "pow",
+              "u",
+              2
+            ],
+            [
+              "pow",
+              "v",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "reverse_turn",
+      "vertices": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "avoid_origin",
+          "expr": [
+            "add",
+            [
+              "pow",
+              "u",
+              2
+            ],
+            [
+              "pow",
+              "v",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "turn_and_reverse",
+      "vertices": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "avoid_origin",
+          "expr": [
+            "add",
+            [
+              "pow",
+              "u",
+              2
+            ],
+            [
+              "pow",
+              "v",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    },
+    {
+      "id": "constant",
+      "vertices": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "invariants": [
+        {
+          "id": "avoid_origin",
+          "expr": [
+            "add",
+            [
+              "pow",
+              "u",
+              2
+            ],
+            [
+              "pow",
+              "v",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    }
+  ],
+  "homotopies": [
+    {
+      "id": "puncture_avoidance",
+      "candidates": [
+        {
+          "vertices": [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ]
+        },
+        {
+          "vertices": [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ]
+        }
+      ],
+      "invariants": [
+        {
+          "id": "avoid_origin",
+          "expr": [
+            "add",
+            [
+              "pow",
+              "u",
+              2
+            ],
+            [
+              "pow",
+              "v",
+              2
+            ]
+          ],
+          "relation": ">"
+        }
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "one_turn",
+      "points": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "corners": [
+    {
+      "id": "one_turn_two_sheets",
+      "kind": "finite_action",
+      "degree": 2,
+      "generators": {
+        "turn": [
+          1,
+          0
+        ],
+        "inverse_turn": [
+          1,
+          0
+        ]
+      },
+      "inverses": [
+        [
+          "turn",
+          "inverse_turn"
+        ]
+      ],
+      "lhs": [
+        "turn"
+      ],
+      "rhs": [],
+      "expect": "different",
+      "lhs_path": "one_turn",
+      "rhs_path": "constant"
+    },
+    {
+      "id": "two_turns_two_sheets",
+      "kind": "finite_action",
+      "degree": 2,
+      "generators": {
+        "turn": [
+          1,
+          0
+        ],
+        "inverse_turn": [
+          1,
+          0
+        ]
+      },
+      "inverses": [
+        [
+          "turn",
+          "inverse_turn"
+        ]
+      ],
+      "lhs": [
+        "turn",
+        "turn"
+      ],
+      "rhs": [],
+      "expect": "equal",
+      "lhs_path": "two_turns",
+      "rhs_path": "constant"
+    },
+    {
+      "id": "one_turn_three_sheets",
+      "kind": "finite_action",
+      "degree": 3,
+      "generators": {
+        "turn": [
+          1,
+          2,
+          0
+        ],
+        "inverse_turn": [
+          2,
+          0,
+          1
+        ]
+      },
+      "inverses": [
+        [
+          "turn",
+          "inverse_turn"
+        ]
+      ],
+      "lhs": [
+        "turn"
+      ],
+      "rhs": [],
+      "expect": "different",
+      "lhs_path": "one_turn",
+      "rhs_path": "constant"
+    },
+    {
+      "id": "reverse_cancels_three_sheets",
+      "kind": "finite_action",
+      "degree": 3,
+      "generators": {
+        "turn": [
+          1,
+          2,
+          0
+        ],
+        "inverse_turn": [
+          2,
+          0,
+          1
+        ]
+      },
+      "inverses": [
+        [
+          "turn",
+          "inverse_turn"
+        ]
+      ],
+      "lhs": [
+        "turn",
+        "inverse_turn"
+      ],
+      "rhs": [],
+      "expect": "equal",
+      "lhs_path": "turn_and_reverse",
+      "rhs_path": "constant"
+    }
+  ],
+  "scene": {
+    "points": [
+      {
+        "id": "base",
+        "xy": [
+          "u",
+          "v"
+        ],
+        "label": "base z"
+      },
+      {
+        "id": "origin",
+        "xy": [
+          0,
+          0
+        ],
+        "label": "branch point"
+      }
+    ],
+    "segments": [],
+    "polygons": [],
+    "handles": [
+      {
+        "point": "base",
+        "variables": [
+          0,
+          1
+        ]
+      }
+    ],
+    "view": [
+      -4,
+      4,
+      -4,
+      4
+    ]
+  },
+  "notes": [
+    "The cut is a chart boundary, not a singularity of the cover away from zero.",
+    "A closed base loop changes the two-sheet branch bit; a three-sheet cover requires three distinguishable branch states.",
+    "Only the prescribed checked loops have certified path words; endpoint chamber lookup forgets their holonomy."
+  ],
+  "event_rules": [
+    {
+      "wall": "y_zero",
+      "before": {
+        "wall": "y_zero",
+        "in": [
+          1
+        ]
+      },
+      "at": {
+        "wall": "x_zero",
+        "in": [
+          -1
+        ]
+      },
+      "action": "turn"
+    },
+    {
+      "wall": "y_zero",
+      "before": {
+        "wall": "y_zero",
+        "in": [
+          -1
+        ]
+      },
+      "at": {
+        "wall": "x_zero",
+        "in": [
+          -1
+        ]
+      },
+      "action": "inverse_turn"
+    }
+  ]
+}

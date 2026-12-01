@@ -1,0 +1,353 @@
+
+# Binary probability certificates: independently reconstructed from raw p[8].
+from itertools import combinations as _dc_combinations, product as _dc_product
+
+
+def _dc_corners(box):
+    names = sorted(box)
+    endpoints = [tuple(sorted(set(box[name]))) for name in names]
+    return [dict(zip(names, point)) for point in _dc_product(*endpoints)]
+
+
+def _dc_round(pair):
+    lower, upper = pair
+    if lower == upper:
+        return [str(lower), str(upper)]
+    denominator = 1000000000000
+    a = lower * denominator
+    b = upper * denominator
+    floor_value = a.numerator // a.denominator
+    ceiling_value = -((-b.numerator) // b.denominator)
+    return [str(Fraction(floor_value, denominator)), str(Fraction(ceiling_value, denominator))]
+
+
+def check_distribution(spec, w):
+    keys(spec, ['kind', 'symbols', 'p', 'parameter_bounds', 'queries'], ['id', 'title', 'description'])
+    require(spec['kind'] == 'distribution', 'distribution kind mismatch')
+    keys(w, ['rule', 'atom_order', 'atoms', 'parameter_bounds', 'atom_box_ranges', 'marginals',
+             'projection_matrix', 'marginal_kernel', 'fiber', 'markov', 'independent_atoms',
+             'independent_atom_ranges', 'entropy'])
+    require(w['rule'] == 'binary-marginal-fiber-entropy', 'unknown distribution inference rule')
+    table = symbol_table(spec)
+    names = sorted(table)
+    require(1 <= len(names) <= 6, 'unsupported number of continuous distribution parameters')
+    variables = [table[name] for name in names]
+    states = tuple(_dc_product((0, 1), repeat=3))
+    require(w['atom_order'] == [''.join(str(bit) for bit in state) for state in states], 'atom order mismatch')
+    require(isinstance(spec['p'], list) and len(spec['p']) == 8, 'eight atom expressions are required')
+    p = [sp.expand(parse_expr(value, table)) for value in spec['p']]
+
+    def number(value):
+        expression = parse_expr(value, table)
+        require(expression.is_Rational, 'a distribution audit coordinate is not rational')
+        return expression
+
+    def expr_list(actual, expected, label):
+        require(isinstance(actual, list) and len(actual) == len(expected), label + ' has an incorrect length')
+        for supplied, target in zip(actual, expected):
+            equal(parse_expr(supplied, table), target)
+
+    def at(expression, point):
+        return sp.expand(expression.subs({table[name]: value for name, value in point.items()}))
+
+    def ranges(expressions, box):
+        corners = _dc_corners(box)
+        result = []
+        for expression in expressions:
+            values = [at(expression, point) for point in corners]
+            require(all(value.is_Rational for value in values), 'a distribution vertex value is not rational')
+            result.append((min(values), max(values)))
+        return result
+
+    def encoded_ranges(values):
+        return [[str(lower), str(upper)] for lower, upper in values]
+
+    expr_list(w['atoms'], p, 'atom witness')
+    equal(sum(p), sp.Integer(1))
+    keys(spec['parameter_bounds'], names)
+    box = {}
+    for name in names:
+        endpoints = spec['parameter_bounds'][name]
+        require(isinstance(endpoints, list) and len(endpoints) == 2, 'invalid parameter interval')
+        lower, upper = [number(value) for value in endpoints]
+        require(lower < upper, 'main parameter intervals need positive width')
+        box[name] = (lower, upper)
+        attributes = spec['symbols'][name]
+        require(not attributes.get('positive') or lower > 0, 'positive assumption is false on the parameter box')
+        require(not attributes.get('nonnegative') or lower >= 0, 'nonnegative assumption is false on the parameter box')
+        require(not attributes.get('negative') or upper < 0, 'negative assumption is false on the parameter box')
+        require(not attributes.get('nonzero') or not lower <= 0 <= upper, 'nonzero assumption is false on the parameter box')
+        require(not attributes.get('integer'), 'integer assumption is incompatible with a continuous interval')
+        for attribute, all_false in [('positive', upper <= 0), ('nonnegative', upper < 0),
+                                     ('negative', lower >= 0), ('nonzero', lower == upper == 0),
+                                     ('integer', sp.ceiling(lower) > sp.floor(upper))]:
+            require(attributes.get(attribute) is not False or bool(all_false),
+                    'a false-valued parameter assumption contradicts the complete rational box')
+    require(w['parameter_bounds'] == {name: [str(x) for x in box[name]] for name in names}, 'parameter box mismatch')
+    for atom in p:
+        try:
+            polynomial = sp.Poly(atom, *variables, domain=sp.QQ)
+        except (sp.PolynomialError, sp.CoercionFailed) as exc:
+            raise ValueError('the distribution atom is not a rational polynomial') from exc
+        require(all(polynomial.degree(variable) <= 1 for variable in variables), 'separate affinity is not valid')
+    atom_ranges = ranges(p, box)
+    require(w['atom_box_ranges'] == encoded_ranges(atom_ranges), 'incorrect complete atom ranges')
+    require(all(lower >= 0 and upper <= 1 for lower, upper in atom_ranges), 'the box does not lie in the simplex')
+    middle = {name: (box[name][0] + box[name][1]) / 2 for name in names}
+    require(all(at(atom, middle) > 0 for atom in p), 'an atom lacks a positive relative interior')
+
+    marginal_sets = [(axis,) for axis in range(3)] + list(_dc_combinations(range(3), 2))
+    marginals = {}
+    for axes in marginal_sets:
+        values = []
+        for outcome in _dc_product((0, 1), repeat=len(axes)):
+            indices = [index for index, state in enumerate(states)
+                       if all(state[axis] == bit for axis, bit in zip(axes, outcome))]
+            values.append(sp.expand(sum(p[index] for index in indices)))
+        marginals[''.join(str(axis) for axis in axes)] = values
+    keys(w['marginals'], marginals.keys())
+    for name, values in marginals.items():
+        expr_list(w['marginals'][name], values, 'marginal ' + name)
+    projection = [[int(all(state[axis] == bit for axis, bit in zip(axes, outcome))) for state in states]
+                  for axes in _dc_combinations(range(3), 2) for outcome in _dc_product((0, 1), repeat=2)]
+    require(w['projection_matrix'] == projection, 'projection incidence matrix is not derived from the binary states')
+    require(all(type(value) is int for row in w['projection_matrix'] for value in row), 'projection weights must be integers')
+    matrix = sp.Matrix(projection)
+    null_vectors = matrix.nullspace()
+    require(matrix.rank() == 7 and len(null_vectors) == 1, 'pairwise-marginal rank or nullity is incorrect')
+    direction = null_vectors[0] / null_vectors[0][0]
+    require(all(value in (-1, 1) for value in direction), 'unsupported null direction')
+    expr_list(w['marginal_kernel'], list(direction), 'marginal kernel')
+    derivatives = {name: [sp.diff(atom, table[name]) for atom in p] for name in names}
+    for name in names:
+        require(all(clean(sp.diff(first, table[name])) == 0 for first in derivatives[name]),
+                'the atom entropy curvature premise is false')
+    candidates = []
+    for name in names:
+        first = derivatives[name]
+        if any(value != 0 for value in first) and all(value.is_Rational for value in first):
+            if all(clean(sp.diff(value, table[name])) == 0
+                   for axes in ('01', '02', '12') for value in marginals[axes]):
+                candidates.append(name)
+    require(len(candidates) == 1, 'unique invariant fiber coordinate was not established')
+    coordinate = candidates[0]
+    variable = table[coordinate]
+    speed_vector = derivatives[coordinate]
+    scale = speed_vector[0]
+    require(scale != 0, 'the affine fiber has zero speed')
+    for actual, expected in zip(speed_vector, direction):
+        equal(actual, scale * expected)
+    keys(w['fiber'], ['parameter', 'velocity', 'scale', 'feasible_lower', 'feasible_upper', 'independent_value'])
+    require(w['fiber']['parameter'] == coordinate, 'fiber coordinate was not derived from fixed marginals')
+    expr_list(w['fiber']['velocity'], speed_vector, 'fiber velocity')
+    equal(parse_expr(w['fiber']['scale'], table), scale)
+    offsets = [atom.subs(variable, 0) for atom in p]
+    lower_bounds = [-offset / speed for offset, speed in zip(offsets, speed_vector) if speed > 0]
+    upper_bounds = [-offset / speed for offset, speed in zip(offsets, speed_vector) if speed < 0]
+    require(lower_bounds and upper_bounds, 'fiber is not bounded by nonnegativity')
+    equal(parse_expr(w['fiber']['feasible_lower'], table), sp.Max(*lower_bounds))
+    equal(parse_expr(w['fiber']['feasible_upper'], table), sp.Min(*upper_bounds))
+
+    require(isinstance(w['markov'], list) and len(w['markov']) == 3, 'one conditional independence locus per conditioning axis is required')
+    roots = []
+    ideal_variables = [variable] + [other for other in variables if other != variable]
+    for condition, record in enumerate(w['markov']):
+        keys(record, ['conditioning_axis', 'residuals', 'basis', 'root', 'in_parameter_domain'])
+        require(type(record['conditioning_axis']) is int and record['conditioning_axis'] == condition, 'conditioning axis mismatch')
+        free_axes = [axis for axis in range(3) if axis != condition]
+        residuals = []
+        for index, state in enumerate(states):
+            mass = sum(p[j] for j, candidate in enumerate(states) if candidate[condition] == state[condition])
+            first = sum(p[j] for j, candidate in enumerate(states)
+                        if candidate[condition] == state[condition] and candidate[free_axes[0]] == state[free_axes[0]])
+            second = sum(p[j] for j, candidate in enumerate(states)
+                         if candidate[condition] == state[condition] and candidate[free_axes[1]] == state[free_axes[1]])
+            residuals.append(sp.expand(p[index] * mass - first * second))
+        expr_list(record['residuals'], residuals, 'conditional independence residuals')
+        ideal = sp.groebner(residuals, *ideal_variables, order='lex', domain=sp.QQ)
+        basis = [polynomial.as_expr() for polynomial in ideal.polys]
+        expr_list(record['basis'], basis, 'complete conditional independence ideal')
+        require(len(basis) == 1, 'conditional independence ideal is not principal linear')
+        polynomial = sp.Poly(basis[0], variable)
+        require(polynomial.degree() == 1 and all(value.is_Rational for value in polynomial.all_coeffs()),
+                'conditional independence root is not a constant rational')
+        root = -polynomial.nth(0) / polynomial.nth(1)
+        equal(parse_expr(record['root'], table), root)
+        require(type(record['in_parameter_domain']) is bool and record['in_parameter_domain'] ==
+                bool(box[coordinate][0] <= root <= box[coordinate][1]), 'ideal-root feasibility was not checked')
+        roots.append(root)
+    require(len(set(roots)) == 1, 'conditional independence roots disagree')
+    independent_value = roots[0]
+    equal(parse_expr(w['fiber']['independent_value'], table), independent_value)
+    q = [sp.expand(atom.subs(variable, independent_value)) for atom in p]
+    expr_list(w['independent_atoms'], q, 'independent atom formulas')
+    singles = [marginals[str(axis)] for axis in range(3)]
+    for index, state in enumerate(states):
+        equal(q[index], sp.prod(singles[axis][state[axis]] for axis in range(3)))
+    for axes in _dc_combinations(range(3), 2):
+        values = marginals[''.join(str(axis) for axis in axes)]
+        for value, outcome in zip(values, _dc_product((0, 1), repeat=2)):
+            equal(value, sp.prod(singles[axis][bit] for axis, bit in zip(axes, outcome)))
+    q_ranges = ranges(q, box)
+    require(w['independent_atom_ranges'] == encoded_ranges(q_ranges), 'independent atom range mismatch')
+    require(all(lower > 0 for lower, upper in q_ranges), 'reference distribution has a zero atom')
+
+    entropy = w['entropy']
+    keys(entropy, ['zero_convention', 'log_base', 'stationarity_polynomial', 'stationarity_constant',
+                  'stationarity_constant_interval', 'entropy_curvature_squares', 'interaction_curvature_squares',
+                  'global', 'points', 'boxes'])
+    require(entropy['zero_convention'] == '0 log 0 = 0' and entropy['log_base'] == '2', 'entropy convention mismatch')
+    positive_product = sp.prod(atom for atom, speed in zip(p, speed_vector) if speed > 0)
+    negative_product = sp.prod(atom for atom, speed in zip(p, speed_vector) if speed < 0)
+    stationary = positive_product - negative_product
+    equal(parse_expr(entropy['stationarity_polynomial'], table), stationary)
+    constant = sp.prod(value for marginal in singles for value in marginal)
+    equal(parse_expr(entropy['stationarity_constant'], table), constant)
+    factorization = abs(scale) * (variable - independent_value) * (
+        scale**2 * (variable - independent_value)**2 + constant)
+    equal(stationary, factorization)
+    constant_bounds = rational_interval(constant, {name: [str(value) for value in box[name]] for name in names})
+    require(constant_bounds[0] > 0, 'entropy critical factor is not strictly positive')
+    require(entropy['stationarity_constant_interval'] == [str(value) for value in constant_bounds],
+            'entropy critical-factor interval mismatch')
+    keys(entropy['entropy_curvature_squares'], names)
+    keys(entropy['interaction_curvature_squares'], names)
+    for name in names:
+        expr_list(entropy['entropy_curvature_squares'][name], derivatives[name], 'entropy curvature numerators')
+        reference_first = [sp.diff(atom, table[name]) for atom in q]
+        require(all(clean(sp.diff(value, table[name])) == 0 for value in reference_first),
+                'relative entropy reference is not separately affine')
+        differences = [first * base - atom * base_first for first, base, atom, base_first in
+                       zip(derivatives[name], q, p, reference_first)]
+        expr_list(entropy['interaction_curvature_squares'][name], differences, 'interaction curvature numerators')
+    # For each coordinate s, the checked affine premises imply
+    # H_ss = -sum(p_s^2/p)/log(2), and
+    # I_ss = -sum((p_s*q-p*q_s)^2/(p*q^2))/log(2).
+    # Interior p,q positivity establishes the signs. Continuity with 0 log 0=0
+    # extends separate concavity to every closed face of the parameter box.
+    # The checked product q and equal marginals establish I=-D(p||q)/log(2).
+
+    interval_cache = {}
+
+    def enclose(expression):
+        cache_key = sp.sstr(expression)
+        if cache_key not in interval_cache:
+            interval_cache[cache_key] = _dc_round(rational_interval(expression))
+        return interval_cache[cache_key]
+
+    def h(values):
+        return -sum((value * sp.expand_log(sp.log(value)) / sp.log(2)
+                     for value in values if value != 0), sp.Integer(0))
+
+    def i_value(values, reference):
+        return -sum((value * sp.expand_log(sp.log(value / base)) / sp.log(2)
+                     for value, base in zip(values, reference) if value != 0), sp.Integer(0))
+
+    def check_point(record, point):
+        keys(record, ['at', 'probabilities', 'H_expression', 'H_interval', 'I_expression', 'I_interval'])
+        require(record['at'] == {name: str(point[name]) for name in names}, 'audit point mismatch')
+        values = [at(atom, point) for atom in p]
+        reference = [at(atom, point) for atom in q]
+        require(all(value.is_Rational and value >= 0 for value in values), 'entropy point is infeasible')
+        require(all(value > 0 for value in reference), 'entropy reference is not positive')
+        require(record['probabilities'] == [str(value) for value in values], 'audit atom masses mismatch')
+        entropy_value = h(values)
+        interaction_value = i_value(values, reference)
+        equal(parse_expr(record['H_expression'], table), entropy_value)
+        equal(parse_expr(record['I_expression'], table), interaction_value)
+        h_interval = enclose(entropy_value)
+        i_interval = enclose(interaction_value)
+        require(record['H_interval'] == h_interval, 'uncertified entropy point interval')
+        require(record['I_interval'] == i_interval, 'uncertified interaction point interval')
+        return h_interval, i_interval
+
+    def upper_expected(point):
+        values = [at(atom, point) for atom in p]
+        reference = [at(atom, point) for atom in q]
+        actual_point = {name: str(point[name]) for name in names}
+        return (h(values), i_value(values, reference), actual_point)
+
+    def check_upper(record, expression, attainment):
+        keys(record, ['expression', 'interval', 'attainment'])
+        equal(parse_expr(record['expression'], table), expression)
+        require(record['interval'] == enclose(expression), 'incorrect entropy upper interval')
+        require(record['attainment'] == attainment, 'upper bound attainment witness is incorrect')
+
+    def check_box(record, bounds):
+        keys(record, ['box', 'method', 'vertices', 'singleton_ranges', 'singleton_entropy_targets',
+                      'H_min_interval', 'I_min_interval', 'H_upper', 'I_upper', 'H_range', 'I_range'])
+        require(record['box'] == {name: [str(value) for value in bounds[name]] for name in names}, 'entropy subbox mismatch')
+        corners = _dc_corners(bounds)
+        require(isinstance(record['vertices'], list) and len(record['vertices']) == len(corners),
+                'separate concavity requires every box vertex')
+        certified_values = [check_point(item, point) for item, point in zip(record['vertices'], corners)]
+        h_min = [str(min(Fraction(pair[0][end]) for pair in certified_values)) for end in (0, 1)]
+        i_min = [str(min(Fraction(pair[1][end]) for pair in certified_values)) for end in (0, 1)]
+        require(record['H_min_interval'] == h_min, 'entropy minimum does not use all vertices')
+        require(record['I_min_interval'] == i_min, 'interaction minimum does not use all vertices')
+        single_ranges = ranges([singles[axis][1] for axis in range(3)], bounds)
+        require(record['singleton_ranges'] == encoded_ranges(single_ranges), 'singleton range mismatch')
+        targets = [max(lower, min(sp.Rational(1, 2), upper)) for lower, upper in single_ranges]
+        require(record['singleton_entropy_targets'] == [str(value) for value in targets], 'binary-entropy maxima mismatch')
+        changing_biases = [name for name in names if name != coordinate and bounds[name][0] != bounds[name][1]]
+        if not changing_biases:
+            require(record['method'] == 'fiber-monotonicity', 'missing fiber monotonicity argument')
+            point = {name: pair[0] for name, pair in bounds.items()}
+            point[coordinate] = max(bounds[coordinate][0], min(independent_value, bounds[coordinate][1]))
+            h_max, i_max, attainment = upper_expected(point)
+            check_upper(record['H_upper'], h_max, attainment)
+            check_upper(record['I_upper'], i_max, attainment)
+        else:
+            require(record['method'] == 'separate-concavity', 'missing separate concavity argument')
+            h_max = sum((h([value, 1 - value]) for value in targets), sp.Integer(0))
+            h_attainment = None
+            i_attainment = None
+            if bounds[coordinate][0] <= independent_value <= bounds[coordinate][1]:
+                independent_box = dict(bounds)
+                independent_box[coordinate] = (independent_value, independent_value)
+                for point in _dc_corners(independent_box):
+                    if all(at(singles[axis][1], point) == targets[axis] for axis in range(3)):
+                        h_attainment = {name: str(point[name]) for name in names}
+                        break
+                point = {name: (pair[0] + pair[1]) / 2 for name, pair in bounds.items()}
+                point[coordinate] = independent_value
+                i_attainment = {name: str(point[name]) for name in names}
+            check_upper(record['H_upper'], h_max, h_attainment)
+            check_upper(record['I_upper'], sp.Integer(0), i_attainment)
+        require(record['H_range'] == [h_min[0], record['H_upper']['interval'][1]], 'whole-box entropy range mismatch')
+        require(record['I_range'] == [i_min[0], record['I_upper']['interval'][1]], 'whole-box interaction range mismatch')
+
+    queries = spec['queries']
+    keys(queries, ['entropy_points', 'entropy_boxes'])
+    require(isinstance(queries['entropy_points'], list) and isinstance(queries['entropy_boxes'], list), 'entropy queries must be lists')
+    require(len(queries['entropy_points']) <= 128 and len(queries['entropy_boxes']) <= 32, 'entropy query budget exceeded')
+    require(isinstance(entropy['points'], list) and len(entropy['points']) == len(queries['entropy_points']), 'entropy point query was erased')
+    require(isinstance(entropy['boxes'], list) and len(entropy['boxes']) == len(queries['entropy_boxes']), 'entropy subbox query was erased')
+    for record, query in zip(entropy['points'], queries['entropy_points']):
+        keys(query, names)
+        point = {name: number(query[name]) for name in names}
+        require(all(box[name][0] <= point[name] <= box[name][1] for name in names), 'entropy audit point leaves domain')
+        check_point(record, point)
+    for record, query in zip(entropy['boxes'], queries['entropy_boxes']):
+        keys(query, names)
+        bounds = {}
+        for name in names:
+            endpoints = query[name]
+            require(isinstance(endpoints, list) and len(endpoints) == 2, 'invalid entropy subinterval')
+            lower, upper = [number(value) for value in endpoints]
+            require(box[name][0] <= lower <= upper <= box[name][1], 'entropy subbox leaves domain')
+            bounds[name] = (lower, upper)
+        check_box(record, bounds)
+    check_box(entropy['global'], box)
+    return {'claims': ['complete nonnegative pairwise-marginal fiber',
+                       'all conditional-independence intersections with exact domain feasibility',
+                       'entropy and interaction-information bounds on the entire parameter box',
+                       'strict fiber entropy maximum at the independent reference',
+                       'nonnegative linked marginal projections'],
+            'data': {'fiber': w['fiber'],
+                     'pairwise_marginals': {name: w['marginals'][name] for name in ('01', '02', '12')},
+                     'entropy_bits': entropy['global']['H_range'],
+                     'interaction_information_bits': entropy['global']['I_range'],
+                     'zero_convention': entropy['zero_convention'],
+                     'point_audits': len(entropy['points']), 'box_audits': len(entropy['boxes']),
+                     'scope': 'every point in the declared rational parameter box'}}

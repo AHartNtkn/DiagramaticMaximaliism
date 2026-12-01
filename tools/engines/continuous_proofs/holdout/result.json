@@ -1,0 +1,56 @@
+{
+  "command": [
+    "python",
+    "synthesize.py",
+    "holdout/spec.json",
+    "--out",
+    "results/holdout"
+  ],
+  "diagnostic_views": {
+    "annotated": "results/holdout/diagnostic-views/index.html",
+    "frozen_render_mapping_changed": false,
+    "notes": "holdout/VIEW-NOTES.md",
+    "raw": "results/holdout/raw-render/index.html",
+    "status": "uncertified; full certificate rejected"
+  },
+  "freeze_created_utc": "2026-11-30T21:24:12.056140+00:00",
+  "freeze_sha256": "847034715a9c71829013e6e11f9778763f3d216a61c34bfb9de2a18647a09ef4",
+  "freeze_verification": {
+    "file_count": 27,
+    "sha256": "847034715a9c71829013e6e11f9778763f3d216a61c34bfb9de2a18647a09ef4",
+    "verified": true
+  },
+  "implementation_changes_after_selection": 0,
+  "independent_postfreeze_audit": {
+    "candidate_algebra_verified": true,
+    "exact_identity_checks": 45,
+    "file": "holdout/AUDIT.md",
+    "frozen_checker_acceptance": false
+  },
+  "interpretation": "Full frozen certificate rejected for unsupported parametric equilibrium completeness. Candidate algebra and diagnostic views do not constitute accepted proof. No alternate input was selected.",
+  "isolated_check": {
+    "files_present": [
+      "certificate.json",
+      "checker.py",
+      "spec.json"
+    ],
+    "output": {
+      "accepted": false,
+      "error": "parametric equilibrium completeness needs a globally nondegenerate linear elimination equation"
+    },
+    "returncode": 1,
+    "stderr": ""
+  },
+  "raw_spec_file_sha256": "7d7d777e2c15d13baccd9874b3bf33bf8a9ea8316eb057ec881f49a5a86dd6a8",
+  "run_recorded_utc": "2026-11-30T21:29:44.230780+00:00",
+  "schema": "cg-holdout-result/1",
+  "selection_agent": "/root/independent_fourth_selector",
+  "selection_context": "fresh context; only SCHEMA.md and VOCABULARY.md permitted",
+  "synthesis_exit_code": 1,
+  "system": "supercritical Hopf normal form",
+  "verification": {
+    "accepted": false,
+    "disabled": [],
+    "error": "parametric equilibrium completeness needs a globally nondegenerate linear elimination equation"
+  }
+}

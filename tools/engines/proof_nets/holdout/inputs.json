@@ -1,0 +1,581 @@
+{
+  "schema": "q65-input-v1",
+  "inputs": [
+    {
+      "kind": "mll",
+      "name": "holdout-mineral-identity-composition",
+      "input": {
+        "nodes": {
+          "LpA": {
+            "op": "atom",
+            "name": "Quartz",
+            "pol": "+"
+          },
+          "LmA": {
+            "op": "atom",
+            "name": "Quartz",
+            "pol": "-"
+          },
+          "LpB": {
+            "op": "atom",
+            "name": "Rutile",
+            "pol": "+"
+          },
+          "LmB": {
+            "op": "atom",
+            "name": "Rutile",
+            "pol": "-"
+          },
+          "LpC": {
+            "op": "atom",
+            "name": "Spinel",
+            "pol": "+"
+          },
+          "LmC": {
+            "op": "atom",
+            "name": "Spinel",
+            "pol": "-"
+          },
+          "LinnerPlus": {
+            "op": "par",
+            "left": "LpB",
+            "right": "LpC"
+          },
+          "Lplus": {
+            "op": "tensor",
+            "left": "LpA",
+            "right": "LinnerPlus"
+          },
+          "LinnerMinus": {
+            "op": "tensor",
+            "left": "LmB",
+            "right": "LmC"
+          },
+          "Lminus": {
+            "op": "par",
+            "left": "LmA",
+            "right": "LinnerMinus"
+          },
+          "RpA": {
+            "op": "atom",
+            "name": "Quartz",
+            "pol": "+"
+          },
+          "RmA": {
+            "op": "atom",
+            "name": "Quartz",
+            "pol": "-"
+          },
+          "RpB": {
+            "op": "atom",
+            "name": "Rutile",
+            "pol": "+"
+          },
+          "RmB": {
+            "op": "atom",
+            "name": "Rutile",
+            "pol": "-"
+          },
+          "RpC": {
+            "op": "atom",
+            "name": "Spinel",
+            "pol": "+"
+          },
+          "RmC": {
+            "op": "atom",
+            "name": "Spinel",
+            "pol": "-"
+          },
+          "RinnerPlus": {
+            "op": "par",
+            "left": "RpB",
+            "right": "RpC"
+          },
+          "Rplus": {
+            "op": "tensor",
+            "left": "RpA",
+            "right": "RinnerPlus"
+          },
+          "RinnerMinus": {
+            "op": "tensor",
+            "left": "RmB",
+            "right": "RmC"
+          },
+          "Rminus": {
+            "op": "par",
+            "left": "RmA",
+            "right": "RinnerMinus"
+          }
+        },
+        "axioms": {
+          "LA": [
+            "LpA",
+            "LmA"
+          ],
+          "LB": [
+            "LpB",
+            "LmB"
+          ],
+          "LC": [
+            "LpC",
+            "LmC"
+          ],
+          "RA": [
+            "RpA",
+            "RmA"
+          ],
+          "RB": [
+            "RpB",
+            "RmB"
+          ],
+          "RC": [
+            "RpC",
+            "RmC"
+          ]
+        },
+        "cuts": {
+          "Main": [
+            "Lplus",
+            "Rminus"
+          ]
+        },
+        "conclusions": [
+          "Lminus",
+          "Rplus"
+        ]
+      }
+    },
+    {
+      "kind": "mll",
+      "name": "holdout-jade-permuted-linking",
+      "input": {
+        "nodes": {
+          "p0": {
+            "op": "atom",
+            "name": "Jade",
+            "pol": "+"
+          },
+          "p1": {
+            "op": "atom",
+            "name": "Jade",
+            "pol": "+"
+          },
+          "p2": {
+            "op": "atom",
+            "name": "Jade",
+            "pol": "+"
+          },
+          "n0": {
+            "op": "atom",
+            "name": "Jade",
+            "pol": "-"
+          },
+          "n1": {
+            "op": "atom",
+            "name": "Jade",
+            "pol": "-"
+          },
+          "n2": {
+            "op": "atom",
+            "name": "Jade",
+            "pol": "-"
+          },
+          "Fork": {
+            "op": "tensor",
+            "left": "p0",
+            "right": "Choice"
+          },
+          "Choice": {
+            "op": "par",
+            "left": "p1",
+            "right": "p2"
+          },
+          "Cochoice": {
+            "op": "par",
+            "left": "n0",
+            "right": "Gather"
+          },
+          "Gather": {
+            "op": "tensor",
+            "left": "n1",
+            "right": "n2"
+          }
+        },
+        "axioms": {
+          "C0": [
+            "p0",
+            "n1"
+          ],
+          "C1": [
+            "p1",
+            "n0"
+          ],
+          "C2": [
+            "p2",
+            "n2"
+          ]
+        },
+        "cuts": {},
+        "conclusions": [
+          "Fork",
+          "Cochoice"
+        ]
+      }
+    },
+    {
+      "kind": "sharing",
+      "name": "holdout-ambient-shared-beta-then-copy",
+      "input": {
+        "signature": {
+          "Frame": {
+            "args": [
+              [
+                "o",
+                "o"
+              ],
+              [
+                "o",
+                "o"
+              ]
+            ],
+            "result": "o"
+          },
+          "Lift": {
+            "args": [
+              "o"
+            ],
+            "result": "o"
+          },
+          "Tri": {
+            "args": [
+              "o",
+              "o",
+              "o"
+            ],
+            "result": "o"
+          }
+        },
+        "graph": {
+          "root": "Outer",
+          "nodes": {
+            "Outer": {
+              "op": "lam",
+              "param": "o",
+              "ports": [
+                "Frame"
+              ]
+            },
+            "Frame": {
+              "op": "ctor",
+              "name": "Frame",
+              "ports": [
+                "Apply",
+                "Apply"
+              ]
+            },
+            "Apply": {
+              "op": "app",
+              "ports": [
+                "BindY",
+                "Arg"
+              ]
+            },
+            "BindY": {
+              "op": "lam",
+              "param": "o",
+              "ports": [
+                "BindZ"
+              ]
+            },
+            "BindZ": {
+              "op": "lam",
+              "param": "o",
+              "ports": [
+                "Triple"
+              ]
+            },
+            "Triple": {
+              "op": "ctor",
+              "name": "Tri",
+              "ports": [
+                "X",
+                "Y",
+                "Z"
+              ]
+            },
+            "X": {
+              "op": "var",
+              "binder": "Outer",
+              "ports": []
+            },
+            "Y": {
+              "op": "var",
+              "binder": "BindY",
+              "ports": []
+            },
+            "Z": {
+              "op": "var",
+              "binder": "BindZ",
+              "ports": []
+            },
+            "Arg": {
+              "op": "ctor",
+              "name": "Lift",
+              "ports": [
+                "X"
+              ]
+            }
+          }
+        },
+        "actions": [
+          {
+            "op": "beta",
+            "at": "Apply"
+          },
+          {
+            "op": "copy",
+            "at": "Frame",
+            "port": 0
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sharing",
+      "name": "holdout-ambient-distinct-beta-pair",
+      "input": {
+        "signature": {
+          "Frame": {
+            "args": [
+              [
+                "o",
+                "o"
+              ],
+              [
+                "o",
+                "o"
+              ]
+            ],
+            "result": "o"
+          },
+          "Lift": {
+            "args": [
+              "o"
+            ],
+            "result": "o"
+          },
+          "Tri": {
+            "args": [
+              "o",
+              "o",
+              "o"
+            ],
+            "result": "o"
+          }
+        },
+        "graph": {
+          "root": "Outer",
+          "nodes": {
+            "Outer": {
+              "op": "lam",
+              "param": "o",
+              "ports": [
+                "Frame"
+              ]
+            },
+            "Frame": {
+              "op": "ctor",
+              "name": "Frame",
+              "ports": [
+                "ApplyLeft",
+                "ApplyRight"
+              ]
+            },
+            "BindY": {
+              "op": "lam",
+              "param": "o",
+              "ports": [
+                "BindZ"
+              ]
+            },
+            "BindZ": {
+              "op": "lam",
+              "param": "o",
+              "ports": [
+                "Triple"
+              ]
+            },
+            "Triple": {
+              "op": "ctor",
+              "name": "Tri",
+              "ports": [
+                "X",
+                "Y",
+                "Z"
+              ]
+            },
+            "X": {
+              "op": "var",
+              "binder": "Outer",
+              "ports": []
+            },
+            "Y": {
+              "op": "var",
+              "binder": "BindY",
+              "ports": []
+            },
+            "Z": {
+              "op": "var",
+              "binder": "BindZ",
+              "ports": []
+            },
+            "Arg": {
+              "op": "ctor",
+              "name": "Lift",
+              "ports": [
+                "X"
+              ]
+            },
+            "ApplyLeft": {
+              "op": "app",
+              "ports": [
+                "BindY",
+                "Arg"
+              ]
+            },
+            "ApplyRight": {
+              "op": "app",
+              "ports": [
+                "BindY",
+                "Arg"
+              ]
+            }
+          }
+        },
+        "actions": [
+          {
+            "op": "beta",
+            "at": "ApplyLeft"
+          },
+          {
+            "op": "beta",
+            "at": "ApplyRight"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "rewrite",
+      "name": "holdout-unicode-path-absorbing-product",
+      "input": {
+        "domain": "path",
+        "rules": [
+          {
+            "id": "fire-idempotent",
+            "lhs": "🜂🜂",
+            "rhs": "🜂"
+          },
+          {
+            "id": "fire-left-absorbs",
+            "lhs": "🜂◇",
+            "rhs": "🜂"
+          },
+          {
+            "id": "fire-right-absorbs",
+            "lhs": "◇🜂",
+            "rhs": "🜂"
+          },
+          {
+            "id": "diamond-idempotent",
+            "lhs": "◇◇",
+            "rhs": "◇"
+          }
+        ],
+        "termination": {
+          "type": "positive_weights",
+          "weights": {
+            "🜂": 1,
+            "◇": 1
+          }
+        }
+      }
+    },
+    {
+      "kind": "rewrite",
+      "name": "holdout-term-idempotence-disagreement",
+      "input": {
+        "domain": "term",
+        "rules": [
+          {
+            "id": "coalesce",
+            "lhs": {
+              "fun": "Fuse",
+              "args": [
+                {
+                  "fun": "Fold",
+                  "args": [
+                    {
+                      "var": "seed"
+                    }
+                  ]
+                },
+                {
+                  "var": "seed"
+                }
+              ]
+            },
+            "rhs": {
+              "fun": "Stamp",
+              "args": [
+                {
+                  "var": "seed"
+                }
+              ]
+            }
+          },
+          {
+            "id": "collapse-double",
+            "lhs": {
+              "fun": "Fold",
+              "args": [
+                {
+                  "fun": "Fold",
+                  "args": [
+                    {
+                      "var": "seed"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rhs": {
+              "fun": "Fold",
+              "args": [
+                {
+                  "var": "seed"
+                }
+              ]
+            }
+          }
+        ],
+        "termination": {
+          "type": "positive_weights",
+          "weights": {
+            "Fuse": 2,
+            "Fold": 1,
+            "Stamp": 1
+          }
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "left": "holdout-ambient-shared-beta-then-copy",
+      "right": "holdout-ambient-distinct-beta-pair",
+      "same_unfolding": true,
+      "same_normal_form": true,
+      "isomorphic": false
+    }
+  ]
+}

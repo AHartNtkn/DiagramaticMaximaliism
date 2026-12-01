@@ -1,0 +1,709 @@
+{
+  "operations": [
+    {
+      "id": "r2",
+      "inputs": [
+        "k8",
+        "k8"
+      ],
+      "output": "k8",
+      "table": [
+        {
+          "args": [
+            "x0",
+            "x0"
+          ],
+          "value": "x0"
+        },
+        {
+          "args": [
+            "x0",
+            "x1"
+          ],
+          "value": "x2"
+        },
+        {
+          "args": [
+            "x0",
+            "x2"
+          ],
+          "value": "x1"
+        },
+        {
+          "args": [
+            "x0",
+            "x3"
+          ],
+          "value": "x4"
+        },
+        {
+          "args": [
+            "x0",
+            "x4"
+          ],
+          "value": "x3"
+        },
+        {
+          "args": [
+            "x1",
+            "x0"
+          ],
+          "value": "x3"
+        },
+        {
+          "args": [
+            "x1",
+            "x1"
+          ],
+          "value": "x1"
+        },
+        {
+          "args": [
+            "x1",
+            "x2"
+          ],
+          "value": "x4"
+        },
+        {
+          "args": [
+            "x1",
+            "x3"
+          ],
+          "value": "x2"
+        },
+        {
+          "args": [
+            "x1",
+            "x4"
+          ],
+          "value": "x0"
+        },
+        {
+          "args": [
+            "x2",
+            "x0"
+          ],
+          "value": "x4"
+        },
+        {
+          "args": [
+            "x2",
+            "x1"
+          ],
+          "value": "x3"
+        },
+        {
+          "args": [
+            "x2",
+            "x2"
+          ],
+          "value": "x2"
+        },
+        {
+          "args": [
+            "x2",
+            "x3"
+          ],
+          "value": "x0"
+        },
+        {
+          "args": [
+            "x2",
+            "x4"
+          ],
+          "value": "x1"
+        },
+        {
+          "args": [
+            "x3",
+            "x0"
+          ],
+          "value": "x1"
+        },
+        {
+          "args": [
+            "x3",
+            "x1"
+          ],
+          "value": "x4"
+        },
+        {
+          "args": [
+            "x3",
+            "x2"
+          ],
+          "value": "x0"
+        },
+        {
+          "args": [
+            "x3",
+            "x3"
+          ],
+          "value": "x3"
+        },
+        {
+          "args": [
+            "x3",
+            "x4"
+          ],
+          "value": "x2"
+        },
+        {
+          "args": [
+            "x4",
+            "x0"
+          ],
+          "value": "x2"
+        },
+        {
+          "args": [
+            "x4",
+            "x1"
+          ],
+          "value": "x0"
+        },
+        {
+          "args": [
+            "x4",
+            "x2"
+          ],
+          "value": "x3"
+        },
+        {
+          "args": [
+            "x4",
+            "x3"
+          ],
+          "value": "x1"
+        },
+        {
+          "args": [
+            "x4",
+            "x4"
+          ],
+          "value": "x4"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "sorts": [
+    {
+      "elements": [
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "x4"
+      ],
+      "id": "k8"
+    }
+  ],
+  "tasks": [
+    {
+      "expression": {
+        "op": {
+          "args": [
+            {
+              "var": "v0"
+            },
+            {
+              "var": "v1"
+            }
+          ],
+          "symbol": "r2"
+        }
+      },
+      "id": "t0",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        },
+        {
+          "id": "v1",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "v0"
+                },
+                {
+                  "var": "v0"
+                }
+              ],
+              "symbol": "r2"
+            }
+          },
+          {
+            "var": "v0"
+          }
+        ]
+      },
+      "id": "t1",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "or": [
+          {
+            "not": {
+              "eq": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v0"
+                      },
+                      {
+                        "var": "v1"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v0"
+                      },
+                      {
+                        "var": "v2"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "eq": [
+              {
+                "var": "v1"
+              },
+              {
+                "var": "v2"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "t2",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        },
+        {
+          "id": "v1",
+          "sort": "k8"
+        },
+        {
+          "id": "v2",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "or": [
+          {
+            "not": {
+              "eq": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v1"
+                      },
+                      {
+                        "var": "v0"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v2"
+                      },
+                      {
+                        "var": "v0"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "eq": [
+              {
+                "var": "v1"
+              },
+              {
+                "var": "v2"
+              }
+            ]
+          }
+        ]
+      },
+      "id": "t3",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        },
+        {
+          "id": "v1",
+          "sort": "k8"
+        },
+        {
+          "id": "v2",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "v0"
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v1"
+                      },
+                      {
+                        "var": "v2"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                }
+              ],
+              "symbol": "r2"
+            }
+          },
+          {
+            "op": {
+              "args": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v0"
+                      },
+                      {
+                        "var": "v1"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v0"
+                      },
+                      {
+                        "var": "v2"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                }
+              ],
+              "symbol": "r2"
+            }
+          }
+        ]
+      },
+      "id": "t4",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        },
+        {
+          "id": "v1",
+          "sort": "k8"
+        },
+        {
+          "id": "v2",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v0"
+                      },
+                      {
+                        "var": "v1"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                },
+                {
+                  "var": "v2"
+                }
+              ],
+              "symbol": "r2"
+            }
+          },
+          {
+            "op": {
+              "args": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v0"
+                      },
+                      {
+                        "var": "v2"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v1"
+                      },
+                      {
+                        "var": "v2"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                }
+              ],
+              "symbol": "r2"
+            }
+          }
+        ]
+      },
+      "id": "t5",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        },
+        {
+          "id": "v1",
+          "sort": "k8"
+        },
+        {
+          "id": "v2",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v0"
+                      },
+                      {
+                        "var": "v1"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                },
+                {
+                  "var": "v2"
+                }
+              ],
+              "symbol": "r2"
+            }
+          },
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "v0"
+                },
+                {
+                  "op": {
+                    "args": [
+                      {
+                        "var": "v1"
+                      },
+                      {
+                        "var": "v2"
+                      }
+                    ],
+                    "symbol": "r2"
+                  }
+                }
+              ],
+              "symbol": "r2"
+            }
+          }
+        ]
+      },
+      "id": "t6",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        },
+        {
+          "id": "v1",
+          "sort": "k8"
+        },
+        {
+          "id": "v2",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "eq": [
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "v0"
+                },
+                {
+                  "var": "v1"
+                }
+              ],
+              "symbol": "r2"
+            }
+          },
+          {
+            "op": {
+              "args": [
+                {
+                  "var": "v1"
+                },
+                {
+                  "var": "v0"
+                }
+              ],
+              "symbol": "r2"
+            }
+          }
+        ]
+      },
+      "id": "t7",
+      "variables": [
+        {
+          "id": "v0",
+          "sort": "k8"
+        },
+        {
+          "id": "v1",
+          "sort": "k8"
+        }
+      ]
+    },
+    {
+      "expression": {
+        "exists": {
+          "body": {
+            "forall": {
+              "body": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "v3"
+                            },
+                            {
+                              "var": "v0"
+                            }
+                          ],
+                          "symbol": "r2"
+                        }
+                      },
+                      {
+                        "var": "v0"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "op": {
+                          "args": [
+                            {
+                              "var": "v0"
+                            },
+                            {
+                              "var": "v3"
+                            }
+                          ],
+                          "symbol": "r2"
+                        }
+                      },
+                      {
+                        "var": "v0"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "sort": "k8",
+              "var": "v0"
+            }
+          },
+          "sort": "k8",
+          "var": "v3"
+        }
+      },
+      "id": "t8",
+      "variables": []
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "checker_imports": [
+    "argparse",
+    "fractions",
+    "hashlib",
+    "itertools",
+    "json",
+    "pathlib",
+    "re",
+    "sys"
+  ],
+  "completed_utc": "2026-12-01T16:03:06.526328+00:00",
+  "freeze": {
+    "created_utc": "2026-12-01T15:39:03.006263+00:00",
+    "files": 24,
+    "manifest_sha256": "53f6fc74123e944b99dc4c6fe0b9b8a234572c49748a798aa89d93a481ee1d59",
+    "valid": true
+  },
+  "holdout_included": true,
+  "isolated_checker": {
+    "dependency_queries": 6200,
+    "finite_worlds": 10,
+    "freeze_manifest": {
+      "files": 24,
+      "manifest_sha256": "53f6fc74123e944b99dc4c6fe0b9b8a234572c49748a798aa89d93a481ee1d59",
+      "status": "verified"
+    },
+    "lp_checks": [
+      {
+        "id": "rectangle_unique",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "rectangle_optimal_edge",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "duplicate_constraints",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "primal_infeasible",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "primal_unbounded",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "both_infeasible",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "lower_dimensional",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "unconstrained_zero",
+        "nearest_queries": 1,
+        "result": true
+      },
+      {
+        "id": "slanted_polygon",
+        "nearest_queries": 1,
+        "result": true
+      }
+    ],
+    "lp_models": 9,
+    "mathematical_domains": [
+      {
+        "id": "permutation_s3",
+        "kind": "permutation",
+        "scope": "independently-recomputed-mathematics",
+        "verified": true
+      },
+      {
+        "id": "permutation_s4",
+        "kind": "permutation",
+        "scope": "independently-recomputed-mathematics",
+        "verified": true
+      },
+      {
+        "id": "history_s3",
+        "kind": "reduced_words",
+        "scope": "independently-recomputed-mathematics",
+        "verified": true
+      },
+      {
+        "id": "history_s4",
+        "kind": "reduced_words",
+        "scope": "independently-recomputed-mathematics",
+        "verified": true
+      },
+      {
+        "id": "plane_graph_minors",
+        "kind": "plane_graph_minors",
+        "scope": "independently-recomputed-mathematics",
+        "verified": true
+      },
+      {
+        "id": "planarity_k5_boundary",
+        "kind": "planarity_boundary",
+        "scope": "independently-recomputed-mathematics",
+        "verified": true
+      },
+      {
+        "id": "planarity_k33_boundary",
+        "kind": "planarity_boundary",
+        "scope": "independently-recomputed-mathematics",
+        "verified": true
+      },
+      {
+        "id": "constant_complement",
+        "kind": null,
+        "scope": "declared-relation-only",
+        "verified": false
+      },
+      {
+        "id": "unique_fixed_minimizer",
+        "kind": null,
+        "scope": "declared-relation-only",
+        "verified": false
+      },
+      {
+        "id": "holdout_dfa2_observations",
+        "kind": "dfa2_binary_observation_v1",
+        "scope": "declared-relation-only",
+        "verified": false
+      }
+    ],
+    "states": 192,
+    "status": "verified",
+    "updates": 24982
+  },
+  "native_browser": {
+    "scope": "Optional native graphical test; Node event and exact replay gates are mandatory.",
+    "status": "not_run"
+  },
+  "node": "v24.22.3",
+  "node_exact": {
+    "accepted_round_trips": 17547,
+    "checks": 60934,
+    "classifications": 24982,
+    "dependencies": 6200,
+    "explicit_picks": 3944,
+    "finite_worlds": 10,
+    "infeasible_preserved": 6530,
+    "lp_dependency_queries": 29,
+    "lp_models": 9,
+    "lp_parameter_law_checks": 87,
+    "nearest_lp_lifts": 9,
+    "status": "passed"
+  },
+  "node_ui": {
+    "failed": 0,
+    "failures": [],
+    "generic_hovers": 26,
+    "generic_pane_edits": 26,
+    "generic_worlds": 10,
+    "harness": "Node stdlib VM with registered DOM event dispatch; no pixel rendering",
+    "passed": 22,
+    "skipped": 0,
+    "status": "passed"
+  },
+  "offline_html_bytes": 1689710,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "status": "passed",
+  "steps": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "compiler.py",
+        "build/all.json",
+        "certificates/all.cert.json",
+        "--html",
+        "workbench.html"
+      ],
+      "exit_code": 0,
+      "name": "compile_all",
+      "seconds": 8.605,
+      "stderr": "",
+      "stdout": "{\"status\": \"compiled\", \"finite_worlds\": 10, \"states\": 192, \"updates\": 24982, \"dependency_queries\": 6200, \"lp_models\": 9, \"certificate\": \"certificates/all.cert.json\", \"html\": \"workbench.html\"}\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "compiler.py",
+        "fixtures/controls.json",
+        "certificates/controls.cert.json"
+      ],
+      "exit_code": 0,
+      "name": "compile_controls",
+      "seconds": 5.321,
+      "stderr": "",
+      "stdout": "{\"status\": \"compiled\", \"finite_worlds\": 9, \"states\": 128, \"updates\": 8598, \"dependency_queries\": 3768, \"lp_models\": 9, \"certificate\": \"certificates/controls.cert.json\", \"html\": null}\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit_code": 0,
+      "name": "python_tests",
+      "seconds": 8.974,
+      "stderr": "test_broken_putput_cannot_be_claimed_lawful (test_checker.CheckerTests.test_broken_putput_cannot_be_claimed_lawful) ... ok\ntest_correct_product_quotient_accepted (test_checker.CheckerTests.test_correct_product_quotient_accepted) ... ok\ntest_duplicate_states_and_unknown_targets_rejected (test_checker.CheckerTests.test_duplicate_states_and_unknown_targets_rejected) ... ok\ntest_extra_missing_and_boolean_number_claims_rejected (test_checker.CheckerTests.test_extra_missing_and_boolean_number_claims_rejected) ... ok\ntest_false_domain_mathematics_rejected (test_checker.CheckerTests.test_false_domain_mathematics_rejected) ... ok\ntest_finite_replays_have_exact_counts_and_math_scope (test_checker.CheckerTests.test_finite_replays_have_exact_counts_and_math_scope) ... ok\ntest_forged_absorption_count_rejected (test_checker.CheckerTests.test_forged_absorption_count_rejected) ... ok\ntest_forged_euclidean_minimum_certificate_rejected (test_checker.CheckerTests.test_forged_euclidean_minimum_certificate_rejected) ... ok\ntest_forged_fiber_cardinality_rejected (test_checker.CheckerTests.test_forged_fiber_cardinality_rejected) ... ok\ntest_forged_global_lp_provenance_partition_rejected (test_checker.CheckerTests.test_forged_global_lp_provenance_partition_rejected) ... ok\ntest_forged_individual_law_ledger_rejected (test_checker.CheckerTests.test_forged_individual_law_ledger_rejected) ... ok\ntest_forged_lp_gap_and_incomplete_face_rejected (test_checker.CheckerTests.test_forged_lp_gap_and_incomplete_face_rejected) ... ok\ntest_forged_lp_infeasibility_rejected (test_checker.CheckerTests.test_forged_lp_infeasibility_rejected) ... ok\ntest_forged_rendered_graph_route_rejected (test_checker.CheckerTests.test_forged_rendered_graph_route_rejected) ... ok\ntest_forged_sync_state_rejected (test_checker.CheckerTests.test_forged_sync_state_rejected) ... ok\ntest_full_continuous_certificate_replay (test_checker.CheckerTests.test_full_continuous_certificate_replay) ... ok\ntest_inexact_metric_rejected (test_checker.CheckerTests.test_inexact_metric_rejected) ... ok\ntest_invalid_action_rejected (test_checker.CheckerTests.test_invalid_action_rejected) ... ok\ntest_isolated_cli_and_manifest_then_tamper_rejection (test_checker.CheckerTests.test_isolated_cli_and_manifest_then_tamper_rejection) ... ok\ntest_known_planarity_law_cannot_be_rebound_to_a_weaker_predicate (test_checker.CheckerTests.test_known_planarity_law_cannot_be_rebound_to_a_weaker_predicate) ... ok\ntest_missing_dependency_rejected (test_checker.CheckerTests.test_missing_dependency_rejected) ... ok\ntest_nonfunctional_observation_rejected_before_claim_check (test_checker.CheckerTests.test_nonfunctional_observation_rejected_before_claim_check) ... ok\ntest_nonportable_semantic_numbers_rejected (test_checker.CheckerTests.test_nonportable_semantic_numbers_rejected) ... ok\ntest_portable_rational_input_grammar (test_checker.CheckerTests.test_portable_rational_input_grammar) ... ok\ntest_source_digest_rejected (test_checker.CheckerTests.test_source_digest_rejected) ... ok\ntest_spurious_dependency_rejected_even_for_vacuous_edit (test_checker.CheckerTests.test_spurious_dependency_rejected_even_for_vacuous_edit) ... ok\ntest_strict_json_loader_rejects_duplicate_keys_and_nan (test_checker.CheckerTests.test_strict_json_loader_rejects_duplicate_keys_and_nan) ... ok\ntest_symmetry_obstruction_cannot_be_erased (test_checker.CheckerTests.test_symmetry_obstruction_cannot_be_erased) ... ok\ntest_absorption_separates_raw_and_guarded_edits (test_core.CoreTests.test_absorption_separates_raw_and_guarded_edits) ... ok\ntest_browser_unsafe_semantic_literals_rejected (test_core.CoreTests.test_browser_unsafe_semantic_literals_rejected) ... ok\ntest_coupled_infeasible (test_core.CoreTests.test_coupled_infeasible) ... ok\ntest_equal_fibers_nearest_policy_can_fail_putput (test_core.CoreTests.test_equal_fibers_nearest_policy_can_fail_putput) ... ok\ntest_feature_not_a_view_observation_rejected (test_core.CoreTests.test_feature_not_a_view_observation_rejected) ... ok\ntest_getput_preserves_history (test_core.CoreTests.test_getput_preserves_history) ... ok\ntest_named_per_law_ledger (test_core.CoreTests.test_named_per_law_ledger) ... ok\ntest_nonbijective_lens_has_putput (test_core.CoreTests.test_nonbijective_lens_has_putput) ... ok\ntest_provenance_is_exact_and_exposes_hidden_fiber_change (test_core.CoreTests.test_provenance_is_exact_and_exposes_hidden_fiber_change) ... ok\ntest_rational_whitespace_is_portable_ascii (test_core.CoreTests.test_rational_whitespace_is_portable_ascii) ... ok\ntest_semantic_identifiers_ascii (test_core.CoreTests.test_semantic_identifiers_ascii) ... ok\ntest_tie_does_not_claim_symmetry_obstruction (test_core.CoreTests.test_tie_does_not_claim_symmetry_obstruction) ... ok\ntest_unequal_fibers_obstruct_total_lens (test_core.CoreTests.test_unequal_fibers_obstruct_total_lens) ... ok\ntest_vacuous_single_mark_vs_transaction (test_core.CoreTests.test_vacuous_single_mark_vs_transaction) ... ok\ntest_zero_distance_between_distinct_states_rejected (test_core.CoreTests.test_zero_distance_between_distinct_states_rejected) ... ok\ntest_all_seven_declared_worlds_are_verified (test_domaincheck.DomainCheckTests.test_all_seven_declared_worlds_are_verified) ... ok\ntest_false_drawing_geometry_is_rejected (test_domaincheck.DomainCheckTests.test_false_drawing_geometry_is_rejected) ... ok\ntest_forged_face_or_forbidden_minor_is_rejected (test_domaincheck.DomainCheckTests.test_forged_face_or_forbidden_minor_is_rejected) ... ok\ntest_forged_feature_observation_is_rejected (test_domaincheck.DomainCheckTests.test_forged_feature_observation_is_rejected) ... ok\ntest_forged_permutation_cell_is_rejected (test_domaincheck.DomainCheckTests.test_forged_permutation_cell_is_rejected) ... ok\ntest_known_domains_reject_missing_extra_and_wrong_scope_laws (test_domaincheck.DomainCheckTests.test_known_domains_reject_missing_extra_and_wrong_scope_laws) ... ok\ntest_missing_reduced_word_is_rejected (test_domaincheck.DomainCheckTests.test_missing_reduced_word_is_rejected) ... ok\ntest_planarity_law_cannot_be_rebound_to_native_graph_grammar (test_domaincheck.DomainCheckTests.test_planarity_law_cannot_be_rebound_to_native_graph_grammar) ... ok\ntest_svg_path_must_agree_with_checked_rational_route (test_domaincheck.DomainCheckTests.test_svg_path_must_agree_with_checked_rational_route) ... ok\ntest_svg_rounding_cannot_collapse_a_valid_rational_drawing (test_domaincheck.DomainCheckTests.test_svg_rounding_cannot_collapse_a_valid_rational_drawing) ... ok\ntest_unknown_kind_does_not_claim_mathematical_validation (test_domaincheck.DomainCheckTests.test_unknown_kind_does_not_claim_mathematical_validation) ... ok\ntest_unreduced_native_history_target_is_rejected (test_domaincheck.DomainCheckTests.test_unreduced_native_history_target_is_rejected) ... ok\ntest_wrong_contraction_is_rejected (test_domaincheck.DomainCheckTests.test_wrong_contraction_is_rejected) ... ok\ntest_wrong_cycle_witness_is_rejected (test_domaincheck.DomainCheckTests.test_wrong_cycle_witness_is_rejected) ... ok\ntest_wrong_rank_certificate_is_rejected (test_domaincheck.DomainCheckTests.test_wrong_rank_certificate_is_rejected) ... ok\ntest_active_does_not_imply_positive_dual_coordinate (test_lp.ExactLPTests.test_active_does_not_imply_positive_dual_coordinate) ... ok\ntest_both_infeasible (test_lp.ExactLPTests.test_both_infeasible) ... ok\ntest_bounded_unique_optimum (test_lp.ExactLPTests.test_bounded_unique_optimum) ... ok\ntest_display_ratio_avoids_infinity_divided_by_infinity (test_lp.ExactLPTests.test_display_ratio_avoids_infinity_divided_by_infinity) ... ok\ntest_edit_indices_are_integers_not_booleans (test_lp.ExactLPTests.test_edit_indices_are_integers_not_booleans) ... ok\ntest_empty_rows_and_zero_objective (test_lp.ExactLPTests.test_empty_rows_and_zero_objective) ... ok\ntest_euclidean_dual_projection_resolves_redundant_constraint_face (test_lp.ExactLPTests.test_euclidean_dual_projection_resolves_redundant_constraint_face) ... ok\ntest_euclidean_lift_commutes_with_axis_swap_isometry (test_lp.ExactLPTests.test_euclidean_lift_commutes_with_axis_swap_isometry) ... ok\ntest_euclidean_metric_is_explicit_and_preserves_existing_pair (test_lp.ExactLPTests.test_euclidean_metric_is_explicit_and_preserves_existing_pair) ... ok\ntest_euclidean_primal_projection_is_exact_fraction (test_lp.ExactLPTests.test_euclidean_primal_projection_is_exact_fraction) ... ok\ntest_euclidean_projection_reports_empty_and_singleton_fibers (test_lp.ExactLPTests.test_euclidean_projection_reports_empty_and_singleton_fibers) ... ok\ntest_euclidean_putget_getput_hold_but_putput_fails (test_lp.ExactLPTests.test_euclidean_putget_getput_hold_but_putput_fails) ... ok\ntest_exact_parameter_partition_covers_boundary_and_changes (test_lp.ExactLPTests.test_exact_parameter_partition_covers_boundary_and_changes) ... ok\ntest_finite_interval_witness_is_not_claimed_global (test_lp.ExactLPTests.test_finite_interval_witness_is_not_claimed_global) ... ok\ntest_infeasible_primal_dual_unbounded (test_lp.ExactLPTests.test_infeasible_primal_dual_unbounded) ... ok\ntest_javascript_euclidean_lifts_match_python (test_lp.ExactLPTests.test_javascript_euclidean_lifts_match_python) ... ok\ntest_javascript_global_provenance_matches_python (test_lp.ExactLPTests.test_javascript_global_provenance_matches_python) ... ok\ntest_javascript_matches_python_exactly (test_lp.ExactLPTests.test_javascript_matches_python_exactly) ... ok\ntest_line_optimal_face_has_no_vertex_but_nontrivial_rays (test_lp.ExactLPTests.test_line_optimal_face_has_no_vertex_but_nontrivial_rays) ... ok\ntest_membership_and_bidirectional_parameter_edits (test_lp.ExactLPTests.test_membership_and_bidirectional_parameter_edits) ... ok\ntest_portable_rational_input_grammar_matches_javascript (test_lp.ExactLPTests.test_portable_rational_input_grammar_matches_javascript) ... ok\ntest_rational_and_decimal_parsing (test_lp.ExactLPTests.test_rational_and_decimal_parsing) ... ok\ntest_strict_infeasibility_certificate_uses_no_numeric_epsilon (test_lp.ExactLPTests.test_strict_infeasibility_certificate_uses_no_numeric_epsilon) ... ok\ntest_three_row_positive_circuit_is_listed (test_lp.ExactLPTests.test_three_row_positive_circuit_is_listed) ... ok\ntest_unbounded_has_feasible_base_and_improving_ray (test_lp.ExactLPTests.test_unbounded_has_feasible_base_and_improving_ray) ... ok\ntest_zero_constraint_farkas_support (test_lp.ExactLPTests.test_zero_constraint_farkas_support) ... ok\ntest_complete_faces_degenerate_and_unbounded (test_lp_certificates.IndependentLPCertificateTests.test_complete_faces_degenerate_and_unbounded) ... ok\ntest_independent_nearest_lift_kkt_certificates (test_lp_certificates.IndependentLPCertificateTests.test_independent_nearest_lift_kkt_certificates) ... ok\ntest_no_base_and_arbitrary_supplied_optimal_pair (test_lp_certificates.IndependentLPCertificateTests.test_no_base_and_arbitrary_supplied_optimal_pair) ... ok\ntest_randomized_status_and_complete_face_certificates (test_lp_certificates.IndependentLPCertificateTests.test_randomized_status_and_complete_face_certificates) ... ok\ntest_rejects_forged_status_face_and_dependency_certificates (test_lp_certificates.IndependentLPCertificateTests.test_rejects_forged_status_face_and_dependency_certificates) ... ok\ntest_rejects_optimal_but_non_nearest_pair_and_forged_kkt (test_lp_certificates.IndependentLPCertificateTests.test_rejects_optimal_but_non_nearest_pair_and_forged_kkt) ... ok\ntest_standalone_validator_rejects_extra_missing_noncanonical_fields (test_lp_certificates.IndependentLPCertificateTests.test_standalone_validator_rejects_extra_missing_noncanonical_fields) ... ok\ntest_universal_dependencies_and_every_strict_invariance_alternative (test_lp_certificates.IndependentLPCertificateTests.test_universal_dependencies_and_every_strict_invariance_alternative) ... ok\ntest_validator_uses_portable_rational_input_grammar (test_lp_certificates.IndependentLPCertificateTests.test_validator_uses_portable_rational_input_grammar) ... ok\ntest_ambient_nonplanar_target_is_absent_from_coupled_states (test_worlds.WorldTests.test_ambient_nonplanar_target_is_absent_from_coupled_states) ... ok\ntest_disconnected_embedding_and_isolated_vertex_are_validated (test_worlds.WorldTests.test_disconnected_embedding_and_isolated_vertex_are_validated) ... ok\ntest_edge_observations_use_quotient_vertex_identity_not_display_renumbering (test_worlds.WorldTests.test_edge_observations_use_quotient_vertex_identity_not_display_renumbering) ... ok\ntest_forbidden_completions_have_checked_minor_witnesses (test_worlds.WorldTests.test_forbidden_completions_have_checked_minor_witnesses) ... ok\ntest_fundamental_cut_cycle_duality_is_exact (test_worlds.WorldTests.test_fundamental_cut_cycle_duality_is_exact) ... ok\ntest_graph_scenes_have_checked_nonintersecting_rational_routes (test_worlds.WorldTests.test_graph_scenes_have_checked_nonintersecting_rational_routes) ... ok\ntest_graph_world_declares_exact_finite_domain_and_semantic_features (test_worlds.WorldTests.test_graph_world_declares_exact_finite_domain_and_semantic_features) ... ok\ntest_minor_rank_duality_includes_bridge_and_loop (test_worlds.WorldTests.test_minor_rank_duality_includes_bridge_and_loop) ... ok\ntest_named_laws_separate_native_grammars_and_coupling_guards (test_worlds.WorldTests.test_named_laws_separate_native_grammars_and_coupling_guards) ... ok\ntest_permutation_interventions_are_all_single_transpositions (test_worlds.WorldTests.test_permutation_interventions_are_all_single_transpositions) ... ok\ntest_permutation_views_are_bijections_for_s3_and_s4 (test_worlds.WorldTests.test_permutation_views_are_bijections_for_s3_and_s4) ... ok\ntest_planar_rotation_dual_and_double_dual_have_equal_matroids (test_worlds.WorldTests.test_planar_rotation_dual_and_double_dual_have_equal_matroids) ... ok\ntest_plane_drawing_verifier_rejects_a_crossing (test_worlds.WorldTests.test_plane_drawing_verifier_rejects_a_crossing) ... ok\ntest_reduced_histories_have_unequal_fibers_and_exact_lengths (test_worlds.WorldTests.test_reduced_histories_have_unequal_fibers_and_exact_lengths) ... ok\ntest_s3_empty_to_longest_has_stabilizer_obstruction (test_worlds.WorldTests.test_s3_empty_to_longest_has_stabilizer_obstruction) ... ok\ntest_subdivision_is_certified_by_connected_branch_sets (test_worlds.WorldTests.test_subdivision_is_certified_by_connected_branch_sets) ... ok\n\n----------------------------------------------------------------------\nRan 109 tests in 8.742s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-O",
+        "checker.py",
+        "build/all.json",
+        "certificates/all.cert.json",
+        "--manifest",
+        "freeze-manifest.json"
+      ],
+      "exit_code": 0,
+      "name": "isolated_checker",
+      "seconds": 3.172,
+      "stderr": "",
+      "stdout": "{\"dependency_queries\": 6200, \"finite_worlds\": 10, \"freeze_manifest\": {\"files\": 24, \"manifest_sha256\": \"53f6fc74123e944b99dc4c6fe0b9b8a234572c49748a798aa89d93a481ee1d59\", \"status\": \"verified\"}, \"lp_checks\": [{\"id\": \"rectangle_unique\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"rectangle_optimal_edge\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"duplicate_constraints\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"primal_infeasible\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"primal_unbounded\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"both_infeasible\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"lower_dimensional\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"unconstrained_zero\", \"nearest_queries\": 1, \"result\": true}, {\"id\": \"slanted_polygon\", \"nearest_queries\": 1, \"result\": true}], \"lp_models\": 9, \"mathematical_domains\": [{\"id\": \"permutation_s3\", \"kind\": \"permutation\", \"scope\": \"independently-recomputed-mathematics\", \"verified\": true}, {\"id\": \"permutation_s4\", \"kind\": \"permutation\", \"scope\": \"independently-recomputed-mathematics\", \"verified\": true}, {\"id\": \"history_s3\", \"kind\": \"reduced_words\", \"scope\": \"independently-recomputed-mathematics\", \"verified\": true}, {\"id\": \"history_s4\", \"kind\": \"reduced_words\", \"scope\": \"independently-recomputed-mathematics\", \"verified\": true}, {\"id\": \"plane_graph_minors\", \"kind\": \"plane_graph_minors\", \"scope\": \"independently-recomputed-mathematics\", \"verified\": true}, {\"id\": \"planarity_k5_boundary\", \"kind\": \"planarity_boundary\", \"scope\": \"independently-recomputed-mathematics\", \"verified\": true}, {\"id\": \"planarity_k33_boundary\", \"kind\": \"planarity_boundary\", \"scope\": \"independently-recomputed-mathematics\", \"verified\": true}, {\"id\": \"constant_complement\", \"kind\": null, \"scope\": \"declared-relation-only\", \"verified\": false}, {\"id\": \"unique_fixed_minimizer\", \"kind\": null, \"scope\": \"declared-relation-only\", \"verified\": false}, {\"id\": \"holdout_dfa2_observations\", \"kind\": \"dfa2_binary_observation_v1\", \"scope\": \"declared-relation-only\", \"verified\": false}], \"states\": 192, \"status\": \"verified\", \"updates\": 24982}\n"
+    },
+    {
+      "command": [
+        "node",
+        "test_node.js",
+        "build/all.json",
+        "certificates/all.cert.json"
+      ],
+      "exit_code": 0,
+      "name": "node_exact_replay",
+      "seconds": 3.8,
+      "stderr": "",
+      "stdout": "{\"status\":\"passed\",\"checks\":60934,\"finite_worlds\":10,\"classifications\":24982,\"dependencies\":6200,\"accepted_round_trips\":17547,\"explicit_picks\":3944,\"infeasible_preserved\":6530,\"lp_models\":9,\"lp_dependency_queries\":29,\"lp_parameter_law_checks\":87,\"nearest_lp_lifts\":9}\n"
+    },
+    {
+      "command": [
+        "node",
+        "test_ui.js",
+        "build/all.json"
+      ],
+      "exit_code": 0,
+      "name": "node_ui_events",
+      "seconds": 11.802,
+      "stderr": "",
+      "stdout": "{\n  \"status\": \"passed\",\n  \"passed\": 22,\n  \"failed\": 0,\n  \"skipped\": 0,\n  \"generic_worlds\": 10,\n  \"generic_pane_edits\": 26,\n  \"generic_hovers\": 26,\n  \"harness\": \"Node stdlib VM with registered DOM event dispatch; no pixel rendering\",\n  \"failures\": []\n}\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "holdout/verify.py"
+      ],
+      "exit_code": 0,
+      "name": "independent_holdout",
+      "seconds": 3.964,
+      "stderr": "",
+      "stdout": "{\"certificate_checked\": true, \"classification_counts\": {\"ambiguous_multi_lift\": 32, \"canonical_equivariant_lift\": 96, \"coupled_infeasible\": 6528, \"unique_sync\": 9728}, \"dependency_queries_checked\": 2432, \"dependency_target_mark_incidences\": 5072, \"equivariant_any_lift_obstructions\": 0, \"equivariant_minimum_obstructions\": 0, \"finite_observation_equivalence_equals_full_language_equivalence\": true, \"finite_vs_full_counterexample\": null, \"freeze\": {\"created_utc\": \"2026-12-01T15:39:03.006263+00:00\", \"files\": 24, \"manifest_sha256\": \"53f6fc74123e944b99dc4c6fe0b9b8a234572c49748a798aa89d93a481ee1d59\", \"selected_utc\": \"2026-12-01T15:42:50.319445+00:00\"}, \"full_language_equivalent_pairs\": 824, \"full_language_pairs_checked\": 4096, \"group_order\": 2, \"infeasible_observations\": 102, \"interventions\": 892, \"interventions_by_pane\": [384, 384, 124], \"law_ledger\": [{\"coupled_tier\": \"A\", \"description\": \"A total binary-letter transition function on two labeled states with start q0 and arbitrary accepting flags.\", \"id\": \"native_dfa_grammar\", \"kind\": \"pane_grammar\", \"panes\": [{\"counterexample\": null, \"pane\": 0, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": null, \"pane\": 1, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": null, \"pane\": 2, \"raw_tier\": \"A\", \"violations\": 0}]}, {\"coupled_tier\": \"A\", \"description\": \"Each transition cell names q0 or q1; each accepting-state cell is Boolean.\", \"id\": \"native_transition_table_grammar\", \"kind\": \"pane_grammar\", \"panes\": [{\"counterexample\": null, \"pane\": 0, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": null, \"pane\": 1, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": null, \"pane\": 2, \"raw_tier\": \"A\", \"violations\": 0}]}, {\"coupled_tier\": \"A\", \"description\": \"Any subset of the seven words of length at most two is locally legal.\", \"id\": \"finite_word_observation_grammar\", \"kind\": \"pane_grammar\", \"panes\": [{\"counterexample\": null, \"pane\": 0, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": null, \"pane\": 1, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": null, \"pane\": 2, \"raw_tier\": \"A\", \"violations\": 0}]}, {\"coupled_tier\": \"E\", \"description\": \"Graph and table specify exactly the same transition function and accepting flags.\", \"id\": \"dfa_table_identity\", \"kind\": \"projection_membership\", \"panes\": [{\"counterexample\": {\"source\": \"dfa_000000\", \"target_index\": 1}, \"pane\": 0, \"raw_tier\": \"E\", \"violations\": 4032}, {\"counterexample\": {\"source\": \"dfa_000000\", \"target_index\": 1}, \"pane\": 1, \"raw_tier\": \"E\", \"violations\": 4032}, {\"counterexample\": null, \"pane\": 2, \"raw_tier\": \"A\", \"violations\": 0}]}, {\"coupled_tier\": \"E\", \"description\": \"The seven displayed acceptance bits equal evaluation of those words in the displayed machine.\", \"id\": \"table_observation_consistency\", \"kind\": \"projection_membership\", \"panes\": [{\"counterexample\": null, \"pane\": 0, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": {\"source\": \"dfa_000000\", \"target_index\": 2}, \"pane\": 1, \"raw_tier\": \"E\", \"violations\": 3272}, {\"counterexample\": {\"source\": \"dfa_000000\", \"target_index\": 1}, \"pane\": 2, \"raw_tier\": \"E\", \"violations\": 8128}]}, {\"coupled_tier\": \"E\", \"description\": \"At least one machine in the complete declared two-state family realizes the requested finite observations.\", \"id\": \"two_state_observation_realizability\", \"kind\": \"projection_membership\", \"panes\": [{\"counterexample\": null, \"pane\": 0, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": null, \"pane\": 1, \"raw_tier\": \"A\", \"violations\": 0}, {\"counterexample\": {\"source\": \"dfa_000000\", \"target_index\": 1}, \"pane\": 2, \"raw_tier\": \"E\", \"violations\": 6528}]}], \"lens_results\": [{\"GetPut\": true, \"PutGet\": true, \"PutPut\": true, \"fiber_sizes\": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], \"pane\": 0, \"putput_checked\": 262144, \"putput_counterexample\": null, \"putput_undefined\": 0, \"scope\": \"full Cartesian update domain\", \"total\": true, \"total_set_lens_exists\": true, \"unequal_fiber_witness\": null}, {\"GetPut\": true, \"PutGet\": true, \"PutPut\": true, \"fiber_sizes\": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], \"pane\": 1, \"putput_checked\": 262144, \"putput_counterexample\": null, \"putput_undefined\": 0, \"scope\": \"full Cartesian update domain\", \"total\": true, \"total_set_lens_exists\": true, \"unequal_fiber_witness\": null}, {\"GetPut\": true, \"PutGet\": true, \"PutPut\": false, \"fiber_sizes\": [20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20], \"pane\": 2, \"putput_checked\": 40864, \"putput_counterexample\": {\"direct_result\": \"dfa_000010\", \"first_result\": \"dfa_010001\", \"first_target\": 20, \"last_target\": 127, \"sequential_result\": \"dfa_010011\", \"source\": \"dfa_000000\"}, \"putput_undefined\": 1007712, \"scope\": \"full Cartesian update domain\", \"total\": false, \"total_set_lens_exists\": false, \"unequal_fiber_witness\": [0, 1]}], \"negative_controls_rejected\": [\"missing_machine\", \"false_observation\", \"false_alphabet_action\", \"false_infeasibility_witness\", \"false_law_binding\", \"forged_sync\", \"broken_lens_claim\", \"fake_dependency\"], \"nonempty_dependency_queries\": 1708, \"realized_observations\": 26, \"scenes_checked\": 256, \"scope\": \"Complete declared two-state family and all length-at-most-two observation targets; infinite-language comparison reported separately.\", \"states\": 64, \"status\": \"passed\", \"target_counts\": [64, 64, 128], \"updates_checked\": 16384, \"vacuous_dependency_queries\": 724}\n"
+    }
+  ]
+}

@@ -283,6 +283,9 @@ def check_tools(fast: bool) -> list[str]:
         ("structure_discovery congruence", [py, "tools/structure_discovery.py", "congruence", "tools/examples/z4_ring.json"], None),
         ("structure_discovery symmetries", [py, "tools/structure_discovery.py", "symmetries", "tools/examples/z6_ring.json"], None),
         ("structure_discovery petri-regions", [py, "tools/structure_discovery.py", "petri-regions", "tools/examples/diamond_transitions.json"], None),
+        ("dm doctor", [py, "tools/dm.py", "doctor"], None),
+        ("dm list --json", [py, "tools/dm.py", "list", "--json"], None),
+        ("dm pipeline q59 transfer_05", [py, "tools/dm.py", "pipeline", "tools/substrate_synthesizer/inputs/transfer_05.json", "--engine", "q59"], None),
     ]
     for label, cmd, stdin_text in cli_smokes:
         res = run_cmd(cmd, stdin_text=stdin_text)
@@ -294,6 +297,13 @@ def check_tools(fast: bool) -> list[str]:
         except json.JSONDecodeError as exc:
             errors.append(f"CLI smoke ({label}) did not return valid JSON: {exc}")
     print(f"[tools] Verified {len(cli_smokes)} documented CLI example commands.")
+
+    tk_res = run_cmd([py, "-m", "unittest", "tools/test_toolkit.py"])
+    if tk_res.returncode != 0:
+        errors.append(f"tools/test_toolkit.py failed:\n{tk_res.stdout}\n{tk_res.stderr}")
+    else:
+        summary_line = [ln for ln in tk_res.stderr.splitlines() if ln.startswith("Ran ")]
+        print(f"[tools] Unified toolkit integration tests passed ({summary_line[0] if summary_line else 'OK'}).")
     return errors
 
 

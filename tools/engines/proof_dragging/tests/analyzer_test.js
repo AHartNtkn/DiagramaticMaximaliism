@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+assert.ok(fs.existsSync(path.join(__dirname,'..','analyzer.js')),'completion analyzer missing');
+const A=require('../analyzer.js'),E=require('../engine.js');
+const spec=JSON.parse(fs.readFileSync(path.join(__dirname,'..','worlds','w2.json'))),p=spec.problems.find(p=>p.id==='choose-disjunct');
+const initial=A.analyze(spec,p,p.initial,100);
+assert.equal(initial.status,'reachable');assert.equal(initial.method,'obligations');assert.equal(initial.truncated,false);
+const wrong=E.candidates(spec,p,p.initial).find(t=>t.rule==='or-right-right');
+const losing=A.analyze(spec,p,wrong.state,100);assert.equal(losing.status,'dead');assert(losing.winning.every(x=>x===-1));
+const limited=A.analyze(spec,p,p.initial,1);assert.equal(limited.status,'unknown');assert.equal(limited.truncated,true);
+const done=A.analyze(spec,p,['done'],1);assert.equal(done.status,'reachable');assert.deepEqual(done.roots,[]);
+const missingClosure=structuredClone(spec);missingClosure.rules=missingClosure.rules.filter(r=>r.id!=='close-pair');
+assert.throws(()=>A.analyze(missingClosure,missingClosure.problems.find(p=>p.id==='conjunction-symmetry'),null,100),'missing declared conjunction closure must reject');
+console.log(JSON.stringify({status:'ok',suite:'analyzer',tests:5,reachable_nodes:initial.nodes.length,dead_nodes:losing.nodes.length}));

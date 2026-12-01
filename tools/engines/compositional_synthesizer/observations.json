@@ -1,0 +1,131 @@
+{
+  "base_observations": {
+    "arithmetic": "free",
+    "cache": false,
+    "comparison": "minimize each cost; maximize each benefit; no scalar weights",
+    "costs": {
+      "cut_adjacency_or_distance": "2*d",
+      "distance_cell": 1,
+      "fibre_operation": "arity+3",
+      "graph_adjacency": 1,
+      "graph_distance": "n*(n-1)/2",
+      "matrix_cell": 1,
+      "order_hasse_incidence": "1+k+k*(k-1)/2",
+      "order_regions_incidence": "1+k+2*k*site_count",
+      "product_operation": "arity+3",
+      "table_cell": 1,
+      "translation_matching_operation": 2
+    },
+    "forced_crossings": {
+      "order_hasse": "exact minimum over class permutations within each existing equal-height level's geometric slots",
+      "other": "zero universal lower bound, not a template crossing minimum",
+      "simple_graph": "exact minimum over all convex vertex orders"
+    },
+    "joint_benefit_axes": [
+      "enclosure_pairs",
+      "reflection_matches",
+      "translation_matches",
+      "grid_alignment_pairs",
+      "convex_regions",
+      "compactness_sum",
+      "crossing_free_reach_pairs"
+    ],
+    "joint_cost_axes": [
+      "collapsed_pairs",
+      "omitted_entries",
+      "unsupported_cases",
+      "total_probes",
+      "worst_probes",
+      "marks",
+      "proper_crossings",
+      "node_edge_hits",
+      "coincidences",
+      "forced_crossings"
+    ],
+    "model": "finite-probes-v2",
+    "quantifiers": "all assignments, including after a decisive witness",
+    "query_identifiers": "given; equality requires zero probes even for an omitted sort",
+    "sequential_cost_axes": [
+      "collapsed_pairs",
+      "omitted_entries",
+      "unsupported_cases",
+      "total_probes",
+      "worst_probes"
+    ],
+    "short_circuit": false,
+    "unit": "one cell, site, or edge-slot observation",
+    "unsupported": {
+      "answers": null,
+      "comparison": "probe axes use zero lower bounds; unsupported_cases equals cases",
+      "costs": null,
+      "total": null,
+      "worst": null
+    }
+  },
+  "geometry_predicates": [
+    {
+      "definition": "Number of nodes and cells, plus edge records, plus region tiles.",
+      "direction": "Smaller",
+      "predicate": "marks"
+    },
+    {
+      "definition": "Unordered pairs of nonincident edge records crossing transversely in both segment interiors.",
+      "direction": "Smaller",
+      "predicate": "proper_crossings"
+    },
+    {
+      "definition": "A node distinct from both declared endpoint records lies on an edge segment.",
+      "direction": "Smaller",
+      "predicate": "node_edge_hits"
+    },
+    {
+      "definition": "Unordered pairs of node/cell records having equal coordinates.",
+      "direction": "Smaller",
+      "predicate": "coincidences"
+    },
+    {
+      "definition": "Ordered pairs of nonempty region unions with strict set inclusion, checked by exact rational area and intersection.",
+      "direction": "Larger",
+      "predicate": "enclosure_pairs"
+    },
+    {
+      "definition": "Nonempty rectangle unions whose area equals their convex-hull area.",
+      "direction": "Larger",
+      "predicate": "convex_regions"
+    },
+    {
+      "definition": "Sum over nonempty regions of exact union area divided by convex-hull area.",
+      "direction": "Larger",
+      "predicate": "compactness_sum"
+    },
+    {
+      "definition": "Within each pane, unordered site pairs agreeing in x or y; sum over panes.",
+      "direction": "Larger",
+      "predicate": "grid_alignment_pairs"
+    },
+    {
+      "definition": "Per pane, maximum decorated multiset agreement under the four horizontal, vertical, and diagonal reflections through its bounding-box center; sum over panes.",
+      "direction": "Larger",
+      "predicate": "reflection_matches"
+    },
+    {
+      "definition": "Per pane, maximum decorated multiset agreement under a nonzero vector equal to a difference of equally decorated sites; sum over panes.",
+      "direction": "Larger",
+      "predicate": "translation_matches"
+    },
+    {
+      "definition": "Remove every edge with a proper crossing or nonincident node hit; count unordered vertex pairs connected by remaining edges, ignoring direction.",
+      "direction": "Larger",
+      "predicate": "crossing_free_reach_pairs"
+    }
+  ],
+  "native_observations": {
+    "category_composition": "nodes + cells + edges in the native scene",
+    "category_identity": "1",
+    "category_source": "2",
+    "category_target": "2",
+    "conjugate": "2 * degree * (matching_count + 2)",
+    "family": "2",
+    "overlay": "minimum declared child reading cost; geometry measures both projections"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "flow",
+  "id": "positive-conservative",
+  "title": "Conservative positive predator-prey dynamics",
+  "symbols": {"u": {"positive": true}, "v": {"positive": true}, "a": {"positive": true}, "b": {"positive": true}, "c": {"positive": true}, "d": {"positive": true}},
+  "state": ["u", "v"],
+  "equations": ["u*(a-b*v)", "v*(c*u-d)"],
+  "domain": [{"expression": "u", "relation": ">0"}, {"expression": "v", "relation": ">0"}],
+  "parameter_bounds": {},
+  "queries": ["equilibria", "linear_symmetries", "lyapunov_or_integral", "bifurcation", "periodic_enclosure"],
+  "view": {"parameters": {"a": "1", "b": "1", "c": "1", "d": "1"}, "level": "1", "initial_points": [["2", "1"], ["1/2", "1/2"]]}
+}

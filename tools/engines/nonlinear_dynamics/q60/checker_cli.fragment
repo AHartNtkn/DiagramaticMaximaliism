@@ -1,0 +1,39 @@
+CHECKERS={'flow':check_flow,'convex':check_convex,'curve':check_curve,'distribution':check_distribution}
+
+
+def verify(spec,certificate):
+    keys(certificate,['schema','input_sha256','status','witness','trace'])
+    require(certificate['schema']=='q60-certificate-v1','unknown certificate schema')
+    require(certificate['input_sha256']==digest(spec),'raw input digest mismatch')
+    require(certificate['status']=='certified','no accepted witness for this input')
+    require(spec.get('kind') in CHECKERS,'unsupported mathematical input type')
+    check_raw_domains(spec)
+    operations=check_trace(spec,certificate['trace'])
+    summary=CHECKERS[spec['kind']](spec,certificate['witness'])
+    keys(summary,['claims','data'])
+    require(isinstance(summary['claims'],list) and summary['claims'],'no checked mathematical conclusions')
+    return {'schema':'q60-verdict-v1','status':'Certified','input_sha256':digest(spec),
+            'certificate_sha256':digest(certificate),'kind':spec['kind'],
+            'operations':operations,'claims':summary['claims'],'data':summary['data']}
+
+
+def main():
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('input');parser.add_argument('certificate');parser.add_argument('--out')
+    args=parser.parse_args()
+    try:
+        spec,certificate=load_json(args.input),load_json(args.certificate)
+        result=verify(spec,certificate)
+        code=0
+    except Exception as exc:
+        result={'schema':'q60-verdict-v1','status':'Uncertified diagnostic','error':str(exc),'error_type':type(exc).__name__}
+        code=1
+    text=json.dumps(result,indent=2,sort_keys=True)
+    if args.out:Path(args.out).write_text(text+'\n')
+    print(json.dumps({'status':result['status'],'claims':len(result.get('claims',[])),
+                      **({'error':result['error']} if 'error' in result else {})},sort_keys=True))
+    return code
+
+
+if __name__=='__main__':sys.exit(main())

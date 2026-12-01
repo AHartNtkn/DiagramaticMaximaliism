@@ -1,0 +1,385 @@
+{
+  "charts": [
+    {
+      "id": "raw",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "affine_normalize",
+      "kind": "affine",
+      "matrix": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "offset": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "base": "2",
+      "exponent_max": 0,
+      "exponent_min": -20,
+      "id": "illegal_log",
+      "kind": "log_x"
+    },
+    {
+      "id": "projective_changes_mixtures",
+      "kind": "projective",
+      "matrix": [
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "grid_resolutions": [
+    1,
+    2,
+    3,
+    8,
+    32,
+    128,
+    1024,
+    4096
+  ],
+  "id": "boolean_square",
+  "lines": [
+    {
+      "abc": [
+        "0",
+        "1",
+        "0"
+      ],
+      "id": "f0"
+    },
+    {
+      "abc": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "id": "f1"
+    },
+    {
+      "abc": [
+        "0",
+        "-1",
+        "1"
+      ],
+      "id": "f2"
+    },
+    {
+      "abc": [
+        "1",
+        "0",
+        "0"
+      ],
+      "id": "f3"
+    }
+  ],
+  "notes": "Primitive Boolean rows are bound affinely to vertices. Face incidence is structural; positive nonincidence, orientations and target discrimination have typed noise margins. Projective charts are forbidden when native affine combinations are required.",
+  "points": [
+    {
+      "id": "v00",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "v10",
+      "xy": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "v11",
+      "xy": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "v01",
+      "xy": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "v00_f1",
+      "kind": "line_side",
+      "line": "f1",
+      "point": "v00",
+      "sign": 1
+    },
+    {
+      "id": "v00_f2",
+      "kind": "line_side",
+      "line": "f2",
+      "point": "v00",
+      "sign": 1
+    },
+    {
+      "id": "v10_f2",
+      "kind": "line_side",
+      "line": "f2",
+      "point": "v10",
+      "sign": 1
+    },
+    {
+      "id": "v10_f3",
+      "kind": "line_side",
+      "line": "f3",
+      "point": "v10",
+      "sign": 1
+    },
+    {
+      "id": "v11_f0",
+      "kind": "line_side",
+      "line": "f0",
+      "point": "v11",
+      "sign": 1
+    },
+    {
+      "id": "v11_f3",
+      "kind": "line_side",
+      "line": "f3",
+      "point": "v11",
+      "sign": 1
+    },
+    {
+      "id": "v01_f0",
+      "kind": "line_side",
+      "line": "f0",
+      "point": "v01",
+      "sign": 1
+    },
+    {
+      "id": "v01_f1",
+      "kind": "line_side",
+      "line": "f1",
+      "point": "v01",
+      "sign": 1
+    },
+    {
+      "id": "o0",
+      "kind": "orientation",
+      "points": [
+        "v00",
+        "v10",
+        "v11"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "o1",
+      "kind": "orientation",
+      "points": [
+        "v00",
+        "v10",
+        "v01"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "o2",
+      "kind": "orientation",
+      "points": [
+        "v00",
+        "v11",
+        "v01"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "o3",
+      "kind": "orientation",
+      "points": [
+        "v10",
+        "v11",
+        "v01"
+      ],
+      "sign": 1
+    },
+    {
+      "id": "targets",
+      "kind": "d2",
+      "sites": [
+        "v00",
+        "v10",
+        "v11",
+        "v01"
+      ]
+    }
+  ],
+  "programs": [],
+  "regions": [
+    {
+      "halfplanes": [
+        {
+          "a": [
+            "-1",
+            "0"
+          ],
+          "b": "0"
+        },
+        {
+          "a": [
+            "1",
+            "0"
+          ],
+          "b": "1"
+        },
+        {
+          "a": [
+            "0",
+            "-1"
+          ],
+          "b": "0"
+        },
+        {
+          "a": [
+            "0",
+            "1"
+          ],
+          "b": "1"
+        }
+      ],
+      "id": "raw_rectangle"
+    },
+    {
+      "halfplanes": [],
+      "id": "normalized_rectangle"
+    }
+  ],
+  "required_laws": [
+    "incidence",
+    "convexity",
+    "face_lattice",
+    "affine_combination"
+  ],
+  "schema": "q75.instance.v1",
+  "structures": [
+    {
+      "kind": "incidences",
+      "pairs": [
+        [
+          "v00",
+          "f0"
+        ],
+        [
+          "v00",
+          "f3"
+        ],
+        [
+          "v10",
+          "f0"
+        ],
+        [
+          "v10",
+          "f1"
+        ],
+        [
+          "v11",
+          "f1"
+        ],
+        [
+          "v11",
+          "f2"
+        ],
+        [
+          "v01",
+          "f2"
+        ],
+        [
+          "v01",
+          "f3"
+        ]
+      ]
+    },
+    {
+      "basis": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "bits": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "kind": "boolean_hull",
+      "origin": [
+        "0",
+        "0"
+      ],
+      "points": [
+        "v00",
+        "v10",
+        "v11",
+        "v01"
+      ],
+      "primitive_faces": [
+        "f1",
+        "f2"
+      ]
+    }
+  ],
+  "title": "Boolean exposed faces \u00b7 unit square",
+  "world": "W1"
+}

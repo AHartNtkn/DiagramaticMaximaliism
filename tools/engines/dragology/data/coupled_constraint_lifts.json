@@ -1,0 +1,296 @@
+{
+  "handles": [
+    "h"
+  ],
+  "id": "coupled_constraint_lifts",
+  "initial": "000",
+  "kind": "finite",
+  "labels": {
+    "000": "000",
+    "001": "001",
+    "110": "110",
+    "111": "111"
+  },
+  "layouts": [
+    {
+      "id": "witness_retained",
+      "renders": {
+        "000": {
+          "h": {
+            "h": "30",
+            "kind": "rect",
+            "text": "0",
+            "w": "35",
+            "x": "140",
+            "y": "140"
+          },
+          "left": {
+            "h": "30",
+            "kind": "text",
+            "text": "0",
+            "w": "60",
+            "x": "140",
+            "y": "70"
+          },
+          "right": {
+            "h": "30",
+            "kind": "text",
+            "text": "0",
+            "w": "60",
+            "x": "400",
+            "y": "70"
+          }
+        },
+        "001": {
+          "h": {
+            "h": "30",
+            "kind": "rect",
+            "text": "1",
+            "w": "35",
+            "x": "140",
+            "y": "220"
+          },
+          "left": {
+            "h": "30",
+            "kind": "text",
+            "text": "0",
+            "w": "60",
+            "x": "140",
+            "y": "70"
+          },
+          "right": {
+            "h": "30",
+            "kind": "text",
+            "text": "0",
+            "w": "60",
+            "x": "400",
+            "y": "70"
+          }
+        },
+        "110": {
+          "h": {
+            "h": "30",
+            "kind": "rect",
+            "text": "0",
+            "w": "35",
+            "x": "400",
+            "y": "140"
+          },
+          "left": {
+            "h": "30",
+            "kind": "text",
+            "text": "1",
+            "w": "60",
+            "x": "140",
+            "y": "70"
+          },
+          "right": {
+            "h": "30",
+            "kind": "text",
+            "text": "1",
+            "w": "60",
+            "x": "400",
+            "y": "70"
+          }
+        },
+        "111": {
+          "h": {
+            "h": "30",
+            "kind": "rect",
+            "text": "1",
+            "w": "35",
+            "x": "400",
+            "y": "220"
+          },
+          "left": {
+            "h": "30",
+            "kind": "text",
+            "text": "1",
+            "w": "60",
+            "x": "140",
+            "y": "70"
+          },
+          "right": {
+            "h": "30",
+            "kind": "text",
+            "text": "1",
+            "w": "60",
+            "x": "400",
+            "y": "70"
+          }
+        }
+      }
+    }
+  ],
+  "lift_queries": [
+    {
+      "value": [
+        0,
+        0
+      ],
+      "view": "pair"
+    },
+    {
+      "value": [
+        0,
+        1
+      ],
+      "view": "pair"
+    },
+    {
+      "value": 0,
+      "view": "witness"
+    }
+  ],
+  "models": {
+    "000": [
+      0,
+      0,
+      0
+    ],
+    "001": [
+      0,
+      0,
+      1
+    ],
+    "110": [
+      1,
+      1,
+      0
+    ],
+    "111": [
+      1,
+      1,
+      1
+    ]
+  },
+  "native_profile": {
+    "constraint": "S={(a,b,w) in {0,1}^3 : a=b}; pair projection has two lifts for 00/11 and no lift for 01/10."
+  },
+  "normalization": {
+    "candidate_family": "exactly the listed layouts; no unrestricted rescaling",
+    "coordinate_bound": "1000"
+  },
+  "states": [
+    "000",
+    "001",
+    "110",
+    "111"
+  ],
+  "transitions": [
+    {
+      "handle": "h",
+      "source": "000",
+      "target": "000"
+    },
+    {
+      "handle": "h",
+      "source": "000",
+      "target": "001"
+    },
+    {
+      "handle": "h",
+      "source": "000",
+      "target": "110"
+    },
+    {
+      "handle": "h",
+      "source": "000",
+      "target": "111"
+    },
+    {
+      "handle": "h",
+      "source": "001",
+      "target": "000"
+    },
+    {
+      "handle": "h",
+      "source": "001",
+      "target": "001"
+    },
+    {
+      "handle": "h",
+      "source": "001",
+      "target": "110"
+    },
+    {
+      "handle": "h",
+      "source": "001",
+      "target": "111"
+    },
+    {
+      "handle": "h",
+      "source": "110",
+      "target": "000"
+    },
+    {
+      "handle": "h",
+      "source": "110",
+      "target": "001"
+    },
+    {
+      "handle": "h",
+      "source": "110",
+      "target": "110"
+    },
+    {
+      "handle": "h",
+      "source": "110",
+      "target": "111"
+    },
+    {
+      "handle": "h",
+      "source": "111",
+      "target": "000"
+    },
+    {
+      "handle": "h",
+      "source": "111",
+      "target": "001"
+    },
+    {
+      "handle": "h",
+      "source": "111",
+      "target": "110"
+    },
+    {
+      "handle": "h",
+      "source": "111",
+      "target": "111"
+    }
+  ],
+  "version": 1,
+  "views": [
+    {
+      "id": "pair",
+      "values": {
+        "000": [
+          0,
+          0
+        ],
+        "001": [
+          0,
+          0
+        ],
+        "110": [
+          1,
+          1
+        ],
+        "111": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "witness",
+      "values": {
+        "000": 0,
+        "001": 1,
+        "110": 0,
+        "111": 1
+      }
+    }
+  ],
+  "world": "1"
+}
