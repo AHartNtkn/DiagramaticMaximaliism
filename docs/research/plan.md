@@ -4,7 +4,7 @@
 
 All `52` integrated engines pass exact verification under [`tools/dm.py`](../../tools/dm.py). Two parallel tracks now advance the universal theory and consolidate the repository:
 
-1. **In-repo consolidation (active):** (a) Unify [`docs/framework.md`](../framework.md) and the [`docs/domain-problems/`](../domain-problems/README.md) design guides to fully absorb all proved universal-theory results; (b) weave the universal theory into the actual body chapters of the monograph ([`guide/src/`](../../guide/src/)) and rebuild the PDF; and (c) expand [`tools/build_widget.py`](../../tools/build_widget.py) (`dm.py build`) to cover all four newest engines (`compositional_carriers`, `guarded_3d_proofs`, `task_carrier_synthesis`, `nonlinear_repair`) plus cross-stage repair-to-workbench chaining.
+1. **In-repo consolidation (complete):** [`docs/framework.md`](../framework.md) and the [`docs/domain-problems/`](../domain-problems/README.md) design guides are unified across all `52` engines; the universal theory is woven through Chapters 1–10 of the rebuilt monograph ([`guide/src/`](../../guide/src/)); and [`tools/build_widget.py`](../../tools/build_widget.py) (`dm.py build`) compiles all `9` interactive workbench routes (including `compositional_carriers`, `guarded_3d_proofs`, `task_carrier_synthesis`, `nonlinear_repair`, and one-command `--repair` chaining) with verified headless JS DOM execution.
 2. **External universal-theory research (`7` active open briefs in [`open/`](open/)):**
 
 | Active external line | Next concrete action / checkpoint | Stopping condition |

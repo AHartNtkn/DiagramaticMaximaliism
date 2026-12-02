@@ -54,6 +54,34 @@ Now step from finite tables to a countably infinite _homogeneous_ relational str
   An unordered pair $\{x, y\}$ is pictured intrinsically by its two members $S = \{x, y\}$. By contrast, an equivalence class of infinitely many interchangeable points has $S = emptyset$ and admits no finite intrinsic picture at all.
 ]
 
+== Compositional Multi-Family Discovery and Task-Conditioned Quotients
+
+Real mathematical specifications rarely stay inside a single homogeneous carrier family: a symmetry group acts on a Boolean lattice, a collineation group permutes a projective plane, or a product combines binary switches with nonabelian permutations. Extending the polynomial-time single-family discovery of Chapter 3 to *multi-sorted, coupled, and task-conditioned* finite models yields three core structural laws.
+
+=== 1. Heterogeneous subdirect factorization and relational lifting
+
+Rather than enumerating all meet-irreducible congruences (which explodes to $2^(n-1) - 1$ coatoms even on an $n$-element identity algebra), *greedy pair-avoiding congruence maximization* extracts at most $n - 1$ separating subdirectly irreducible (SI) quotients in polynomial time. On heterogeneous products such as $A_m = \{0, 1\}^m times S_3$ (size $N = 6 dot 2^m$, verified cleanly through $|A| = 48$), compositional factorization automatically routes each factor into its native carrier with logarithmic total dimension $d = m + 3$---where every restricted single-family carrier fails.
+
+Yet factoring an algebra's _operations_ does not automatically factor its _relations_ or _cross-sort maps_:
+
+#theorem-box(title: "Exact Relational Lifting, Cross-Sort Descent, and Factor-vs.-Joint Conflicts")[
+  1. *Exact relational lifting:* Given separating quotients $\{q_i\}$ of an algebra $A$, an $r$-ary relation $R subset.eq A^r$ lifts faithfully without losing distinctions _if and only if_
+     $ R = inter.big_i (q_i^r)^(-1) (q_i^r [R]). $
+     Even a 3-element chain fails this test when `{0, 2}` projects onto all images and admits the false positive `1`; likewise, a 4-state coupled relation can defeat _every_ 2-state SI separating family.
+  2. *Cross-sort kernel descent:* A cross-sort morphism or action $f: A arrow.r B$ descends cleanly across quotients $p$ on $A$ and $q$ on $B$ iff $ker p subset.eq ker(q compose f)$.
+  3. *Typed cross-family couplings & factor-vs.-joint Pareto conflicts:* Coupling heterogeneous carriers across `permute`, `matrix_action`, `affine`, `lattice`, and `projective_linear` interfaces exposes irreducible trade-offs between factor-local optimality and joint coupling. A 3-cycle admits a 1D rational order/rank representation locally, yet coupling it to a rational affine or orthogonal action forces a *2D* $bb(Q)$ carrier (generalizing to prime $p$-cycles via Eisenstein irreducibility, while collapsing back over $bb(F)_3$).
+]
+
+=== 2. Task-conditioned $r$-ary syntactic congruences and the coarsest-only trap
+
+When a finite model comes paired with a specific reader task $T$ on $r$-tuples, we no longer need to separate every pair of elements---only pairs distinguishable by $T$. Computing the *greatest congruence* $theta^*$ whose coordinatewise power satisfies
+$ (theta^*)^r subset.eq ker T $
+recovers the universal task quotient $q_(theta^*) = p compose phi$, enabling dramatic task-conditioned compression (for arbitrary $n$, collapsing an $n$-bit Boolean algebra to a single parity bit).
+
+#counterexample-box(title: "The Coarsest-Only Search Trap")[
+  It is tempting to always collapse a subject to its coarsest task-compatible congruence $theta^*$ first, and only then search for a geometric carrier. That greedy shortcut is *mathematically unsound*: collapsing to $theta^*$ can destroy algebraic or geometric regularity, forcing a higher reader cost or blocking a native table-free carrier altogether, whereas retaining a *strictly finer* congruence embeds cleanly into a low-cost geometric medium. Task-conditioned discovery must therefore search across the congruence lattice above the trivial equality rather than locking blindly onto $theta^*$.
+]
+
 == Shared Meshes, Affine Interpolation, and Exact Metric Axes
 
 Now replace discrete tables by _continuous spaces_ (compact semialgebraic sets over the rationals) with maps and distances between them. Four major results map out what geometry can be synthesized automatically.
@@ -110,5 +138,5 @@ Finally, suppose a domain gives a compact rational semialgebraic state space wit
 ]
 
 #takeaway-box(title: "What Raw Specifications Deliver Automatically")[
-  Single finite models yield nearly everything algorithmically (orbits, fixed-point designs, cross-carrier interpretations, independent cuts, stable congruences, Petri nets, formal concepts). On continua, exact Euclidean metric sharing and semialgebraic observational quotients are completely constructive, whereas simultaneous simplicial meshes, optimal uniform boxicity, subject-wide homogeneous codes, and all-polynomial state updates mark exact computability boundaries.
+  Single finite models yield nearly everything algorithmically (orbits, fixed-point designs, cross-carrier interpretations, independent cuts, stable congruences, Petri nets, formal concepts), while heterogeneous SI factorization, exact relational lifting, cross-family couplings, and $r$-ary syntactic congruences extend discovery across multi-sorted models and reader tasks---provided you avoid the coarsest-only search trap and respect factor-vs.-joint Pareto conflicts. On continua, exact Euclidean metric sharing and semialgebraic observational quotients are completely constructive, whereas simultaneous simplicial meshes, optimal uniform boxicity, subject-wide homogeneous codes, and all-polynomial state updates mark exact computability boundaries.
 ]

@@ -698,7 +698,7 @@ def cmd_list(as_json: bool = False) -> int:
         print(f"      {s.summary}")
     print("\nCross-module pipeline:  python3 tools/dm.py pipeline <input.json> [--engine compositional|uniform]")
     print("Fixed-candidate audit:  python3 tools/dm.py audit <spec.json> [--json] [--out DIR]")
-    print("Interactive workbench:  python3 tools/dm.py build <spec.json> [-o OUT.html] [--title TITLE]")
+    print("Interactive workbench:  python3 tools/dm.py build <spec.json> [-o OUT.html] [--repair] [--title TITLE]")
     return 0
 
 
@@ -803,9 +803,14 @@ def main(argv: list[str] | None = None) -> int:
         "build",
         help="Compile an audited specification into a self-contained interactive HTML/SVG workbench.",
     )
-    p_build.add_argument("input", type=Path, help="Specification JSON file (finite/continuous candidate, interactive repair, visual proof DAG, or algebraic carrier).")
+    p_build.add_argument("input", type=Path, help="Specification JSON file across any of the 9 interactive, proof, or carrier-discovery routes.")
     p_build.add_argument("-o", "--out", type=Path, default=None, help="Output HTML file path.")
     p_build.add_argument("--title", type=str, default=None, help="Optional custom HTML page title.")
+    p_build.add_argument(
+        "--repair",
+        action="store_true",
+        help="Lower a finite candidate/bundle spec into automated interactive repair before building the workbench.",
+    )
     p_build.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable build metadata.")
 
     p_pipe = sub.add_parser("pipeline", help="Run cross-module carrier synthesis + Voronoi/conditioning geometric audit.")
@@ -846,7 +851,7 @@ def main(argv: list[str] | None = None) -> int:
         from audit import AuditSpecError
         from build_widget import build_workbench
         try:
-            res = build_workbench(args.input, out_html=args.out, title=args.title)
+            res = build_workbench(args.input, out_html=args.out, title=args.title, repair=args.repair)
         except (AuditSpecError, RuntimeError, OSError, json.JSONDecodeError) as exc:
             print(f"build error: {exc}", file=sys.stderr)
             return 2

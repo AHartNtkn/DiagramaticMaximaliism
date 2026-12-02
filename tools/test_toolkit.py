@@ -355,39 +355,174 @@ class ToolkitIntegrationTests(unittest.TestCase):
         import shutil
         import tempfile
 
+        # (spec_path, expected_mode, expected_route, repair_flag)
         cases = [
-            (TOOLS_DIR / "examples" / "mixing_hull_audit.json", "finite_workbench", "fixed_candidate_auditor"),
-            (TOOLS_DIR / "engines" / "interactive_repair" / "probes" / "finite_02_fiber.json", "finite_workbench", "interactive_repair"),
-            (TOOLS_DIR / "examples" / "mixing_hull_continuous_audit.json", "continuous_workbench", "symbolic_auditor"),
-            (TOOLS_DIR / "engines" / "multistep_visual_proofs" / "evidence" / "probes" / "01-projection-depth2.json", "proof_dag_workbench", "multistep_visual_proofs"),
-            (TOOLS_DIR / "engines" / "algebraic_carrier_discovery" / "probes" / "fano.spec.json", "algebraic_carrier_workbench", "algebraic_carrier_discovery"),
-            (TOOLS_DIR / "engines" / "algebraic_carrier_discovery" / "probes" / "s4.spec.json", "algebraic_carrier_workbench", "algebraic_carrier_discovery"),
+            (TOOLS_DIR / "examples" / "mixing_hull_audit.json", "finite_workbench", "fixed_candidate_auditor", False),
+            (TOOLS_DIR / "examples" / "mixing_hull_audit.json", "finite_workbench", "interactive_repair", True),
+            (TOOLS_DIR / "engines" / "interactive_repair" / "probes" / "finite_02_fiber.json", "finite_workbench", "interactive_repair", False),
+            (TOOLS_DIR / "examples" / "mixing_hull_continuous_audit.json", "continuous_workbench", "symbolic_auditor", False),
+            (TOOLS_DIR / "engines" / "multistep_visual_proofs" / "evidence" / "probes" / "01-projection-depth2.json", "proof_dag_workbench", "multistep_visual_proofs", False),
+            (TOOLS_DIR / "engines" / "algebraic_carrier_discovery" / "probes" / "fano.spec.json", "algebraic_carrier_workbench", "algebraic_carrier_discovery", False),
+            (TOOLS_DIR / "engines" / "algebraic_carrier_discovery" / "probes" / "s4.spec.json", "algebraic_carrier_workbench", "algebraic_carrier_discovery", False),
+            (TOOLS_DIR / "engines" / "compositional_carriers" / "probes" / "symmetry_on_boolean.json", "compositional_workbench", "compositional_carriers", False),
+            (TOOLS_DIR / "engines" / "compositional_carriers" / "probes" / "greedy_cycle.json", "compositional_workbench", "compositional_carriers", False),
+            (TOOLS_DIR / "engines" / "guarded_3d_proofs" / "evidence" / "reciprocal_guarded.request.json", "guarded_3d_workbench", "guarded_3d_proofs", False),
+            (TOOLS_DIR / "engines" / "guarded_3d_proofs" / "evidence" / "paraboloid_graph.request.json", "guarded_3d_workbench", "guarded_3d_proofs", False),
+            (TOOLS_DIR / "engines" / "task_carrier_synthesis" / "probes" / "02-three-media.json", "task_carrier_workbench", "task_carrier_synthesis", False),
+            (TOOLS_DIR / "engines" / "task_carrier_synthesis" / "probes" / "03-modality-flip.json", "task_carrier_workbench", "task_carrier_synthesis", False),
+            (TOOLS_DIR / "engines" / "task_carrier_synthesis" / "probes" / "04-linked.json", "task_carrier_workbench", "task_carrier_synthesis", False),
+            (TOOLS_DIR / "engines" / "nonlinear_repair" / "probes" / "01_disk.json", "nonlinear_repair_workbench", "nonlinear_repair", False),
+            (TOOLS_DIR / "engines" / "nonlinear_repair" / "probes" / "02_folded_view.json", "nonlinear_repair_workbench", "nonlinear_repair", False),
+            (TOOLS_DIR / "engines" / "nonlinear_repair" / "probes" / "03_curved_cue.json", "nonlinear_repair_workbench", "nonlinear_repair", False),
         ]
+
+        dom_harness = r"""
+const fs = require("fs");
+const vm = require("vm");
+const html = fs.readFileSync(process.argv[2], "utf8");
+const mPay = html.match(/<script id="dm-payload" type="application\/json">([\s\S]*?)<\/script>/);
+const mJs = html.match(/<script>([\s\S]*?)<\/script>/);
+if (!mPay || !mJs) throw new Error("Missing embedded payload or workbench script");
+const payloadText = mPay[1].replace(/<\\\//g, "</");
+
+class MockNode {
+  constructor(tag, ns) {
+    this.tagName = tag.toUpperCase();
+    this.ns = ns || null;
+    this.attrs = {};
+    this.children = [];
+    this.listeners = {};
+    this._text = "";
+    this.className = "";
+    this.value = "";
+    this.selected = false;
+  }
+  setAttribute(k, v) { this.attrs[k] = String(v); if (k === "value") this.value = String(v); }
+  getAttribute(k) { return this.attrs[k] ?? null; }
+  appendChild(c) { this.children.push(c); return c; }
+  addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); }
+  setPointerCapture() {}
+  getBoundingClientRect() { return { left: 0, top: 0, width: 620, height: 430 }; }
+  set innerHTML(v) { this.children = []; this._text = String(v); }
+  get innerHTML() { return this._text; }
+  set textContent(v) { this._text = String(v); }
+  get textContent() { return this._text + this.children.map(c => c.textContent).join(" "); }
+  dispatch(ev, evtObj) {
+    for (const fn of (this.listeners[ev] || []).slice()) {
+      fn(evtObj || { target: this, clientX: 240, clientY: 180, pointerId: 1 });
+    }
+  }
+}
+
+const payloadEl = new MockNode("script");
+payloadEl.textContent = payloadText;
+const toolbar = new MockNode("div");
+const root = new MockNode("main");
+
+const document = {
+  getElementById(id) {
+    if (id === "dm-payload") return payloadEl;
+    if (id === "dm-toolbar") return toolbar;
+    if (id === "dm-root") return root;
+    return null;
+  },
+  createElement(tag) { return new MockNode(tag); },
+  createElementNS(ns, tag) { return new MockNode(tag, ns); },
+  createTextNode(txt) { const n = new MockNode("#text"); n.textContent = String(txt); return n; },
+};
+
+const ctx = vm.createContext({
+  document, console, Math, Number, String, Array, Object, Map, Set, JSON,
+  Boolean, RegExp, parseFloat, parseInt, isNaN, isFinite,
+});
+vm.runInContext(mJs[1], ctx);
+
+function findTags(node, tag, acc = []) {
+  if (node.tagName === tag) acc.push(node);
+  for (const c of node.children) findTags(c, tag, acc);
+  return acc;
+}
+
+const initSvgs = findTags(root, "SVG").length;
+const initButtons = findTags(toolbar, "BUTTON").length;
+const initText = toolbar.textContent + " " + root.textContent;
+
+// Click every toolbar button and verify zero runtime errors
+for (let i = 0; i < initButtons; i++) {
+  const btns = findTags(toolbar, "BUTTON");
+  if (i < btns.length) btns[i].dispatch("click");
+}
+// Exercise range sliders and select controls
+for (const inp of findTags(toolbar, "INPUT")) {
+  inp.value = "0.5";
+  inp.dispatch("input", { target: inp });
+}
+for (const sel of findTags(root, "SELECT")) {
+  if (sel.children.length > 1) {
+    sel.value = sel.children[1].attrs.value || "1";
+    sel.dispatch("change", { target: sel });
+  }
+}
+// Exercise pointer dragging on the primary SVG stage
+const svgsAfter = findTags(root, "SVG");
+if (svgsAfter.length > 0) {
+  const s = svgsAfter[0];
+  s.dispatch("pointerdown", { clientX: 200, clientY: 160, pointerId: 1 });
+  s.dispatch("pointermove", { clientX: 270, clientY: 220, pointerId: 1 });
+  s.dispatch("pointerup", { clientX: 270, clientY: 220, pointerId: 1 });
+}
+
+console.log(JSON.stringify({
+  svgs: initSvgs,
+  buttons: initButtons,
+  svgsAfter: svgsAfter.length,
+  renderedText: initText,
+}));
+"""
+
         has_node = shutil.which("node") is not None
+        seen_routes: set[str] = set()
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
-            for idx, (spec_path, exp_mode, exp_route) in enumerate(cases):
+            harness_path = tmp_dir / "dom_harness.js"
+            harness_path.write_text(dom_harness, encoding="utf-8")
+
+            for idx, (spec_path, exp_mode, exp_route, repair_flag) in enumerate(cases):
                 out_html = tmp_dir / f"wb_{idx}.html"
-                proc = subprocess.run(
-                    [sys.executable, str(TOOLS_DIR / "dm.py"), "build", str(spec_path), "-o", str(out_html), "--json"],
-                    capture_output=True,
-                    text=True,
-                    check=True,
-                )
+                cmd = [sys.executable, str(TOOLS_DIR / "dm.py"), "build", str(spec_path), "-o", str(out_html), "--json"]
+                if repair_flag:
+                    cmd.append("--repair")
+                proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
                 meta = json.loads(proc.stdout)
-                self.assertTrue(meta["verified"])
+                self.assertTrue(meta["verified"], msg=f"unverified build for {spec_path}")
                 self.assertEqual(meta["mode"], exp_mode)
                 self.assertEqual(meta["route"], exp_route)
                 self.assertTrue(out_html.is_file())
+                seen_routes.add(exp_route)
 
                 text = out_html.read_text(encoding="utf-8")
                 self.assertNotIn("sha256", text.lower())
+                m_hdr = re.search(r"<header>(.*?)</header>", text, re.S)
+                self.assertIsNotNone(m_hdr)
+                self.assertEqual(re.findall(r"\b[Qq]\d+\b", m_hdr.group(1)), [], msg=f"Ticket ID leaked into UI header for {spec_path}")
+
                 m_pay = re.search(r'<script id="dm-payload" type="application/json">(.*?)</script>', text, re.S)
                 self.assertIsNotNone(m_pay)
                 payload = json.loads(m_pay.group(1).replace("<\\/", "</"))
                 self.assertTrue(payload["verified"])
-                if exp_mode in ("finite_workbench", "continuous_workbench", "algebraic_carrier_workbench"):
+                if exp_mode in ("finite_workbench", "continuous_workbench", "algebraic_carrier_workbench", "compositional_workbench", "task_carrier_workbench"):
                     self.assertGreater(len(payload["candidates"]), 0)
+                if repair_flag:
+                    self.assertGreaterEqual(len(payload["candidates"]), 2)
+                    self.assertEqual(payload["candidates"][1]["defects"], [])
+                if exp_mode == "guarded_3d_workbench":
+                    self.assertGreater(len(payload["branches"]), 0)
+                    if spec_path.name == "paraboloid_graph.request.json":
+                        self.assertTrue(payload["has_3d"])
+                        self.assertTrue(payload["uses_paraboloid"])
+                if exp_mode == "nonlinear_repair_workbench":
+                    self.assertGreater(len(payload["plans"]), 0)
+                    self.assertIsNotNone(payload["geometry"])
 
                 if has_node:
                     scripts = re.findall(r"<script>(.*?)</script>", text, re.S)
@@ -396,6 +531,32 @@ class ToolkitIntegrationTests(unittest.TestCase):
                     js_file.write_text(scripts[0], encoding="utf-8")
                     chk = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
                     self.assertEqual(chk.returncode, 0, msg=chk.stderr)
+
+                    dom = subprocess.run(["node", str(harness_path), str(out_html)], capture_output=True, text=True)
+                    self.assertEqual(dom.returncode, 0, msg=f"Headless DOM failure for {spec_path}: {dom.stderr}")
+                    dom_out = json.loads(dom.stdout)
+                    self.assertGreaterEqual(dom_out["svgs"], 1, msg=f"No SVG rendered for {spec_path}")
+                    self.assertGreaterEqual(dom_out["svgsAfter"], 1, msg=f"SVG lost after interaction for {spec_path}")
+                    self.assertEqual(
+                        re.findall(r"\b[Qq]\d+\b", dom_out["renderedText"]),
+                        [],
+                        msg=f"Ticket ID leaked into rendered DOM text for {spec_path}",
+                    )
+
+        self.assertEqual(
+            seen_routes,
+            {
+                "fixed_candidate_auditor",
+                "interactive_repair",
+                "symbolic_auditor",
+                "multistep_visual_proofs",
+                "algebraic_carrier_discovery",
+                "compositional_carriers",
+                "guarded_3d_proofs",
+                "task_carrier_synthesis",
+                "nonlinear_repair",
+            },
+        )
 
     def test_audit_auto_routes_compositional_guarded_task_nonlinear(self) -> None:
         comp_probe = TOOLS_DIR / "engines" / "compositional_carriers" / "probes" / "symmetry_on_boolean.json"

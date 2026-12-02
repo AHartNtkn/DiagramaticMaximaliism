@@ -97,6 +97,35 @@ Now scale up from one finite graph to an _infinite regular family_ of state grap
   *Why:* A finite-state comparator induces a regular 2-colouring via permutation sign (parity of inverted handle pairs), because every adjacent swap flips sign. Encoding Turing machine halting into regular 2-colourability of bounded-degree padded forests via odd-length routing paths turns comparator existence into halting.
 ]
 
-#takeaway-box(title: "Choosing a Swap or Token-Order Display")[
-  Want one affine-symmetric convex polytope for swaps? Only paths work ($P_n$). Want multiple partial convex panes? Check admissible ordered partitions (stars and cliques pass), but accept affine dimension $n - 1$---unless you drop affine symmetry, where flat crossing-free arcs work up to $P_4$. Starting from a raw finite move graph? Distance cuts decide exact token-order displays and minimize token count; across growing regular families, use per-size search or budgeted synthesis rather than searching for a universal finite-state comparator test.
+== Grammar-Relative Carrier Discovery and Algebraic Scaling
+
+Discovering tokens from a move graph is a special case of the blank-page problem: _given an opaque finite specification---operations, relations, and equations, with no domain tags and no supplied medium---can an algorithm synthesize a table-free geometric carrier automatically?_ Two sharp barrier theorems prove why discovery must be *grammar- and policy-relative*:
+
+#counterexample-box(title: "Two Barriers Against Unrestricted Carrier Discovery")[
+  1. *One-hot mixed-clone collapse:* Clone membership alone never blocks lookup tables. Encoding each element $a in A$ as a basis vector $e_a$ and setting
+     $ F_b (x_1, dots, x_k) = max_(f(a_1, dots, a_k) = b) min_i (x_i)_(a_i) $
+     realizes _every_ finite algebra and relation with ambient Tier-$sans(A)$ absorption inside an unrestricted mixed clone. Genuine anti-table-cheat discovery therefore restricts programs to *arity-bounded, same-coordinate primitives without source-state indexing*, yielding exact residual-separation criteria, complete finite universal Horn obstructions ($Gamma_A arrow.r.double x_a = x_b$ or $Gamma_A arrow.r.double R(x_t)$), initial quotients $A slash theta_K(A)$, and genuine Pareto non-uniqueness (e.g., a 2-state involution yields incomparable table-free carriers across $[0, 1]$, Euclidean $\{0, 1\}$, and $S_2$ matchings, whereas 2-state NAND is obstructed across every direct product of two-point affine, Euclidean, order, and matching profiles).
+  2. *Adian--Rabin total discovery barrier:* Deciding whether an arbitrary finitely presented group admits a faithful finite-strand permutation carrier reduces to group finiteness, hence is *undecidable*.
+]
+
+Beyond exhaustive two-point or 31-profile multi-point pool search (which scales exponentially in $|A|$), *structure-driven algebraic carrier discovery* achieves strict compression $0 < d < |A|$ in *polynomial time* up to $|A| = 64$ across four canonical families:
+
+#guide-table(
+  columns: (1.35fr, 1.85fr, 1.6fr),
+  full: true,
+  headers: ("Algebraic Carrier Family", "Polynomial-Time Constructive Discovery", "Sharp Obstruction & Scale"),
+  rows: (
+    ([*Birkhoff / Dilworth distributive lattices*], [Extract join-irreducibles $J(L)$ and compute exact minimum dimension $d_"min" = "width"(J(L))$ via bipartite matching (`boolean6`, $|A|=64 arrow.r d=6$).], [Closed 5-element $M_3$ and $N_5$ sublattice obstructions; poset dimension $<= 3$ in general is NP-complete.]),
+    ([*Scalar matrix-affine quotients*], [Compute universal quotient $U = V slash W$ over $bb(Q)$ and $bb(F)_(2,3,5,7)$ with scalar compression ($d = 1$ over $bb(Q)$, $ceil(log_p n)$ over $bb(F)_p$; $|A|=64 arrow.r d=6$).], [Cyclotomic lower bound $p - 1$ for $p$-cycles; fixed-matrix-affine obstruction for $R_8$ (resolved by 2D nonlinear reflections).]),
+    ([*Compressed group actions*], [Polynomial structural subgroup search ($<= 3$ coset orbits) and exact rational reduced permutation modules $G = I + J = X X^T$ in $\{-1, 0, 1\}$ ($S_4$: $|A|=24 arrow.r d=4$).], [Exact prime-power cyclic obstruction $mu(C_(p^k)) = p^k$ (no nontrivial compression below order).]),
+    ([*Synthetic prime $P G(2, p)$*], [Planar-ternary-ring coordinatization directly from incidence tables without pool search (Fano, $P G(2,3)$, $P G(2,5)$ with $|A|=31$).], [Exact characteristic obstructions ($det = -2$ for Fano, $det = 3$ for $P G(2,3)$, $p$-step addition cycles for $p >= 5$); general matroids are $exists bb(R)$-complete.]),
+  ),
+)
+
+#sidenote(title: "Real vs. rational dim")[
+  Complete rational squared-distance tables are decidable in polynomial time over $bb(R)$ via exact Schur-complement Gram rank, yet real and rational dimensions split sharply: a unit equilateral triangle embeds in real dimension 2 but requires *rational* dimension 4.
+]
+
+#takeaway-box(title: "Choosing a Swap, Token-Order, or Algebraic Carrier")[
+  Want one affine-symmetric convex polytope for swaps? Only paths work ($P_n$); partial convex panes rescue stars at affine dimension $n - 1$. Starting from a raw finite move graph? Distance cuts decide exact token-order displays. Starting from an opaque finite algebra or incidence table? Declare an arity-bounded, source-index-free grammar to defeat one-hot cheating, then invoke polynomial-time algebraic discovery (Birkhoff/Dilworth lattices, matrix-affine quotients, compressed group actions, or synthetic $P G(2, p)$) before falling back to pool enumeration---or decompose heterogeneous multi-family subjects using the compositional discovery machinery of Chapter 4.
 ]

@@ -91,6 +91,32 @@ Both systems present the _exact same mathematical category_ $bold(P)$. Therefore
   - *Finite-category multiplication tables:* Accepted _if and only if_ the category is discrete (every arrow is an identity), because contracting $f compose "id"_B$ forces the opaque label of $f$ to equal the label of $"id"_B$.
 ]
 
+== Intrinsic Diagrammaticity: Law Absorption, Interior Unification, and the Audit Loop
+
+Wire gluing vs. serialized lists is a single instance of a universal phenomenon: _semantic faithfulness alone never separates genuine geometry from a disguised lookup table_. To make "intrinsically diagrammatic" mathematically sharp across arbitrary subjects, we evaluate a candidate substrate relative to its declared native operations, local rewrite schemas, and external verifiers. Every mathematical law of the subject then falls invariantly into one of four tiers:
+
+- *Ambiently absorbed ($sans(A)$):* Holds automatically on every well-formed configuration without extra checks (e.g., bijection and associativity on permutation wires, or energy conservation on level sets where $d H(X) = 0$).
+- *Locally enforced ($sans(L)$):* Restored by table-free local rewrites (such as adjacent free-group cancellation).
+- *Extrinsically policed ($sans(E)$):* Requires an external verifier or lookup table.
+- *Unsupported ($sans(U)$):* Violated or unexpressible in the substrate.
+
+Under an explicit reading map $d_b: Q_b arrow.r cal(A)_b$ recovering legal states from geometric configurations, *exact coverage* holds _if and only if_ every well-formed configuration reads as a legal state ($d_b(Q_b) subset.eq cal(M)_b$) _and_ $d_b$ is injective (ruling out redundant encodings such as transitive edges in a Hasse diagram). As we will prove in Chapters 3 and 4, this boundary is necessarily *grammar- and policy-relative*: without arity-bounded, source-index-free geometric primitives, one-hot encoding inside an unrestricted mixed clone would absorb _every_ finite operation table trivially.
+
+#sidenote(title: "Shared interior vs. bridges")[
+  A single domain-agnostic kernel (`interior_unification`) executes all seven abstract interior laws across discrete algebra, order, convex geometry, and descent---while sharp impossibility proofs show why classical domain bridges cannot be collapsed away.
+]
+
+#theorem-box(title: "Interior Unification vs. Sharp Non-Collapse")[
+  Across contrasting mathematical regimes, seven abstract interior theorem families share a single domain-agnostic foundation: (1) coherent idempotent normalizers ($e^2 = e$, $e f(e x) = e f(x)$) unifying passive and active equational enforcement; (2) exact coverage retractions and transport defects; (3) Galois polarity closure $n(A) subset.eq c_P(A)$ with primal--dual separation; (4) product evaluation embeddings with capacity bound $k r >= |W|$; (5) Chu transport $(u A)^(perp_2) = v^(-1)(A^(perp_1))$ tracking reflected and lost obstructions; (6) interior limits and spanning-tree loop holonomy; and (7) exact feasibility factorization through an observer iff every fibre is feasibility-homogeneous.
+
+  Equally sharply, _interior unification does not collapse the classical bridges of mathematics_:
+  - Rationalization ($A times.o bb(Q)$), convexification, and rational abelianization ($G arrow.r G_"ab" times.o bb(Q)$) preserve exact realizability _if and only if_ the target is saturated, rationally convex, or torsion-free abelian respectively (witnessed by $S_3$ and the integer Heisenberg group).
+  - Finite-catalog Galois closure matches ambient consequence iff the catalog is *countermodel-complete* (compactness alone fails uniformly on $x^N = 1$ vs. $C_(N+1)$).
+  - Classical regime bridges---Geiger Pol--Inv, closed-cone Farkas separation (failing unrestricted spectrahedra via a $2 times 2$ weakly infeasible PSD witness), composite-modulus integral annihilators ($4 x = 2$), and nonabelian holonomy---cannot be eliminated, whereas *interior signature amalgamation* combines regimes without forcing Eckmann--Hilton interchange.
+]
+
+This structural backbone drives an end-to-end engineering workflow in the companion toolkit (`tools/dm.py`): start from an unambiguous specification or candidate diagram, run `dm.py audit` to classify law absorption, visual-cue warrant, interactive epistemic access, multi-view commutation, and geometric conditioning, apply automated defect repair whenever no topological or algebraic obstruction blocks it (Chapter 8), and compile certified interactive offline HTML/SVG workbenches directly via `dm.py build`.
+
 == What Passes Between Views: Fibres, Metrics, Actions, and Histories
 
 The same fibre-and-invariance discipline produces five crisp, immediately usable constructions for everyday mathematical objects.
@@ -132,5 +158,5 @@ Two final finite-table constructions illustrate how much geometry a raw composit
 - *What two commuting actions actually draw:* Given two commands $f, g$ and a state $s$, evaluate $s, f(s), g(s), g(f(s)), f(g(s))$ and merge occurrences iff the table equates them. Two independent bit-flips draw a genuine four-corner square; assigning _both_ commands to flip bit 1 still commutes, yet collapses the picture to two states bouncing back and forth; setting a bit to `0` vs. `1` fails commutation and keeps endpoints apart. Right angles, equal edge lengths, and shaded interiors are all _display conventions_ added after the algebra.
 
 #takeaway-box(title: "First Principle of Diagrammatic Design")[
-  Before drawing anything, separate the *mathematical object* from its *presentations* and from *extra choices* (orderings, complements, factorizations, layout angles). Use fibre constancy to check what passes between views, stabilizer fixed points to check what is canonical without arbitrary names, and gluing-plus-contraction to verify that geometry is performing the operation rather than disguising a table lookup.
+  Before drawing anything, separate the *mathematical object* from its *presentations* and from *extra choices* (orderings, complements, factorizations, layout angles). Classify laws into $sans(A) slash sans(L) slash sans(E) slash sans(U)$ relative to an explicit native grammar, distinguish shared interior unification from domain-specific bridges, use fibre constancy and stabilizer fixed points to check what transfers canonically, and verify candidates end-to-end with `dm.py audit` and `dm.py build`.
 ]

@@ -87,6 +87,48 @@ Five crisp theorems classify every natural dragging guarantee:
    - *Universal $+1$ constructive algorithm:* For _every_ $n$ and _every_ subgroup $H <= S_n$, a terminating algorithm constructs a working open cover using at most *$r_"opt" + 1$ modes* (searching for an $S_n$-equivariant map to the $r$-fold join of $S_n / H$ that becomes ordinarily nullhomotopic).
    - *Exact classifications:* 1 mode iff $H = S_n$; 2 modes iff $H = A_n$; the *4-mode budget is completely decided for every input*; exact optima are computed for every subgroup at $n <= 5$, $n = 10$, and $n = 14$. Look at the surprise at $n = 10$: selecting *1 distinguished point* costs *6 modes*, whereas selecting an *unordered pair* costs *9 modes*---the exact same cost as naming all 10 points. (Closing the remaining $plus.minus 1$ exact-optimum gap for arbitrary subgroups, such as 3 vs. 4 modes for transitive 6-point actions of $A_5$ and $S_5$, remains open, while the constructive $+1$ cover already supplies a working interface.)
 
+== Manipulative Epistemology, Fixed-Candidate Auditing, and Automated Repair
+
+Why does dragging a diagram teach a learner things a static screenshot cannot? Formalizing interactive access under a fixed observation vocabulary yields a *strict four-level epistemic hierarchy* alongside unified fixed-candidate auditing (`dm.py audit`), offline HTML/SVG workbench compilation (`dm.py build`), and automated defect repair across finite, piecewise-linear, and affine domains.
+
+#theorem-box(title: "Strict Four-Level Epistemic Hierarchy & Unified Auditing")[
+  Under a fixed observation vocabulary, interactive access strictly refines distinguishability across four levels:
+  $ cal(E)_0 subset.neq cal(E)_1 subset.neq cal(E)_2 subset.neq cal(E)_3, $
+  - *$cal(E)_0$ (static single snapshot):* Sees only the current displayed observation $O(x)$.
+  - *$cal(E)_1$ (memoryless reachable-set dragging):* Exposes $(O(x), \{O(z) : z in "Reach"_A (x)\})$, revealing interactive invariants and refuting accidental cues via $"Reach"_(cal(G))(x) inter \{not p\} eq.not emptyset$. (Crucial subtlety: allowing _endpoint programming_ collapses $cal(E)_1$ into $cal(E)_2$.)
+  - *$cal(E)_2$ (path/history-aware manipulation):* Exposes transition-system hysteresis latches and base-return loop holonomy.
+  - *$cal(E)_3$ (coupled multi-view editing):* Exposes multi-view repair non-commutation and equivariant lift obstructions (certified by the exact orbit-admissible criterion $F_"orbit" (u) eq.not emptyset$, which strictly refines stabilizer-only checking).
+
+  Minimal separating models have sizes 3, 3, and 4 (with a combined 10-state strict witness). Both finite candidates (21-coordinate non-scalarized Pareto verdicts balancing table-freeness, cue refutation, commutation, orbit lifts, and exact rational `grid_margin`/`voronoi_margin` against sharp $2^(-(n+1))$ midpoint-chain and $d >= N - 1$ Euclidean penalties) and arbitrary-dimension semialgebraic continuous candidates (exact CAD, finite-jet commanded jump strata $Sigma_(cal(G))$, rational-view commutation, and 7-axis Pareto verdicts) are audited directly via `dm.py audit`.
+]
+
+When an audit flags a defect in a finite, rational piecewise-linear (PL), or rational affine diagram, four constructive repair theorems tell us exactly when the defect can be healed automatically and when a multi-defect conflict forces a Pareto choice:
+
+1. *Multi-view commutation & minimal enrichment:* Repair $R$ commutes cleanly with view projection $pi$ _if and only if_ $ker pi subset.eq ker(pi R)$. When commutation fails, passing to the coarsest auxiliary enrichment kernel $K = ker pi inter ker(pi R)$ restores diagonal commutation with exact alphabet bounds ($sum n_v$ joint labels and $max n_v$ auxiliary symbols).
+2. *Semantic cue repair:* Warranted observable cues form a complete powerset lattice with greatest element $I_O (H)$; pair discrimination is characterized by bipartiteness, while an observation-kernel obstruction $ker O subset.eq.not ker 1_B$ certifies that no cue repair over $O$ can rescue a task without changing the view itself.
+3. *Unrestricted rational affine chart rescaling & symbolic Pareto frontiers:* Over arbitrary rational affine charts $(A, b)$ mapping into $[L, U]^d$, exact half-open cell-array linear feasibility computes the complete symbolic two-objective Pareto frontier (`grid_margin` vs. `task_radius`) alongside exact viewport packing bounds $N = product (floor(U_j / h + 1/2) - floor(L_j / h + 1/2) + 1)$. Even in 1D, exact rational suprema need not be attained: on $\{0, 4/5, 1\}$ inside $[-1/10, 19/10]$, `grid_margin = 8/45` is attained whereas `task_radius = 1/5` is an unattained supremum.
+4. *Multi-defect non-collapse:* Greedy sequential repair is unsound: a minimal 3-state two-view conflict proves that repairing defects one at a time fails where joint synthesis succeeds, and the non-scalarizable frontier $\{(0, 3), (1, 1), (3, 0)\}$ proves no single linear weight vector recovers every Pareto-optimal repair.
+
+== Nonlinear Curved Continuous Repair and Topological Obstructions
+
+Move now from polyhedral and affine charts to *curved nonlinear semialgebraic manifolds in $bb(R)^d$ ($d >= 2$)* (such as circles, spheres, ellipsoidal bands, and folded algebraic curves). Five sharp results separate what curved interactive repair can synthesize cleanly from irreducible topological and algebraic walls:
+
+#guide-table(
+  columns: (1.45fr, 1.8fr, 1.55fr),
+  full: true,
+  headers: ("Curved Repair Phenomenon", "Exact Constructive Law", "Sharp Obstruction or Separation"),
+  rows: (
+    ([*Global retraction & jump-locus repair*], [Excising the minimal jump locus $Sigma$ yields an exact algebraic radial repair on $M without Sigma$, with exact spectral Federer reach $sqrt(lambda_"min") / lambda_"max"$ and certified rational operator-norm collar $mu / Lambda^2$.], [*Split-inclusion homology obstruction* (prototypically $S^1 subset D^2$) forbids any continuous retraction $M arrow.r L$; *Skopenkov undecidability transfer* makes continuous retractability of basic-closed polynomial sets undecidable already in fixed $bb(R)^9$.]),
+    ([*Nonlinear view commutation & folds*], [Exact un-divided Sturm/GCD discriminant chains certify fold loci, and coarsest continuous refinement $(pi, pi compose R)$ restores commutation across folded sheets.], [Exact *fibre-ball commutation obstructions* block commutation for $alpha < 1$; Euclidean sheet splitting $(x, "sgn"(y))$ fails closedness for $d = 2, beta > 1$.]),
+    ([*Curved semantic cues*], [Single-threshold quadratic cues cleanly separate concentric nested quadratic bodies.], [*Degree-1 vs. degree-2 separation:* No linear (degree-1) single-threshold cue can isolate an inner nested quadratic body without bleeding across the outer shell.]),
+    ([*2D/3D curved-wall chart optima & PL separation*], [Exact centered diagonal chart optimization decides viewport and grid optima inside the declared budget.], [Certified *unattained irrational ($sqrt(2)$) and rational boundary-collapse (`50/49`)* suprema; universal curved-wall grid obstructions; sharp *PL collar separation* from exact curved law absorption.]),
+  ),
+)
+
+#sidenote(title: "Honest symbolic ceiling")[
+  For curved geometries beyond single positive-definite quadratic bands and quadratic-in-one-variable plane curves (such as general cubics or multi-equation curved intersections), the repair engine honestly reports `INCONCLUSIVE` rather than approximating with floats.
+]
+
 #takeaway-box(title: "Honest Promises for Editable & Draggable Interfaces")[
-  Keep five promises strictly distinct: (1) _read-only Hamming or spatial locality_ (decidable on words and same-rank trees), (2) _per-edge local undo_ (decidable with optimal radius), (3) _global path-independent local undo_ (NP-complete on finite spaces; undecidable on unbounded words), (4) _offline drag lifting vs. continuous online causal lifting_ (open maps vs. covering maps on finite fibres), and (5) _stateless open modes_ (constructive within $+1$ mode for every symmetry group, plus separate handoff rules for live drags).
+  Keep seven promises strictly distinct: (1) _read-only Hamming or spatial locality_ (decidable on words and same-rank trees), (2) _per-edge local undo_ (decidable with optimal radius), (3) _global path-independent local undo_ (NP-complete on finite spaces; undecidable on unbounded words), (4) _offline drag lifting vs. continuous online causal lifting_ (open maps vs. covering maps on finite fibres), (5) _stateless open modes_ (constructive within $+1$ mode for every symmetry group), (6) _epistemic access level $cal(E)_0..cal(E)_3$ and automated finite/PL/affine repair_ (audit via `dm.py audit`, avoid greedy sequential repair, preserve unattained rational suprema), and (7) _curved nonlinear repair_ (respect split-inclusion homology obstructions like $S^1 subset D^2$, excise minimal jump loci with certified rational Federer-reach collars, and distinguish degree-2 curved cues and exact curved law absorption from linear or PL approximations).
 ]
