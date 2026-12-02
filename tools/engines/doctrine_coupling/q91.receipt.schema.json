@@ -1,0 +1,3168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:diagramaticmaximalism:q91:schema:1",
+  "title": "Q91 finite/rational pipeline, proof terms, receipts, and bundles",
+  "description": "Structural vocabulary for the exact checker. This does not enforce lexical duplicate-key/no-float rules or replace semantic checking of dimensions, equations, references, sorted canonical results, native extraction consistency, scope, costs, or hashes. Arbitrary native JSON is evidence only. All derived output values must equal checker.py materialization.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Pipeline"
+    },
+    {
+      "$ref": "#/$defs/Proofs"
+    },
+    {
+      "$ref": "#/$defs/Receipt"
+    },
+    {
+      "$ref": "#/$defs/Bundle"
+    },
+    {
+      "$ref": "#/$defs/Verification"
+    }
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "AtomId": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "::"
+      }
+    },
+    "Hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "Json": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        }
+      ]
+    },
+    "Rational": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "pattern": "^[+-]?[0-9]+(?:/[1-9][0-9]*)?$"
+        }
+      ],
+      "description": "Integer token or exact rational string. The checker rejects decimal/exponent numeric tokens and booleans before semantic validation."
+    },
+    "RationalString": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(?:/[1-9][0-9]*)?$",
+      "description": "Checker outputs use reduced Fraction strings; the checker verifies reduction and exact expected output by recomputation."
+    },
+    "Vector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Rational"
+      }
+    },
+    "PositiveDimensionVector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Rational"
+      },
+      "minItems": 1
+    },
+    "Matrix": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Vector"
+      }
+    },
+    "PointList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PositiveDimensionVector"
+      },
+      "minItems": 1
+    },
+    "Index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "IndexVector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Index"
+      }
+    },
+    "IndexPair": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/Index"
+        },
+        {
+          "$ref": "#/$defs/Index"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": false
+    },
+    "IdList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Id"
+      },
+      "uniqueItems": true
+    },
+    "CostVector": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/Rational"
+        },
+        {
+          "$ref": "#/$defs/Rational"
+        },
+        {
+          "$ref": "#/$defs/Rational"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3,
+      "items": false
+    },
+    "CostStrings": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/RationalString"
+        },
+        {
+          "$ref": "#/$defs/RationalString"
+        },
+        {
+          "$ref": "#/$defs/RationalString"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3,
+      "items": false
+    },
+    "Norm": {
+      "enum": [
+        "L_inf",
+        "L1",
+        "L2_squared"
+      ]
+    },
+    "Binding": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Id"
+        },
+        "source_key": {
+          "const": "point"
+        },
+        "target_key": {
+          "const": "point"
+        }
+      },
+      "required": [
+        "source",
+        "source_key",
+        "target_key"
+      ],
+      "additionalProperties": false
+    },
+    "Term": {
+      "oneOf": [
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "var"
+            },
+            {
+              "$ref": "#/$defs/Index"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2,
+          "items": false
+        },
+        {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "op"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/Term"
+          },
+          "minItems": 2
+        }
+      ]
+    },
+    "Equation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "left": {
+          "$ref": "#/$defs/Term"
+        },
+        "right": {
+          "$ref": "#/$defs/Term"
+        }
+      },
+      "required": [
+        "id",
+        "variables",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "Operation": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "output": {
+          "$ref": "#/$defs/Id"
+        },
+        "table": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Index"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "inputs",
+        "output",
+        "table"
+      ],
+      "additionalProperties": false
+    },
+    "FiniteAlgebra": {
+      "type": "object",
+      "properties": {
+        "sorts": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "operations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Operation"
+          }
+        },
+        "laws": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Equation"
+          }
+        }
+      },
+      "required": [
+        "sorts",
+        "operations",
+        "laws"
+      ],
+      "additionalProperties": false
+    },
+    "Region": {
+      "type": "object",
+      "properties": {
+        "A": {
+          "$ref": "#/$defs/Matrix"
+        },
+        "b": {
+          "$ref": "#/$defs/Vector"
+        },
+        "point": {
+          "$ref": "#/$defs/PositiveDimensionVector"
+        },
+        "weights": {
+          "$ref": "#/$defs/PositiveDimensionVector"
+        },
+        "law_ids": {
+          "$ref": "#/$defs/IdList"
+        }
+      },
+      "required": [
+        "A",
+        "b",
+        "point",
+        "weights"
+      ],
+      "additionalProperties": false
+    },
+    "BoundRegion": {
+      "type": "object",
+      "properties": {
+        "A": {
+          "$ref": "#/$defs/Matrix"
+        },
+        "b": {
+          "$ref": "#/$defs/Vector"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PositiveDimensionVector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weights": {
+          "$ref": "#/$defs/PositiveDimensionVector"
+        },
+        "law_ids": {
+          "$ref": "#/$defs/IdList"
+        }
+      },
+      "required": [
+        "A",
+        "b",
+        "point",
+        "weights"
+      ],
+      "additionalProperties": false
+    },
+    "Symmetry": {
+      "type": "object",
+      "properties": {
+        "matrix": {
+          "$ref": "#/$defs/Matrix"
+        },
+        "permutation": {
+          "$ref": "#/$defs/IndexVector"
+        }
+      },
+      "required": [
+        "matrix",
+        "permutation"
+      ],
+      "additionalProperties": false
+    },
+    "Edge": {
+      "type": "object",
+      "properties": {
+        "ends": {
+          "$ref": "#/$defs/IndexPair"
+        },
+        "squared_length": {
+          "$ref": "#/$defs/Rational"
+        }
+      },
+      "required": [
+        "ends",
+        "squared_length"
+      ],
+      "additionalProperties": false
+    },
+    "Geometry": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "$ref": "#/$defs/PointList"
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Edge"
+          }
+        },
+        "symmetry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Symmetry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vertex": {
+          "$ref": "#/$defs/Index"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PositiveDimensionVector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "points",
+        "edges",
+        "symmetry",
+        "vertex"
+      ],
+      "additionalProperties": false
+    },
+    "Metric": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "$ref": "#/$defs/PointList"
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "norm_tag": {
+          "$ref": "#/$defs/Norm"
+        },
+        "scale_denominator": {
+          "$ref": "#/$defs/Rational"
+        },
+        "space": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "points",
+        "labels",
+        "norm_tag",
+        "scale_denominator"
+      ],
+      "additionalProperties": false
+    },
+    "Task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "Cue": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "fires": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        },
+        "truth": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "fires",
+        "truth"
+      ],
+      "additionalProperties": false
+    },
+    "Reader": {
+      "type": "object",
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          },
+          "minItems": 1
+        },
+        "observations": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Json"
+            }
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Task"
+          }
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cue"
+          }
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Metric"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "matrix": {
+          "$ref": "#/$defs/Matrix"
+        },
+        "offset": {
+          "$ref": "#/$defs/Vector"
+        }
+      },
+      "required": [
+        "states",
+        "observations",
+        "tasks",
+        "cues",
+        "metric",
+        "point",
+        "matrix",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    "FiniteLaw": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "truth": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "truth"
+      ],
+      "additionalProperties": false
+    },
+    "FiniteRepair": {
+      "type": "object",
+      "properties": {
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          },
+          "minItems": 1
+        },
+        "legal": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Index"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "metric": {
+          "enum": [
+            "hamming",
+            "L1",
+            "bfs"
+          ]
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IndexPair"
+          }
+        },
+        "queries": {
+          "$ref": "#/$defs/IndexVector"
+        },
+        "laws": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FiniteLaw"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IndexPair"
+          }
+        }
+      },
+      "required": [
+        "states",
+        "legal",
+        "metric",
+        "edges",
+        "queries",
+        "laws",
+        "rules"
+      ],
+      "additionalProperties": false
+    },
+    "LawProfile": {
+      "type": "object",
+      "properties": {
+        "A": {
+          "$ref": "#/$defs/IdList"
+        },
+        "L": {
+          "$ref": "#/$defs/IdList"
+        },
+        "E": {
+          "$ref": "#/$defs/IdList"
+        },
+        "U": {
+          "$ref": "#/$defs/IdList"
+        }
+      },
+      "required": [
+        "A",
+        "L",
+        "E",
+        "U"
+      ],
+      "additionalProperties": false
+    },
+    "ExternalAttested": {
+      "type": "object",
+      "properties": {
+        "source_schema": {
+          "$ref": "#/$defs/Id"
+        },
+        "source_input": {
+          "$ref": "#/$defs/Json"
+        },
+        "source_output": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "$ref": "#/$defs/Id"
+            }
+          },
+          "required": [
+            "schema"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "source_input_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "source_output_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "law_profile": {
+          "$ref": "#/$defs/LawProfile"
+        },
+        "sound": {
+          "type": "boolean"
+        },
+        "degraded_cues": {
+          "$ref": "#/$defs/IdList"
+        },
+        "cost_vector": {
+          "$ref": "#/$defs/CostVector"
+        },
+        "exact_margin": {
+          "type": "null"
+        },
+        "norm_tag": {
+          "const": "none"
+        },
+        "scale_denominator": {
+          "$ref": "#/$defs/Rational"
+        },
+        "native_checker": {
+          "$ref": "#/$defs/Json"
+        },
+        "source_pin": {
+          "$ref": "#/$defs/Id"
+        },
+        "scope_note": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "source_schema",
+        "source_input",
+        "source_output",
+        "source_input_sha256",
+        "source_output_sha256",
+        "law_profile",
+        "sound",
+        "degraded_cues",
+        "cost_vector",
+        "exact_margin",
+        "norm_tag",
+        "scale_denominator",
+        "native_checker",
+        "source_pin",
+        "scope_note"
+      ],
+      "additionalProperties": false
+    },
+    "Atom_finite_algebra": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AtomId"
+        },
+        "doctrine_tag": {
+          "$ref": "#/$defs/Id"
+        },
+        "kernel": {
+          "const": "finite_algebra"
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "base_cost_vector": {
+          "$ref": "#/$defs/CostVector"
+        },
+        "data": {
+          "$ref": "#/$defs/FiniteAlgebra"
+        },
+        "bind": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "id",
+        "doctrine_tag",
+        "kernel",
+        "scope",
+        "base_cost_vector",
+        "data",
+        "bind"
+      ],
+      "additionalProperties": false
+    },
+    "Atom_polyhedral_repair": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AtomId"
+        },
+        "doctrine_tag": {
+          "$ref": "#/$defs/Id"
+        },
+        "kernel": {
+          "const": "polyhedral_repair"
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "base_cost_vector": {
+          "$ref": "#/$defs/CostVector"
+        },
+        "data": {
+          "$ref": "#/$defs/BoundRegion"
+        },
+        "bind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Binding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "doctrine_tag",
+        "kernel",
+        "scope",
+        "base_cost_vector",
+        "data",
+        "bind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bind": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "point": {
+                    "$ref": "#/$defs/PositiveDimensionVector"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "point": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "point"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Atom_geometry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AtomId"
+        },
+        "doctrine_tag": {
+          "$ref": "#/$defs/Id"
+        },
+        "kernel": {
+          "const": "geometry"
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "base_cost_vector": {
+          "$ref": "#/$defs/CostVector"
+        },
+        "data": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "bind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Binding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "doctrine_tag",
+        "kernel",
+        "scope",
+        "base_cost_vector",
+        "data",
+        "bind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bind": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "point": {
+                    "$ref": "#/$defs/PositiveDimensionVector"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "point": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "point"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Atom_reader": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AtomId"
+        },
+        "doctrine_tag": {
+          "$ref": "#/$defs/Id"
+        },
+        "kernel": {
+          "const": "reader"
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "base_cost_vector": {
+          "$ref": "#/$defs/CostVector"
+        },
+        "data": {
+          "$ref": "#/$defs/Reader"
+        },
+        "bind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Binding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "doctrine_tag",
+        "kernel",
+        "scope",
+        "base_cost_vector",
+        "data",
+        "bind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "bind": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "point": {
+                    "$ref": "#/$defs/Vector"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "point": {
+                    "type": "null"
+                  }
+                },
+                "required": [
+                  "point"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Atom_finite_repair": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AtomId"
+        },
+        "doctrine_tag": {
+          "$ref": "#/$defs/Id"
+        },
+        "kernel": {
+          "const": "finite_repair"
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "base_cost_vector": {
+          "$ref": "#/$defs/CostVector"
+        },
+        "data": {
+          "$ref": "#/$defs/FiniteRepair"
+        },
+        "bind": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "id",
+        "doctrine_tag",
+        "kernel",
+        "scope",
+        "base_cost_vector",
+        "data",
+        "bind"
+      ],
+      "additionalProperties": false
+    },
+    "Atom_external_attested": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AtomId"
+        },
+        "doctrine_tag": {
+          "$ref": "#/$defs/Id"
+        },
+        "kernel": {
+          "const": "external_attested"
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "base_cost_vector": {
+          "$ref": "#/$defs/CostVector"
+        },
+        "data": {
+          "$ref": "#/$defs/ExternalAttested"
+        },
+        "bind": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "id",
+        "doctrine_tag",
+        "kernel",
+        "scope",
+        "base_cost_vector",
+        "data",
+        "bind"
+      ],
+      "additionalProperties": false
+    },
+    "Atom": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Atom_finite_algebra"
+        },
+        {
+          "$ref": "#/$defs/Atom_polyhedral_repair"
+        },
+        {
+          "$ref": "#/$defs/Atom_geometry"
+        },
+        {
+          "$ref": "#/$defs/Atom_reader"
+        },
+        {
+          "$ref": "#/$defs/Atom_finite_repair"
+        },
+        {
+          "$ref": "#/$defs/Atom_external_attested"
+        }
+      ]
+    },
+    "FiniteDomain": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "Seam": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "left": {
+          "$ref": "#/$defs/Id"
+        },
+        "right": {
+          "$ref": "#/$defs/Id"
+        },
+        "left_map": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "right_map": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Json"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "left",
+        "right",
+        "left_map",
+        "right_map"
+      ],
+      "additionalProperties": false
+    },
+    "Bridge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "variables": {
+          "$ref": "#/$defs/IdList"
+        },
+        "allowed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IndexVector"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "variables",
+        "allowed"
+      ],
+      "additionalProperties": false
+    },
+    "FiniteCoupling": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "finite"
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FiniteDomain"
+          },
+          "minItems": 1
+        },
+        "seams": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Seam"
+          }
+        },
+        "bridges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Bridge"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "domains",
+        "seams",
+        "bridges"
+      ],
+      "additionalProperties": false
+    },
+    "PolyhedralCoupling": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "polyhedron"
+        },
+        "A": {
+          "$ref": "#/$defs/Matrix"
+        },
+        "b": {
+          "$ref": "#/$defs/Vector"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "A",
+        "b",
+        "n"
+      ],
+      "additionalProperties": false
+    },
+    "Coupling": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FiniteCoupling"
+        },
+        {
+          "$ref": "#/$defs/PolyhedralCoupling"
+        }
+      ]
+    },
+    "FiniteSquare": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "finite"
+        },
+        "rho": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Index"
+          },
+          "minItems": 1
+        },
+        "pi": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Index"
+          },
+          "minItems": 1
+        },
+        "bar": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Index"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "rho",
+        "pi",
+        "bar"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectionSquare": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "projection"
+        },
+        "region": {
+          "$ref": "#/$defs/Region"
+        },
+        "points": {
+          "$ref": "#/$defs/PointList"
+        },
+        "keep": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "region",
+        "points",
+        "keep"
+      ],
+      "additionalProperties": false
+    },
+    "SymmetrySquare": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "const": "symmetry"
+        },
+        "region": {
+          "$ref": "#/$defs/Region"
+        },
+        "points": {
+          "$ref": "#/$defs/PointList"
+        },
+        "matrix": {
+          "$ref": "#/$defs/Matrix"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "region",
+        "points",
+        "matrix"
+      ],
+      "additionalProperties": false
+    },
+    "Square": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FiniteSquare"
+        },
+        {
+          "$ref": "#/$defs/ProjectionSquare"
+        },
+        {
+          "$ref": "#/$defs/SymmetrySquare"
+        }
+      ]
+    },
+    "CatalogRow": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "laws": {
+          "$ref": "#/$defs/IdList"
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Rational"
+          },
+          "minItems": 1
+        },
+        "margin": {
+          "$ref": "#/$defs/Rational"
+        },
+        "interface": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "id",
+        "laws",
+        "costs",
+        "margin",
+        "interface"
+      ],
+      "additionalProperties": false
+    },
+    "Catalog": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "stage1": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CatalogRow"
+          }
+        },
+        "stage2": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CatalogRow"
+          }
+        },
+        "norm_tag": {
+          "$ref": "#/$defs/Norm"
+        },
+        "scale_denominator": {
+          "$ref": "#/$defs/Rational"
+        }
+      },
+      "required": [
+        "id",
+        "stage1",
+        "stage2",
+        "norm_tag",
+        "scale_denominator"
+      ],
+      "additionalProperties": false
+    },
+    "Conversion": {
+      "type": "object",
+      "properties": {
+        "child": {
+          "$ref": "#/$defs/Id"
+        },
+        "target_norm": {
+          "const": "L_inf"
+        },
+        "target_scale": {
+          "$ref": "#/$defs/Rational"
+        },
+        "value": {
+          "$ref": "#/$defs/Rational"
+        }
+      },
+      "required": [
+        "child",
+        "target_norm",
+        "target_scale",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "Connection": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Id"
+        },
+        "source_key": {
+          "const": "point"
+        },
+        "target": {
+          "$ref": "#/$defs/Id"
+        },
+        "target_key": {
+          "const": "point"
+        }
+      },
+      "required": [
+        "source",
+        "source_key",
+        "target",
+        "target_key"
+      ],
+      "additionalProperties": false
+    },
+    "PullbackBinding": {
+      "type": "object",
+      "properties": {
+        "child": {
+          "$ref": "#/$defs/Id"
+        },
+        "key": {
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "child",
+        "key",
+        "domain"
+      ],
+      "additionalProperties": false
+    },
+    "ProjectionSynchronization": {
+      "type": "object",
+      "properties": {
+        "square": {
+          "$ref": "#/$defs/Id"
+        },
+        "repair": {
+          "$ref": "#/$defs/Id"
+        },
+        "projection": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "square",
+        "repair",
+        "projection"
+      ],
+      "additionalProperties": false
+    },
+    "SymmetrySynchronization": {
+      "type": "object",
+      "properties": {
+        "square": {
+          "$ref": "#/$defs/Id"
+        },
+        "repair": {
+          "$ref": "#/$defs/Id"
+        },
+        "action": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "square",
+        "repair",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "Synchronization": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ProjectionSynchronization"
+        },
+        {
+          "$ref": "#/$defs/SymmetrySynchronization"
+        }
+      ]
+    },
+    "Parameters_PARALLEL_PRODUCT": {
+      "type": "object",
+      "properties": {
+        "margin_conversions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Conversion"
+          }
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Synchronization"
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "Composition_PARALLEL_PRODUCT": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operator": {
+          "const": "PARALLEL_PRODUCT"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "parameters": {
+          "$ref": "#/$defs/Parameters_PARALLEL_PRODUCT"
+        }
+      },
+      "required": [
+        "id",
+        "operator",
+        "children",
+        "scope",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "Parameters_SERIES": {
+      "type": "object",
+      "properties": {
+        "connections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Connection"
+          }
+        },
+        "margin_conversions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Conversion"
+          }
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Synchronization"
+          }
+        }
+      },
+      "required": [
+        "connections"
+      ],
+      "additionalProperties": false
+    },
+    "Composition_SERIES": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operator": {
+          "const": "SERIES"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "parameters": {
+          "$ref": "#/$defs/Parameters_SERIES"
+        }
+      },
+      "required": [
+        "id",
+        "operator",
+        "children",
+        "scope",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "Parameters_PULLBACK": {
+      "type": "object",
+      "properties": {
+        "coupling": {
+          "$ref": "#/$defs/Id"
+        },
+        "assignment": {
+          "$ref": "#/$defs/IndexVector"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PullbackBinding"
+          }
+        },
+        "margin_conversions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Conversion"
+          }
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Synchronization"
+          }
+        }
+      },
+      "required": [
+        "coupling",
+        "assignment",
+        "bindings"
+      ],
+      "additionalProperties": false
+    },
+    "Composition_PULLBACK": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operator": {
+          "const": "PULLBACK"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "parameters": {
+          "$ref": "#/$defs/Parameters_PULLBACK"
+        }
+      },
+      "required": [
+        "id",
+        "operator",
+        "children",
+        "scope",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "Parameters_PARETO_SELECT": {
+      "type": "object",
+      "properties": {
+        "selected": {
+          "$ref": "#/$defs/IdList"
+        },
+        "margin_conversions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Conversion"
+          }
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Synchronization"
+          }
+        }
+      },
+      "required": [
+        "selected"
+      ],
+      "additionalProperties": false
+    },
+    "Composition_PARETO_SELECT": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "operator": {
+          "const": "PARETO_SELECT"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/IdList"
+        },
+        "parameters": {
+          "$ref": "#/$defs/Parameters_PARETO_SELECT"
+        }
+      },
+      "required": [
+        "id",
+        "operator",
+        "children",
+        "scope",
+        "parameters"
+      ],
+      "additionalProperties": false
+    },
+    "Composition": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Composition_PARALLEL_PRODUCT"
+        },
+        {
+          "$ref": "#/$defs/Composition_SERIES"
+        },
+        {
+          "$ref": "#/$defs/Composition_PULLBACK"
+        },
+        {
+          "$ref": "#/$defs/Composition_PARETO_SELECT"
+        }
+      ]
+    },
+    "Pipeline": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "q91.pipeline/1"
+        },
+        "name": {
+          "$ref": "#/$defs/Id"
+        },
+        "contexts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "atoms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Atom"
+          }
+        },
+        "compositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Composition"
+          }
+        },
+        "couplings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Coupling"
+          }
+        },
+        "squares": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Square"
+          }
+        },
+        "catalogs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Catalog"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "name",
+        "contexts",
+        "atoms",
+        "compositions",
+        "couplings",
+        "squares",
+        "catalogs"
+      ],
+      "additionalProperties": false
+    },
+    "QPFeasible": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "feasible"
+        },
+        "point": {
+          "$ref": "#/$defs/PositiveDimensionVector"
+        },
+        "multipliers": {
+          "$ref": "#/$defs/Vector"
+        }
+      },
+      "required": [
+        "status",
+        "point",
+        "multipliers"
+      ],
+      "additionalProperties": false
+    },
+    "Infeasible": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "infeasible"
+        },
+        "multipliers": {
+          "$ref": "#/$defs/Vector"
+        }
+      },
+      "required": [
+        "status",
+        "multipliers"
+      ],
+      "additionalProperties": false
+    },
+    "QPCertificate": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/QPFeasible"
+        },
+        {
+          "$ref": "#/$defs/Infeasible"
+        }
+      ]
+    },
+    "PolyFeasible": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "feasible"
+        },
+        "point": {
+          "$ref": "#/$defs/PositiveDimensionVector"
+        }
+      },
+      "required": [
+        "status",
+        "point"
+      ],
+      "additionalProperties": false
+    },
+    "PolyCertificate": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/PolyFeasible"
+        },
+        {
+          "$ref": "#/$defs/Infeasible"
+        }
+      ]
+    },
+    "SquareProof": {
+      "type": "object",
+      "properties": {
+        "ambient": {
+          "$ref": "#/$defs/QPCertificate"
+        },
+        "other": {
+          "$ref": "#/$defs/QPCertificate"
+        }
+      },
+      "required": [
+        "ambient",
+        "other"
+      ],
+      "additionalProperties": false
+    },
+    "Proofs": {
+      "type": "object",
+      "properties": {
+        "atoms": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/QPCertificate"
+          }
+        },
+        "couplings": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/PolyCertificate"
+          }
+        },
+        "squares": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SquareProof"
+            }
+          }
+        }
+      },
+      "required": [
+        "atoms",
+        "couplings",
+        "squares"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "universe_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "members": {
+          "$ref": "#/$defs/IdList"
+        }
+      },
+      "required": [
+        "universe_sha256",
+        "members"
+      ],
+      "additionalProperties": false
+    },
+    "NormMetadata": {
+      "type": "object",
+      "properties": {
+        "dimension": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "space": {
+          "$ref": "#/$defs/Id"
+        },
+        "quantity": {
+          "enum": [
+            "none",
+            "radius",
+            "squared_radius"
+          ]
+        }
+      },
+      "required": [
+        "dimension",
+        "space",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "WarrantStatus": {
+      "type": "object",
+      "properties": {
+        "provenance": {
+          "enum": [
+            "checked_by_kernel",
+            "external_attested"
+          ]
+        },
+        "sound": {
+          "type": "boolean"
+        },
+        "degraded_cues": {
+          "$ref": "#/$defs/IdList"
+        }
+      },
+      "required": [
+        "provenance",
+        "sound",
+        "degraded_cues"
+      ],
+      "additionalProperties": false
+    },
+    "WarrantKernel": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "enum": [
+                "finite_algebra",
+                "geometry",
+                "reader",
+                "finite_repair",
+                "external_attested"
+              ]
+            },
+            "certificate": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "tag",
+            "certificate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "polyhedral_repair"
+            },
+            "certificate": {
+              "$ref": "#/$defs/QPCertificate"
+            }
+          },
+          "required": [
+            "tag",
+            "certificate"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tag": {
+              "const": "receipt_algebra"
+            },
+            "certificate": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Parameters_PARALLEL_PRODUCT"
+                },
+                {
+                  "$ref": "#/$defs/Parameters_SERIES"
+                },
+                {
+                  "$ref": "#/$defs/Parameters_PULLBACK"
+                },
+                {
+                  "$ref": "#/$defs/Parameters_PARETO_SELECT"
+                }
+              ]
+            }
+          },
+          "required": [
+            "tag",
+            "certificate"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Receipt": {
+      "type": "object",
+      "properties": {
+        "receipt_id": {
+          "$ref": "#/$defs/Id"
+        },
+        "doctrine_tag": {
+          "$ref": "#/$defs/Id"
+        },
+        "schema_version": {
+          "const": "q91.receipt/1"
+        },
+        "operator": {
+          "enum": [
+            "ATOMIC",
+            "PARALLEL_PRODUCT",
+            "SERIES",
+            "PULLBACK",
+            "PARETO_SELECT"
+          ]
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "output_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "absorbed_laws": {
+          "$ref": "#/$defs/IdList"
+        },
+        "enforced_laws": {
+          "type": "object",
+          "properties": {
+            "L": {
+              "$ref": "#/$defs/IdList"
+            },
+            "E": {
+              "$ref": "#/$defs/IdList"
+            }
+          },
+          "required": [
+            "L",
+            "E"
+          ],
+          "additionalProperties": false
+        },
+        "unsupported_laws": {
+          "$ref": "#/$defs/IdList"
+        },
+        "cost_vector": {
+          "$ref": "#/$defs/CostStrings"
+        },
+        "cost_axes": {
+          "const": [
+            "repair",
+            "visual",
+            "sequential"
+          ]
+        },
+        "exact_margin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RationalString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "margin_kind": {
+          "enum": [
+            "exact",
+            "certified_lower_bound",
+            "undefined"
+          ]
+        },
+        "norm_tag": {
+          "enum": [
+            "none",
+            "L_inf",
+            "L1",
+            "L2_squared"
+          ]
+        },
+        "scale_denominator": {
+          "$ref": "#/$defs/RationalString"
+        },
+        "norm_metadata": {
+          "$ref": "#/$defs/NormMetadata"
+        },
+        "warrant_status": {
+          "$ref": "#/$defs/WarrantStatus"
+        },
+        "warrant_kernel": {
+          "$ref": "#/$defs/WarrantKernel"
+        },
+        "output": {
+          "$ref": "#/$defs/Json"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Hash"
+          }
+        },
+        "input_binding": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Binding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt_sha256": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "receipt_id",
+        "doctrine_tag",
+        "schema_version",
+        "operator",
+        "input_sha256",
+        "output_sha256",
+        "scope",
+        "absorbed_laws",
+        "enforced_laws",
+        "unsupported_laws",
+        "cost_vector",
+        "cost_axes",
+        "exact_margin",
+        "margin_kind",
+        "norm_tag",
+        "scale_denominator",
+        "norm_metadata",
+        "warrant_status",
+        "warrant_kernel",
+        "output",
+        "children",
+        "input_binding",
+        "receipt_sha256"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "warrant_kernel": {
+                "properties": {
+                  "tag": {
+                    "const": "finite_algebra"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "$ref": "#/$defs/AlgebraOutput"
+              },
+              "operator": {
+                "const": "ATOMIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "warrant_kernel": {
+                "properties": {
+                  "tag": {
+                    "const": "polyhedral_repair"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "$ref": "#/$defs/QPOutput"
+              },
+              "operator": {
+                "const": "ATOMIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "warrant_kernel": {
+                "properties": {
+                  "tag": {
+                    "const": "geometry"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "$ref": "#/$defs/GeometryOutput"
+              },
+              "operator": {
+                "const": "ATOMIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "warrant_kernel": {
+                "properties": {
+                  "tag": {
+                    "const": "reader"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "$ref": "#/$defs/ReaderOutput"
+              },
+              "operator": {
+                "const": "ATOMIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "warrant_kernel": {
+                "properties": {
+                  "tag": {
+                    "const": "finite_repair"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "$ref": "#/$defs/FiniteRepairOutput"
+              },
+              "operator": {
+                "const": "ATOMIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "warrant_kernel": {
+                "properties": {
+                  "tag": {
+                    "const": "external_attested"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "$ref": "#/$defs/ExternalOutput"
+              },
+              "operator": {
+                "const": "ATOMIC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "warrant_kernel": {
+                "properties": {
+                  "tag": {
+                    "const": "receipt_algebra"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "output": {
+                "$ref": "#/$defs/CompositionOutput"
+              },
+              "operator": {
+                "enum": [
+                  "PARALLEL_PRODUCT",
+                  "SERIES",
+                  "PULLBACK",
+                  "PARETO_SELECT"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Analysis": {
+      "type": "object",
+      "properties": {
+        "couplings": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "squares": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "catalogs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        }
+      },
+      "required": [
+        "couplings",
+        "squares",
+        "catalogs"
+      ],
+      "additionalProperties": false
+    },
+    "Bundle": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "q91.bundle/1"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "proofs": {
+          "$ref": "#/$defs/Proofs"
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Receipt"
+          }
+        },
+        "analysis": {
+          "$ref": "#/$defs/Analysis"
+        },
+        "trust_boundary": {
+          "const": "Finite exact kernel claims; external_attested provenance remains external. Root authenticity requires an externally trusted digest."
+        },
+        "root_sha256": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "schema",
+        "input_sha256",
+        "proofs",
+        "receipts",
+        "analysis",
+        "trust_boundary",
+        "root_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "Verification": {
+      "type": "object",
+      "properties": {
+        "accepted": {
+          "const": true
+        },
+        "schema": {
+          "const": "q91.verification/1"
+        },
+        "root_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "receipts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checked_by_kernel": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "external_attested": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "accepted",
+        "schema",
+        "root_sha256",
+        "input_sha256",
+        "receipts",
+        "checked_by_kernel",
+        "external_attested"
+      ],
+      "additionalProperties": false
+    },
+    "StringVector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RationalString"
+      }
+    },
+    "StringMatrix": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/StringVector"
+      }
+    },
+    "LawResult": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "U"
+          ]
+        },
+        "supported": {
+          "type": "boolean"
+        },
+        "counterexample": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IndexVector"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "tier",
+        "supported",
+        "counterexample"
+      ],
+      "additionalProperties": false
+    },
+    "AlgebraOutput": {
+      "type": "object",
+      "properties": {
+        "laws": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LawResult"
+          }
+        },
+        "sorts": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "laws",
+        "sorts",
+        "size"
+      ],
+      "additionalProperties": false
+    },
+    "QPFeasibleOutput": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "feasible"
+        },
+        "point": {
+          "$ref": "#/$defs/StringVector"
+        },
+        "cost": {
+          "$ref": "#/$defs/RationalString"
+        },
+        "multipliers": {
+          "$ref": "#/$defs/StringVector"
+        }
+      },
+      "required": [
+        "status",
+        "point",
+        "cost",
+        "multipliers"
+      ],
+      "additionalProperties": false
+    },
+    "InfeasibleOutput": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "infeasible"
+        },
+        "multipliers": {
+          "$ref": "#/$defs/StringVector"
+        }
+      },
+      "required": [
+        "status",
+        "multipliers"
+      ],
+      "additionalProperties": false
+    },
+    "QPOutput": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/QPFeasibleOutput"
+        },
+        {
+          "$ref": "#/$defs/InfeasibleOutput"
+        }
+      ]
+    },
+    "AffineSymmetryOutput": {
+      "type": "object",
+      "properties": {
+        "orthogonal": {
+          "const": true
+        },
+        "permutation": {
+          "$ref": "#/$defs/IndexVector"
+        },
+        "matrix": {
+          "$ref": "#/$defs/StringMatrix"
+        },
+        "offset": {
+          "$ref": "#/$defs/StringVector"
+        }
+      },
+      "required": [
+        "orthogonal",
+        "permutation",
+        "matrix",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    "GeometryOutput": {
+      "type": "object",
+      "properties": {
+        "point": {
+          "$ref": "#/$defs/StringVector"
+        },
+        "points": {
+          "$ref": "#/$defs/StringMatrix"
+        },
+        "placement_translation": {
+          "$ref": "#/$defs/StringVector"
+        },
+        "squared_lengths": {
+          "$ref": "#/$defs/StringVector"
+        },
+        "rigidity_rank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "symmetry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AffineSymmetryOutput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "point",
+        "points",
+        "placement_translation",
+        "squared_lengths",
+        "rigidity_rank",
+        "symmetry"
+      ],
+      "additionalProperties": false
+    },
+    "AdequacyResult": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/Id"
+        },
+        "adequate": {
+          "type": "boolean"
+        },
+        "witness": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IndexPair"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "task",
+        "adequate",
+        "witness"
+      ],
+      "additionalProperties": false
+    },
+    "CueResult": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "sound": {
+          "type": "boolean"
+        },
+        "counterexamples": {
+          "$ref": "#/$defs/IndexVector"
+        }
+      },
+      "required": [
+        "id",
+        "sound",
+        "counterexamples"
+      ],
+      "additionalProperties": false
+    },
+    "ReaderOutput": {
+      "type": "object",
+      "properties": {
+        "point": {
+          "$ref": "#/$defs/StringVector"
+        },
+        "adequacy": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/AdequacyResult"
+            }
+          }
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CueResult"
+          }
+        }
+      },
+      "required": [
+        "point",
+        "adequacy",
+        "cues"
+      ],
+      "additionalProperties": false
+    },
+    "FiniteQueryResult": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Index"
+        },
+        "after_local": {
+          "$ref": "#/$defs/Index"
+        },
+        "target": {
+          "$ref": "#/$defs/Index"
+        },
+        "cost": {
+          "$ref": "#/$defs/RationalString"
+        }
+      },
+      "required": [
+        "source",
+        "after_local",
+        "target",
+        "cost"
+      ],
+      "additionalProperties": false
+    },
+    "FiniteRepairOutput": {
+      "type": "object",
+      "properties": {
+        "external_map": {
+          "$ref": "#/$defs/IndexVector"
+        },
+        "local_map": {
+          "$ref": "#/$defs/IndexVector"
+        },
+        "active_map": {
+          "$ref": "#/$defs/IndexVector"
+        },
+        "external_costs": {
+          "$ref": "#/$defs/StringVector"
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FiniteQueryResult"
+          }
+        }
+      },
+      "required": [
+        "external_map",
+        "local_map",
+        "active_map",
+        "external_costs",
+        "queries"
+      ],
+      "additionalProperties": false
+    },
+    "ExternalOutput": {
+      "type": "object",
+      "properties": {
+        "source_schema": {
+          "$ref": "#/$defs/Id"
+        },
+        "source_pin": {
+          "$ref": "#/$defs/Id"
+        },
+        "source_input_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "source_output_sha256": {
+          "$ref": "#/$defs/Hash"
+        },
+        "scope_note": {
+          "$ref": "#/$defs/Id"
+        },
+        "native_checker": {
+          "$ref": "#/$defs/Json"
+        }
+      },
+      "required": [
+        "source_schema",
+        "source_pin",
+        "source_input_sha256",
+        "source_output_sha256",
+        "scope_note",
+        "native_checker"
+      ],
+      "additionalProperties": false
+    },
+    "SynchronizationResult": {
+      "type": "object",
+      "properties": {
+        "requirement": {
+          "$ref": "#/$defs/Synchronization"
+        },
+        "square_sha256": {
+          "$ref": "#/$defs/Hash"
+        }
+      },
+      "required": [
+        "requirement",
+        "square_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "Output_PARALLEL_PRODUCT": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "const": "PARALLEL_PRODUCT"
+        },
+        "trace": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "law_semantics": {
+          "const": "stage-qualified predicates on trace projections"
+        },
+        "cost_aggregation": {
+          "const": "sum_over_declared_children"
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SynchronizationResult"
+          }
+        }
+      },
+      "required": [
+        "operator",
+        "trace",
+        "law_semantics",
+        "cost_aggregation",
+        "synchronization"
+      ],
+      "additionalProperties": false
+    },
+    "Output_SERIES": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "const": "SERIES"
+        },
+        "trace": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "law_semantics": {
+          "const": "stage-qualified predicates on trace projections"
+        },
+        "cost_aggregation": {
+          "const": "sum_over_declared_children"
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SynchronizationResult"
+          }
+        }
+      },
+      "required": [
+        "operator",
+        "trace",
+        "law_semantics",
+        "cost_aggregation",
+        "synchronization"
+      ],
+      "additionalProperties": false
+    },
+    "Output_PULLBACK": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "const": "PULLBACK"
+        },
+        "trace": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "law_semantics": {
+          "const": "stage-qualified predicates on trace projections"
+        },
+        "cost_aggregation": {
+          "const": "sum_over_declared_children"
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SynchronizationResult"
+          }
+        },
+        "assignment": {
+          "$ref": "#/$defs/IndexVector"
+        },
+        "coupling": {
+          "$ref": "#/$defs/Id"
+        }
+      },
+      "required": [
+        "operator",
+        "trace",
+        "law_semantics",
+        "cost_aggregation",
+        "synchronization",
+        "assignment",
+        "coupling"
+      ],
+      "additionalProperties": false
+    },
+    "Output_PARETO_SELECT": {
+      "type": "object",
+      "properties": {
+        "operator": {
+          "const": "PARETO_SELECT"
+        },
+        "trace": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        "law_semantics": {
+          "const": "stage-qualified predicates on trace projections"
+        },
+        "cost_aggregation": {
+          "const": "worst_case"
+        },
+        "synchronization": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SynchronizationResult"
+          }
+        },
+        "selected": {
+          "$ref": "#/$defs/IdList"
+        }
+      },
+      "required": [
+        "operator",
+        "trace",
+        "law_semantics",
+        "cost_aggregation",
+        "synchronization",
+        "selected"
+      ],
+      "additionalProperties": false
+    },
+    "CompositionOutput": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Output_PARALLEL_PRODUCT"
+        },
+        {
+          "$ref": "#/$defs/Output_SERIES"
+        },
+        {
+          "$ref": "#/$defs/Output_PULLBACK"
+        },
+        {
+          "$ref": "#/$defs/Output_PARETO_SELECT"
+        }
+      ]
+    }
+  }
+}

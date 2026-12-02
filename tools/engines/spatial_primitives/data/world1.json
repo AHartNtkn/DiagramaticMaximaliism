@@ -1,0 +1,1405 @@
+{
+  "cases": [
+    {
+      "description": "Three-element midpoint over F3 with fixed coefficients.",
+      "expected": "realizable",
+      "id": "midpoint_f3_fixed",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": [
+            2,
+            2
+          ],
+          "field": 3,
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "The same algebra with synthesized F3 scalar coefficients.",
+      "expected": "realizable",
+      "id": "midpoint_f3_unrestricted",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": 3,
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "Finite nontrivial midpoint closure over Q is impossible.",
+      "expected": "impossible",
+      "id": "midpoint_q_fixed",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": [
+            "1/2",
+            "1/2"
+          ],
+          "field": "Q",
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "The F3 midpoint algebra has no rational scalar-affine realization.",
+      "expected": "impossible",
+      "id": "midpoint_q_unrestricted",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": "Q",
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "Permutation composition in S3 violates mediality.",
+      "expected": "impossible",
+      "id": "s3_scalar_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              0,
+              4,
+              5,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              3,
+              2,
+              5,
+              4,
+              0,
+              1
+            ],
+            [
+              4,
+              5,
+              1,
+              0,
+              3,
+              2
+            ],
+            [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          ],
+          "size": 6,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": "Q",
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "The same mediality obstruction is independent of characteristic.",
+      "expected": "impossible",
+      "id": "s3_scalar_f3",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              0,
+              4,
+              5,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              3,
+              2,
+              5,
+              4,
+              0,
+              1
+            ],
+            [
+              4,
+              5,
+              1,
+              0,
+              3,
+              2
+            ],
+            [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          ],
+          "size": 6,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": 3,
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "A nonabelian group is impossible even for unrestricted rational matrix-affine maps.",
+      "expected": "impossible",
+      "id": "s3_general_matrix_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              0,
+              4,
+              5,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              3,
+              2,
+              5,
+              4,
+              0,
+              1
+            ],
+            [
+              4,
+              5,
+              1,
+              0,
+              3,
+              2
+            ],
+            [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          ],
+          "size": 6,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": false,
+          "field": "Q",
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "The nonabelian group obstruction also applies over F3.",
+      "expected": "impossible",
+      "id": "s3_general_matrix_f3",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              0,
+              4,
+              5,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              3,
+              2,
+              5,
+              4,
+              0,
+              1
+            ],
+            [
+              4,
+              5,
+              1,
+              0,
+              3,
+              2
+            ],
+            [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ]
+          ],
+          "size": 6,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": false,
+          "field": 3,
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "The four-element rectangular band needs different coordinate projections.",
+      "expected": "impossible",
+      "id": "rectangular_scalar_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": "Q",
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "Scalar coefficients over F3 still cannot separate both rectangular factors.",
+      "expected": "impossible",
+      "id": "rectangular_scalar_f3",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": 3,
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "Complementary rational coordinate projections commute.",
+      "expected": "realizable",
+      "id": "rectangular_commuting_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": true,
+          "field": "Q",
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "The same complementary projections work over F3.",
+      "expected": "realizable",
+      "id": "rectangular_commuting_f3",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ],
+            [
+              2,
+              3,
+              2,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": true,
+          "field": 3,
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "A=[[1,1],[0,1]], B=[[1,0],[1,1]] are invertible and do not commute over F2.",
+      "expected": "realizable",
+      "id": "invertible_mix_general_f2",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": false,
+          "field": 2,
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "The same four-element table violates mediality.",
+      "expected": "impossible",
+      "id": "invertible_mix_commuting_f2",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": true,
+          "field": 2,
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "Its mediality failure also excludes every scalar-affine realization.",
+      "expected": "impossible",
+      "id": "invertible_mix_scalar_f2",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              1,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": 2,
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "The map ((a,b),(c,d)) to (b,c) uses noncommuting rational matrices.",
+      "expected": "realizable",
+      "id": "coordinate_mix_general_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              3,
+              3
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              3,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": false,
+          "field": "Q",
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "The coordinate-mixing table violates mediality over every characteristic.",
+      "expected": "impossible",
+      "id": "coordinate_mix_commuting_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              3,
+              3
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              3,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": true,
+          "field": "Q",
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "A rational matrix acts as a three-cycle and the second input is ignored.",
+      "expected": "realizable",
+      "id": "cycle3_commuting_matrix_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": true,
+          "field": "Q",
+          "primitive": "matrix_affine"
+        }
+      }
+    },
+    {
+      "description": "A nontrivial rational scalar map cannot permute a finite set in a three-cycle.",
+      "expected": "impossible",
+      "id": "cycle3_scalar_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": "Q",
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "Translation by one realizes the same cycle over F3.",
+      "expected": "realizable",
+      "id": "cycle3_scalar_f3",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": [
+            1,
+            0
+          ],
+          "field": 3,
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "This medial table fails every one of the four F2 scalar coefficient pairs.",
+      "expected": "impossible",
+      "id": "cycle3_scalar_f2",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "coefficients": null,
+          "field": 2,
+          "primitive": "scalar_affine"
+        }
+      }
+    },
+    {
+      "description": "The five-element dihedral quandle is modular point reflection over F5.",
+      "expected": "realizable",
+      "id": "r5_point_f5",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              4,
+              3,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              4,
+              3
+            ],
+            [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              4,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "size": 5,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": 5,
+          "primitive": "point_reflection"
+        }
+      }
+    },
+    {
+      "description": "A nontrivial finite rational set cannot be closed under point reflection.",
+      "expected": "impossible",
+      "id": "r5_point_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              4,
+              3,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              4,
+              3
+            ],
+            [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              4,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "size": 5,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "point_reflection"
+        }
+      }
+    },
+    {
+      "description": "The implicit point-reflection coefficients force a collision over the wrong prime field.",
+      "expected": "impossible",
+      "id": "r5_point_f3",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              4,
+              3,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              4,
+              3
+            ],
+            [
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              4,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              1,
+              0,
+              4
+            ]
+          ],
+          "size": 5,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": 3,
+          "primitive": "point_reflection"
+        }
+      }
+    },
+    {
+      "description": "Four B2 normal lines in Q2 realize the dihedral reflection table.",
+      "expected": "realizable",
+      "id": "b2_hyperplanes_q2",
+      "request": {
+        "hint": {
+          "coordinates": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "kind": "realization",
+          "parameters": {}
+        },
+        "instance": {
+          "op": [
+            [
+              0,
+              3,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              3
+            ],
+            [
+              0,
+              3,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "hyperplane_reflection"
+        }
+      }
+    },
+    {
+      "description": "Conjugation of the three S3 transpositions on rational A2 roots in Q3.",
+      "expected": "realizable",
+      "id": "a2_hyperplanes_q3",
+      "request": {
+        "hint": {
+          "coordinates": [
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              -1
+            ]
+          ],
+          "kind": "realization",
+          "parameters": {}
+        },
+        "instance": {
+          "op": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "size": 3,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "hyperplane_reflection"
+        }
+      }
+    },
+    {
+      "description": "Six S4 transpositions act on rational tetrahedral edge-normal lines in Q3.",
+      "expected": "realizable",
+      "id": "a3_hyperplanes_q3",
+      "request": {
+        "hint": {
+          "coordinates": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              -1
+            ]
+          ],
+          "kind": "realization",
+          "parameters": {}
+        },
+        "instance": {
+          "op": [
+            [
+              0,
+              3,
+              4,
+              1,
+              2,
+              5
+            ],
+            [
+              3,
+              1,
+              5,
+              0,
+              4,
+              2
+            ],
+            [
+              4,
+              5,
+              2,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2,
+              3,
+              5,
+              4
+            ],
+            [
+              2,
+              1,
+              0,
+              5,
+              4,
+              3
+            ],
+            [
+              0,
+              2,
+              1,
+              4,
+              3,
+              5
+            ]
+          ],
+          "size": 6,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "hyperplane_reflection"
+        }
+      }
+    },
+    {
+      "description": "The F4 Alexander quandle has left translations of order three, violating involutivity.",
+      "expected": "impossible",
+      "id": "tetrahedral_hyperplanes_q",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "hyperplane_reflection"
+        }
+      }
+    },
+    {
+      "description": "Multiplication by t and 1-t in F4 becomes commuting F2 matrices.",
+      "expected": "realizable",
+      "id": "tetrahedral_commuting_matrix_f2",
+      "request": {
+        "instance": {
+          "op": [
+            [
+              0,
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1,
+              3
+            ]
+          ],
+          "size": 4,
+          "type": "algebra"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "commuting": true,
+          "field": 2,
+          "primitive": "matrix_affine"
+        }
+      }
+    }
+  ],
+  "schema": "q92.world/1"
+}

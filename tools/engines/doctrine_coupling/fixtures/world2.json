@@ -1,0 +1,417 @@
+{
+  "atoms": [
+    {
+      "base_cost_vector": [
+        0,
+        0,
+        0
+      ],
+      "bind": null,
+      "data": {
+        "laws": [
+          {
+            "id": "associative",
+            "left": [
+              "op",
+              "add",
+              [
+                "op",
+                "add",
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "var",
+                  1
+                ]
+              ],
+              [
+                "var",
+                2
+              ]
+            ],
+            "right": [
+              "op",
+              "add",
+              [
+                "var",
+                0
+              ],
+              [
+                "op",
+                "add",
+                [
+                  "var",
+                  1
+                ],
+                [
+                  "var",
+                  2
+                ]
+              ]
+            ],
+            "variables": [
+              "S",
+              "S",
+              "S"
+            ]
+          },
+          {
+            "id": "commutative",
+            "left": [
+              "op",
+              "add",
+              [
+                "var",
+                0
+              ],
+              [
+                "var",
+                1
+              ]
+            ],
+            "right": [
+              "op",
+              "add",
+              [
+                "var",
+                1
+              ],
+              [
+                "var",
+                0
+              ]
+            ],
+            "variables": [
+              "S",
+              "S"
+            ]
+          },
+          {
+            "id": "unit",
+            "left": [
+              "op",
+              "add",
+              [
+                "var",
+                0
+              ],
+              [
+                "op",
+                "zero"
+              ]
+            ],
+            "right": [
+              "var",
+              0
+            ],
+            "variables": [
+              "S"
+            ]
+          }
+        ],
+        "operations": {
+          "add": {
+            "inputs": [
+              "S",
+              "S"
+            ],
+            "output": "S",
+            "table": [
+              0,
+              1,
+              2,
+              1,
+              2,
+              0,
+              2,
+              0,
+              1
+            ]
+          },
+          "zero": {
+            "inputs": [],
+            "output": "S",
+            "table": [
+              0
+            ]
+          }
+        },
+        "sorts": {
+          "S": 3
+        }
+      },
+      "doctrine_tag": "finite_algebra",
+      "id": "algebra",
+      "kernel": "finite_algebra",
+      "scope": [
+        "design",
+        "review"
+      ]
+    }
+  ],
+  "catalogs": [
+    {
+      "id": "high_downstream_cost",
+      "norm_tag": "L_inf",
+      "scale_denominator": 1,
+      "stage1": [
+        {
+          "costs": [
+            1,
+            0,
+            0
+          ],
+          "id": "a1",
+          "interface": "red",
+          "laws": [
+            "alpha",
+            "beta"
+          ],
+          "margin": 1
+        },
+        {
+          "costs": [
+            2,
+            0,
+            0
+          ],
+          "id": "a2",
+          "interface": "blue",
+          "laws": [
+            "alpha"
+          ],
+          "margin": "1/2"
+        },
+        {
+          "costs": [
+            3,
+            0,
+            0
+          ],
+          "id": "a3",
+          "interface": "blue",
+          "laws": [
+            "alpha"
+          ],
+          "margin": "1/4"
+        }
+      ],
+      "stage2": [
+        {
+          "costs": [
+            100,
+            0,
+            0
+          ],
+          "id": "red_continuation",
+          "interface": "red",
+          "laws": [
+            "beta"
+          ],
+          "margin": "1/4"
+        },
+        {
+          "costs": [
+            0,
+            0,
+            0
+          ],
+          "id": "blue_continuation",
+          "interface": "blue",
+          "laws": [
+            "beta"
+          ],
+          "margin": "1/2"
+        }
+      ]
+    },
+    {
+      "id": "unique_feasible_after_pruning",
+      "norm_tag": "L_inf",
+      "scale_denominator": 1,
+      "stage1": [
+        {
+          "costs": [
+            1,
+            0,
+            0
+          ],
+          "id": "a1",
+          "interface": "red",
+          "laws": [
+            "alpha",
+            "beta"
+          ],
+          "margin": 1
+        },
+        {
+          "costs": [
+            2,
+            0,
+            0
+          ],
+          "id": "a2",
+          "interface": "blue",
+          "laws": [
+            "alpha"
+          ],
+          "margin": "1/2"
+        }
+      ],
+      "stage2": [
+        {
+          "costs": [
+            0,
+            0,
+            0
+          ],
+          "id": "blue_continuation",
+          "interface": "blue",
+          "laws": [
+            "beta"
+          ],
+          "margin": "1/2"
+        }
+      ]
+    },
+    {
+      "id": "raw_count_counterexample",
+      "norm_tag": "L_inf",
+      "scale_denominator": 1,
+      "stage1": [
+        {
+          "costs": [
+            1,
+            0,
+            0
+          ],
+          "id": "two_incomparable",
+          "interface": "red",
+          "laws": [
+            "L1",
+            "L2"
+          ],
+          "margin": 1
+        },
+        {
+          "costs": [
+            2,
+            0,
+            0
+          ],
+          "id": "one_essential",
+          "interface": "blue",
+          "laws": [
+            "L3"
+          ],
+          "margin": 1
+        }
+      ],
+      "stage2": [
+        {
+          "costs": [
+            0,
+            0,
+            0
+          ],
+          "id": "r",
+          "interface": "red",
+          "laws": [],
+          "margin": 1
+        },
+        {
+          "costs": [
+            0,
+            0,
+            0
+          ],
+          "id": "b",
+          "interface": "blue",
+          "laws": [],
+          "margin": 1
+        }
+      ]
+    }
+  ],
+  "compositions": [],
+  "contexts": [
+    "design",
+    "review"
+  ],
+  "couplings": [
+    {
+      "bridges": [],
+      "domains": [
+        {
+          "id": "a",
+          "values": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "values": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "c",
+          "values": [
+            0,
+            1
+          ]
+        }
+      ],
+      "id": "triangle_obstruction",
+      "kind": "finite",
+      "seams": [
+        {
+          "id": "ab",
+          "left": "a",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "b",
+          "right_map": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "bc",
+          "left": "b",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "c",
+          "right_map": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "ca_flip",
+          "left": "c",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "a",
+          "right_map": [
+            1,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "Joint optimality lost by local pruning; preserved by complete interface grouping",
+  "schema": "q91.pipeline/1",
+  "squares": []
+}

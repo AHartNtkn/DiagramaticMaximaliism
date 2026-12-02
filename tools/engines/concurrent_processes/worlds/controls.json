@@ -1,0 +1,348 @@
+{
+  "format": "q90-world-v1",
+  "title": "Boundary and arithmetic controls",
+  "posets": [
+    {
+      "id": "empty",
+      "title": "Empty order",
+      "events": [],
+      "edges": [],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "empty",
+          "members": []
+        }
+      ],
+      "trace": null
+    },
+    {
+      "id": "singleton",
+      "title": "Singleton order",
+      "events": [
+        "e"
+      ],
+      "edges": [],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "one",
+          "members": [
+            0
+          ]
+        }
+      ],
+      "trace": null
+    },
+    {
+      "id": "four_chain",
+      "title": "A four-event total order",
+      "events": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "missing predecessor",
+          "members": [
+            1,
+            2
+          ]
+        }
+      ],
+      "trace": null
+    },
+    {
+      "id": "nonplanar_covers",
+      "title": "Dimension 2 with nonplanar K3,3 cover graph",
+      "events": [
+        "l0",
+        "l1",
+        "l2",
+        "u0",
+        "u1",
+        "u2"
+      ],
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "minima",
+          "members": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "trace": null
+    },
+    {
+      "id": "eight_crown",
+      "title": "Eight-event crown: non-2D without an induced S3",
+      "events": [
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "minima",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "trace": null
+    }
+  ],
+  "nets": [
+    {
+      "id": "consumption",
+      "title": "Bounded net with no nonzero S- or T-invariant",
+      "places": [
+        "p"
+      ],
+      "transitions": [
+        "consume"
+      ],
+      "pre": [
+        [
+          1
+        ]
+      ],
+      "post": [
+        [
+          0
+        ]
+      ],
+      "initial": [
+        1
+      ],
+      "queries": [
+        {
+          "name": "empty",
+          "marking": [
+            0
+          ],
+          "counts": [
+            1
+          ]
+        }
+      ],
+      "traces": [
+        {
+          "name": "consume",
+          "steps": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disabled_cycle",
+      "title": "Balanced T-invariant without an enabled first firing",
+      "places": [
+        "p",
+        "q"
+      ],
+      "transitions": [
+        "pq",
+        "qp"
+      ],
+      "pre": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "post": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "initial": [
+        0,
+        0
+      ],
+      "queries": [
+        {
+          "name": "zero balanced count",
+          "marking": [
+            0,
+            0
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "traces": []
+    },
+    {
+      "id": "large_integer",
+      "title": "Exact token counts beyond JavaScript Number range",
+      "places": [
+        "p",
+        "q"
+      ],
+      "transitions": [
+        "move",
+        "return"
+      ],
+      "pre": [
+        [
+          9007199254740993,
+          0
+        ],
+        [
+          0,
+          9007199254740993
+        ]
+      ],
+      "post": [
+        [
+          0,
+          9007199254740993
+        ],
+        [
+          9007199254740993,
+          0
+        ]
+      ],
+      "initial": [
+        9007199254740993,
+        0
+      ],
+      "queries": [
+        {
+          "name": "all moved",
+          "marking": [
+            0,
+            9007199254740993
+          ],
+          "counts": [
+            1,
+            0
+          ]
+        }
+      ],
+      "traces": [
+        {
+          "name": "large cycle",
+          "steps": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

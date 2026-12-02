@@ -1,0 +1,1849 @@
+{
+  "all_expectations_passed": true,
+  "attempt": 1,
+  "canonical_root_matches": true,
+  "canonical_root_recomputed": "6aca7c6937d3d37ff44b89e51bfe8ad952fca0115440cee0a1a9dcca2106043a",
+  "checker": {
+    "command": [
+      "python3",
+      "-I",
+      "-B",
+      "checker.py",
+      "input.json",
+      "receipt.json"
+    ],
+    "copied_checker_sha256": "23bf647f9c7dc802c7d3d32ef4cc9f1be72db77224240fd9830754144171cfb0",
+    "cwd": "/tmp/q91-blind-isolated-check-n94mgcpr",
+    "directory_files_after": [
+      "checker.py",
+      "input.json",
+      "receipt.json"
+    ],
+    "directory_files_before": [
+      "checker.py",
+      "input.json",
+      "receipt.json"
+    ],
+    "exit_status": 0,
+    "finished_utc": "2026-12-02T00:20:05.622077+00:00",
+    "started_utc": "2026-12-02T00:20:05.564581+00:00",
+    "status": "completed",
+    "stderr": "",
+    "stdout": "{\"accepted\":true,\"checked_by_kernel\":5,\"external_attested\":0,\"input_sha256\":\"97f2945285a60c87696f6431be3bdd5e3ec1917c56ca8cd9d714fed0cac5f8c2\",\"receipts\":5,\"root_sha256\":\"6aca7c6937d3d37ff44b89e51bfe8ad952fca0115440cee0a1a9dcca2106043a\",\"schema\":\"q91.verification/1\"}\n"
+  },
+  "compiled": true,
+  "compiler": {
+    "command": [
+      "python3",
+      "-B",
+      "engine.py",
+      "holdout/input.json",
+      "holdout/receipt.json"
+    ],
+    "cwd": "/workspace/scratch/358f3a58a016/q91",
+    "exit_status": 0,
+    "finished_utc": "2026-12-02T00:20:05.563644+00:00",
+    "status": "completed",
+    "stderr": "",
+    "stdout": "{\"compiled\":true,\"receipts\":5,\"root_sha256\":\"6aca7c6937d3d37ff44b89e51bfe8ad952fca0115440cee0a1a9dcca2106043a\"}\n"
+  },
+  "expectation_checks": [
+    {
+      "expected": 5,
+      "id": "receipt-count",
+      "observed": 5,
+      "operation": "length",
+      "passed": true,
+      "path": [
+        "receipts"
+      ]
+    },
+    {
+      "expected": "phase",
+      "id": "receipt-id-0",
+      "observed": "phase",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        0,
+        "receipt_id"
+      ]
+    },
+    {
+      "expected": "checked_by_kernel",
+      "id": "kernel-provenance-0",
+      "observed": "checked_by_kernel",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        0,
+        "warrant_status",
+        "provenance"
+      ]
+    },
+    {
+      "expected": true,
+      "id": "sound-warrant-0",
+      "observed": true,
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        0,
+        "warrant_status",
+        "sound"
+      ]
+    },
+    {
+      "expected": "clip",
+      "id": "receipt-id-1",
+      "observed": "clip",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        1,
+        "receipt_id"
+      ]
+    },
+    {
+      "expected": "checked_by_kernel",
+      "id": "kernel-provenance-1",
+      "observed": "checked_by_kernel",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        1,
+        "warrant_status",
+        "provenance"
+      ]
+    },
+    {
+      "expected": true,
+      "id": "sound-warrant-1",
+      "observed": true,
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        1,
+        "warrant_status",
+        "sound"
+      ]
+    },
+    {
+      "expected": "readout",
+      "id": "receipt-id-2",
+      "observed": "readout",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "receipt_id"
+      ]
+    },
+    {
+      "expected": "checked_by_kernel",
+      "id": "kernel-provenance-2",
+      "observed": "checked_by_kernel",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "warrant_status",
+        "provenance"
+      ]
+    },
+    {
+      "expected": true,
+      "id": "sound-warrant-2",
+      "observed": true,
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "warrant_status",
+        "sound"
+      ]
+    },
+    {
+      "expected": "clip-then-read",
+      "id": "receipt-id-3",
+      "observed": "clip-then-read",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        3,
+        "receipt_id"
+      ]
+    },
+    {
+      "expected": "checked_by_kernel",
+      "id": "kernel-provenance-3",
+      "observed": "checked_by_kernel",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        3,
+        "warrant_status",
+        "provenance"
+      ]
+    },
+    {
+      "expected": true,
+      "id": "sound-warrant-3",
+      "observed": true,
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        3,
+        "warrant_status",
+        "sound"
+      ]
+    },
+    {
+      "expected": "live-configuration",
+      "id": "receipt-id-4",
+      "observed": "live-configuration",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "receipt_id"
+      ]
+    },
+    {
+      "expected": "checked_by_kernel",
+      "id": "kernel-provenance-4",
+      "observed": "checked_by_kernel",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "warrant_status",
+        "provenance"
+      ]
+    },
+    {
+      "expected": true,
+      "id": "sound-warrant-4",
+      "observed": true,
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "warrant_status",
+        "sound"
+      ]
+    },
+    {
+      "expected": {
+        "laws": [
+          {
+            "counterexample": null,
+            "id": "fine-associativity",
+            "supported": true,
+            "tier": "A"
+          },
+          {
+            "counterexample": null,
+            "id": "quotient-homomorphism",
+            "supported": true,
+            "tier": "A"
+          },
+          {
+            "counterexample": null,
+            "id": "section-retraction",
+            "supported": true,
+            "tier": "A"
+          },
+          {
+            "counterexample": [
+              1,
+              3
+            ],
+            "id": "section-additivity",
+            "supported": true,
+            "tier": "U"
+          }
+        ],
+        "size": 12,
+        "sorts": {
+          "Coarse": 4,
+          "Fine": 8
+        }
+      },
+      "id": "algebra-tables-and-first-counterexample",
+      "observed": {
+        "laws": [
+          {
+            "counterexample": null,
+            "id": "fine-associativity",
+            "supported": true,
+            "tier": "A"
+          },
+          {
+            "counterexample": null,
+            "id": "quotient-homomorphism",
+            "supported": true,
+            "tier": "A"
+          },
+          {
+            "counterexample": null,
+            "id": "section-retraction",
+            "supported": true,
+            "tier": "A"
+          },
+          {
+            "counterexample": [
+              1,
+              3
+            ],
+            "id": "section-additivity",
+            "supported": true,
+            "tier": "U"
+          }
+        ],
+        "size": 12,
+        "sorts": {
+          "Coarse": 4,
+          "Fine": 8
+        }
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        0,
+        "output"
+      ]
+    },
+    {
+      "expected": [
+        "phase::fine-associativity",
+        "phase::quotient-homomorphism",
+        "phase::section-retraction"
+      ],
+      "id": "algebra-A-laws",
+      "observed": [
+        "phase::fine-associativity",
+        "phase::quotient-homomorphism",
+        "phase::section-retraction"
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        0,
+        "absorbed_laws"
+      ]
+    },
+    {
+      "expected": [
+        "phase::section-additivity"
+      ],
+      "id": "algebra-U-law",
+      "observed": [
+        "phase::section-additivity"
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        0,
+        "unsupported_laws"
+      ]
+    },
+    {
+      "expected": {
+        "cost": "208/675",
+        "multipliers": [
+          "0",
+          "2/5",
+          "0",
+          "8/9"
+        ],
+        "point": [
+          "6",
+          "13/5"
+        ],
+        "status": "feasible"
+      },
+      "id": "clip-primal-KKT-cost",
+      "observed": {
+        "cost": "208/675",
+        "multipliers": [
+          "0",
+          "2/5",
+          "0",
+          "8/9"
+        ],
+        "point": [
+          "6",
+          "13/5"
+        ],
+        "status": "feasible"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        1,
+        "output"
+      ]
+    },
+    {
+      "expected": {
+        "E": [
+          "clip::x-cap",
+          "clip::x-nonnegative",
+          "clip::y-cap",
+          "clip::y-nonnegative"
+        ],
+        "L": []
+      },
+      "id": "clip-law-tiers",
+      "observed": {
+        "E": [
+          "clip::x-cap",
+          "clip::x-nonnegative",
+          "clip::y-cap",
+          "clip::y-nonnegative"
+        ],
+        "L": []
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        1,
+        "enforced_laws"
+      ]
+    },
+    {
+      "expected": [
+        "208/675",
+        "1",
+        "0"
+      ],
+      "id": "clip-cost-vector",
+      "observed": [
+        "208/675",
+        "1",
+        "0"
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        1,
+        "cost_vector"
+      ]
+    },
+    {
+      "expected": {
+        "adequacy": {
+          "phase-display": [
+            {
+              "adequate": true,
+              "task": "phase-class",
+              "witness": null
+            }
+          ]
+        },
+        "cues": [
+          {
+            "counterexamples": [],
+            "id": "zero-class",
+            "sound": true
+          }
+        ],
+        "point": [
+          "6"
+        ]
+      },
+      "id": "reader-point-adequacy-cue",
+      "observed": {
+        "adequacy": {
+          "phase-display": [
+            {
+              "adequate": true,
+              "task": "phase-class",
+              "witness": null
+            }
+          ]
+        },
+        "cues": [
+          {
+            "counterexamples": [],
+            "id": "zero-class",
+            "sound": true
+          }
+        ],
+        "point": [
+          "6"
+        ]
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "output"
+      ]
+    },
+    {
+      "expected": {
+        "source": "clip",
+        "source_key": "point",
+        "target_key": "point"
+      },
+      "id": "reader-point-binding",
+      "observed": {
+        "source": "clip",
+        "source_key": "point",
+        "target_key": "point"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "input_binding"
+      ]
+    },
+    {
+      "expected": "1",
+      "id": "reader-margin",
+      "observed": "1",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "exact_margin"
+      ]
+    },
+    {
+      "expected": {
+        "dimension": 1,
+        "quantity": "radius",
+        "space": "telemetry-x"
+      },
+      "id": "reader-margin-metadata",
+      "observed": {
+        "dimension": 1,
+        "quantity": "radius",
+        "space": "telemetry-x"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "norm_metadata"
+      ]
+    },
+    {
+      "expected": [],
+      "id": "reader-no-degradation",
+      "observed": [],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        2,
+        "warrant_status",
+        "degraded_cues"
+      ]
+    },
+    {
+      "expected": [
+        "208/675",
+        "3",
+        "1"
+      ],
+      "id": "series-cost",
+      "observed": [
+        "208/675",
+        "3",
+        "1"
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        3,
+        "cost_vector"
+      ]
+    },
+    {
+      "expected": null,
+      "id": "series-undefined-composite-margin",
+      "observed": null,
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        3,
+        "exact_margin"
+      ]
+    },
+    {
+      "expected": {
+        "projection": "readout",
+        "repair": "clip",
+        "square": "clip-project-universal"
+      },
+      "id": "series-universal-synchronization",
+      "observed": {
+        "projection": "readout",
+        "repair": "clip",
+        "square": "clip-project-universal"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        3,
+        "output",
+        "synchronization",
+        0,
+        "requirement"
+      ]
+    },
+    {
+      "expected": [
+        "208/675",
+        "3",
+        "2"
+      ],
+      "id": "pullback-cost",
+      "observed": [
+        "208/675",
+        "3",
+        "2"
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "cost_vector"
+      ]
+    },
+    {
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "id": "pullback-assignment",
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "output",
+        "assignment"
+      ]
+    },
+    {
+      "expected": "live-port-pullback",
+      "id": "pullback-coupling-reference",
+      "observed": "live-port-pullback",
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "output",
+        "coupling"
+      ]
+    },
+    {
+      "expected": 12,
+      "id": "pullback-phase-binding",
+      "observed": 12,
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "output",
+        "trace",
+        "phase",
+        "size"
+      ]
+    },
+    {
+      "expected": [
+        "6",
+        "13/5"
+      ],
+      "id": "pullback-clip-binding",
+      "observed": [
+        "6",
+        "13/5"
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "output",
+        "trace",
+        "clip",
+        "point"
+      ]
+    },
+    {
+      "expected": [
+        "6"
+      ],
+      "id": "pullback-reader-binding",
+      "observed": [
+        "6"
+      ],
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "output",
+        "trace",
+        "readout",
+        "point"
+      ]
+    },
+    {
+      "expected": {
+        "projection": "readout",
+        "repair": "clip",
+        "square": "clip-project-universal"
+      },
+      "id": "pullback-universal-synchronization",
+      "observed": {
+        "projection": "readout",
+        "repair": "clip",
+        "square": "clip-project-universal"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "receipts",
+        4,
+        "output",
+        "synchronization",
+        0,
+        "requirement"
+      ]
+    },
+    {
+      "expected": {
+        "local": [
+          {
+            "constraint": "declared-mode",
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "constraint": "coordinate-projection",
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "minimum_cardinality_core": null,
+        "pairwise": [
+          {
+            "constraints": [
+              "declared-mode",
+              "coordinate-projection"
+            ],
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "scope": "explicit finite Cartesian product",
+        "solutions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "status": "feasible"
+      },
+      "id": "complete-finite-pullback",
+      "observed": {
+        "local": [
+          {
+            "constraint": "declared-mode",
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "constraint": "coordinate-projection",
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "minimum_cardinality_core": null,
+        "pairwise": [
+          {
+            "constraints": [
+              "declared-mode",
+              "coordinate-projection"
+            ],
+            "witness": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "scope": "explicit finite Cartesian product",
+        "solutions": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "status": "feasible"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "analysis",
+        "couplings",
+        "live-port-pullback"
+      ]
+    },
+    {
+      "expected": {
+        "first_defect": null,
+        "hypotheses": {
+          "block_separated_constraint_rows": true,
+          "orthogonal_diagonal_metric_split": true
+        },
+        "probes": [
+          {
+            "defect": [
+              "0"
+            ],
+            "index": 0,
+            "input": [
+              "34/5",
+              "44/15"
+            ],
+            "left": [
+              "6"
+            ],
+            "right": [
+              "6"
+            ]
+          },
+          {
+            "defect": [
+              "0"
+            ],
+            "index": 1,
+            "input": [
+              "-4/5",
+              "-1/3"
+            ],
+            "left": [
+              "0"
+            ],
+            "right": [
+              "0"
+            ]
+          },
+          {
+            "defect": [
+              "0"
+            ],
+            "index": 2,
+            "input": [
+              "3",
+              "13/10"
+            ],
+            "left": [
+              "3"
+            ],
+            "right": [
+              "3"
+            ]
+          }
+        ],
+        "scope": "all rational inputs (real completion)",
+        "status": "commutes"
+      },
+      "id": "universal-coordinate-projection",
+      "observed": {
+        "first_defect": null,
+        "hypotheses": {
+          "block_separated_constraint_rows": true,
+          "orthogonal_diagonal_metric_split": true
+        },
+        "probes": [
+          {
+            "defect": [
+              "0"
+            ],
+            "index": 0,
+            "input": [
+              "34/5",
+              "44/15"
+            ],
+            "left": [
+              "6"
+            ],
+            "right": [
+              "6"
+            ]
+          },
+          {
+            "defect": [
+              "0"
+            ],
+            "index": 1,
+            "input": [
+              "-4/5",
+              "-1/3"
+            ],
+            "left": [
+              "0"
+            ],
+            "right": [
+              "0"
+            ]
+          },
+          {
+            "defect": [
+              "0"
+            ],
+            "index": 2,
+            "input": [
+              "3",
+              "13/10"
+            ],
+            "left": [
+              "3"
+            ],
+            "right": [
+              "3"
+            ]
+          }
+        ],
+        "scope": "all rational inputs (real completion)",
+        "status": "commutes"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "analysis",
+        "squares",
+        "clip-project-universal"
+      ]
+    },
+    {
+      "expected": {
+        "first_defect": {
+          "defect": [
+            "-96/19"
+          ],
+          "index": 0,
+          "input": [
+            "6",
+            "6"
+          ],
+          "left": [
+            "18/19"
+          ],
+          "right": [
+            "6"
+          ]
+        },
+        "hypotheses": {
+          "block_separated_constraint_rows": false,
+          "orthogonal_diagonal_metric_split": true
+        },
+        "probes": [
+          {
+            "defect": [
+              "-96/19"
+            ],
+            "index": 0,
+            "input": [
+              "6",
+              "6"
+            ],
+            "left": [
+              "18/19"
+            ],
+            "right": [
+              "6"
+            ]
+          }
+        ],
+        "scope": "declared ordered rational probes",
+        "status": "defect"
+      },
+      "id": "exact-coupled-projection-defect",
+      "observed": {
+        "first_defect": {
+          "defect": [
+            "-96/19"
+          ],
+          "index": 0,
+          "input": [
+            "6",
+            "6"
+          ],
+          "left": [
+            "18/19"
+          ],
+          "right": [
+            "6"
+          ]
+        },
+        "hypotheses": {
+          "block_separated_constraint_rows": false,
+          "orthogonal_diagonal_metric_split": true
+        },
+        "probes": [
+          {
+            "defect": [
+              "-96/19"
+            ],
+            "index": 0,
+            "input": [
+              "6",
+              "6"
+            ],
+            "left": [
+              "18/19"
+            ],
+            "right": [
+              "6"
+            ]
+          }
+        ],
+        "scope": "declared ordered rational probes",
+        "status": "defect"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "analysis",
+        "squares",
+        "coupled-budget-defect"
+      ]
+    },
+    {
+      "expected": {
+        "defects": [],
+        "first_defect": null,
+        "scope": "entire declared finite domain",
+        "status": "commutes"
+      },
+      "id": "finite-quotient-action-commutes",
+      "observed": {
+        "defects": [],
+        "first_defect": null,
+        "scope": "entire declared finite domain",
+        "status": "commutes"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "analysis",
+        "squares",
+        "phase-action-quotient"
+      ]
+    },
+    {
+      "expected": {
+        "multipliers": [
+          "0",
+          "0",
+          "48/19"
+        ],
+        "point": [
+          "18/19",
+          "96/19"
+        ],
+        "status": "feasible"
+      },
+      "id": "triangle-ambient-certificate",
+      "observed": {
+        "multipliers": [
+          "0",
+          "0",
+          "48/19"
+        ],
+        "point": [
+          "18/19",
+          "96/19"
+        ],
+        "status": "feasible"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "proofs",
+        "squares",
+        "coupled-budget-defect",
+        0,
+        "ambient"
+      ]
+    },
+    {
+      "expected": {
+        "frontier": [
+          {
+            "costs": [
+              "2/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "greedy_frontier": [
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "greedy_lost_objectives": [
+          "[[\"checksum\",\"decode\",\"phase-class\"],[\"2/3\",\"1\",\"1/3\"],\"4\"]",
+          "[[\"decode\",\"phase-class\"],[\"2/3\",\"1/3\",\"1/3\"],\"4\"]"
+        ],
+        "greedy_stage1": [
+          "red-fast",
+          "blue-enriched"
+        ],
+        "joint": [
+          {
+            "costs": [
+              "11/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"red-fast\",\"red-decoder\"]",
+            "interface": "red",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "2"
+          },
+          {
+            "costs": [
+              "4",
+              "2/3",
+              "2/3"
+            ],
+            "id": "[\"red-slow\",\"red-decoder\"]",
+            "interface": "red",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "2"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "safe_frontier": [
+          {
+            "costs": [
+              "2/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "safe_objectives_equal": true,
+        "safe_stage1": [
+          "red-fast",
+          "blue-basic",
+          "blue-enriched"
+        ],
+        "scope": "supplied catalogue; interface determines all continuation data"
+      },
+      "id": "full-catalog-exhaustive-frontiers",
+      "observed": {
+        "frontier": [
+          {
+            "costs": [
+              "2/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "greedy_frontier": [
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "greedy_lost_objectives": [
+          "[[\"checksum\",\"decode\",\"phase-class\"],[\"2/3\",\"1\",\"1/3\"],\"4\"]",
+          "[[\"decode\",\"phase-class\"],[\"2/3\",\"1/3\",\"1/3\"],\"4\"]"
+        ],
+        "greedy_stage1": [
+          "red-fast",
+          "blue-enriched"
+        ],
+        "joint": [
+          {
+            "costs": [
+              "11/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"red-fast\",\"red-decoder\"]",
+            "interface": "red",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "2"
+          },
+          {
+            "costs": [
+              "4",
+              "2/3",
+              "2/3"
+            ],
+            "id": "[\"red-slow\",\"red-decoder\"]",
+            "interface": "red",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "2"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "safe_frontier": [
+          {
+            "costs": [
+              "2/3",
+              "1/3",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "2/3",
+              "1",
+              "1/3"
+            ],
+            "id": "[\"blue-basic\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "0",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-decoder\"]",
+            "interface": "blue",
+            "laws": [
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "4"
+          },
+          {
+            "costs": [
+              "1",
+              "2/3",
+              "1/3"
+            ],
+            "id": "[\"blue-enriched\",\"blue-checked\"]",
+            "interface": "blue",
+            "laws": [
+              "checksum",
+              "decode",
+              "phase-class",
+              "status"
+            ],
+            "margin": "6"
+          }
+        ],
+        "safe_objectives_equal": true,
+        "safe_stage1": [
+          "red-fast",
+          "blue-basic",
+          "blue-enriched"
+        ],
+        "scope": "supplied catalogue; interface determines all continuation data"
+      },
+      "operation": "equals",
+      "passed": true,
+      "path": [
+        "analysis",
+        "catalogs",
+        "phase-codec-designs"
+      ]
+    }
+  ],
+  "expectations_file_sha256": "edbf3e4552fa5587c8679116dbd0e64a7d737b315f5b8fae14227b73a8defa42",
+  "expectations_file_unchanged": true,
+  "expected_check_count": 43,
+  "finished_utc": "2026-12-02T00:20:05.628698+00:00",
+  "freeze_manifest_unchanged": true,
+  "freeze_sha256": "9cb36ce6b29dc01de1205d3cac10cfeb01a59c3889f6b5b05b4e767a3bf6d0fe",
+  "frozen_after": {
+    "HOLDOUT-PROTOCOL.md": "d4cacd1b172a150aec6e98eafb76812698c0719cb151670f3a58d3d3a7e91fe3",
+    "INTEGRATION.md": "8b6d79dd50e476b241ba64f65211bed2340c7076c6b0cd54b9096fa1e4d770a7",
+    "PROOFS.md": "718845fa2ac21e8ba01b5a13d18fa6953b94650df35faf3f139d4947fe60cd79",
+    "Q91-resolution.md": "a91bef707b9837e808654741270d5d93da3d024e6786f747d847e77a0f56ae2c",
+    "README.md": "fe78024344f4c9bf4c99e4faf3d0354a1e0e843e0bb2c314919f7cde75323728",
+    "REQUEST.md": "34e9141a48ea21e2aa35595b185bdcf8904cba31e815484521bd063a06a5df82",
+    "SCHEMA.md": "845332bb61ef020a622db28fa2b2f724e444f78b886b3bf081e2712076d8ec9b",
+    "UPSTREAM-SOURCES.json": "9a4a58f7e839e5e89ff2b7bedc9892bff2a15c38689f5189e3fa50ac5b5fd9be",
+    "WORKBENCH.md": "1235bc2f827501d5f1a3f7ca4176f6dba4b78e2daebfbb2b5edb05f604d2c36f",
+    "agreement-vectors.json": "c51c5f91ff85c4813606d843dd7723e0604c65b296a61992926abda9e00c4ede",
+    "checker.py": "23bf647f9c7dc802c7d3d32ef4cc9f1be72db77224240fd9830754144171cfb0",
+    "engine.py": "0cdcaac7115b0902493acddd3d1977f76546a8dac57cb2854a11e02ddd30efcc",
+    "fixtures/world1.json": "a03ef83cac15096f8d68eaf8ae3140e53c2b5a2945c3b443ebf406624584861c",
+    "fixtures/world1.receipt.json": "aa03929df5d82880f6e5c8641d0a011e5953565b2ff79f5962fefacd8ae0f78e",
+    "fixtures/world2.json": "806d8a012be39c5f4c5689de55433219a99b1086fcb5976cc88f1609039699a1",
+    "fixtures/world2.receipt.json": "7d7afa4c75f5e6dba3a27bd11fd28825b87032e5244b4dde7d3bd3efec5223e5",
+    "fixtures/world3.json": "fd0196d02295f13eff992a3c15a564e350b78eada87a0f9a32eb5f853e9862ad",
+    "fixtures/world3.receipt.json": "2aa3aebf6f6e773463b819c08a1c4e59dde869592ab82c92de908176e918d656",
+    "forgery_suite.py": "bd0ec5546b1c1faff93e4a80e54ed6c0dd5e200d9f85abe5055770d2c36f360c",
+    "freeze.py": "c10fb506b7e1272e969a26c4e0040cfe0425a731aeca6b76cae5587af6e84d60",
+    "interop.py": "6d8abcacf517b2089cc42ab6be1098f0be20c08af58829d999089838a89a17bc",
+    "make_agreement.py": "ab86ce1962d82ee09515fd53a89ac4ffc281e46f294ed7fa106fdab0f251fdd5",
+    "make_worlds.py": "0eaeb25fc0ef99fb13d7122b04527272eeadba68a776813e75c50ff60295ac4f",
+    "package.py": "d3ce57769ec1a0e32e4dce669d667d20cc3a4742e5a8bb516663083979a20097",
+    "q91.receipt.schema.json": "8733f63cab6610e2da34d7b6f19330575f7f0a9fe8dd5512ae7fc51b3e7892f7",
+    "run_all.py": "7e9923c99b1f0cdf8b02e837378ae2107f848bbff62a0e93a7c8e07adbf369ca",
+    "test_suite.py": "20d2aeb34d349649709c9ef7808e8f986200fa4220039f9b1c4f2e8787c6857d",
+    "test_workbench.js": "60dca0031004c5945f500e3c0d1d2e5620f9b2a7b1bec4494b3c249ab35ecb89",
+    "upstream-runs/adapter-forgery-audit.json": "debbeccaf91fb590d82aec19ea8aab0b235821c2c823a85e436ccf732ce15315",
+    "upstream-runs/interop-bindings.json": "727d986abfe525be1c4eb82de79c502ba3980f0312b90ddac609b9ee7eb4be7d",
+    "upstream-runs/interop-input.json": "2695ce578f0f5f88535e43c02298577213ddf4373bfdfdc36e959eb815e451d1",
+    "upstream-runs/interop-receipt.json": "02c34f32011f47726aa36ceb913c15912f0da87909452a767861718d41fe1d8d",
+    "upstream-runs/native-agreement.json": "2665ca9dcabba1c53eeef7c3008bf054b2a4b471dd63782beb21c8481a17fb25",
+    "upstream-runs/native-bundle.json": "d2149257ca6adc8be3438103a060fd7dc423549fd5ccd6d5c756e839bc06aba7",
+    "upstream-runs/native-forgery-audit.json": "e7215b146656561374a56d8673452dc64804da56aa41ae59151947155198a48c",
+    "upstream-runs/native-proof-terms.json": "d43ac13843150c8b5a8aa9b27b0e0ba2f5577bfe80a02922329fc6e8092b0224",
+    "upstream-runs/q83-report.json": "316643bb9011799d3226c39bedd0d5a5cc8bc6a842cdf29fe9c17aba00252d42",
+    "upstream-runs/q86-report.json": "009d56dde6e35ada8d5573f708eaf81126bf1d21fcd04616fd3df1e3f451d9b8",
+    "upstream-runs/q87-ledger-report.json": "c2bfaf4ddc4c0e19cf0510bf7a9759761967da932a90e76da192b30a99123625",
+    "upstream-runs/q87-region-report.json": "b69e20c8bca5c478a6b558c9c1debd7074174bb7f41545af47c27573a9866ca1",
+    "upstream-runs/q88-report.json": "725b7e64f5f466fada8c9ff416fbba94b705a49c95a69c0fd1511a315c1caae6",
+    "upstream/base/tools/dm.py": "1573462aa1998512632f7df88bcb570a6a35aa715b2d762a88277cbe755e7bc5",
+    "upstream/base/tools/engines/compositional_synthesizer/engine.py": "1977ebab57dd7759adfc27ca31889e6669beb6c9ecc39ece7541a137e89fecf1",
+    "upstream/base/tools/engines/compositional_synthesizer/kernel.py": "4c407bec4dd5cf793f9335cffab674b5fcba0959a59800ec98c4a6ede377000f",
+    "upstream/base/tools/engines/universal_realizability/SCHEMA.md": "0595ebd9b19d3f4e2ae7bf796e1b892e074493f4f7e983f2aa4b9590da4ec20e",
+    "upstream/base/tools/engines/universal_realizability/arithmetic.py": "71bb3018cc935bf7ba5c9370fbe032ded79f6296f9071626562ad5e3bcd7c190",
+    "upstream/base/tools/engines/universal_realizability/checker.py": "722e018a0d921bbcfa543ef50ef2c3880a184cbfac8e4594158bc4968f73aa76",
+    "upstream/base/tools/engines/universal_realizability/compiler.py": "f97cf5f5b3e8f50d96e461a9189f899878bd67d3c65d0d64e6aa18bf0688cfb0",
+    "upstream/base/tools/engines/universal_realizability/fixtures/algebra.json": "b21103a39e60744bb4475e7eb3ea6bcef030fff73840496d9002e0fcd480f2a1",
+    "upstream/base/tools/engines/universal_realizability/kernel.py": "93b74f1d8b55a6493f9da6692c974e58fd5a74258dfc43675b686e1e8e2df332",
+    "upstream/base/tools/pipeline.py": "f6c2f4b088229d30fd1ccc600e7f328dce299fc3c2ff995df9774e5bb86596fd",
+    "upstream/base/tools/substrate_synthesizer/carriers.py": "65699079c65e969354ff78e7603c9994912eeccc627a9982eac8a93fd06ea07f",
+    "upstream/base/tools/substrate_synthesizer/evaluate.py": "753b2da1ee7ca08fc789fa31592966c62a1959a96206c2592a5aadf41734242a",
+    "upstream/integrated/tools/dm.py": "f8e5a751948cf9af76030bc331eb56a6cafbce2943a30e67952dab46fb2dc119",
+    "upstream/integrated/tools/engines/conic_rigidity/SCHEMA.md": "ca4f98f6cc48980bb9dcf9ade01dd176f16b54b02f153631cf2cc8a10ed4aa07",
+    "upstream/integrated/tools/engines/conic_rigidity/checker.py": "896d5aeefe45b2dbe0fc69991f5ca352ca11f20e15ef6d936f81eae9873e9689",
+    "upstream/integrated/tools/engines/conic_rigidity/data/worlds-input.json": "045a2dc229ff37a61b1355679fa71499a7187ca53a33f08da472cd3eda6b1e90",
+    "upstream/integrated/tools/engines/conic_rigidity/synth.py": "ea7e659f7141948a2d7104ce7f071a0c7ed3a425491e346915ee8d15d06daf2d",
+    "upstream/integrated/tools/engines/law_enforcement/SCHEMA.md": "8773a76669c4d72ddf6d0544bb8147f3626b539621502c3d675e025a03a37aa1",
+    "upstream/integrated/tools/engines/law_enforcement/checker.py": "13279f81bd667bd679dff9509ceac2e10e23f41dfb5967adb87e7385d5ca5357",
+    "upstream/integrated/tools/engines/law_enforcement/compiler.py": "d752a0e125c2bb510417f10418d9739cc1437bfc18101bf9e06dd3dcd91711df",
+    "upstream/integrated/tools/engines/law_enforcement/worlds/world1.json": "eab5bb0e32e098dac2ff8321f4bc5c46184a7668d1d86610ad23ef5487d2731c",
+    "upstream/integrated/tools/engines/law_enforcement/worlds/world2.json": "c35609018c81f97022f67fc9373ba723c3a9ebfe83269f130c5d9473f51aa534",
+    "upstream/integrated/tools/engines/multimodal_access/SCHEMA.md": "1d0f5c22915b47fbf9b4c1a3d6bf38440b58939dcfc250de5e35c2b456f3b4df",
+    "upstream/integrated/tools/engines/multimodal_access/checker.py": "958b4293af8adc85c4d3e92241792d73ddaeccf71c8ff4018935926ba1ff591f",
+    "upstream/integrated/tools/engines/multimodal_access/compiler.py": "396438569e33af90944d75e0116ed266da6ae14eb8924e002c488a02082c29cb",
+    "upstream/integrated/tools/engines/multimodal_access/worlds/world2_colored_triangle.json": "7ad7f31e267f4bdc3136b3232a045623760ffbaedb5b4c49833d45d14ee3dcce",
+    "workbench.html": "edd016d99055cdcbf7cc9a8c061393d5fced315c0f337e867dce3a2d6c7f20fd"
+  },
+  "frozen_before": {
+    "HOLDOUT-PROTOCOL.md": "d4cacd1b172a150aec6e98eafb76812698c0719cb151670f3a58d3d3a7e91fe3",
+    "INTEGRATION.md": "8b6d79dd50e476b241ba64f65211bed2340c7076c6b0cd54b9096fa1e4d770a7",
+    "PROOFS.md": "718845fa2ac21e8ba01b5a13d18fa6953b94650df35faf3f139d4947fe60cd79",
+    "Q91-resolution.md": "a91bef707b9837e808654741270d5d93da3d024e6786f747d847e77a0f56ae2c",
+    "README.md": "fe78024344f4c9bf4c99e4faf3d0354a1e0e843e0bb2c314919f7cde75323728",
+    "REQUEST.md": "34e9141a48ea21e2aa35595b185bdcf8904cba31e815484521bd063a06a5df82",
+    "SCHEMA.md": "845332bb61ef020a622db28fa2b2f724e444f78b886b3bf081e2712076d8ec9b",
+    "UPSTREAM-SOURCES.json": "9a4a58f7e839e5e89ff2b7bedc9892bff2a15c38689f5189e3fa50ac5b5fd9be",
+    "WORKBENCH.md": "1235bc2f827501d5f1a3f7ca4176f6dba4b78e2daebfbb2b5edb05f604d2c36f",
+    "agreement-vectors.json": "c51c5f91ff85c4813606d843dd7723e0604c65b296a61992926abda9e00c4ede",
+    "checker.py": "23bf647f9c7dc802c7d3d32ef4cc9f1be72db77224240fd9830754144171cfb0",
+    "engine.py": "0cdcaac7115b0902493acddd3d1977f76546a8dac57cb2854a11e02ddd30efcc",
+    "fixtures/world1.json": "a03ef83cac15096f8d68eaf8ae3140e53c2b5a2945c3b443ebf406624584861c",
+    "fixtures/world1.receipt.json": "aa03929df5d82880f6e5c8641d0a011e5953565b2ff79f5962fefacd8ae0f78e",
+    "fixtures/world2.json": "806d8a012be39c5f4c5689de55433219a99b1086fcb5976cc88f1609039699a1",
+    "fixtures/world2.receipt.json": "7d7afa4c75f5e6dba3a27bd11fd28825b87032e5244b4dde7d3bd3efec5223e5",
+    "fixtures/world3.json": "fd0196d02295f13eff992a3c15a564e350b78eada87a0f9a32eb5f853e9862ad",
+    "fixtures/world3.receipt.json": "2aa3aebf6f6e773463b819c08a1c4e59dde869592ab82c92de908176e918d656",
+    "forgery_suite.py": "bd0ec5546b1c1faff93e4a80e54ed6c0dd5e200d9f85abe5055770d2c36f360c",
+    "freeze.py": "c10fb506b7e1272e969a26c4e0040cfe0425a731aeca6b76cae5587af6e84d60",
+    "interop.py": "6d8abcacf517b2089cc42ab6be1098f0be20c08af58829d999089838a89a17bc",
+    "make_agreement.py": "ab86ce1962d82ee09515fd53a89ac4ffc281e46f294ed7fa106fdab0f251fdd5",
+    "make_worlds.py": "0eaeb25fc0ef99fb13d7122b04527272eeadba68a776813e75c50ff60295ac4f",
+    "package.py": "d3ce57769ec1a0e32e4dce669d667d20cc3a4742e5a8bb516663083979a20097",
+    "q91.receipt.schema.json": "8733f63cab6610e2da34d7b6f19330575f7f0a9fe8dd5512ae7fc51b3e7892f7",
+    "run_all.py": "7e9923c99b1f0cdf8b02e837378ae2107f848bbff62a0e93a7c8e07adbf369ca",
+    "test_suite.py": "20d2aeb34d349649709c9ef7808e8f986200fa4220039f9b1c4f2e8787c6857d",
+    "test_workbench.js": "60dca0031004c5945f500e3c0d1d2e5620f9b2a7b1bec4494b3c249ab35ecb89",
+    "upstream-runs/adapter-forgery-audit.json": "debbeccaf91fb590d82aec19ea8aab0b235821c2c823a85e436ccf732ce15315",
+    "upstream-runs/interop-bindings.json": "727d986abfe525be1c4eb82de79c502ba3980f0312b90ddac609b9ee7eb4be7d",
+    "upstream-runs/interop-input.json": "2695ce578f0f5f88535e43c02298577213ddf4373bfdfdc36e959eb815e451d1",
+    "upstream-runs/interop-receipt.json": "02c34f32011f47726aa36ceb913c15912f0da87909452a767861718d41fe1d8d",
+    "upstream-runs/native-agreement.json": "2665ca9dcabba1c53eeef7c3008bf054b2a4b471dd63782beb21c8481a17fb25",
+    "upstream-runs/native-bundle.json": "d2149257ca6adc8be3438103a060fd7dc423549fd5ccd6d5c756e839bc06aba7",
+    "upstream-runs/native-forgery-audit.json": "e7215b146656561374a56d8673452dc64804da56aa41ae59151947155198a48c",
+    "upstream-runs/native-proof-terms.json": "d43ac13843150c8b5a8aa9b27b0e0ba2f5577bfe80a02922329fc6e8092b0224",
+    "upstream-runs/q83-report.json": "316643bb9011799d3226c39bedd0d5a5cc8bc6a842cdf29fe9c17aba00252d42",
+    "upstream-runs/q86-report.json": "009d56dde6e35ada8d5573f708eaf81126bf1d21fcd04616fd3df1e3f451d9b8",
+    "upstream-runs/q87-ledger-report.json": "c2bfaf4ddc4c0e19cf0510bf7a9759761967da932a90e76da192b30a99123625",
+    "upstream-runs/q87-region-report.json": "b69e20c8bca5c478a6b558c9c1debd7074174bb7f41545af47c27573a9866ca1",
+    "upstream-runs/q88-report.json": "725b7e64f5f466fada8c9ff416fbba94b705a49c95a69c0fd1511a315c1caae6",
+    "upstream/base/tools/dm.py": "1573462aa1998512632f7df88bcb570a6a35aa715b2d762a88277cbe755e7bc5",
+    "upstream/base/tools/engines/compositional_synthesizer/engine.py": "1977ebab57dd7759adfc27ca31889e6669beb6c9ecc39ece7541a137e89fecf1",
+    "upstream/base/tools/engines/compositional_synthesizer/kernel.py": "4c407bec4dd5cf793f9335cffab674b5fcba0959a59800ec98c4a6ede377000f",
+    "upstream/base/tools/engines/universal_realizability/SCHEMA.md": "0595ebd9b19d3f4e2ae7bf796e1b892e074493f4f7e983f2aa4b9590da4ec20e",
+    "upstream/base/tools/engines/universal_realizability/arithmetic.py": "71bb3018cc935bf7ba5c9370fbe032ded79f6296f9071626562ad5e3bcd7c190",
+    "upstream/base/tools/engines/universal_realizability/checker.py": "722e018a0d921bbcfa543ef50ef2c3880a184cbfac8e4594158bc4968f73aa76",
+    "upstream/base/tools/engines/universal_realizability/compiler.py": "f97cf5f5b3e8f50d96e461a9189f899878bd67d3c65d0d64e6aa18bf0688cfb0",
+    "upstream/base/tools/engines/universal_realizability/fixtures/algebra.json": "b21103a39e60744bb4475e7eb3ea6bcef030fff73840496d9002e0fcd480f2a1",
+    "upstream/base/tools/engines/universal_realizability/kernel.py": "93b74f1d8b55a6493f9da6692c974e58fd5a74258dfc43675b686e1e8e2df332",
+    "upstream/base/tools/pipeline.py": "f6c2f4b088229d30fd1ccc600e7f328dce299fc3c2ff995df9774e5bb86596fd",
+    "upstream/base/tools/substrate_synthesizer/carriers.py": "65699079c65e969354ff78e7603c9994912eeccc627a9982eac8a93fd06ea07f",
+    "upstream/base/tools/substrate_synthesizer/evaluate.py": "753b2da1ee7ca08fc789fa31592966c62a1959a96206c2592a5aadf41734242a",
+    "upstream/integrated/tools/dm.py": "f8e5a751948cf9af76030bc331eb56a6cafbce2943a30e67952dab46fb2dc119",
+    "upstream/integrated/tools/engines/conic_rigidity/SCHEMA.md": "ca4f98f6cc48980bb9dcf9ade01dd176f16b54b02f153631cf2cc8a10ed4aa07",
+    "upstream/integrated/tools/engines/conic_rigidity/checker.py": "896d5aeefe45b2dbe0fc69991f5ca352ca11f20e15ef6d936f81eae9873e9689",
+    "upstream/integrated/tools/engines/conic_rigidity/data/worlds-input.json": "045a2dc229ff37a61b1355679fa71499a7187ca53a33f08da472cd3eda6b1e90",
+    "upstream/integrated/tools/engines/conic_rigidity/synth.py": "ea7e659f7141948a2d7104ce7f071a0c7ed3a425491e346915ee8d15d06daf2d",
+    "upstream/integrated/tools/engines/law_enforcement/SCHEMA.md": "8773a76669c4d72ddf6d0544bb8147f3626b539621502c3d675e025a03a37aa1",
+    "upstream/integrated/tools/engines/law_enforcement/checker.py": "13279f81bd667bd679dff9509ceac2e10e23f41dfb5967adb87e7385d5ca5357",
+    "upstream/integrated/tools/engines/law_enforcement/compiler.py": "d752a0e125c2bb510417f10418d9739cc1437bfc18101bf9e06dd3dcd91711df",
+    "upstream/integrated/tools/engines/law_enforcement/worlds/world1.json": "eab5bb0e32e098dac2ff8321f4bc5c46184a7668d1d86610ad23ef5487d2731c",
+    "upstream/integrated/tools/engines/law_enforcement/worlds/world2.json": "c35609018c81f97022f67fc9373ba723c3a9ebfe83269f130c5d9473f51aa534",
+    "upstream/integrated/tools/engines/multimodal_access/SCHEMA.md": "1d0f5c22915b47fbf9b4c1a3d6bf38440b58939dcfc250de5e35c2b456f3b4df",
+    "upstream/integrated/tools/engines/multimodal_access/checker.py": "958b4293af8adc85c4d3e92241792d73ddaeccf71c8ff4018935926ba1ff591f",
+    "upstream/integrated/tools/engines/multimodal_access/compiler.py": "396438569e33af90944d75e0116ed266da6ae14eb8924e002c488a02082c29cb",
+    "upstream/integrated/tools/engines/multimodal_access/worlds/world2_colored_triangle.json": "7ad7f31e267f4bdc3136b3232a045623760ffbaedb5b4c49833d45d14ee3dcce",
+    "workbench.html": "edd016d99055cdcbf7cc9a8c061393d5fced315c0f337e867dce3a2d6c7f20fd"
+  },
+  "frozen_bytes_unchanged": true,
+  "input_sha256": "97f2945285a60c87696f6431be3bdd5e3ec1917c56ca8cd9d714fed0cac5f8c2",
+  "passed_expected_check_count": 43,
+  "receipt_file_sha256": "238dcad7e55a3c00d35ce826821b472bc7b880232ba18ce45b8bb37c345d5ba8",
+  "root_sha256": "6aca7c6937d3d37ff44b89e51bfe8ad952fca0115440cee0a1a9dcca2106043a",
+  "schema": "q91.holdout-attempt/1",
+  "selection_file_sha256": "ffc6357f8dce969e3ce93ef11bab775b2ddbd932c29120b49c4a991ff401b7b3",
+  "started_utc": "2026-12-02T00:20:05.466649+00:00",
+  "verified": true
+}

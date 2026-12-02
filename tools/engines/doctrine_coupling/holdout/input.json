@@ -1,0 +1,875 @@
+{
+  "atoms": [
+    {
+      "base_cost_vector": [
+        0,
+        0,
+        1
+      ],
+      "bind": null,
+      "data": {
+        "laws": [
+          {
+            "id": "fine-associativity",
+            "left": [
+              "op",
+              "plusFine",
+              [
+                "op",
+                "plusFine",
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "var",
+                  1
+                ]
+              ],
+              [
+                "var",
+                2
+              ]
+            ],
+            "right": [
+              "op",
+              "plusFine",
+              [
+                "var",
+                0
+              ],
+              [
+                "op",
+                "plusFine",
+                [
+                  "var",
+                  1
+                ],
+                [
+                  "var",
+                  2
+                ]
+              ]
+            ],
+            "variables": [
+              "Fine",
+              "Fine",
+              "Fine"
+            ]
+          },
+          {
+            "id": "quotient-homomorphism",
+            "left": [
+              "op",
+              "quotient",
+              [
+                "op",
+                "plusFine",
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "var",
+                  1
+                ]
+              ]
+            ],
+            "right": [
+              "op",
+              "plusCoarse",
+              [
+                "op",
+                "quotient",
+                [
+                  "var",
+                  0
+                ]
+              ],
+              [
+                "op",
+                "quotient",
+                [
+                  "var",
+                  1
+                ]
+              ]
+            ],
+            "variables": [
+              "Fine",
+              "Fine"
+            ]
+          },
+          {
+            "id": "section-retraction",
+            "left": [
+              "op",
+              "quotient",
+              [
+                "op",
+                "section",
+                [
+                  "var",
+                  0
+                ]
+              ]
+            ],
+            "right": [
+              "var",
+              0
+            ],
+            "variables": [
+              "Coarse"
+            ]
+          },
+          {
+            "id": "section-additivity",
+            "left": [
+              "op",
+              "section",
+              [
+                "op",
+                "plusCoarse",
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "var",
+                  1
+                ]
+              ]
+            ],
+            "right": [
+              "op",
+              "plusFine",
+              [
+                "op",
+                "section",
+                [
+                  "var",
+                  0
+                ]
+              ],
+              [
+                "op",
+                "section",
+                [
+                  "var",
+                  1
+                ]
+              ]
+            ],
+            "variables": [
+              "Coarse",
+              "Coarse"
+            ]
+          }
+        ],
+        "operations": {
+          "plusCoarse": {
+            "inputs": [
+              "Coarse",
+              "Coarse"
+            ],
+            "output": "Coarse",
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              0,
+              2,
+              3,
+              0,
+              1,
+              3,
+              0,
+              1,
+              2
+            ]
+          },
+          "plusFine": {
+            "inputs": [
+              "Fine",
+              "Fine"
+            ],
+            "output": "Fine",
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              0,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              0,
+              1,
+              3,
+              4,
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "quotient": {
+            "inputs": [
+              "Fine"
+            ],
+            "output": "Coarse",
+            "table": [
+              0,
+              1,
+              2,
+              3,
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "section": {
+            "inputs": [
+              "Coarse"
+            ],
+            "output": "Fine",
+            "table": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "sorts": {
+          "Coarse": 4,
+          "Fine": 8
+        }
+      },
+      "doctrine_tag": "cyclic quotient algebra",
+      "id": "phase",
+      "kernel": "finite_algebra",
+      "scope": [
+        "selected-phase-telemetry-instance"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        1,
+        0
+      ],
+      "bind": null,
+      "data": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "b": [
+          "0",
+          "6",
+          "0",
+          "13/5"
+        ],
+        "law_ids": [
+          "x-nonnegative",
+          "x-cap",
+          "y-nonnegative",
+          "y-cap"
+        ],
+        "point": [
+          "34/5",
+          "44/15"
+        ],
+        "weights": [
+          "1/4",
+          "4/3"
+        ]
+      },
+      "doctrine_tag": "weighted rectangle projection",
+      "id": "clip",
+      "kernel": "polyhedral_repair",
+      "scope": [
+        "selected-phase-telemetry-instance"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        2,
+        1
+      ],
+      "bind": {
+        "source": "clip",
+        "source_key": "point",
+        "target_key": "point"
+      },
+      "data": {
+        "cues": [
+          {
+            "fires": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false
+            ],
+            "id": "zero-class",
+            "truth": [
+              true,
+              false,
+              false,
+              false,
+              true,
+              false,
+              false,
+              false
+            ]
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0
+          ]
+        ],
+        "metric": {
+          "labels": [
+            "idle",
+            "active",
+            "active"
+          ],
+          "norm_tag": "L_inf",
+          "points": [
+            [
+              "0"
+            ],
+            [
+              "2"
+            ],
+            [
+              "6"
+            ]
+          ],
+          "scale_denominator": "1",
+          "space": "telemetry-x"
+        },
+        "observations": {
+          "phase-display": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "offset": [
+          0
+        ],
+        "point": null,
+        "states": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "tasks": [
+          {
+            "id": "phase-class",
+            "values": [
+              0,
+              1,
+              2,
+              3,
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "doctrine_tag": "quotient observation and coordinate display",
+      "id": "readout",
+      "kernel": "reader",
+      "scope": [
+        "selected-phase-telemetry-instance"
+      ]
+    }
+  ],
+  "catalogs": [
+    {
+      "id": "phase-codec-designs",
+      "norm_tag": "L_inf",
+      "scale_denominator": "1",
+      "stage1": [
+        {
+          "costs": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "id": "red-fast",
+          "interface": "red",
+          "laws": [
+            "phase-class"
+          ],
+          "margin": "6"
+        },
+        {
+          "costs": [
+            "2/3",
+            "2/3",
+            "2/3"
+          ],
+          "id": "red-slow",
+          "interface": "red",
+          "laws": [
+            "phase-class"
+          ],
+          "margin": "4"
+        },
+        {
+          "costs": [
+            "2/3",
+            "1/3",
+            "1/3"
+          ],
+          "id": "blue-basic",
+          "interface": "blue",
+          "laws": [
+            "phase-class"
+          ],
+          "margin": "4"
+        },
+        {
+          "costs": [
+            "1",
+            "0",
+            "1/3"
+          ],
+          "id": "blue-enriched",
+          "interface": "blue",
+          "laws": [
+            "phase-class",
+            "status"
+          ],
+          "margin": "8"
+        }
+      ],
+      "stage2": [
+        {
+          "costs": [
+            "10/3",
+            "0",
+            "0"
+          ],
+          "id": "red-decoder",
+          "interface": "red",
+          "laws": [
+            "decode"
+          ],
+          "margin": "2"
+        },
+        {
+          "costs": [
+            "0",
+            "0",
+            "0"
+          ],
+          "id": "blue-decoder",
+          "interface": "blue",
+          "laws": [
+            "decode"
+          ],
+          "margin": "4"
+        },
+        {
+          "costs": [
+            "0",
+            "2/3",
+            "0"
+          ],
+          "id": "blue-checked",
+          "interface": "blue",
+          "laws": [
+            "decode",
+            "checksum"
+          ],
+          "margin": "6"
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "children": [
+        "clip",
+        "readout"
+      ],
+      "id": "clip-then-read",
+      "operator": "SERIES",
+      "parameters": {
+        "connections": [
+          {
+            "source": "clip",
+            "source_key": "point",
+            "target": "readout",
+            "target_key": "point"
+          }
+        ],
+        "synchronization": [
+          {
+            "projection": "readout",
+            "repair": "clip",
+            "square": "clip-project-universal"
+          }
+        ]
+      },
+      "scope": [
+        "selected-phase-telemetry-instance"
+      ]
+    },
+    {
+      "children": [
+        "phase",
+        "clip",
+        "readout"
+      ],
+      "id": "live-configuration",
+      "operator": "PULLBACK",
+      "parameters": {
+        "assignment": [
+          0,
+          0,
+          0
+        ],
+        "bindings": [
+          {
+            "child": "phase",
+            "domain": "phase-size",
+            "key": "size"
+          },
+          {
+            "child": "clip",
+            "domain": "telemetry",
+            "key": "point"
+          },
+          {
+            "child": "readout",
+            "domain": "visible",
+            "key": "point"
+          }
+        ],
+        "coupling": "live-port-pullback",
+        "synchronization": [
+          {
+            "projection": "readout",
+            "repair": "clip",
+            "square": "clip-project-universal"
+          }
+        ]
+      },
+      "scope": [
+        "selected-phase-telemetry-instance"
+      ]
+    }
+  ],
+  "contexts": [
+    "selected-phase-telemetry-instance"
+  ],
+  "couplings": [
+    {
+      "bridges": [],
+      "domains": [
+        {
+          "id": "phase-size",
+          "values": [
+            12,
+            13
+          ]
+        },
+        {
+          "id": "telemetry",
+          "values": [
+            [
+              "6",
+              "13/5"
+            ],
+            [
+              "0",
+              "13/5"
+            ],
+            [
+              "6",
+              "0"
+            ]
+          ]
+        },
+        {
+          "id": "visible",
+          "values": [
+            [
+              "6"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ],
+      "id": "live-port-pullback",
+      "kind": "finite",
+      "seams": [
+        {
+          "id": "declared-mode",
+          "left": "phase-size",
+          "left_map": [
+            "active",
+            "parked"
+          ],
+          "right": "telemetry",
+          "right_map": [
+            "active",
+            "parked",
+            "active"
+          ]
+        },
+        {
+          "id": "coordinate-projection",
+          "left": "telemetry",
+          "left_map": [
+            [
+              "6"
+            ],
+            [
+              "0"
+            ],
+            [
+              "6"
+            ]
+          ],
+          "right": "visible",
+          "right_map": [
+            [
+              "6"
+            ],
+            [
+              "0"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "Blind World 4: phase quotient and clipped telemetry",
+  "schema": "q91.pipeline/1",
+  "squares": [
+    {
+      "id": "clip-project-universal",
+      "keep": 1,
+      "kind": "projection",
+      "points": [
+        [
+          "34/5",
+          "44/15"
+        ],
+        [
+          "-4/5",
+          "-1/3"
+        ],
+        [
+          "3",
+          "13/10"
+        ]
+      ],
+      "region": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "b": [
+          "0",
+          "6",
+          "0",
+          "13/5"
+        ],
+        "law_ids": [
+          "x-nonnegative",
+          "x-cap",
+          "y-nonnegative",
+          "y-cap"
+        ],
+        "point": [
+          "34/5",
+          "44/15"
+        ],
+        "weights": [
+          "1/4",
+          "4/3"
+        ]
+      }
+    },
+    {
+      "id": "coupled-budget-defect",
+      "keep": 1,
+      "kind": "projection",
+      "points": [
+        [
+          "6",
+          "6"
+        ]
+      ],
+      "region": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          "0",
+          "0",
+          "6"
+        ],
+        "point": [
+          "6",
+          "6"
+        ],
+        "weights": [
+          "1/4",
+          "4/3"
+        ]
+      }
+    },
+    {
+      "bar": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "id": "phase-action-quotient",
+      "kind": "finite",
+      "pi": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "rho": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        0,
+        1
+      ]
+    }
+  ]
+}

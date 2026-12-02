@@ -56,6 +56,11 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q86 | [Conic, semidefinite & metric-rigidity diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/5d6d81a/docs/research/responses/pending/Q86-bundle.zip) |
 | Q87 | [Universal $\mathsf{L}/\mathsf{E}$ law-enforcement & active-repair synthesis complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/5d6d81a/docs/research/responses/pending/Q87-resolution-bundle.zip) |
 | Q88 | [Multi-reader, multi-modality & accessible diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/5d6d81a/docs/research/responses/pending/Q88-complete.zip) |
+| Q89 | [Real semialgebraic, quantifier-eliminated & tropical diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q89-resolution.zip) |
+| Q90 | [Concurrent, causal & distributed process diagrammatic realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q90-resolution.zip) |
+| Q91 | [Compositional multi-doctrine coupling & cross-engine receipt algebra complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q91-deliverables.zip) |
+| Q92 | [Intrinsic geometric-primitive vs. lookup-table realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q92-resolution.zip) |
+| Q93 | [Exact ordered real-algebraic field $\mathbb{Q}(\alpha)$ realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q93-resolution.zip) |
 
 For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
 

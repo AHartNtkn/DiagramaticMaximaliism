@@ -1,0 +1,607 @@
+{
+  "format": "q90-certificate-v1",
+  "input_sha256": "8f648cf5a338535167fa4c6e4d539021640d79d5b0315b0536663ac3e75eaa47",
+  "nets": [
+    {
+      "bounds": [
+        1,
+        1
+      ],
+      "deadlocks": [],
+      "id": "buffer",
+      "incidence": [
+        [
+          -1,
+          1
+        ],
+        [
+          1,
+          -1
+        ]
+      ],
+      "live": true,
+      "live_transitions": [
+        true,
+        true
+      ],
+      "queries": [
+        {
+          "counts": [
+            1,
+            0
+          ],
+          "invariant_obstruction": null,
+          "name": "full",
+          "path": [
+            0
+          ],
+          "reachable": true,
+          "siphon_obstruction": null,
+          "trap_obstruction": null
+        },
+        {
+          "counts": null,
+          "invariant_obstruction": 0,
+          "name": "extra token violates conservation",
+          "path": null,
+          "reachable": false,
+          "siphon_obstruction": null,
+          "trap_obstruction": null
+        }
+      ],
+      "reach_edges": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "reachable": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "s_invariants": [
+        [
+          1,
+          1
+        ]
+      ],
+      "siphons": [
+        3
+      ],
+      "t_invariants": [
+        [
+          1,
+          1
+        ]
+      ],
+      "traces": [
+        {
+          "deadlock": false,
+          "emptied_siphons": [],
+          "markings": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "name": "complete cycle"
+        }
+      ],
+      "traps": [
+        3
+      ]
+    },
+    {
+      "bounds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "deadlocks": [
+        0
+      ],
+      "id": "circular_wait",
+      "incidence": [
+        [
+          -1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          -1
+        ],
+        [
+          -1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1,
+          1
+        ]
+      ],
+      "live": false,
+      "live_transitions": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "queries": [
+        {
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "invariant_obstruction": null,
+          "name": "circular deadlock",
+          "path": [
+            0,
+            2
+          ],
+          "reachable": true,
+          "siphon_obstruction": null,
+          "trap_obstruction": null
+        },
+        {
+          "counts": null,
+          "invariant_obstruction": 0,
+          "name": "zero marking violates conservation",
+          "path": null,
+          "reachable": false,
+          "siphon_obstruction": null,
+          "trap_obstruction": 3
+        }
+      ],
+      "reach_edges": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "reachable": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "s_invariants": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "siphons": [
+        3,
+        12,
+        15,
+        18,
+        19,
+        22,
+        23,
+        30,
+        31,
+        40,
+        41,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "t_invariants": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "traces": [
+        {
+          "deadlock": true,
+          "emptied_siphons": [
+            48,
+            49,
+            52,
+            53
+          ],
+          "markings": [
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "name": "reach deadlock"
+        },
+        {
+          "deadlock": false,
+          "emptied_siphons": [],
+          "markings": [
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              1,
+              1
+            ]
+          ],
+          "name": "one process completes"
+        }
+      ],
+      "traps": [
+        3,
+        12,
+        15,
+        18,
+        19,
+        26,
+        27,
+        30,
+        31,
+        40,
+        42,
+        43,
+        44,
+        46,
+        47,
+        58,
+        59,
+        62,
+        63
+      ]
+    },
+    {
+      "bounds": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "deadlocks": [],
+      "id": "catalyst",
+      "incidence": [
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "live": false,
+      "live_transitions": [
+        false,
+        true,
+        true
+      ],
+      "queries": [
+        {
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "invariant_obstruction": null,
+          "name": "spurious r",
+          "path": null,
+          "reachable": false,
+          "siphon_obstruction": 6,
+          "trap_obstruction": 11
+        },
+        {
+          "counts": [
+            0,
+            1,
+            0
+          ],
+          "invariant_obstruction": null,
+          "name": "reachable s",
+          "path": [
+            1
+          ],
+          "reachable": true,
+          "siphon_obstruction": null,
+          "trap_obstruction": null
+        },
+        {
+          "counts": null,
+          "invariant_obstruction": 1,
+          "name": "conservation violation",
+          "path": null,
+          "reachable": false,
+          "siphon_obstruction": 6,
+          "trap_obstruction": null
+        }
+      ],
+      "reach_edges": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "reachable": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "s_invariants": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ],
+      "siphons": [
+        2,
+        6,
+        9,
+        11,
+        13,
+        15
+      ],
+      "t_invariants": [
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "traces": [
+        {
+          "deadlock": false,
+          "emptied_siphons": [],
+          "markings": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "name": "reachable cycle"
+        }
+      ],
+      "traps": [
+        2,
+        4,
+        6,
+        11,
+        13,
+        15
+      ]
+    }
+  ],
+  "posets": []
+}

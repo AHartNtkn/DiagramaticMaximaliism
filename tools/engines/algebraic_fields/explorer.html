@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordered fields · Q93 explorer</title>
+<style>
+:root{color-scheme:light;--ink:#17293b;--muted:#43586c;--paper:#fafbf7;--line:#cbd5d6;--teal:#00796e;--accent:#a84528;--pale:#e0efea}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:28px clamp(16px,4vw,56px) 48px}header{border-bottom:2px solid var(--ink);padding-bottom:17px;margin-bottom:22px}h1,h2{font-family:Georgia,serif;letter-spacing:-.03em}h1{font-size:clamp(32px,5vw,54px);line-height:1.06;margin:3px 0 7px}h2{font-size:clamp(23px,3vw,33px);margin:0 0 12px}header p,figure p{color:var(--muted);margin:0}.tag{color:var(--teal);font-weight:700;letter-spacing:.1em;font-size:.78rem}.controls,.arithcontrols{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}label{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:650}select,input,button{font:inherit;font-size:.95rem;color:var(--ink);background:white;border:1px solid #849798;border-radius:5px;padding:.48em .7em;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:var(--pale)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #da7914;outline-offset:2px}.panel{display:grid;grid-template-columns:minmax(270px,.92fr) minmax(0,1.08fr);gap:22px;align-items:start;margin:18px 0 30px}figure{margin:0;background:#edf3ee;border:1px solid var(--line);border-radius:9px;padding:12px;min-width:0}svg{width:100%;height:auto;display:block;aspect-ratio:520/300}.caption{font-size:.81rem;color:var(--muted);margin-top:6px}pre{font: .87rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}#world-proof{padding-left:16px;border-left:3px solid var(--teal)}.fieldlab{padding-top:18px;border-top:2px solid var(--ink)}.fieldlab p{margin:0 0 12px;color:var(--muted)}.results{display:grid;grid-template-columns:1fr .95fr;gap:18px;margin-top:16px}.results>div{padding:14px;border:1px solid var(--line);background:white;border-radius:6px}.results h3{font-size:.91rem;margin:0 0 7px}.results button{margin-top:10px}.action{background:#14655e;color:white;border-color:#14655e}.action:hover{background:#0b4a45}.supplement{margin:9px 0}.supplement pre{margin-top:5px}.supplement[hidden]{display:none}[hidden]{display:none!important}#bracket{font-variant-numeric:tabular-nums}noscript{display:block;padding:20px;color:#8f301a} @media(max-width:760px){.panel,.results{grid-template-columns:1fr}.controls label,.arithcontrols label{flex:1 1 150px}main{padding-top:16px}.panel{gap:14px}figure{max-width:580px}.controls{gap:9px}.results{gap:10px}} @media print{body{background:white}.action,button{display:none}.panel{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><span class="tag">Q93 · EXACT REALIZABILITY</span><h1>Ordered field explorer</h1><p>Inspect the certificates for three families of rational constraints, then calculate in their witness fields.</p></header>
+<noscript>Enable JavaScript to calculate exact certificates and display the diagrams.</noscript>
+<section aria-label="Realizability worlds">
+<div class="controls"><label>World<select id="world-select"></select></label><label>Instance<select id="example-select"></select></label><label>Coordinate field<select id="mode-select"></select></label><label id="basis-wrap" hidden>Polygon coordinates<select id="basis-select"></select></label></div>
+<div class="panel"><figure><svg id="figure" viewBox="0 0 520 300" role="img" aria-labelledby="diagram-caption"></svg><figcaption class="caption" id="diagram-caption"></figcaption></figure><div><h2 id="world-title"></h2><pre id="world-proof"></pre><div class="supplement" id="triple-wrap" hidden><label>Inspect a projective determinant<select id="triple"></select></label><pre id="triple-result" aria-live="polite"></pre></div></div></div>
+</section>
+<section class="fieldlab"><h2>Field arithmetic</h2><p>Enter rational coefficients in ascending powers. For example, <code>1/2, -1, 2</code> denotes ½ − α + 2α².</p>
+<div class="arithcontrols"><label>Generator α<select id="field-select"></select></label><label>Element a<input id="element-a" spellcheck="false" autocomplete="off"></label><label>Element b<input id="element-b" spellcheck="false" autocomplete="off"></label><button class="action" id="calculate" type="button">Calculate</button></div>
+<div class="results"><div><h3>Reduced field elements</h3><pre id="arithmetic-output" aria-live="polite"></pre></div><div><h3>Generator and isolating bracket</h3><pre id="bracket" aria-live="polite"></pre><button id="refine" type="button">Bisect bracket</button></div></div></section>
+</main>
+<script>
+/* Exact ordered simple real extensions of degree 1..6. Coefficients ascend. */
+"use strict";
+const Q93Field = (() => {
+  function gcd(a,b) {
+    while (b !== 0n) [a,b] = [b,a%b];
+    return a < 0n ? -a : a;
+  }
+  function q(n,d=1n) {
+    if (d===0n) throw Error("zero denominator");
+    const g = gcd(n,d) * (d<0n ? -1n : 1n);
+    return [n/g,d/g];
+  }
+  const zero=q(0n), one=q(1n);
+  function read(s) {
+    if (typeof s !== "string" || !/^-?\d+(?:\/\d+)?$/.test(s))
+      throw Error("use an integer or a rational n/d with integer coefficients");
+    const [n,d="1"]=s.split("/"); return q(BigInt(n),BigInt(d));
+  }
+  const fmt = ([n,d]) => d===1n ? String(n) : n+"/"+d;
+  const neg = ([x,d]) => [-x,d];
+  const add = ([x,d],[y,e]) => q(x*e+y*d,d*e);
+  const sub = (a,b) => add(a,neg(b));
+  const mul = ([x,d],[y,e]) => q(x*y,d*e);
+  const div = ([x,d],[y,e]) => q(x*e,d*y);
+  const signQ = ([x]) => x===0n ? 0 : x<0n ? -1 : 1;
+  function trim(a) {
+    let i=a.length; while(i && a[i-1][0]===0n) i--;
+    return a.slice(0,i);
+  }
+  function plus(a,b) {
+    return trim(Array.from({length:Math.max(a.length,b.length)},(_,i) => add(a[i]||zero,b[i]||zero)));
+  }
+  const minus=(a,b) => plus(a,b.map(neg));
+  const scale=(a,c) => trim(a.map(x=>mul(x,c)));
+  function times(a,b) {
+    if(!a.length || !b.length) return [];
+    const r=Array(a.length+b.length-1).fill(zero);
+    for(let i=0;i<a.length;i++) for(let j=0;j<b.length;j++) r[i+j]=add(r[i+j],mul(a[i],b[j]));
+    return trim(r);
+  }
+  function quotrem(a,b) {
+    if(!b.length) throw Error("polynomial division by zero");
+    let r=trim(a); const s=Array(Math.max(0,r.length-b.length+1)).fill(zero);
+    while(r.length>=b.length) {
+      const k=r.length-b.length, c=div(r.at(-1),b.at(-1)); s[k]=c;
+      const v=r.slice(); for(let j=0;j<b.length;j++) v[k+j]=sub(v[k+j],mul(c,b[j]));
+      r=trim(v);
+    }
+    return [trim(s),r];
+  }
+  function pgcd(a,b) {
+    while(b.length) [a,b]=[b,quotrem(a,b)[1]];
+    return a.length ? scale(a,div(one,a.at(-1))) : [];
+  }
+  function bezout(a,b) {
+    let s=[one],t=[];
+    while(b.length) {
+      const [d,r]=quotrem(a,b);
+      [a,b]=[b,r]; [s,t]=[t,minus(s,times(d,t))];
+    }
+    if(a.length!==1) throw Error("element has no multiplicative inverse");
+    return scale(s,div(one,a[0]));
+  }
+  function at(p,x) {
+    let acc=zero;for(let i=p.length-1;i>=0;i--) acc=add(mul(acc,x),p[i]);
+    return acc;
+  }
+  function sturm(p) {
+    let a=trim(p), b=trim(a.slice(1).map((c,i)=>mul(c,q(BigInt(i+1)))));
+    const seq=a.length ? [a] : [];
+    while(b.length) { seq.push(b); [a,b]=[b,quotrem(a,b)[1].map(neg)]; }
+    return seq;
+  }
+  function variations(seq,x) {
+    let last=0,count=0;
+    for(const p of seq) {
+      const s=signQ(at(p,x)); if(!s) continue;
+      if(last&&s!==last) count++; last=s;
+    }
+    return count;
+  }
+  function divisors(n) {
+    n=n<0n ? -n:n;
+    const values=[];
+    for(let k=1n;k*k<=n;k++) if(n%k===0n) {
+      values.push(k,-k); if(k*k!==n) values.push(n/k,-n/k);
+    }
+    return values;
+  }
+  function integralForm(p) {
+    let lcm=1n;for(const [,d] of p) lcm=(lcm/gcd(lcm,d))*d;
+    const v=p.map(([n,d])=>n*(lcm/d));
+    const content=v.reduce(gcd,0n);return v.map(x=>q(x/content));
+  }
+  // If a primitive polynomial has a rational factor, Gauss gives an integral
+  // factor of degree at most floor(d/2). Its values divide the sampled values.
+  function irreducible(p) {
+    const degree=p.length-1;if(degree===1) return true;
+    const h=integralForm(p);
+    for(const prime of [2n,3n,5n,7n,11n,13n,17n,19n,23n,29n,31n]) {
+      if(h.at(-1)[0]%prime && h[0][0]%(prime*prime) && h.slice(0,-1).every(([v])=>v%prime===0n)) return true;
+    }
+    const xs=[], ds=[];
+    for(let j=0;xs.length<=Math.floor(degree/2);j++) {
+      const n=j%2===0 ? -BigInt(j/2) : BigInt((j+1)/2);
+      const value=at(h,q(n))[0]; if(value===0n) return false;
+      xs.push(q(n));ds.push(divisors(value));
+    }
+    for(let k=1;k<=Math.floor(degree/2);k++) {
+      const bases=[];
+      for(let i=0;i<=k;i++) {
+        let basis=[one];
+        for(let j=0;j<=k;j++) if(i!==j) {
+          basis=scale(times(basis,[neg(xs[j]),one]),div(one,sub(xs[i],xs[j])));
+        }
+        bases.push(basis);
+      }
+      function hasFactor(i,partial) {
+        if(i===k+1) return partial.length===k+1 && partial.every(c=>c[1]===1n) && !quotrem(h,partial)[1].length;
+        return ds[i].some(v=>(i>0 || v>0n) && hasFactor(i+1,plus(partial,scale(bases[i],q(v)))));
+      }
+      if(hasFactor(0,[])) return false;
+    }
+    return true;
+  }
+  class Field {
+    constructor(polynomial,interval) {
+      this.p=trim(polynomial.map(read));
+      if(this.p.length!==polynomial.length || this.p.length<2 || this.p.length>7 || fmt(this.p.at(-1))!=="1")
+        throw Error("expected a monic polynomial of degree 1 through 6");
+      this.seq=sturm(this.p);
+      if(this.seq.at(-1).length!==1 || !irreducible(this.p)) throw Error("polynomial is reducible or not squarefree");
+      if(interval.length!==2) throw Error("expected two rational endpoints");
+      [this.lo,this.hi]=interval.map(read);
+      if(signQ(sub(this.hi,this.lo))!==1 || signQ(at(this.p,this.lo))*signQ(at(this.p,this.hi))!==-1 ||
+          variations(this.seq,this.lo)-variations(this.seq,this.hi)!==1) throw Error("interval does not isolate one simple root");
+    }
+    bracket(){return [fmt(this.lo),fmt(this.hi)];}
+    counts(){return [variations(this.seq,this.lo),variations(this.seq,this.hi)];}
+    refine(){
+      if(!signQ(sub(this.hi,this.lo))) return;
+      const mid=mul(add(this.lo,this.hi),q(1n,2n)), s=signQ(at(this.p,mid));
+      if(!s) {this.lo=mid;this.hi=mid;return;}
+      if(variations(this.seq,this.lo)-variations(this.seq,mid)===1) this.hi=mid;
+      else this.lo=mid;
+    }
+    reduce(a){return quotrem(a,this.p)[1];}
+    el(coeff){return this.reduce(coeff.map(read));}
+    out(a){return a.length ? a.map(fmt) : ["0"];}
+    add(a,b){return plus(a,b);}
+    sub(a,b){return minus(a,b);}
+    mul(a,b){return this.reduce(times(a,b));}
+    inv(a){return this.reduce(bezout(a,this.p));}
+    sign(a){
+      if(!a.length) return 0;
+      if(pgcd(a,this.p).length!==1) throw Error("element is not reduced in an irreducible extension");
+      const seq=sturm(a);
+      for(;;) {
+        const s=signQ(at(a,this.lo));
+        if(s && signQ(at(a,this.hi)) && variations(seq,this.lo)===variations(seq,this.hi)) return s;
+        this.refine();
+      }
+    }
+  }
+  return {Field};
+})();
+if(typeof module!=="undefined" && module.exports) module.exports=Q93Field;
+</script>
+<script>
+"use strict";
+(() => {
+  const $=id=>document.getElementById(id);
+  const fields={
+    sqrt2:["√2",["-2","0","1"],["1","2"]],sqrt3:["√3",["-3","0","1"],["1","2"]],
+    phi:["φ",["-1","-1","1"],["1","2"]],hept:["2 cos(2π/7)",["-1","-2","1","1"],["1","2"]],
+    pentcart:["2 sin(2π/5)",["5","0","-5","0","1"],["3/2","2"]],
+    heptcart:["2 sin(2π/7)",["-7","0","14","0","-7","0","1"],["3/2","8/5"]],
+    rational:["0 (rational field)",["0","1"],["-1","1"]]
+  };
+  const field=id=>new Q93Field.Field(fields[id][1],fields[id][2]);
+  function options(id,entries,selected) {
+    $(id).innerHTML=entries.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join("");
+    $(id).value=selected || entries[0][0];
+  }
+  function poly(cs,variable="α") {
+    const parts=[];
+    for(let i=cs.length-1;i>=0;i--){
+      const c=cs[i];if(c==="0") continue;
+      const minus=c.startsWith("-"), mag=minus?c.slice(1):c;
+      const v=i===0?"":variable+["","","²","³","⁴","⁵","⁶"][i];
+      parts.push((parts.length ? (minus?" − ":" + ") : (minus?"−":""))+(i && mag==="1"?"":mag)+v);
+    }
+    return parts.join("")||"0";
+  }
+  function fm(f,x){return poly(f.out(x));}
+  function parse(s){return s.split(",").map(x=>x.trim());}
+  let calc;
+  function showBracket() {
+    const id=$("field-select").value,[l,r]=calc.bracket(),[lv,rv]=calc.counts();
+    $("bracket").textContent="p(t) = "+poly(fields[id][1],"t")+"\n"+
+      (l===r ? "Exact root α = "+l : "α ∈ ["+l+", "+r+"]\nSturm variations V(left) − V(right) = "+lv+" − "+rv+" = 1");
+  }
+  function calculate(){
+    try{
+      const a=calc.el(parse($("element-a").value)),b=calc.el(parse($("element-b").value));
+      const signText=s=>s<0?"−1":s>0?"+1":"0";
+      $("arithmetic-output").textContent=[
+        "a = "+fm(calc,a),"b = "+fm(calc,b),"a + b = "+fm(calc,calc.add(a,b)),
+        "a − b = "+fm(calc,calc.sub(a,b)),"a × b = "+fm(calc,calc.mul(a,b)),
+        "a⁻¹ = "+(a.length?fm(calc,calc.inv(a)):"undefined (a = 0)"),
+        "sign(a) = "+signText(calc.sign(a))+"    sign(b) = "+signText(calc.sign(b))
+      ].join("\n");
+    }catch(err){$("arithmetic-output").textContent="Input error · "+err.message;}
+    showBracket();
+  }
+  function resetCalc(){
+    calc=field($("field-select").value);$("element-a").value="0,1";$("element-b").value="1,1";calculate();
+  }
+  const q=(f,s)=>f.el([String(s)]), z=()=>[], ga=f=>f.el(["0","1"]);
+  const half=(f,x)=>f.mul(q(f,"1/2"),x);
+  const neg=(f,x)=>f.sub([],x);
+  const vtext=(f,x)=>"("+x.map(v=>fm(f,v)).join(", ")+")";
+  const mtext=(f,M)=>M.map(r=>"  "+vtext(f,r)).join("\n");
+  const asMatrix=(f,M)=>M.map(r=>r.map(x=>q(f,x)));
+  const tr=M=>M[0].map((_,j)=>M.map(r=>r[j]));
+  const ident=(f,n)=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>q(f,i===j?1:0)));
+  const subM=(f,A,B)=>A.map((r,i)=>r.map((x,j)=>f.sub(x,B[i][j])));
+  const scaleM=(f,s,A)=>A.map(r=>r.map(x=>f.mul(s,x)));
+  const dot=(f,v,w)=>v.reduce((s,x,i)=>f.add(s,f.mul(x,w[i])),[]);
+  const timesM=(f,A,B)=>{const cols=tr(B);return A.map(r=>cols.map(c=>dot(f,r,c)));};
+  const mv=(f,A,v)=>A.map(r=>dot(f,r,v));
+  const equalM=(f,A,B)=>subM(f,A,B).every(r=>r.every(v=>!v.length));
+  function requireTrue(value,msg){if(!value) throw Error("certificate failed · "+msg);}
+  function block(A,B){return A.map(r=>r.concat(B.map(z))).concat(B.map(r=>A.map(z).concat(r)));}
+  // For the displayed PSD witnesses a zero diagonal has an exactly zero row
+  // and column in the current Schur complement. Every pivot may stay in place.
+  function verifyPSD(f,A) {
+    const n=A.length,L=ident(f,n),D=ident(f,n).map(r=>r.map(z)),piv=[];
+    let R=A.map(r=>r.slice());
+    for(let k=0;k<n;k++){
+      const d=R[k][k];piv.push(d);D[k][k]=d;
+      if(!d.length){requireTrue(R[k].slice(k).every(v=>!v.length),"zero pivot row");continue;}
+      requireTrue(f.sign(d)>0,"positive pivot");const inv=f.inv(d);
+      for(let i=k+1;i<n;i++) L[i][k]=f.mul(R[i][k],inv);
+      for(let i=k+1;i<n;i++)for(let j=k+1;j<n;j++)R[i][j]=f.sub(R[i][j],f.mul(L[i][k],R[k][j]));
+    }
+    requireTrue(equalM(f,timesM(f,timesM(f,L,D),tr(L)),A),"LDLᵀ reconstruction");
+    return {L,piv,rank:piv.filter(v=>v.length).length};
+  }
+  const svgText=(x,y,s,size=16,color="#173448",anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-family="system-ui,sans-serif" font-size="'+size+'">'+s+'</text>';
+  const seg=(x,y,u,v,color="#70888a",width=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+  const circle=(x,y,color,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="#fff" stroke-width="2"/>';
+  const card=(a,b)=>svgText(260,145,a,30,"#145e58")+svgText(260,184,b,17);
+  const putFigure=(picture,caption)=>{$("figure").innerHTML=picture;$("diagram-caption").textContent=caption;};
+  function matrixFigure(f,A){
+    const n=A.length;
+    const columnWidth=Math.min(78,440/n), rowHeight=Math.min(51,260/n);
+    const left=(520-columnWidth*n)/2, top=(300-rowHeight*n)/2;
+    let s="";
+    A.forEach((entries,i)=>entries.forEach((v,j)=>{
+      const x=left+j*columnWidth,y=top+i*rowHeight,t=fm(f,v);
+      s+='<rect x="'+x+'" y="'+y+'" width="'+(columnWidth-2)+'" height="'+(rowHeight-2)+'" rx="3" fill="'+(v.length?"#c6e2da":"#f7faf7")+'"/>';
+      s+=svgText(x+columnWidth/2,y+rowHeight*.59,t,Math.min(19,columnWidth*1.65/Math.max(2,t.length)));
+    }));return s;
+  }
+  const registry={
+    conic:[["q86","Q86 irrational pencil"],["rational","Rational singleton"],["cubic","Cubic singleton"]],
+    metric:[["right","3–4–5 triangle"],["side2","Equilateral · squared side 2"],["unit","Unit equilateral"],["tetra","Regular tetrahedron"]],
+    incidence:[["perles","Perles configuration"],["pentagon","Regular pentagon"],["heptagon","Regular heptagon"]]
+  };
+  function conic(example,mode){
+    const f=field(example==="q86"?"sqrt2":example==="cubic"?"hept":"rational"),u=ga(f),one=q(f,1);
+    let A,title,reason,kernel="";
+    if(example==="q86"){
+      title="The Q86 boundary pencil";
+      const a= u,two=q(f,2),o=[];
+      A=[[a,two,o,o],[two,f.mul(two,a),o,o],[o,o,one,a],[o,o,a,two]];
+      const K=[[neg(f,a),one,o,o],[o,o,neg(f,a),one]];
+      requireTrue(K.every(v=>mv(f,A,v).every(x=>!x.length)),"kernel");
+      const norm=A.flat().reduce((s,x)=>f.add(s,f.mul(x,x)),[]);
+      requireTrue(fm(f,norm)==="27","Frobenius norm");
+      const pairing=dot(f,[q(f,-3),q(f,-3)],[one,a]);
+      requireTrue(f.sign(pairing)===-1,"strict dual separation");
+      kernel="\nKernel basis "+K.map(v=>vtext(f,v)).join(", ")+"\n‖Y‖²F = "+fm(f,norm)+", ⟨Y,X⟩ = "+fm(f,pairing)+" < 0 on the affine slice.";
+      reason="Y = T + αS,  α = √2.\nT = ((0,2,0,0),(2,0,0,0),(0,0,1,0),(0,0,0,2)),\nS = ((1,0,0,0),(0,2,0,0),(0,0,0,1),(0,0,1,0)).\nFor tT + xS the two principal block determinants are 2x² − 4t² and 2t² − x². PSD requires t,x ≥ 0 and x² = 2t². The only nonzero PSD ray has irrational slope √2. Consequently a rational multiplier cannot give a nonzero PSD separator or a first facial-reduction witness.\nThe equations ⟨T,X⟩ = ⟨S,X⟩ = −3 contradict ⟨Y,X⟩ ≥ 0 for X ⪰ 0.";
+    } else if(example==="cubic"){
+      title="A rational pencil forcing degree three";
+      const H=asMatrix(f,[[0,1,0],[1,0,1],[0,1,-1]]),I=ident(f,3),B=subM(f,scaleM(f,u,I),H);
+      A=block(B,timesM(f,subM(f,I,H),B));
+      reason="A(x) = diag(xI − H, (I − H)(xI − H)),\nH = ((0,1,0),(1,0,1),(0,1,−1)).\nThe roots of det(tI − H) = t³ + t² − 2t − 1 lie in (−2,−1), (−1,0), (1,2). In the largest-root eigenspace the two blocks require x ≥ α and (1 − α)(x − α) ≥ 0. Hence x = α. The other eigenvalues satisfy both inequalities there. The cubic has no rational root.";
+    } else {
+      title="A rational singleton";
+      A=asMatrix(f,[[0,0],[0,0]]);
+      reason="A(x) = diag(x − 1, 1 − x). Its diagonal entries are both nonnegative exactly at x = 1. This rational witness has degree 1.";
+    }
+    $("world-title").textContent=title;
+    if(mode==="rational"&&example!=="rational"){
+      $("world-proof").textContent=reason+"\n\nNo rational primal coordinate satisfies the pencil.";
+      putFigure(card("No rational witness",example==="q86"?"x² = 2, x ≥ 0":"p(x) = 0, 1 < x < 2"),"The rational constraints force this algebraic root.");return;
+    }
+    const {L,piv,rank}=verifyPSD(f,A);
+    $("world-proof").textContent=reason+"\n\nVerified A = L diag(d) Lᵀ\nL =\n"+mtext(f,L)+"\nd = "+vtext(f,piv)+"\nInertia (+, −, 0) = ("+rank+", 0, "+(A.length-rank)+")"+kernel;
+    putFigure(matrixFigure(f,A),"Exact entries of the positive semidefinite witness matrix. Green marks a nonzero entry.");
+  }
+  // Number arithmetic below maps exact coordinates to SVG pixels only.
+  function approximate(f,x,root) {
+    const val=s=>{const [n,d="1"]=s.split("/");return Number(n)/Number(d);};
+    return f.out(x).reduceRight((a,c)=>a*root+val(c),0);
+  }
+  function fit(points) {
+    const xs=points.map(v=>v[0]),ys=points.map(v=>v[1]);
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const k=Math.min(420/(x1-x0||1),222/(y1-y0||1));
+    return points.map(([x,y])=>[260+(x-(x0+x1)/2)*k,150-(y-(y0+y1)/2)*k]);
+  }
+  function pointDiagram(points,edges,selected=[],lineGroups=[]) {
+    const pts=fit(points), selectedSet=new Set(selected), lines=[];
+    for(const [i,j] of edges) lines.push(seg(...pts[i],...pts[j],"#548d84",2));
+    for(const ids of lineGroups) {
+      let ends,largest=-1;
+      for(const i of ids)for(const j of ids){
+        const [x,y]=pts[i],[u,v]=pts[j],d=(x-u)**2+(y-v)**2;
+        if(d>largest){ends=[i,j];largest=d;}
+      }
+      const p=pts[ends[0]],r=pts[ends[1]];
+      lines.push(seg(...p,...r,"#7ba299",1.5));
+    }
+    if(selected.length) {
+      const cycle=selected.concat(selected[0]);
+      for(let i=1;i<cycle.length;i++) lines.push(seg(...pts[cycle[i-1]],...pts[cycle[i]],"#a84528",2.5));
+    }
+    const offsets=[[0,-12],[13,-5],[14,6],[0,19],[-15,5],[-13,-7]];
+    const labels=[];
+    pts.forEach(([x,y],i)=>{
+      const choices=offsets.map(([dx,dy])=>[x+dx,y+dy]);
+      const score=([u,v])=>Math.min(...pts.filter((_,j)=>i!==j).map(([a,b])=>Math.hypot(u-a,v-b)),...labels.map(([a,b])=>Math.hypot(u-a,v-b)));
+      choices.sort((a,b)=>score(b)-score(a));const [u,v]=choices[0];labels.push([u,v]);
+      lines.push(circle(x,y,selectedSet.has(i)?"#a84528":"#006d63",selectedSet.has(i)?6.5:5.5));
+      lines.push(svgText(u,v,String(i+1),14,"#153a3c"));
+    });
+    return lines.join("");
+  }
+  function metric(example,mode){
+    const f=field("sqrt3"),a=ga(f),one=q(f,1),h=q(f,"1/2"),o=[];
+    let V,title,proof,expected;
+    if(example==="right"){
+      title="The 3–4–5 triangle";V=asMatrix(f,[[0,0],[3,0],[0,4]]);
+      expected=["9","16","25"];proof="The two edge vectors are independent, so dℝ = dℚ = 2.";
+    }else if(example==="tetra"){
+      title="The regular tetrahedron";V=asMatrix(f,[[0,0,0],[1,1,0],[1,0,1],[0,1,1]]);
+      expected=Array(6).fill("2");proof="The three edge vectors have determinant −2. They span three dimensions, and the displayed coordinates give dℝ = dℚ = 3.";
+    }else if(example==="side2"){
+      title="Equilateral with squared side 2";
+      V=mode==="rational"?asMatrix(f,[[1,0,0],[0,1,0],[0,0,1]]):[[o,o],[one,one],[half(f,f.sub(one,a)),half(f,f.add(one,a))]];
+      expected=Array(3).fill("2");
+      proof="The anchored Gram matrix ((2,1),(1,2)) has determinant 3. In a Cartesian plane this equals the square of the edge determinant, forcing √3. Hence dℝ = 2 and dℚ = 3. Here α = √3.";
+    }else{
+      title="The unit equilateral triangle";
+      V=mode==="rational"?[[o,o,o,o],[one,o,o,o],[h,h,h,h]]:[[o,o],[one,o],[h,half(f,a)]];
+      expected=Array(3).fill("1");
+      proof="The planar edge determinant squares to 3/4, forcing √3. In rational dimension 3 a rational Householder reflection aligns the unit first edge with (1,0,0). The second edge would be (1/2,u,v) and (2u)² + (2v)² = 3. Clearing denominators and reducing modulo 3 forces both numerators, then the denominator, divisible by 3. Thus dℝ = 2 and dℚ = 4. Here α = √3.";
+    }
+    const entries=[],edges=[];
+    for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){
+      const u=V[i].map((x,k)=>f.sub(x,V[j][k])),v=fm(f,dot(f,u,u));
+      requireTrue(v===expected[edges.length],"squared distance");
+      entries.push((i+1)+"–"+(j+1)+" = "+v);edges.push([i,j]);
+    }
+    $("world-title").textContent=title;
+    $("world-proof").textContent=proof+"\n\nCoordinates (dimension "+V[0].length+")\n"+V.map((p,i)=>(i+1)+"  "+vtext(f,p)).join("\n")+"\n\nVerified squared distances\n"+entries.join(", ");
+    const plotted=V.map(v=>{
+      const val=v.map(x=>approximate(f,x,Math.sqrt(3))),[x,y,z=0,w=0]=val;
+      return [x+.35*z-.52*w,y+.75*z+.32*w];
+    });
+    putFigure(pointDiagram(plotted,edges),V[0].length>2?"A planar projection of the exact higher-dimensional coordinates. Edge lengths in this drawing are illustrative.":"Cartesian diagram of the listed coordinates. Pixel positions are approximate.");
+  }
+  const perlesGroups=["1234","159","167","258","269","368","379","456","478"].map(s=>Array.from(s,k=>Number(k)-1));
+  function det3(f,[a,b,c]){
+    return a.reduce((s,x,i)=>f.add(s,f.mul(x,f.sub(f.mul(b[(i+1)%3],c[(i+2)%3]),f.mul(b[(i+2)%3],c[(i+1)%3])))),[]);
+  }
+  let perlesData=null;
+  function makePerles(){
+    const f=field("phi"),a=ga(f),o=[],i=q(f,1);
+    const pts=[[i,f.sub(a,i),o],[i,o,o],[i,neg(f,i),o],[o,i,o],[o,o,i],[o,i,i],[i,a,i],[i,o,i],[a,i,i]];
+    const triples=[],entries=[];let zeros=0;
+    for(let j=0;j<7;j++)for(let k=j+1;k<8;k++)for(let l=k+1;l<9;l++){
+      const ids=[j,k,l],d=det3(f,ids.map(n=>pts[n]));
+      const listed=perlesGroups.some(s=>ids.every(n=>s.includes(n)));
+      requireTrue(listed===(!d.length),"projective incidence");if(listed) zeros++;
+      triples.push({ids,d});const key=ids.map(n=>n+1).join(",");
+      entries.push([key,"("+key+")"]);
+    }
+    const projected=pts.map(v=>{
+      const [x,y,z]=v.map(c=>approximate(f,c,(1+Math.sqrt(5))/2));
+      const denominator=-3*x-5*y+8*z;return [x/denominator,y/denominator];
+    });
+    return {f,pts,triples,entries,zeros,projected};
+  }
+  function perles(mode,reset) {
+    if(!perlesData) perlesData=makePerles();
+    const {f,pts,triples,entries,zeros,projected}=perlesData,visible=mode==="algebraic";
+    $("world-title").textContent="The Perles configuration";
+    $("triple-wrap").hidden=!visible;
+    if(reset||!$("triple").value) options("triple",entries);
+    const proof="Choose the noncollinear P₂, P₄, P₅ as the coordinate points (1,0,0), (0,1,0), (0,0,1). Scale the axes to give P₆=(0,1,1), P₈=(1,0,1). P₁=(1,s,0), P₇=(1,t,1) follow from 1234 and 478. Line 167 gives t=s+1; lines 159 and 269 give P₉=(1/s,1,1). Lines 368 and 1234 fix P₃=(1,−1,0); 379 then gives t=1/s. Hence s²+s−1=0 and t²−t−1=0, with discriminant 5.";
+    $("world-proof").textContent=proof+(visible?"\n\nα = φ. Homogeneous coordinates\n"+pts.map((v,i)=>(i+1)+"  "+vtext(f,v)).join("\n")+"\n\nVerified "+zeros+" zero and "+(triples.length-zeros)+" nonzero determinants among 84 triples.":"\n\nThe specified incidences and nonincidences permit these coordinate choices over the realization field. The discriminant 5 is nonsquare in ℚ, so this incidence pattern has no rational realization.");
+    if(!visible){putFigure(card("No rational frame","t² − t − 1 = 0"),"Every realization forces a root of the displayed polynomial.");return;}
+    const ix=entries.findIndex(([key])=>key===$("triple").value);
+    const {ids,d}=triples[ix];
+    $("triple-result").textContent="det("+entries[ix][0]+") = "+fm(f,d)+" · "+(d.length?"nonzero":"collinear");
+    putFigure(pointDiagram(projected,[],ids,perlesGroups),"The affine chart −3x − 5y + 8z = 1 displays all nine points. Orange highlights the selected triple.");
+  }
+  function polygon(example,mode,basis) {
+    const n=example==="heptagon"?7:5, cart=basis==="cartesian", name=n===7?"heptagon":"pentagon";
+    const f=field(cart?(n===7?"heptcart":"pentcart"):(n===7?"hept":"phi")),a=ga(f),o=[],i=q(f,1);
+    const t=cart?(n===7?f.el(["-5","0","5","0","-1"]):f.el(["-3","0","1"])):(n===7?a:f.sub(a,i));
+    const R=cart?[[half(f,t),neg(f,half(f,a))],[half(f,a),half(f,t)]]:[[o,neg(f,i)],[i,t]];
+    const G=cart?ident(f,2):[[i,half(f,t)],[half(f,t),i]];
+    const J=cart?[[i,o],[o,neg(f,i)]]:[[i,t],[o,neg(f,i)]];
+    requireTrue(equalM(f,timesM(f,timesM(f,tr(R),G),R),G),"rotation isometry");
+    requireTrue(equalM(f,timesM(f,timesM(f,tr(J),G),J),G),"reflection isometry");
+    requireTrue(equalM(f,timesM(f,J,J),ident(f,2)),"reflection involution");
+    const vs=[];let v=[i,o];
+    for(let k=0;k<n;k++){vs.push(v);v=mv(f,R,v);}
+    requireTrue(equalM(f,[v],[vs[0]]),"polygon closure");
+    const ds=(v,w)=>{const d=v.map((x,j)=>f.sub(x,w[j]));return dot(f,d,mv(f,G,d));};
+    const side=ds(vs[0],vs[1]);
+    for(let k=0;k<n;k++){
+      requireTrue(equalM(f,[mv(f,J,vs[k])],[vs[(n-k)%n]]),"reflection orbit");
+      requireTrue(!f.sub(ds(vs[k],vs[(k+1)%n]),side).length,"side equality");
+      for(let j=0;j<k;j++) requireTrue(f.sign(ds(vs[k],vs[j]))>0,"distinct vertices");
+    }
+    $("world-title").textContent="The regular "+name;
+    const obliqueDegree=n===7?3:2,cartDegree=n===7?6:4,prime=n===7?7:5;
+    const degree="In oblique coordinates the Gram matrix uses t = 2 cos(2π/"+n+"), of degree "+obliqueDegree+". A Cartesian edge and its rotated successor recover both cosine and sine by dot product and determinant divided by the squared edge length. Thus ordinary Cartesian coordinates force b = 2 sin(2π/"+n+"), of degree "+cartDegree+". Its polynomial is Eisenstein at "+prime+".";
+    const obstruction=n===7?"A tower of quadratic extensions has power-of-two degree; divisibility by 3 rules out a constructible heptagon.":"The quadratic cosine and its sine obtained by a square root give a construction in a quadratic tower.";
+    if(mode==="rational"){
+      $("world-proof").textContent=degree+"\n"+obstruction+"\nA rational Cartesian realization would require the irrational trace t.";
+      putFigure(card("No rational realization","[ℚ(t) : ℚ] = "+obliqueDegree),"The trace of the rotation is forced by the regular polygon.");return;
+    }
+    const generator=fields[cart?(n===7?"heptcart":"pentcart"):(n===7?"hept":"phi")];
+    $("world-proof").textContent=degree+"\n"+obstruction+"\n\nα = "+generator[0]+",  p(α) = "+poly(generator[1])+" = 0.\nR =\n"+mtext(f,R)+"\nG =\n"+mtext(f,G)+"\nReflection J =\n"+mtext(f,J)+"\n\nVerified RᵀGR = JᵀGJ = G, J² = I, Jvₖ = v₋ₖ and vₙ = v₀. All vertices distinct. All squared sides = "+fm(f,side)+".\n"+vs.map((v,k)=>"v"+k+"  "+vtext(f,v)).join("\n");
+    const angle=2*Math.PI/n,root=cart?2*Math.sin(angle):(n===7?2*Math.cos(angle):(1+Math.sqrt(5))/2);
+    const coords=vs.map(v=>{const [x,y]=v.map(w=>approximate(f,w,root));return cart?[x,y]:[x+y*Math.cos(angle),y*Math.sin(angle)];});
+    putFigure(pointDiagram(coords,vs.map((v,k)=>[k,(k+1)%n])),"Euclidean drawing of the certified metric; point label j denotes vⱼ₋₁. The projection to pixels is approximate.");
+  }
+  function renderWorld(reset=false){
+    const world=$("world-select").value,example=$("example-select").value,mode=$("mode-select").value;
+    $("triple-wrap").hidden=true;
+    $("basis-wrap").hidden=world!=="incidence"||example==="perles"||mode==="rational";
+    if(world==="conic") conic(example,mode);
+    else if(world==="metric") metric(example,mode);
+    else if(example==="perles") perles(mode,reset);
+    else polygon(example,mode,$("basis-select").value);
+  }
+  function worldChanged(){options("example-select",registry[$("world-select").value]);renderWorld(true);}
+  options("world-select",[["conic","1 · Spectrahedra"],["metric","2 · Metric dimension"],["incidence","3 · Incidence & polygons"]]);
+  options("mode-select",[["algebraic","Algebraic extension"],["rational","Rational"]]);
+  options("basis-select",[["oblique","Oblique metric"],["cartesian","Cartesian"]]);
+  options("field-select",Object.entries(fields).map(([id,[name]])=>[id,name]));
+  $("calculate").addEventListener("click",calculate);
+  $("refine").addEventListener("click",()=>{calc.refine();showBracket();});
+  $("world-select").addEventListener("change",worldChanged);
+  $("field-select").addEventListener("change",resetCalc);
+  $("example-select").addEventListener("change",()=>renderWorld(true));
+  for(const id of ["mode-select","basis-select","triple"]) $(id).addEventListener("change",()=>renderWorld());
+  for(const id of ["element-a","element-b"]) $(id).addEventListener("change",calculate);
+  resetCalc();worldChanged();
+})();
+</script>
+</body></html>

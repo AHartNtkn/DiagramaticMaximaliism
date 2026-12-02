@@ -1,0 +1,185 @@
+{
+  "format": "q90-world-v1",
+  "title": "World 1 · Space-time, dimension, cuts, and conflict",
+  "posets": [
+    {
+      "id": "message_run",
+      "title": "Three process phase run: width 3, dimension 2",
+      "events": [
+        "A:send",
+        "A:finish",
+        "B:send",
+        "B:receive",
+        "C:start",
+        "C:receive"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "all starts",
+          "members": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "received without send",
+          "members": [
+            3
+          ]
+        }
+      ],
+      "trace": null
+    },
+    {
+      "id": "standard_three",
+      "title": "Standard example S3: six events, dimension 3",
+      "events": [
+        "a0",
+        "a1",
+        "a2",
+        "b0",
+        "b1",
+        "b2"
+      ],
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "all minima",
+          "members": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "unsupported maximum",
+          "members": [
+            3
+          ]
+        }
+      ],
+      "trace": null
+    },
+    {
+      "id": "branching",
+      "title": "Hereditary conflict: two incompatible continuations",
+      "events": [
+        "start",
+        "left",
+        "right",
+        "left done",
+        "right done"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "conflict": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "cuts": [
+        {
+          "name": "left branch",
+          "members": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "causally consistent but conflicting",
+          "members": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "trace": null
+    }
+  ],
+  "nets": []
+}

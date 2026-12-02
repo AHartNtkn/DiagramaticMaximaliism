@@ -1,0 +1,393 @@
+{
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "poly"
+            },
+            "terms": {
+              "items": {
+                "$ref": "#/$defs/term"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "op",
+            "terms"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "args": {
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "type": "array"
+            },
+            "op": {
+              "enum": [
+                "add",
+                "mul",
+                "sub"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "base": {
+              "$ref": "#/$defs/expression"
+            },
+            "exponent": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "op": {
+              "const": "pow"
+            }
+          },
+          "required": [
+            "op",
+            "base",
+            "exponent"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "formula": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "=",
+                "!=",
+                "<",
+                "<=",
+                ">",
+                ">="
+              ]
+            },
+            "poly": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "op",
+            "poly"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "args": {
+              "items": {
+                "$ref": "#/$defs/formula"
+              },
+              "type": "array"
+            },
+            "op": {
+              "enum": [
+                "and",
+                "or",
+                "not",
+                "implies",
+                "iff"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "true",
+                "false"
+              ]
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "rational": {
+      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+      "type": "string"
+    },
+    "term": {
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/rational"
+        }
+      ],
+      "type": "array"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "jobs": {
+      "items": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "f": {
+                "items": {
+                  "$ref": "#/$defs/rational"
+                },
+                "type": "array"
+              },
+              "g": {
+                "items": {
+                  "$ref": "#/$defs/rational"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "const": "univariate"
+              }
+            },
+            "required": [
+              "kind",
+              "f"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "formula": {
+                "$ref": "#/$defs/formula"
+              },
+              "kind": {
+                "const": "cad"
+              },
+              "polynomials": {
+                "items": {
+                  "items": {
+                    "$ref": "#/$defs/term"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "quantifiers": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "forall",
+                        "exists"
+                      ]
+                    },
+                    "var": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "var",
+                    "kind"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "root_polynomial": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "variables": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "kind",
+              "variables",
+              "polynomials"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "tropical"
+              },
+              "terms": {
+                "items": {
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                      "type": "string"
+                    },
+                    {
+                      "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+                      "type": "string"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "minItems": 3,
+                "type": "array"
+              },
+              "viro": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "terms"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "h": {
+                "items": {
+                  "$ref": "#/$defs/rational"
+                },
+                "type": "array"
+              },
+              "kind": {
+                "const": "plane_double_cover"
+              }
+            },
+            "required": [
+              "kind",
+              "h"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "affine_pullback"
+              },
+              "map": {
+                "items": {
+                  "items": {
+                    "$ref": "#/$defs/rational"
+                  },
+                  "type": "array"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "source": {
+                "items": {
+                  "$ref": "#/$defs/term"
+                },
+                "type": "array"
+              },
+              "target": {
+                "items": {
+                  "$ref": "#/$defs/term"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "kind",
+              "source",
+              "target",
+              "map"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "polynomial_identity"
+              },
+              "left": {
+                "$ref": "#/$defs/expression"
+              },
+              "right": {
+                "$ref": "#/$defs/expression"
+              },
+              "variables": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "kind",
+              "variables",
+              "left",
+              "right"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "maxItems": 512,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema": {
+      "const": "q89.exact.v1"
+    }
+  },
+  "required": [
+    "schema",
+    "jobs"
+  ],
+  "type": "object"
+}

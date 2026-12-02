@@ -1,0 +1,367 @@
+{
+  "format": "q90-world-v1",
+  "title": "World 4: three-replica acknowledgements and leased weighted batches",
+  "posets": [
+    {
+      "id": "blind-three-replica-acknowledgements",
+      "title": "Three process histories with crossed dependencies and two final acknowledgements",
+      "events": [
+        "A:offer",
+        "B:reserve",
+        "C:snapshot",
+        "A:prepare",
+        "B:validate",
+        "C:publish",
+        "A:finalize",
+        "B:commit"
+      ],
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "empty",
+          "members": []
+        },
+        {
+          "name": "first-wave",
+          "members": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "a-b-ready",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "crossed-ack",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "name": "missing-C",
+          "members": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "name": "missing-A-ready",
+          "members": [
+            0,
+            1,
+            2,
+            4,
+            7
+          ]
+        },
+        {
+          "name": "full",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "trace": null
+    }
+  ],
+  "nets": [
+    {
+      "id": "blind-leased-batches-with-dormant-recovery",
+      "title": "Weighted batch dispatch, returning lease, and an unseeded recovery reaction",
+      "places": [
+        "free_work",
+        "leased_batch",
+        "completion_queue",
+        "dormant_seed",
+        "dormant_product",
+        "lease_permit"
+      ],
+      "transitions": [
+        "dispatch_pair",
+        "return_lease",
+        "collect_completion",
+        "amplify_seed",
+        "convert_product_to_seed"
+      ],
+      "pre": [
+        [
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "post": [
+        [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "initial": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "queries": [
+        {
+          "name": "two-batches-backlog",
+          "marking": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "counts": [
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "lease-returned-backlog",
+          "marking": [
+            1,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          "counts": [
+            2,
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "unseeded-autocatalysis",
+          "marking": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "counts": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "all-work-in-completion-queue",
+          "marking": [
+            0,
+            0,
+            3,
+            0,
+            0,
+            1
+          ],
+          "counts": [
+            3,
+            3,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "lost-lease",
+          "marking": [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "counts": null
+        },
+        {
+          "name": "extra-work-token",
+          "marking": [
+            4,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "counts": null
+        }
+      ],
+      "traces": [
+        {
+          "name": "two-batch-return-cycle",
+          "steps": [
+            0,
+            1,
+            0,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "maximal-completion-backlog",
+          "steps": [
+            0,
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

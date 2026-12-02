@@ -1,0 +1,336 @@
+{
+  "format": "q90-world-v1",
+  "title": "World 3 · Petri conservation, deadlock, and spurious markings",
+  "posets": [],
+  "nets": [
+    {
+      "id": "buffer",
+      "title": "Live one-slot producer / consumer",
+      "places": [
+        "empty",
+        "full"
+      ],
+      "transitions": [
+        "produce",
+        "consume"
+      ],
+      "pre": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "post": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "initial": [
+        1,
+        0
+      ],
+      "queries": [
+        {
+          "name": "full",
+          "marking": [
+            0,
+            1
+          ],
+          "counts": [
+            1,
+            0
+          ]
+        },
+        {
+          "name": "extra token violates conservation",
+          "marking": [
+            1,
+            1
+          ],
+          "counts": null
+        }
+      ],
+      "traces": [
+        {
+          "name": "complete cycle",
+          "steps": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circular_wait",
+      "title": "Two resources: circular wait and an emptied siphon",
+      "places": [
+        "I1",
+        "H1",
+        "I2",
+        "H2",
+        "A",
+        "B"
+      ],
+      "transitions": [
+        "acquire1",
+        "finish1",
+        "acquire2",
+        "finish2"
+      ],
+      "pre": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "post": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "initial": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "queries": [
+        {
+          "name": "circular deadlock",
+          "marking": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "zero marking violates conservation",
+          "marking": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "counts": null
+        }
+      ],
+      "traces": [
+        {
+          "name": "reach deadlock",
+          "steps": [
+            0,
+            2
+          ]
+        },
+        {
+          "name": "one process completes",
+          "steps": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catalyst",
+      "title": "Spurious state equation with a reachable two-state cycle",
+      "places": [
+        "p",
+        "q (missing catalyst)",
+        "r",
+        "s"
+      ],
+      "transitions": [
+        "catalyze",
+        "out",
+        "back"
+      ],
+      "pre": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "post": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "initial": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "queries": [
+        {
+          "name": "spurious r",
+          "marking": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "counts": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "reachable s",
+          "marking": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "counts": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "conservation violation",
+          "marking": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "counts": null
+        }
+      ],
+      "traces": [
+        {
+          "name": "reachable cycle",
+          "steps": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

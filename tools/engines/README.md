@@ -1,6 +1,6 @@
 # Integrated Diagrammatic Engines (`tools/engines/`)
 
-Every verified executable engine from the closed foundational studies (`Q56`–`Q88`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
+Every verified executable engine from the closed foundational studies (`Q56`–`Q93`) is integrated directly here (alongside `tools/substrate_synthesizer/` from `Q55` and `tools/refinement_diagrams/` from `Q54`) and accessible through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py).
 
 Full mathematical proofs, freeze manifests, and verbatim researcher bundles remain preserved byte-for-byte in [`archive/docs/research/responses/incorporated/`](../../archive/docs/research/responses/incorporated/README.md).
 
@@ -36,6 +36,11 @@ Full mathematical proofs, freeze manifests, and verbatim researcher bundles rema
 | `conic_rigidity/` | `Q86` | Exact rational Schoenberg EDMs, Liu–Pataki facial reduction for weakly infeasible spectrahedra & Connelly PSD bar-joint stresses | [Q86](../../archive/docs/research/addressed/Q86.md) |
 | `law_enforcement/` | `Q87` | Universal $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ law-enforcement compiler: confluent rewrite synthesis, exact KKT/LP active repair & 3-way Pareto fronts | [Q87](../../archive/docs/research/addressed/Q87.md) |
 | `multimodal_access/` | `Q88` | Multi-modality realizability ($\mathcal{P}_{\mathrm{vis}}/\mathcal{P}_{\mathrm{seq}}/\mathcal{P}_{\mathrm{coarse}}$), cost inversion, channel-collapse repair & visual–linear bridge | [Q88](../../archive/docs/research/addressed/Q88.md) |
+| `semialgebraic_tropical/` | `Q89` | Exact rational Hermite/Sturm 2D CAD, quantifier elimination, discriminant-wall classification, balanced tropical curves & Viro patchworking | [Q89](../../archive/docs/research/addressed/Q89.md) |
+| `concurrent_processes/` | `Q90` | Mazurkiewicz traces, prime event structures, Dilworth/Dushnik–Miller poset dimension, Birkhoff consistent cuts & Petri-net invariants/spurious markings | [Q90](../../archive/docs/research/addressed/Q90.md) |
+| `doctrine_coupling/` | `Q91` | Compositional multi-doctrine coupling, repair–projection commutation squares, interface-grouped Pareto pruning & `q91.receipt/1` receipt algebra | [Q91](../../archive/docs/research/addressed/Q91.md) |
+| `spatial_primitives/` | `Q92` | Table-free spatial-primitive realizability across affine, reflection, coordinate $(\min,\max)$ & projective incidence media vs. forced-law obstructions | [Q92](../../archive/docs/research/addressed/Q92.md) |
+| `algebraic_fields/` | `Q93` | Exact ordered $\mathbb{Q}(\alpha)$ arithmetic (deg 1–6), pivoted $LDL^T$ over $\mathbb{Q}(\alpha)$, `Q86` $\sqrt{2}$ LMI closure, $d_{\min} < d_{\mathbb{Q}}$, Perles & heptagon obstructions | [Q93](../../archive/docs/research/addressed/Q93.md) |
 
 ## Optional-SymPy Symbolic & Continuous Engines
 

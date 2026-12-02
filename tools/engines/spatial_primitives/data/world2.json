@@ -1,0 +1,767 @@
+{
+  "cases": [
+    {
+      "description": "The Boolean lattice on three generators has minimum positive min/max dimension three.",
+      "expected": "realizable",
+      "id": "boolean_b3",
+      "request": {
+        "instance": {
+          "join": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              1,
+              1,
+              3,
+              3,
+              5,
+              5,
+              7,
+              7
+            ],
+            [
+              2,
+              3,
+              2,
+              3,
+              6,
+              7,
+              6,
+              7
+            ],
+            [
+              3,
+              3,
+              3,
+              3,
+              7,
+              7,
+              7,
+              7
+            ],
+            [
+              4,
+              5,
+              6,
+              7,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              5,
+              5,
+              7,
+              7,
+              5,
+              5,
+              7,
+              7
+            ],
+            [
+              6,
+              7,
+              6,
+              7,
+              6,
+              7,
+              6,
+              7
+            ],
+            [
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7
+            ]
+          ],
+          "meet": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              4,
+              5,
+              4,
+              5
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "size": 8,
+          "type": "lattice"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "minmax"
+        }
+      }
+    },
+    {
+      "description": "The six-element chain product has minimum positive min/max dimension two.",
+      "expected": "realizable",
+      "id": "chain3_times_chain2",
+      "request": {
+        "instance": {
+          "join": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              1,
+              3,
+              3,
+              5,
+              5
+            ],
+            [
+              2,
+              3,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              3,
+              3,
+              3,
+              5,
+              5
+            ],
+            [
+              4,
+              5,
+              4,
+              5,
+              4,
+              5
+            ],
+            [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "meet": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              4,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "size": 6,
+          "type": "lattice"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "minmax"
+        }
+      }
+    },
+    {
+      "description": "The singleton uses dimension one under the positive-dimension convention.",
+      "expected": "realizable",
+      "id": "singleton",
+      "request": {
+        "instance": {
+          "join": [
+            [
+              0
+            ]
+          ],
+          "meet": [
+            [
+              0
+            ]
+          ],
+          "size": 1,
+          "type": "lattice"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "minmax"
+        }
+      }
+    },
+    {
+      "description": "The five-element diamond is nondistributive.",
+      "expected": "impossible",
+      "id": "diamond_m3",
+      "request": {
+        "instance": {
+          "join": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              1,
+              4,
+              4,
+              4
+            ],
+            [
+              2,
+              4,
+              2,
+              4,
+              4
+            ],
+            [
+              3,
+              4,
+              4,
+              3,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "meet": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "size": 5,
+          "type": "lattice"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "minmax"
+        }
+      }
+    },
+    {
+      "description": "The five-element pentagon is nondistributive and nonmodular.",
+      "expected": "impossible",
+      "id": "pentagon_n5",
+      "request": {
+        "instance": {
+          "join": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              1,
+              2,
+              4,
+              4
+            ],
+            [
+              2,
+              2,
+              2,
+              4,
+              4
+            ],
+            [
+              3,
+              4,
+              4,
+              3,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "meet": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "size": 5,
+          "type": "lattice"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "minmax"
+        }
+      }
+    },
+    {
+      "description": "A larger lattice has an M3 sublattice and is impossible in every min/max dimension.",
+      "expected": "impossible",
+      "id": "diamond_times_chain2",
+      "request": {
+        "instance": {
+          "join": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            [
+              1,
+              1,
+              3,
+              3,
+              5,
+              5,
+              7,
+              7,
+              9,
+              9
+            ],
+            [
+              2,
+              3,
+              2,
+              3,
+              8,
+              9,
+              8,
+              9,
+              8,
+              9
+            ],
+            [
+              3,
+              3,
+              3,
+              3,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            [
+              4,
+              5,
+              8,
+              9,
+              4,
+              5,
+              8,
+              9,
+              8,
+              9
+            ],
+            [
+              5,
+              5,
+              9,
+              9,
+              5,
+              5,
+              9,
+              9,
+              9,
+              9
+            ],
+            [
+              6,
+              7,
+              8,
+              9,
+              8,
+              9,
+              6,
+              7,
+              8,
+              9
+            ],
+            [
+              7,
+              7,
+              9,
+              9,
+              9,
+              9,
+              7,
+              7,
+              9,
+              9
+            ],
+            [
+              8,
+              9,
+              8,
+              9,
+              8,
+              9,
+              8,
+              9,
+              8,
+              9
+            ],
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          ],
+          "meet": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              0,
+              0,
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              0,
+              1,
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              4,
+              0,
+              0,
+              4,
+              4
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              4,
+              5,
+              0,
+              1,
+              4,
+              5
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              6,
+              6,
+              6
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              6,
+              7,
+              6,
+              7
+            ],
+            [
+              0,
+              0,
+              2,
+              2,
+              4,
+              4,
+              6,
+              6,
+              8,
+              8
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          ],
+          "size": 10,
+          "type": "lattice"
+        },
+        "schema": "q92.request/1",
+        "target": {
+          "field": "Q",
+          "primitive": "minmax"
+        }
+      }
+    }
+  ],
+  "schema": "q92.world/1"
+}

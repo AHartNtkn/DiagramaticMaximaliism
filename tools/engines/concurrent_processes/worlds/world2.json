@@ -1,0 +1,314 @@
+{
+  "format": "q90-world-v1",
+  "title": "World 2 · True concurrency and interleaving",
+  "posets": [
+    {
+      "id": "four_independent",
+      "title": "Four independent events",
+      "events": [
+        "a@0",
+        "b@1",
+        "c@2",
+        "d@3"
+      ],
+      "edges": [],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "empty",
+          "members": []
+        },
+        {
+          "name": "last only",
+          "members": [
+            3
+          ]
+        }
+      ],
+      "trace": {
+        "alphabet": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "independence": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "word": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "compare_words": [
+          [
+            "d",
+            "c",
+            "b",
+            "a"
+          ],
+          [
+            "a",
+            "b",
+            "d",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "barrier",
+      "title": "Four independent events followed by a barrier",
+      "events": [
+        "a@0",
+        "b@1",
+        "c@2",
+        "d@3",
+        "z@4"
+      ],
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "empty",
+          "members": []
+        },
+        {
+          "name": "last only",
+          "members": [
+            4
+          ]
+        }
+      ],
+      "trace": {
+        "alphabet": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "z"
+        ],
+        "independence": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        "word": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "z"
+        ],
+        "compare_words": [
+          [
+            "d",
+            "c",
+            "b",
+            "a",
+            "z"
+          ],
+          [
+            "z",
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "repeated",
+      "title": "Repeated labels remain distinct ordered events",
+      "events": [
+        "a@0",
+        "b@1",
+        "a@2",
+        "c@3"
+      ],
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "conflict": [],
+      "cuts": [
+        {
+          "name": "empty",
+          "members": []
+        },
+        {
+          "name": "last only",
+          "members": [
+            3
+          ]
+        }
+      ],
+      "trace": {
+        "alphabet": [
+          "a",
+          "b",
+          "c"
+        ],
+        "independence": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ],
+        "word": [
+          "a",
+          "b",
+          "a",
+          "c"
+        ],
+        "compare_words": [
+          [
+            "b",
+            "a",
+            "a",
+            "c"
+          ],
+          [
+            "a",
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "b",
+            "a",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mutex_events",
+      "title": "Mutual exclusion is conflict, not causal ordering",
+      "events": [
+        "request",
+        "A owns lock",
+        "B owns lock"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "conflict": [
+        [
+          1,
+          2
+        ]
+      ],
+      "cuts": [
+        {
+          "name": "A wins",
+          "members": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "both win: ideal but not configuration",
+          "members": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "trace": null
+    }
+  ],
+  "nets": []
+}

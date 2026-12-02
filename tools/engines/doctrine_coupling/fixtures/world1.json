@@ -1,0 +1,1281 @@
+{
+  "atoms": [
+    {
+      "base_cost_vector": [
+        0,
+        0,
+        0
+      ],
+      "bind": null,
+      "data": {
+        "laws": [
+          {
+            "id": "associative",
+            "left": [
+              "op",
+              "add",
+              [
+                "op",
+                "add",
+                [
+                  "var",
+                  0
+                ],
+                [
+                  "var",
+                  1
+                ]
+              ],
+              [
+                "var",
+                2
+              ]
+            ],
+            "right": [
+              "op",
+              "add",
+              [
+                "var",
+                0
+              ],
+              [
+                "op",
+                "add",
+                [
+                  "var",
+                  1
+                ],
+                [
+                  "var",
+                  2
+                ]
+              ]
+            ],
+            "variables": [
+              "S",
+              "S",
+              "S"
+            ]
+          },
+          {
+            "id": "commutative",
+            "left": [
+              "op",
+              "add",
+              [
+                "var",
+                0
+              ],
+              [
+                "var",
+                1
+              ]
+            ],
+            "right": [
+              "op",
+              "add",
+              [
+                "var",
+                1
+              ],
+              [
+                "var",
+                0
+              ]
+            ],
+            "variables": [
+              "S",
+              "S"
+            ]
+          },
+          {
+            "id": "unit",
+            "left": [
+              "op",
+              "add",
+              [
+                "var",
+                0
+              ],
+              [
+                "op",
+                "zero"
+              ]
+            ],
+            "right": [
+              "var",
+              0
+            ],
+            "variables": [
+              "S"
+            ]
+          }
+        ],
+        "operations": {
+          "add": {
+            "inputs": [
+              "S",
+              "S"
+            ],
+            "output": "S",
+            "table": [
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          "zero": {
+            "inputs": [],
+            "output": "S",
+            "table": [
+              0
+            ]
+          }
+        },
+        "sorts": {
+          "S": 2
+        }
+      },
+      "doctrine_tag": "finite_symmetry_algebra",
+      "id": "algebra",
+      "kernel": "finite_algebra",
+      "scope": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        4,
+        4
+      ],
+      "bind": null,
+      "data": {
+        "edges": [
+          {
+            "ends": [
+              0,
+              1
+            ],
+            "squared_length": 4
+          },
+          {
+            "ends": [
+              0,
+              2
+            ],
+            "squared_length": 8
+          },
+          {
+            "ends": [
+              1,
+              2
+            ],
+            "squared_length": 4
+          },
+          {
+            "ends": [
+              0,
+              3
+            ],
+            "squared_length": 4
+          },
+          {
+            "ends": [
+              1,
+              3
+            ],
+            "squared_length": 8
+          },
+          {
+            "ends": [
+              2,
+              3
+            ],
+            "squared_length": 4
+          }
+        ],
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "symmetry": {
+          "matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "permutation": [
+            0,
+            3,
+            2,
+            1
+          ]
+        },
+        "vertex": 0
+      },
+      "doctrine_tag": "exact_rigidity",
+      "id": "linkage",
+      "kernel": "geometry",
+      "scope": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        0,
+        0
+      ],
+      "bind": null,
+      "data": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          0,
+          0,
+          2
+        ],
+        "law_ids": [
+          "nonnegative_x",
+          "nonnegative_y",
+          "budget"
+        ],
+        "point": [
+          2,
+          2
+        ],
+        "weights": [
+          1,
+          1
+        ]
+      },
+      "doctrine_tag": "active_law_enforcement",
+      "id": "repair",
+      "kernel": "polyhedral_repair",
+      "scope": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        0,
+        0
+      ],
+      "bind": {
+        "source": "repair",
+        "source_key": "point",
+        "target_key": "point"
+      },
+      "data": {
+        "edges": [
+          {
+            "ends": [
+              0,
+              1
+            ],
+            "squared_length": 4
+          },
+          {
+            "ends": [
+              0,
+              2
+            ],
+            "squared_length": 8
+          },
+          {
+            "ends": [
+              1,
+              2
+            ],
+            "squared_length": 4
+          },
+          {
+            "ends": [
+              0,
+              3
+            ],
+            "squared_length": 4
+          },
+          {
+            "ends": [
+              1,
+              3
+            ],
+            "squared_length": 8
+          },
+          {
+            "ends": [
+              2,
+              3
+            ],
+            "squared_length": 4
+          }
+        ],
+        "point": null,
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "symmetry": {
+          "matrix": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "permutation": [
+            0,
+            3,
+            2,
+            1
+          ]
+        },
+        "vertex": 0
+      },
+      "doctrine_tag": "rigid_placement",
+      "id": "placed_linkage",
+      "kernel": "geometry",
+      "scope": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        1,
+        3
+      ],
+      "bind": {
+        "source": "placed_linkage",
+        "source_key": "point",
+        "target_key": "point"
+      },
+      "data": {
+        "cues": [
+          {
+            "fires": [
+              true,
+              false,
+              false
+            ],
+            "id": "origin",
+            "truth": [
+              true,
+              false,
+              false
+            ]
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0
+          ]
+        ],
+        "metric": {
+          "labels": [
+            0,
+            1,
+            2
+          ],
+          "norm_tag": "L_inf",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "scale_denominator": 1,
+          "space": "display"
+        },
+        "observations": {
+          "sequential": [
+            "zero",
+            "one",
+            "two"
+          ],
+          "visual": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "offset": [
+          0
+        ],
+        "point": null,
+        "states": [
+          0,
+          1,
+          2
+        ],
+        "tasks": [
+          {
+            "id": "identify",
+            "values": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "doctrine_tag": "multimodal_accessibility",
+      "id": "view",
+      "kernel": "reader",
+      "scope": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        0,
+        0
+      ],
+      "bind": null,
+      "data": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "b": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "point": [
+          3,
+          -1
+        ],
+        "weights": [
+          1,
+          1
+        ]
+      },
+      "doctrine_tag": "polyhedral_repair",
+      "id": "product_repair",
+      "kernel": "polyhedral_repair",
+      "scope": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "base_cost_vector": [
+        0,
+        0,
+        0
+      ],
+      "bind": {
+        "source": "product_repair",
+        "source_key": "point",
+        "target_key": "point"
+      },
+      "data": {
+        "cues": [
+          {
+            "fires": [
+              true,
+              false,
+              false
+            ],
+            "id": "origin",
+            "truth": [
+              true,
+              false,
+              false
+            ]
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0
+          ]
+        ],
+        "metric": {
+          "labels": [
+            0,
+            1,
+            2
+          ],
+          "norm_tag": "L_inf",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "scale_denominator": 1,
+          "space": "display"
+        },
+        "observations": {
+          "sequential": [
+            "zero",
+            "one",
+            "two"
+          ],
+          "visual": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "offset": [
+          0
+        ],
+        "point": null,
+        "states": [
+          0,
+          1,
+          2
+        ],
+        "tasks": [
+          {
+            "id": "identify",
+            "values": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "doctrine_tag": "reader",
+      "id": "product_view",
+      "kernel": "reader",
+      "scope": [
+        "design",
+        "review"
+      ]
+    }
+  ],
+  "catalogs": [],
+  "compositions": [
+    {
+      "children": [
+        "repair",
+        "placed_linkage",
+        "view"
+      ],
+      "id": "visual_repair_series",
+      "operator": "SERIES",
+      "parameters": {
+        "connections": [
+          {
+            "source": "repair",
+            "source_key": "point",
+            "target": "placed_linkage",
+            "target_key": "point"
+          },
+          {
+            "source": "placed_linkage",
+            "source_key": "point",
+            "target": "view",
+            "target_key": "point"
+          }
+        ]
+      },
+      "scope": [
+        "design",
+        "review"
+      ]
+    },
+    {
+      "children": [
+        "algebra",
+        "linkage",
+        "repair",
+        "placed_linkage",
+        "view"
+      ],
+      "id": "simultaneous_promises",
+      "operator": "PULLBACK",
+      "parameters": {
+        "assignment": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bindings": [
+          {
+            "child": "algebra",
+            "domain": "group_order",
+            "key": "size"
+          },
+          {
+            "child": "linkage",
+            "domain": "geometric_vertex",
+            "key": "point"
+          },
+          {
+            "child": "repair",
+            "domain": "active_state",
+            "key": "point"
+          },
+          {
+            "child": "placed_linkage",
+            "domain": "placed_vertex",
+            "key": "point"
+          },
+          {
+            "child": "view",
+            "domain": "sequential_view",
+            "key": "point"
+          }
+        ],
+        "coupling": "synchronized_seam"
+      },
+      "scope": [
+        "review"
+      ]
+    },
+    {
+      "children": [
+        "product_repair",
+        "product_view"
+      ],
+      "id": "certified_product_sync",
+      "operator": "SERIES",
+      "parameters": {
+        "connections": [
+          {
+            "source": "product_repair",
+            "source_key": "point",
+            "target": "product_view",
+            "target_key": "point"
+          }
+        ],
+        "synchronization": [
+          {
+            "projection": "product_view",
+            "repair": "product_repair",
+            "square": "product_projection"
+          }
+        ]
+      },
+      "scope": [
+        "review"
+      ]
+    },
+    {
+      "children": [
+        "linkage",
+        "repair"
+      ],
+      "id": "certified_isometric_sync",
+      "operator": "PARALLEL_PRODUCT",
+      "parameters": {
+        "synchronization": [
+          {
+            "action": "linkage",
+            "repair": "repair",
+            "square": "isometric_swap"
+          }
+        ]
+      },
+      "scope": [
+        "review"
+      ]
+    }
+  ],
+  "contexts": [
+    "design",
+    "review"
+  ],
+  "couplings": [
+    {
+      "bridges": [
+        {
+          "allowed": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "id": "joint_mode",
+          "variables": [
+            "group_order",
+            "geometric_vertex",
+            "active_state",
+            "placed_vertex",
+            "sequential_view"
+          ]
+        }
+      ],
+      "domains": [
+        {
+          "id": "group_order",
+          "values": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "geometric_vertex",
+          "values": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ]
+        },
+        {
+          "id": "active_state",
+          "values": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ]
+        },
+        {
+          "id": "placed_vertex",
+          "values": [
+            [
+              "1",
+              "1"
+            ],
+            [
+              "2",
+              "2"
+            ]
+          ]
+        },
+        {
+          "id": "sequential_view",
+          "values": [
+            [
+              "1"
+            ],
+            [
+              "2"
+            ]
+          ]
+        }
+      ],
+      "id": "synchronized_seam",
+      "kind": "finite",
+      "seams": [
+        {
+          "id": "group_order=geometric_vertex",
+          "left": "group_order",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "geometric_vertex",
+          "right_map": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "geometric_vertex=active_state",
+          "left": "geometric_vertex",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "active_state",
+          "right_map": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "active_state=sequential_view",
+          "left": "active_state",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "sequential_view",
+          "right_map": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "bridges": [],
+      "domains": [
+        {
+          "id": "a",
+          "values": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "values": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "c",
+          "values": [
+            0,
+            1
+          ]
+        }
+      ],
+      "id": "triangle_obstruction",
+      "kind": "finite",
+      "seams": [
+        {
+          "id": "ab",
+          "left": "a",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "b",
+          "right_map": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "bc",
+          "left": "b",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "c",
+          "right_map": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "ca_flip",
+          "left": "c",
+          "left_map": [
+            0,
+            1
+          ],
+          "right": "a",
+          "right_map": [
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "A": [
+        [
+          1,
+          -1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          -1
+        ],
+        [
+          0,
+          -1,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "b": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        -1
+      ],
+      "id": "rational_triangle_obstruction",
+      "kind": "polyhedron",
+      "n": 3
+    }
+  ],
+  "name": "Coupled symmetric rigid square, active simplex repair and two exact readers",
+  "schema": "q91.pipeline/1",
+  "squares": [
+    {
+      "id": "coupled_projection",
+      "keep": 1,
+      "kind": "projection",
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          "3/2",
+          2
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      "region": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          0,
+          0,
+          2
+        ],
+        "law_ids": [
+          "nonnegative_x",
+          "nonnegative_y",
+          "budget"
+        ],
+        "point": [
+          2,
+          2
+        ],
+        "weights": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "product_projection",
+      "keep": 1,
+      "kind": "projection",
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          "1/3",
+          "7/3"
+        ]
+      ],
+      "region": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "b": [
+          0,
+          2,
+          0,
+          2
+        ],
+        "point": [
+          0,
+          0
+        ],
+        "weights": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "isometric_swap",
+      "kind": "symmetry",
+      "matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "region": {
+        "A": [
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "b": [
+          0,
+          0,
+          2
+        ],
+        "law_ids": [
+          "nonnegative_x",
+          "nonnegative_y",
+          "budget"
+        ],
+        "point": [
+          2,
+          2
+        ],
+        "weights": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "weighted_swap_defect",
+      "kind": "symmetry",
+      "matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "region": {
+        "A": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "b": [
+          1,
+          -1
+        ],
+        "point": [
+          0,
+          0
+        ],
+        "weights": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "bar": [
+        0,
+        1
+      ],
+      "id": "finite_quotient_defect",
+      "kind": "finite",
+      "pi": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "rho": [
+        0,
+        0,
+        0,
+        3
+      ]
+    }
+  ]
+}
