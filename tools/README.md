@@ -1,10 +1,10 @@
 # Run a diagram analysis
 
-Use Python 3.10 or later and run these commands from the repository root. The core toolkit (`dm.py`, `audit.py`, `pipeline.py`, `substrate_synthesizer/`, `refinement_diagrams/`, `42` pure-stdlib engines in `tools/engines/`, and all top-level finite solvers) uses the **Python standard library only** (Node.js is optional for JS/DOM viewer checks, and `sympy` is optional for the `4` continuous/symbolic engines).
+Use Python 3.10 or later and run these commands from the repository root. The core toolkit (`dm.py`, `audit.py`, `build_widget.py`, `pipeline.py`, `substrate_synthesizer/`, `refinement_diagrams/`, `42` pure-stdlib engines in `tools/engines/`, and all top-level finite solvers) uses the **Python standard library only** (Node.js is optional for JS/DOM viewer checks, and `sympy` is optional for the `4` continuous/symbolic engines).
 
-## Unified CLI, fixed-candidate auditor & cross-module pipeline (`dm.py` + `audit.py` + `pipeline.py`)
+## Unified CLI, auditor, interactive workbench compiler & pipeline (`dm.py`)
 
-Use [`dm.py`](dm.py) as the single entry point across all integrated engines, [`audit.py`](audit.py) to audit fixed interactive diagram candidates, synthesize automated defect repairs, run multi-step premise-driven visual-proof synthesis, or run algebraic/multi-point carrier discovery with exact arithmetic, and [`pipeline.py`](pipeline.py) to compose finite-carrier synthesis, Voronoi draggability, and finite-resolution chart conditioning in one end-to-end command:
+Use [`dm.py`](dm.py) as the single entry point across all integrated engines, [`audit.py`](audit.py) to audit fixed interactive diagram candidates, synthesize automated defect repairs, run multi-step premise-driven visual-proof synthesis, or run algebraic/multi-point carrier discovery with exact arithmetic, [`build_widget.py`](build_widget.py) (`dm.py build`) to compile audited/repaired specs into self-contained offline interactive HTML/SVG workbenches, and [`pipeline.py`](pipeline.py) to compose finite-carrier synthesis, Voronoi draggability, and finite-resolution chart conditioning in one end-to-end command:
 
 ```sh
 python3 tools/dm.py list
@@ -15,12 +15,16 @@ python3 tools/dm.py audit tools/examples/metric_positivity_proof.json
 python3 tools/dm.py audit tools/engines/interactive_repair/probes/finite_02_fiber.json
 python3 tools/dm.py audit tools/engines/multistep_visual_proofs/evidence/probes/01-projection-depth2.json
 python3 tools/dm.py audit tools/engines/algebraic_carrier_discovery/probes/s4.spec.json
+python3 tools/dm.py build tools/examples/mixing_hull_audit.json -o /tmp/dm-mixing-workbench.html
+python3 tools/dm.py build tools/engines/multistep_visual_proofs/evidence/probes/01-projection-depth2.json -o /tmp/dm-proof-workbench.html
+python3 tools/dm.py build tools/engines/algebraic_carrier_discovery/probes/fano.spec.json -o /tmp/dm-fano-workbench.html
 python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/transfer_05.json --engine compositional
 python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/loop5.json --engine uniform
 python3 tools/dm.py test all
 ```
 
 - `dm.py audit <spec.json>` auto-detects ergonomic finite candidates (`dm.candidate/1`, `dm.bundle/1`), ergonomic continuous/semialgebraic candidates and visual proofs (`dm.continuous/1`, `dm.proof/1`), certified interactive synthesis & defect-repair specs (`interactive_repair`), 16-constructor multi-step visual-proof requests (`multistep_visual_proofs`), algebraic/multi-point/two-point carrier discovery specs (`algebraic_carrier_discovery`, `multipoint_carrier_discovery`, `carrier_discovery`), raw finite/continuous fixed-candidate specs (`candidate_auditor`, `symbolic_auditor`), universal visual-proof candidates (`free_visual_proofs`), or multi-sorted finite structures (`pipeline.py`). Pass `--json` for full JSON output or `--out DIR` to save lowered specs and reports.
+- `dm.py build <spec.json> [-o OUT.html]` runs the exact auditor/synthesizer and compiles the verified result into a self-contained offline interactive HTML/SVG workbench: clickable state/gesture & retraction canvases with synchronized linked-view commutation panes and before/after repair comparison (finite & automated repair), live 2D pointer dragging with continuous retraction vectors and certified CAD counterexample jumps (continuous semialgebraic), draggable planar premise points with a 16-constructor DAG step scrubber (multi-step visual proofs), and family-native carrier explorers with permutation braid strands, projective incidence planes, Birkhoff lattice Hasse diagrams, and coordinate plots (algebraic carrier discovery).
 - `dm.py pipeline` runs compositional (`--engine compositional`) or uniform (`--engine uniform`) synthesis, checks the emitted bundle mathematically, extracts every scene's exact rational target coordinates, computes exact Voronoi drag margins $\delta/2$ and collision checks, computes exact squared scale-normalized and affinely preconditioned margins (`normalized_margin_sq`, `preconditioned_margin_sq`), and returns the exact non-scalarized joint Pareto frontier using law-set inclusion and exact rational margin comparisons.
 - `dm.py run <engine> [args...]` and `dm.py check <engine> [args...]` dispatch directly to any integrated engine or its checker in [`tools/engines/`](engines/README.md).
 

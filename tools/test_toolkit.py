@@ -346,6 +346,53 @@ class ToolkitIntegrationTests(unittest.TestCase):
         self.assertEqual(g0["family"], "permutation")
         self.assertEqual(g0["dimension"], 4)
 
+    def test_build_interactive_workbenches(self) -> None:
+        import re
+        import shutil
+        import tempfile
+
+        cases = [
+            (TOOLS_DIR / "examples" / "mixing_hull_audit.json", "finite_workbench", "fixed_candidate_auditor"),
+            (TOOLS_DIR / "engines" / "interactive_repair" / "probes" / "finite_02_fiber.json", "finite_workbench", "interactive_repair"),
+            (TOOLS_DIR / "examples" / "mixing_hull_continuous_audit.json", "continuous_workbench", "symbolic_auditor"),
+            (TOOLS_DIR / "engines" / "multistep_visual_proofs" / "evidence" / "probes" / "01-projection-depth2.json", "proof_dag_workbench", "multistep_visual_proofs"),
+            (TOOLS_DIR / "engines" / "algebraic_carrier_discovery" / "probes" / "fano.spec.json", "algebraic_carrier_workbench", "algebraic_carrier_discovery"),
+            (TOOLS_DIR / "engines" / "algebraic_carrier_discovery" / "probes" / "s4.spec.json", "algebraic_carrier_workbench", "algebraic_carrier_discovery"),
+        ]
+        has_node = shutil.which("node") is not None
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            for idx, (spec_path, exp_mode, exp_route) in enumerate(cases):
+                out_html = tmp_dir / f"wb_{idx}.html"
+                proc = subprocess.run(
+                    [sys.executable, str(TOOLS_DIR / "dm.py"), "build", str(spec_path), "-o", str(out_html), "--json"],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                meta = json.loads(proc.stdout)
+                self.assertTrue(meta["verified"])
+                self.assertEqual(meta["mode"], exp_mode)
+                self.assertEqual(meta["route"], exp_route)
+                self.assertTrue(out_html.is_file())
+
+                text = out_html.read_text(encoding="utf-8")
+                self.assertNotIn("sha256", text.lower())
+                m_pay = re.search(r'<script id="dm-payload" type="application/json">(.*?)</script>', text, re.S)
+                self.assertIsNotNone(m_pay)
+                payload = json.loads(m_pay.group(1).replace("<\\/", "</"))
+                self.assertTrue(payload["verified"])
+                if exp_mode in ("finite_workbench", "continuous_workbench", "algebraic_carrier_workbench"):
+                    self.assertGreater(len(payload["candidates"]), 0)
+
+                if has_node:
+                    scripts = re.findall(r"<script>(.*?)</script>", text, re.S)
+                    self.assertEqual(len(scripts), 1)
+                    js_file = tmp_dir / f"wb_{idx}.js"
+                    js_file.write_text(scripts[0], encoding="utf-8")
+                    chk = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
+                    self.assertEqual(chk.returncode, 0, msg=chk.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

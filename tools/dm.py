@@ -654,6 +654,7 @@ def cmd_list(as_json: bool = False) -> int:
         print(f"      {s.summary}")
     print("\nCross-module pipeline:  python3 tools/dm.py pipeline <input.json> [--engine compositional|uniform]")
     print("Fixed-candidate audit:  python3 tools/dm.py audit <spec.json> [--json] [--out DIR]")
+    print("Interactive workbench:  python3 tools/dm.py build <spec.json> [-o OUT.html] [--title TITLE]")
     return 0
 
 
@@ -754,6 +755,15 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("--json", action="store_true", dest="as_json", help="Emit full verified JSON report.")
     p_audit.add_argument("--out", type=Path, default=None, help="Optional directory to save lowered input and verified report.")
 
+    p_build = sub.add_parser(
+        "build",
+        help="Compile an audited specification into a self-contained interactive HTML/SVG workbench.",
+    )
+    p_build.add_argument("input", type=Path, help="Specification JSON file (finite/continuous candidate, interactive repair, visual proof DAG, or algebraic carrier).")
+    p_build.add_argument("-o", "--out", type=Path, default=None, help="Output HTML file path.")
+    p_build.add_argument("--title", type=str, default=None, help="Optional custom HTML page title.")
+    p_build.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable build metadata.")
+
     p_pipe = sub.add_parser("pipeline", help="Run cross-module carrier synthesis + Voronoi/conditioning geometric audit.")
     p_pipe.add_argument("input", type=Path, help="Finite multi-sorted structure JSON input.")
     p_pipe.add_argument("--engine", choices=("compositional", "uniform", "q59", "q55"), default="compositional")
@@ -788,6 +798,20 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(format_summary(result))
         return 0 if result["verified"] else 1
+    if args.cmd == "build":
+        from audit import AuditSpecError
+        from build_widget import build_workbench
+        try:
+            res = build_workbench(args.input, out_html=args.out, title=args.title)
+        except (AuditSpecError, RuntimeError, OSError, json.JSONDecodeError) as exc:
+            print(f"build error: {exc}", file=sys.stderr)
+            return 2
+        if args.as_json:
+            print(json.dumps(res, indent=2))
+        else:
+            status = "CHECKED" if res["verified"] else "UNCHECKED"
+            print(f"[{status}] Built {res['mode']} ({res['route']}) -> {res['out_html']} ({res['bytes']:,} bytes)")
+        return 0 if res["verified"] else 1
     if args.cmd == "pipeline":
         from pipeline import run_pipeline
         report = run_pipeline(args.input, engine_name=args.engine, out_dir=args.out, verify=not args.no_verify)

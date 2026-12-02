@@ -4,7 +4,7 @@
 
 The core general-theory engines (`48` registered in [`tools/dm.py`](../../tools/dm.py)) and unified exact auditor ([`tools/audit.py`](../../tools/audit.py)) are live. Two parallel tracks now advance the frontier:
 
-1. **In-repo engineering (active):** End-to-end **interactive diagram compiler (`dm.py build`)** compiling audited/repaired specs (`dm.candidate/1`, `dm.continuous/1`, `dm.proof/1`, discovered algebraic carriers, and `interactive_repair` outputs) directly into self-contained interactive browser HTML/SVG workbenches with certified dragging, linked views, witness overlays, and before/after repair comparison.
+1. **In-repo engineering (live):** End-to-end **interactive diagram compiler ([`tools/build_widget.py`](../../tools/build_widget.py), `dm.py build`)** compiling audited/repaired specs (`dm.candidate/1`, `dm.continuous/1`, interactive repair specs, multi-step visual proofs, and algebraic carrier discovery) directly into self-contained offline interactive HTML/SVG workbenches with certified dragging, linked views, witness overlays, DAG scrubbers, and before/after repair comparison.
 2. **External general-theory research (`4` active open briefs in [`open/`](open/)):**
 
 | Active external line | Next concrete action / checkpoint | Stopping condition |
