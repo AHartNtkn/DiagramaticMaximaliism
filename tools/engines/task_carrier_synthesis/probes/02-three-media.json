@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "subject": {
+    "elements": [
+      "u0",
+      "u1",
+      "u2",
+      "u3"
+    ],
+    "operations": {
+      "o0": {
+        "arity": 1,
+        "table": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "o1": {
+        "arity": 0,
+        "table": [
+          0
+        ]
+      }
+    },
+    "relations": {
+      "r0": {
+        "arity": 2,
+        "table": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "r1": {
+        "arity": 1,
+        "table": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "r2": {
+        "arity": 1,
+        "table": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "r3": {
+        "arity": 1,
+        "table": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "name": "T0",
+      "arity": 1,
+      "table": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "required_operations": [
+        "o0",
+        "o1"
+      ],
+      "required_relations": [
+        "r0"
+      ]
+    },
+    {
+      "name": "T1",
+      "arity": 1,
+      "table": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "required_operations": [
+        "o0",
+        "o1"
+      ],
+      "required_relations": [
+        "r0"
+      ]
+    },
+    {
+      "name": "T2",
+      "arity": 1,
+      "table": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "required_operations": [
+        "o0",
+        "o1"
+      ],
+      "required_relations": [
+        "r0"
+      ]
+    }
+  ],
+  "families": [
+    {
+      "name": "F0",
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "filter": true,
+      "operations": {
+        "o0": [
+          "tuple",
+          [
+            "sub",
+            1,
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ]
+          ],
+          [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            0
+          ]
+        ],
+        "o1": [
+          "tuple",
+          0,
+          0
+        ]
+      },
+      "relations": {
+        "r0": [
+          "eq",
+          [
+            "arg",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        "r1": [
+          "eq",
+          [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            1
+          ],
+          0
+        ]
+      },
+      "cues": [
+        "r1"
+      ],
+      "primitives": [
+        {
+          "name": "p0",
+          "arity": 1,
+          "expr": [
+            "eq",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ],
+            0
+          ],
+          "resources": {
+            "span": 1,
+            "work": 1
+          }
+        },
+        {
+          "name": "p1",
+          "arity": 1,
+          "expr": [
+            "arg",
+            0
+          ],
+          "resources": {
+            "span": 2,
+            "work": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "F1",
+      "axes": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "filter": [
+        "eq",
+        [
+          "add",
+          [
+            "mul",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              0
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              0
+            ]
+          ],
+          [
+            "mul",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ]
+          ]
+        ],
+        1
+      ],
+      "operations": {
+        "o0": [
+          "tuple",
+          [
+            "neg",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ]
+          ],
+          [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            0
+          ]
+        ],
+        "o1": [
+          "tuple",
+          1,
+          0
+        ]
+      },
+      "relations": {
+        "r0": [
+          "eq",
+          [
+            "arg",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        "r2": [
+          "eq",
+          [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            1
+          ],
+          0
+        ]
+      },
+      "cues": [
+        "r2"
+      ],
+      "primitives": [
+        {
+          "name": "p0",
+          "arity": 1,
+          "expr": [
+            "eq",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ],
+            0
+          ],
+          "resources": {
+            "span": 1,
+            "work": 1
+          }
+        },
+        {
+          "name": "p1",
+          "arity": 1,
+          "expr": [
+            "arg",
+            0
+          ],
+          "resources": {
+            "span": 2,
+            "work": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "F2",
+      "axes": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          4,
+          9
+        ]
+      ],
+      "filter": [
+        "eq",
+        [
+          "coord",
+          [
+            "arg",
+            0
+          ],
+          1
+        ],
+        [
+          "mul",
+          [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            0
+          ],
+          [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            0
+          ]
+        ]
+      ],
+      "operations": {
+        "o0": [
+          "tuple",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "coord",
+                [
+                  "arg",
+                  0
+                ],
+                0
+              ],
+              1
+            ],
+            4
+          ],
+          [
+            "mul",
+            [
+              "mod",
+              [
+                "add",
+                [
+                  "coord",
+                  [
+                    "arg",
+                    0
+                  ],
+                  0
+                ],
+                1
+              ],
+              4
+            ],
+            [
+              "mod",
+              [
+                "add",
+                [
+                  "coord",
+                  [
+                    "arg",
+                    0
+                  ],
+                  0
+                ],
+                1
+              ],
+              4
+            ]
+          ]
+        ],
+        "o1": [
+          "tuple",
+          0,
+          0
+        ]
+      },
+      "relations": {
+        "r0": [
+          "eq",
+          [
+            "arg",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ],
+        "r3": [
+          "eq",
+          [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            1
+          ],
+          0
+        ]
+      },
+      "cues": [
+        "r3"
+      ],
+      "primitives": [
+        {
+          "name": "p0",
+          "arity": 1,
+          "expr": [
+            "eq",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ],
+            0
+          ],
+          "resources": {
+            "span": 1,
+            "work": 1
+          }
+        },
+        {
+          "name": "p1",
+          "arity": 1,
+          "expr": [
+            "arg",
+            0
+          ],
+          "resources": {
+            "span": 2,
+            "work": 2
+          }
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "name": "P0",
+      "weights": {
+        "span": 1
+      },
+      "sequential_weights": {
+        "work": 1
+      }
+    }
+  ],
+  "laws": [
+    {
+      "name": "L0",
+      "variables": 1,
+      "tier": 1,
+      "lhs": [
+        "call",
+        "o0",
+        [
+          "call",
+          "o0",
+          [
+            "call",
+            "o0",
+            [
+              "call",
+              "o0",
+              [
+                "var",
+                0
+              ]
+            ]
+          ]
+        ]
+      ],
+      "rhs": [
+        "var",
+        0
+      ]
+    }
+  ],
+  "linked": false
+}

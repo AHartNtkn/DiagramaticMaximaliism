@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "subject": {
+    "elements": [
+      "u0",
+      "u1",
+      "u2",
+      "u3"
+    ],
+    "operations": {
+      "o0": {
+        "arity": 2,
+        "table": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "o1": {
+        "arity": 2,
+        "table": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          1,
+          3,
+          3,
+          2,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "o2": {
+        "arity": 0,
+        "table": [
+          0
+        ]
+      },
+      "o3": {
+        "arity": 0,
+        "table": [
+          3
+        ]
+      }
+    },
+    "relations": {}
+  },
+  "tasks": [
+    {
+      "name": "T0",
+      "arity": 1,
+      "table": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "required_operations": [
+        "o0",
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "required_relations": []
+    },
+    {
+      "name": "T1",
+      "arity": 1,
+      "table": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "required_operations": [
+        "o0",
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "required_relations": []
+    }
+  ],
+  "families": [
+    {
+      "name": "F0",
+      "axes": [
+        [
+          0,
+          1
+        ]
+      ],
+      "operations": {
+        "o0": [
+          "tuple",
+          [
+            "min",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              0
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                1
+              ],
+              0
+            ]
+          ]
+        ],
+        "o1": [
+          "tuple",
+          [
+            "max",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              0
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                1
+              ],
+              0
+            ]
+          ]
+        ],
+        "o2": [
+          "tuple",
+          0
+        ],
+        "o3": [
+          "tuple",
+          1
+        ]
+      },
+      "relations": {},
+      "cues": [],
+      "primitives": [
+        {
+          "name": "p0",
+          "arity": 1,
+          "expr": [
+            "arg",
+            0
+          ],
+          "resources": {
+            "span": 1,
+            "work": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "F1",
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "operations": {
+        "o0": [
+          "tuple",
+          [
+            "min",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              0
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                1
+              ],
+              0
+            ]
+          ],
+          [
+            "min",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                1
+              ],
+              1
+            ]
+          ]
+        ],
+        "o1": [
+          "tuple",
+          [
+            "max",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              0
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                1
+              ],
+              0
+            ]
+          ],
+          [
+            "max",
+            [
+              "coord",
+              [
+                "arg",
+                0
+              ],
+              1
+            ],
+            [
+              "coord",
+              [
+                "arg",
+                1
+              ],
+              1
+            ]
+          ]
+        ],
+        "o2": [
+          "tuple",
+          0,
+          0
+        ],
+        "o3": [
+          "tuple",
+          1,
+          1
+        ]
+      },
+      "relations": {},
+      "cues": [],
+      "primitives": [
+        {
+          "name": "p0",
+          "arity": 1,
+          "expr": [
+            "arg",
+            0
+          ],
+          "resources": {
+            "span": 1,
+            "work": 1
+          }
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "name": "P0",
+      "weights": {
+        "span": 1
+      },
+      "sequential_weights": {
+        "work": 1
+      }
+    }
+  ],
+  "laws": [],
+  "linked": false
+}

@@ -1,0 +1,178 @@
+{
+  "version": "Q107/1",
+  "base_dimension": 2,
+  "parameters": [
+    "t",
+    "a0",
+    "b0",
+    "a1",
+    "b1"
+  ],
+  "domain": {
+    "op": "=",
+    "lhs": [
+      "*",
+      {
+        "param": "t"
+      },
+      [
+        "-",
+        {
+          "param": "t"
+        },
+        1
+      ]
+    ],
+    "rhs": 0
+  },
+  "premises": {
+    "O": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    }
+  },
+  "axioms": {
+    "A0": {
+      "op": "=",
+      "lhs": {
+        "param": "a0"
+      },
+      "rhs": 0
+    },
+    "B0": {
+      "op": "=",
+      "lhs": {
+        "param": "b0"
+      },
+      "rhs": 0
+    },
+    "A1": {
+      "op": "=",
+      "lhs": {
+        "param": "a1"
+      },
+      "rhs": 0
+    },
+    "B1": {
+      "op": "=",
+      "lhs": {
+        "param": "b1"
+      },
+      "rhs": 0
+    }
+  },
+  "guard_vocabulary": {
+    "zero": {
+      "op": "=",
+      "lhs": {
+        "param": "t"
+      },
+      "rhs": 0
+    }
+  },
+  "policy": {
+    "constructors": [],
+    "max_depth": 0,
+    "max_branches": 2
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "U0",
+        "sort": "Point"
+      },
+      {
+        "name": "U1",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "U0",
+            0
+          ],
+          "rhs": [
+            "*",
+            [
+              "-",
+              1,
+              {
+                "param": "t"
+              }
+            ],
+            {
+              "param": "a0"
+            },
+            {
+              "param": "b0"
+            }
+          ]
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "U0",
+            0
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "U0",
+            1
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "U1",
+            0
+          ],
+          "rhs": [
+            "*",
+            {
+              "param": "t"
+            },
+            {
+              "param": "a1"
+            },
+            {
+              "param": "b1"
+            }
+          ]
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "U1",
+            0
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "U1",
+            1
+          ],
+          "rhs": 0
+        }
+      ]
+    }
+  }
+}

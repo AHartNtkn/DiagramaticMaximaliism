@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "subject": {
+    "elements": [
+      "u0",
+      "u1",
+      "u2",
+      "u3"
+    ],
+    "operations": {
+      "o0": {
+        "arity": 2,
+        "table": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          0,
+          3,
+          2,
+          2,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    "relations": {
+      "r0": {
+        "arity": 2,
+        "table": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "name": "T0",
+      "arity": 1,
+      "table": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_operations": [
+        "o0"
+      ],
+      "required_relations": [
+        "r0"
+      ]
+    }
+  ],
+  "families": [
+    {
+      "name": "F0",
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "operations": {
+        "o0": [
+          "tuple",
+          [
+            "mod",
+            [
+              "add",
+              [
+                "coord",
+                [
+                  "arg",
+                  0
+                ],
+                0
+              ],
+              [
+                "coord",
+                [
+                  "arg",
+                  1
+                ],
+                0
+              ]
+            ],
+            2
+          ],
+          [
+            "mod",
+            [
+              "add",
+              [
+                "coord",
+                [
+                  "arg",
+                  0
+                ],
+                1
+              ],
+              [
+                "coord",
+                [
+                  "arg",
+                  1
+                ],
+                1
+              ]
+            ],
+            2
+          ]
+        ]
+      },
+      "relations": {
+        "r0": [
+          "eq",
+          [
+            "arg",
+            0
+          ],
+          [
+            "arg",
+            1
+          ]
+        ]
+      },
+      "cues": [
+        "r0"
+      ],
+      "primitives": [
+        {
+          "name": "p0",
+          "arity": 1,
+          "expr": [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            0
+          ],
+          "resources": {
+            "span": 2,
+            "work": 1
+          }
+        },
+        {
+          "name": "p1",
+          "arity": 1,
+          "expr": [
+            "coord",
+            [
+              "arg",
+              0
+            ],
+            1
+          ],
+          "resources": {
+            "span": 2,
+            "work": 1
+          }
+        },
+        {
+          "name": "p2",
+          "arity": 1,
+          "expr": [
+            "mod",
+            [
+              "add",
+              [
+                "coord",
+                [
+                  "arg",
+                  0
+                ],
+                0
+              ],
+              [
+                "coord",
+                [
+                  "arg",
+                  0
+                ],
+                1
+              ]
+            ],
+            2
+          ],
+          "resources": {
+            "span": 1,
+            "work": 2
+          }
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "name": "P0",
+      "weights": {
+        "span": 1
+      },
+      "sequential_weights": {
+        "work": 1
+      }
+    },
+    {
+      "name": "P1",
+      "weights": {
+        "work": 1
+      },
+      "sequential_weights": {
+        "work": 1
+      }
+    }
+  ],
+  "laws": [
+    {
+      "name": "L0",
+      "variables": 2,
+      "tier": 1,
+      "lhs": [
+        "call",
+        "o0",
+        [
+          "var",
+          0
+        ],
+        [
+          "var",
+          1
+        ]
+      ],
+      "rhs": [
+        "call",
+        "o0",
+        [
+          "var",
+          1
+        ],
+        [
+          "var",
+          0
+        ]
+      ]
+    }
+  ],
+  "linked": false
+}

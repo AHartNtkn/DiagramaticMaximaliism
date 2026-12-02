@@ -1,0 +1,107 @@
+{
+  "version": "Q107/1",
+  "base_dimension": 2,
+  "parameters": [],
+  "domain": true,
+  "premises": {
+    "O": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    },
+    "L": {
+      "sort": "Line",
+      "coefficients": [
+        0,
+        1,
+        0
+      ]
+    },
+    "C": {
+      "sort": "Circle",
+      "center": [
+        0,
+        0
+      ],
+      "radius_squared": 2
+    }
+  },
+  "ambient_constants": {
+    "T": {
+      "sort": "Point3",
+      "coordinates": [
+        0,
+        0,
+        1
+      ]
+    },
+    "H": {
+      "sort": "Plane",
+      "coefficients": [
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "guard_vocabulary": {},
+  "policy": {
+    "constructors": [
+      "midpoint",
+      "join",
+      "meet",
+      "line_circle",
+      "circle_circle",
+      "lift",
+      "paraboloid",
+      "project_base",
+      "project_xz",
+      "join3",
+      "join_plane",
+      "meet_plane_plane",
+      "meet_line_plane",
+      "midpoint3",
+      "perpendicular3"
+    ],
+    "max_depth": 5,
+    "max_branches": 4
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "X",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "pow",
+            [
+              "coord",
+              "X",
+              0
+            ],
+            3
+          ],
+          "rhs": 2
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "X",
+            1
+          ],
+          "rhs": 0
+        }
+      ]
+    }
+  }
+}

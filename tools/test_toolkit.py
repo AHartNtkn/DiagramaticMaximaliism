@@ -17,7 +17,7 @@ import pipeline  # noqa: E402
 
 
 class ToolkitIntegrationTests(unittest.TestCase):
-    def test_dm_doctor_all_48_engines_present(self) -> None:
+    def test_dm_doctor_all_52_engines_present(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(TOOLS_DIR / "dm.py"), "doctor"],
             capture_output=True,
@@ -26,7 +26,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 48)
+        self.assertEqual(data["engine_count"], 52)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -38,11 +38,15 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 48)
+        self.assertEqual(len(items), 52)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
             "compositional_synthesizer",
+            "compositional_carriers",
+            "guarded_3d_proofs",
+            "task_carrier_synthesis",
+            "nonlinear_repair",
             "dragology",
             "hybrid_dragging",
             "bidirectional_lenses",
@@ -392,6 +396,53 @@ class ToolkitIntegrationTests(unittest.TestCase):
                     js_file.write_text(scripts[0], encoding="utf-8")
                     chk = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
                     self.assertEqual(chk.returncode, 0, msg=chk.stderr)
+
+    def test_audit_auto_routes_compositional_guarded_task_nonlinear(self) -> None:
+        comp_probe = TOOLS_DIR / "engines" / "compositional_carriers" / "probes" / "symmetry_on_boolean.json"
+        comp_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(comp_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        comp_data = json.loads(comp_proc.stdout)
+        self.assertTrue(comp_data["verified"])
+        self.assertEqual(comp_data["route"], "compositional_carriers")
+
+        g3d_probe = TOOLS_DIR / "engines" / "guarded_3d_proofs" / "evidence" / "reciprocal_guarded.request.json"
+        g3d_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(g3d_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        g3d_data = json.loads(g3d_proc.stdout)
+        self.assertTrue(g3d_data["verified"])
+        self.assertEqual(g3d_data["route"], "guarded_3d_proofs")
+        self.assertEqual(g3d_data["report"]["status"], "PROVED")
+
+        task_probe = TOOLS_DIR / "engines" / "task_carrier_synthesis" / "probes" / "02-three-media.json"
+        task_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(task_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        task_data = json.loads(task_proc.stdout)
+        self.assertTrue(task_data["verified"])
+        self.assertEqual(task_data["route"], "task_carrier_synthesis")
+
+        nl_probe = TOOLS_DIR / "engines" / "nonlinear_repair" / "probes" / "01_disk.json"
+        nl_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(nl_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        nl_data = json.loads(nl_proc.stdout)
+        self.assertTrue(nl_data["verified"])
+        self.assertEqual(nl_data["route"], "nonlinear_repair")
+        self.assertEqual(nl_data["report"]["status"], "CERTIFIED")
 
 
 if __name__ == "__main__":

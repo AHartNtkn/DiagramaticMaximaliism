@@ -1,0 +1,120 @@
+[
+  {
+    "guard": {
+      "cells": [
+        []
+      ]
+    },
+    "dag": {
+      "nodes": [
+        {
+          "id": "n0",
+          "premise": "P"
+        },
+        {
+          "id": "n1",
+          "premise": "O"
+        },
+        {
+          "id": "n2",
+          "premise": "F"
+        },
+        {
+          "id": "n3",
+          "op": "join",
+          "args": [
+            "n1",
+            "n2"
+          ]
+        },
+        {
+          "id": "n4",
+          "op": "parallel",
+          "args": [
+            "n0",
+            "n3"
+          ]
+        },
+        {
+          "id": "n5",
+          "premise": "E"
+        },
+        {
+          "id": "n6",
+          "op": "join",
+          "args": [
+            "n5",
+            "n2"
+          ]
+        },
+        {
+          "id": "n7",
+          "op": "parallel",
+          "args": [
+            "n0",
+            "n6"
+          ]
+        },
+        {
+          "id": "n8",
+          "op": "meet",
+          "args": [
+            "n3",
+            "n7"
+          ]
+        },
+        {
+          "id": "n9",
+          "op": "join",
+          "args": [
+            "n5",
+            "n8"
+          ]
+        },
+        {
+          "id": "n10",
+          "op": "parallel",
+          "args": [
+            "n0",
+            "n9"
+          ]
+        },
+        {
+          "id": "n11",
+          "op": "meet",
+          "args": [
+            "n3",
+            "n10"
+          ]
+        },
+        {
+          "id": "n12",
+          "op": "join",
+          "args": [
+            "n1",
+            "n5"
+          ]
+        },
+        {
+          "id": "n13",
+          "op": "parallel",
+          "args": [
+            "n11",
+            "n12"
+          ]
+        },
+        {
+          "id": "n14",
+          "op": "meet",
+          "args": [
+            "n4",
+            "n13"
+          ]
+        }
+      ],
+      "outputs": {
+        "X": "n14"
+      }
+    }
+  }
+]

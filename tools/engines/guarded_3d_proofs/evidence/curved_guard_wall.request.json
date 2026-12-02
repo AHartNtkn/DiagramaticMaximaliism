@@ -1,0 +1,161 @@
+{
+  "version": "Q107/1",
+  "base_dimension": 2,
+  "parameters": [
+    "t"
+  ],
+  "domain": true,
+  "premises": {
+    "O": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    },
+    "L": {
+      "sort": "Line",
+      "coefficients": [
+        0,
+        1,
+        0
+      ]
+    },
+    "M": {
+      "sort": "Line",
+      "coefficients": [
+        [
+          "-",
+          [
+            "square",
+            {
+              "param": "t"
+            }
+          ],
+          2
+        ],
+        1,
+        -1
+      ]
+    }
+  },
+  "guard_vocabulary": {
+    "wall": {
+      "op": "=",
+      "lhs": [
+        "-",
+        [
+          "square",
+          {
+            "param": "t"
+          }
+        ],
+        2
+      ],
+      "rhs": 0
+    }
+  },
+  "policy": {
+    "constructors": [
+      "meet"
+    ],
+    "max_depth": 1,
+    "max_branches": 2
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "X",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "X",
+            1
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "=",
+                  "lhs": [
+                    "-",
+                    [
+                      "square",
+                      {
+                        "param": "t"
+                      }
+                    ],
+                    2
+                  ],
+                  "rhs": 0
+                },
+                {
+                  "op": "=",
+                  "lhs": [
+                    "coord",
+                    "X",
+                    0
+                  ],
+                  "rhs": 0
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "!=",
+                  "lhs": [
+                    "-",
+                    [
+                      "square",
+                      {
+                        "param": "t"
+                      }
+                    ],
+                    2
+                  ],
+                  "rhs": 0
+                },
+                {
+                  "op": "=",
+                  "lhs": [
+                    "*",
+                    [
+                      "-",
+                      [
+                        "square",
+                        {
+                          "param": "t"
+                        }
+                      ],
+                      2
+                    ],
+                    [
+                      "coord",
+                      "X",
+                      0
+                    ]
+                  ],
+                  "rhs": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

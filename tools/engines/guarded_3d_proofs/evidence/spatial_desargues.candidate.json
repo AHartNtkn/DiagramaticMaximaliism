@@ -1,0 +1,178 @@
+[
+  {
+    "guard": {
+      "cells": [
+        []
+      ]
+    },
+    "dag": {
+      "nodes": [
+        {
+          "id": "n0",
+          "premise": "A"
+        },
+        {
+          "id": "n1",
+          "op": "lift",
+          "args": [
+            "n0"
+          ]
+        },
+        {
+          "id": "n2",
+          "premise": "H"
+        },
+        {
+          "id": "n3",
+          "op": "perpendicular3",
+          "args": [
+            "n1",
+            "n2"
+          ]
+        },
+        {
+          "id": "n4",
+          "premise": "T"
+        },
+        {
+          "id": "n5",
+          "premise": "Ap"
+        },
+        {
+          "id": "n6",
+          "op": "lift",
+          "args": [
+            "n5"
+          ]
+        },
+        {
+          "id": "n7",
+          "op": "join3",
+          "args": [
+            "n4",
+            "n6"
+          ]
+        },
+        {
+          "id": "n8",
+          "op": "meet_line_line3",
+          "args": [
+            "n3",
+            "n7"
+          ]
+        },
+        {
+          "id": "n9",
+          "premise": "B"
+        },
+        {
+          "id": "n10",
+          "op": "lift",
+          "args": [
+            "n9"
+          ]
+        },
+        {
+          "id": "n11",
+          "op": "perpendicular3",
+          "args": [
+            "n10",
+            "n2"
+          ]
+        },
+        {
+          "id": "n12",
+          "premise": "Bp"
+        },
+        {
+          "id": "n13",
+          "op": "lift",
+          "args": [
+            "n12"
+          ]
+        },
+        {
+          "id": "n14",
+          "op": "join3",
+          "args": [
+            "n4",
+            "n13"
+          ]
+        },
+        {
+          "id": "n15",
+          "op": "meet_line_line3",
+          "args": [
+            "n11",
+            "n14"
+          ]
+        },
+        {
+          "id": "n16",
+          "premise": "C"
+        },
+        {
+          "id": "n17",
+          "op": "lift",
+          "args": [
+            "n16"
+          ]
+        },
+        {
+          "id": "n18",
+          "op": "perpendicular3",
+          "args": [
+            "n17",
+            "n2"
+          ]
+        },
+        {
+          "id": "n19",
+          "premise": "Cp"
+        },
+        {
+          "id": "n20",
+          "op": "lift",
+          "args": [
+            "n19"
+          ]
+        },
+        {
+          "id": "n21",
+          "op": "join3",
+          "args": [
+            "n4",
+            "n20"
+          ]
+        },
+        {
+          "id": "n22",
+          "op": "meet_line_line3",
+          "args": [
+            "n18",
+            "n21"
+          ]
+        },
+        {
+          "id": "n23",
+          "op": "join_plane",
+          "args": [
+            "n8",
+            "n15",
+            "n22"
+          ]
+        },
+        {
+          "id": "n24",
+          "op": "restrict_plane",
+          "args": [
+            "n23"
+          ]
+        }
+      ],
+      "outputs": {
+        "axis": "n24"
+      }
+    }
+  }
+]

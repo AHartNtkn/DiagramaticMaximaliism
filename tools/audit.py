@@ -36,6 +36,10 @@ SYMBOLIC_AUDITOR_DIR = ENGINES_DIR / "symbolic_auditor"
 INTERACTIVE_REPAIR_DIR = ENGINES_DIR / "interactive_repair"
 MULTISTEP_PROOFS_DIR = ENGINES_DIR / "multistep_visual_proofs"
 ALGEBRAIC_CARRIER_DIR = ENGINES_DIR / "algebraic_carrier_discovery"
+COMPOSITIONAL_CARRIERS_DIR = ENGINES_DIR / "compositional_carriers"
+GUARDED_3D_PROOFS_DIR = ENGINES_DIR / "guarded_3d_proofs"
+TASK_CARRIER_DIR = ENGINES_DIR / "task_carrier_synthesis"
+NONLINEAR_REPAIR_DIR = ENGINES_DIR / "nonlinear_repair"
 
 _RATIONAL_RE = re.compile(r"^[+-]?\d+(?:/\d+)?$")
 _VAR_IDX_RE = re.compile(r"^([xvt])(\d+)$")
@@ -1513,6 +1517,21 @@ def detect_kind(raw: Any) -> str:
         return "multistep_visual_proofs"
     if schema == "q105.spec/1":
         return "algebraic_carrier_discovery"
+    if schema == "q106.spec/1":
+        return "compositional_carriers"
+    if raw.get("version") == "Q107/1" or raw.get("mode") == "incidence_countermodel":
+        return "guarded_3d_proofs"
+    if raw.get("schema_version") == 1 and all(
+        k in raw for k in ("subject", "tasks", "families", "profiles")
+    ):
+        return "task_carrier_synthesis"
+    if (
+        raw.get("version") == 1
+        and isinstance(raw.get("variables"), list)
+        and isinstance(raw.get("legal"), dict)
+        and isinstance(raw.get("requests"), list)
+    ):
+        return "nonlinear_repair"
     if schema == "q97.spec/1" or (
         "elements" in raw and "operations" in raw and "relations" in raw and "equations" in raw
     ):
@@ -1524,11 +1543,9 @@ def detect_kind(raw: Any) -> str:
     raise AuditSpecError(
         "Unrecognized input schema. Expected one of: "
         "`dm.candidate/1`, `dm.bundle/1`, `dm.continuous/1`, `dm.proof/1`, "
-        "`q100.candidate/1`, `q100.bundle/1`, `q101.spec/1`, `q102.bundle/1`, "
-        "`q103.finite/1`, `q103.pl/1`, `q103.affine/1`, `Q104/1`, `q105.spec/1`, "
-        "visual-proof spec (`family`/`construction`/`claim`), "
-        "opaque finite model (`elements`/`operations`/`equations`), "
-        "or multi-sorted finite structure (`sorts`)."
+        "fixed-candidate, interactive-repair, visual-proof, guarded/3D-proof, "
+        "carrier-discovery, task-conditioned-carrier, nonlinear-repair, "
+        "or multi-sorted finite structure specifications."
     )
 
 
@@ -1866,6 +1883,170 @@ def _audit_algebraic_carrier_discovery(input_path: Path, *, out_dir: Path | None
         }
 
 
+def _audit_compositional_carriers(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        cert_file = tmp_dir / "compositional_cert.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-B", str(COMPOSITIONAL_CARRIERS_DIR / "engine.py"), str(input_path.resolve())],
+            cwd=COMPOSITIONAL_CARRIERS_DIR,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode != 0:
+            raise RuntimeError(f"compositional_carriers engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+        cert_file.write_text(eng_proc.stdout, encoding="utf-8")
+
+        chk_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(COMPOSITIONAL_CARRIERS_DIR / "checker.py"),
+                str(input_path.resolve()),
+                str(cert_file),
+            ],
+            cwd=COMPOSITIONAL_CARRIERS_DIR,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        verified = chk_proc.returncode == 0
+        try:
+            checker_out = json.loads(chk_proc.stdout) if chk_proc.stdout.strip() else {"raw": chk_proc.stderr.strip()}
+        except json.JSONDecodeError:
+            checker_out = {"raw": (chk_proc.stdout + "\n" + chk_proc.stderr).strip()}
+        cert = json.loads(eng_proc.stdout)
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "compositional_cert.json").write_text(eng_proc.stdout, encoding="utf-8")
+        return {
+            "route": "compositional_carriers",
+            "verified": verified,
+            "checker": checker_out,
+            "report": cert,
+        }
+
+
+def _audit_guarded_3d_proofs(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        cert_file = tmp_dir / "guarded_proof_cert.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-B", str(GUARDED_3D_PROOFS_DIR / "engine.py"), str(input_path.resolve()), "-o", str(cert_file)],
+            cwd=GUARDED_3D_PROOFS_DIR,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if not cert_file.exists():
+            raise RuntimeError(f"guarded_3d_proofs engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+
+        chk_proc = subprocess.run(
+            [sys.executable, "-B", str(GUARDED_3D_PROOFS_DIR / "checker.py"), str(cert_file)],
+            cwd=GUARDED_3D_PROOFS_DIR,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        cert = json.loads(cert_file.read_text(encoding="utf-8"))
+        chk_txt = (chk_proc.stdout or chk_proc.stderr).strip()
+        verified = chk_proc.returncode == 0 and cert.get("status") != "INCONCLUSIVE"
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "guarded_proof_cert.json").write_text(cert_file.read_text(encoding="utf-8"), encoding="utf-8")
+        return {
+            "route": "guarded_3d_proofs",
+            "verified": verified,
+            "checker": {"status": chk_txt},
+            "report": cert,
+        }
+
+
+def _audit_task_carrier_synthesis(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        res_file = tmp_dir / "task_carrier_result.json"
+        eng_proc = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(TASK_CARRIER_DIR / "engine.py"),
+                str(input_path.resolve()),
+                "--output",
+                str(res_file),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode != 0 or not res_file.exists():
+            raise RuntimeError(f"task_carrier_synthesis engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+
+        chk_proc = subprocess.run(
+            [sys.executable, "-I", str(TASK_CARRIER_DIR / "checker.py"), str(input_path.resolve()), str(res_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        verified = chk_proc.returncode == 0
+        chk_raw = (chk_proc.stdout or chk_proc.stderr).strip()
+        checker_out: dict[str, Any] = {"raw": chk_raw}
+        if chk_raw.startswith("VERIFIED "):
+            try:
+                checker_out = json.loads(chk_raw[len("VERIFIED ") :])
+                checker_out["verified"] = True
+            except json.JSONDecodeError:
+                pass
+        report = json.loads(res_file.read_text(encoding="utf-8"))
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "task_carrier_result.json").write_text(res_file.read_text(encoding="utf-8"), encoding="utf-8")
+        return {
+            "route": "task_carrier_synthesis",
+            "verified": verified,
+            "checker": checker_out,
+            "report": report,
+        }
+
+
+def _audit_nonlinear_repair(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        res_file = tmp_dir / "nonlinear_repair_result.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-B", str(NONLINEAR_REPAIR_DIR / "engine.py"), str(input_path.resolve()), "-o", str(res_file)],
+            cwd=NONLINEAR_REPAIR_DIR,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode != 0 or not res_file.exists():
+            raise RuntimeError(f"nonlinear_repair engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+
+        chk_proc = subprocess.run(
+            [sys.executable, "-I", str(NONLINEAR_REPAIR_DIR / "checker.py"), str(input_path.resolve()), str(res_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        try:
+            checker_out = json.loads(chk_proc.stdout) if chk_proc.stdout.strip() else {"raw": chk_proc.stderr.strip()}
+        except json.JSONDecodeError:
+            checker_out = {"raw": (chk_proc.stdout + "\n" + chk_proc.stderr).strip()}
+        report = json.loads(res_file.read_text(encoding="utf-8"))
+        verified = chk_proc.returncode == 0 and bool(checker_out.get("ok", False))
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "nonlinear_repair_result.json").write_text(res_file.read_text(encoding="utf-8"), encoding="utf-8")
+        return {
+            "route": "nonlinear_repair",
+            "verified": verified,
+            "checker": checker_out,
+            "report": report,
+        }
+
+
 def _audit_multisorted_pipeline(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
     if str(TOOLS_DIR) not in sys.path:
         sys.path.insert(0, str(TOOLS_DIR))
@@ -1902,6 +2083,14 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
         return _audit_multistep_visual_proofs(input_path, out_dir=out_dir)
     if kind == "algebraic_carrier_discovery":
         return _audit_algebraic_carrier_discovery(input_path, out_dir=out_dir)
+    if kind == "compositional_carriers":
+        return _audit_compositional_carriers(input_path, out_dir=out_dir)
+    if kind == "guarded_3d_proofs":
+        return _audit_guarded_3d_proofs(input_path, out_dir=out_dir)
+    if kind == "task_carrier_synthesis":
+        return _audit_task_carrier_synthesis(input_path, out_dir=out_dir)
+    if kind == "nonlinear_repair":
+        return _audit_nonlinear_repair(input_path, out_dir=out_dir)
     if kind == "free_visual_proofs":
         return _audit_visual_proof(input_path, out_dir=out_dir)
     if kind == "carrier_discovery":
@@ -2252,6 +2441,58 @@ def format_summary(result: dict[str, Any]) -> str:
             )
         if total_obs:
             lines.append(f"Obstructions: {total_obs} family/field obstruction(s)")
+
+    elif route == "compositional_carriers":
+        cands = rep.get("joint_candidates") or rep.get("candidates") or []
+        front = rep.get("frontier") or []
+        obs = rep.get("coupling_obstructions") or rep.get("obstructions") or []
+        lines.append(
+            f"Compositional: {len(cands)} joint candidate(s), {len(front)} Pareto frontier witness(es), "
+            f"{len(obs)} coupling obstruction(s)"
+        )
+        for fid in front[:5]:
+            if isinstance(fid, dict):
+                lines.append(f"  - cost={fid.get('cost')} id={fid.get('id')}")
+            else:
+                lines.append(f"  - frontier witness: {fid}")
+
+    elif route == "guarded_3d_proofs":
+        lines.append(f"Verdict:      {rep.get('status')}")
+        cover = rep.get("cover") or rep.get("proof") or {}
+        if isinstance(cover, dict) and cover.get("branches"):
+            lines.append(f"Branches:     {len(cover['branches'])}")
+        if rep.get("supports") is not None:
+            sup = rep["supports"]
+            if isinstance(sup, dict) and "minimal" in sup:
+                lines.append(f"Min supports: {sup['minimal']}")
+            else:
+                lines.append(f"Supports:     {sup}")
+        if rep.get("obstruction") is not None:
+            lines.append(f"Obstruction:  {rep['obstruction'].get('kind', rep['obstruction']) if isinstance(rep['obstruction'], dict) else rep['obstruction']}")
+
+    elif route == "task_carrier_synthesis":
+        chk = result["checker"]
+        lines.append(
+            f"Summary:      quotients={chk.get('quotients', len(rep.get('quotients') or []))}  "
+            f"candidates={chk.get('candidates', len(rep.get('candidates') or []))}  "
+            f"linked={chk.get('links', len(rep.get('linked_views') or []))}  "
+            f"obstructions={chk.get('obstructions', len(rep.get('obstructions') or []))}"
+        )
+        if rep.get("modality_flips"):
+            lines.append(f"Modality flips: {len(rep['modality_flips'])}")
+        if rep.get("linked_dominance"):
+            lines.append(f"Linked dominance witnesses: {len(rep['linked_dominance'])}")
+
+    elif route == "nonlinear_repair":
+        chk = result["checker"]
+        lines.append(f"Verdict:      {rep.get('status')}")
+        lines.append(
+            f"Certificates: {chk.get('verified_certificates', len(rep.get('certificates') or []))} verified  |  "
+            f"Plans: {chk.get('verified_plans', len(rep.get('plans') or []))}  |  "
+            f"Frontier: {len(rep.get('frontier') or [])}"
+        )
+        if rep.get("decisions"):
+            lines.append(f"Decisions:    {rep['decisions']}")
 
     elif route == "multisorted_pipeline":
         lines.append(
