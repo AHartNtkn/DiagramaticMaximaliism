@@ -2,7 +2,8 @@
 
 | Find | Location |
 | --- | --- |
-| The foundational realignment, four-viewpoint framework and frontier refocus | [Foundational realignment](decisions/realignment-framework.md) |
+| The general-theory realignment stopping horizontal domain sprawl (withdrawing `Q94`–`Q96` in favor of `Q97`–`Q100`) | [General-theory realignment](decisions/general-theory-realignment.md) |
+| The earlier foundational realignment, four-viewpoint framework and frontier refocus | [Foundational realignment](decisions/realignment-framework.md) |
 | The outside reviews, the response to each criticism, and the research priorities they affect | [Feedback and frontier decisions](decisions/feedback-and-frontier.md) |
 | The proposed test domains as submitted | [Test-domain submission](decisions/test-domains-submission.md) |
 | A response, proof, program, or dataset supplied by a researcher | [Incorporated submissions](docs/research/responses/incorporated/README.md) |
