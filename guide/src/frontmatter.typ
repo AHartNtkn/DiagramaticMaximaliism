@@ -58,7 +58,7 @@ This guide organizes the mathematical results of the subject into a single self-
 - *Part II (Objects, Models, and Metrics)* shows how symmetry groups, finite tables, homogeneous structures, and metric spaces determine their own polytopes, token orders, formal concepts, intrinsic marks, meshes, and coordinate axes.
 - *Part III (Wiring Calculi and Cross-Language Bridges)* covers automatic discovery of the four canonical wiring media (bare wires, bends, sharing, and junctions), maps the undecidability cliff for macros, gluing, and multi-pane views, and develops view menus and cross-language bridge rules.
 - *Part IV (Proof Geometry, Editing, and Motion)* brings diagrams to life: higher-dimensional pasting, classical vs. multiplicative proof surfaces, dependent-type graph normalization, bounded repaint locality, coherent undo, continuous dragging through singularities, and stateless role-assignment modes.
-- *Part V (Constraint Puzzles, Physics, and the General-Theory Core)* covers planar crossovers, sharp pin-conflict explanations, planar mass--spring synthesis versus approximation, the thematic synthesis of grammar-relative canonical carrier discovery, law absorption, interior unification vs. non-collapse, policy-relative free visual proofs, manipulative epistemology and unified fixed-candidate auditing, and a practical field guide matching design tasks to theorems.
+- *Part V (Constraint Puzzles, Physical Networks, and the Designer's Field Guide)* connects planar constraints and network realization to practical design decisions. The final chapter works through choosing a chart, preserving a proof or gesture under that choice, and checking what a finite or parametric certificate establishes.
 
 === Reading the Signposts
 

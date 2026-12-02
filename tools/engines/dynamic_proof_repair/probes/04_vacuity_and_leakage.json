@@ -1,0 +1,241 @@
+{
+  "schema": "q115-v1",
+  "parameters": [
+    "t"
+  ],
+  "base_domain": [
+    "and",
+    [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      -2
+    ],
+    [
+      "le",
+      [
+        "var",
+        "t"
+      ],
+      2
+    ]
+  ],
+  "axioms": {},
+  "claim": [
+    "gt",
+    [
+      "add",
+      [
+        "var",
+        "t"
+      ],
+      1
+    ],
+    0
+  ],
+  "witness_condition": [
+    "eq",
+    [
+      "var",
+      "out"
+    ],
+    [
+      "mul",
+      [
+        "var",
+        "t"
+      ],
+      [
+        "var",
+        "t"
+      ]
+    ]
+  ],
+  "terminals": {},
+  "constructors": {
+    "square": {
+      "args": [],
+      "value": [
+        "mul",
+        [
+          "var",
+          "t"
+        ],
+        [
+          "var",
+          "t"
+        ]
+      ],
+      "requires": true
+    }
+  },
+  "policies": [
+    {
+      "id": "base",
+      "constructors": [
+        "square"
+      ]
+    }
+  ],
+  "candidate": {
+    "nodes": [
+      {
+        "op": "square",
+        "args": []
+      }
+    ]
+  },
+  "hypothesis_atoms": {
+    "nonnegative": [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      0
+    ],
+    "positive": [
+      "gt",
+      [
+        "var",
+        "t"
+      ],
+      0
+    ],
+    "at_least_one": [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      1
+    ],
+    "too_weak": [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      -1
+    ],
+    "singleton": [
+      "eq",
+      [
+        "var",
+        "t"
+      ],
+      1
+    ],
+    "finite": [
+      "or",
+      [
+        "eq",
+        [
+          "var",
+          "t"
+        ],
+        0
+      ],
+      [
+        "eq",
+        [
+          "var",
+          "t"
+        ],
+        1
+      ]
+    ],
+    "disguised_conclusion": [
+      "gt",
+      [
+        "add",
+        [
+          "mul",
+          2,
+          [
+            "var",
+            "t"
+          ]
+        ],
+        2
+      ],
+      0
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "nonnegative",
+      "formula": [
+        "atom",
+        "nonnegative"
+      ]
+    },
+    {
+      "id": "positive",
+      "formula": [
+        "atom",
+        "positive"
+      ]
+    },
+    {
+      "id": "at_least_one",
+      "formula": [
+        "atom",
+        "at_least_one"
+      ]
+    },
+    {
+      "id": "too_weak",
+      "formula": [
+        "atom",
+        "too_weak"
+      ]
+    },
+    {
+      "id": "empty",
+      "formula": false
+    },
+    {
+      "id": "singleton",
+      "formula": [
+        "atom",
+        "singleton"
+      ]
+    },
+    {
+      "id": "finite",
+      "formula": [
+        "atom",
+        "finite"
+      ]
+    },
+    {
+      "id": "claim_reference",
+      "formula": [
+        "claim"
+      ]
+    },
+    {
+      "id": "unapproved",
+      "formula": [
+        "atom",
+        "not_declared"
+      ]
+    },
+    {
+      "id": "semantic_leak",
+      "formula": [
+        "atom",
+        "disguised_conclusion"
+      ]
+    }
+  ],
+  "guards": {},
+  "limits": {
+    "max_nodes": 1,
+    "max_branches": 1
+  },
+  "start": 1
+}

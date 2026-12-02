@@ -1,0 +1,123 @@
+{
+  "schema": "q115-v1",
+  "parameters": [
+    "t"
+  ],
+  "base_domain": [
+    "and",
+    [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      -1
+    ],
+    [
+      "le",
+      [
+        "var",
+        "t"
+      ],
+      1
+    ]
+  ],
+  "axioms": {},
+  "claim": [
+    "ge",
+    [
+      "mul",
+      [
+        "var",
+        "t"
+      ],
+      [
+        "var",
+        "t"
+      ]
+    ],
+    0
+  ],
+  "witness_condition": [
+    "ge",
+    [
+      "var",
+      "out"
+    ],
+    0
+  ],
+  "terminals": {},
+  "constructors": {
+    "identity": {
+      "args": [],
+      "value": [
+        "var",
+        "t"
+      ],
+      "requires": true
+    },
+    "square": {
+      "args": [],
+      "value": [
+        "mul",
+        [
+          "var",
+          "t"
+        ],
+        [
+          "var",
+          "t"
+        ]
+      ],
+      "requires": true
+    }
+  },
+  "policies": [
+    {
+      "id": "base",
+      "constructors": [
+        "identity"
+      ]
+    },
+    {
+      "id": "upgrade",
+      "constructors": [
+        "identity",
+        "square"
+      ]
+    }
+  ],
+  "candidate": {
+    "nodes": [
+      {
+        "op": "identity",
+        "args": []
+      }
+    ]
+  },
+  "hypothesis_atoms": {
+    "nonnegative": [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      0
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "nonnegative",
+      "formula": [
+        "atom",
+        "nonnegative"
+      ]
+    }
+  ],
+  "guards": {},
+  "limits": {
+    "max_nodes": 1,
+    "max_branches": 1
+  },
+  "start": 1
+}

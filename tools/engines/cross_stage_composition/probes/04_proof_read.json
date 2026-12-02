@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "name": "Ambient proof versus primitive read cost",
+  "grammar": {
+    "native_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not"
+    ],
+    "construction_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not",
+      "if"
+    ],
+    "max_nodes": 128
+  },
+  "subject": {
+    "states": [
+      {
+        "id": "state_0",
+        "values": [
+          0
+        ]
+      },
+      {
+        "id": "state_1",
+        "values": [
+          1
+        ]
+      },
+      {
+        "id": "state_2",
+        "values": [
+          2
+        ]
+      },
+      {
+        "id": "state_3",
+        "values": [
+          3
+        ]
+      }
+    ],
+    "task": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "atoms": {
+      "premise": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "goal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "law": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "bridge": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "operations": []
+  },
+  "laws": [
+    {
+      "id": "legal_law",
+      "kind": "predicate",
+      "atom": "law"
+    }
+  ],
+  "proof": {
+    "premises": [
+      "premise"
+    ],
+    "targets": [
+      "goal"
+    ],
+    "axioms": [
+      {
+        "id": "first_step",
+        "body": [
+          "premise"
+        ],
+        "head": "bridge"
+      },
+      {
+        "id": "second_step",
+        "body": [
+          "bridge"
+        ],
+        "head": "goal"
+      },
+      {
+        "id": "ambient_goal",
+        "body": [],
+        "head": "goal"
+      }
+    ]
+  },
+  "reader": {
+    "switch_cost": 0,
+    "switches": [],
+    "modalities": []
+  },
+  "interaction": {
+    "initial": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "invariants": [
+      "law"
+    ],
+    "gestures": [],
+    "coupled_gestures": [],
+    "authorized": "state",
+    "viewport": {
+      "bins": 4,
+      "observe": true,
+      "require_task_separation": true
+    }
+  },
+  "requirements": {
+    "law_tiers": {
+      "legal_law": "A"
+    },
+    "table_free": true,
+    "proof": true,
+    "interaction": true
+  },
+  "media": [
+    {
+      "id": "scalar_chain",
+      "axes": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "lt",
+        [
+          "v",
+          0
+        ],
+        [
+          "const",
+          4
+        ]
+      ],
+      "decode": [
+        [
+          "v",
+          0
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "v",
+            0
+          ]
+        ]
+      ],
+      "operations": {},
+      "atoms": {
+        "premise": [
+          "lt",
+          [
+            "v",
+            0
+          ],
+          [
+            "const",
+            4
+          ]
+        ],
+        "goal": [
+          "lt",
+          [
+            "v",
+            0
+          ],
+          [
+            "const",
+            4
+          ]
+        ],
+        "law": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ],
+        "bridge": [
+          "lt",
+          [
+            "v",
+            0
+          ],
+          [
+            "const",
+            4
+          ]
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_scalar",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/4"
+            ]
+          ],
+          "offset": [
+            "1/8"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "clip_last",
+          "exprs": [
+            [
+              "min",
+              [
+                "v",
+                0
+              ],
+              [
+                "const",
+                3
+              ]
+            ]
+          ]
+        }
+      ],
+      "views": [],
+      "cues": []
+    },
+    {
+      "id": "bit_square",
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "const",
+        true
+      ],
+      "decode": [
+        [
+          "add",
+          [
+            "v",
+            0
+          ],
+          [
+            "mul",
+            [
+              "const",
+              2
+            ],
+            [
+              "v",
+              1
+            ]
+          ]
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "if",
+            [
+              "or",
+              [
+                "eq",
+                [
+                  "v",
+                  0
+                ],
+                [
+                  "const",
+                  1
+                ]
+              ],
+              [
+                "eq",
+                [
+                  "v",
+                  0
+                ],
+                [
+                  "const",
+                  3
+                ]
+              ]
+            ],
+            [
+              "const",
+              1
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "if",
+            [
+              "le",
+              [
+                "const",
+                2
+              ],
+              [
+                "v",
+                0
+              ]
+            ],
+            [
+              "const",
+              1
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ]
+      ],
+      "operations": {},
+      "atoms": {
+        "premise": [
+          "const",
+          true
+        ],
+        "goal": [
+          "const",
+          true
+        ],
+        "law": [
+          "const",
+          true
+        ],
+        "bridge": [
+          "const",
+          true
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_first",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        },
+        {
+          "id": "read_second",
+          "exprs": [
+            [
+              "v",
+              1
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/2",
+              0
+            ],
+            [
+              0,
+              "1/2"
+            ]
+          ],
+          "offset": [
+            "1/8",
+            "1/8"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "identity_pair",
+          "exprs": [
+            [
+              "v",
+              0
+            ],
+            [
+              "v",
+              1
+            ]
+          ]
+        }
+      ],
+      "views": [],
+      "cues": []
+    }
+  ],
+  "transforms": [
+    {
+      "id": "decode_bits",
+      "from": "bit_square",
+      "to": "scalar_chain",
+      "exprs": [
+        [
+          "add",
+          [
+            "v",
+            0
+          ],
+          [
+            "mul",
+            [
+              "const",
+              2
+            ],
+            [
+              "v",
+              1
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

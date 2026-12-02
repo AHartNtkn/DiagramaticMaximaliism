@@ -1,0 +1,145 @@
+{
+  "schema": "q115-v1",
+  "parameters": [
+    "t"
+  ],
+  "base_domain": [
+    "and",
+    [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      0
+    ],
+    [
+      "le",
+      [
+        "var",
+        "t"
+      ],
+      2
+    ]
+  ],
+  "axioms": {},
+  "claim": [
+    "ne",
+    [
+      "sub",
+      [
+        "mul",
+        [
+          "var",
+          "t"
+        ],
+        [
+          "var",
+          "t"
+        ]
+      ],
+      2
+    ],
+    0
+  ],
+  "witness_condition": [
+    "eq",
+    [
+      "var",
+      "out"
+    ],
+    1
+  ],
+  "terminals": {},
+  "constructors": {
+    "quotient": {
+      "args": [],
+      "value": [
+        "div",
+        [
+          "sub",
+          [
+            "mul",
+            [
+              "var",
+              "t"
+            ],
+            [
+              "var",
+              "t"
+            ]
+          ],
+          2
+        ],
+        [
+          "sub",
+          [
+            "mul",
+            [
+              "var",
+              "t"
+            ],
+            [
+              "var",
+              "t"
+            ]
+          ],
+          2
+        ]
+      ],
+      "requires": true
+    }
+  },
+  "policies": [
+    {
+      "id": "base",
+      "constructors": [
+        "quotient"
+      ]
+    }
+  ],
+  "candidate": {
+    "nodes": [
+      {
+        "op": "quotient",
+        "args": []
+      }
+    ]
+  },
+  "hypothesis_atoms": {
+    "regular": [
+      "ne",
+      [
+        "sub",
+        [
+          "mul",
+          [
+            "var",
+            "t"
+          ],
+          [
+            "var",
+            "t"
+          ]
+        ],
+        2
+      ],
+      0
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "regular",
+      "formula": [
+        "atom",
+        "regular"
+      ]
+    }
+  ],
+  "guards": {},
+  "limits": {
+    "max_nodes": 1,
+    "max_branches": 1
+  },
+  "start": 0
+}

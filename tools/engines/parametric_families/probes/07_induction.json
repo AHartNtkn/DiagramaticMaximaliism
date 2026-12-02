@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "start": 1,
+  "claims": [
+    {
+      "id": "bits",
+      "kind": "local_algebra",
+      "alphabet": 2,
+      "operations": {
+        "meet": {
+          "arity": 2,
+          "expr": "x0*x1"
+        },
+        "join": {
+          "arity": 2,
+          "expr": "x0+x1-x0*x1"
+        },
+        "complement": {
+          "arity": 1,
+          "expr": "1-x0"
+        }
+      },
+      "laws": [
+        {
+          "id": "absorption",
+          "variables": [
+            "a",
+            "b"
+          ],
+          "lhs": "meet(a,join(a,b))",
+          "rhs": "a"
+        },
+        {
+          "id": "distributive",
+          "variables": [
+            "a",
+            "b",
+            "c"
+          ],
+          "lhs": "meet(a,join(b,c))",
+          "rhs": "join(meet(a,b),meet(a,c))"
+        },
+        {
+          "id": "involution",
+          "variables": [
+            "a"
+          ],
+          "lhs": "complement(complement(a))",
+          "rhs": "a"
+        }
+      ]
+    },
+    {
+      "id": "coordinate_words",
+      "kind": "word",
+      "alphabet": 2,
+      "length": "n",
+      "parallel": 2,
+      "algebra": "bits"
+    },
+    {
+      "id": "sum",
+      "kind": "recurrence",
+      "closed": "n*(n+1)/2",
+      "initial": "1",
+      "multiplier": "1",
+      "increment": "n+1"
+    },
+    {
+      "id": "shear",
+      "kind": "left_inverse",
+      "forward": [
+        "x0+n*x1",
+        "x1"
+      ],
+      "inverse": [
+        "y0-n*y1",
+        "y1"
+      ]
+    },
+    {
+      "id": "prefix_inverse",
+      "kind": "left_inverse",
+      "forward": [
+        "x0"
+      ],
+      "inverse": [
+        "y0+(n-1)*(n-2)*(n-3)*(n-4)*y0"
+      ]
+    }
+  ],
+  "comparisons": []
+}

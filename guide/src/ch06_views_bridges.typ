@@ -86,7 +86,7 @@ When can a compositional cross-sort relation $R$ be built from finitely many pri
     ([Additive multiset judgments], pill-yes(label: "Decidable"), [For Presburger $S$ closed under addition ($0 in S$), indecomposable atoms are Presburger-definable; finite kit exists iff atoms have a uniform coordinate bound (decidable, with greedy proof synthesis).]),
     ([Reversible asynchronous bridges], pill-yes(label: "Always Finite"), [If an asynchronous automaton recognizes a _subgroup_ of a product of two groups (inverses allowed), constructive Anisimov--Seifert telescoping extracts a finite bridge kit even for infinite groups and unequal step sizes.]),
     ([One-way asynchronous bridges with commuting streams], pill-no(label: "Π⁰₁-hard"), [Not even positively semi-decidable. A fixed 25-piece kit + 4-state PCP excursion automaton generates everything iff PCP has _no_ match; a match creates infinitely many padded mandatory atoms. Individual pair validity stays decidable.]),
-    ([Synchronous free-word submonoids], pill-open(label: "Open Problem"), [Positive search & fixed kit size $k$ are decidable, yet general finite-kit recognition without a bound remains open (see Chapter 10).]),
+    ([Synchronous free-word submonoids], pill-open(label: "Open Problem"), [Search returns the unique minimal kit on every finitely generated input, and each specified size bound is decidable. Deciding whether *some* finite kit exists for an arbitrary promised relation is open.]),
   ),
 )
 

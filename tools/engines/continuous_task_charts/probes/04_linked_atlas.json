@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "id": "q111_linked_atlas",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "domain": {
+    "boxes": [
+      [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    ],
+    "constraints": []
+  },
+  "tasks": [
+    {
+      "id": "paired_levels",
+      "observables": [
+        [
+          [
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            -1,
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      ],
+      "tolerance": "1/2"
+    }
+  ],
+  "charts": [],
+  "profiles": [
+    {
+      "id": "coordinate_reader",
+      "sensor": "identity",
+      "h": "1/8",
+      "switch_cost": "1/2"
+    }
+  ],
+  "search": {
+    "decoder_degree": 2,
+    "source_degree": 4,
+    "grid_steps": 8
+  },
+  "atlas": true,
+  "families": [
+    {
+      "id": "continuous_shears",
+      "kind": "quadratic_shear",
+      "i": 0,
+      "j": 1,
+      "parameters": [
+        0,
+        "1/2",
+        1
+      ],
+      "interval": [
+        0,
+        1
+      ]
+    }
+  ]
+}

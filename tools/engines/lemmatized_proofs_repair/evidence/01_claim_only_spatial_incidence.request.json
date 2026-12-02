@@ -1,0 +1,149 @@
+{
+  "kind": "proof",
+  "variables": [
+    "u0",
+    "v0",
+    "w0"
+  ],
+  "points": {
+    "o": [
+      0,
+      0
+    ],
+    "a": [
+      1,
+      0
+    ],
+    "b": [
+      0,
+      1
+    ],
+    "c": [
+      1,
+      1
+    ],
+    "u": [
+      "u0",
+      0
+    ],
+    "v": [
+      0,
+      "v0"
+    ],
+    "w": [
+      "w0",
+      "w0"
+    ]
+  },
+  "premises": [
+    {
+      "relation": "collinear",
+      "points": [
+        "o",
+        "a",
+        "u"
+      ]
+    },
+    {
+      "relation": "collinear",
+      "points": [
+        "o",
+        "b",
+        "v"
+      ]
+    },
+    {
+      "relation": "collinear",
+      "points": [
+        "o",
+        "c",
+        "w"
+      ]
+    }
+  ],
+  "claim": {
+    "relation": "collinear",
+    "intersections": [
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "u",
+          "v"
+        ]
+      ],
+      [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "u",
+          "w"
+        ]
+      ],
+      [
+        [
+          "b",
+          "c"
+        ],
+        [
+          "v",
+          "w"
+        ]
+      ]
+    ]
+  },
+  "assumptions": [
+    {
+      "relation": "nonzero",
+      "expression": "u0"
+    },
+    {
+      "relation": "nonzero",
+      "expression": "v0"
+    },
+    {
+      "relation": "nonzero",
+      "expression": "w0"
+    },
+    {
+      "relation": "nonzero",
+      "expression": {
+        "sub": [
+          "u0",
+          1
+        ]
+      }
+    },
+    {
+      "relation": "nonzero",
+      "expression": {
+        "sub": [
+          "v0",
+          1
+        ]
+      }
+    },
+    {
+      "relation": "nonzero",
+      "expression": {
+        "sub": [
+          "w0",
+          "u0"
+        ]
+      }
+    },
+    {
+      "relation": "nonzero",
+      "expression": {
+        "sub": [
+          "w0",
+          "v0"
+        ]
+      }
+    }
+  ]
+}

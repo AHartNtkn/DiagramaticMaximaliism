@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "q111_resolution_impossibility",
+  "variables": [
+    "x"
+  ],
+  "domain": {
+    "boxes": [
+      [
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "constraints": []
+  },
+  "tasks": [
+    {
+      "id": "position",
+      "observables": [
+        [
+          [
+            1,
+            [
+              1
+            ]
+          ]
+        ]
+      ],
+      "tolerance": "1/16"
+    }
+  ],
+  "charts": [
+    {
+      "id": "identity",
+      "map": [
+        [
+          [
+            1,
+            [
+              1
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "coordinate_reader",
+      "sensor": "identity",
+      "h": "1/2",
+      "switch_cost": "0"
+    }
+  ],
+  "search": {
+    "decoder_degree": 2,
+    "source_degree": 4,
+    "grid_steps": 16
+  },
+  "atlas": false
+}

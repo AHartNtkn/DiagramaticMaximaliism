@@ -1,5 +1,7 @@
 # Addressed research
 
+[Continuous discovery, composition, parametric families, uncertainty and proof repair — seven scoped reviews](../responses/incorporated/bundle-720a021/README.md)
+
 ## Results established during frontier review
 
 - [Q106 · Compositional & multi-family coupled carrier discovery (`q106.spec/1`): heterogeneous congruence/SI factorization, exact relational-lifting & cross-sort kernel descent, typed cross-family coupling primitives (`permute`/`matrix_action`/`affine`/`lattice`/`projective_linear`), 1D-vs.-2D $\mathbb{Q}$ three-cycle Pareto separation, scaling to $|A|=48$, `85/85` tests, `8/8` probes, `12/12` adversarial rejections (Closed)](Q106.md) · [Bundle 10f4073](../responses/incorporated/bundle-10f4073/README.md)

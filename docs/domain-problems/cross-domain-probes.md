@@ -29,17 +29,13 @@ Each probe is deliberately brief. Its job is to test what the current toolkit de
 
 ## Probe 2 · Discrete Topology: The 4-Point Finite Circle
 
-**Raw specification.** Four points $P = \{a, b, c, d\}$ and a family $O$ of subsets closed under union and intersection (specifically, the minimal open sets $U_a = \{a\}$, $U_b = \{b\}$, $U_c = \{a, b, c\}$, $U_d = \{a, b, d\}$, generating 9 open sets), supplied purely as a binary incidence relation `in(p, U)`.
+**Raw specification.** The minimal open neighborhoods of four points are $U_a=\{a\}$, $U_b=\{b\}$, $U_c=\{a,b,c\}$ and $U_d=\{a,b,d\}$. Taking their unions gives exactly seven opens: $\varnothing$, $\{a\}$, $\{b\}$, $\{a,b\}$, $\{a,b,c\}$, $\{a,b,d\}$ and the whole space. Both the matrix and the order diagram can be derived from the same point–open incidence table.
 
-- **Structural viewpoint:**
-  - *What the toolkit derives today:* Feeding the open-set incidence table to [`tools/structure_discovery.py concepts`](../../tools/structure_discovery.py) computes the formal concept lattice directly from raw incidence without knowing anything about topology. Restricting to point-generated concepts recovers the **Alexandrov specialization preorder** ($a, b \le c$ and $a, b \le d$)—a 4-element crown poset whose order complex is homeomorphic to the circle $S^1$ (with $\pi_1 \cong \mathbb{Z}$!).
-- **Ambient geometric viewpoint (law absorption):**
-  - **Venn-blob drawings** of the 9 open sets are visually congested, obscure continuity, and falsely invite metric/Hausdorff intuition (open neighborhoods look like disjoint disks even though $a$ lies in every neighborhood of $c$ and $d$).
-  - The **specialization Hasse diagram** (a 4-node crown: $a, b$ on the bottom, $c, d$ on the top, four edges) absorbs *all* open-set axioms automatically: every open set is simply a downward-closed set, every closed set is an upward-closed set, and **a map is continuous if and only if it is order-preserving**! Illegal non-open subsets and non-continuous maps become visibly transparent.
-- **Dynamic & perceptual comparison:**
-  - Adding a "beat point" (a point with a unique immediate cover/predecessor) vs. deleting a point in the crown shows homotopy visually: the 4-point crown has *no* beat points (so it is a minimal finite model of $S^1$), whereas deleting one edge immediately creates beat points that collapse the entire space to a single point (contractible!).
-  - Comparing **incidence matrix** (4×9 = 36 cells, zero crossings, hides order and continuity) vs. **specialization Hasse crown** (4 nodes, 4 edges, zero crossings, absorbs all 9 open sets and continuity) exposes a dramatic **parallel spatial vs. sequential lookup** inversion: in the Hasse crown, continuity and closure are parallel visual containment checks.
-- **Toolkit status:** [`tools/substrate_synthesizer`](../../tools/substrate_synthesizer/README.md) derives `order_hasse` and `order_regions` carriers alongside raw incidence baselines, certifies law absorption natively, and scores parallel containment/crossing/symmetry metrics directly against sequential probe costs.
+- **Structure.** Order the points by $x\leq y$ when $x$ belongs to every open neighborhood of $y$. This convention makes opens downward closed. The strict relations are $a<c$, $a<d$, $b<c$, $b<d$. The order complex has four vertices and four edges forming a cycle. It realizes a circle.
+- **Law absorption.** In a matrix, checking a point against a *named* open is one cell lookup. In the four-node Hasse diagram, the reader can construct an open by selecting points and taking everything below them. An arbitrary selection of points alone can still fail to be open. A map between finite spaces is continuous precisely when it preserves the neighborhood order.
+- **Change the subject.** Remove one of the four strict relations and equip the points with the topology of downward-closed sets for that order. The order complex becomes a path. Its endpoints can be removed successively by beat-point reductions, leaving one point. This edit changes the space and its mathematical properties.
+- **Compare the views.** The incidence matrix has $4\times7=28$ cells. The Hasse diagram uses four vertices and four covers, and allows the reader to test continuity of a proposed map by checking the four covers. Direct lookup of a named open requires keeping its name and membership information. Operation counts depend on which of these tasks the reader must perform. [Order and incidence constructions](../../tools/substrate_synthesizer/README.md)
+
 
 ---
 
@@ -78,15 +74,13 @@ Each probe is deliberately brief. Its job is to test what the current toolkit de
 
 ---
 
-## Diagnostic Summary Across All Four Worlds
+## What transfers between these probes?
 
-| Probe | What current verified methods supply | Remaining executable ceiling exposed |
+| Probe | What can be derived or checked | What the next designer must supply |
 | --- | --- | --- |
-| **$\mathbb{Z}/6\mathbb{Z}$ vs. $\mathbb{Z}/4\mathbb{Z}$** | Grammar-relative carrier discovery & universal matrix-affine quotients, uniform & compositional synthesis, forward/inverse law absorption, interior lifting & Pol–Inv verification, and unified fixed-candidate auditing. | Multi-point non-Boolean carrier discovery (e.g., cyclic groups of order $>2$ outside $S_2^k$) inside one unified discovery compiler. |
-| **4-point finite circle** | Hasse/region & Alexandrov duality, Birkhoff $(\min,\max)$ & order-dimension forcing, `D2` dragging, bidirectional lenses, conditioning, pushout gluing, interior order/topological non-collapse verification, and strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive auditing. | Extending fixed-candidate auditing directly to continuous/parametric topological spaces without prior finite abstraction. |
-| **3-variable info theory** | Venn obstruction, strong subadditivity, $\Delta_7$ fibers, inverse submodular-base criteria, SONC/counterexamples, primal–dual separation, active KKT repair, and policy-relative free-theorem auditing separating ambient proofs from post-hoc answer plots. | Automatic premise-driven visual-proof synthesis over curved/nonlinear continuous boundaries. |
-| **1-DOF conservative vs. damped dynamics** | Level-set conservation, smooth leaf-relation quotients & Möbius holonomy, phase-portrait synthesis, hybrid `D2`/preconditioning, all-codimension stratum/degeneracy visual-proof auditing, and cross-viewpoint trade-off & repair-commutation auditing. | Continuous/symbolic fixed-candidate auditing directly on ODE/phase-space specifications without finite discretization. |
+| Rings on four and six elements | Operation-compatible quotients reveal the product decomposition in one ring and the nontrivial ideal in the other. | Which operation the learner should explain. A compact display for repeated addition can make multiplication costly to inspect. |
+| Four-point finite circle | Point–open incidence determines a neighborhood order. Its covers suffice for checking monotonicity. | Which names must survive. A reader checking membership in a named open may want a different view from a reader constructing continuous maps. |
+| Entropy of three binary variables | The XOR distribution disproves the proposed nonnegative-area interpretation. Conditional mutual information has a different exact nonnegativity certificate. | An interpretation of each visible region or distance that remains valid as the distribution changes, including zero-probability cases. |
+| Conservative and damped dynamics | The derivative of energy along the flow decides whether an energy contour can contain an entire trajectory. | Whether the task needs the locus, direction or elapsed time. A conservation figure alone can represent the first while losing the other two. |
 
-These four worlds serve strictly as compact contrasting probes—never standalone domain monographs—stress-testing all four established general-theory foundations (canonical carrier discovery, interior unification vs. non-collapse, policy-relative free visual proofs, and manipulative epistemology & unified fixed-candidate auditing).
-
-[Conceptual framework](../framework.md) · [Twelve candidate test domains](TestDomains.md) · [Open research frontier](../research/README.md)
+Each probe separates a general construction from a design choice. To establish transfer, apply the same construction and checker to another formal input and record which choices the new application still requires. [Conceptual framework](../framework.md) · [Candidate test domains](TestDomains.md) · [Research priorities](../research/README.md)

@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,7 +18,7 @@ import pipeline  # noqa: E402
 
 
 class ToolkitIntegrationTests(unittest.TestCase):
-    def test_dm_doctor_all_52_engines_present(self) -> None:
+    def test_dm_doctor_all_registered_engines_present(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(TOOLS_DIR / "dm.py"), "doctor"],
             capture_output=True,
@@ -26,7 +27,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 52)
+        self.assertEqual(data["engine_count"], 59)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -38,7 +39,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 52)
+        self.assertEqual(len(items), 59)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -83,6 +84,54 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "algebraic_carrier_discovery",
         ):
             self.assertIn(required, names)
+
+    def test_checked_certificates_for_native_schemas(self) -> None:
+        probes = {
+            "continuous_carrier_discovery": "probes/01_circle.json",
+            "continuous_task_charts": "probes/01_compression_refinement.json",
+            "cross_stage_composition": "probes/01_clean.json",
+            "parametric_families": "probes/01_deception.json",
+            "stochastic_robustness": "probes/01_lumpability_repair.json",
+            "dynamic_proof_repair": "probes/01a_construction_singularity.json",
+            "lemmatized_proofs_repair": "evidence/01_claim_only_spatial_incidence.request.json",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            for route, probe in probes.items():
+                with self.subTest(route=route):
+                    source = TOOLS_DIR / "engines" / route / probe
+                    proc = subprocess.run(
+                        [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(source),
+                         "--out", directory, "--json"], capture_output=True, text=True,
+                    )
+                    self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+                    data = json.loads(proc.stdout)
+                    self.assertEqual(data["route"], route)
+                    self.assertTrue(data["verified"], data["checker"])
+                    saved = Path(directory) / f"{route}_result.json"
+                    self.assertEqual(json.loads(saved.read_text()), data["report"])
+
+    def test_checked_inconclusive_and_invalid_input(self) -> None:
+        engine = TOOLS_DIR / "engines" / "lemmatized_proofs_repair"
+        source = engine / "evidence" / "09_topology_inconclusive_control.request.json"
+        cmd = [sys.executable, str(TOOLS_DIR / "dm.py")]
+        checked = subprocess.run(cmd + ["audit", str(source), "--json"], capture_output=True, text=True)
+        self.assertEqual(checked.returncode, 0, checked.stderr)
+        result = json.loads(checked.stdout)
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["report"]["status"], "INCONCLUSIVE")
+        with tempfile.TemporaryDirectory() as directory:
+            workbench = Path(directory) / "example.html"
+            build = subprocess.run(cmd + ["build", str(source), "-o", str(workbench)],
+                                   capture_output=True, text=True)
+            self.assertNotEqual(build.returncode, 0)
+            self.assertIn("dm.py audit", build.stderr)
+            self.assertFalse(workbench.exists())
+            invalid = Path(directory) / "invalid.json"
+            invalid.write_text('{"schema":"q115-v1", "parameters":[]}', encoding="utf-8")
+            failure = subprocess.run(cmd + ["audit", str(invalid), "--out", directory],
+                                     capture_output=True, text=True)
+            self.assertNotEqual(failure.returncode, 0)
+            self.assertFalse((Path(directory) / "dynamic_proof_repair_result.json").exists())
 
     def test_audit_scene_geometry_collision_and_preconditioning(self) -> None:
         # Coincident points fail D2 well-posedness (Q69)

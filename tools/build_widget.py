@@ -56,6 +56,7 @@ if str(TOOLS_DIR) not in sys.path:
 
 from audit import (  # noqa: E402
     AuditSpecError,
+    CERTIFICATE_ROUTES,
     _eval_q100_expr,
     _eval_vec,
     _fmt_fraction,
@@ -4797,6 +4798,8 @@ def build_workbench(
     input_path = Path(input_path)
     raw = load_exact_json(input_path)
     kind = detect_kind(raw)
+    if kind in CERTIFICATE_ROUTES:
+        raise AuditSpecError(f"Use dm.py audit for {kind!r}; this route produces a JSON certificate.")
     audit_res = run_audit(input_path)
     route = audit_res["route"]
 

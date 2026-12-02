@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "name": "Task quotient and structural transport",
+  "grammar": {
+    "native_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not"
+    ],
+    "construction_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not",
+      "if"
+    ],
+    "max_nodes": 128
+  },
+  "subject": {
+    "states": [
+      {
+        "id": "state_0",
+        "values": [
+          0
+        ]
+      },
+      {
+        "id": "state_1",
+        "values": [
+          1
+        ]
+      },
+      {
+        "id": "state_2",
+        "values": [
+          2
+        ]
+      },
+      {
+        "id": "state_3",
+        "values": [
+          3
+        ]
+      }
+    ],
+    "task": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "atoms": {
+      "premise": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "goal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "law": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "operations": [
+      {
+        "id": "flip",
+        "arity": 1,
+        "table": [
+          3,
+          2,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "legal_law",
+      "kind": "predicate",
+      "atom": "law"
+    },
+    {
+      "id": "involution",
+      "kind": "equation",
+      "variables": 1,
+      "left": [
+        "op",
+        "flip",
+        [
+          "op",
+          "flip",
+          [
+            "x",
+            0
+          ]
+        ]
+      ],
+      "right": [
+        "x",
+        0
+      ]
+    }
+  ],
+  "proof": {
+    "premises": [
+      "premise"
+    ],
+    "targets": [
+      "goal"
+    ],
+    "axioms": [
+      {
+        "id": "ambient_implication",
+        "body": [
+          "premise"
+        ],
+        "head": "goal"
+      }
+    ]
+  },
+  "reader": {
+    "switch_cost": 0,
+    "switches": [],
+    "modalities": []
+  },
+  "interaction": {
+    "initial": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "invariants": [
+      "law"
+    ],
+    "gestures": [],
+    "coupled_gestures": [],
+    "authorized": "state",
+    "viewport": {
+      "bins": 4,
+      "observe": true,
+      "require_task_separation": true
+    }
+  },
+  "requirements": {
+    "law_tiers": {
+      "legal_law": "A",
+      "involution": "A"
+    },
+    "table_free": true,
+    "proof": true,
+    "interaction": true
+  },
+  "media": [
+    {
+      "id": "four_states",
+      "axes": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "lt",
+        [
+          "v",
+          0
+        ],
+        [
+          "const",
+          4
+        ]
+      ],
+      "decode": [
+        [
+          "v",
+          0
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "v",
+            0
+          ]
+        ]
+      ],
+      "operations": {
+        "flip": [
+          [
+            "sub",
+            [
+              "const",
+              3
+            ],
+            [
+              "arg",
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "atoms": {
+        "premise": [
+          "const",
+          true
+        ],
+        "goal": [
+          "const",
+          true
+        ],
+        "law": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_scalar",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/4"
+            ]
+          ],
+          "offset": [
+            "1/8"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "identity",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ]
+        }
+      ],
+      "views": [],
+      "cues": []
+    },
+    {
+      "id": "two_task_classes",
+      "axes": [
+        [
+          0,
+          1
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "lt",
+        [
+          "v",
+          0
+        ],
+        [
+          "const",
+          2
+        ]
+      ],
+      "decode": [
+        [
+          "v",
+          0
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "div",
+            [
+              "mul",
+              [
+                "v",
+                0
+              ],
+              [
+                "sub",
+                [
+                  "const",
+                  3
+                ],
+                [
+                  "v",
+                  0
+                ]
+              ]
+            ],
+            [
+              "const",
+              2
+            ]
+          ]
+        ]
+      ],
+      "operations": {
+        "flip": [
+          [
+            "arg",
+            0,
+            0
+          ]
+        ]
+      },
+      "atoms": {
+        "premise": [
+          "const",
+          true
+        ],
+        "goal": [
+          "const",
+          true
+        ],
+        "law": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_scalar",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/2"
+            ]
+          ],
+          "offset": [
+            "1/8"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "identity",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ]
+        }
+      ],
+      "views": [],
+      "cues": [],
+      "quotient": [
+        "same_0",
+        "same_1",
+        "same_1",
+        "same_0"
+      ]
+    }
+  ],
+  "transforms": [
+    {
+      "id": "task_quotient",
+      "from": "four_states",
+      "to": "two_task_classes",
+      "exprs": [
+        [
+          "div",
+          [
+            "mul",
+            [
+              "v",
+              0
+            ],
+            [
+              "sub",
+              [
+                "const",
+                3
+              ],
+              [
+                "v",
+                0
+              ]
+            ]
+          ],
+          [
+            "const",
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "nonhomomorphic_section",
+      "from": "two_task_classes",
+      "to": "four_states",
+      "exprs": [
+        [
+          "v",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "invalid_task_collapse",
+      "from": "four_states",
+      "to": "two_task_classes",
+      "exprs": [
+        [
+          "const",
+          0
+        ]
+      ]
+    }
+  ]
+}

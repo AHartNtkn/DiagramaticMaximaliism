@@ -1,0 +1,724 @@
+{
+  "version": 1,
+  "name": "Three-stage minimal conflict",
+  "grammar": {
+    "native_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not"
+    ],
+    "construction_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not",
+      "if"
+    ],
+    "max_nodes": 128
+  },
+  "subject": {
+    "states": [
+      {
+        "id": "state_0",
+        "values": [
+          0
+        ]
+      },
+      {
+        "id": "state_1",
+        "values": [
+          1
+        ]
+      },
+      {
+        "id": "state_2",
+        "values": [
+          2
+        ]
+      }
+    ],
+    "task": [
+      0,
+      1,
+      2
+    ],
+    "atoms": {
+      "premise": [
+        true,
+        true,
+        true
+      ],
+      "goal": [
+        true,
+        true,
+        true
+      ],
+      "law": [
+        true,
+        true,
+        true
+      ]
+    },
+    "operations": []
+  },
+  "laws": [
+    {
+      "id": "legal_law",
+      "kind": "predicate",
+      "atom": "law"
+    }
+  ],
+  "proof": {
+    "premises": [
+      "premise"
+    ],
+    "targets": [
+      "goal"
+    ],
+    "axioms": [
+      {
+        "id": "ambient_implication",
+        "body": [
+          "premise"
+        ],
+        "head": "goal"
+      }
+    ]
+  },
+  "reader": {
+    "switch_cost": 0,
+    "switches": [],
+    "modalities": []
+  },
+  "interaction": {
+    "initial": [
+      0,
+      1,
+      2
+    ],
+    "invariants": [
+      "law"
+    ],
+    "gestures": [],
+    "coupled_gestures": [],
+    "authorized": "state",
+    "viewport": {
+      "bins": 2,
+      "observe": true,
+      "require_task_separation": true
+    }
+  },
+  "requirements": {
+    "law_tiers": {
+      "legal_law": "A"
+    },
+    "table_free": true,
+    "proof": true,
+    "interaction": true
+  },
+  "media": [
+    {
+      "id": "viewport_obstruction",
+      "axes": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "lt",
+        [
+          "v",
+          0
+        ],
+        [
+          "const",
+          3
+        ]
+      ],
+      "decode": [
+        [
+          "v",
+          0
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "v",
+            0
+          ]
+        ]
+      ],
+      "operations": {},
+      "atoms": {
+        "premise": [
+          "const",
+          true
+        ],
+        "goal": [
+          "const",
+          true
+        ],
+        "law": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_scalar",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/4"
+            ]
+          ],
+          "offset": [
+            "1/4"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "identity",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ]
+        }
+      ],
+      "views": [],
+      "cues": []
+    },
+    {
+      "id": "proof_obstruction",
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "le",
+        [
+          "add",
+          [
+            "v",
+            0
+          ],
+          [
+            "v",
+            1
+          ]
+        ],
+        [
+          "const",
+          1
+        ]
+      ],
+      "decode": [
+        [
+          "add",
+          [
+            "v",
+            0
+          ],
+          [
+            "mul",
+            [
+              "const",
+              2
+            ],
+            [
+              "v",
+              1
+            ]
+          ]
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "if",
+            [
+              "eq",
+              [
+                "v",
+                0
+              ],
+              [
+                "const",
+                1
+              ]
+            ],
+            [
+              "const",
+              1
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "if",
+            [
+              "eq",
+              [
+                "v",
+                0
+              ],
+              [
+                "const",
+                2
+              ]
+            ],
+            [
+              "const",
+              1
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ]
+      ],
+      "operations": {},
+      "atoms": {
+        "premise": [
+          "const",
+          true
+        ],
+        "goal": [
+          "le",
+          [
+            "add",
+            [
+              "v",
+              0
+            ],
+            [
+              "v",
+              1
+            ]
+          ],
+          [
+            "const",
+            1
+          ]
+        ],
+        "law": [
+          "const",
+          true
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_first",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        },
+        {
+          "id": "read_second",
+          "exprs": [
+            [
+              "v",
+              1
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/2",
+              0
+            ],
+            [
+              0,
+              "1/2"
+            ]
+          ],
+          "offset": [
+            "1/4",
+            "1/4"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "erase_corner",
+          "exprs": [
+            [
+              "mul",
+              [
+                "v",
+                0
+              ],
+              [
+                "sub",
+                [
+                  "const",
+                  1
+                ],
+                [
+                  "v",
+                  1
+                ]
+              ]
+            ],
+            [
+              "mul",
+              [
+                "v",
+                1
+              ],
+              [
+                "sub",
+                [
+                  "const",
+                  1
+                ],
+                [
+                  "v",
+                  0
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "views": [],
+      "cues": []
+    },
+    {
+      "id": "absorption_obstruction",
+      "axes": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "le",
+        [
+          "add",
+          [
+            "v",
+            0
+          ],
+          [
+            "v",
+            1
+          ]
+        ],
+        [
+          "const",
+          1
+        ]
+      ],
+      "decode": [
+        [
+          "add",
+          [
+            "v",
+            0
+          ],
+          [
+            "mul",
+            [
+              "const",
+              2
+            ],
+            [
+              "v",
+              1
+            ]
+          ]
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "if",
+            [
+              "eq",
+              [
+                "v",
+                0
+              ],
+              [
+                "const",
+                1
+              ]
+            ],
+            [
+              "const",
+              1
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "if",
+            [
+              "eq",
+              [
+                "v",
+                0
+              ],
+              [
+                "const",
+                2
+              ]
+            ],
+            [
+              "const",
+              1
+            ],
+            [
+              "const",
+              0
+            ]
+          ]
+        ]
+      ],
+      "operations": {},
+      "atoms": {
+        "premise": [
+          "le",
+          [
+            "add",
+            [
+              "v",
+              0
+            ],
+            [
+              "v",
+              1
+            ]
+          ],
+          [
+            "const",
+            1
+          ]
+        ],
+        "goal": [
+          "le",
+          [
+            "add",
+            [
+              "v",
+              0
+            ],
+            [
+              "v",
+              1
+            ]
+          ],
+          [
+            "const",
+            1
+          ]
+        ],
+        "law": [
+          "le",
+          [
+            "add",
+            [
+              "v",
+              0
+            ],
+            [
+              "v",
+              1
+            ]
+          ],
+          [
+            "const",
+            1
+          ]
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_first",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        },
+        {
+          "id": "read_second",
+          "exprs": [
+            [
+              "v",
+              1
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/2",
+              0
+            ],
+            [
+              0,
+              "1/2"
+            ]
+          ],
+          "offset": [
+            "1/4",
+            "1/4"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "erase_corner",
+          "exprs": [
+            [
+              "mul",
+              [
+                "v",
+                0
+              ],
+              [
+                "sub",
+                [
+                  "const",
+                  1
+                ],
+                [
+                  "v",
+                  1
+                ]
+              ]
+            ],
+            [
+              "mul",
+              [
+                "v",
+                1
+              ],
+              [
+                "sub",
+                [
+                  "const",
+                  1
+                ],
+                [
+                  "v",
+                  0
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "views": [],
+      "cues": []
+    }
+  ],
+  "transforms": []
+}

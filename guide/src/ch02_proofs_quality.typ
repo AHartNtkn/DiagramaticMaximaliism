@@ -108,11 +108,11 @@ When the candidate layouts, salient cue predicates, and task semantics are speci
 
 === Task-Conditioned Medium Selection: Modality Flips and Linked Dominance
 
-Closing the feedback loop from reader tasks and observation modalities directly back into representation selection reveals that _there is no single task-free "best medium" even for one fixed finite subject_. Computing exact worst-case adaptive read cost $C_(cal(P))$ via bottom-up Bellman dynamic programming over parallel spatial primitives (which strictly invert sequential lookup rankings) establishes three structural laws:
+Closing the feedback loop from reader tasks and observation modalities directly back into representation selection reveals that _there is no single task-free "best medium" even for one fixed finite subject_. Computing exact worst-case adaptive read cost $C_(cal(P))$ via bottom-up Bellman dynamic programming over parallel spatial primitives (which can invert sequential lookup rankings) gives the following consequences within the supplied menus of layouts, readings and costs:
 
 - *Single-subject, three-task medium divergence:* On one fixed 4-element cyclic structure, three distinct reader tasks select three completely disjoint optimal marked media (a planar square, an axial orbit, and a polynomial layout), with empty intersection across their Pareto frontiers.
 - *Fixed-$(cal(S), T)$ modality flips:* Holding both the mathematical subject $bb(F)_2^2$ and the parity task completely fixed, changing only the reader's modality weights strictly inverts the optimal Pareto profile from `(1, 2)` to `(2, 1)`.
-- *Linked two-view dominance:* A synchronized pair of complementary views can strictly beat _every_ single view on worst-case adaptive read cost---attaining cost `3/2 < 2` even after explicitly charging view-switch and coupling overhead.
+- *Linked two-view dominance:* In a finite example, a pair of bijectively synchronized views costs `3/2` against a minimum single-view cost of `2`, including the costs of switching and coupling. The exhaustive paired search assumes both views identify exactly the same states. A projection from a history to an endpoint can lose information, so its synchronization needs a separate analysis.
 - *Complexity wall:* Whereas compact finite tables admit exact Bellman synthesis (Chapter 4 connects this directly to $r$-ary syntactic congruences), minimizing adaptive primitive cost or choosing optimal multi-view menus in general is *NP-hard* by reduction from Set Cover.
 
 === The Limit of Domain-Wide Automated Comparison

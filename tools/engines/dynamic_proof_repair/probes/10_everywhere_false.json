@@ -1,0 +1,59 @@
+{
+  "schema": "q115-v1",
+  "parameters": [
+    "t"
+  ],
+  "base_domain": [
+    "and",
+    [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      -1
+    ],
+    [
+      "le",
+      [
+        "var",
+        "t"
+      ],
+      1
+    ]
+  ],
+  "axioms": {},
+  "claim": false,
+  "witness_condition": true,
+  "terminals": {},
+  "constructors": {
+    "unit": {
+      "args": [],
+      "value": 1,
+      "requires": true
+    }
+  },
+  "policies": [
+    {
+      "id": "base",
+      "constructors": [
+        "unit"
+      ]
+    }
+  ],
+  "candidate": {
+    "nodes": [
+      {
+        "op": "unit",
+        "args": []
+      }
+    ]
+  },
+  "hypothesis_atoms": {},
+  "hypotheses": [],
+  "guards": {},
+  "limits": {
+    "max_nodes": 1,
+    "max_branches": 1
+  }
+}

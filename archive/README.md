@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Continuous discovery, composition and repair submissions, corrections and checks | [Review bundle](docs/research/responses/incorporated/bundle-720a021/README.md) |
 | The general-theory realignment stopping horizontal domain sprawl (withdrawing `Q94`–`Q96` in favor of `Q97`–`Q100`) | [General-theory realignment](decisions/general-theory-realignment.md) |
 | The earlier foundational realignment, four-viewpoint framework and frontier refocus | [Foundational realignment](decisions/realignment-framework.md) |
 | The outside reviews, the response to each criticism, and the research priorities they affect | [Feedback and frontier decisions](decisions/feedback-and-frontier.md) |

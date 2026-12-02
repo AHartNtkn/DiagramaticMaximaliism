@@ -1,0 +1,101 @@
+{
+  "schema": "q110.spec.v1",
+  "variables": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "equations": [
+    {
+      "id": "p0",
+      "poly": [
+        [
+          "1",
+          [
+            2,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "1",
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        [
+          "-1",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "inequalities": [],
+  "operations": [],
+  "symmetries": [
+    {
+      "id": "g0",
+      "kind": "linear_flow",
+      "generator": [
+        [
+          "0",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "laws": [
+    {
+      "id": "law0",
+      "kind": "constraint",
+      "constraint": "p0"
+    },
+    {
+      "id": "law1",
+      "kind": "orbit_invariance",
+      "symmetry": "g0"
+    }
+  ],
+  "policy": {
+    "semantics": "orbits",
+    "families": [
+      "affine",
+      "rational",
+      "invariant",
+      "polytope",
+      "spectrahedral",
+      "quadratic"
+    ],
+    "rational_point_bound": 6
+  }
+}

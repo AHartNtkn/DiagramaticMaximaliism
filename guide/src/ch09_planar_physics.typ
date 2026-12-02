@@ -3,7 +3,7 @@
 #part-page(
   "V",
   "Constraint Puzzles, Physical Networks, and the Open Frontier",
-  "Planar wiring, finite constraint tables, and scalar mass–spring networks reveal unexpected bridges between topology, universal algebra, and real analysis. The closing chapter assembles the unified designer's field guide alongside the seven open directions of the universal theory.",
+  "Planar wiring, finite constraint tables, and scalar mass–spring networks reveal unexpected bridges between topology, universal algebra, and real analysis. The closing chapter shows how the guarantees of a construction depend on the subject, task, proof, and available gestures.",
   (
     ("Chapter 9", "Planar Constraints, Conflict Explanations, and Physical Networks"),
     ("Chapter 10", "The Open Frontier and the Designer's Field Guide"),

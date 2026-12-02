@@ -1,0 +1,96 @@
+{
+  "schema": "q115-v1",
+  "parameters": [
+    "t"
+  ],
+  "base_domain": [
+    "and",
+    [
+      "and",
+      [
+        "ge",
+        [
+          "var",
+          "t"
+        ],
+        -2
+      ],
+      [
+        "le",
+        [
+          "var",
+          "t"
+        ],
+        2
+      ]
+    ],
+    [
+      "or",
+      [
+        "le",
+        [
+          "var",
+          "t"
+        ],
+        -1
+      ],
+      [
+        "ge",
+        [
+          "var",
+          "t"
+        ],
+        1
+      ]
+    ]
+  ],
+  "axioms": {},
+  "claim": [
+    "lt",
+    [
+      "var",
+      "t"
+    ],
+    0
+  ],
+  "witness_condition": [
+    "eq",
+    [
+      "var",
+      "out"
+    ],
+    1
+  ],
+  "terminals": {},
+  "constructors": {
+    "unit": {
+      "args": [],
+      "value": 1,
+      "requires": true
+    }
+  },
+  "policies": [
+    {
+      "id": "base",
+      "constructors": [
+        "unit"
+      ]
+    }
+  ],
+  "candidate": {
+    "nodes": [
+      {
+        "op": "unit",
+        "args": []
+      }
+    ]
+  },
+  "hypothesis_atoms": {},
+  "hypotheses": [],
+  "guards": {},
+  "limits": {
+    "max_nodes": 1,
+    "max_branches": 1
+  },
+  "start": "-3/2"
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "q115-v1",
+  "parameters": [
+    "t"
+  ],
+  "base_domain": [
+    "and",
+    [
+      "ge",
+      [
+        "var",
+        "t"
+      ],
+      0
+    ],
+    [
+      "le",
+      [
+        "var",
+        "t"
+      ],
+      1
+    ]
+  ],
+  "axioms": {},
+  "claim": true,
+  "witness_condition": [
+    "and",
+    [
+      "eq",
+      [
+        "mul",
+        [
+          "var",
+          "t"
+        ],
+        [
+          "var",
+          "out"
+        ]
+      ],
+      [
+        "var",
+        "t"
+      ]
+    ],
+    [
+      "eq",
+      [
+        "var",
+        "out"
+      ],
+      1
+    ]
+  ],
+  "terminals": {},
+  "constructors": {
+    "chart0": {
+      "args": [],
+      "value": [
+        "div",
+        [
+          "var",
+          "t"
+        ],
+        [
+          "var",
+          "t"
+        ]
+      ],
+      "requires": true
+    },
+    "chart1": {
+      "args": [],
+      "value": [
+        "div",
+        [
+          "sub",
+          1,
+          [
+            "var",
+            "t"
+          ]
+        ],
+        [
+          "sub",
+          1,
+          [
+            "var",
+            "t"
+          ]
+        ]
+      ],
+      "requires": true
+    }
+  },
+  "policies": [
+    {
+      "id": "base",
+      "constructors": [
+        "chart0",
+        "chart1"
+      ]
+    }
+  ],
+  "candidate": {
+    "nodes": [
+      {
+        "op": "chart0",
+        "args": []
+      }
+    ]
+  },
+  "hypothesis_atoms": {
+    "nz": [
+      "ne",
+      [
+        "var",
+        "t"
+      ],
+      0
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "nonzero",
+      "formula": [
+        "atom",
+        "nz"
+      ]
+    }
+  ],
+  "guards": {
+    "zero": [
+      "eq",
+      [
+        "var",
+        "t"
+      ],
+      0
+    ]
+  },
+  "limits": {
+    "max_nodes": 1,
+    "max_branches": 1
+  },
+  "start": "1/2"
+}

@@ -1,0 +1,14 @@
+{
+  "subject": {
+    "schema": "q110.spec.v1",
+    "variables": ["setting", "loss"],
+    "equations": [{"id": "calibration", "poly": [[1,[0,1]],[-1,[2,0]],[2,[1,0]],[-3,[0,0]]]}],
+    "laws": [{"id":"law", "kind":"constraint", "constraint":"calibration"}]
+  },
+  "window": {"setting": [0, 2]},
+  "tasks": [
+    {"id":"read_loss","observables":[[[1,[0,1]]]],"tolerance":"1/8"},
+    {"id":"read_setting","observables":[[[1,[1,0]]]],"tolerance":"1/8"}
+  ],
+  "profiles": [{"id":"coordinate","sensor":"identity","h":"1/16","switch_cost":0}]
+}

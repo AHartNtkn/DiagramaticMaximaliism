@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "name": "Ambient relocation repairs a view but loses a free theorem",
+  "grammar": {
+    "native_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not"
+    ],
+    "construction_ops": [
+      "v",
+      "arg",
+      "const",
+      "add",
+      "sub",
+      "mul",
+      "div",
+      "min",
+      "max",
+      "neg",
+      "eq",
+      "lt",
+      "le",
+      "and",
+      "or",
+      "not",
+      "if"
+    ],
+    "max_nodes": 128
+  },
+  "subject": {
+    "states": [
+      {
+        "id": "state_0",
+        "values": [
+          0
+        ]
+      },
+      {
+        "id": "state_1",
+        "values": [
+          1
+        ]
+      }
+    ],
+    "task": [
+      0,
+      1
+    ],
+    "atoms": {
+      "premise": [
+        true,
+        true
+      ],
+      "goal": [
+        true,
+        true
+      ],
+      "law": [
+        true,
+        true
+      ]
+    },
+    "operations": []
+  },
+  "laws": [
+    {
+      "id": "legal_law",
+      "kind": "predicate",
+      "atom": "law"
+    }
+  ],
+  "proof": {
+    "premises": [
+      "premise"
+    ],
+    "targets": [
+      "goal"
+    ],
+    "axioms": [
+      {
+        "id": "ambient_implication",
+        "body": [
+          "premise"
+        ],
+        "head": "goal"
+      }
+    ]
+  },
+  "reader": {
+    "switch_cost": 0,
+    "switches": [],
+    "modalities": []
+  },
+  "interaction": {
+    "initial": [
+      0,
+      1
+    ],
+    "invariants": [
+      "law"
+    ],
+    "gestures": [],
+    "coupled_gestures": [],
+    "authorized": "state",
+    "viewport": {
+      "bins": 2,
+      "observe": true,
+      "require_task_separation": true
+    }
+  },
+  "requirements": {
+    "law_tiers": {
+      "legal_law": "A"
+    },
+    "table_free": true,
+    "proof": true,
+    "interaction": true
+  },
+  "media": [
+    {
+      "id": "line_with_pending_state",
+      "axes": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "and",
+        [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ],
+        [
+          "le",
+          [
+            "v",
+            0
+          ],
+          [
+            "const",
+            1
+          ]
+        ]
+      ],
+      "decode": [
+        [
+          "v",
+          0
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "v",
+            0
+          ]
+        ]
+      ],
+      "operations": {},
+      "atoms": {
+        "premise": [
+          "const",
+          true
+        ],
+        "goal": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ],
+        "law": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_scalar",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/2"
+            ]
+          ],
+          "offset": [
+            "1/4"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "return_zero",
+          "exprs": [
+            [
+              "mul",
+              [
+                "v",
+                0
+              ],
+              [
+                "sub",
+                [
+                  "const",
+                  2
+                ],
+                [
+                  "v",
+                  0
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "views": [
+        {
+          "id": "linked",
+          "base": [
+            [
+              "min",
+              [
+                "v",
+                0
+              ],
+              [
+                "const",
+                1
+              ]
+            ]
+          ],
+          "visible": true,
+          "enrichments": [
+            {
+              "id": "plain",
+              "extra": [],
+              "queries": []
+            },
+            {
+              "id": "retain_raw_coordinate",
+              "extra": [
+                [
+                  "v",
+                  0
+                ]
+              ],
+              "queries": []
+            }
+          ]
+        }
+      ],
+      "cues": [
+        {
+          "id": "warranted_cue",
+          "atom": "goal",
+          "variants": [
+            {
+              "id": "visible_truth",
+              "expr": [
+                "const",
+                true
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relocated_pending_state",
+      "axes": [
+        [
+          -1,
+          0,
+          1
+        ]
+      ],
+      "raw": [
+        "const",
+        true
+      ],
+      "legal": [
+        "and",
+        [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ],
+        [
+          "le",
+          [
+            "v",
+            0
+          ],
+          [
+            "const",
+            1
+          ]
+        ]
+      ],
+      "decode": [
+        [
+          "v",
+          0
+        ]
+      ],
+      "embedding_choices": [
+        [
+          [
+            "v",
+            0
+          ]
+        ]
+      ],
+      "operations": {},
+      "atoms": {
+        "premise": [
+          "const",
+          true
+        ],
+        "goal": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ],
+        "law": [
+          "le",
+          [
+            "const",
+            0
+          ],
+          [
+            "v",
+            0
+          ]
+        ]
+      },
+      "queries": [
+        {
+          "id": "read_scalar",
+          "exprs": [
+            [
+              "v",
+              0
+            ]
+          ],
+          "cost": 1,
+          "view": "@global",
+          "source": "raw"
+        }
+      ],
+      "charts": [
+        {
+          "id": "viewport_chart",
+          "matrix": [
+            [
+              "1/2"
+            ]
+          ],
+          "offset": [
+            "1/4"
+          ]
+        }
+      ],
+      "retractions": [
+        {
+          "id": "external_legal_repair",
+          "table": [
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "views": [
+        {
+          "id": "linked",
+          "base": [
+            [
+              "min",
+              [
+                "v",
+                0
+              ],
+              [
+                "const",
+                1
+              ]
+            ]
+          ],
+          "visible": true,
+          "enrichments": [
+            {
+              "id": "plain",
+              "extra": [],
+              "queries": []
+            }
+          ]
+        }
+      ],
+      "cues": [
+        {
+          "id": "warranted_cue",
+          "atom": "goal",
+          "variants": [
+            {
+              "id": "visible_truth",
+              "expr": [
+                "const",
+                true
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "transforms": [
+    {
+      "id": "relocate_pending_point",
+      "from": "line_with_pending_state",
+      "to": "relocated_pending_state",
+      "exprs": [
+        [
+          "sub",
+          [
+            "v",
+            0
+          ],
+          [
+            "mul",
+            [
+              "const",
+              "3/2"
+            ],
+            [
+              "mul",
+              [
+                "v",
+                0
+              ],
+              [
+                "sub",
+                [
+                  "v",
+                  0
+                ],
+                [
+                  "const",
+                  1
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

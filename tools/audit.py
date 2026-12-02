@@ -1496,6 +1496,18 @@ def lower_dm_continuous(raw: dict[str, Any]) -> dict[str, Any]:
     raise AuditSpecError(f"Unsupported continuous/proof schema: {schema!r}")
 
 
+# These engines all emit one certificate and accept a separate checker invocation.
+CERTIFICATE_ROUTES = frozenset({
+    "continuous_carrier_discovery",
+    "continuous_task_charts",
+    "cross_stage_composition",
+    "parametric_families",
+    "stochastic_robustness",
+    "dynamic_proof_repair",
+    "lemmatized_proofs_repair",
+})
+
+
 def detect_kind(raw: Any) -> str:
     """Auto-detect the input specification family."""
     if not isinstance(raw, dict):
@@ -1540,12 +1552,30 @@ def detect_kind(raw: Any) -> str:
         return "free_visual_proofs"
     if "sorts" in raw:
         return "multisorted_pipeline"
+    if schema == "q110.spec.v1":
+        return "continuous_carrier_discovery"
+    if schema == "q115-v1":
+        return "dynamic_proof_repair"
+    if raw.get("version") == 1:
+        if {"domain", "tasks", "profiles", "variables"} <= raw.keys():
+            return "continuous_task_charts"
+        if {"subject", "proof", "interaction", "media"} <= raw.keys():
+            return "cross_stage_composition"
+        if "claims" in raw and set(raw) <= {"version", "start", "claims", "comparisons"}:
+            return "parametric_families"
+        if {"system", "geometry", "law_catalogs"} & raw.keys():
+            return "stochastic_robustness"
+    if schema is None and raw.get("kind") in (
+        "proof", "convex_repair", "curve", "topology", "chart", "semialgebraic"
+    ):
+        return "lemmatized_proofs_repair"
     raise AuditSpecError(
         "Unrecognized input schema. Expected one of: "
         "`dm.candidate/1`, `dm.bundle/1`, `dm.continuous/1`, `dm.proof/1`, "
         "fixed-candidate, interactive-repair, visual-proof, guarded/3D-proof, "
         "carrier-discovery, task-conditioned-carrier, nonlinear-repair, "
-        "or multi-sorted finite structure specifications."
+        "multi-sorted finite structure, continuous chart/carrier, cross-stage composition, "
+        "parametric family, stochastic, or proof-repair specifications."
     )
 
 
@@ -2047,6 +2077,47 @@ def _audit_nonlinear_repair(input_path: Path, *, out_dir: Path | None = None) ->
         }
 
 
+def _audit_certificate(route: str, input_path: Path, out_dir: Path | None) -> dict[str, Any]:
+    engine_dir = ENGINES_DIR / route
+    source = input_path.resolve()
+    with tempfile.TemporaryDirectory() as temporary:
+        certificate = Path(temporary) / "certificate.json"
+        producer = subprocess.run(
+            [sys.executable, "-B", str(engine_dir / "engine.py"), str(source), "--output", str(certificate)],
+            capture_output=True, text=True,
+        )
+        if not certificate.is_file():
+            raise AuditSpecError(f"{route}: {(producer.stderr or producer.stdout).strip()}")
+        report = json.loads(certificate.read_text(encoding="utf-8"))
+        detail = report.get("result")
+        reason = report.get("reason") or (detail.get("reason") if isinstance(detail, dict) else None)
+        if report.get("status") == "INVALID_INPUT":
+            raise AuditSpecError(f"{route}: {reason or 'invalid input'}")
+        # The dynamic repair engine returns 2 for a bounded inconclusive result as well as invalid input.
+        inconclusive = route == "dynamic_proof_repair" and report.get("status") == "INCONCLUSIVE"
+        if producer.returncode and not (producer.returncode == 2 and inconclusive):
+            raise AuditSpecError(f"{route}: {(producer.stderr or producer.stdout).strip() or report.get('status')}")
+
+        # The multi-module checker takes its request separately from the certificate.
+        if route == "lemmatized_proofs_repair":
+            checker_cmd = [sys.executable, "-I", "-B", str(engine_dir / "checker.py"),
+                           str(certificate), "--request", str(source)]
+        else:
+            checker_cmd = [sys.executable, "-I", "-B", str(engine_dir / "checker.py"),
+                           str(source), str(certificate)]
+        check = subprocess.run(checker_cmd, capture_output=True, text=True)
+        feedback = (check.stdout or check.stderr).strip()
+        try:
+            checked = json.loads(feedback)
+        except json.JSONDecodeError:
+            checked = {"message": feedback}
+
+        if out_dir is not None and check.returncode == 0:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / f"{route}_result.json").write_bytes(certificate.read_bytes())
+        return {"route": route, "verified": check.returncode == 0, "report": report, "checker": checked}
+
+
 def _audit_multisorted_pipeline(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
     if str(TOOLS_DIR) not in sys.path:
         sys.path.insert(0, str(TOOLS_DIR))
@@ -2065,6 +2136,8 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
     """Auto-detect input format, run exact engine, and check mathematical results."""
     raw = load_exact_json(input_path)
     kind = detect_kind(raw)
+    if kind in CERTIFICATE_ROUTES:
+        return _audit_certificate(kind, input_path, out_dir)
     if kind == "dm_candidate":
         lowered = lower_dm_spec(raw)
         return _audit_candidate_doc(lowered, out_dir=out_dir)
@@ -2110,7 +2183,35 @@ def format_summary(result: dict[str, Any]) -> str:
     route = result["route"]
     rep = result["report"]
 
-    if route == "fixed_candidate_auditor":
+    if route in CERTIFICATE_ROUTES:
+        verdict = rep.get("status")
+        if verdict is not None:
+            lines.append(f"Engine verdict: {verdict}")
+        if route == "continuous_carrier_discovery":
+            lines.append(f"Carriers: {len(rep.get('carriers', []))}; obstructions: {len(rep.get('obstructions', []))}")
+        elif route == "continuous_task_charts":
+            for frontier in rep.get("frontiers", []):
+                lines.append(f"{frontier['task']} ({frontier['profile']}): {frontier['candidates']}")
+        elif route == "cross_stage_composition":
+            joint = rep.get("joint", {})
+            lines.append(f"Jointly feasible candidates: {joint.get('feasible', [])}")
+            lines.append(f"Feasible frontier: {joint.get('feasible_frontier', [])}")
+        elif route == "parametric_families":
+            for claim in rep.get("claims", []):
+                details = claim["result"]
+                lines.append(f"{claim['id']}: {details.get('status', 'see certificate')}"
+                             + (f" at n={details['least_failure']}" if details.get("least_failure") is not None else ""))
+        elif route == "stochastic_robustness":
+            lines.append("Checked sections: " + ", ".join(key for key in rep if key != "version"))
+        detail = rep.get("result")
+        reason = rep.get("reason") or (detail.get("reason") if isinstance(detail, dict) else None)
+        if reason:
+            lines.append(f"Reason: {reason}")
+        if not result["verified"]:
+            lines.append(f"Checker: {result['checker']}")
+        lines.append("Use --json for the full result or --out DIR to save the checked certificate.")
+
+    elif route == "fixed_candidate_auditor":
         for audit in rep.get("audits", []):
             cid = audit["id"]
             st = audit["states"]

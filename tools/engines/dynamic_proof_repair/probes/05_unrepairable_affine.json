@@ -1,0 +1,213 @@
+{
+  "schema": "q115-v1",
+  "parameters": [
+    "chart"
+  ],
+  "base_domain": [
+    "and",
+    [
+      "ge",
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ],
+      -1
+    ],
+    [
+      "le",
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ],
+      1
+    ]
+  ],
+  "axioms": {},
+  "claim": [
+    "gt",
+    [
+      "mul",
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ],
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ]
+    ],
+    "1/4"
+  ],
+  "witness_condition": [
+    "eq",
+    [
+      "var",
+      "out"
+    ],
+    [
+      "mul",
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ],
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ]
+    ]
+  ],
+  "terminals": {},
+  "constructors": {
+    "square": {
+      "args": [],
+      "value": [
+        "mul",
+        [
+          "add",
+          [
+            "mul",
+            "-1/2",
+            [
+              "var",
+              "chart"
+            ]
+          ],
+          "3/2"
+        ],
+        [
+          "add",
+          [
+            "mul",
+            "-1/2",
+            [
+              "var",
+              "chart"
+            ]
+          ],
+          "3/2"
+        ]
+      ],
+      "requires": true
+    }
+  },
+  "policies": [
+    {
+      "id": "base",
+      "constructors": [
+        "square"
+      ]
+    }
+  ],
+  "candidate": {
+    "nodes": [
+      {
+        "op": "square",
+        "args": []
+      }
+    ]
+  },
+  "hypothesis_atoms": {
+    "left": [
+      "le",
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ],
+      0
+    ],
+    "right": [
+      "ge",
+      [
+        "add",
+        [
+          "mul",
+          "-1/2",
+          [
+            "var",
+            "chart"
+          ]
+        ],
+        "3/2"
+      ],
+      0
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "left",
+      "formula": [
+        "atom",
+        "left"
+      ]
+    },
+    {
+      "id": "right",
+      "formula": [
+        "atom",
+        "right"
+      ]
+    }
+  ],
+  "guards": {},
+  "limits": {
+    "max_nodes": 1,
+    "max_branches": 1
+  },
+  "start": "1"
+}

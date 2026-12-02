@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "id": "q111_three_task_divergence",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "domain": {
+    "boxes": [
+      [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ]
+    ],
+    "constraints": []
+  },
+  "tasks": [
+    {
+      "id": "horizontal_position",
+      "observables": [
+        [
+          [
+            1,
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      ],
+      "tolerance": "1/2"
+    },
+    {
+      "id": "vertical_position",
+      "observables": [
+        [
+          [
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ],
+      "tolerance": "1/2"
+    },
+    {
+      "id": "radial_level",
+      "observables": [
+        [
+          [
+            1,
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            1,
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      "tolerance": "1/2"
+    }
+  ],
+  "charts": [
+    {
+      "id": "cartesian",
+      "map": [
+        [
+          [
+            1,
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "coordinate_reader",
+      "sensor": "identity",
+      "h": "1/8",
+      "switch_cost": "0"
+    }
+  ],
+  "search": {
+    "decoder_degree": 2,
+    "source_degree": 4,
+    "grid_steps": 8
+  },
+  "atlas": false,
+  "families": [
+    {
+      "id": "scalar_features",
+      "kind": "feature_subsets",
+      "features": [
+        [
+          [
+            1,
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              2,
+              0
+            ]
+          ],
+          [
+            1,
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      ],
+      "dimensions": [
+        1
+      ]
+    }
+  ]
+}

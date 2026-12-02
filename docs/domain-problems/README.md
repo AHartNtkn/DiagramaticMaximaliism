@@ -16,3 +16,5 @@
 | How do I stress-test a proposed method across contrasting subjects? | [Twelve candidate test domains (including six non-wiring domains)](TestDomains.md) |
 
 For each proposed view, state what every mark and spatial relation denotes, which laws of the subject disappear into the ambient geometry, a valid instance, a distinguishing failure or counterfactual, and a check the learner can perform. Keep mathematical consequences, reader-model assumptions, and display conventions explicitly separated. [Methods by input and output](../methods.md) · [Runnable tools](../../tools/README.md)
+
+[Compose a discovered carrier with task-specific readings](carrier-readings.md) to see why separate stage checks must use the same viewing window.

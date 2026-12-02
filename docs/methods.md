@@ -1,8 +1,20 @@
 # Choose a mathematical method
 
-Start with the mathematical input you have and the operation or judgment the reader needs. Methods are organized by **general capability**, with domain-specific probes separated at the bottom. Every constructive engine listed here is runnable through [`tools/dm.py`](../tools/dm.py) with exact arithmetic and an isolated standalone verifier (`python3 -I checker.py`).
+Start with the mathematical input you have and the operation or judgment the reader needs. Methods are organized by **general capability**, with domain-specific probes separated at the bottom. The [CLI catalogue](../tools/README.md) gives runnable entry points and checker conventions. The guarantees below depend on the supplied input, allowed operations and reader model.
 
 ---
+
+## Start from the input you have
+
+| Mathematical input | What to run | What the answer means |
+| --- | --- | --- |
+| Rational polynomial constraints, operations and a choice of state or orbit semantics | [Continuous carrier discovery](../tools/engines/continuous_carrier_discovery/README.md) | Searches ten specified constructions. Check the status of the individual laws and the scope of each obstruction. |
+| A compact observation window, task quantities, chart vocabulary and reader | [Continuous chart selection](../tools/engines/continuous_task_charts/README.md) · [Use a discovered parameterization](domain-problems/carrier-readings.md) | Certifies task reconstruction, gives a collision, or reports inconclusive. Rankings use the declared costs and admissible charts. |
+| Finite subject, candidate carriers, Horn proof rules, gestures and task | [Joint composition](../tools/engines/cross_stage_composition/README.md) | Tests which combinations work together and compares feasible combinations. Continuous-stage reports need a justified translation before this finite solver can use them. |
+| A family of indexed objects with symbolic transition or cost rules | [Parametric verification](../tools/engines/parametric_families/README.md) | Certifies all-size claims for the supported family descriptions or supplies failure evidence. A run on a finite prefix alone gives a finite-prefix result. |
+| Finite transitions with exact probabilities or possible outcomes, or a proposed uncertain cue | [Stochastic and robust auditing](../tools/engines/stochastic_robustness/README.md) | Checks aggregation of probabilities across a view and robust cue warrants under the specified interpretation. |
+| A proof depending on a movable parameter and an allowed repair grammar | [Dynamic proof repair](../tools/engines/dynamic_proof_repair/README.md) | Compares exact repairs in one real parameter. A false instance can lie outside the component reachable by dragging. |
+| A spatial claim or a curved repair problem in a supported structural grammar | [Lemma-guided proofs and curved repairs](../tools/engines/lemmatized_proofs_repair/README.md) | Generates and checks certain deeper constructions. Some curves require a supplied parameterization or event-root data. |
 
 ## 1. Law Absorption, Intrinsic Primitivity & Carrier Synthesis
 

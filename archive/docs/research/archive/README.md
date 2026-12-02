@@ -1,5 +1,7 @@
 # Request history
 
+[Dispositions and issued texts for Q110–Q116](../responses/incorporated/bundle-720a021/README.md)
+
 Q02 tracks molecular comparison through arbitrary finite dimension. The request number identifies the specific work a researcher was asked to do. The earlier numbers below were assigned retrospectively from the published Git history.
 
 | Request | Status and purpose | Response or disposition |

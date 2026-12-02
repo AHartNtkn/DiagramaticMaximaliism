@@ -291,7 +291,7 @@ def check_tools(fast: bool) -> list[str]:
             errors.append(f"CLI smoke ({label}) did not return valid JSON: {exc}")
     print(f"[tools] Verified {len(cli_smokes)} documented CLI example commands.")
 
-    tk_res = run_cmd([py, "-m", "unittest", "tools/test_toolkit.py"])
+    tk_res = run_cmd([py, "-m", "unittest", "tools/test_toolkit.py", "tools/test_carrier_readings.py"])
     if tk_res.returncode != 0:
         errors.append(f"tools/test_toolkit.py failed:\n{tk_res.stdout}\n{tk_res.stderr}")
     else:

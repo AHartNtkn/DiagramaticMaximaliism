@@ -1,6 +1,6 @@
 # Integrated Diagrammatic Engines (`tools/engines/`)
 
-All executable engines live here (alongside `tools/substrate_synthesizer/` and `tools/refinement_diagrams/`) and are exposed through the unified CLI [`../dm.py`](../dm.py) and cross-module pipeline [`../pipeline.py`](../pipeline.py). Engines are organized strictly by **mathematical and engineering capability**.
+Use the [toolkit CLI](../dm.py) to run an engine or its checker. The [finite-carrier pipeline](../pipeline.py) combines selected discovery and geometric auditing stages. The tables below give the mathematical input and scope of each engine.
 
 Full mathematical proofs and submission archives are preserved in the [research archive](../../archive/docs/research/responses/incorporated/README.md).
 
@@ -10,6 +10,8 @@ Full mathematical proofs and submission archives are preserved in the [research 
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| [cross_stage_composition](cross_stage_composition/README.md) | Joint finite synthesis of carrier, proof and interaction choices under preservation requirements. | [Proof and review](../../archive/docs/research/addressed/Q112.md) |
+| [parametric_families](parametric_families/README.md) | Exact all-size claims, failure indices and cost crossovers for a declared family language. | [Proof and review](../../archive/docs/research/addressed/Q113.md) |
 | `interior_unification/` | Domain-agnostic interior realizability kernel: coherent idempotent normalizers, Galois polarity, Chu transport, interior limits & sharp non-collapse witness verification | [Proof & review](../../archive/docs/research/addressed/Q98.md) |
 | `law_absorption/` | Forward $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ law-absorption & inverse universal-substrate verifiers | [Forward](../../archive/docs/research/addressed/Q56.md) · [Inverse](../../archive/docs/research/addressed/Q67.md) |
 | `spatial_primitives/` | Table-free spatial-primitive realizability across affine, reflection, coordinate $(\min,\max)$ & projective incidence media vs. forced-clone obstructions | [Proof & review](../../archive/docs/research/addressed/Q92.md) |
@@ -24,6 +26,8 @@ Full mathematical proofs and submission archives are preserved in the [research 
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| [continuous_carrier_discovery](continuous_carrier_discovery/README.md) | Polynomial and rational carriers under a declared bounded grammar, with scoped obstructions. | [Proof and review](../../archive/docs/research/addressed/Q110.md) |
+| [continuous_task_charts](continuous_task_charts/README.md) | Compare supplied continuous charts and linked readings for declared tasks and observers. | [Proof and review](../../archive/docs/research/addressed/Q111.md) |
 | `compositional_carriers/` | Compositional & multi-family coupled carrier discovery: heterogeneous congruence/SI factorization, exact relational lifting & cross-sort descent, typed cross-family couplings (`permute`/`matrix_action`/`affine`/`lattice`/`projective_linear`), factor-vs.-joint Pareto separation & $|A|=48$ scaling | [Proof & review](../../archive/docs/research/addressed/Q106.md) |
 | `task_carrier_synthesis/` | Task-conditioned carrier synthesis & reader-driven medium selection: $r$-ary syntactic congruences, coarsest-only search trap, single-subject 3-task medium divergence, modality flips, linked two-view dominance & exact Bellman $C_{\mathcal{P}}$ | [Proof & review](../../archive/docs/research/addressed/Q108.md) |
 | `algebraic_carrier_discovery/` | Polynomial-time structure-driven carrier discovery up to $|A|=64$: greedy SI factorization & relational lifting boundary, scalar matrix-affine quotients, Birkhoff/Dilworth minimum-dimension lattices ($M_3/N_5$ obstructions), compressed group permutation/orthogonal actions (prime-power obstructions), and synthetic prime $PG(2,p)$ coordinatization | [Proof & review](../../archive/docs/research/addressed/Q105.md) |
@@ -39,6 +43,7 @@ Full mathematical proofs and submission archives are preserved in the [research 
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| [stochastic_robustness](stochastic_robustness/README.md) | Finite stochastic and nondeterministic observations, exact lumpability and rational robustness checks. | [Proof and review](../../archive/docs/research/addressed/Q114.md) |
 | `nonlinear_repair/` | Nonlinear continuous interactive repair & topological obstructions in $\mathbb{R}^d$ ($d \ge 2$): split-inclusion homology obstructions ($S^1 \subset D^2$), radial jump-locus repair & rational Federer-reach collars, Sturm/resultant fold & fibre-ball commutation obstructions, degree-1 vs. degree-2 curved cue repair, 2D/3D centered diagonal chart optima (unattained $\sqrt{2}$ and `50/49` suprema) & PL collar separation | [Proof & review](../../archive/docs/research/addressed/Q109.md) |
 | `interactive_repair/` | Certified interactive diagram synthesis & automated defect repair across finite, continuous rational PL, and unrestricted rational affine chart rescaling: multi-view commutation & minimal view enrichment, cue-repair lattice, symbolic Pareto frontiers & unattained suprema, multi-defect conflict obstructions & export to `candidate_auditor` | [Proof & review](../../archive/docs/research/addressed/Q103.md) |
 | `candidate_auditor/` | Unified domain-agnostic finite fixed-candidate auditor: strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive epistemic hierarchy, table-freeness, cue refutation, repair commutation, orbit-equivariant lifts, conditioning & 21-coordinate Pareto verdicts | [Proof & review](../../archive/docs/research/addressed/Q100.md) |
@@ -59,6 +64,8 @@ Full mathematical proofs and submission archives are preserved in the [research 
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| [dynamic_proof_repair](dynamic_proof_repair/README.md) | One-parameter proof deformation, refutation and bounded hypothesis, branch and constructor repair. | [Proof and review](../../archive/docs/research/addressed/Q115.md) |
+| [lemmatized_proofs_repair](lemmatized_proofs_repair/README.md) | Lemma-based spatial proof search and supported higher-degree curve, topology and chart certificates. | [Proof and review](../../archive/docs/research/addressed/Q116.md) |
 | `guarded_3d_proofs/` | Guarded multi-DAG & $2\mathrm{D}\to 3\mathrm{D}$ ambient dimension-lifting visual-proof synthesizer: disjoint premise-driven guarded covers with guard non-leakage, branch-strict axiom reduction & $2^m$ minimal-support antichains, 3D Desargues lift vs. 91-point $\mathbb{F}_9$ nearfield countermodel, paraboloid/power-plane residual & depth collapse & persistent cubic Galois obstructions | [Proof & review](../../archive/docs/research/addressed/Q107.md) |
 | `multistep_visual_proofs/` | 16-constructor planar DAG multi-step & nonlinear premise-driven visual-proof synthesizer (`midpoint`/`join`/`meet`/`perpendicular`/`project`/`reflect`/`circle`/`line_circle`/`polar`), strict depth & family separations, cubic Galois obstruction, degenerate-stratum closure & 3 distinct $2^m$ minimal support antichains | [Proof & review](../../archive/docs/research/addressed/Q104.md) |
 | `free_visual_proofs/` | Policy-relative auditor of ambient ("free") theorems & universal visual proofs: premise-driven non-leakage separation from post-hoc plots, all-codimension stratum/degeneracy closure, complete predecessor-coverage induction & exact $2^m$ minimal axiom supports | [Proof & review](../../archive/docs/research/addressed/Q99.md) |

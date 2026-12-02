@@ -843,7 +843,7 @@ def fig14_decidability_landscape() -> None:
     w, h = 720, 324
     parts = [
         f'<text x="360" y="20" text-anchor="middle" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="{SLATE}">THE COMPUTATIONAL LANDSCAPE OF DIAGRAMMATIC MAXIMALISM</text>',
-        f'<text x="360" y="35" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.4" fill="{MUTED}">Where exact synthesis succeeds, where only positive search survives, where sharp walls stand, and what remains open</text>',
+        f'<text x="360" y="35" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.4" fill="{MUTED}">Constructions, positive searches, obstructions and checks when composing design stages</text>',
     ]
     cols = [
         ("DECIDABLE &amp; CONSTRUCTIVE", SAGE, SAGE_SOFT, [
@@ -898,22 +898,22 @@ def fig14_decidability_landscape() -> None:
             "General online continuous drag",
             "Relative visual-cue dominance",
         ]),
-        ("GENERAL THEORY CORE", AMBER, AMBER_SOFT, [
-            "Established Foundations:",
-            "• Grammar-relative discovery",
-            "• Interior unification &amp; limits",
-            "• Free universal visual proofs",
-            "• Manipulative E0&lt;E1&lt;E2&lt;E3",
-            "• Unified fixed-candidate audit",
-            "• Law absorption &amp; primitivity",
+        ("CHECK THE DESIGN CONTRACT", AMBER, AMBER_SOFT, [
+            "Which inputs are supplied?",
+            "• Subject and learner task",
+            "• Available constructions",
+            "• Reader and display costs",
             "",
-            "Next Strategic Ceiling:",
-            "• Multi-point non-Boolean",
-            "  carrier discovery",
-            "• Continuous/symbolic auditing",
-            "  &amp; automatic proof synthesis",
+            "What does the answer cover?",
+            "• Legal states or their quotient",
+            "• Native operations and laws",
+            "• Evidence for the proof",
+            "• Gestures and linked views",
             "",
-            "Parked: edge-case &amp; silos",
+            "Where can it fail?",
+            "• Merged task distinctions",
+            "• Unreachable counterexamples",
+            "• Inconclusive search",
         ]),
     ]
     cw = 170

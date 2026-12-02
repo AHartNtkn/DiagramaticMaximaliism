@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "system": {
+    "kind": "markov",
+    "states": [
+      "u",
+      "v",
+      "z"
+    ],
+    "observations": [
+      "A",
+      "A",
+      "B"
+    ],
+    "transitions": {
+      "r": [
+        [
+          "1/2",
+          0,
+          "1/2"
+        ],
+        [
+          0,
+          "3/4",
+          "1/4"
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "base_actions": [
+      "r"
+    ],
+    "views": {
+      "coarse": [
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    "repair_requests": [
+      {
+        "transition": "r",
+        "view": "coarse",
+        "preserve_support": true,
+        "stationary": [
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

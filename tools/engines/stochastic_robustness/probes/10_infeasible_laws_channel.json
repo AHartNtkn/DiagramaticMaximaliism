@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "system": {
+    "kind": "markov",
+    "states": [
+      "u",
+      "v",
+      "z"
+    ],
+    "observations": [
+      "A",
+      "A",
+      "B"
+    ],
+    "transitions": {
+      "r": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "base_actions": [
+      "r"
+    ],
+    "views": {
+      "coarse": [
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    "repair_requests": [
+      {
+        "transition": "r",
+        "view": "coarse",
+        "laws": [
+          {
+            "coefficients": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "sense": "ge",
+            "rhs": "1/2"
+          }
+        ]
+      }
+    ],
+    "channel_requests": [
+      {
+        "transition": "r",
+        "channel": [
+          [
+            1,
+            0
+          ],
+          [
+            "1/2",
+            "1/2"
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    ]
+  }
+}
