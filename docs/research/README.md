@@ -4,12 +4,22 @@ Each file in [`open/`](open/) is a standalone assignment targeting a foundationa
 
 ---
 
-## Active General-Theory Frontier
+## Current Frontier Status
 
-All four core general-theory foundations (grammar-relative canonical carrier discovery, interior unification vs. non-collapse, policy-relative free visual proofs, and manipulative epistemology & unified fixed-candidate auditing) are now proved and executable in [`tools/engines/`](../../tools/engines/README.md). Two active general-theory briefs target their **shared executable ceiling**—lifting discovery, auditing, and visual-proof synthesis off two-point Boolean profiles, finite state tables, and axis-aligned rational boxes:
+**No active open briefs (`0` open dispatches).** Both the four foundational general-theory pillars and the two follow-on briefs lifting their finite/Boolean executable ceiling are now proved, audited in clean room, and integrated into [`tools/engines/`](../../tools/engines/README.md) and [`dm.py audit`](../../tools/audit.py):
 
-1. **[Non-Boolean, multi-point & controlled mixed-grammar table-free carrier discovery](open/Q101-request-01.md)** — *Breaking the two-point Boolean ceiling without one-hot cheats.* Formalize a uniform anti-one-hot grammar barrier across multi-point affine/matrix-affine, rational Householder reflection, multi-level order/lattice, higher-order permutation ($S_m$, $m \ge 3$), projective-incidence, and controlled mixed grammars; prove exact forcing, elimination, and non-uniqueness theorems; and deliver one strictly non-branching multi-point carrier compiler with isolated `-I` verification.
-2. **[Symbolic & continuous fixed-candidate auditing and automatic premise-driven free visual-proof synthesis](open/Q102-request-01.md)** — *Breaking the finite-table and axis-aligned-box ceiling.* Lift fixed-candidate auditing (continuous accidental-cue drag refutation, codimension-1 wall crossings, continuous multi-view repair commutation, clearance bounds, and Pareto comparison) directly onto exact semialgebraic / piecewise-rational candidate specifications without manual discretization; lift policy-relative universal visual proofs to curved/irrational-root strata via exact Sturm/Hermite decomposition; and build an automatic premise-driven free visual-proof synthesizer from claim + substrate policy alone.
+- **Canonical & multi-point/mixed-grammar carrier discovery** (`carrier_discovery`, `multipoint_carrier_discovery`): 31-profile non-Boolean, multi-point, and staged mixed-grammar discovery across affine, Euclidean, order, mixed, permutation, Householder, and projective families with verifier-enforced anti-one-hot barriers and complete obstructions ($T_{\mathrm{hard}}$).
+- **Interior unification vs. non-collapse** (`interior_unification`): 7 abstract interior theorem families executed by one non-branching kernel alongside sharp non-collapse impossibility witnesses.
+- **Free visual proofs & premise-driven synthesis** (`free_visual_proofs`, `symbolic_auditor`): policy-relative non-leakage separation, all-codimension & curved/irrational-root stratum closure, exact $2^m$ minimal ambient axiom supports, and exhaustive policy-only premise-driven proof synthesis.
+- **Manipulative epistemology & finite/continuous fixed-candidate auditing** (`candidate_auditor`, `symbolic_auditor`, `dm.py audit`): strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive hierarchy, exact finite-jet commanded jump strata $\Sigma_{\mathcal{G}}$, exact infima/quantizers/rational-view repair commutation, 2-counter machine undecidability of unbounded continuous reachability, and non-scalarized Pareto verdicts.
+
+### Remaining General-Theory Ceilings (Not Yet Dispatched)
+
+New standalone briefs will be issued only when a remaining bottleneck genuinely moves the needle on the general theory:
+
+1. **Algorithmically independent continuous witness verification:** In `symbolic_auditor`, `checker.py` currently verifies continuous/CAD certificates by isolated deterministic full recomputation using the same embedded kernel as `engine.py` (guaranteeing tamper detection and `-I`/`-I -O` isolation, not producer-vs.-verifier algorithmic independence or solver-neutral certificate portability).
+2. **Richer premise-driven geometric construction grammars:** Current policy-only visual-proof synthesis is complete for its declared 2D affine-coordinate + `coord`/`orient`/`quadrance` + bounded `square`/`neg` grammar, leaving multi-step circle/conic/projection constructions and higher-dimensional native synthesis open.
+3. **Scalable multi-point discovery beyond bounded coordinate pools:** Exhaustive exact search over 31 multi-point/mixed profiles scales combinatorially with pool size and domain cardinality (e.g., Fano-size 7-point incidence requires hundreds of exact rational simplex tests).
 
 ---
 

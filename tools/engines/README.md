@@ -24,7 +24,8 @@ Full mathematical proofs, freeze manifests, and verbatim submission archives are
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
-| `carrier_discovery/` | Grammar-relative canonical carrier discovery from opaque specifications: residual separation, complete finite Horn obstructions, $A/\theta_K(A)$ initiality, forced non-uniqueness & Pareto frontiers (plus universal rational matrix-affine quotient in `theory_checks.py`) | [Proof & review](../../archive/docs/research/addressed/Q97.md) |
+| `multipoint_carrier_discovery/` | 31-profile non-Boolean, multi-point & staged mixed-grammar carrier discovery across affine, Euclidean, order, mixed, permutation, Householder, and projective ($\mathbb{Q}/\mathbb{F}_p$) families with verifier-enforced anti-one-hot barriers, universal affine forcing, cross-family Pareto frontiers & complete obstructions ($T_{\mathrm{hard}}$) | [Proof & review](../../archive/docs/research/addressed/Q101.md) |
+| `carrier_discovery/` | Grammar-relative two-point canonical carrier discovery from opaque specifications: residual separation, complete finite Horn obstructions, $A/\theta_K(A)$ initiality, forced non-uniqueness & Pareto frontiers (plus universal rational matrix-affine quotient in `theory_checks.py`) | [Proof & review](../../archive/docs/research/addressed/Q97.md) |
 | `compositional_synthesizer/` | 32-primitive compositional carrier algebra built on `tools/substrate_synthesizer/` (resolving partial categories, quandles & group actions) | [Proof & review](../../archive/docs/research/addressed/Q59.md) |
 | `coupled_dualities/` | Tag-free Galois, cyclotomic character, Alexandrov & graph-cut duality synthesis | [Proof & review](../../archive/docs/research/addressed/Q64.md) |
 | `parametric_zoom/` | Certified inductive parametric schematics $\mathcal{S}(n)$, small-$n$ deception rejection & hierarchical quotient/fiber zooming | [Proof & review](../../archive/docs/research/addressed/Q68.md) |
@@ -35,7 +36,8 @@ Full mathematical proofs, freeze manifests, and verbatim submission archives are
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
-| `candidate_auditor/` | Unified domain-agnostic fixed-candidate auditor: strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive epistemic hierarchy, table-freeness, cue refutation, repair commutation, orbit-equivariant lifts, conditioning & 21-coordinate Pareto verdicts | [Proof & review](../../archive/docs/research/addressed/Q100.md) |
+| `candidate_auditor/` | Unified domain-agnostic finite fixed-candidate auditor: strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive epistemic hierarchy, table-freeness, cue refutation, repair commutation, orbit-equivariant lifts, conditioning & 21-coordinate Pareto verdicts | [Proof & review](../../archive/docs/research/addressed/Q100.md) |
+| `symbolic_auditor/` | Exact symbolic & continuous fixed-candidate auditor (arbitrary-dim CAD, finite-jet commanded jump strata $\Sigma_{\mathcal{G}}$, exact infima, quantizers, rational-view repair commutation & 7-axis Pareto) + curved/irrational-root visual-proof closure & policy-only premise-driven synthesis *(checker verifies via isolated shared-kernel recomputation)* | [Proof & review](../../archive/docs/research/addressed/Q102.md) |
 | `spatial_quality/` | Parallel spatial reader, visual warrant & manipulative invariant exposure analyzer | [Proof & review](../../archive/docs/research/addressed/Q58.md) |
 | `multimodal_access/` | Multi-modality realizability (visual / sequential / coarse), effective observation kernels ($\ker O \subseteq \ker T$), cost inversion, channel-collapse repair & visual–linear bridges | [Proof & review](../../archive/docs/research/addressed/Q88.md) |
 | `crossing_topology/` | 3-term crossing/curvature burden decomposition, Sylvester–Gallai, Fano, graph genus & braids | [Proof & review](../../archive/docs/research/addressed/Q63.md) |
@@ -53,6 +55,7 @@ Full mathematical proofs, freeze manifests, and verbatim submission archives are
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
 | `free_visual_proofs/` | Policy-relative auditor of ambient ("free") theorems & universal visual proofs: premise-driven non-leakage separation from post-hoc plots, all-codimension stratum/degeneracy closure, complete predecessor-coverage induction & exact $2^m$ minimal axiom supports | [Proof & review](../../archive/docs/research/addressed/Q99.md) |
+| `symbolic_auditor/` | Curved-wall & irrational-root stratum universal visual-proof closure + exhaustive policy-only premise-driven construction synthesis (2D affine coordinates, `coord`/`orient`/`quadrance`, bounded `square`/`neg`) & exact $2^m$ minimal supports *(shared-kernel recomputation checker)* | [Proof & review](../../archive/docs/research/addressed/Q102.md) |
 | `sonc_proofs/` | Exact rational Newton-polytope / SONC circuit prover, rational-SOS fallback & cone obstructions | [Proof & review](../../archive/docs/research/addressed/Q70.md) |
 | `visual_counterexamples/` | Pareto-optimal visual counterexample synthesis, critical obstructions & refutation-by-dragging | [Proof & review](../../archive/docs/research/addressed/Q74.md) |
 | `proof_nets/` | MLL Danos–Regnier proof nets, 1-call spatial witnesses, sharing graphs & DPO confluence boundary | [Proof & review](../../archive/docs/research/addressed/Q65.md) |

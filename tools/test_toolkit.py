@@ -17,7 +17,7 @@ import pipeline  # noqa: E402
 
 
 class ToolkitIntegrationTests(unittest.TestCase):
-    def test_dm_doctor_all_43_engines_present(self) -> None:
+    def test_dm_doctor_all_45_engines_present(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(TOOLS_DIR / "dm.py"), "doctor"],
             capture_output=True,
@@ -26,7 +26,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 43)
+        self.assertEqual(data["engine_count"], 45)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -38,7 +38,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 43)
+        self.assertEqual(len(items), 45)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -72,6 +72,8 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "interior_unification",
             "free_visual_proofs",
             "candidate_auditor",
+            "multipoint_carrier_discovery",
+            "symbolic_auditor",
         ):
             self.assertIn(required, names)
 
@@ -249,6 +251,33 @@ class ToolkitIntegrationTests(unittest.TestCase):
         self.assertTrue(cd_data["verified"])
         self.assertEqual(cd_data["route"], "carrier_discovery")
         self.assertEqual(cd_data["checker"]["pareto_points"], 6)
+
+    def test_audit_auto_routes_multipoint_and_symbolic(self) -> None:
+        mp_probe = TOOLS_DIR / "engines" / "multipoint_carrier_discovery" / "probes" / "p001.json"
+        mp_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(mp_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        mp_data = json.loads(mp_proc.stdout)
+        self.assertTrue(mp_data["verified"])
+        self.assertEqual(mp_data["route"], "multipoint_carrier_discovery")
+        self.assertEqual(mp_data["provenance"], "isolated_checker_verified")
+        self.assertEqual(mp_data["checker"]["profiles"], 31)
+
+        sym_probe = TOOLS_DIR / "engines" / "symbolic_auditor" / "probes" / "04-premise-synthesis.json"
+        sym_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(sym_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        sym_data = json.loads(sym_proc.stdout)
+        self.assertTrue(sym_data["verified"])
+        self.assertEqual(sym_data["route"], "symbolic_auditor")
+        self.assertEqual(sym_data["provenance"], "isolated_recomputation_verified")
+        self.assertEqual(sym_data["checker"]["status"], "ACCEPTED_CERTIFICATE")
 
 
 if __name__ == "__main__":

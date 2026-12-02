@@ -1,0 +1,108 @@
+{
+  "attempt": 1,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/workspace/scratch/16b55d11c076/Q102-final/engine.py",
+        "/workspace/scratch/16b55d11c076/Q102-final/holdout/input-candidates.json"
+      ],
+      "id": "engine-candidates"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/workspace/scratch/16b55d11c076/Q102-final/engine.py",
+        "/workspace/scratch/16b55d11c076/Q102-final/holdout/input-claims.json"
+      ],
+      "id": "engine-claims"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/workspace/scratch/16b55d11c076/Q102-final/checker.py",
+        "/workspace/scratch/16b55d11c076/Q102-final/holdout/certificate-candidates.json"
+      ],
+      "id": "checker-candidates-isolated"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "-O",
+        "/workspace/scratch/16b55d11c076/Q102-final/checker.py",
+        "/workspace/scratch/16b55d11c076/Q102-final/holdout/certificate-candidates.json"
+      ],
+      "id": "checker-candidates-optimized"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "/workspace/scratch/16b55d11c076/Q102-final/checker.py",
+        "/workspace/scratch/16b55d11c076/Q102-final/holdout/certificate-claims.json"
+      ],
+      "id": "checker-claims-isolated"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-I",
+        "-O",
+        "/workspace/scratch/16b55d11c076/Q102-final/checker.py",
+        "/workspace/scratch/16b55d11c076/Q102-final/holdout/certificate-claims.json"
+      ],
+      "id": "checker-claims-optimized"
+    }
+  ],
+  "committed_file_hashes_before": {
+    "expected.json": "7713ec2eac85c5e8c2b5c8a8d2325af461c8bb82ecf24fc37924295d76220173",
+    "input-candidates.json": "677baa95d7175b51837f0cd3c8e02276d350008b49b5214b73a40f30ac7f029e",
+    "input-claims.json": "bd25652e5d9de4f256d463131bcb6cbc97daeb306761301dcbdb9d1a06516788"
+  },
+  "freeze_manifest_sha256": "62adc1022d0432a1eb68687ab5ba5642ebeb18b91ea637566357007ee6a6b587",
+  "frozen_hashes_before": {
+    "PROOFS.md": "03ece86af7e0ed27b894b77af53b55267ab16105eac32fb0ee63a2c9e17c1cd6",
+    "README.md": "ac2184d3d975306ad2e930d4180b4fa1de160e9d8c37bcd9e22b97f0cc6333dd",
+    "SCHEMA.md": "94037435c08698292b7f4682b232e17af249abbb711cc70e971c2b8520e04d08",
+    "checker.py": "b9c09e6b8db233a13568c8b868fc983b0e5337965cec2d9569dbe7fd120a5e9b",
+    "engine.py": "60166d31daf804b0ba94f7da67b106b994f579bb90a9fd3f501bcf157425a21f",
+    "evidence/REQUIREMENTS-REVIEW.md": "fcac20287b8f67dcd3b5c51b60021403185ba3c45d8f6951064298b0f7116061",
+    "evidence/SOURCE-PROVENANCE.md": "ed1dad1f4346b6e2529b6db753576314735befe7c2e4c683423f9ff1a8334678",
+    "forgery_suite.py": "cc647ebe540b1453582a46b588723b944f0c051ee72522bf58e1ae767b997f13",
+    "probes/01-continuous-cues.json": "2b2f6c8c9c317eb8dad84a38ee41d75548c81a97294ad66d4526a12c4aaf0b30",
+    "probes/02-repairs-and-pareto.json": "81c1d8bf5f8f72b73075df35a308921ab9ec86410db900b2e3fe2ce82ec10401",
+    "probes/03-irrational-strata.json": "b465a768d0d015feb4c8cbdff1f008ce81d56eac5de9c593f6c82476b3a11775",
+    "probes/04-premise-synthesis.json": "273ada8955697b70d1c6bf3996195480e13e28b1fc6e1c29e4721a817fd4ae99",
+    "probes/05-curved-degeneracy.json": "63d44b53f9d444fd52bfd3da78fbb379292232cd6b27f5f8027eef7d47adfe88",
+    "probes/06-continuous-base-return.json": "4b3ce090c481a55349463fa16929d6d91db82638e2755f4234c57d86c2d69d9a",
+    "probes/07-finite-dimension-and-rational-views.json": "0a463b957673d3eb06aa7ac1d518b70df172967a08d403d9b98841fa2910979f",
+    "probes/08-infima-observations-and-quantizers.json": "45c7a5bfcb72d454051ffece23a7af924576629bdd30a9714ef35d8f4d539a1c",
+    "probes/09-declared-gesture-families.json": "b38618ae711c3a087ddc80dcf5936e40e4e343b8fce30fbd8eb0ba5f10271ce7",
+    "test_suite.py": "9e58c952aa4bad80c1db528b74bb54cddac08c3318cdef46d5068d5b3c17b74d",
+    "tests/candidate_tests.py": "c9d5d66817ca96180445b66f10bd1ff85dc72914aecd2f8da1a12cd39b2ca7e8",
+    "tests/general_geometry_tests.py": "d70046c106081af4bc276d3eb91637fff73993302c3354f24f7a63c37eb4cd15",
+    "tests/gesture_extension_tests.py": "fb07c93bc617430a87c557872a1d2c3d3326321c0504622783199df3ec21a0f0",
+    "tests/kernel_tests.py": "a29f881b37e145a555eea6d382c7aa3bc0405b777c71be1a5c42c15db7d470e2",
+    "tests/metric_extension_tests.py": "dfdef0903a3c94c4544a71f668d9e5f6f821593a036837be2c6ffa64cebe7948",
+    "tests/review_boundary_tests.py": "053221f83739360f5d018e35c6049b1783901c681d743240bd6d835293835c20",
+    "tests/review_regressions.py": "098322f14d5efa3fd02c57dd5d63a73a987d506de7a346bf999c9e26dfa1463c",
+    "tests/synthesis_tests.py": "82d7857d4a498f06bbf3971997069bdae88072ae8e36b93dd2040a3333c2dd9a"
+  },
+  "generation_sha256": "f25f819db371ddf572f0f1df7291c803be4859aa49fc32c7cbe972a67392f204",
+  "outputs_inspected_before_first_engine_executions": false,
+  "python_runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "runner_sha256": "1cbf3e6eec246fcdeb7430ecc2f015a05033474afcf3d7e1bb3ffc264187c45a",
+  "schema": "q102.first_attempt_start/1",
+  "started_utc": "2026-12-02T04:55:50.260271+00:00",
+  "timeout_seconds_per_process": 600
+}

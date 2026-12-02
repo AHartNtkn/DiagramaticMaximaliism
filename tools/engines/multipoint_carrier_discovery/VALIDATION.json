@@ -1,0 +1,121 @@
+{
+  "blind_holdouts": {
+    "attempt": 1,
+    "engine_runs": 2,
+    "externally_authenticated_timestamp_claimed": false,
+    "pre_execution_commitment_sha256": "50941c8d1332e3de22183def1d64a53791e74df6f80e9e98d5fe6edc2d733722",
+    "predictions_matched": 2,
+    "results_file": "holdout/results.json",
+    "results_sha256": "e9c309dce8c039ff41fc0a3aae839988df765d4e77f4b483cc2bc0b91b2867a2",
+    "standalone_checker_runs": 4
+  },
+  "forgery_replay": {
+    "accepted_control_invocations": 12,
+    "bundle_unchanged_during_execution": true,
+    "command": "python3 -I forgery_suite.py",
+    "distinct_attacks": 49,
+    "distinct_valid_controls": 6,
+    "log": "validation/forgery_suite.log",
+    "modes": [
+      "-I",
+      "-I -O"
+    ],
+    "passed": true,
+    "rejected_invocations": 98
+  },
+  "freeze": {
+    "frozen_files": 35,
+    "holdout_specs": 2,
+    "sha256": "03d8f77fa2797802b8a9ba291c302c3f08a6bf1fa39e89133d14b531b6021f5f",
+    "valid": true
+  },
+  "full_replay": {
+    "bundle_unchanged_during_execution": true,
+    "checker_modes": [
+      "-I",
+      "-I -O"
+    ],
+    "command": "python3 -I test_suite.py --require-holdout --timeout 300",
+    "compiler_runs": 26,
+    "log": "validation/test_suite.log",
+    "passed": true,
+    "saved_certificates_matched": 13,
+    "standalone_checker_runs": 52
+  },
+  "log_sha256": {
+    "validation/forgery_suite.log": "86671a00e125b85244a85c36b44be17f4087a1f02ffa8b7fe11364b7e0cd27af",
+    "validation/freeze_check.log": "47de57f75c4736ab681004338e16a3a9b29b6ec6901d0ad4b63cd130b9af58e4",
+    "validation/test_suite.log": "85092df30982540e406cab2ca6b46b3d610993b54792ceb8decaa14de5ef6259",
+    "validation/theory_checks.log": "d1f222ef7e1465ff3b60099f73d993b63d4f165cdd7d3553f6646a7658b22ac1",
+    "validation/theory_checks_optimized.log": "f31eb4631daf201050b56fa602b751a955abea248158770719238dd3cb324790"
+  },
+  "original_request_sha256": "4e63bd02fa0851e941f3900870a0b5258045eccc811cd05de61b2cd87bbf53d8",
+  "policy": "q101.frozen-grammar/1",
+  "post_replay_changes": [
+    "Q101-resolution.md: clarified the recorded holdout prediction and the saved permutation composition order; added measured final replay results.",
+    "Added VALIDATION.json and copies of the completed command logs in validation/.",
+    "No frozen file or holdout specification/certificate was changed."
+  ],
+  "profile_count": 31,
+  "python": "3.12.16",
+  "recorded_utc": "2026-12-02T04:43:34.020255+00:00",
+  "schema": "q101.validation/1",
+  "scope": "Complete finite-policy search, minima and frontier verification; unrestricted affine minimum is a proved invariant-kernel characterization, not an implemented unbounded optimizer.",
+  "source_specs": {
+    "blind_holdouts": 2,
+    "independent_renamings": 13,
+    "initial": 11
+  },
+  "static_audit": {
+    "checker.py": {
+      "assert_statements": 0,
+      "float_literals": 0,
+      "imports": [
+        "argparse",
+        "fractions",
+        "functools",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "pathlib",
+        "sys"
+      ],
+      "sha256": "71826c2d27ee694c5ccd569201ca62e072ea27c28eaa318b4ebd7d9ce41e7e6f",
+      "sibling_imports": 0,
+      "stdlib_only": true
+    },
+    "engine.py": {
+      "assert_statements": 0,
+      "float_literals": 0,
+      "imports": [
+        "argparse",
+        "fractions",
+        "functools",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "pathlib",
+        "sys"
+      ],
+      "sha256": "6cfaa6e59d875fc105df37d553c444d889b7134f02d98e7fa33550c1bc1bcbaf",
+      "sibling_imports": 0,
+      "stdlib_only": true
+    }
+  },
+  "theory_replay": [
+    {
+      "command": "python3 -I theory_checks.py",
+      "log": "validation/theory_checks.log",
+      "passed": true,
+      "tests": 16
+    },
+    {
+      "command": "python3 -I -O theory_checks.py",
+      "log": "validation/theory_checks_optimized.log",
+      "passed": true,
+      "tests": 16
+    }
+  ]
+}

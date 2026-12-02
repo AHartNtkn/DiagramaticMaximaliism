@@ -16,6 +16,10 @@ Each submission below has been reviewed and its disposition recorded. The five i
 | [Q02 verifier and embedded example data](Q02_verify.py) | [Q02-request-02 · finite calculations reproduced](../../archive/Q02-request-02.md) |
 | [Round 03 response](Q02-request-03R.md) and [full proof](Q02_1_resolved.md) | [Q02-request-03](../../archive/Q02-request-03.md) · [decision](../../addressed/Q02.md) |
 
+## Bundle 689f8fe
+
+[Complete executable packages closing Q101 (`Q101-resolution-bundle.zip`: 31-profile non-Boolean, multi-point & controlled mixed-grammar table-free carrier discovery — 5 premise refutations, verifier-enforced anti-one-hot barriers, uniform obstruction $T_{\mathrm{hard}}$, `16` theory checks, `98+14` forgery rejections, `26/26` isolated `-I`/`-I -O` replays, blind `h001`/`h002` holdouts, `35`-file freeze; integrated at `tools/engines/multipoint_carrier_discovery/`) and Q102 (`Q102-resolution-package.zip`: exact symbolic/continuous fixed-candidate auditing & policy-only premise-driven visual-proof synthesis — arbitrary-dim CAD, finite-jet jump strata $\Sigma_{\mathcal{G}}$, 2-counter reachability undecidability, exact infima/quantizers, curved/irrational-root strata, `112/112` tests, `58+6` forgery rejections, blind `218/218` holdout, `26`-file freeze, closed with shared-kernel recomputation caveat; frozen core integrated at `tools/engines/symbolic_auditor/`) — pure Python stdlib](bundle-689f8fe/README.md)
+
 ## Bundle 2355793
 
 [Complete executable package closing Q97 (`Q97-deliverables.zip`: general theory of canonical carrier & representation discovery — one-hot mixed-clone & Adian–Rabin refutations, grammar-relative residual separation & complete finite Horn obstructions, $A/\theta_K(A)$ universal quotient, $T_{\mathrm{split}}$ & $T_{\mathrm{none}}$, `43` test groups, `65,814` Boolean funcs + `2,000` Pareto checks, `55+16` forgery rejections, blind `h37`/`h82` holdouts, `47`-file freeze) — pure Python stdlib with zero domain branching and integrated directly into `tools/engines/carrier_discovery/`](bundle-2355793/README.md)

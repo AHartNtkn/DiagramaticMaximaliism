@@ -1,0 +1,190 @@
+{
+  "algebra": [],
+  "candidates": [
+    {
+      "ambient": true,
+      "contract": "spatial_plane_native_views",
+      "cues": [
+        {
+          "id": "on_plane",
+          "meaning": true,
+          "predicate": {
+            "op": "=",
+            "poly": [
+              [
+                "1",
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ],
+      "gestures": [],
+      "id": "spatial_plane",
+      "legal": {
+        "op": "=",
+        "poly": [
+          [
+            "1",
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "margins": [],
+      "repair": [
+        {
+          "value": [
+            [
+              [
+                "1",
+                1,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                "1",
+                0,
+                1,
+                0
+              ]
+            ],
+            []
+          ],
+          "when": true
+        }
+      ],
+      "repair_frobenius_bound_squared": "2",
+      "schema": "symbolic_candidate/1",
+      "search_height": 1,
+      "semantics": [],
+      "variables": [
+        "x0",
+        "x1",
+        "x2"
+      ],
+      "views": [
+        {
+          "dimension": 1,
+          "domain": true,
+          "id": "oblique_sum",
+          "projection": [
+            {
+              "value": [
+                [
+                  [
+                    "1",
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    "1",
+                    1,
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              "when": true
+            }
+          ],
+          "repair": [
+            {
+              "value": [
+                [
+                  [
+                    "1",
+                    1
+                  ]
+                ]
+              ],
+              "when": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim": {
+        "domain": true,
+        "target": {
+          "op": ">=",
+          "poly": [
+            [
+              "1",
+              2,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "id": "three_parameter_square",
+      "layout": [],
+      "parameters": [
+        "a",
+        "b",
+        "c"
+      ],
+      "policy": {
+        "active_axioms": [],
+        "axioms": [],
+        "coordinate_grammar": {
+          "coefficients": [
+            "0",
+            "1"
+          ],
+          "constants": [
+            "0",
+            "1"
+          ],
+          "max_terms": 1
+        },
+        "gram": [
+          [
+            [
+              [
+                "1",
+                0,
+                0,
+                0
+              ]
+            ],
+            []
+          ],
+          [
+            [],
+            [
+              [
+                "1",
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        ],
+        "observations": [
+          "coord"
+        ],
+        "wrappers": {
+          "max_depth": 1,
+          "operations": [
+            "square"
+          ]
+        }
+      },
+      "schema": "free_proof_synthesis/1"
+    }
+  ],
+  "comparisons": [],
+  "schema": "q102.bundle/1"
+}

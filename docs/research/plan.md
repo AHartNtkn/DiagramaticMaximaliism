@@ -1,17 +1,18 @@
 # Research plan
 
-## Active General-Theory Priorities & In-Repo Consolidation
+## Current State & Next Priorities
 
-All four core general-theory foundations are now proved, independently audited, and integrated into [`tools/dm.py`](../../tools/dm.py). Work proceeds on two parallel tracks:
-1. **External general-theory research (`open/`):** Two briefs directly lift the shared finite/Boolean executable ceiling across discovery, auditing, and visual-proof synthesis.
-2. **In-repo practical consolidation (`tools/`):** Upgrading `tools/pipeline.py` to exact rational margins and law-set inclusion, and building one lightweight developer-facing fixed-candidate auditor (`dm.py audit`) validated on concrete interactive candidates.
+All foundational general-theory pillars—together with the multi-point/mixed-grammar discovery lift, symbolic/continuous fixed-candidate auditing & premise-driven visual-proof synthesis lift, exact rational/law-set `pipeline.py` upgrade, and unified developer auditor (`dm.py audit`)—are now proved, audited, and integrated into [`tools/dm.py`](../../tools/dm.py) (`45` registered engines). There are currently **`0` open external briefs** in `open/`.
 
 **Anti-myopia discipline.** Reject both *vertical edge-case drilling* (chasing hard decidability corners of one narrow theorem) and *horizontal subject-matter sprawl* (commissioning standalone analyses of particular mathematical subjects). Specific mathematical domains serve strictly as compact, contrasting probes ([cross-domain probes](../domain-problems/cross-domain-probes.md)) to test or falsify general principles.
 
-| Active general-theory brief | Gap lifted | Stopping condition |
+### Candidate Next General-Theory Directions (Unopened)
+
+| Remaining general-theory ceiling | Why it matters in full generality | Dispatch gate |
 | --- | --- | --- |
-| **Non-Boolean, multi-point & controlled mixed-grammar table-free carrier discovery** | Lifts grammar-relative carrier discovery beyond two-point Boolean direct-product profiles ($A \to \{0,1\}$) to multi-point affine/matrix-affine, rational Householder reflection, multi-level order/lattice, higher-order permutation, projective-incidence, and controlled mixed grammars while blocking one-hot table cheats. | Verified anti-one-hot separation, forcing, elimination & non-uniqueness proofs, one strictly non-branching multi-point compiler + isolated `-I` checker, adversarial forgery rejections (incl. one-hot cheats), and blind opaque holdouts. [Open brief](open/Q101-request-01.md) |
-| **Symbolic & continuous fixed-candidate auditing and automatic premise-driven free visual-proof synthesis** | Lifts fixed-candidate auditing off explicit finite state tables directly onto exact semialgebraic / piecewise-rational continuous diagrams, lifts policy-relative free visual proofs to curved/irrational-root strata via Sturm/Hermite decomposition, and synthesizes free visual proofs automatically from claim + policy alone. | Verified continuous epistemic/wall-crossing/commutation & curved-stratum synthesis proofs, one strictly non-branching symbolic engine + isolated `-I` checker, adversarial forgery rejections, and blind continuous candidate + claim holdouts. [Open brief](open/Q102-request-01.md) |
+| **Algorithmically independent continuous CAD / visual-proof witness checking** | `symbolic_auditor/checker.py` currently verifies certificates by isolated shared-kernel recomputation rather than consuming compact algebraic witness certificates (sign-invariant sample cells, Positivstellensatz/Sturm proofs) in an independent small checker. | Open when a compact, solver-neutral exact certificate format is specified that achieves genuine producer-vs.-verifier separation and verification speed asymmetry. |
+| **Multi-step & nonlinear premise-driven visual-proof synthesis** | Current policy-only synthesis is exhaustive over 2D affine coordinates, `coord`/`orient`/`quadrance`, and bounded `square`/`neg` wrappers; real geometric proofs also construct intersections, projections, duals, and conic loci from premises without leaking the conclusion. | Open when a non-cheating multi-step constructor policy and its sharp completeness/obstruction boundary are formulated across contrasting domains. |
+| **Practical auditing of real interactive mathematical widgets** | `dm.py audit` now audits fixed finite candidates (`dm.candidate/1`, `dm.bundle/1`), multi-point models, and symbolic/continuous bundles from one CLI, validated on the [Mixtures of Symmetries](../domain-problems/mixing/README.md) orbitope hull benchmark. | Continue strengthening ergonomic lowering (e.g., ergonomic continuous specs lowering to `symbolic_auditor`) and applying `dm.py audit` to real interactive diagrams to expose genuine theoretical gaps before opening new research dispatches. |
 
 ## Reopening conditions for parked lines
 

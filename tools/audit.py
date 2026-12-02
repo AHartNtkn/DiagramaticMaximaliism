@@ -32,6 +32,8 @@ ENGINES_DIR = TOOLS_DIR / "engines"
 CANDIDATE_AUDITOR_DIR = ENGINES_DIR / "candidate_auditor"
 FREE_VISUAL_PROOFS_DIR = ENGINES_DIR / "free_visual_proofs"
 CARRIER_DISCOVERY_DIR = ENGINES_DIR / "carrier_discovery"
+MULTIPOINT_CARRIER_DIR = ENGINES_DIR / "multipoint_carrier_discovery"
+SYMBOLIC_AUDITOR_DIR = ENGINES_DIR / "symbolic_auditor"
 
 _RATIONAL_RE = re.compile(r"^[+-]?\d+(?:/\d+)?$")
 _VAR_IDX_RE = re.compile(r"^([xvt])(\d+)$")
@@ -941,6 +943,10 @@ def detect_kind(raw: Any) -> str:
         return "dm_candidate"
     if schema in ("q100.candidate/1", "q100.bundle/1"):
         return "q100_candidate"
+    if schema == "q101.spec/1":
+        return "multipoint_carrier_discovery"
+    if schema == "q102.bundle/1":
+        return "symbolic_auditor"
     if schema == "q97.spec/1" or (
         "elements" in raw and "operations" in raw and "relations" in raw and "equations" in raw
     ):
@@ -952,6 +958,7 @@ def detect_kind(raw: Any) -> str:
     raise AuditSpecError(
         "Unrecognized input schema. Expected one of: "
         "`dm.candidate/1`, `dm.bundle/1`, `q100.candidate/1`, `q100.bundle/1`, "
+        "multi-point carrier spec (`q101.spec/1`), symbolic/continuous bundle (`q102.bundle/1`), "
         "visual-proof spec (`family`/`construction`/`claim`), "
         "opaque finite model (`elements`/`operations`/`equations`), "
         "or multi-sorted finite structure (`sorts`)."
@@ -1096,6 +1103,94 @@ def _audit_carrier_discovery(input_path: Path, *, out_dir: Path | None = None) -
         }
 
 
+def _audit_multipoint_carrier_discovery(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        cert_file = tmp_dir / "certificate.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-I", str(MULTIPOINT_CARRIER_DIR / "engine.py"), str(input_path.resolve())],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode != 0:
+            raise RuntimeError(f"multipoint_carrier_discovery engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+        cert_file.write_text(eng_proc.stdout, encoding="utf-8")
+
+        chk_proc = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                str(MULTIPOINT_CARRIER_DIR / "checker.py"),
+                str(input_path.resolve()),
+                str(cert_file),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        verified = chk_proc.returncode == 0
+        checker_out = json.loads(chk_proc.stdout) if chk_proc.stdout.strip() else {"raw": chk_proc.stderr.strip()}
+        cert = json.loads(eng_proc.stdout)
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "certificate.json").write_text(eng_proc.stdout, encoding="utf-8")
+
+        return {
+            "route": "multipoint_carrier_discovery",
+            "verified": verified,
+            "provenance": "isolated_checker_verified" if verified else "verification_failed",
+            "input_sha256": cert.get("source_sha256"),
+            "checker": checker_out,
+            "report": cert,
+        }
+
+
+def _audit_symbolic_auditor(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        cert_file = tmp_dir / "certificate.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-I", str(SYMBOLIC_AUDITOR_DIR / "engine.py"), str(input_path.resolve()), "-o", str(cert_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode == 2 and not cert_file.exists():
+            info = json.loads(eng_proc.stdout) if eng_proc.stdout.strip() else {"status": "INCONCLUSIVE"}
+            return {
+                "route": "symbolic_auditor",
+                "verified": False,
+                "provenance": "search_inconclusive",
+                "checker": info,
+                "report": info,
+            }
+        if eng_proc.returncode != 0 or not cert_file.exists():
+            raise RuntimeError(f"symbolic_auditor engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+
+        chk_proc = subprocess.run(
+            [sys.executable, "-I", str(SYMBOLIC_AUDITOR_DIR / "checker.py"), str(cert_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        verified = chk_proc.returncode == 0
+        checker_out = json.loads(chk_proc.stdout) if chk_proc.stdout.strip() else {"raw": chk_proc.stderr.strip()}
+        cert = json.loads(cert_file.read_text(encoding="utf-8"))
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "certificate.json").write_text(cert_file.read_text(encoding="utf-8"), encoding="utf-8")
+
+        return {
+            "route": "symbolic_auditor",
+            "verified": verified,
+            "provenance": "isolated_recomputation_verified" if verified else "verification_failed",
+            "input_sha256": cert.get("input_sha256"),
+            "checker": checker_out,
+            "report": cert,
+        }
+
+
 def _audit_multisorted_pipeline(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
     if str(TOOLS_DIR) not in sys.path:
         sys.path.insert(0, str(TOOLS_DIR))
@@ -1121,6 +1216,10 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
         return _audit_candidate_doc(lowered, out_dir=out_dir)
     if kind == "q100_candidate":
         return _audit_candidate_doc(raw, out_dir=out_dir)
+    if kind == "multipoint_carrier_discovery":
+        return _audit_multipoint_carrier_discovery(input_path, out_dir=out_dir)
+    if kind == "symbolic_auditor":
+        return _audit_symbolic_auditor(input_path, out_dir=out_dir)
     if kind == "free_visual_proofs":
         return _audit_visual_proof(input_path, out_dir=out_dir)
     if kind == "carrier_discovery":
@@ -1133,7 +1232,13 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
 def format_summary(result: dict[str, Any]) -> str:
     """Render a concise, human-readable developer diagnostic summary."""
     lines: list[str] = []
-    status = "VERIFIED (isolated python3 -I checker.py)" if result["verified"] else f"NOT VERIFIED ({result['provenance']})"
+    if result["verified"]:
+        if result["provenance"] == "isolated_recomputation_verified":
+            status = "VERIFIED (isolated python3 -I checker.py; shared-kernel recomputation)"
+        else:
+            status = "VERIFIED (isolated python3 -I checker.py)"
+    else:
+        status = f"NOT VERIFIED ({result['provenance']})"
     lines.append(f"=== Diagrammatic Maximalism Audit [{result['route']}] ===")
     lines.append(f"Status:       {status}")
     if result.get("input_sha256"):
@@ -1297,6 +1402,41 @@ def format_summary(result: dict[str, Any]) -> str:
             lines.append("Pareto frontier (cost = [affine, euclidean, wiring]):")
             for pt in rep["pareto"][:5]:
                 lines.append(f"  - cost={pt['cost']} observations={pt['observation_ids']} absorbed={pt['absorption']}")
+
+    elif route == "multipoint_carrier_discovery":
+        chk = result["checker"]
+        profs = rep.get("profiles", [])
+        realized = [p["key"] for p in profs if p.get("status") == "realized"]
+        lines.append(
+            f"Profiles:     {len(realized)}/{len(profs)} realized | "
+            f"Pareto frontier: {chk.get('frontier', rep.get('frontier', []))}"
+        )
+        ua = rep.get("universal_affine") or {}
+        if "dimension" in ua:
+            lines.append(f"Univ. affine: dim={ua['dimension']} (collapsed={ua.get('collapsed')})")
+        for p in profs:
+            if p.get("key") in set(rep.get("frontier", [])):
+                lines.append(f"  - {p['key']:20s} cost={p.get('cost')} absorbed={p.get('absorbed')}")
+
+    elif route == "symbolic_auditor":
+        chk = result["checker"]
+        res = rep.get("result") or {}
+        lines.append(
+            f"Summary:      audits={chk.get('audits')} proofs={chk.get('proofs')} "
+            f"comparisons={chk.get('comparisons')} queries={chk.get('queries')}"
+        )
+        for cand in res.get("audits", []):
+            lines.append(
+                f"  - candidate {cand.get('id')}: dim={cand.get('ambient_dimension')} "
+                f"table_free={cand.get('table_free')} repair_valid={cand.get('repair', {}).get('valid')}"
+            )
+        for pr in res.get("proofs", []):
+            lines.append(
+                f"  - proof {pr.get('id')}: verdict={pr.get('verdict')} "
+                f"min_supports={pr.get('minimal_supports')}"
+            )
+        for cmp_rec in res.get("comparisons", []):
+            lines.append(f"  - compare {cmp_rec.get('left')} vs {cmp_rec.get('right')}: {cmp_rec.get('verdict')}")
 
     elif route == "multisorted_pipeline":
         lines.append(

@@ -1,0 +1,105 @@
+{
+  "schema": "q102.bundle/1",
+  "candidates": [
+    {
+      "schema": "symbolic_candidate/1",
+      "id": "metric_open_interval",
+      "contract": "coordinate_task",
+      "variables": ["x"],
+      "ambient": {
+        "op": "and",
+        "args": [
+          {"op": ">", "poly": [["1", 1]]},
+          {"op": "<", "poly": [["-1", 0], ["1", 1]]}
+        ]
+      },
+      "legal": true,
+      "semantics": [[["1", 1]]],
+      "repair": null,
+      "gestures": [],
+      "search_height": 1,
+      "cues": [],
+      "views": [],
+      "margins": [],
+      "slack_infima": [
+        {"id": "open_edge", "poly": [["1", 1]], "exact_infimum": true},
+        {"id": "positive_offset", "poly": [["1", 0], ["1", 1]], "exact_infimum": true}
+      ],
+      "observation_audits": [
+        {"id": "position", "observations": [[["1", 1]]]},
+        {"id": "constant", "observations": [[]]}
+      ],
+      "quantizers": [
+        {
+          "id": "half_threshold",
+          "pieces": [
+            {"when": {"op": "<", "poly": [["-1/2", 0], ["1", 1]]}, "label": "0"},
+            {"when": {"op": ">=", "poly": [["-1/2", 0], ["1", 1]]}, "label": "1"}
+          ]
+        }
+      ],
+      "task_separations": [
+        {
+          "id": "nearby_distinct_tasks",
+          "squared_distance": [["1", 0, 2], ["-2", 1, 1], ["1", 2, 0]],
+          "lower_bound_squared": "0",
+          "exact_infimum": true
+        }
+      ]
+    },
+    {
+      "schema": "symbolic_candidate/1",
+      "id": "metric_continuous_fibers",
+      "contract": "fiber_task",
+      "variables": ["x", "y"],
+      "ambient": {"op": "=", "poly": [["-1", 0, 0], ["1", 2, 0]]},
+      "legal": true,
+      "semantics": [[["1", 1, 0]]],
+      "repair": null,
+      "gestures": [],
+      "search_height": 1,
+      "cues": [],
+      "views": [],
+      "margins": [],
+      "observation_audits": [
+        {"id": "fiber_coordinate", "observations": [[["1", 1, 0]]]},
+        {"id": "along_fiber_coordinate", "observations": [[["1", 0, 1]]]}
+      ],
+      "quantizers": [
+        {
+          "id": "fiber_sign",
+          "pieces": [
+            {"when": {"op": "<", "poly": [["1", 1, 0]]}, "label": "0"},
+            {"when": {"op": ">=", "poly": [["1", 1, 0]]}, "label": "1"}
+          ]
+        }
+      ]
+    },
+    {
+      "schema": "symbolic_candidate/1",
+      "id": "metric_separated_levels",
+      "contract": "separated_coordinate_task",
+      "variables": ["x"],
+      "ambient": {"op": "=", "poly": [["-1", 0], ["1", 2]]},
+      "legal": true,
+      "semantics": [[["1", 1]]],
+      "repair": null,
+      "gestures": [],
+      "search_height": 1,
+      "cues": [],
+      "views": [],
+      "margins": [],
+      "task_separations": [
+        {
+          "id": "positive_separation",
+          "squared_distance": [["1", 0, 2], ["-2", 1, 1], ["1", 2, 0]],
+          "lower_bound_squared": "4",
+          "exact_infimum": true
+        }
+      ]
+    }
+  ],
+  "claims": [],
+  "comparisons": [],
+  "algebra": []
+}

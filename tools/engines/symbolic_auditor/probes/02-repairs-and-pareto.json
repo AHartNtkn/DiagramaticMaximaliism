@@ -1,0 +1,574 @@
+{
+  "algebra": [],
+  "candidates": [
+    {
+      "ambient": {
+        "args": [
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "1",
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "-1",
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "1",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "-1",
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "op": "and"
+      },
+      "contract": "constant_task_shared_view_and_margin_units",
+      "cues": [
+        {
+          "id": "alignment",
+          "meaning": true,
+          "predicate": {
+            "op": "=",
+            "poly": [
+              [
+                "1",
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "parabolic_relation",
+          "meaning": true,
+          "predicate": {
+            "op": "=",
+            "poly": [
+              [
+                "1",
+                0,
+                1
+              ],
+              [
+                "-1",
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "right_of_origin",
+          "meaning": true,
+          "predicate": {
+            "op": ">",
+            "poly": [
+              [
+                "1",
+                1,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "gestures": [
+        "segment",
+        "repair_segment"
+      ],
+      "id": "product",
+      "legal": {
+        "args": [
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1/2",
+                0,
+                0
+              ],
+              [
+                "1",
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1/2",
+                0,
+                0
+              ],
+              [
+                "-1",
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "op": "and"
+      },
+      "margins": [
+        {
+          "gradient_bound_squared": "1",
+          "id": "right_edge",
+          "lower_bound": "1/2",
+          "perturbation": "1/4",
+          "poly": [
+            [
+              "1",
+              0,
+              0
+            ],
+            [
+              "-1",
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "value": [
+            [
+              [
+                "-1/2",
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                "1",
+                0,
+                1
+              ]
+            ]
+          ],
+          "when": {
+            "op": ">=",
+            "poly": [
+              [
+                "-1/2",
+                0,
+                0
+              ],
+              [
+                "-1",
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "value": [
+            [
+              [
+                "1",
+                1,
+                0
+              ]
+            ],
+            [
+              [
+                "1",
+                0,
+                1
+              ]
+            ]
+          ],
+          "when": {
+            "args": [
+              {
+                "op": ">=",
+                "poly": [
+                  [
+                    "1/2",
+                    0,
+                    0
+                  ],
+                  [
+                    "1",
+                    1,
+                    0
+                  ]
+                ]
+              },
+              {
+                "op": ">=",
+                "poly": [
+                  [
+                    "1/2",
+                    0,
+                    0
+                  ],
+                  [
+                    "-1",
+                    1,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "op": "and"
+          }
+        },
+        {
+          "value": [
+            [
+              [
+                "1/2",
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                "1",
+                0,
+                1
+              ]
+            ]
+          ],
+          "when": {
+            "op": ">=",
+            "poly": [
+              [
+                "-1/2",
+                0,
+                0
+              ],
+              [
+                "1",
+                1,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "repair_frobenius_bound_squared": "2",
+      "schema": "symbolic_candidate/1",
+      "search_height": 1,
+      "semantics": [
+        []
+      ],
+      "variables": [
+        "x",
+        "y"
+      ],
+      "views": [
+        {
+          "coordinates": [
+            1
+          ],
+          "domain": true,
+          "id": "second",
+          "repair": [
+            {
+              "value": [
+                [
+                  [
+                    "1",
+                    1
+                  ]
+                ]
+              ],
+              "when": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ambient": {
+        "args": [
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "1",
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "-1",
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "1",
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "op": ">=",
+            "poly": [
+              [
+                "1",
+                0,
+                0
+              ],
+              [
+                "-1",
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "op": "and"
+      },
+      "contract": "constant_task_shared_view_and_margin_units",
+      "cues": [
+        {
+          "id": "alignment",
+          "meaning": true,
+          "predicate": {
+            "op": "=",
+            "poly": [
+              [
+                "1",
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "id": "parabolic_relation",
+          "meaning": true,
+          "predicate": {
+            "op": "=",
+            "poly": [
+              [
+                "1",
+                0,
+                1
+              ],
+              [
+                "-1",
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "id": "right_of_origin",
+          "meaning": true,
+          "predicate": {
+            "op": ">",
+            "poly": [
+              [
+                "1",
+                1,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "gestures": [
+        "repair_segment"
+      ],
+      "id": "curve",
+      "legal": {
+        "op": "=",
+        "poly": [
+          [
+            "1",
+            0,
+            1
+          ],
+          [
+            "-1",
+            2,
+            0
+          ]
+        ]
+      },
+      "margins": [
+        {
+          "gradient_bound_squared": "1",
+          "id": "right_edge",
+          "lower_bound": "0",
+          "perturbation": "1/4",
+          "poly": [
+            [
+              "1",
+              0,
+              0
+            ],
+            [
+              "-1",
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "repair": [
+        {
+          "value": [
+            [
+              [
+                "1",
+                1,
+                0
+              ]
+            ],
+            [
+              [
+                "1",
+                2,
+                0
+              ]
+            ]
+          ],
+          "when": true
+        }
+      ],
+      "repair_frobenius_bound_squared": "5",
+      "schema": "symbolic_candidate/1",
+      "search_height": 1,
+      "semantics": [
+        []
+      ],
+      "variables": [
+        "x",
+        "y"
+      ],
+      "views": [
+        {
+          "coordinates": [
+            1
+          ],
+          "domain": true,
+          "id": "second",
+          "repair": [
+            {
+              "value": [
+                []
+              ],
+              "when": {
+                "op": "<=",
+                "poly": [
+                  [
+                    "1",
+                    1
+                  ]
+                ]
+              }
+            },
+            {
+              "value": [
+                [
+                  [
+                    "1",
+                    1
+                  ]
+                ]
+              ],
+              "when": {
+                "op": ">=",
+                "poly": [
+                  [
+                    "1",
+                    1
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "claims": [],
+  "comparisons": [
+    [
+      "product",
+      "curve"
+    ]
+  ],
+  "schema": "q102.bundle/1"
+}

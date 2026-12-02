@@ -2,6 +2,10 @@
 
 ## Results established during frontier review
 
+- [Q101 · Non-Boolean, multi-point & controlled mixed-grammar table-free carrier discovery (`q101.frozen-grammar/1`): 31 profiles across 8 families, 5 sharp premise refutations (policy-relative anti-one-hot barrier, $d<n$ + staged mixed grammar, universal affine dim vs. least faithful dim, rational PSD rank vs. Gram $XX^T$), uniform obstruction $T_{\mathrm{hard}}$, `35`-file freeze, `98+14` forgery rejections, `26/26` isolated `-I`/`-I -O` replays, blind `h001`/`h002` holdouts (Closed)](Q101.md) · [Bundle 689f8fe](../responses/incorporated/bundle-689f8fe/README.md)
+
+- [Q102 · Symbolic & continuous fixed-candidate auditing and automatic premise-driven free visual-proof synthesis (`q102.bundle/1`): arbitrary-dim exact CAD, finite-jet jump strata $\Sigma_{\mathcal{G}}$, 2-counter machine reachability undecidability, exact infima/quantizers/rational-view commutation, curved/irrational-root strata, policy-only premise synthesis & Riemann–Hurwitz arc obstruction, `112/112` tests, `58+6` forgery rejections, blind `218/218` holdout (Closed with shared-kernel recomputation caveat)](Q102.md) · [Bundle 689f8fe](../responses/incorporated/bundle-689f8fe/README.md)
+
 - [Q97 · General theory of canonical carrier & representation discovery: one-hot mixed-clone & Adian–Rabin refutations, grammar-relative residual separation & complete finite Horn obstructions, $A/\theta_K(A)$ initiality, $T_{\mathrm{split}}$ & $T_{\mathrm{none}}$, `65,814` Boolean checks, `55+16` forgery rejections, blind `h37`/`h82` holdouts (Closed)](Q97.md) · [Bundle 2355793](../responses/incorporated/bundle-2355793/README.md)
 
 - [Q98 · Genuine interior unification vs. provable limits of non-collapse: 7 abstract master theorem families, exact 4-regime bridges, 4 sharp non-collapse refutations (rationalization/nonabelian holonomy, finite-catalog vs. ambient consequence, difunctional/amalgamation coupling, halting dual wall), `28,490` witness checks, `35+17` forgery rejections, blind hybrid holdout (Closed)](Q98.md) · [Bundle eb4a082](../responses/incorporated/bundle-eb4a082/README.md)
