@@ -1,0 +1,92 @@
+{
+  "version": "Q104/1",
+  "parameters": [
+    "t"
+  ],
+  "domain": {
+    "op": ">",
+    "lhs": {
+      "param": "t"
+    },
+    "rhs": 0
+  },
+  "premises": {
+    "O": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    },
+    "I": {
+      "sort": "Point",
+      "coordinates": [
+        1,
+        0
+      ]
+    },
+    "J": {
+      "sort": "Point",
+      "coordinates": [
+        1,
+        1
+      ]
+    },
+    "P": {
+      "sort": "Point",
+      "coordinates": [
+        {
+          "param": "t"
+        },
+        1
+      ]
+    }
+  },
+  "policy": {
+    "constructors": [
+      "affine",
+      "midpoint"
+    ],
+    "affine_weights": [
+      "-1",
+      "0",
+      "1/2",
+      "1",
+      "2"
+    ],
+    "max_depth": 1
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "X",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "O",
+            "P",
+            "X"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "I",
+            "J",
+            "X"
+          ],
+          "rhs": 0
+        }
+      ]
+    }
+  }
+}

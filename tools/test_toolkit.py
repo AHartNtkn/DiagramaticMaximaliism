@@ -17,7 +17,7 @@ import pipeline  # noqa: E402
 
 
 class ToolkitIntegrationTests(unittest.TestCase):
-    def test_dm_doctor_all_45_engines_present(self) -> None:
+    def test_dm_doctor_all_48_engines_present(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(TOOLS_DIR / "dm.py"), "doctor"],
             capture_output=True,
@@ -26,7 +26,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 45)
+        self.assertEqual(data["engine_count"], 48)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -38,7 +38,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 45)
+        self.assertEqual(len(items), 48)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -74,6 +74,9 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "candidate_auditor",
             "multipoint_carrier_discovery",
             "symbolic_auditor",
+            "interactive_repair",
+            "multistep_visual_proofs",
+            "algebraic_carrier_discovery",
         ):
             self.assertIn(required, names)
 
@@ -301,6 +304,47 @@ class ToolkitIntegrationTests(unittest.TestCase):
         self.assertFalse(bad["views"][0]["commutes"])
         self.assertTrue(good["views"][0]["commutes"])
         self.assertEqual(ct_data["report"]["result"]["comparisons"][0]["verdict"], "right_dominates")
+
+    def test_audit_auto_routes_repair_multistep_and_algebraic(self) -> None:
+        rep_probe = TOOLS_DIR / "engines" / "interactive_repair" / "probes" / "finite_02_fiber.json"
+        rep_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(rep_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        rep_data = json.loads(rep_proc.stdout)
+        self.assertTrue(rep_data["verified"])
+        self.assertEqual(rep_data["route"], "interactive_repair")
+        self.assertEqual(rep_data["report"]["status"], "tradeoff_only")
+
+        ms_probe = TOOLS_DIR / "engines" / "multistep_visual_proofs" / "evidence" / "probes" / "01-projection-depth2.json"
+        ms_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(ms_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        ms_data = json.loads(ms_proc.stdout)
+        self.assertTrue(ms_data["verified"])
+        self.assertEqual(ms_data["route"], "multistep_visual_proofs")
+        self.assertEqual(ms_data["report"]["status"], "PROVED")
+
+        alg_probe = TOOLS_DIR / "engines" / "algebraic_carrier_discovery" / "probes" / "s4.spec.json"
+        alg_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(alg_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        alg_data = json.loads(alg_proc.stdout)
+        self.assertTrue(alg_data["verified"])
+        self.assertEqual(alg_data["route"], "algebraic_carrier_discovery")
+        self.assertTrue(alg_data["checker"]["verified"])
+        self.assertIn("groups:0", alg_data["report"]["frontier"])
+        g0 = alg_data["report"]["families"]["groups"]["candidates"][0]
+        self.assertEqual(g0["family"], "permutation")
+        self.assertEqual(g0["dimension"], 4)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,70 @@
+{
+  "version": "Q104/1",
+  "parameters": [
+    "t"
+  ],
+  "domain": {
+    "op": "!=",
+    "lhs": {
+      "param": "t"
+    },
+    "rhs": 0
+  },
+  "premises": {
+    "L": {
+      "sort": "Line",
+      "coefficients": [
+        0,
+        1,
+        0
+      ]
+    },
+    "M": {
+      "sort": "Line",
+      "coefficients": [
+        {
+          "param": "t"
+        },
+        1,
+        -1
+      ]
+    }
+  },
+  "policy": {
+    "constructors": [
+      "meet"
+    ],
+    "max_depth": 1
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "X",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "line_value",
+            "L",
+            "X"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "line_value",
+            "M",
+            "X"
+          ],
+          "rhs": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "version": "Q104/1",
+  "parameters": [
+    "s"
+  ],
+  "domain": true,
+  "premises": {
+    "A": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    },
+    "B": {
+      "sort": "Point",
+      "coordinates": [
+        1,
+        1
+      ]
+    },
+    "P": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        1
+      ]
+    }
+  },
+  "policy": {
+    "constructors": [
+      "join",
+      "project"
+    ],
+    "max_depth": 2
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "H",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "A",
+            "B",
+            "H"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "dot",
+            "H",
+            "P",
+            "A",
+            "B"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": ">=",
+          "lhs": [
+            "quadrance",
+            "P",
+            "H"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "quadrance",
+            "P",
+            "A"
+          ],
+          "rhs": [
+            "+",
+            [
+              "quadrance",
+              "P",
+              "H"
+            ],
+            [
+              "quadrance",
+              "H",
+              "A"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "metric": [
+    1,
+    0,
+    {
+      "param": "s"
+    }
+  ],
+  "axioms": {
+    "positive_metric": {
+      "op": ">",
+      "lhs": {
+        "param": "s"
+      },
+      "rhs": 0
+    },
+    "nonisotropic_axis": {
+      "op": "!=",
+      "lhs": [
+        "+",
+        1,
+        {
+          "param": "s"
+        }
+      ],
+      "rhs": 0
+    }
+  },
+  "active_axioms": [
+    "positive_metric",
+    "nonisotropic_axis"
+  ]
+}

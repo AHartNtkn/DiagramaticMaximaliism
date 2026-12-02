@@ -1,0 +1,110 @@
+{
+  "version": "Q104/1",
+  "parameters": [],
+  "domain": true,
+  "premises": {
+    "A": {
+      "sort": "Point",
+      "coordinates": [
+        [
+          "+",
+          [
+            "*",
+            2,
+            0
+          ],
+          0,
+          3
+        ],
+        [
+          "+",
+          0,
+          0,
+          -2
+        ]
+      ]
+    },
+    "B": {
+      "sort": "Point",
+      "coordinates": [
+        [
+          "+",
+          [
+            "*",
+            2,
+            1
+          ],
+          0,
+          3
+        ],
+        [
+          "+",
+          1,
+          0,
+          -2
+        ]
+      ]
+    }
+  },
+  "policy": {
+    "constructors": [
+      "circle",
+      "circle_circle"
+    ],
+    "max_depth": 2
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "W",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "quadrance",
+            "A",
+            "W"
+          ],
+          "rhs": [
+            "quadrance",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "quadrance",
+            "B",
+            "W"
+          ],
+          "rhs": [
+            "quadrance",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "op": ">",
+          "lhs": [
+            "orient",
+            "A",
+            "B",
+            "W"
+          ],
+          "rhs": 0
+        }
+      ]
+    }
+  },
+  "metric": [
+    2,
+    -3,
+    5
+  ]
+}

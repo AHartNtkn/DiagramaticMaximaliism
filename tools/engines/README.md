@@ -24,6 +24,7 @@ Full mathematical proofs and submission archives are preserved in the [research 
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| `algebraic_carrier_discovery/` | Polynomial-time structure-driven carrier discovery up to $|A|=64$: greedy SI factorization & relational lifting boundary, scalar matrix-affine quotients, Birkhoff/Dilworth minimum-dimension lattices ($M_3/N_5$ obstructions), compressed group permutation/orthogonal actions (prime-power obstructions), and synthetic prime $PG(2,p)$ coordinatization | [Proof & review](../../archive/docs/research/addressed/Q105.md) |
 | `multipoint_carrier_discovery/` | 31-profile non-Boolean, multi-point & staged mixed-grammar carrier discovery across affine, Euclidean, order, mixed, permutation, Householder, and projective ($\mathbb{Q}/\mathbb{F}_p$) families blocking trivial one-hot encodings, with universal affine forcing, cross-family Pareto frontiers & complete obstructions ($T_{\mathrm{hard}}$) | [Proof & review](../../archive/docs/research/addressed/Q101.md) |
 | `carrier_discovery/` | Grammar-relative two-point canonical carrier discovery from opaque specifications: residual separation, complete finite Horn obstructions, $A/\theta_K(A)$ initiality, forced non-uniqueness & Pareto frontiers (plus universal rational matrix-affine quotient in `theory_checks.py`) | [Proof & review](../../archive/docs/research/addressed/Q97.md) |
 | `compositional_synthesizer/` | 32-primitive compositional carrier algebra built on `tools/substrate_synthesizer/` (resolving partial categories, quandles & group actions) | [Proof & review](../../archive/docs/research/addressed/Q59.md) |
@@ -36,6 +37,7 @@ Full mathematical proofs and submission archives are preserved in the [research 
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| `interactive_repair/` | Certified interactive diagram synthesis & automated defect repair across finite, continuous rational PL, and unrestricted rational affine chart rescaling: multi-view commutation & minimal view enrichment, cue-repair lattice, symbolic Pareto frontiers & unattained suprema, multi-defect conflict obstructions & export to `candidate_auditor` | [Proof & review](../../archive/docs/research/addressed/Q103.md) |
 | `candidate_auditor/` | Unified domain-agnostic finite fixed-candidate auditor: strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive epistemic hierarchy, table-freeness, cue refutation, repair commutation, orbit-equivariant lifts, conditioning & 21-coordinate Pareto verdicts | [Proof & review](../../archive/docs/research/addressed/Q100.md) |
 | `symbolic_auditor/` | Exact symbolic & continuous fixed-candidate auditor (arbitrary-dim CAD, finite-jet commanded jump strata $\Sigma_{\mathcal{G}}$, exact infima, quantizers, rational-view repair commutation & 7-axis Pareto) + curved/irrational-root visual-proof closure & policy-only premise-driven synthesis | [Proof & review](../../archive/docs/research/addressed/Q102.md) |
 | `spatial_quality/` | Parallel spatial reader, visual warrant & manipulative invariant exposure analyzer | [Proof & review](../../archive/docs/research/addressed/Q58.md) |
@@ -54,6 +56,7 @@ Full mathematical proofs and submission archives are preserved in the [research 
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| `multistep_visual_proofs/` | 16-constructor planar DAG multi-step & nonlinear premise-driven visual-proof synthesizer (`midpoint`/`join`/`meet`/`perpendicular`/`project`/`reflect`/`circle`/`line_circle`/`polar`), strict depth & family separations, cubic Galois obstruction, degenerate-stratum closure & 3 distinct $2^m$ minimal support antichains | [Proof & review](../../archive/docs/research/addressed/Q104.md) |
 | `free_visual_proofs/` | Policy-relative auditor of ambient ("free") theorems & universal visual proofs: premise-driven non-leakage separation from post-hoc plots, all-codimension stratum/degeneracy closure, complete predecessor-coverage induction & exact $2^m$ minimal axiom supports | [Proof & review](../../archive/docs/research/addressed/Q99.md) |
 | `symbolic_auditor/` | Curved-wall & irrational-root stratum universal visual-proof closure + exhaustive policy-only premise-driven construction synthesis (2D affine coordinates, `coord`/`orient`/`quadrance`, bounded `square`/`neg`) & exact $2^m$ minimal supports | [Proof & review](../../archive/docs/research/addressed/Q102.md) |
 | `sonc_proofs/` | Exact rational Newton-polytope / SONC circuit prover, rational-SOS fallback & cone obstructions | [Proof & review](../../archive/docs/research/addressed/Q70.md) |

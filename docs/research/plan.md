@@ -1,18 +1,18 @@
 # Research plan
 
-## Active General-Theory Priorities & In-Repo Work
+## Current State & Next Priorities
 
-With the foundational general-theory core and finite/continuous auditors integrated into [`tools/dm.py`](../../tools/dm.py) (`45` registered engines), work proceeds on two parallel tracks:
-1. **External general-theory briefs (`open/`):** Three standalone briefs attack the deepest remaining mathematical ceilings—interactive synthesis & automated defect repair, multi-step nonlinear premise-driven visual-proof synthesis, and algebraic/invariant-driven carrier discovery beyond small-pool enumeration.
-2. **In-repo usability & stress-testing (`tools/`):** Extending [`tools/audit.py`](../../tools/audit.py) with an ergonomic continuous and visual-proof infix frontend (`dm.continuous/1`, `dm.proof/1`) and stress-testing the continuous theory end-to-end on real continuous interactive widgets.
+All major general-theory lines—canonical, multi-point, and algebraic carrier discovery (up to $|A|=64$), interior unification vs. non-collapse, policy-relative free theorems & 16-constructor multi-step nonlinear visual-proof synthesis, finite/continuous fixed-candidate auditing, and certified interactive synthesis & automated defect repair—are now proved and integrated into [`tools/dm.py`](../../tools/dm.py) (`48` registered engines) and [`tools/audit.py`](../../tools/audit.py). There are currently **`0` open external briefs** in `open/`.
 
 **Anti-myopia & hygiene discipline.** Reject both *vertical edge-case drilling* and *horizontal subject-matter sprawl* (domains appear strictly as compact contrasting probes). Keep verification strictly mathematical—no tamper detection, cryptographic hashing, forgery suites, or freeze-manifest theater.
 
-| Active general-theory brief | Ceiling lifted | Stopping condition |
+### Candidate Next Directions (Unopened)
+
+| Horizon | Why it matters in full generality | Gate |
 | --- | --- | --- |
-| **Certified interactive diagram synthesis & automated defect repair** | Bridges static carrier discovery and fixed-candidate auditing: turns defect diagnoses into Pareto-dominating repairs or exact trade-off obstructions across finite and rational continuous diagrams. | Sharp commutation/enrichment, cue-repair, quantizer-rescaling & joint-conflict theorems + pure-stdlib repair/synthesis engine, mathematical checker, and 5+ contrasting probes. [Open brief](open/Q103-request-01.md) |
-| **Multi-step & nonlinear premise-driven visual-proof synthesis** | Lifts policy-only visual-proof synthesis from depth-1 2D affine terms to multi-step DAG constructions (`join`/`meet`, orthogonal projection/reflection, circle/quadratic intersections) with full stratum closure. | Strict depth- and constructor-separation theorems, field/degeneracy obstructions, claim-only pure-stdlib DAG synthesizer, mathematical checker, and 6+ contrasting probes. [Open brief](open/Q104-request-01.md) |
-| **Algebraic & invariant-driven carrier discovery beyond small-pool enumeration** | Replaces brute-force subset/pool search ($|A| \le 7$) with polynomial-time algebraic synthesis (subdirect decomposition, matrix-affine quotients, Birkhoff join-irreducibles, compressed group/reflection actions, projective coordinatization) scaling to $|A| \in [12, 64]$. | Subdirect-lifting, polynomial-time synthesis, anti-one-hot compression & complexity-separation theorems + pure-stdlib compiler, mathematical checker, and 6+ scale/separation probes. [Open brief](open/Q105-request-01.md) |
+| **End-to-end interactive widget compiler (in-repo)** | We can now discover compressed carriers, audit finite and continuous designs via readable infix specs (`dm.candidate/1`, `dm.continuous/1`, `dm.proof/1`), and automatically synthesize repairs (`interactive_repair`), but the pieces are not yet unified into one live interactive HTML/SVG diagram generator. | Build and stress-test an end-to-end interactive workbench on real mathematical subjects before deciding whether new theoretical bottlenecks block practical synthesis. |
+| **Guarded multi-DAG piecewise visual-proof synthesis & 3D constructors** | Multi-step synthesis currently finds globally total planar DAGs; real proofs also split on degenerate strata (e.g. parallel vs. intersecting lines) and construct 3D/higher-dimensional auxiliary geometry. | Open when a clean guarded multi-DAG algebra and its separation/obstruction boundary are clearly formulated. |
+| **Broader algebraic carrier discovery (non-scalar affine & $PG(2,p^k)$)** | Algebraic discovery scales to $|A|=64$ on scalar affine, Birkhoff lattices, compressed group actions, and prime $PG(2,p)$, while non-scalar faithful affine basis optimization and prime-power/partial incidence geometries remain open. | Open only if practical multi-family carrier discovery genuinely blocks on these subclasses. |
 
 ## Reopening conditions for parked lines
 

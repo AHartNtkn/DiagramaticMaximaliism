@@ -1,0 +1,112 @@
+{
+  "version": "Q104/1",
+  "parameters": [
+    "t"
+  ],
+  "domain": true,
+  "premises": {
+    "A": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    },
+    "B": {
+      "sort": "Point",
+      "coordinates": [
+        1,
+        0
+      ]
+    }
+  },
+  "axioms": {
+    "left": {
+      "op": "<=",
+      "lhs": {
+        "param": "t"
+      },
+      "rhs": 1
+    },
+    "right": {
+      "op": ">=",
+      "lhs": {
+        "param": "t"
+      },
+      "rhs": 0
+    }
+  },
+  "policy": {
+    "constructors": [],
+    "max_depth": 0
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "W",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "coord",
+            "W",
+            1
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "or",
+          "args": [
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "=",
+                  "lhs": [
+                    "coord",
+                    "W",
+                    0
+                  ],
+                  "rhs": 0
+                },
+                {
+                  "op": "<=",
+                  "lhs": {
+                    "param": "t"
+                  },
+                  "rhs": 1
+                }
+              ]
+            },
+            {
+              "op": "and",
+              "args": [
+                {
+                  "op": "=",
+                  "lhs": [
+                    "coord",
+                    "W",
+                    0
+                  ],
+                  "rhs": 1
+                },
+                {
+                  "op": ">=",
+                  "lhs": {
+                    "param": "t"
+                  },
+                  "rhs": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

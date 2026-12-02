@@ -1,0 +1,169 @@
+{
+  "version": "Q104/1",
+  "parameters": [
+    "t"
+  ],
+  "domain": {
+    "op": "and",
+    "args": [
+      {
+        "op": ">",
+        "lhs": {
+          "param": "t"
+        },
+        "rhs": 0
+      },
+      {
+        "op": "<",
+        "lhs": {
+          "param": "t"
+        },
+        "rhs": 1
+      }
+    ]
+  },
+  "premises": {
+    "A": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    },
+    "B": {
+      "sort": "Point",
+      "coordinates": [
+        1,
+        0
+      ]
+    },
+    "C": {
+      "sort": "Point",
+      "coordinates": [
+        2,
+        0
+      ]
+    },
+    "D": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        1
+      ]
+    },
+    "E": {
+      "sort": "Point",
+      "coordinates": [
+        {
+          "param": "t"
+        },
+        1
+      ]
+    },
+    "F": {
+      "sort": "Point",
+      "coordinates": [
+        3,
+        1
+      ]
+    }
+  },
+  "policy": {
+    "constructors": [
+      "join",
+      "meet"
+    ],
+    "max_depth": 2
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "X",
+        "sort": "Point"
+      },
+      {
+        "name": "Y",
+        "sort": "Point"
+      },
+      {
+        "name": "Z",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "A",
+            "E",
+            "X"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "B",
+            "D",
+            "X"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "A",
+            "F",
+            "Y"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "C",
+            "D",
+            "Y"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "B",
+            "F",
+            "Z"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "C",
+            "E",
+            "Z"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "X",
+            "Y",
+            "Z"
+          ],
+          "rhs": 0
+        }
+      ]
+    }
+  }
+}

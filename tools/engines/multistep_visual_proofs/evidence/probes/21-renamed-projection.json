@@ -1,0 +1,103 @@
+{
+  "version": "Q104/1",
+  "parameters": [
+    "slope"
+  ],
+  "domain": true,
+  "premises": {
+    "base": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        0
+      ]
+    },
+    "endpoint": {
+      "sort": "Point",
+      "coordinates": [
+        1,
+        {
+          "param": "slope"
+        }
+      ]
+    },
+    "source": {
+      "sort": "Point",
+      "coordinates": [
+        0,
+        1
+      ]
+    }
+  },
+  "policy": {
+    "constructors": [
+      "join",
+      "project"
+    ],
+    "max_depth": 2
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "foot",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "orient",
+            "base",
+            "endpoint",
+            "foot"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "dot",
+            "foot",
+            "source",
+            "base",
+            "endpoint"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": ">=",
+          "lhs": [
+            "quadrance",
+            "source",
+            "foot"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "quadrance",
+            "source",
+            "base"
+          ],
+          "rhs": [
+            "+",
+            [
+              "quadrance",
+              "source",
+              "foot"
+            ],
+            [
+              "quadrance",
+              "foot",
+              "base"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

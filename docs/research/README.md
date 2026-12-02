@@ -4,13 +4,22 @@ Each file in [`open/`](open/) is a standalone assignment targeting a foundationa
 
 ---
 
-## Active General-Theory Frontier
+## Current Frontier Status
 
-All core general-theory foundations—including 31-profile multi-point carrier discovery, interior unification vs. non-collapse, curved-stratum universal visual proofs, and finite/continuous fixed-candidate auditing—are proved and executable in [`tools/engines/`](../../tools/engines/README.md) and [`dm.py audit`](../../tools/audit.py). Three active general-theory briefs target the deepest remaining mathematical ceilings:
+**No active open briefs (`0` open dispatches).** All foundational general-theory pillars and follow-on ceiling lifts are now proved and integrated into [`tools/engines/`](../../tools/engines/README.md) (`48` registered engines) and [`dm.py audit`](../../tools/audit.py):
 
-1. **[Certified interactive diagram synthesis & automated defect repair](open/Q103-request-01.md)** — *Closing the blank-page synthesis & repair gap.* Bridge static carrier discovery and fixed-candidate auditing: characterize when a defective finite or rational continuous interactive diagram admits a Pareto-dominating lawful repair (view-repair commutation & minimal view enrichment, semantic cue repair, affine chart/quantizer rescaling, and joint multi-view synthesis) versus exact mathematical obstructions proving no cost-free repair exists.
-2. **[Multi-step & nonlinear premise-driven visual-proof synthesis](open/Q104-request-01.md)** — *Lifting premise synthesis off depth-1 affine terms.* Formulate a typed premise-only constructor DAG algebra (affine/barycentric, projective `join`/`meet`, orthogonal projection/reflection, and quadratic/circle intersections), prove strict depth- and constructor-separation theorems and algebraic/degeneracy obstructions, and build a claim-only multi-step visual-proof synthesizer with exact minimal ambient axiom supports.
-3. **[Algebraic & invariant-driven carrier discovery beyond small-pool enumeration](open/Q105-request-01.md)** — *Breaking the brute-force finite-pool wall.* Replace combinatorial subset/pool enumeration ($|A| \le 7$) with structure-driven algebraic synthesis (subdirect/congruence decomposition, compressed matrix-affine quotients, Birkhoff join-irreducibles, low-degree permutation/orthogonal actions, and finite-field coordinatization) scaling cleanly to $|A| \in [12, 64]$ with strict anti-one-hot compression ($d \ll |A|$) and sharp complexity separations.
+- **Algebraic, multi-point & grammar-relative carrier discovery** (`algebraic_carrier_discovery`, `multipoint_carrier_discovery`, `carrier_discovery`): structure-driven polynomial-time synthesis up to $|A|=64$ (greedy SI factorization & relational lifting boundary, scalar matrix-affine quotients, Birkhoff/Dilworth lattices with $M_3/N_5$ obstructions, compressed group permutation/orthogonal actions, synthetic $PG(2,p)$ coordinatization) alongside 31-profile multi-point/mixed-grammar search and complete Horn obstructions ($T_{\mathrm{hard}}$).
+- **Interior unification vs. non-collapse** (`interior_unification`): 7 abstract interior theorem families executed by one non-branching kernel alongside sharp non-collapse impossibility witnesses.
+- **Multi-step & nonlinear premise-driven visual-proof synthesis** (`multistep_visual_proofs`, `free_visual_proofs`, `symbolic_auditor`): 16-constructor planar DAG algebra separating depth ($k=2,3$ vs. $1$) and constructor families ($\mathcal{A} \subsetneq \mathcal{I} \subsetneq \mathcal{E} \subsetneq \mathcal{Q}$), cubic Galois obstructions, degenerate-stratum closure, curved/irrational-root CAD strata, and exact $2^m$ minimal ambient-axiom support antichains.
+- **Manipulative epistemology, finite/continuous auditing & automated defect repair** (`interactive_repair`, `candidate_auditor`, `symbolic_auditor`, `dm.py audit`): strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ hierarchy, exact finite-jet jump strata $\Sigma_{\mathcal{G}}$, automated synthesis & defect repair across finite, continuous rational PL, and unrestricted rational affine chart rescaling (symbolic Pareto frontiers, unattained rational suprema, view enrichment vs. alternative retractions, and exact obstructions).
+
+### Remaining General-Theory Horizons (Not Yet Dispatched)
+
+New standalone briefs will be issued only when a remaining mathematical bottleneck genuinely moves the needle on the general theory:
+
+1. **Automated piecewise/case-split multi-DAG visual proofs & nonlinear 3D/higher-dimensional synthesis:** Current multi-step synthesis searches globally total planar DAGs; extending synthesis to automatically construct guarded piecewise DAGs across degenerate strata and to 3D/higher-dimensional geometric constructors remains open.
+2. **Non-scalar affine basis optimization & prime-power/partial incidence coordinatization:** Current polynomial-time algebraic discovery covers scalar universal-coefficient affine quotients, $\le 3$-orbit structural group actions, and prime-order $PG(2,p)$; broader faithful invariant-subspace optimization, prime-power $PG(2,p^k)$, and automatic cross-family SI factor synthesis remain open.
+3. **End-to-end interactive compilation from mathematical specification to live browser widget:** Composing algebraic carrier discovery + interactive repair + ergonomic `dm.audit` specs into a single live-HTML/SVG diagram compiler tested on real mathematical subjects.
 
 ---
 

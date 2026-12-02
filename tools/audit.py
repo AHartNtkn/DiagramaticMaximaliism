@@ -33,6 +33,9 @@ FREE_VISUAL_PROOFS_DIR = ENGINES_DIR / "free_visual_proofs"
 CARRIER_DISCOVERY_DIR = ENGINES_DIR / "carrier_discovery"
 MULTIPOINT_CARRIER_DIR = ENGINES_DIR / "multipoint_carrier_discovery"
 SYMBOLIC_AUDITOR_DIR = ENGINES_DIR / "symbolic_auditor"
+INTERACTIVE_REPAIR_DIR = ENGINES_DIR / "interactive_repair"
+MULTISTEP_PROOFS_DIR = ENGINES_DIR / "multistep_visual_proofs"
+ALGEBRAIC_CARRIER_DIR = ENGINES_DIR / "algebraic_carrier_discovery"
 
 _RATIONAL_RE = re.compile(r"^[+-]?\d+(?:/\d+)?$")
 _VAR_IDX_RE = re.compile(r"^([xvt])(\d+)$")
@@ -1504,6 +1507,12 @@ def detect_kind(raw: Any) -> str:
         return "multipoint_carrier_discovery"
     if schema == "q102.bundle/1":
         return "symbolic_auditor"
+    if schema in ("q103.finite/1", "q103.pl/1", "q103.affine/1"):
+        return "interactive_repair"
+    if raw.get("version") == "Q104/1":
+        return "multistep_visual_proofs"
+    if schema == "q105.spec/1":
+        return "algebraic_carrier_discovery"
     if schema == "q97.spec/1" or (
         "elements" in raw and "operations" in raw and "relations" in raw and "equations" in raw
     ):
@@ -1515,8 +1524,8 @@ def detect_kind(raw: Any) -> str:
     raise AuditSpecError(
         "Unrecognized input schema. Expected one of: "
         "`dm.candidate/1`, `dm.bundle/1`, `dm.continuous/1`, `dm.proof/1`, "
-        "`q100.candidate/1`, `q100.bundle/1`, "
-        "multi-point carrier spec (`q101.spec/1`), symbolic/continuous bundle (`q102.bundle/1`), "
+        "`q100.candidate/1`, `q100.bundle/1`, `q101.spec/1`, `q102.bundle/1`, "
+        "`q103.finite/1`, `q103.pl/1`, `q103.affine/1`, `Q104/1`, `q105.spec/1`, "
         "visual-proof spec (`family`/`construction`/`claim`), "
         "opaque finite model (`elements`/`operations`/`equations`), "
         "or multi-sorted finite structure (`sorts`)."
@@ -1748,6 +1757,115 @@ def _audit_symbolic_doc(lowered_doc: dict[str, Any], *, out_dir: Path | None = N
         return res
 
 
+def _audit_interactive_repair(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        rep_file = tmp_dir / "repair_report.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-B", str(INTERACTIVE_REPAIR_DIR / "engine.py"), str(input_path.resolve()), str(rep_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode != 0 or not rep_file.exists():
+            raise RuntimeError(f"interactive_repair engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+
+        chk_proc = subprocess.run(
+            [sys.executable, "-B", str(INTERACTIVE_REPAIR_DIR / "checker.py"), str(input_path.resolve()), str(rep_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        verified = chk_proc.returncode == 0
+        checker_out = {"status": (chk_proc.stdout or chk_proc.stderr).strip()}
+        report = json.loads(rep_file.read_text(encoding="utf-8"))
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "repair_report.json").write_text(rep_file.read_text(encoding="utf-8"), encoding="utf-8")
+
+        return {
+            "route": "interactive_repair",
+            "verified": verified,
+            "checker": checker_out,
+            "report": report,
+        }
+
+
+def _audit_multistep_visual_proofs(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        cert_file = tmp_dir / "proof_cert.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-B", str(MULTISTEP_PROOFS_DIR / "engine.py"), str(input_path.resolve()), "-o", str(cert_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode not in (0, 3) or not cert_file.exists():
+            raise RuntimeError(f"multistep_visual_proofs engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+
+        chk_proc = subprocess.run(
+            [sys.executable, "-B", str(MULTISTEP_PROOFS_DIR / "checker.py"), str(cert_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        cert = json.loads(cert_file.read_text(encoding="utf-8"))
+        try:
+            checker_out = json.loads(chk_proc.stdout) if chk_proc.stdout.strip() else {"raw": chk_proc.stderr.strip()}
+        except json.JSONDecodeError:
+            checker_out = {"raw": (chk_proc.stdout + "\n" + chk_proc.stderr).strip()}
+        verified = chk_proc.returncode == 0 and cert.get("status") != "INCONCLUSIVE"
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "proof_cert.json").write_text(cert_file.read_text(encoding="utf-8"), encoding="utf-8")
+
+        return {
+            "route": "multistep_visual_proofs",
+            "verified": verified,
+            "checker": checker_out,
+            "report": cert,
+        }
+
+
+def _audit_algebraic_carrier_discovery(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        cert_file = tmp_dir / "carrier_cert.json"
+        eng_proc = subprocess.run(
+            [sys.executable, "-B", str(ALGEBRAIC_CARRIER_DIR / "engine.py"), str(input_path.resolve())],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if eng_proc.returncode != 0:
+            raise RuntimeError(f"algebraic_carrier_discovery engine failed: {(eng_proc.stderr or eng_proc.stdout).strip()}")
+        cert_file.write_text(eng_proc.stdout, encoding="utf-8")
+
+        chk_proc = subprocess.run(
+            [sys.executable, "-B", str(ALGEBRAIC_CARRIER_DIR / "checker.py"), str(input_path.resolve()), str(cert_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        verified = chk_proc.returncode == 0
+        try:
+            checker_out = json.loads(chk_proc.stdout) if chk_proc.stdout.strip() else {"raw": chk_proc.stderr.strip()}
+        except json.JSONDecodeError:
+            checker_out = {"raw": (chk_proc.stdout + "\n" + chk_proc.stderr).strip()}
+        cert = json.loads(eng_proc.stdout)
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "carrier_cert.json").write_text(eng_proc.stdout, encoding="utf-8")
+
+        return {
+            "route": "algebraic_carrier_discovery",
+            "verified": verified,
+            "checker": checker_out,
+            "report": cert,
+        }
+
+
 def _audit_multisorted_pipeline(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
     if str(TOOLS_DIR) not in sys.path:
         sys.path.insert(0, str(TOOLS_DIR))
@@ -1778,6 +1896,12 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
         return _audit_multipoint_carrier_discovery(input_path, out_dir=out_dir)
     if kind == "symbolic_auditor":
         return _audit_symbolic_auditor(input_path, out_dir=out_dir)
+    if kind == "interactive_repair":
+        return _audit_interactive_repair(input_path, out_dir=out_dir)
+    if kind == "multistep_visual_proofs":
+        return _audit_multistep_visual_proofs(input_path, out_dir=out_dir)
+    if kind == "algebraic_carrier_discovery":
+        return _audit_algebraic_carrier_discovery(input_path, out_dir=out_dir)
     if kind == "free_visual_proofs":
         return _audit_visual_proof(input_path, out_dir=out_dir)
     if kind == "carrier_discovery":
@@ -2074,6 +2198,60 @@ def format_summary(result: dict[str, Any]) -> str:
                     lines.append(f"  {cmp_rec['left']} advantages:  {cmp_rec['left_advantages']}")
                 if cmp_rec.get("right_advantages"):
                     lines.append(f"  {cmp_rec['right']} advantages: {cmp_rec['right_advantages']}")
+
+    elif route == "interactive_repair":
+        schema = rep.get("schema", "")
+        lines.append(f"Regime:       {schema}")
+        if "status" in rep:
+            lines.append(f"Status:       {rep['status']}")
+        if "frontier" in rep and isinstance(rep["frontier"], list):
+            lines.append(f"Frontier:     {len(rep['frontier'])} Pareto-optimal repair/design(s)")
+        if rep.get("obstructions"):
+            obs = rep["obstructions"]
+            if isinstance(obs, list):
+                lines.append(f"Obstructions: {[o.get('kind', o) if isinstance(o, dict) else o for o in obs]}")
+            else:
+                lines.append(f"Obstructions: {obs}")
+        if "grid_margin" in rep and isinstance(rep["grid_margin"], dict):
+            lines.append(
+                f"Affine opt:   grid_margin={rep['grid_margin'].get('value')} (attained={rep['grid_margin'].get('attained')})  "
+                f"task_radius={rep.get('task_radius', {}).get('value')} (attained={rep.get('task_radius', {}).get('attained')})"
+            )
+
+    elif route == "multistep_visual_proofs":
+        lines.append(f"Verdict:      {rep.get('status')}")
+        if rep.get("depth") is not None:
+            lines.append(f"DAG depth:    {rep.get('depth')}")
+        sup = rep.get("minimal_supports") or rep.get("supports")
+        if isinstance(sup, dict):
+            lines.append(f"Supports:     {sup}")
+        elif sup is not None:
+            lines.append(f"Min supports: {sup}")
+        if rep.get("counterexample") is not None:
+            lines.append(f"Counterexample: {rep['counterexample']}")
+
+    elif route == "algebraic_carrier_discovery":
+        struct = rep.get("structure") or {}
+        fams = rep.get("families") or {}
+        all_cands: dict[str, dict[str, Any]] = {}
+        total_obs = 0
+        for fam, fdata in fams.items():
+            for idx, c in enumerate(fdata.get("candidates") or []):
+                all_cands[f"{fam}:{idx}"] = c
+            total_obs += len(fdata.get("obstructions") or [])
+        frontier_ids = rep.get("frontier") or []
+        lines.append(
+            f"Size:         |A|={struct.get('n')}  SI factors={len(struct.get('factors') or [])}  "
+            f"candidates={len(all_cands)}  frontier={len(frontier_ids)}"
+        )
+        for fid in frontier_ids:
+            c = all_cands.get(fid, {})
+            lines.append(
+                f"  - {fid:14s} family={c.get('family')} dim={c.get('dimension')} "
+                f"cost={c.get('cost')} absorbed={len(c.get('absorbed') or [])}"
+            )
+        if total_obs:
+            lines.append(f"Obstructions: {total_obs} family/field obstruction(s)")
 
     elif route == "multisorted_pipeline":
         lines.append(

@@ -1,0 +1,24 @@
+{
+  "schema": "q103.pl/1",
+  "ambient": {"box": [[0, 1], [0, 1]]},
+  "legal": {"box": [[0, 1], [0, 1]], "where": [{"le": [1, 1, -1]}]},
+  "tasks": [
+    {"id": "lower", "when": [{"lt": [1, 1, "-1/2"]}]},
+    {"id": "upper", "when": [{"le": [-1, -1, "1/2"]}]}
+  ],
+  "geometry": [["1/2", "1/2", 0]],
+  "views": [{"id": "sum", "map": [[1, 1, 0]],
+             "repairs": [{"map": [[1, 0]]}, {"clamp": [[0, 1]]}]}],
+  "repairs": [{"pieces": [
+    {"when": [{"le": [1, 1, -1]}], "map": [[1, 0, 0], [0, 1, 0]]},
+    {"when": [{"le": [-1, -1, 1]}], "map": [[1, 0, 0], [-1, 0, 1]]}
+  ]}],
+  "charts": [{"map": [[1, 0]]}, {"map": [[2, 0]]}],
+  "laws": [{"id": "retain-first-coordinate",
+            "then": [{"le": [-1, 0, 1, 0, 0]}, {"le": [1, 0, -1, 0, 0]}]}],
+  "cues": [{"id": "upper-certificate", "meaning": [{"le": [-1, -1, "1/2"]}],
+            "choices": [[], [{"le": [-1, -1, "1/2"]}]]}],
+  "grid": 1,
+  "viewport": [[0, 1]],
+  "baseline": [0, 0, 0, 0, 0]
+}

@@ -1,0 +1,74 @@
+{
+  "version": "Q104/1",
+  "parameters": [
+    "t"
+  ],
+  "domain": {
+    "op": ">=",
+    "lhs": {
+      "param": "t"
+    },
+    "rhs": 0
+  },
+  "premises": {
+    "C": {
+      "sort": "Circle",
+      "center": [
+        0,
+        0
+      ],
+      "radius_squared": [
+        "+",
+        1,
+        {
+          "param": "t"
+        }
+      ]
+    },
+    "L": {
+      "sort": "Line",
+      "coefficients": [
+        0,
+        1,
+        -1
+      ]
+    }
+  },
+  "policy": {
+    "constructors": [
+      "line_circle"
+    ],
+    "max_depth": 1
+  },
+  "claim": {
+    "binders": [
+      {
+        "name": "X",
+        "sort": "Point"
+      }
+    ],
+    "predicate": {
+      "op": "and",
+      "args": [
+        {
+          "op": "=",
+          "lhs": [
+            "circle_value",
+            "C",
+            "X"
+          ],
+          "rhs": 0
+        },
+        {
+          "op": "=",
+          "lhs": [
+            "line_value",
+            "L",
+            "X"
+          ],
+          "rhs": 0
+        }
+      ]
+    }
+  }
+}

@@ -519,6 +519,51 @@ REGISTRY: tuple[EngineSpec, ...] = (
         summary="Exact semialgebraic/continuous fixed-candidate auditor (arbitrary-dim CAD, jump strata, infima, quantizers) & premise-driven visual-proof synthesis",
     ),
     EngineSpec(
+        name="interactive_repair",
+        stage="General Theory Core",
+        origin="Q103",
+        rel_dir="engines/interactive_repair",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-B", "-m", "unittest", "test_checker", "test_lowering", "test_pl", "test_affine"),
+        optional_deps=(),
+        summary="Certified interactive diagram synthesis & automated defect repair across finite, continuous rational PL & unrestricted affine chart rescaling",
+    ),
+    EngineSpec(
+        name="multistep_visual_proofs",
+        stage="General Theory Core",
+        origin="Q104",
+        rel_dir="engines/multistep_visual_proofs",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(
+            sys.executable,
+            "-B",
+            "-m",
+            "unittest",
+            "test_exact",
+            "test_elimination",
+            "test_geometry",
+            "test_geometry_review",
+            "test_model_review",
+            "test_properties",
+            "test_solver",
+        ),
+        optional_deps=(),
+        summary="16-constructor planar DAG multi-step & nonlinear premise-driven visual-proof synthesizer with depth/family/cubic obstructions & 2^m support antichains",
+    ),
+    EngineSpec(
+        name="algebraic_carrier_discovery",
+        stage="General Theory Core",
+        origin="Q105",
+        rel_dir="engines/algebraic_carrier_discovery",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-B", "-m", "unittest", "test_theory.py", "test_affine.py", "test_suite.py"),
+        optional_deps=(),
+        summary="Algebraic & invariant-driven carrier discovery up to |A|=64: SI decomposition, matrix-affine, Birkhoff/Dilworth lattices, compressed group actions & PG(2,p)",
+    ),
+    EngineSpec(
         name="continuous_proofs",
         stage="Continuous & Symbolic (Optional SymPy)",
         origin="Q57",
@@ -661,7 +706,7 @@ def cmd_run(engine_name: str, extra_args: list[str], use_checker: bool = False) 
     if target is None or not target.is_file():
         print(f"Target script not found: {target}", file=sys.stderr)
         return 2
-    cmd = [sys.executable] + (["-I"] if use_checker else []) + [str(target)] + extra_args
+    cmd = [sys.executable, "-B", str(target)] + extra_args
     proc = subprocess.run(cmd, cwd=TOOLS_DIR / spec.rel_dir)
     return proc.returncode
 
