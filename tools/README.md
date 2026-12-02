@@ -1,6 +1,6 @@
 # Run a diagram analysis
 
-Use Python 3.10 or later and run these commands from the repository root. The core toolkit (`dm.py`, `pipeline.py`, `substrate_synthesizer/`, `refinement_diagrams/`, `36` pure-stdlib engines in `tools/engines/`, and all top-level finite solvers) uses the **Python standard library only** (Node.js is optional for JS/DOM viewer checks, and `sympy` is optional for the `4` continuous/symbolic engines).
+Use Python 3.10 or later and run these commands from the repository root. The core toolkit (`dm.py`, `pipeline.py`, `substrate_synthesizer/`, `refinement_diagrams/`, `37` pure-stdlib engines in `tools/engines/`, and all top-level finite solvers) uses the **Python standard library only** (Node.js is optional for JS/DOM viewer checks, and `sympy` is optional for the `4` continuous/symbolic engines).
 
 ## Unified CLI & cross-module pipeline (`dm.py` + `pipeline.py`)
 
@@ -19,7 +19,7 @@ python3 tools/dm.py test all
 
 | What do you have? | What do you want to find? | Program |
 | --- | --- | --- |
-| Any tag-free finite multi-sorted structure (algebras, partial categories, quandles, actions) | End-to-end carrier synthesis -> isolated `-I` verification -> exact Voronoi drag & finite-resolution conditioning audit | [`dm.py pipeline`](pipeline.py) · [Integrated engines](engines/README.md) |
+| Any tag-free finite multi-sorted structure (algebras, partial categories, quandles, actions) | Grammar-relative canonical carrier discovery (`carrier_discovery`), or end-to-end synthesis -> isolated `-I` verification -> exact Voronoi drag & finite-resolution conditioning audit (`dm.py pipeline`) | [`dm.py pipeline`](pipeline.py) · [Integrated engines](engines/README.md) |
 | A fixed candidate interactive diagram, coupled doctrines, or abstract realizability specification | Unified fixed-candidate audit (`candidate_auditor`: table-freeness, $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactivity, cue refutation, repair commutation, conditioning & 21-axis Pareto); domain-agnostic interior realizability kernel (`interior_unification`); forward/inverse $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ absorption, spatial primitivity & active repair | [`dm.py run`](engines/README.md#1-general-realizability-law-absorption--composition-core) |
 | A finite Boolean table, rational symmetric matrix, or finite surjection with partial edits | Generate a residual-refinement diagram, exact auxiliary construction, SVG/HTML views, and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
 | Interactive diagrams, `D2` draggable specs, deductive calculi, or multi-view lenses | Certify parallel spatial cue warrant, multi-modality kernel adequacy, crossing burden, `D2` Voronoi/reach, hybrid wall-crossing & hysteresis, proof-by-dragging, bidirectional lenses, or chart preconditioning | [`dm.py run`](engines/README.md#3-interaction-multi-view-lenses--perceptual-quality) |

@@ -24,6 +24,7 @@ Full mathematical proofs, freeze manifests, and verbatim submission archives are
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| `carrier_discovery/` | Grammar-relative canonical carrier discovery from opaque specifications: residual separation, complete finite Horn obstructions, $A/\theta_K(A)$ initiality, forced non-uniqueness & Pareto frontiers (plus universal rational matrix-affine quotient in `theory_checks.py`) | [Proof & review](../../archive/docs/research/addressed/Q97.md) |
 | `compositional_synthesizer/` | 32-primitive compositional carrier algebra built on `tools/substrate_synthesizer/` (resolving partial categories, quandles & group actions) | [Proof & review](../../archive/docs/research/addressed/Q59.md) |
 | `coupled_dualities/` | Tag-free Galois, cyclotomic character, Alexandrov & graph-cut duality synthesis | [Proof & review](../../archive/docs/research/addressed/Q64.md) |
 | `parametric_zoom/` | Certified inductive parametric schematics $\mathcal{S}(n)$, small-$n$ deception rejection & hierarchical quotient/fiber zooming | [Proof & review](../../archive/docs/research/addressed/Q68.md) |

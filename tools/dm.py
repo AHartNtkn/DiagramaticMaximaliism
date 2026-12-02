@@ -423,6 +423,17 @@ REGISTRY: tuple[EngineSpec, ...] = (
         summary="Exact ordered Q(alpha) arithmetic (deg 1-6), pivoted LDL^T over Q(alpha), irrational LMI closure, d_min < d_Q, Perles & heptagon obstructions",
     ),
     EngineSpec(
+        name="carrier_discovery",
+        stage="General Theory Core",
+        origin="Q97",
+        rel_dir="engines/carrier_discovery",
+        entrypoint="engine.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-B", "-I", "test_suite.py", "--require-holdout"),
+        optional_deps=(),
+        summary="Grammar-relative canonical carrier & representation discovery: residual separation, complete Horn obstructions, A/theta_K initiality & Pareto frontiers",
+    ),
+    EngineSpec(
         name="interior_unification",
         stage="General Theory Core",
         origin="Q98",

@@ -2,6 +2,8 @@
 
 ## Results established during frontier review
 
+- [Q97 · General theory of canonical carrier & representation discovery: one-hot mixed-clone & Adian–Rabin refutations, grammar-relative residual separation & complete finite Horn obstructions, $A/\theta_K(A)$ initiality, $T_{\mathrm{split}}$ & $T_{\mathrm{none}}$, `65,814` Boolean checks, `55+16` forgery rejections, blind `h37`/`h82` holdouts (Closed)](Q97.md) · [Bundle 2355793](../responses/incorporated/bundle-2355793/README.md)
+
 - [Q98 · Genuine interior unification vs. provable limits of non-collapse: 7 abstract master theorem families, exact 4-regime bridges, 4 sharp non-collapse refutations (rationalization/nonabelian holonomy, finite-catalog vs. ambient consequence, difunctional/amalgamation coupling, halting dual wall), `28,490` witness checks, `35+17` forgery rejections, blind hybrid holdout (Closed)](Q98.md) · [Bundle eb4a082](../responses/incorporated/bundle-eb4a082/README.md)
 
 - [Q99 · General theory of free theorems & certified universal visual proofs: 3 unrestricted-freeness impossibility theorems, policy-relative non-leakage separation from post-hoc plots, all-codimension stratum/induction soundness, infinite-bifurcation & affine-shear/$\ell_1$ lower bounds, exact $2^m$ minimal axiom support, `60+20` forgery rejections, blind `5/5` holdout (Closed)](Q99.md) · [Bundle eb4a082](../responses/incorporated/bundle-eb4a082/README.md)

@@ -17,7 +17,7 @@ import pipeline  # noqa: E402
 
 
 class ToolkitIntegrationTests(unittest.TestCase):
-    def test_dm_doctor_all_42_engines_present(self) -> None:
+    def test_dm_doctor_all_43_engines_present(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(TOOLS_DIR / "dm.py"), "doctor"],
             capture_output=True,
@@ -26,7 +26,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 42)
+        self.assertEqual(data["engine_count"], 43)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -38,7 +38,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 42)
+        self.assertEqual(len(items), 43)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -68,6 +68,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "doctrine_coupling",
             "spatial_primitives",
             "algebraic_fields",
+            "carrier_discovery",
             "interior_unification",
             "free_visual_proofs",
             "candidate_auditor",
