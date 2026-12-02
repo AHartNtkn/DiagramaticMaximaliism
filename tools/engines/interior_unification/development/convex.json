@@ -1,0 +1,388 @@
+{
+  "version": "q98-finite-1",
+  "title": "Exact rational Farkas arithmetic and its explicitly finite incidence trace",
+  "axioms": [
+    {
+      "id": "dual_nonnegative",
+      "vars": [],
+      "predicate": [
+        "and",
+        [
+          "le",
+          0,
+          1
+        ],
+        [
+          "le",
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "transpose_product",
+      "vars": [],
+      "predicate": [
+        "le",
+        0,
+        [
+          "add",
+          [
+            "mul",
+            1,
+            1
+          ],
+          [
+            "mul",
+            -1,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "negative_bound_product",
+      "vars": [],
+      "predicate": [
+        "lt",
+        [
+          "add",
+          [
+            "mul",
+            0,
+            1
+          ],
+          [
+            "mul",
+            -1,
+            1
+          ]
+        ],
+        0
+      ]
+    },
+    {
+      "id": "exact_fraction",
+      "vars": [],
+      "predicate": [
+        "eq",
+        [
+          "mul",
+          2,
+          {
+            "q": [
+              1,
+              2
+            ]
+          }
+        ],
+        1
+      ]
+    },
+    {
+      "id": "beyond_binary_float_precision",
+      "vars": [],
+      "predicate": [
+        "eq",
+        [
+          "sub",
+          9007199254740993,
+          9007199254740992
+        ],
+        1
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "inconsistent",
+      "vars": [
+        {
+          "name": "x",
+          "domain": [
+            -2,
+            -1,
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "upper",
+          "predicate": [
+            "le",
+            [
+              "var",
+              "x"
+            ],
+            0
+          ]
+        },
+        {
+          "id": "lower",
+          "predicate": [
+            "le",
+            [
+              "neg",
+              [
+                "var",
+                "x"
+              ]
+            ],
+            -1
+          ]
+        },
+        {
+          "id": "positive",
+          "predicate": [
+            "le",
+            0,
+            [
+              "var",
+              "x"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interval",
+      "vars": [
+        {
+          "name": "x",
+          "domain": [
+            -2,
+            -1,
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "upper",
+          "predicate": [
+            "le",
+            [
+              "var",
+              "x"
+            ],
+            1
+          ]
+        },
+        {
+          "id": "lower",
+          "predicate": [
+            "le",
+            0,
+            [
+              "var",
+              "x"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relaxed",
+      "vars": [
+        {
+          "name": "x",
+          "domain": [
+            -2,
+            -1,
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "upper",
+          "predicate": [
+            "le",
+            [
+              "var",
+              "x"
+            ],
+            0
+          ]
+        },
+        {
+          "id": "positive",
+          "predicate": [
+            "le",
+            0,
+            [
+              "var",
+              "x"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "polarities": [
+    {
+      "id": "P",
+      "task": "inconsistent"
+    },
+    {
+      "id": "Q",
+      "task": "relaxed"
+    },
+    {
+      "id": "E",
+      "rows": [
+        [
+          -2
+        ],
+        [
+          -1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "columns": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "predicate": [
+        "le",
+        [
+          "mul",
+          [
+            "var",
+            "x0"
+          ],
+          [
+            "var",
+            "y0"
+          ]
+        ],
+        [
+          "var",
+          "y1"
+        ]
+      ]
+    },
+    {
+      "id": "small",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "columns": [
+        [
+          1
+        ]
+      ],
+      "predicate": [
+        "le",
+        [
+          "var",
+          "x0"
+        ],
+        [
+          "var",
+          "y0"
+        ]
+      ]
+    },
+    {
+      "id": "large",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "columns": [
+        [
+          1
+        ]
+      ],
+      "predicate": [
+        "le",
+        [
+          "var",
+          "x0"
+        ],
+        [
+          "var",
+          "y0"
+        ]
+      ]
+    }
+  ],
+  "transports": [
+    {
+      "id": "same_incidence",
+      "source": "P",
+      "target": "E",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "forget",
+      "source": "P",
+      "target": "Q",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "columns": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "inclusion",
+      "source": "small",
+      "target": "large",
+      "rows": [
+        0
+      ],
+      "columns": [
+        0
+      ]
+    }
+  ]
+}

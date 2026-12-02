@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "name": "Blind holdout: four-sided lattice rectangle growth",
+  "family": {
+    "kind": "integer",
+    "variable": "n",
+    "start": 0
+  },
+  "layout": [],
+  "gram": [
+    "1",
+    "0",
+    "1"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "Low",
+      "op": "point",
+      "xy": [
+        [
+          "scale",
+          "-1",
+          "n"
+        ],
+        [
+          "scale",
+          "-2",
+          "n"
+        ]
+      ]
+    },
+    {
+      "id": "High",
+      "op": "point",
+      "xy": [
+        [
+          "+",
+          [
+            "scale",
+            "2",
+            "n"
+          ],
+          "1"
+        ],
+        [
+          "+",
+          "n",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "NextLow",
+      "op": "point",
+      "xy": [
+        [
+          "-",
+          [
+            "scale",
+            "-1",
+            "n"
+          ],
+          "1"
+        ],
+        [
+          "-",
+          [
+            "scale",
+            "-2",
+            "n"
+          ],
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "NextHigh",
+      "op": "point",
+      "xy": [
+        [
+          "+",
+          [
+            "scale",
+            "2",
+            "n"
+          ],
+          "3"
+        ],
+        [
+          "+",
+          "n",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "LeftHigh",
+      "op": "point",
+      "xy": [
+        [
+          "scale",
+          "-1",
+          "n"
+        ],
+        [
+          "+",
+          "n",
+          "3"
+        ]
+      ]
+    },
+    {
+      "id": "RightLow",
+      "op": "point",
+      "xy": [
+        [
+          "+",
+          [
+            "scale",
+            "2",
+            "n"
+          ],
+          "1"
+        ],
+        [
+          "-",
+          [
+            "scale",
+            "-2",
+            "n"
+          ],
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "BottomLow",
+      "op": "point",
+      "xy": [
+        [
+          "scale",
+          "-1",
+          "n"
+        ],
+        [
+          "-",
+          [
+            "scale",
+            "-2",
+            "n"
+          ],
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "BottomHigh",
+      "op": "point",
+      "xy": [
+        [
+          "+",
+          [
+            "scale",
+            "2",
+            "n"
+          ],
+          "1"
+        ],
+        [
+          "scale",
+          "-2",
+          "n"
+        ]
+      ]
+    },
+    {
+      "id": "TopLow",
+      "op": "point",
+      "xy": [
+        [
+          "scale",
+          "-1",
+          "n"
+        ],
+        [
+          "+",
+          "n",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "TopHigh",
+      "op": "point",
+      "xy": [
+        [
+          "+",
+          [
+            "scale",
+            "2",
+            "n"
+          ],
+          "1"
+        ],
+        [
+          "+",
+          "n",
+          "3"
+        ]
+      ]
+    }
+  ],
+  "observations": {
+    "count": [
+      "area",
+      "Low",
+      "High"
+    ]
+  },
+  "claim": [
+    {
+      "expr": "count",
+      "relation": "eq",
+      "rhs": [
+        "*",
+        [
+          "+",
+          [
+            "scale",
+            "3",
+            "n"
+          ],
+          "1"
+        ],
+        [
+          "+",
+          [
+            "scale",
+            "3",
+            "n"
+          ],
+          "2"
+        ]
+      ]
+    }
+  ],
+  "profile": [
+    "count"
+  ],
+  "cover": "induction",
+  "induction": {
+    "whole": [
+      "Low",
+      "High"
+    ],
+    "next": [
+      "NextLow",
+      "NextHigh"
+    ],
+    "pieces": [
+      [
+        "Low",
+        "High"
+      ],
+      [
+        "NextLow",
+        "LeftHigh"
+      ],
+      [
+        "RightLow",
+        "NextHigh"
+      ],
+      [
+        "BottomLow",
+        "BottomHigh"
+      ],
+      [
+        "TopLow",
+        "TopHigh"
+      ]
+    ],
+    "old_index": 0,
+    "closed_form": [
+      "*",
+      [
+        "+",
+        [
+          "scale",
+          "3",
+          "n"
+        ],
+        "1"
+      ],
+      [
+        "+",
+        [
+          "scale",
+          "3",
+          "n"
+        ],
+        "2"
+      ]
+    ],
+    "increment": [
+      "+",
+      [
+        "scale",
+        "18",
+        "n"
+      ],
+      "18"
+    ],
+    "base": "2"
+  }
+}

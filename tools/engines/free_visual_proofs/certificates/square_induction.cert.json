@@ -1,0 +1,312 @@
+{
+  "evidence": {
+    "axes": [
+      [
+        [],
+        [
+          [
+            "1",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "1",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      ],
+      [
+        [],
+        [
+          [
+            "1",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "1",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      ]
+    ],
+    "order_proofs": [
+      [
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "1",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "coefficient": "1",
+              "factors": [
+                "integer:lower"
+              ],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "1",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "1",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "coefficient": "1",
+              "factors": [
+                "integer:lower"
+              ],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "1",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "spec": {
+    "axioms": [],
+    "claim": [
+      {
+        "expr": "size",
+        "relation": "eq",
+        "rhs": [
+          "pow",
+          "n",
+          2
+        ]
+      }
+    ],
+    "construction": [
+      {
+        "id": "O",
+        "op": "point",
+        "xy": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "id": "N",
+        "op": "point",
+        "xy": [
+          "n",
+          "n"
+        ]
+      },
+      {
+        "id": "Next",
+        "op": "point",
+        "xy": [
+          [
+            "+",
+            "n",
+            "1"
+          ],
+          [
+            "+",
+            "n",
+            "1"
+          ]
+        ]
+      },
+      {
+        "id": "R",
+        "op": "point",
+        "xy": [
+          "n",
+          "0"
+        ]
+      },
+      {
+        "id": "T",
+        "op": "point",
+        "xy": [
+          "0",
+          "n"
+        ]
+      },
+      {
+        "id": "Top",
+        "op": "point",
+        "xy": [
+          "n",
+          [
+            "+",
+            "n",
+            "1"
+          ]
+        ]
+      }
+    ],
+    "cover": "induction",
+    "family": {
+      "kind": "integer",
+      "start": 1,
+      "variable": "n"
+    },
+    "gram": [
+      "1",
+      "0",
+      "1"
+    ],
+    "induction": {
+      "base": "1",
+      "closed_form": [
+        "pow",
+        "n",
+        2
+      ],
+      "increment": [
+        "+",
+        [
+          "scale",
+          "2",
+          "n"
+        ],
+        "1"
+      ],
+      "next": [
+        "O",
+        "Next"
+      ],
+      "old_index": 0,
+      "pieces": [
+        [
+          "O",
+          "N"
+        ],
+        [
+          "R",
+          "Next"
+        ],
+        [
+          "T",
+          "Top"
+        ]
+      ],
+      "whole": [
+        "O",
+        "N"
+      ]
+    },
+    "layout": [],
+    "name": "Square shell induction",
+    "observations": {
+      "size": [
+        "area",
+        "O",
+        "N"
+      ]
+    },
+    "profile": [
+      "size"
+    ],
+    "version": 1
+  },
+  "verdict": "CERTIFIED_FREE_THEOREM",
+  "version": 1
+}

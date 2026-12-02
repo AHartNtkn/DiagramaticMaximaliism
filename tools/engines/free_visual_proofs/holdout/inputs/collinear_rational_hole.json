@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "name": "Blind holdout: triangle noncollinearity with the rational collinear stratum omitted",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": [
+          "2/3"
+        ]
+      }
+    ]
+  },
+  "layout": [],
+  "gram": [
+    "1",
+    "0",
+    "1"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "A",
+      "op": "point",
+      "xy": [
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "B",
+      "op": "point",
+      "xy": [
+        [
+          "scale",
+          "3",
+          "t"
+        ],
+        "4/3"
+      ]
+    }
+  ],
+  "observations": {
+    "double_area": [
+      "orient",
+      "O",
+      "A",
+      "B"
+    ],
+    "area_square": [
+      "pow",
+      [
+        "orient",
+        "O",
+        "A",
+        "B"
+      ],
+      2
+    ]
+  },
+  "claim": [
+    {
+      "expr": "area_square",
+      "relation": "gt"
+    }
+  ],
+  "profile": [
+    "double_area",
+    "area_square"
+  ],
+  "cover": [
+    0,
+    2
+  ]
+}

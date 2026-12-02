@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "name": "Blind holdout: a coordinate median does not imply equal metric sides",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "layout": [
+    "a",
+    "c",
+    "b"
+  ],
+  "gram": [
+    "a",
+    "c",
+    "b"
+  ],
+  "axioms": [
+    {
+      "id": "horizontal_positive",
+      "expr": "a",
+      "relation": "gt"
+    },
+    {
+      "id": "vertical_positive",
+      "expr": "b",
+      "relation": "gt"
+    }
+  ],
+  "construction": [
+    {
+      "id": "A",
+      "op": "point",
+      "xy": [
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "B",
+      "op": "point",
+      "xy": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "Middle",
+      "op": "mix",
+      "terms": [
+        [
+          "1/2",
+          "A"
+        ],
+        [
+          "1/2",
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "Apex",
+      "op": "point",
+      "xy": [
+        "0",
+        "t"
+      ]
+    }
+  ],
+  "observations": {
+    "side_balance": [
+      "-",
+      [
+        "q",
+        "A",
+        "Apex"
+      ],
+      [
+        "q",
+        "B",
+        "Apex"
+      ]
+    ],
+    "median_quadrance": [
+      "q",
+      "Middle",
+      "Apex"
+    ]
+  },
+  "claim": [
+    {
+      "expr": "side_balance",
+      "relation": "eq"
+    }
+  ],
+  "profile": [
+    "side_balance",
+    "median_quadrance"
+  ],
+  "cover": "all"
+}

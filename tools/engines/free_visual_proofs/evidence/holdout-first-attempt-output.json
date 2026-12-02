@@ -1,0 +1,279 @@
+{
+  "protocol": "FIRST_ATTEMPT",
+  "attempt": 1,
+  "started_utc": "2026-12-02T02:28:50.573887+00:00",
+  "freeze_sha256": "5cb296c7a4242ddc6413e21b0a9d32c22b8ba3b39c770ea807d96cfd256322f7",
+  "input_manifest_sha256": "a30f7dc6637ac26ac75406b5d8ed0d08719cb965cc237e4562a908d3cf2b5033",
+  "expected_sha256": "5b132e6a0250ea8ba4a990cfa8081a88cf570dab6de60da6651fc26285a2b2fa",
+  "core_before": {
+    "engine.py": "e8d2e2e2a3f930e8f588e0fdb52f87ae8dea52fc636e6d05d801b3b58e13ef8c",
+    "checker.py": "8075c1ccc8a4335379ac9ed51b50ab1929a751b4bf0a32f5e93076424b6ae6fd",
+    "PROOFS.md": "ca83d4e9b5c4d1663bdfae61cf7da6be7b1b1e41c10f145c3ea2ac1d4c6fcb09",
+    "SCHEMA.md": "737b21fee210be9195d0f68cc638673ab80ee348377d7ae208b384704a7a2705"
+  },
+  "results": [
+    {
+      "file": "parallelogram_offset_continuous.json",
+      "expected_verdict": "CERTIFIED_FREE_THEOREM",
+      "input_sha256": "7e59f51c41cabcd124f87b4fc2f0b24300d646f7d313e21d1b6939b951bae546",
+      "generation": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/engine.py",
+          "/workspace/scratch/bd7c68751824/q99/holdout/inputs/parallelogram_offset_continuous.json",
+          "-o",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/parallelogram_offset_continuous.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"all_inclusion_minimal_supports\": [[\"scale_positive\"]], \"canonical_cells\": 9, \"minimum_cardinality_supports\": [[\"scale_positive\"]], \"minimum_connected_strata\": 5, \"minimum_profile_classes\": 3, \"minimum_support_size\": 1, \"name\": \"Blind holdout: parallelogram identity, unit offset, and oriented-axis profile\", \"status\": \"ACCEPTED_CERTIFICATE\", \"verdict\": \"CERTIFIED_FREE_THEOREM\"}\n",
+        "stderr": ""
+      },
+      "checking": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/checker.py",
+          "--freeze",
+          "/workspace/scratch/bd7c68751824/q99/FREEZE.json",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/parallelogram_offset_continuous.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"all_inclusion_minimal_supports\": [[\"scale_positive\"]], \"canonical_cells\": 9, \"minimum_cardinality_supports\": [[\"scale_positive\"]], \"minimum_connected_strata\": 5, \"minimum_profile_classes\": 3, \"minimum_support_size\": 1, \"name\": \"Blind holdout: parallelogram identity, unit offset, and oriented-axis profile\", \"status\": \"ACCEPTED_CERTIFICATE\", \"verdict\": \"CERTIFIED_FREE_THEOREM\"}\n",
+        "stderr": ""
+      },
+      "result": {
+        "all_inclusion_minimal_supports": [
+          [
+            "scale_positive"
+          ]
+        ],
+        "canonical_cells": 9,
+        "minimum_cardinality_supports": [
+          [
+            "scale_positive"
+          ]
+        ],
+        "minimum_connected_strata": 5,
+        "minimum_profile_classes": 3,
+        "minimum_support_size": 1,
+        "name": "Blind holdout: parallelogram identity, unit offset, and oriented-axis profile",
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "CERTIFIED_FREE_THEOREM"
+      },
+      "passed": true,
+      "certificate_sha256": "fc179c0d94b53b12a71e7b26200026f0d12ed27ce12f5753d71d135e3230a65a"
+    },
+    {
+      "file": "affine_sign_relay_plot.json",
+      "expected_verdict": "REJECTED_POST_HOC_PLOT",
+      "input_sha256": "e96f0a19514e14ca2bd164165aab75774167814c81a89761a966375998649fbc",
+      "generation": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/engine.py",
+          "/workspace/scratch/bd7c68751824/q99/holdout/inputs/affine_sign_relay_plot.json",
+          "-o",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/affine_sign_relay_plot.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"name\": \"Blind holdout: nonlinear sign lookup relayed into a triangle orientation\", \"sign_equivalence\": [{\"observed_value\": \"-3\", \"source_sign\": -1}, {\"observed_value\": \"0\", \"source_sign\": 0}, {\"observed_value\": \"4\", \"source_sign\": 1}], \"status\": \"ACCEPTED_CERTIFICATE\", \"tainted_constructor_count\": 1, \"verdict\": \"REJECTED_POST_HOC_PLOT\"}\n",
+        "stderr": ""
+      },
+      "checking": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/checker.py",
+          "--freeze",
+          "/workspace/scratch/bd7c68751824/q99/FREEZE.json",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/affine_sign_relay_plot.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"name\": \"Blind holdout: nonlinear sign lookup relayed into a triangle orientation\", \"sign_equivalence\": [{\"observed_value\": \"-3\", \"source_sign\": -1}, {\"observed_value\": \"0\", \"source_sign\": 0}, {\"observed_value\": \"4\", \"source_sign\": 1}], \"status\": \"ACCEPTED_CERTIFICATE\", \"tainted_constructor_count\": 1, \"verdict\": \"REJECTED_POST_HOC_PLOT\"}\n",
+        "stderr": ""
+      },
+      "result": {
+        "name": "Blind holdout: nonlinear sign lookup relayed into a triangle orientation",
+        "sign_equivalence": [
+          {
+            "observed_value": "-3",
+            "source_sign": -1
+          },
+          {
+            "observed_value": "0",
+            "source_sign": 0
+          },
+          {
+            "observed_value": "4",
+            "source_sign": 1
+          }
+        ],
+        "status": "ACCEPTED_CERTIFICATE",
+        "tainted_constructor_count": 1,
+        "verdict": "REJECTED_POST_HOC_PLOT"
+      },
+      "passed": true,
+      "certificate_sha256": "ce883b0c7f4b0ef1e557885f8121e37b364f2540be6e58fc79d1fac5eb85041b"
+    },
+    {
+      "file": "collinear_rational_hole.json",
+      "expected_verdict": "REJECTED_INCOMPLETE_STRATA",
+      "input_sha256": "867b4cdf701e232ec3a0ec692b2a1a7a3959a4444e4a27179eea5f5480e47a8b",
+      "generation": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/engine.py",
+          "/workspace/scratch/bd7c68751824/q99/holdout/inputs/collinear_rational_hole.json",
+          "-o",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/collinear_rational_hole.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"claim_values\": [\"0\"], \"counterexample\": {\"t\": \"2/3\"}, \"name\": \"Blind holdout: triangle noncollinearity with the rational collinear stratum omitted\", \"omitted_cell\": 1, \"status\": \"ACCEPTED_CERTIFICATE\", \"verdict\": \"REJECTED_INCOMPLETE_STRATA\"}\n",
+        "stderr": ""
+      },
+      "checking": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/checker.py",
+          "--freeze",
+          "/workspace/scratch/bd7c68751824/q99/FREEZE.json",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/collinear_rational_hole.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"claim_values\": [\"0\"], \"counterexample\": {\"t\": \"2/3\"}, \"name\": \"Blind holdout: triangle noncollinearity with the rational collinear stratum omitted\", \"omitted_cell\": 1, \"status\": \"ACCEPTED_CERTIFICATE\", \"verdict\": \"REJECTED_INCOMPLETE_STRATA\"}\n",
+        "stderr": ""
+      },
+      "result": {
+        "claim_values": [
+          "0"
+        ],
+        "counterexample": {
+          "t": "2/3"
+        },
+        "name": "Blind holdout: triangle noncollinearity with the rational collinear stratum omitted",
+        "omitted_cell": 1,
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "REJECTED_INCOMPLETE_STRATA"
+      },
+      "passed": true,
+      "certificate_sha256": "92170e0d826bc6a1f0fa16d5654117f9b56b5b5a3ae7e9c2d24205a12f61e6e1"
+    },
+    {
+      "file": "four_sided_integer_growth.json",
+      "expected_verdict": "CERTIFIED_FREE_THEOREM",
+      "input_sha256": "6631f2a6ae99752c40145706b7832e139d523c3871ce92bf2adb7ef6242ad659",
+      "generation": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/engine.py",
+          "/workspace/scratch/bd7c68751824/q99/holdout/inputs/four_sided_integer_growth.json",
+          "-o",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/four_sided_integer_growth.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"all_inclusion_minimal_supports\": [[]], \"induction_base\": 0, \"minimum_support_size\": 0, \"name\": \"Blind holdout: four-sided lattice rectangle growth\", \"partition_atoms\": 9, \"preservation\": \"identity inclusion of the old half-open integer rectangle\", \"status\": \"ACCEPTED_CERTIFICATE\", \"stratum_minimality\": \"profile-stratum minimization is only claimed for the real-family fragment\", \"target_truth_classes\": 1, \"verdict\": \"CERTIFIED_FREE_THEOREM\"}\n",
+        "stderr": ""
+      },
+      "checking": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/checker.py",
+          "--freeze",
+          "/workspace/scratch/bd7c68751824/q99/FREEZE.json",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/four_sided_integer_growth.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"all_inclusion_minimal_supports\": [[]], \"induction_base\": 0, \"minimum_support_size\": 0, \"name\": \"Blind holdout: four-sided lattice rectangle growth\", \"partition_atoms\": 9, \"preservation\": \"identity inclusion of the old half-open integer rectangle\", \"status\": \"ACCEPTED_CERTIFICATE\", \"stratum_minimality\": \"profile-stratum minimization is only claimed for the real-family fragment\", \"target_truth_classes\": 1, \"verdict\": \"CERTIFIED_FREE_THEOREM\"}\n",
+        "stderr": ""
+      },
+      "result": {
+        "all_inclusion_minimal_supports": [
+          []
+        ],
+        "induction_base": 0,
+        "minimum_support_size": 0,
+        "name": "Blind holdout: four-sided lattice rectangle growth",
+        "partition_atoms": 9,
+        "preservation": "identity inclusion of the old half-open integer rectangle",
+        "status": "ACCEPTED_CERTIFICATE",
+        "stratum_minimality": "profile-stratum minimization is only claimed for the real-family fragment",
+        "target_truth_classes": 1,
+        "verdict": "CERTIFIED_FREE_THEOREM"
+      },
+      "passed": true,
+      "certificate_sha256": "3aefbe1eaa265e841f7f2b2db87100c2f6b7826cfbc749390f7d85939307e3a2"
+    },
+    {
+      "file": "bilateral_metric_gap.json",
+      "expected_verdict": "REJECTED_INSUFFICIENT_SUBSTRATE",
+      "input_sha256": "27ee96311f44410f659453b42a990bf6610595052b39505d6c293e13174aefa6",
+      "generation": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/engine.py",
+          "/workspace/scratch/bd7c68751824/q99/holdout/inputs/bilateral_metric_gap.json",
+          "-o",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/bilateral_metric_gap.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"countermodel\": {\"claim_values\": [\"-4\"], \"gram\": [\"1\", \"1\", \"1\"], \"universe\": \"R^2 with its standard affine operations\", \"values\": {\"a\": \"1\", \"b\": \"1\", \"c\": \"1\", \"t\": \"-1\"}}, \"name\": \"Blind holdout: a coordinate median does not imply equal metric sides\", \"status\": \"ACCEPTED_CERTIFICATE\", \"verdict\": \"REJECTED_INSUFFICIENT_SUBSTRATE\"}\n",
+        "stderr": ""
+      },
+      "checking": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-I",
+          "/workspace/scratch/bd7c68751824/q99/checker.py",
+          "--freeze",
+          "/workspace/scratch/bd7c68751824/q99/FREEZE.json",
+          "/workspace/scratch/bd7c68751824/q99/holdout/certificates/bilateral_metric_gap.cert.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"countermodel\": {\"claim_values\": [\"-4\"], \"gram\": [\"1\", \"1\", \"1\"], \"universe\": \"R^2 with its standard affine operations\", \"values\": {\"a\": \"1\", \"b\": \"1\", \"c\": \"1\", \"t\": \"-1\"}}, \"name\": \"Blind holdout: a coordinate median does not imply equal metric sides\", \"status\": \"ACCEPTED_CERTIFICATE\", \"verdict\": \"REJECTED_INSUFFICIENT_SUBSTRATE\"}\n",
+        "stderr": ""
+      },
+      "result": {
+        "countermodel": {
+          "claim_values": [
+            "-4"
+          ],
+          "gram": [
+            "1",
+            "1",
+            "1"
+          ],
+          "universe": "R^2 with its standard affine operations",
+          "values": {
+            "a": "1",
+            "b": "1",
+            "c": "1",
+            "t": "-1"
+          }
+        },
+        "name": "Blind holdout: a coordinate median does not imply equal metric sides",
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "REJECTED_INSUFFICIENT_SUBSTRATE"
+      },
+      "passed": true,
+      "certificate_sha256": "aa0accfbace58b8ad59cc5b491be59064d1bdbef7b3eb9d0ad445f13663e8766"
+    }
+  ],
+  "status": "PASS",
+  "core_after": {
+    "engine.py": "e8d2e2e2a3f930e8f588e0fdb52f87ae8dea52fc636e6d05d801b3b58e13ef8c",
+    "checker.py": "8075c1ccc8a4335379ac9ed51b50ab1929a751b4bf0a32f5e93076424b6ae6fd",
+    "PROOFS.md": "ca83d4e9b5c4d1663bdfae61cf7da6be7b1b1e41c10f145c3ea2ac1d4c6fcb09",
+    "SCHEMA.md": "737b21fee210be9195d0f68cc638673ab80ee348377d7ae208b384704a7a2705"
+  },
+  "core_unchanged": true,
+  "passed": 5,
+  "total": 5,
+  "finished_utc": "2026-12-02T02:28:51.163338+00:00"
+}

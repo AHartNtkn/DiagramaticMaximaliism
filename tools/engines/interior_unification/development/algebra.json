@@ -1,0 +1,1371 @@
+{
+  "version": "q98-finite-1",
+  "title": "Retractions, native closure, and an active normalized algebra",
+  "structures": [
+    {
+      "id": "T",
+      "sorts": {
+        "s": 2
+      },
+      "ops": [
+        {
+          "id": "m",
+          "in": [
+            "s",
+            "s"
+          ],
+          "out": "s",
+          "table": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "z",
+          "in": [],
+          "out": "s",
+          "table": [
+            [
+              0
+            ]
+          ]
+        }
+      ],
+      "rels": []
+    },
+    {
+      "id": "S",
+      "sorts": {
+        "s": 3
+      },
+      "ops": [
+        {
+          "id": "m",
+          "in": [
+            "s",
+            "s"
+          ],
+          "out": "s",
+          "table": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "z",
+          "in": [],
+          "out": "s",
+          "table": [
+            [
+              0
+            ]
+          ]
+        }
+      ],
+      "rels": []
+    },
+    {
+      "id": "U",
+      "sorts": {
+        "s": 2
+      },
+      "ops": [
+        {
+          "id": "m",
+          "in": [
+            "s",
+            "s"
+          ],
+          "out": "s",
+          "table": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "id": "z",
+          "in": [],
+          "out": "s",
+          "table": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f",
+          "in": [
+            "s"
+          ],
+          "out": "s",
+          "table": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "rels": []
+    },
+    {
+      "id": "V",
+      "sorts": {
+        "s": 3
+      },
+      "ops": [
+        {
+          "id": "m",
+          "in": [
+            "s",
+            "s"
+          ],
+          "out": "s",
+          "table": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "id": "z",
+          "in": [],
+          "out": "s",
+          "table": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "id": "f",
+          "in": [
+            "s"
+          ],
+          "out": "s",
+          "table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "rels": []
+    }
+  ],
+  "arrows": [
+    {
+      "id": "d",
+      "source": "S",
+      "target": "T",
+      "map": {
+        "s": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "r",
+      "source": "V",
+      "target": "U",
+      "map": {
+        "s": [
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "i",
+      "source": "T",
+      "target": "T",
+      "map": {
+        "s": [
+          0,
+          1
+        ]
+      },
+      "injective": 1,
+      "reflect": 1
+    }
+  ],
+  "identities": [
+    "i"
+  ],
+  "compositions": [
+    {
+      "id": "unit",
+      "first": "d",
+      "second": "i",
+      "composite": "d"
+    }
+  ],
+  "axioms": [
+    {
+      "id": "T_assoc",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "T",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "T",
+          "sort": "s"
+        },
+        {
+          "name": "z",
+          "structure": "T",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "T",
+          "m",
+          [
+            [
+              "op",
+              "T",
+              "m",
+              [
+                [
+                  "var",
+                  "x"
+                ],
+                [
+                  "var",
+                  "y"
+                ]
+              ]
+            ],
+            [
+              "var",
+              "z"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "T",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "op",
+              "T",
+              "m",
+              [
+                [
+                  "var",
+                  "y"
+                ],
+                [
+                  "var",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "T_idempotent",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "T",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "T",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    },
+    {
+      "id": "T_commutative",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "T",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "T",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "T",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "T",
+          "m",
+          [
+            [
+              "var",
+              "y"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "S_assoc",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "S",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "S",
+          "sort": "s"
+        },
+        {
+          "name": "z",
+          "structure": "S",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "S",
+          "m",
+          [
+            [
+              "op",
+              "S",
+              "m",
+              [
+                [
+                  "var",
+                  "x"
+                ],
+                [
+                  "var",
+                  "y"
+                ]
+              ]
+            ],
+            [
+              "var",
+              "z"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "S",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "op",
+              "S",
+              "m",
+              [
+                [
+                  "var",
+                  "y"
+                ],
+                [
+                  "var",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "S_idempotent",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "S",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "S",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    },
+    {
+      "id": "S_commutative",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "S",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "S",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "S",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "S",
+          "m",
+          [
+            [
+              "var",
+              "y"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "U_assoc",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "U",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "U",
+          "sort": "s"
+        },
+        {
+          "name": "z",
+          "structure": "U",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "U",
+          "m",
+          [
+            [
+              "op",
+              "U",
+              "m",
+              [
+                [
+                  "var",
+                  "x"
+                ],
+                [
+                  "var",
+                  "y"
+                ]
+              ]
+            ],
+            [
+              "var",
+              "z"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "U",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "op",
+              "U",
+              "m",
+              [
+                [
+                  "var",
+                  "y"
+                ],
+                [
+                  "var",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "U_idempotent",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "U",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "U",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    },
+    {
+      "id": "U_commutative",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "U",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "U",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "U",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "U",
+          "m",
+          [
+            [
+              "var",
+              "y"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "V_assoc",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "V",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "V",
+          "sort": "s"
+        },
+        {
+          "name": "z",
+          "structure": "V",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "V",
+          "m",
+          [
+            [
+              "op",
+              "V",
+              "m",
+              [
+                [
+                  "var",
+                  "x"
+                ],
+                [
+                  "var",
+                  "y"
+                ]
+              ]
+            ],
+            [
+              "var",
+              "z"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "V",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "op",
+              "V",
+              "m",
+              [
+                [
+                  "var",
+                  "y"
+                ],
+                [
+                  "var",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "V_idempotent",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "V",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "V",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    },
+    {
+      "id": "V_commutative",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "V",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "V",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "V",
+          "m",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "V",
+          "m",
+          [
+            [
+              "var",
+              "y"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "normalizers": [
+    {
+      "id": "identity_S",
+      "structure": "S",
+      "map": {
+        "s": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "identity_V",
+      "structure": "V",
+      "map": {
+        "s": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "closed",
+      "structure": "S",
+      "map": {
+        "s": [
+          0,
+          0,
+          2
+        ]
+      },
+      "observation": {
+        "s": [
+          0,
+          0,
+          1
+        ]
+      },
+      "steps": {
+        "s": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "rank": {
+        "s": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "active",
+      "structure": "V",
+      "map": {
+        "s": [
+          0,
+          0,
+          2
+        ]
+      },
+      "observation": {
+        "s": [
+          0,
+          0,
+          1
+        ]
+      },
+      "steps": {
+        "s": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "rank": {
+        "s": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "coherent",
+      "structure": "V",
+      "map": {
+        "s": [
+          0,
+          0,
+          2
+        ]
+      },
+      "observation": {
+        "s": [
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "native",
+      "structure": "S",
+      "laws": [
+        {
+          "id": "idempotence",
+          "vars": [
+            {
+              "name": "x",
+              "structure": "S",
+              "sort": "s"
+            }
+          ],
+          "sort": "s",
+          "left": [
+            "op",
+            "S",
+            "m",
+            [
+              [
+                "var",
+                "x"
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ]
+          ],
+          "right": [
+            "var",
+            "x"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "normalizer": "identity_S",
+          "level": 0
+        },
+        {
+          "normalizer": "closed",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "structure": "V",
+      "laws": [
+        {
+          "id": "fixed",
+          "vars": [
+            {
+              "name": "x",
+              "structure": "V",
+              "sort": "s"
+            }
+          ],
+          "sort": "s",
+          "left": [
+            "op",
+            "V",
+            "f",
+            [
+              [
+                "var",
+                "x"
+              ]
+            ]
+          ],
+          "right": [
+            "var",
+            "x"
+          ]
+        },
+        {
+          "id": "idempotence",
+          "vars": [
+            {
+              "name": "x",
+              "structure": "V",
+              "sort": "s"
+            }
+          ],
+          "sort": "s",
+          "left": [
+            "op",
+            "V",
+            "m",
+            [
+              [
+                "var",
+                "x"
+              ],
+              [
+                "var",
+                "x"
+              ]
+            ]
+          ],
+          "right": [
+            "var",
+            "x"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "normalizer": "identity_V",
+          "level": 0
+        },
+        {
+          "normalizer": "active",
+          "level": 1
+        }
+      ]
+    },
+    {
+      "id": "global_catalogue",
+      "structure": "V",
+      "laws": [
+        {
+          "id": "fixed",
+          "vars": [
+            {
+              "name": "x",
+              "structure": "V",
+              "sort": "s"
+            }
+          ],
+          "sort": "s",
+          "left": [
+            "op",
+            "V",
+            "f",
+            [
+              [
+                "var",
+                "x"
+              ]
+            ]
+          ],
+          "right": [
+            "var",
+            "x"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "normalizer": "coherent",
+          "level": 2
+        }
+      ]
+    },
+    {
+      "id": "unattainable_catalogue",
+      "structure": "V",
+      "laws": [
+        {
+          "id": "constant",
+          "vars": [
+            {
+              "name": "x",
+              "structure": "V",
+              "sort": "s"
+            }
+          ],
+          "sort": "s",
+          "left": [
+            "op",
+            "V",
+            "z",
+            []
+          ],
+          "right": [
+            "var",
+            "x"
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "normalizer": "identity_V",
+          "level": 0
+        },
+        {
+          "normalizer": "active",
+          "level": 1
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "section",
+      "source": "T",
+      "target": "S",
+      "over": "d"
+    },
+    {
+      "id": "raw_section",
+      "source": "U",
+      "target": "V",
+      "over": "r"
+    }
+  ],
+  "polarities": [
+    {
+      "id": "P",
+      "task": "section"
+    },
+    {
+      "id": "N",
+      "task": "raw_section"
+    },
+    {
+      "id": "C",
+      "rows": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "columns": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "predicate": [
+        "le",
+        [
+          "var",
+          "x0"
+        ],
+        [
+          "var",
+          "y0"
+        ]
+      ],
+      "seed_rows": [
+        1
+      ],
+      "seed_columns": [
+        0
+      ],
+      "concepts": [
+        {
+          "rows": [
+            0
+          ],
+          "columns": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "transports": [
+    {
+      "id": "unit",
+      "source": "P",
+      "target": "P",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "transport_compositions": [
+    {
+      "id": "unit_law",
+      "first": "unit",
+      "second": "unit",
+      "composite": "unit"
+    }
+  ]
+}

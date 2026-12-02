@@ -1,0 +1,43 @@
+Development events observed before freeze
+========================================
+
+1. Wrote SCHEMA.md, four development inputs and their reproducible generator,
+   test_suite.py, and forgery_suite.py before writing engine.py or checker.py.
+   Ran python3 -I test_suite.py: 7 failures, all reporting missing engine.py.
+   Ran python3 -I forgery_suite.py: 28 failures, all reporting missing executables.
+
+2. Implemented generator and separately written isolated checker. The initial
+   7 behavioral tests and 28 adversarial tests passed. The generator compiles
+   expression evaluators and uses itertools.product; the verifier interprets
+   expressions and directly checks native-map constraints. Its final assignment
+   enumerator uses an independent iterative odometer.
+
+3. Added absorption-profile data and test before adding profile support.
+   test_minimal_declared_absorption_profile_uses_one_whole_law_bundle failed
+   with generator REJECT: invalid fields. Added typed native-law bundles and
+   finite declared-resource minima; 8 behavioral and 35 adversarial tests passed.
+
+4. Regression tests exposed and then verified fixes for four concrete issues:
+   - 1500 singleton variables: the original recursive verifier enumeration
+     rejected an admitted finite input with maximum recursion depth exceeded.
+     Replaced recursion with iterative odometer enumeration.
+   - A computed observation exceeding the 1024-bit JSON integer bound:
+     generator originally wrote a receipt rejected by its verifier parser.
+     Both scalar output encoders now enforce the receipt's numeric bound.
+   - An explicit null reading arrow: generator originally treated null as
+     omission while verifier rejected it. Generator now validates a supplied ID.
+   - A profile law with 18 binary variables and no candidate normalizers:
+     verifier originally accepted a manually constructed receipt without
+     exercising the >200000-assignment bound. Variable-domain bounds are now
+     checked eagerly, independently of candidate presence.
+
+5. Added an independent S3 bridge test: enumerate all 720 permutations, compare
+   the complete set of 48 linear-extension rank vectors with the input catalogue,
+   and verify that the three displayed extensions reflect every ordered pair.
+   This test passed without changing that catalogue or the selected extensions.
+
+6. Final pre-freeze command output is preserved verbatim in TEST-RESULTS.txt.
+   It regenerates all four adjacent receipts, runs the default isolated verifier,
+   and runs all 13 behavioral tests and 35 adversarial tests.
+
+No fifth probe or freeze manifest was created by the kernel implementer.

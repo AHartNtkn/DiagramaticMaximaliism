@@ -1,0 +1,122 @@
+{
+  "evidence": {
+    "values": {
+      "a": "1",
+      "c": "1/2",
+      "b": "1",
+      "t": "1"
+    }
+  },
+  "spec": {
+    "axioms": [
+      {
+        "expr": "a",
+        "id": "horizontal_positive",
+        "relation": "gt"
+      },
+      {
+        "expr": "b",
+        "id": "vertical_positive",
+        "relation": "gt"
+      }
+    ],
+    "claim": [
+      {
+        "expr": "side_balance",
+        "relation": "eq"
+      }
+    ],
+    "construction": [
+      {
+        "id": "A",
+        "op": "point",
+        "xy": [
+          "-1",
+          "0"
+        ]
+      },
+      {
+        "id": "B",
+        "op": "point",
+        "xy": [
+          "1",
+          "0"
+        ]
+      },
+      {
+        "id": "Middle",
+        "op": "mix",
+        "terms": [
+          [
+            "1/2",
+            "A"
+          ],
+          [
+            "1/2",
+            "B"
+          ]
+        ]
+      },
+      {
+        "id": "Apex",
+        "op": "point",
+        "xy": [
+          "0",
+          "t"
+        ]
+      }
+    ],
+    "cover": "all",
+    "family": {
+      "kind": "real",
+      "parameters": [
+        {
+          "cuts": [
+            "0"
+          ],
+          "lower": null,
+          "name": "t",
+          "upper": null
+        }
+      ]
+    },
+    "gram": [
+      "a",
+      "c",
+      "b"
+    ],
+    "layout": [
+      "a",
+      "c",
+      "b"
+    ],
+    "name": "Blind holdout: a coordinate median does not imply equal metric sides",
+    "observations": {
+      "median_quadrance": [
+        "q",
+        "Middle",
+        "Apex"
+      ],
+      "side_balance": [
+        "-",
+        [
+          "q",
+          "A",
+          "Apex"
+        ],
+        [
+          "q",
+          "B",
+          "Apex"
+        ]
+      ]
+    },
+    "profile": [
+      "side_balance",
+      "median_quadrance"
+    ],
+    "version": 1
+  },
+  "verdict": "REJECTED_INSUFFICIENT_SUBSTRATE",
+  "version": 1
+}

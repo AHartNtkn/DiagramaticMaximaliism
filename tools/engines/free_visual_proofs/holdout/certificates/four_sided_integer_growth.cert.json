@@ -1,0 +1,586 @@
+{
+  "evidence": {
+    "axes": [
+      [
+        [
+          [
+            "-1",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "-1",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "-1",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "1",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "3",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "2",
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            "-2",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "-2",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "-2",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "2",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            "3",
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            "1",
+            [
+              1,
+              0
+            ]
+          ]
+        ]
+      ]
+    ],
+    "order_proofs": [
+      [
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "1",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "1",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "coefficient": "3",
+              "factors": [
+                "integer:lower"
+              ],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "2",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      [
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "2",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "2",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "coefficient": "3",
+              "factors": [
+                "integer:lower"
+              ],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "equalities": [],
+          "terms": [
+            {
+              "coefficient": "1",
+              "factors": [],
+              "square": [
+                [
+                  "1",
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    ]
+  },
+  "spec": {
+    "axioms": [],
+    "claim": [
+      {
+        "expr": "count",
+        "relation": "eq",
+        "rhs": [
+          "*",
+          [
+            "+",
+            [
+              "scale",
+              "3",
+              "n"
+            ],
+            "1"
+          ],
+          [
+            "+",
+            [
+              "scale",
+              "3",
+              "n"
+            ],
+            "2"
+          ]
+        ]
+      }
+    ],
+    "construction": [
+      {
+        "id": "Low",
+        "op": "point",
+        "xy": [
+          [
+            "scale",
+            "-1",
+            "n"
+          ],
+          [
+            "scale",
+            "-2",
+            "n"
+          ]
+        ]
+      },
+      {
+        "id": "High",
+        "op": "point",
+        "xy": [
+          [
+            "+",
+            [
+              "scale",
+              "2",
+              "n"
+            ],
+            "1"
+          ],
+          [
+            "+",
+            "n",
+            "2"
+          ]
+        ]
+      },
+      {
+        "id": "NextLow",
+        "op": "point",
+        "xy": [
+          [
+            "-",
+            [
+              "scale",
+              "-1",
+              "n"
+            ],
+            "1"
+          ],
+          [
+            "-",
+            [
+              "scale",
+              "-2",
+              "n"
+            ],
+            "2"
+          ]
+        ]
+      },
+      {
+        "id": "NextHigh",
+        "op": "point",
+        "xy": [
+          [
+            "+",
+            [
+              "scale",
+              "2",
+              "n"
+            ],
+            "3"
+          ],
+          [
+            "+",
+            "n",
+            "3"
+          ]
+        ]
+      },
+      {
+        "id": "LeftHigh",
+        "op": "point",
+        "xy": [
+          [
+            "scale",
+            "-1",
+            "n"
+          ],
+          [
+            "+",
+            "n",
+            "3"
+          ]
+        ]
+      },
+      {
+        "id": "RightLow",
+        "op": "point",
+        "xy": [
+          [
+            "+",
+            [
+              "scale",
+              "2",
+              "n"
+            ],
+            "1"
+          ],
+          [
+            "-",
+            [
+              "scale",
+              "-2",
+              "n"
+            ],
+            "2"
+          ]
+        ]
+      },
+      {
+        "id": "BottomLow",
+        "op": "point",
+        "xy": [
+          [
+            "scale",
+            "-1",
+            "n"
+          ],
+          [
+            "-",
+            [
+              "scale",
+              "-2",
+              "n"
+            ],
+            "2"
+          ]
+        ]
+      },
+      {
+        "id": "BottomHigh",
+        "op": "point",
+        "xy": [
+          [
+            "+",
+            [
+              "scale",
+              "2",
+              "n"
+            ],
+            "1"
+          ],
+          [
+            "scale",
+            "-2",
+            "n"
+          ]
+        ]
+      },
+      {
+        "id": "TopLow",
+        "op": "point",
+        "xy": [
+          [
+            "scale",
+            "-1",
+            "n"
+          ],
+          [
+            "+",
+            "n",
+            "2"
+          ]
+        ]
+      },
+      {
+        "id": "TopHigh",
+        "op": "point",
+        "xy": [
+          [
+            "+",
+            [
+              "scale",
+              "2",
+              "n"
+            ],
+            "1"
+          ],
+          [
+            "+",
+            "n",
+            "3"
+          ]
+        ]
+      }
+    ],
+    "cover": "induction",
+    "family": {
+      "kind": "integer",
+      "start": 0,
+      "variable": "n"
+    },
+    "gram": [
+      "1",
+      "0",
+      "1"
+    ],
+    "induction": {
+      "base": "2",
+      "closed_form": [
+        "*",
+        [
+          "+",
+          [
+            "scale",
+            "3",
+            "n"
+          ],
+          "1"
+        ],
+        [
+          "+",
+          [
+            "scale",
+            "3",
+            "n"
+          ],
+          "2"
+        ]
+      ],
+      "increment": [
+        "+",
+        [
+          "scale",
+          "18",
+          "n"
+        ],
+        "18"
+      ],
+      "next": [
+        "NextLow",
+        "NextHigh"
+      ],
+      "old_index": 0,
+      "pieces": [
+        [
+          "Low",
+          "High"
+        ],
+        [
+          "NextLow",
+          "LeftHigh"
+        ],
+        [
+          "RightLow",
+          "NextHigh"
+        ],
+        [
+          "BottomLow",
+          "BottomHigh"
+        ],
+        [
+          "TopLow",
+          "TopHigh"
+        ]
+      ],
+      "whole": [
+        "Low",
+        "High"
+      ]
+    },
+    "layout": [],
+    "name": "Blind holdout: four-sided lattice rectangle growth",
+    "observations": {
+      "count": [
+        "area",
+        "Low",
+        "High"
+      ]
+    },
+    "profile": [
+      "count"
+    ],
+    "version": 1
+  },
+  "verdict": "CERTIFIED_FREE_THEOREM",
+  "version": 1
+}

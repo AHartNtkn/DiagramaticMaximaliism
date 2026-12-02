@@ -1,0 +1,183 @@
+[
+  {
+    "probe": "answer_lookup",
+    "exit": 0,
+    "result": {
+      "name": "Lookup of an answer sign",
+      "sign_equivalence": [
+        {
+          "observed_value": "-8",
+          "source_sign": -1
+        },
+        {
+          "observed_value": "0",
+          "source_sign": 0
+        },
+        {
+          "observed_value": "14",
+          "source_sign": 1
+        }
+      ],
+      "status": "ACCEPTED_CERTIFICATE",
+      "tainted_constructor_count": 1,
+      "verdict": "REJECTED_POST_HOC_PLOT"
+    }
+  },
+  {
+    "probe": "answer_rail",
+    "exit": 0,
+    "result": {
+      "name": "Relayed answer rail",
+      "sign_equivalence": [
+        {
+          "observed_value": "-2",
+          "source_sign": -1
+        },
+        {
+          "observed_value": "0",
+          "source_sign": 0
+        },
+        {
+          "observed_value": "2",
+          "source_sign": 1
+        }
+      ],
+      "status": "ACCEPTED_CERTIFICATE",
+      "tainted_constructor_count": 1,
+      "verdict": "REJECTED_POST_HOC_PLOT"
+    }
+  },
+  {
+    "probe": "collapsed_crossing",
+    "exit": 0,
+    "result": {
+      "claim_values": [
+        "0",
+        "0"
+      ],
+      "counterexample": {
+        "t": "0"
+      },
+      "name": "Proper crossing with collapsed segment",
+      "omitted_cell": 0,
+      "status": "ACCEPTED_CERTIFICATE",
+      "verdict": "REJECTED_INCOMPLETE_STRATA"
+    }
+  },
+  {
+    "probe": "false_prefix",
+    "exit": 0,
+    "result": {
+      "actual_count": "16",
+      "claimed_count": "52",
+      "counterexample": {
+        "n": "4"
+      },
+      "name": "Three-step polynomial deception",
+      "status": "ACCEPTED_CERTIFICATE",
+      "verdict": "REJECTED_INCOMPLETE_STRATA"
+    }
+  },
+  {
+    "probe": "midpoint",
+    "exit": 0,
+    "result": {
+      "all_inclusion_minimal_supports": [
+        [
+          "unit_vertical"
+        ],
+        [
+          "positive_vertical"
+        ],
+        [
+          "nonnegative_vertical"
+        ]
+      ],
+      "canonical_cells": 3,
+      "minimum_cardinality_supports": [
+        [
+          "unit_vertical"
+        ],
+        [
+          "positive_vertical"
+        ],
+        [
+          "nonnegative_vertical"
+        ]
+      ],
+      "minimum_connected_strata": 3,
+      "minimum_profile_classes": 2,
+      "minimum_support_size": 1,
+      "name": "Midpoint convexity",
+      "status": "ACCEPTED_CERTIFICATE",
+      "verdict": "CERTIFIED_FREE_THEOREM"
+    }
+  },
+  {
+    "probe": "pythagorean_strong",
+    "exit": 0,
+    "result": {
+      "all_inclusion_minimal_supports": [
+        [
+          "orthogonal_axes"
+        ]
+      ],
+      "canonical_cells": 1,
+      "minimum_cardinality_supports": [
+        [
+          "orthogonal_axes"
+        ]
+      ],
+      "minimum_connected_strata": 1,
+      "minimum_profile_classes": 1,
+      "minimum_support_size": 1,
+      "name": "Pythagorean metric calibration",
+      "status": "ACCEPTED_CERTIFICATE",
+      "verdict": "CERTIFIED_FREE_THEOREM"
+    }
+  },
+  {
+    "probe": "pythagorean_weak",
+    "exit": 0,
+    "result": {
+      "countermodel": {
+        "claim_values": [
+          "2"
+        ],
+        "gram": [
+          "0",
+          "1",
+          "0"
+        ],
+        "universe": "R^2 with its standard affine operations",
+        "values": {
+          "g00": "0",
+          "g01": "1",
+          "g11": "0",
+          "t": "1"
+        }
+      },
+      "name": "Pythagorean claim in the affine bilinear substrate",
+      "status": "ACCEPTED_CERTIFICATE",
+      "verdict": "REJECTED_INSUFFICIENT_SUBSTRATE"
+    }
+  },
+  {
+    "probe": "square_induction",
+    "exit": 0,
+    "result": {
+      "all_inclusion_minimal_supports": [
+        []
+      ],
+      "induction_base": 1,
+      "minimum_support_size": 0,
+      "name": "Square shell induction",
+      "partition_atoms": 4,
+      "preservation": "identity inclusion of the old half-open integer rectangle",
+      "status": "ACCEPTED_CERTIFICATE",
+      "stratum_minimality": "profile-stratum minimization is only claimed for the real-family fragment",
+      "target_truth_classes": 1,
+      "verdict": "CERTIFIED_FREE_THEOREM"
+    }
+  }
+]

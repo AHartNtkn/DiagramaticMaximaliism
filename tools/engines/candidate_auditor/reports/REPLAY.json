@@ -1,0 +1,49 @@
+{
+  "core_sha256": {
+    "PROOFS.md": "300c4f9ed2f609a10ffb5bc3632eb1f3d92d056157e7c907f124b708e0dec063",
+    "SCHEMA.md": "954c93eabdd2f64d6a63404c77684878a7d2efb66d2327b6f5cb65b3ae242976",
+    "checker.py": "1496f2d2d440f65ae23f1fb212e6fe9093dce7365460389241b17e8818e30c98",
+    "engine.py": "0a1dd5f8683f0d05b87e54db8af7fe8d27cd77c407a03a653c16647503ad1b0f"
+  },
+  "schema": "q100.replay/1",
+  "status": "passed",
+  "steps": [
+    {
+      "arguments": [],
+      "returncode": 0,
+      "script": "verify_freeze.py",
+      "stderr": "",
+      "stdout": "{\"frozen_files\": 22, \"manifest_sha256\": \"af59e0b958574f4e647e15066016dc0a3a18f4b60ddc21c8a14f0a3a04d206fe\", \"status\": \"passed\"}\n"
+    },
+    {
+      "arguments": [],
+      "returncode": 0,
+      "script": "test_suite.py",
+      "stderr": "test_adversarial_certificates_are_rejected (__main__.AuditTests.test_adversarial_certificates_are_rejected) ... ok\ntest_all_successful_minimal_hierarchy_witnesses (__main__.AuditTests.test_all_successful_minimal_hierarchy_witnesses) ... ok\ntest_anchor_constraints_must_transport_on_whole_orbit (__main__.AuditTests.test_anchor_constraints_must_transport_on_whole_orbit) ... ok\ntest_bad_nearest_selection_has_negative_signed_margin (__main__.AuditTests.test_bad_nearest_selection_has_negative_signed_margin) ... ok\ntest_boolean_coordinate_index_is_rejected (__main__.AuditTests.test_boolean_coordinate_index_is_rejected) ... ok\ntest_checker_runs_as_only_program_file (__main__.AuditTests.test_checker_runs_as_only_program_file) ... ok\ntest_discriminative_predicate_is_not_an_unseen_visual_cue (__main__.AuditTests.test_discriminative_predicate_is_not_an_unseen_visual_cue) ... ok\ntest_empty_legal_domain_cannot_prove_laws_by_vacuity (__main__.AuditTests.test_empty_legal_domain_cannot_prove_laws_by_vacuity) ... ok\ntest_exact_task_radius_and_legal_drag (__main__.AuditTests.test_exact_task_radius_and_legal_drag) ... ok\ntest_grid_midpoint_ties_toward_positive_infinity (__main__.AuditTests.test_grid_midpoint_ties_toward_positive_infinity) ... ok\ntest_hidden_invariant_is_not_observable (__main__.AuditTests.test_hidden_invariant_is_not_observable) ... ok\ntest_illegal_move_does_not_refute_cue (__main__.AuditTests.test_illegal_move_does_not_refute_cue) ... ok\ntest_lawful_lens_can_choose_nonequivariantly (__main__.AuditTests.test_lawful_lens_can_choose_nonequivariantly) ... ok\ntest_local_external_and_unsupported_tiers_are_distinct (__main__.AuditTests.test_local_external_and_unsupported_tiers_are_distinct) ... ok\ntest_no_float_assert_or_nonstdlib_import_in_production (__main__.AuditTests.test_no_float_assert_or_nonstdlib_import_in_production) ... ok\ntest_public_literal_probe_expectations (__main__.AuditTests.test_public_literal_probe_expectations) ... ok\ntest_renaming_candidates_does_not_change_diagnostics (__main__.AuditTests.test_renaming_candidates_does_not_change_diagnostics) ... ok\ntest_selected_lift_equivariance_is_checked (__main__.AuditTests.test_selected_lift_equivariance_is_checked) ... ok\ntest_short_circuit_does_not_evaluate_dead_division (__main__.AuditTests.test_short_circuit_does_not_evaluate_dead_division) ... ok\ntest_strict_input_types_and_closed_fields (__main__.AuditTests.test_strict_input_types_and_closed_fields) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 12.633s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "arguments": [],
+      "returncode": 0,
+      "script": "checker_algorithms_test.py",
+      "stderr": "",
+      "stdout": "exhaustive one-command transition systems: 1796\nexhaustive two-command three-state systems: 5832\nexhaustive three-state, three-cue task/observation declarations: 20480\n"
+    },
+    {
+      "arguments": [
+        "--replay"
+      ],
+      "returncode": 0,
+      "script": "run_holdout.py",
+      "stderr": "",
+      "stdout": "{\"attempt\": 1, \"checks\": 111, \"core_unchanged\": true, \"mode\": \"replay\", \"status\": \"passed\"}\n"
+    },
+    {
+      "arguments": [],
+      "returncode": 0,
+      "script": "verify_freeze.py",
+      "stderr": "",
+      "stdout": "{\"frozen_files\": 22, \"manifest_sha256\": \"af59e0b958574f4e647e15066016dc0a3a18f4b60ddc21c8a14f0a3a04d206fe\", \"status\": \"passed\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "evidence": {
+    "layout": {
+      "g00": "1",
+      "g01": "0",
+      "g11": "1"
+    },
+    "profiles": [
+      {
+        "cell": 0,
+        "proofs": [
+          {
+            "equalities": [
+              {
+                "assumption": "axiom:orthogonal_axes",
+                "multiplier": [
+                  [
+                    "2",
+                    [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  ]
+                ]
+              }
+            ],
+            "terms": []
+          }
+        ],
+        "signs": [
+          0
+        ]
+      }
+    ],
+    "subsets": [
+      {
+        "kind": "model",
+        "mask": 0,
+        "values": {
+          "g00": "0",
+          "g01": "1",
+          "g11": "0",
+          "t": "1"
+        }
+      },
+      {
+        "kind": "model",
+        "mask": 1,
+        "values": {
+          "g00": "1",
+          "g01": "1",
+          "g11": "0",
+          "t": "1"
+        }
+      },
+      {
+        "cells": [
+          {
+            "cell": 0,
+            "proofs": [
+              {
+                "equalities": [
+                  {
+                    "assumption": "axiom:orthogonal_axes",
+                    "multiplier": [
+                      [
+                        "2",
+                        [
+                          0,
+                          0,
+                          0,
+                          1,
+                          0
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                "terms": []
+              }
+            ]
+          }
+        ],
+        "kind": "proof",
+        "mask": 2
+      },
+      {
+        "cells": [
+          {
+            "cell": 0,
+            "proofs": [
+              {
+                "equalities": [
+                  {
+                    "assumption": "axiom:orthogonal_axes",
+                    "multiplier": [
+                      [
+                        "2",
+                        [
+                          0,
+                          0,
+                          0,
+                          1,
+                          0
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                "terms": []
+              }
+            ]
+          }
+        ],
+        "kind": "proof",
+        "mask": 3
+      },
+      {
+        "kind": "model",
+        "mask": 4,
+        "values": {
+          "g00": "0",
+          "g01": "1",
+          "g11": "1",
+          "t": "1"
+        }
+      },
+      {
+        "kind": "model",
+        "mask": 5,
+        "values": {
+          "g00": "1",
+          "g01": "1",
+          "g11": "1",
+          "t": "1"
+        }
+      },
+      {
+        "cells": [
+          {
+            "cell": 0,
+            "proofs": [
+              {
+                "equalities": [
+                  {
+                    "assumption": "axiom:orthogonal_axes",
+                    "multiplier": [
+                      [
+                        "2",
+                        [
+                          0,
+                          0,
+                          0,
+                          1,
+                          0
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                "terms": []
+              }
+            ]
+          }
+        ],
+        "kind": "proof",
+        "mask": 6
+      },
+      {
+        "cells": [
+          {
+            "cell": 0,
+            "proofs": [
+              {
+                "equalities": [
+                  {
+                    "assumption": "axiom:orthogonal_axes",
+                    "multiplier": [
+                      [
+                        "2",
+                        [
+                          0,
+                          0,
+                          0,
+                          1,
+                          0
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                "terms": []
+              }
+            ]
+          }
+        ],
+        "kind": "proof",
+        "mask": 7
+      }
+    ]
+  },
+  "spec": {
+    "axioms": [
+      {
+        "expr": [
+          "-",
+          "g00",
+          "1"
+        ],
+        "id": "x_unit",
+        "relation": "eq"
+      },
+      {
+        "expr": "g01",
+        "id": "orthogonal_axes",
+        "relation": "eq"
+      },
+      {
+        "expr": [
+          "-",
+          "g11",
+          "1"
+        ],
+        "id": "y_unit",
+        "relation": "eq"
+      }
+    ],
+    "claim": [
+      {
+        "expr": "defect",
+        "relation": "eq"
+      }
+    ],
+    "construction": [
+      {
+        "id": "O",
+        "op": "point",
+        "xy": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "id": "U",
+        "op": "point",
+        "xy": [
+          "t",
+          "0"
+        ]
+      },
+      {
+        "id": "V",
+        "op": "point",
+        "xy": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "from": "O",
+        "id": "W",
+        "op": "translate",
+        "point": "U",
+        "to": "V"
+      }
+    ],
+    "cover": "all",
+    "family": {
+      "kind": "real",
+      "parameters": [
+        {
+          "cuts": [],
+          "lower": null,
+          "name": "t",
+          "upper": null
+        }
+      ]
+    },
+    "gram": [
+      "g00",
+      "g01",
+      "g11"
+    ],
+    "layout": [
+      "g00",
+      "g01",
+      "g11"
+    ],
+    "name": "Pythagorean metric calibration",
+    "observations": {
+      "defect": [
+        "-",
+        [
+          "q",
+          "O",
+          "W"
+        ],
+        [
+          "+",
+          [
+            "q",
+            "O",
+            "U"
+          ],
+          [
+            "q",
+            "O",
+            "V"
+          ]
+        ]
+      ]
+    },
+    "profile": [
+      "defect"
+    ],
+    "version": 1
+  },
+  "verdict": "CERTIFIED_FREE_THEOREM",
+  "version": 1
+}

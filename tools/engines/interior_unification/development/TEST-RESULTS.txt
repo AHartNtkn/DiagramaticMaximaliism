@@ -1,0 +1,87 @@
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I /workspace/scratch/8cc08904b196/q98/engine.py --input /workspace/scratch/8cc08904b196/q98/development/algebra.json --output /workspace/scratch/8cc08904b196/q98/development/algebra.receipt.json
+exit=0
+GENERATED /workspace/scratch/8cc08904b196/q98/development/algebra.receipt.json
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I /workspace/scratch/8cc08904b196/q98/engine.py --input /workspace/scratch/8cc08904b196/q98/development/convex.json --output /workspace/scratch/8cc08904b196/q98/development/convex.receipt.json
+exit=0
+GENERATED /workspace/scratch/8cc08904b196/q98/development/convex.receipt.json
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I /workspace/scratch/8cc08904b196/q98/engine.py --input /workspace/scratch/8cc08904b196/q98/development/order.json --output /workspace/scratch/8cc08904b196/q98/development/order.receipt.json
+exit=0
+GENERATED /workspace/scratch/8cc08904b196/q98/development/order.receipt.json
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I /workspace/scratch/8cc08904b196/q98/engine.py --input /workspace/scratch/8cc08904b196/q98/development/topology.json --output /workspace/scratch/8cc08904b196/q98/development/topology.receipt.json
+exit=0
+GENERATED /workspace/scratch/8cc08904b196/q98/development/topology.receipt.json
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I /workspace/scratch/8cc08904b196/q98/checker.py
+exit=0
+VERIFIED algebra.json
+VERIFIED convex.json
+VERIFIED order.json
+VERIFIED topology.json
+VERIFIED 4 input(s); unfrozen development run
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I /workspace/scratch/8cc08904b196/q98/test_suite.py
+exit=0
+test_checker_has_no_sibling_dependency_and_works_optimized (__main__.KernelBehavior.test_checker_has_no_sibling_dependency_and_works_optimized) ... ok
+test_computed_receipt_number_overflow_is_rejected_before_emission (__main__.KernelBehavior.test_computed_receipt_number_overflow_is_rejected_before_emission) ... ok
+test_declared_extension_catalogue_is_complete_and_three_maps_reflect (__main__.KernelBehavior.test_declared_extension_catalogue_is_complete_and_three_maps_reflect) ... ok
+test_development_exact_counts_and_independent_replay (__main__.KernelBehavior.test_development_exact_counts_and_independent_replay) ... ok
+test_empty_assignment_and_empty_test_family (__main__.KernelBehavior.test_empty_assignment_and_empty_test_family) ... ok
+test_executable_syntax_uses_no_asserts_floats_or_domain_dispatch (__main__.KernelBehavior.test_executable_syntax_uses_no_asserts_floats_or_domain_dispatch) ... ok
+test_galois_closures_and_transport_defect (__main__.KernelBehavior.test_galois_closures_and_transport_defect) ... ok
+test_image_and_active_normalization_are_distinguished (__main__.KernelBehavior.test_image_and_active_normalization_are_distinguished) ... ok
+test_long_singleton_variable_family_is_not_truncated (__main__.KernelBehavior.test_long_singleton_variable_family_is_not_truncated) ... ok
+test_minimal_declared_absorption_profile_uses_one_whole_law_bundle (__main__.KernelBehavior.test_minimal_declared_absorption_profile_uses_one_whole_law_bundle) ... ok
+test_noncollapse_is_computed (__main__.KernelBehavior.test_noncollapse_is_computed) ... ok
+test_null_reading_arrow_is_not_silently_omitted (__main__.KernelBehavior.test_null_reading_arrow_is_not_silently_omitted) ... ok
+test_profile_domain_bound_cannot_hide_behind_empty_candidates (__main__.KernelBehavior.test_profile_domain_bound_cannot_hide_behind_empty_candidates) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.572s
+
+OK
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 -I /workspace/scratch/8cc08904b196/q98/forgery_suite.py
+exit=0
+test_boolean_as_integer (__main__.ForgeryRejection.test_boolean_as_integer) ... ok
+test_broken_chu_equation (__main__.ForgeryRejection.test_broken_chu_equation) ... ok
+test_broken_functorial_equation (__main__.ForgeryRejection.test_broken_functorial_equation) ... ok
+test_broken_polarity_concept_axiom (__main__.ForgeryRejection.test_broken_polarity_concept_axiom) ... ok
+test_broken_transport_composition (__main__.ForgeryRejection.test_broken_transport_composition) ... ok
+test_broken_universal_axiom (__main__.ForgeryRejection.test_broken_universal_axiom) ... ok
+test_duplicate_json_key (__main__.ForgeryRejection.test_duplicate_json_key) ... ok
+test_duplicate_native_operation_row (__main__.ForgeryRejection.test_duplicate_native_operation_row) ... ok
+test_duplicate_numerically_equal_rational_domain_values (__main__.ForgeryRejection.test_duplicate_numerically_equal_rational_domain_values) ... ok
+test_false_minimal_absorption_tier (__main__.ForgeryRejection.test_false_minimal_absorption_tier) ... ok
+test_false_observation_factorization (__main__.ForgeryRejection.test_false_observation_factorization) ... ok
+test_false_polarity_closure_receipt (__main__.ForgeryRejection.test_false_polarity_closure_receipt) ... ok
+test_false_raw_closure (__main__.ForgeryRejection.test_false_raw_closure) ... ok
+test_false_solution_count (__main__.ForgeryRejection.test_false_solution_count) ... ok
+test_forged_dual_empty_cover (__main__.ForgeryRejection.test_forged_dual_empty_cover) ... ok
+test_forged_dual_out_of_range (__main__.ForgeryRejection.test_forged_dual_out_of_range) ... ok
+test_forged_section (__main__.ForgeryRejection.test_forged_section) ... ok
+test_invalid_term_cannot_hide_in_boolean_shortcut (__main__.ForgeryRejection.test_invalid_term_cannot_hide_in_boolean_shortcut) ... ok
+test_json_float (__main__.ForgeryRejection.test_json_float) ... ok
+test_malicious_rational_dictionary_fields (__main__.ForgeryRejection.test_malicious_rational_dictionary_fields) ... ok
+test_non_total_native_operation (__main__.ForgeryRejection.test_non_total_native_operation) ... ok
+test_noncongruent_normalizer (__main__.ForgeryRejection.test_noncongruent_normalizer) ... ok
+test_nonfinite_json_number (__main__.ForgeryRejection.test_nonfinite_json_number) ... ok
+test_nonhomomorphic_arrow (__main__.ForgeryRejection.test_nonhomomorphic_arrow) ... ok
+test_nonidentity_normalizer_cannot_claim_level_zero (__main__.ForgeryRejection.test_nonidentity_normalizer_cannot_claim_level_zero) ... ok
+test_nonterminating_repair_rank (__main__.ForgeryRejection.test_nonterminating_repair_rank) ... ok
+test_normalizer_cannot_be_laundered_between_structures (__main__.ForgeryRejection.test_normalizer_cannot_be_laundered_between_structures) ... ok
+test_predicates_cannot_be_used_as_numeric_arguments (__main__.ForgeryRejection.test_predicates_cannot_be_used_as_numeric_arguments) ... ok
+test_rational_zero_denominator (__main__.ForgeryRejection.test_rational_zero_denominator) ... ok
+test_sorted_native_law_term_rejects_arithmetic_substitution (__main__.ForgeryRejection.test_sorted_native_law_term_rejects_arithmetic_substitution) ... ok
+test_tampered_transport_receipt (__main__.ForgeryRejection.test_tampered_transport_receipt) ... ok
+test_unknown_field (__main__.ForgeryRejection.test_unknown_field) ... ok
+test_unknown_receipt_field (__main__.ForgeryRejection.test_unknown_receipt_field) ... ok
+test_unreachable_normal_form (__main__.ForgeryRejection.test_unreachable_normal_form) ... ok
+test_wrong_input_digest (__main__.ForgeryRejection.test_wrong_input_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.893s
+
+OK

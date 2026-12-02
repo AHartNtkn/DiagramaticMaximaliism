@@ -1,0 +1,4395 @@
+{
+  "attempt": 1,
+  "checks": 111,
+  "core_unchanged": true,
+  "expected_sha256": "937b918d50f6e2fc9258a2c62edc109dacffad3b1e728fb977a2760480bad704",
+  "failed_checks": [],
+  "freeze_sha256": "af59e0b958574f4e647e15066016dc0a3a18f4b60ddc21c8a14f0a3a04d206fe",
+  "frozen_files": [
+    "CHECKER_REVIEW.md",
+    "HOLDOUT_PROTOCOL.md",
+    "PROBES.md",
+    "PROOFS.md",
+    "README.md",
+    "SCHEMA.md",
+    "checker.py",
+    "checker_algorithms_test.py",
+    "engine.py",
+    "forgery_suite.py",
+    "probe_builder.py",
+    "probes/01_table_vs_intrinsic.json",
+    "probes/02_static_vs_drag.json",
+    "probes/03_history_vs_reset.json",
+    "probes/04_coupling_conditioning.json",
+    "probes/05_stabilizer_obstruction.json",
+    "probes/expected.json",
+    "run_all.py",
+    "run_holdout.py",
+    "test_probes.py",
+    "test_suite.py",
+    "verify_freeze.py"
+  ],
+  "input_sha256": "2cfad256a5106643892339507c66e333240f26dc49abe59d1c072ca2893f53b4",
+  "mode": "first",
+  "planted_defects": [
+    "Accidental cue: observable layout predicate is incidental, falsely implies the semantic high label at two legal states, and has a same-semantic one-command refutation at every true start.",
+    "Incompatible multiview repair: each view repair is a retraction, but one sends the illegal third-coordinate level upward while global repair sends it downward, producing four noncommutation witnesses.",
+    "Quantization kernel collapse: positive task separation and positive grid margin coexist with four cross-task output collisions after snapping."
+  ],
+  "report_sha256": "3e3d3f986fbbe1b34f6529737c49de49c569c2eb1074a14b9a5421da66c84f41",
+  "results": [
+    {
+      "actual": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "0",
+          "149/23"
+        ],
+        [
+          "0",
+          "89/19",
+          "0"
+        ],
+        [
+          "0",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "89/19",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "0",
+          "0"
+        ],
+        [
+          "45/17",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "0",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "0"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "149/23"
+        ]
+      ],
+      "expected": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "0",
+          "149/23"
+        ],
+        [
+          "0",
+          "89/19",
+          "0"
+        ],
+        [
+          "0",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "89/19",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "0",
+          "0"
+        ],
+        [
+          "45/17",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "0",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "0"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "149/23"
+        ]
+      ],
+      "name": "candidate.ambient_states",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "states",
+        "ambient"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11
+      ],
+      "expected": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11
+      ],
+      "name": "candidate.legal_states",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "states",
+        "legal"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.semantic_reading_sound",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coverage",
+        "sound"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "candidate.layout_multiplicity_disclosed",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coverage",
+        "exact"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "A": [
+          "64d2c3c629a5ba8d211463d6"
+        ],
+        "E": [
+          "b836f7fef616d69d9a460bb4"
+        ],
+        "L": [],
+        "U": []
+      },
+      "expected": {
+        "A": [
+          "64d2c3c629a5ba8d211463d6"
+        ],
+        "E": [
+          "b836f7fef616d69d9a460bb4"
+        ],
+        "L": [],
+        "U": []
+      },
+      "name": "candidate.law_tiers",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "laws",
+        "partition"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "expected": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "name": "candidate.enforced_law_raw_failures",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "laws",
+        "details",
+        1,
+        "raw_bad"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.table_free",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "laws",
+        "table_free"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        0,
+        0,
+        2,
+        3,
+        3,
+        5,
+        6,
+        6,
+        8,
+        9,
+        9,
+        11
+      ],
+      "expected": [
+        0,
+        0,
+        2,
+        3,
+        3,
+        5,
+        6,
+        6,
+        8,
+        9,
+        9,
+        11
+      ],
+      "name": "candidate.repair_targets",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "repair",
+        "targets"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.repair_total",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "repair",
+        "total"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.repair_retraction",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "repair",
+        "retraction"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "E0": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E1": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E2": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E3": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ]
+      },
+      "expected": {
+        "E0": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E1": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E2": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E3": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ]
+      },
+      "name": "candidate.epistemic_partitions",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "partitions"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "state": 0,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 2,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 3,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 5,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 6,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 8,
+          "targets": [
+            8,
+            11
+          ]
+        },
+        {
+          "state": 9,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 11,
+          "targets": [
+            8,
+            11
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "state": 0,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 2,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 3,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 5,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 6,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 8,
+          "targets": [
+            8,
+            11
+          ]
+        },
+        {
+          "state": 9,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 11,
+          "targets": [
+            8,
+            11
+          ]
+        }
+      ],
+      "name": "candidate.ordinary_reachability",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "reachability"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "name": "candidate.invariant_atoms",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "invariant_atoms"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "name": "candidate.observable_invariant_atoms",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "observable_invariant_atoms"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "end": 3,
+          "output_changed": true,
+          "start": 0,
+          "states": [
+            0,
+            3
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 5,
+          "output_changed": true,
+          "start": 2,
+          "states": [
+            2,
+            5
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 0,
+          "output_changed": true,
+          "start": 3,
+          "states": [
+            3,
+            0
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 2,
+          "output_changed": true,
+          "start": 5,
+          "states": [
+            5,
+            2
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 9,
+          "output_changed": true,
+          "start": 6,
+          "states": [
+            6,
+            9
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 11,
+          "output_changed": true,
+          "start": 8,
+          "states": [
+            8,
+            11
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 6,
+          "output_changed": true,
+          "start": 9,
+          "states": [
+            9,
+            6
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 8,
+          "output_changed": true,
+          "start": 11,
+          "states": [
+            11,
+            8
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "end": 3,
+          "output_changed": true,
+          "start": 0,
+          "states": [
+            0,
+            3
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 5,
+          "output_changed": true,
+          "start": 2,
+          "states": [
+            2,
+            5
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 0,
+          "output_changed": true,
+          "start": 3,
+          "states": [
+            3,
+            0
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 2,
+          "output_changed": true,
+          "start": 5,
+          "states": [
+            5,
+            2
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 9,
+          "output_changed": true,
+          "start": 6,
+          "states": [
+            6,
+            9
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 11,
+          "output_changed": true,
+          "start": 8,
+          "states": [
+            8,
+            11
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 6,
+          "output_changed": true,
+          "start": 9,
+          "states": [
+            9,
+            6
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 8,
+          "output_changed": true,
+          "start": 11,
+          "states": [
+            11,
+            8
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        }
+      ],
+      "name": "candidate.finite_base_returns",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "base_returns"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.cue_observable",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "observable"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": "pass",
+      "expected": "pass",
+      "name": "candidate.second_view_commutes",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        1,
+        "status"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.raw_modality_adequate",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "modalities",
+        0,
+        "adequate"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.numeric_modality_adequate",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "modalities",
+        2,
+        "adequate"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "name": "candidate.dimension",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "dimension"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "value": "5237/1702",
+        "witness": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "value": "5237/1702",
+        "witness": [
+          0,
+          1
+        ]
+      },
+      "name": "candidate.finite_drag_clearance",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "drag_clearance"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "value": "6/37",
+        "witness": {
+          "competitor": 11,
+          "selected": 9,
+          "state": 10
+        }
+      },
+      "expected": {
+        "value": "6/37",
+        "witness": {
+          "competitor": 11,
+          "selected": 9,
+          "state": 10
+        }
+      },
+      "name": "candidate.signed_voronoi_margin",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "voronoi_margin"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "candidate.actual_cue_access_sound",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "quality",
+        "cue_access_sound"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "candidate.gesture_injective",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "noninjective"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "candidate.gestures_legal",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "illegal_moves"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "candidate.meaning_semantic",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "meaning_not_semantic"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "candidate.view_legal_range",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "range_bad"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "candidate.view_fixes_legal_projections",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "nonfixed"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "candidate.viewport_contract",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "viewport_bad"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "semantic": [
+            "0"
+          ],
+          "states": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "semantic": [
+            "45/17"
+          ],
+          "states": [
+            6,
+            8,
+            9,
+            11
+          ]
+        }
+      ],
+      "expected": {
+        "semantic": [
+          "0"
+        ],
+        "states": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      "name": "candidate.semantic_zero_fiber",
+      "op": "contains",
+      "passed": true,
+      "path": [
+        "coverage",
+        "fibers"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "semantic": [
+            "0"
+          ],
+          "states": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "semantic": [
+            "45/17"
+          ],
+          "states": [
+            6,
+            8,
+            9,
+            11
+          ]
+        }
+      ],
+      "expected": {
+        "semantic": [
+          "45/17"
+        ],
+        "states": [
+          6,
+          8,
+          9,
+          11
+        ]
+      },
+      "name": "candidate.semantic_high_fiber",
+      "op": "contains",
+      "passed": true,
+      "path": [
+        "coverage",
+        "fibers"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "0",
+          "149/23"
+        ],
+        [
+          "0",
+          "89/19",
+          "0"
+        ],
+        [
+          "0",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "89/19",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "0",
+          "0"
+        ],
+        [
+          "45/17",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "0",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "0"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "149/23"
+        ]
+      ],
+      "expected": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "0",
+          "149/23"
+        ],
+        [
+          "0",
+          "89/19",
+          "0"
+        ],
+        [
+          "0",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "0",
+          "89/19",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "0",
+          "0"
+        ],
+        [
+          "45/17",
+          "0",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "0",
+          "149/23"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "0"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "5237/1702"
+        ],
+        [
+          "45/17",
+          "89/19",
+          "149/23"
+        ]
+      ],
+      "name": "repair.ambient_states",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "states",
+        "ambient"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11
+      ],
+      "expected": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11
+      ],
+      "name": "repair.legal_states",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "states",
+        "legal"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.semantic_reading_sound",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coverage",
+        "sound"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "repair.layout_multiplicity_disclosed",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coverage",
+        "exact"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "A": [
+          "64d2c3c629a5ba8d211463d6"
+        ],
+        "E": [
+          "b836f7fef616d69d9a460bb4"
+        ],
+        "L": [],
+        "U": []
+      },
+      "expected": {
+        "A": [
+          "64d2c3c629a5ba8d211463d6"
+        ],
+        "E": [
+          "b836f7fef616d69d9a460bb4"
+        ],
+        "L": [],
+        "U": []
+      },
+      "name": "repair.law_tiers",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "laws",
+        "partition"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "expected": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "name": "repair.enforced_law_raw_failures",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "laws",
+        "details",
+        1,
+        "raw_bad"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.table_free",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "laws",
+        "table_free"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        0,
+        0,
+        2,
+        3,
+        3,
+        5,
+        6,
+        6,
+        8,
+        9,
+        9,
+        11
+      ],
+      "expected": [
+        0,
+        0,
+        2,
+        3,
+        3,
+        5,
+        6,
+        6,
+        8,
+        9,
+        9,
+        11
+      ],
+      "name": "repair.repair_targets",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "repair",
+        "targets"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.repair_total",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "repair",
+        "total"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.repair_retraction",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "repair",
+        "retraction"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "E0": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E1": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E2": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E3": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ]
+      },
+      "expected": {
+        "E0": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E1": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E2": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ],
+        "E3": [
+          [
+            0
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            11
+          ]
+        ]
+      },
+      "name": "repair.epistemic_partitions",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "partitions"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "state": 0,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 2,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 3,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 5,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 6,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 8,
+          "targets": [
+            8,
+            11
+          ]
+        },
+        {
+          "state": 9,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 11,
+          "targets": [
+            8,
+            11
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "state": 0,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 2,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 3,
+          "targets": [
+            0,
+            3
+          ]
+        },
+        {
+          "state": 5,
+          "targets": [
+            2,
+            5
+          ]
+        },
+        {
+          "state": 6,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 8,
+          "targets": [
+            8,
+            11
+          ]
+        },
+        {
+          "state": 9,
+          "targets": [
+            6,
+            9
+          ]
+        },
+        {
+          "state": 11,
+          "targets": [
+            8,
+            11
+          ]
+        }
+      ],
+      "name": "repair.ordinary_reachability",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "reachability"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "name": "repair.invariant_atoms",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "invariant_atoms"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "name": "repair.observable_invariant_atoms",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "observable_invariant_atoms"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "end": 3,
+          "output_changed": true,
+          "start": 0,
+          "states": [
+            0,
+            3
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 5,
+          "output_changed": true,
+          "start": 2,
+          "states": [
+            2,
+            5
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 0,
+          "output_changed": true,
+          "start": 3,
+          "states": [
+            3,
+            0
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 2,
+          "output_changed": true,
+          "start": 5,
+          "states": [
+            5,
+            2
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 9,
+          "output_changed": true,
+          "start": 6,
+          "states": [
+            6,
+            9
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 11,
+          "output_changed": true,
+          "start": 8,
+          "states": [
+            8,
+            11
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 6,
+          "output_changed": true,
+          "start": 9,
+          "states": [
+            9,
+            6
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 8,
+          "output_changed": true,
+          "start": 11,
+          "states": [
+            11,
+            8
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "end": 3,
+          "output_changed": true,
+          "start": 0,
+          "states": [
+            0,
+            3
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 5,
+          "output_changed": true,
+          "start": 2,
+          "states": [
+            2,
+            5
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 0,
+          "output_changed": true,
+          "start": 3,
+          "states": [
+            3,
+            0
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 2,
+          "output_changed": true,
+          "start": 5,
+          "states": [
+            5,
+            2
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 9,
+          "output_changed": true,
+          "start": 6,
+          "states": [
+            6,
+            9
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 11,
+          "output_changed": true,
+          "start": 8,
+          "states": [
+            8,
+            11
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 6,
+          "output_changed": true,
+          "start": 9,
+          "states": [
+            9,
+            6
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 8,
+          "output_changed": true,
+          "start": 11,
+          "states": [
+            11,
+            8
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        }
+      ],
+      "name": "repair.finite_base_returns",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "base_returns"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.cue_observable",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "observable"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": "pass",
+      "expected": "pass",
+      "name": "repair.second_view_commutes",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        1,
+        "status"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.raw_modality_adequate",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "modalities",
+        0,
+        "adequate"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.numeric_modality_adequate",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "modalities",
+        2,
+        "adequate"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "name": "repair.dimension",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "dimension"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "value": "5237/1702",
+        "witness": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "value": "5237/1702",
+        "witness": [
+          0,
+          1
+        ]
+      },
+      "name": "repair.finite_drag_clearance",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "drag_clearance"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "value": "6/37",
+        "witness": {
+          "competitor": 11,
+          "selected": 9,
+          "state": 10
+        }
+      },
+      "expected": {
+        "value": "6/37",
+        "witness": {
+          "competitor": 11,
+          "selected": 9,
+          "state": 10
+        }
+      },
+      "name": "repair.signed_voronoi_margin",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "voronoi_margin"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.actual_cue_access_sound",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "quality",
+        "cue_access_sound"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.gesture_injective",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "noninjective"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.gestures_legal",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "illegal_moves"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.meaning_semantic",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "meaning_not_semantic"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.view_legal_range",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "range_bad"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.view_fixes_legal_projections",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "nonfixed"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.viewport_contract",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "viewport_bad"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "semantic": [
+            "0"
+          ],
+          "states": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "semantic": [
+            "45/17"
+          ],
+          "states": [
+            6,
+            8,
+            9,
+            11
+          ]
+        }
+      ],
+      "expected": {
+        "semantic": [
+          "0"
+        ],
+        "states": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      "name": "repair.semantic_zero_fiber",
+      "op": "contains",
+      "passed": true,
+      "path": [
+        "coverage",
+        "fibers"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "semantic": [
+            "0"
+          ],
+          "states": [
+            0,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "semantic": [
+            "45/17"
+          ],
+          "states": [
+            6,
+            8,
+            9,
+            11
+          ]
+        }
+      ],
+      "expected": {
+        "semantic": [
+          "45/17"
+        ],
+        "states": [
+          6,
+          8,
+          9,
+          11
+        ]
+      },
+      "name": "repair.semantic_high_fiber",
+      "op": "contains",
+      "passed": true,
+      "path": [
+        "coverage",
+        "fibers"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        3,
+        5,
+        9,
+        11
+      ],
+      "expected": [
+        3,
+        5,
+        9,
+        11
+      ],
+      "name": "candidate.accidental_cue_true_states",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "true"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "candidate.accidental_cue_not_invariant",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "invariant"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        3,
+        5
+      ],
+      "expected": [
+        3,
+        5
+      ],
+      "name": "candidate.unwarranted_semantic_implication",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "warrant_bad"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "class": "Incidental",
+          "state": 3
+        },
+        {
+          "class": "Incidental",
+          "state": 5
+        },
+        {
+          "class": "Incidental",
+          "state": 9
+        },
+        {
+          "class": "Incidental",
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "class": "Incidental",
+          "state": 3
+        },
+        {
+          "class": "Incidental",
+          "state": 5
+        },
+        {
+          "class": "Incidental",
+          "state": 9
+        },
+        {
+          "class": "Incidental",
+          "state": 11
+        }
+      ],
+      "name": "candidate.catalogue_incidental",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "classification"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "class": "Incidental",
+          "state": 3
+        },
+        {
+          "class": "Incidental",
+          "state": 5
+        },
+        {
+          "class": "Incidental",
+          "state": 9
+        },
+        {
+          "class": "Incidental",
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "class": "Incidental",
+          "state": 3
+        },
+        {
+          "class": "Incidental",
+          "state": 5
+        },
+        {
+          "class": "Incidental",
+          "state": 9
+        },
+        {
+          "class": "Incidental",
+          "state": 11
+        }
+      ],
+      "name": "candidate.raw_incidental",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "raw_classification"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "end": 0,
+          "start": 3,
+          "states": [
+            3,
+            0
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 2,
+          "start": 5,
+          "states": [
+            5,
+            2
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 6,
+          "start": 9,
+          "states": [
+            9,
+            6
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 8,
+          "start": 11,
+          "states": [
+            11,
+            8
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        }
+      ],
+      "expected": [
+        {
+          "end": 0,
+          "start": 3,
+          "states": [
+            3,
+            0
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 2,
+          "start": 5,
+          "states": [
+            5,
+            2
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 6,
+          "start": 9,
+          "states": [
+            9,
+            6
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        },
+        {
+          "end": 8,
+          "start": 11,
+          "states": [
+            11,
+            8
+          ],
+          "word": [
+            "g:adb687f80eac0d1f1e585e97"
+          ]
+        }
+      ],
+      "name": "candidate.shortest_same_instance_refutations",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "refutations"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [],
+          "state": 6
+        },
+        {
+          "certificates": [],
+          "state": 8
+        },
+        {
+          "certificates": [],
+          "state": 9
+        },
+        {
+          "certificates": [],
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [],
+          "state": 6
+        },
+        {
+          "certificates": [],
+          "state": 8
+        },
+        {
+          "certificates": [],
+          "state": 9
+        },
+        {
+          "certificates": [],
+          "state": 11
+        }
+      ],
+      "name": "candidate.no_catalogue_task_certificates",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "minimal_cue_certificates"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [],
+          "state": 6
+        },
+        {
+          "certificates": [],
+          "state": 8
+        },
+        {
+          "certificates": [],
+          "state": 9
+        },
+        {
+          "certificates": [],
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [],
+          "state": 6
+        },
+        {
+          "certificates": [],
+          "state": 8
+        },
+        {
+          "certificates": [],
+          "state": 9
+        },
+        {
+          "certificates": [],
+          "state": 11
+        }
+      ],
+      "name": "candidate.no_raw_task_certificates",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "raw_minimal_cue_certificates"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": "fail",
+      "expected": "fail",
+      "name": "candidate.valid_view_retraction_noncommutes",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "status"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 1
+        },
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 4
+        },
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 7
+        },
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 10
+        }
+      ],
+      "expected": [
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 1
+        },
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 4
+        },
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 7
+        },
+        {
+          "left": [
+            "0"
+          ],
+          "right": [
+            "149/23"
+          ],
+          "state": 10
+        }
+      ],
+      "name": "candidate.all_noncommutation_witnesses",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "bad"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "left": [
+          "0"
+        ],
+        "right": [
+          "149/23"
+        ],
+        "state": 1
+      },
+      "expected": {
+        "left": [
+          "0"
+        ],
+        "right": [
+          "149/23"
+        ],
+        "state": 1
+      },
+      "name": "candidate.least_ambient_noncommutation_witness",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "first"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "candidate.synchronization_unsound",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "sync_sound"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "value": "2/19",
+        "witness": [
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "value": "2/19",
+        "witness": [
+          0,
+          6
+        ]
+      },
+      "name": "candidate.positive_task_separation",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "task_separation"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "value": "2/19",
+        "witness": [
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "value": "2/19",
+        "witness": [
+          0,
+          6
+        ]
+      },
+      "name": "candidate.state_separation",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "state_separation"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "value": "1/19",
+        "witness": [
+          0,
+          6
+        ]
+      },
+      "expected": {
+        "value": "1/19",
+        "witness": [
+          0,
+          6
+        ]
+      },
+      "name": "candidate.sharp_task_radius",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "task_radius"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": {
+        "value": "15/38",
+        "witness": {
+          "coordinate": 0,
+          "snap": "0",
+          "state": 11
+        }
+      },
+      "expected": {
+        "value": "15/38",
+        "witness": {
+          "coordinate": 0,
+          "snap": "0",
+          "state": 11
+        }
+      },
+      "name": "candidate.positive_grid_margin_despite_collision",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "grid_margin"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "candidate.grid_kernel_not_task_preserving",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "modalities",
+        1,
+        "adequate"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          6
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "name": "candidate.exact_grid_task_collisions",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "modalities",
+        1,
+        "bad_pairs"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "candidate.all_true_starts_refuted",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "unrefuted"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 0,
+          "target": 3
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 2,
+          "target": 5
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 3,
+          "target": 0
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 5,
+          "target": 2
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 6,
+          "target": 9
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 8,
+          "target": 11
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 9,
+          "target": 6
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 11,
+          "target": 8
+        }
+      ],
+      "expected": 8,
+      "name": "candidate.cue_edge_cut_size",
+      "op": "length",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "walls"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 0,
+          "target": 3
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 2,
+          "target": 5
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 3,
+          "target": 0
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 5,
+          "target": 2
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 6,
+          "target": 9
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 8,
+          "target": 11
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 9,
+          "target": 6
+        },
+        {
+          "command": "g:adb687f80eac0d1f1e585e97",
+          "cue": "024439ebb84353a9abc57d1d",
+          "state": 11,
+          "target": 8
+        }
+      ],
+      "expected": {
+        "command": "g:adb687f80eac0d1f1e585e97",
+        "cue": "024439ebb84353a9abc57d1d",
+        "state": 3,
+        "target": 0
+      },
+      "name": "candidate.cue_edge_witness",
+      "op": "contains",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "walls"
+      ],
+      "target": "f48bc943954645a00feaa091"
+    },
+    {
+      "actual": [
+        6,
+        8,
+        9,
+        11
+      ],
+      "expected": [
+        6,
+        8,
+        9,
+        11
+      ],
+      "name": "repair.semantic_cue_true_states",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "true"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.semantic_cue_invariant",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "invariant"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "class": "Discriminative",
+          "state": 6
+        },
+        {
+          "class": "Discriminative",
+          "state": 8
+        },
+        {
+          "class": "Discriminative",
+          "state": 9
+        },
+        {
+          "class": "Discriminative",
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "class": "Discriminative",
+          "state": 6
+        },
+        {
+          "class": "Discriminative",
+          "state": 8
+        },
+        {
+          "class": "Discriminative",
+          "state": 9
+        },
+        {
+          "class": "Discriminative",
+          "state": 11
+        }
+      ],
+      "name": "repair.catalogue_discriminative",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "classification"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "class": "Discriminative",
+          "state": 6
+        },
+        {
+          "class": "Discriminative",
+          "state": 8
+        },
+        {
+          "class": "Discriminative",
+          "state": 9
+        },
+        {
+          "class": "Discriminative",
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "class": "Discriminative",
+          "state": 6
+        },
+        {
+          "class": "Discriminative",
+          "state": 8
+        },
+        {
+          "class": "Discriminative",
+          "state": 9
+        },
+        {
+          "class": "Discriminative",
+          "state": 11
+        }
+      ],
+      "name": "repair.raw_discriminative",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "raw_classification"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        6,
+        8,
+        9,
+        11
+      ],
+      "expected": [
+        6,
+        8,
+        9,
+        11
+      ],
+      "name": "repair.exhausted_true_starts",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "unrefuted"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 6
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 8
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 9
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 6
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 8
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 9
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 11
+        }
+      ],
+      "name": "repair.catalogue_certificates",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "minimal_cue_certificates"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 6
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 8
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 9
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 11
+        }
+      ],
+      "expected": [
+        {
+          "certificates": [],
+          "state": 0
+        },
+        {
+          "certificates": [],
+          "state": 2
+        },
+        {
+          "certificates": [],
+          "state": 3
+        },
+        {
+          "certificates": [],
+          "state": 5
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 6
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 8
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 9
+        },
+        {
+          "certificates": [
+            [
+              "024439ebb84353a9abc57d1d"
+            ]
+          ],
+          "state": 11
+        }
+      ],
+      "name": "repair.raw_certificates",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "raw_minimal_cue_certificates"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": "pass",
+      "expected": "pass",
+      "name": "repair.first_view_commutes",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "status"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": null,
+      "expected": null,
+      "name": "repair.no_first_noncommutation_witness",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "first"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.synchronization_sound",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "coupling",
+        "sync_sound"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "value": "1",
+        "witness": [
+          0,
+          11
+        ]
+      },
+      "expected": {
+        "value": "1",
+        "witness": [
+          0,
+          11
+        ]
+      },
+      "name": "repair.task_separation_canonical_tie",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "task_separation"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "value": "1",
+        "witness": [
+          0,
+          11
+        ]
+      },
+      "expected": {
+        "value": "1",
+        "witness": [
+          0,
+          11
+        ]
+      },
+      "name": "repair.state_separation_canonical_tie",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "state_separation"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "value": "1/2",
+        "witness": [
+          0,
+          11
+        ]
+      },
+      "expected": {
+        "value": "1/2",
+        "witness": [
+          0,
+          11
+        ]
+      },
+      "name": "repair.sharp_task_radius",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "task_radius"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": {
+        "value": "1/2",
+        "witness": {
+          "coordinate": 0,
+          "snap": "0",
+          "state": 0
+        }
+      },
+      "expected": {
+        "value": "1/2",
+        "witness": {
+          "coordinate": 0,
+          "snap": "0",
+          "state": 0
+        }
+      },
+      "name": "repair.grid_margin",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "conditioning",
+        "grid_margin"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "repair.grid_kernel_task_preserving",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "modalities",
+        1,
+        "adequate"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.cue_warrant",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "warrant_bad"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.no_drag_refutations",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "cues",
+        0,
+        "refutations"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.no_cue_edge_cut",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "epistemic",
+        "walls"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.no_noncommutation",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "coupling",
+        "views",
+        0,
+        "bad"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.no_grid_collisions",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "modalities",
+        1,
+        "bad_pairs"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.no_unwarranted_labels",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "quality",
+        "unwarranted"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "repair.no_incidental_labels",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "quality",
+        "incidental"
+      ],
+      "target": "62d7b345e18fc159953892b6"
+    },
+    {
+      "actual": [
+        {
+          "coordinates": [
+            {
+              "left": [
+                "64d2c3c629a5ba8d211463d6"
+              ],
+              "name": "absorbed",
+              "order": "equal",
+              "right": [
+                "64d2c3c629a5ba8d211463d6"
+              ]
+            },
+            {
+              "left": [
+                "865019a3a84504b7df8be3a8",
+                "observation"
+              ],
+              "name": "adequate_modalities",
+              "order": "worse",
+              "right": [
+                "865019a3a84504b7df8be3a8",
+                "grid",
+                "observation"
+              ]
+            },
+            {
+              "left": [
+                [
+                  [
+                    "0"
+                  ],
+                  "g:adb687f80eac0d1f1e585e97"
+                ],
+                [
+                  [
+                    "45/17"
+                  ],
+                  "g:adb687f80eac0d1f1e585e97"
+                ]
+              ],
+              "name": "capabilities",
+              "order": "equal",
+              "right": [
+                [
+                  [
+                    "0"
+                  ],
+                  "g:adb687f80eac0d1f1e585e97"
+                ],
+                [
+                  [
+                    "45/17"
+                  ],
+                  "g:adb687f80eac0d1f1e585e97"
+                ]
+              ]
+            },
+            {
+              "left": true,
+              "name": "cue_access_sound",
+              "order": "equal",
+              "right": true
+            },
+            {
+              "left": 3,
+              "name": "dimension",
+              "order": "equal",
+              "right": 3
+            },
+            {
+              "left": "5237/1702",
+              "name": "drag_clearance",
+              "order": "equal",
+              "right": "5237/1702"
+            },
+            {
+              "left": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ],
+              "name": "epistemic_E0",
+              "order": "equal",
+              "right": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ]
+            },
+            {
+              "left": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ],
+              "name": "epistemic_E1",
+              "order": "equal",
+              "right": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ]
+            },
+            {
+              "left": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ],
+              "name": "epistemic_E2",
+              "order": "equal",
+              "right": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ]
+            },
+            {
+              "left": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ],
+              "name": "epistemic_E3",
+              "order": "equal",
+              "right": [
+                [
+                  [
+                    "0"
+                  ],
+                  [
+                    "45/17"
+                  ]
+                ]
+              ]
+            },
+            {
+              "left": false,
+              "name": "exact_coverage",
+              "order": "equal",
+              "right": false
+            },
+            {
+              "left": "15/38",
+              "name": "grid_margin",
+              "order": "worse",
+              "right": "1/2"
+            },
+            {
+              "left": [
+                [
+                  [
+                    "0"
+                  ],
+                  "024439ebb84353a9abc57d1d"
+                ],
+                [
+                  [
+                    "45/17"
+                  ],
+                  "024439ebb84353a9abc57d1d"
+                ]
+              ],
+              "name": "incidental",
+              "order": "worse",
+              "right": []
+            },
+            {
+              "left": [
+                "64d2c3c629a5ba8d211463d6"
+              ],
+              "name": "local_supported",
+              "order": "equal",
+              "right": [
+                "64d2c3c629a5ba8d211463d6"
+              ]
+            },
+            {
+              "left": [
+                "64d2c3c629a5ba8d211463d6",
+                "b836f7fef616d69d9a460bb4"
+              ],
+              "name": "supported",
+              "order": "equal",
+              "right": [
+                "64d2c3c629a5ba8d211463d6",
+                "b836f7fef616d69d9a460bb4"
+              ]
+            },
+            {
+              "left": false,
+              "name": "sync_sound",
+              "order": "worse",
+              "right": true
+            },
+            {
+              "left": true,
+              "name": "table_free",
+              "order": "equal",
+              "right": true
+            },
+            {
+              "left": "1/19",
+              "name": "task_radius",
+              "order": "worse",
+              "right": "1/2"
+            },
+            {
+              "left": [
+                [
+                  [
+                    "0"
+                  ],
+                  "024439ebb84353a9abc57d1d"
+                ]
+              ],
+              "name": "unwarranted",
+              "order": "worse",
+              "right": []
+            },
+            {
+              "left": true,
+              "name": "viewport_ok",
+              "order": "equal",
+              "right": true
+            },
+            {
+              "left": "6/37",
+              "name": "voronoi_margin",
+              "order": "equal",
+              "right": "6/37"
+            }
+          ],
+          "incomparable_coordinates": [],
+          "left": "f48bc943954645a00feaa091",
+          "left_advantages": [],
+          "reasons": [],
+          "right": "62d7b345e18fc159953892b6",
+          "right_advantages": [
+            "adequate_modalities",
+            "grid_margin",
+            "incidental",
+            "sync_sound",
+            "task_radius",
+            "unwarranted"
+          ],
+          "verdict": "right_dominates"
+        }
+      ],
+      "expected": 1,
+      "name": "comparison.one_requested_pair",
+      "op": "length",
+      "passed": true,
+      "path": [
+        "comparisons"
+      ],
+      "target": "@report"
+    },
+    {
+      "actual": "right_dominates",
+      "expected": "right_dominates",
+      "name": "comparison.repair_dominates",
+      "op": "equals",
+      "passed": true,
+      "path": [
+        "comparisons",
+        0,
+        "verdict"
+      ],
+      "target": "@report"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "comparison.available",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "comparisons",
+        0,
+        "reasons"
+      ],
+      "target": "@report"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "comparison.no_opposing_advantage",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "comparisons",
+        0,
+        "left_advantages"
+      ],
+      "target": "@report"
+    },
+    {
+      "actual": [
+        "adequate_modalities",
+        "grid_margin",
+        "incidental",
+        "sync_sound",
+        "task_radius",
+        "unwarranted"
+      ],
+      "expected": 6,
+      "name": "comparison.six_strict_improvements",
+      "op": "length",
+      "passed": true,
+      "path": [
+        "comparisons",
+        0,
+        "right_advantages"
+      ],
+      "target": "@report"
+    },
+    {
+      "actual": [],
+      "expected": null,
+      "name": "comparison.no_incomparable_coordinates",
+      "op": "empty",
+      "passed": true,
+      "path": [
+        "comparisons",
+        0,
+        "incomparable_coordinates"
+      ],
+      "target": "@report"
+    }
+  ],
+  "schema": "q100.holdout-run/1",
+  "status": "passed",
+  "verifier_modes": [
+    [
+      "-I"
+    ],
+    [
+      "-I",
+      "-O"
+    ]
+  ]
+}

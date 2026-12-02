@@ -1,0 +1,203 @@
+{
+  "candidates": [
+    {
+      "base": [
+        [
+          "x",
+          0
+        ]
+      ],
+      "contract": "q100.probe.stabilizer-reflection/1",
+      "coupled": [
+        {
+          "anchors": [],
+          "guard": [
+            "eq",
+            [
+              "v",
+              0
+            ],
+            "0"
+          ],
+          "id": "open",
+          "lift": [
+            [
+              "if",
+              [
+                "eq",
+                [
+                  "t",
+                  0
+                ],
+                "0"
+              ],
+              "0",
+              "1"
+            ]
+          ],
+          "request": [
+            "1"
+          ],
+          "view": "radius"
+        }
+      ],
+      "cues": [],
+      "geometry": [
+        [
+          "x",
+          0
+        ]
+      ],
+      "gestures": [],
+      "grid": "1",
+      "id": "stabilizer.reflection",
+      "laws": [
+        {
+          "id": "nonnegative_radius",
+          "test": [
+            "le",
+            "0",
+            [
+              "*",
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                0
+              ]
+            ]
+          ]
+        }
+      ],
+      "local": null,
+      "modalities": [
+        {
+          "id": "numeric",
+          "observation": [
+            [
+              "x",
+              0
+            ]
+          ]
+        }
+      ],
+      "observation": [
+        [
+          "*",
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            0
+          ]
+        ]
+      ],
+      "repair": null,
+      "schema": "q100.candidate/1",
+      "semantic": [
+        [
+          "x",
+          0
+        ]
+      ],
+      "space": {
+        "ambient": true,
+        "axes": [
+          [
+            "-1",
+            "0",
+            "1"
+          ]
+        ],
+        "legal": true
+      },
+      "symmetries": [
+        {
+          "id": "reflection",
+          "next": [
+            [
+              "-",
+              [
+                "x",
+                0
+              ]
+            ]
+          ]
+        }
+      ],
+      "task": [
+        [
+          "*",
+          [
+            "x",
+            0
+          ],
+          [
+            "x",
+            0
+          ]
+        ]
+      ],
+      "universe": [
+        {
+          "semantic": [
+            "-1"
+          ],
+          "task": [
+            "1"
+          ]
+        },
+        {
+          "semantic": [
+            "0"
+          ],
+          "task": [
+            "0"
+          ]
+        },
+        {
+          "semantic": [
+            "1"
+          ],
+          "task": [
+            "1"
+          ]
+        }
+      ],
+      "viewport": [
+        "-2",
+        "2"
+      ],
+      "views": [
+        {
+          "id": "radius",
+          "project": [
+            [
+              "*",
+              [
+                "x",
+                0
+              ],
+              [
+                "x",
+                0
+              ]
+            ]
+          ],
+          "repair": [
+            [
+              "v",
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "comparisons": [],
+  "schema": "q100.bundle/1"
+}

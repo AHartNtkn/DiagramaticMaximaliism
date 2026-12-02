@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "name": "Three-step polynomial deception",
+  "family": {
+    "kind": "integer",
+    "variable": "n",
+    "start": 1
+  },
+  "layout": [],
+  "gram": [
+    "1",
+    "0",
+    "1"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "N",
+      "op": "point",
+      "xy": [
+        "n",
+        "n"
+      ]
+    },
+    {
+      "id": "Next",
+      "op": "point",
+      "xy": [
+        [
+          "+",
+          "n",
+          "1"
+        ],
+        [
+          "+",
+          "n",
+          "1"
+        ]
+      ]
+    },
+    {
+      "id": "R",
+      "op": "point",
+      "xy": [
+        "n",
+        "0"
+      ]
+    },
+    {
+      "id": "T",
+      "op": "point",
+      "xy": [
+        "0",
+        "n"
+      ]
+    },
+    {
+      "id": "Top",
+      "op": "point",
+      "xy": [
+        "n",
+        [
+          "+",
+          "n",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "observations": {
+    "size": [
+      "area",
+      "O",
+      "N"
+    ]
+  },
+  "claim": [
+    {
+      "expr": "size",
+      "relation": "eq",
+      "rhs": [
+        "+",
+        [
+          "pow",
+          "n",
+          2
+        ],
+        [
+          "pow",
+          [
+            "*",
+            [
+              "*",
+              [
+                "-",
+                "n",
+                "1"
+              ],
+              [
+                "-",
+                "n",
+                "2"
+              ]
+            ],
+            [
+              "-",
+              "n",
+              "3"
+            ]
+          ],
+          2
+        ]
+      ]
+    }
+  ],
+  "profile": [
+    "size"
+  ],
+  "induction": {
+    "whole": [
+      "O",
+      "N"
+    ],
+    "next": [
+      "O",
+      "Next"
+    ],
+    "pieces": [
+      [
+        "O",
+        "N"
+      ],
+      [
+        "R",
+        "Next"
+      ],
+      [
+        "T",
+        "Top"
+      ]
+    ],
+    "old_index": 0,
+    "closed_form": [
+      "+",
+      [
+        "pow",
+        "n",
+        2
+      ],
+      [
+        "pow",
+        [
+          "*",
+          [
+            "*",
+            [
+              "-",
+              "n",
+              "1"
+            ],
+            [
+              "-",
+              "n",
+              "2"
+            ]
+          ],
+          [
+            "-",
+            "n",
+            "3"
+          ]
+        ],
+        2
+      ]
+    ],
+    "increment": [
+      "+",
+      [
+        "scale",
+        "2",
+        "n"
+      ],
+      "1"
+    ],
+    "base": "1"
+  },
+  "cover": {
+    "prefix_through": 3
+  }
+}

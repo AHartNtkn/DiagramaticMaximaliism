@@ -1,0 +1,150 @@
+{
+  "evidence": {
+    "covered": [
+      {
+        "cell": 0,
+        "proofs": [
+          {
+            "equalities": [],
+            "terms": [
+              {
+                "coefficient": "36",
+                "factors": [
+                  "cell:t:hi",
+                  "cell:t:hi"
+                ],
+                "square": [
+                  [
+                    "1",
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cell": 2,
+        "proofs": [
+          {
+            "equalities": [],
+            "terms": [
+              {
+                "coefficient": "36",
+                "factors": [
+                  "cell:t:lo",
+                  "cell:t:lo"
+                ],
+                "square": [
+                  [
+                    "1",
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "layout": {},
+    "values": {
+      "t": "2/3"
+    }
+  },
+  "spec": {
+    "axioms": [],
+    "claim": [
+      {
+        "expr": "area_square",
+        "relation": "gt"
+      }
+    ],
+    "construction": [
+      {
+        "id": "O",
+        "op": "point",
+        "xy": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "id": "A",
+        "op": "point",
+        "xy": [
+          "3",
+          "2"
+        ]
+      },
+      {
+        "id": "B",
+        "op": "point",
+        "xy": [
+          [
+            "scale",
+            "3",
+            "t"
+          ],
+          "4/3"
+        ]
+      }
+    ],
+    "cover": [
+      0,
+      2
+    ],
+    "family": {
+      "kind": "real",
+      "parameters": [
+        {
+          "cuts": [
+            "2/3"
+          ],
+          "lower": null,
+          "name": "t",
+          "upper": null
+        }
+      ]
+    },
+    "gram": [
+      "1",
+      "0",
+      "1"
+    ],
+    "layout": [],
+    "name": "Blind holdout: triangle noncollinearity with the rational collinear stratum omitted",
+    "observations": {
+      "area_square": [
+        "pow",
+        [
+          "orient",
+          "O",
+          "A",
+          "B"
+        ],
+        2
+      ],
+      "double_area": [
+        "orient",
+        "O",
+        "A",
+        "B"
+      ]
+    },
+    "profile": [
+      "double_area",
+      "area_square"
+    ],
+    "version": 1
+  },
+  "verdict": "REJECTED_INCOMPLETE_STRATA",
+  "version": 1
+}

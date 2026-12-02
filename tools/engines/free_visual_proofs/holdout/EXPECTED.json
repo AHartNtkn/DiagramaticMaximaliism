@@ -1,0 +1,258 @@
+{
+  "cases": [
+    {
+      "file": "parallelogram_offset_continuous.json",
+      "verdict": "CERTIFIED_FREE_THEOREM",
+      "facts": {
+        "domain": "All real t,u; all real a satisfying a > 0.",
+        "expanded_observations": {
+          "parallelogram": "0",
+          "orientation": "t*u",
+          "offset_quadrance": "a*(1+t^2)"
+        },
+        "canonical_cells": 9,
+        "profile_signs_by_cell": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "minimum_profile_classes": 3,
+        "minimum_connected_strata": 5,
+        "connected_profile_components_as_cell_indices": [
+          [
+            0
+          ],
+          [
+            8
+          ],
+          [
+            2
+          ],
+          [
+            6
+          ],
+          [
+            1,
+            3,
+            4,
+            5,
+            7
+          ]
+        ],
+        "minimum_support_size": 1,
+        "all_inclusion_minimal_supports": [
+          [
+            "scale_positive"
+          ]
+        ],
+        "minimum_cardinality_supports": [
+          [
+            "scale_positive"
+          ]
+        ],
+        "full_theory_layout_witness": {
+          "a": "1"
+        },
+        "empty_support_countermodel": {
+          "a": "0",
+          "t": "0",
+          "u": "0"
+        }
+      },
+      "reason": "The two diagonal quadrances sum to twice the sum of the two side quadrances by exact polynomial cancellation. The unit-offset quadrance equals a+a*t^2 and is strictly positive under a>0, with a constant-square strict cone term a. Without that axiom the displayed a=0 assignment falsifies strict positivity. The oriented-area signs are signs of t*u. Both axes and their intersection are included, have profile (0,0,1), and form one connected fiber; each signed open quadrant is a separate connected fiber component."
+    },
+    {
+      "file": "affine_sign_relay_plot.json",
+      "verdict": "REJECTED_POST_HOC_PLOT",
+      "facts": {
+        "display_source": "t^3-t-1",
+        "display_relation": "ge",
+        "diagnostic_leaves": 1,
+        "lookup_polynomial": "1+7*s+s^2",
+        "expanded_claim_residual": "(7*s+s^2)/2",
+        "sign_equivalence_table": [
+          {
+            "source_sign": -1,
+            "gate_value": "-3",
+            "source_comparison": false,
+            "displayed_comparison": false
+          },
+          {
+            "source_sign": 0,
+            "gate_value": "0",
+            "source_comparison": true,
+            "displayed_comparison": true
+          },
+          {
+            "source_sign": 1,
+            "gate_value": "4",
+            "source_comparison": true,
+            "displayed_comparison": true
+          }
+        ]
+      },
+      "reason": "A nonlinear sign lookup determines Seed.x, then a midpoint and two translations relay it into the horizontal coordinate of Tip. The orientation residual is a polynomial solely in the reserved answer sign s. Its values -3,0,4 make the displayed nonnegative-orientation predicate equivalent to source>=0 for all three signs. The construction is sound as an answer display and explicitly answer-dependent."
+    },
+    {
+      "file": "collinear_rational_hole.json",
+      "verdict": "REJECTED_INCOMPLETE_STRATA",
+      "facts": {
+        "canonical_cells": 3,
+        "covered_cells": [
+          0,
+          2
+        ],
+        "omitted_cells": [
+          1
+        ],
+        "expanded_double_area": "4-6*t",
+        "expanded_claim_residual": "36*(t-2/3)^2",
+        "full_theory_countermodel": {
+          "t": "2/3"
+        },
+        "countermodel_points": {
+          "O": [
+            "0",
+            "0"
+          ],
+          "A": [
+            "3",
+            "2"
+          ],
+          "B": [
+            "2",
+            "4/3"
+          ]
+        },
+        "countermodel_area_square": "0",
+        "countermodel_geometric_relation": "B=(2/3)*A, with O,A,B pairwise distinct and collinear."
+      },
+      "reason": "For t<2/3, the strict cone identity is 36*(2/3-t)*(2/3-t)>0; for t>2/3 it is 36*(t-2/3)*(t-2/3)>0. The omitted singleton t=2/3 makes the three distinct points collinear and falsifies the required strict-positive squared orientation."
+    },
+    {
+      "file": "four_sided_integer_growth.json",
+      "verdict": "CERTIFIED_FREE_THEOREM",
+      "facts": {
+        "domain": "All integers n>=0.",
+        "whole_rectangle": "[-n,2*n+1) x [-2*n,n+2)",
+        "closed_form": "(3*n+1)*(3*n+2)=9*n^2+9*n+2",
+        "successor_rectangle": "[-n-1,2*n+3) x [-2*n-2,n+3)",
+        "x_endpoint_order": [
+          "-n-1",
+          "-n",
+          "2*n+1",
+          "2*n+3"
+        ],
+        "y_endpoint_order": [
+          "-2*n-2",
+          "-2*n",
+          "n+2",
+          "n+3"
+        ],
+        "x_consecutive_differences": [
+          "1",
+          "3*n+1",
+          "2"
+        ],
+        "y_consecutive_differences": [
+          "2",
+          "3*n+2",
+          "1"
+        ],
+        "pieces": 5,
+        "added_piece_areas": [
+          "3*n+5",
+          "6*n+10",
+          "6*n+2",
+          "3*n+1"
+        ],
+        "increment": "18*n+18",
+        "induction_base": "2",
+        "partition_atoms": 9,
+        "minimum_support_size": 0,
+        "all_inclusion_minimal_supports": [
+          []
+        ],
+        "target_truth_classes": 1
+      },
+      "reason": "The successor rectangle is partitioned into the old rectangle, two full-height side strips of widths one and two, and bottom and top strips over the old x-range of heights two and one. Half-open ownership makes these five pieces pairwise disjoint. Their union selects all nine symbolic endpoint slots exactly once. The added area and the closed-form difference both equal 18*n+18, and the base count at n=0 equals two."
+    },
+    {
+      "file": "bilateral_metric_gap.json",
+      "verdict": "REJECTED_INSUFFICIENT_SUBSTRATE",
+      "facts": {
+        "full_theory_assumptions": [
+          "a>0",
+          "b>0"
+        ],
+        "expanded_claim_residual": "4*c*t",
+        "full_theory_countermodel": {
+          "a": "1",
+          "c": "1/2",
+          "b": "1",
+          "t": "1"
+        },
+        "countermodel_gram": [
+          [
+            "1",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1"
+          ]
+        ],
+        "countermodel_gram_determinant": "3/4",
+        "countermodel_quadrances": {
+          "A_to_Apex": "3",
+          "B_to_Apex": "1"
+        },
+        "countermodel_residual": "2",
+        "countermodel_is_positive_definite": true
+      },
+      "reason": "Symmetry of the coordinates about the coordinate median yields equal bilinear quadrances only when the cross term contributes zero. The two nominated positive diagonal conditions leave c unrestricted. The stated positive-definite rational Gram form and t=1 satisfy both axioms but give squared-side values three and one, so the universally quantified equality is false under the full substrate."
+    }
+  ]
+}

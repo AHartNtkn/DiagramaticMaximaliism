@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "name": "Lookup of an answer sign",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "layout": [],
+  "gram": [
+    "1",
+    "0",
+    "1"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "A",
+      "op": "point",
+      "xy": [
+        [
+          "lookup_sign",
+          [
+            "pow",
+            "t",
+            2
+          ],
+          [
+            "-4",
+            "0",
+            "7"
+          ]
+        ],
+        "0"
+      ]
+    },
+    {
+      "id": "B",
+      "op": "mix",
+      "terms": [
+        [
+          "2",
+          "A"
+        ],
+        [
+          "-1",
+          "O"
+        ]
+      ]
+    }
+  ],
+  "observations": {
+    "rail": [
+      "coord",
+      "B",
+      0
+    ]
+  },
+  "claim": [
+    {
+      "expr": "rail",
+      "relation": "ge"
+    }
+  ],
+  "profile": [
+    "rail"
+  ],
+  "cover": "all",
+  "display": {
+    "source": [
+      "pow",
+      "t",
+      2
+    ],
+    "relation": "ge"
+  }
+}

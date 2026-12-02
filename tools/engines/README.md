@@ -10,6 +10,7 @@ Full mathematical proofs, freeze manifests, and verbatim submission archives are
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| `interior_unification/` | Domain-agnostic interior realizability kernel: coherent idempotent normalizers, Galois polarity, Chu transport, interior limits & sharp non-collapse witness verification | [Proof & review](../../archive/docs/research/addressed/Q98.md) |
 | `law_absorption/` | Forward $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ law-absorption & inverse universal-substrate verifiers | [Forward](../../archive/docs/research/addressed/Q56.md) · [Inverse](../../archive/docs/research/addressed/Q67.md) |
 | `spatial_primitives/` | Table-free spatial-primitive realizability across affine, reflection, coordinate $(\min,\max)$ & projective incidence media vs. forced-clone obstructions | [Proof & review](../../archive/docs/research/addressed/Q92.md) |
 | `law_enforcement/` | Universal $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ law-enforcement compiler: minimal confluent Tier-$\mathsf{L}$ rewrites, exact KKT/LP active repair & 3-way Pareto fronts | [Proof & review](../../archive/docs/research/addressed/Q87.md) |
@@ -33,6 +34,7 @@ Full mathematical proofs, freeze manifests, and verbatim submission archives are
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| `candidate_auditor/` | Unified domain-agnostic fixed-candidate auditor: strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive epistemic hierarchy, table-freeness, cue refutation, repair commutation, orbit-equivariant lifts, conditioning & 21-coordinate Pareto verdicts | [Proof & review](../../archive/docs/research/addressed/Q100.md) |
 | `spatial_quality/` | Parallel spatial reader, visual warrant & manipulative invariant exposure analyzer | [Proof & review](../../archive/docs/research/addressed/Q58.md) |
 | `multimodal_access/` | Multi-modality realizability (visual / sequential / coarse), effective observation kernels ($\ker O \subseteq \ker T$), cost inversion, channel-collapse repair & visual–linear bridges | [Proof & review](../../archive/docs/research/addressed/Q88.md) |
 | `crossing_topology/` | 3-term crossing/curvature burden decomposition, Sylvester–Gallai, Fano, graph genus & braids | [Proof & review](../../archive/docs/research/addressed/Q63.md) |
@@ -49,6 +51,7 @@ Full mathematical proofs, freeze manifests, and verbatim submission archives are
 
 | Engine | Capability | Proof & review |
 | --- | --- | --- |
+| `free_visual_proofs/` | Policy-relative auditor of ambient ("free") theorems & universal visual proofs: premise-driven non-leakage separation from post-hoc plots, all-codimension stratum/degeneracy closure, complete predecessor-coverage induction & exact $2^m$ minimal axiom supports | [Proof & review](../../archive/docs/research/addressed/Q99.md) |
 | `sonc_proofs/` | Exact rational Newton-polytope / SONC circuit prover, rational-SOS fallback & cone obstructions | [Proof & review](../../archive/docs/research/addressed/Q70.md) |
 | `visual_counterexamples/` | Pareto-optimal visual counterexample synthesis, critical obstructions & refutation-by-dragging | [Proof & review](../../archive/docs/research/addressed/Q74.md) |
 | `proof_nets/` | MLL Danos–Regnier proof nets, 1-call spatial witnesses, sharing graphs & DPO confluence boundary | [Proof & review](../../archive/docs/research/addressed/Q65.md) |

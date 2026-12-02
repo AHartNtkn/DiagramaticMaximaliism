@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "name": "Proper crossing with collapsed segment",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": "0",
+        "upper": null,
+        "cuts": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "layout": [],
+  "gram": [
+    "1",
+    "0",
+    "1"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "A",
+      "op": "point",
+      "xy": [
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "B",
+      "op": "point",
+      "xy": [
+        "1",
+        "0"
+      ]
+    },
+    {
+      "id": "C",
+      "op": "point",
+      "xy": [
+        "0",
+        [
+          "scale",
+          "-1",
+          "t"
+        ]
+      ]
+    },
+    {
+      "id": "D",
+      "op": "point",
+      "xy": [
+        "0",
+        "t"
+      ]
+    }
+  ],
+  "observations": {
+    "straddle_ab": [
+      "scale",
+      "-1",
+      [
+        "*",
+        [
+          "orient",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "orient",
+          "A",
+          "B",
+          "D"
+        ]
+      ]
+    ],
+    "straddle_cd": [
+      "scale",
+      "-1",
+      [
+        "*",
+        [
+          "orient",
+          "C",
+          "D",
+          "A"
+        ],
+        [
+          "orient",
+          "C",
+          "D",
+          "B"
+        ]
+      ]
+    ]
+  },
+  "claim": [
+    {
+      "expr": "straddle_ab",
+      "relation": "gt"
+    },
+    {
+      "expr": "straddle_cd",
+      "relation": "gt"
+    }
+  ],
+  "profile": [
+    "straddle_ab",
+    "straddle_cd"
+  ],
+  "cover": [
+    1
+  ]
+}

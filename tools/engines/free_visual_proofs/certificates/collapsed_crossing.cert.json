@@ -1,0 +1,178 @@
+{
+  "evidence": {
+    "covered": [
+      {
+        "cell": 1,
+        "proofs": [
+          {
+            "equalities": [],
+            "terms": [
+              {
+                "coefficient": "4",
+                "factors": [
+                  "cell:t:lo",
+                  "cell:t:lo"
+                ],
+                "square": [
+                  [
+                    "1",
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "equalities": [],
+            "terms": [
+              {
+                "coefficient": "4",
+                "factors": [
+                  "cell:t:lo",
+                  "cell:t:lo"
+                ],
+                "square": [
+                  [
+                    "1",
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "layout": {},
+    "values": {
+      "t": "0"
+    }
+  },
+  "spec": {
+    "axioms": [],
+    "claim": [
+      {
+        "expr": "straddle_ab",
+        "relation": "gt"
+      },
+      {
+        "expr": "straddle_cd",
+        "relation": "gt"
+      }
+    ],
+    "construction": [
+      {
+        "id": "A",
+        "op": "point",
+        "xy": [
+          "-1",
+          "0"
+        ]
+      },
+      {
+        "id": "B",
+        "op": "point",
+        "xy": [
+          "1",
+          "0"
+        ]
+      },
+      {
+        "id": "C",
+        "op": "point",
+        "xy": [
+          "0",
+          [
+            "scale",
+            "-1",
+            "t"
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "op": "point",
+        "xy": [
+          "0",
+          "t"
+        ]
+      }
+    ],
+    "cover": [
+      1
+    ],
+    "family": {
+      "kind": "real",
+      "parameters": [
+        {
+          "cuts": [
+            "0"
+          ],
+          "lower": "0",
+          "name": "t",
+          "upper": null
+        }
+      ]
+    },
+    "gram": [
+      "1",
+      "0",
+      "1"
+    ],
+    "layout": [],
+    "name": "Proper crossing with collapsed segment",
+    "observations": {
+      "straddle_ab": [
+        "scale",
+        "-1",
+        [
+          "*",
+          [
+            "orient",
+            "A",
+            "B",
+            "C"
+          ],
+          [
+            "orient",
+            "A",
+            "B",
+            "D"
+          ]
+        ]
+      ],
+      "straddle_cd": [
+        "scale",
+        "-1",
+        [
+          "*",
+          [
+            "orient",
+            "C",
+            "D",
+            "A"
+          ],
+          [
+            "orient",
+            "C",
+            "D",
+            "B"
+          ]
+        ]
+      ]
+    },
+    "profile": [
+      "straddle_ab",
+      "straddle_cd"
+    ],
+    "version": 1
+  },
+  "verdict": "REJECTED_INCOMPLETE_STRATA",
+  "version": 1
+}

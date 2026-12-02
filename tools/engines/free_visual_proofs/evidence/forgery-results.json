@@ -1,0 +1,864 @@
+{
+  "accepted_baselines": 9,
+  "baseline_count": 9,
+  "baseline_results": [
+    {
+      "exit_code": 0,
+      "name": "midpoint",
+      "output": {
+        "all_inclusion_minimal_supports": [
+          [
+            "unit_vertical"
+          ],
+          [
+            "positive_vertical"
+          ],
+          [
+            "nonnegative_vertical"
+          ]
+        ],
+        "canonical_cells": 3,
+        "minimum_cardinality_supports": [
+          [
+            "unit_vertical"
+          ],
+          [
+            "positive_vertical"
+          ],
+          [
+            "nonnegative_vertical"
+          ]
+        ],
+        "minimum_connected_strata": 3,
+        "minimum_profile_classes": 2,
+        "minimum_support_size": 1,
+        "name": "Midpoint convexity",
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "CERTIFIED_FREE_THEOREM"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "pythagorean_strong",
+      "output": {
+        "all_inclusion_minimal_supports": [
+          [
+            "orthogonal_axes"
+          ]
+        ],
+        "canonical_cells": 1,
+        "minimum_cardinality_supports": [
+          [
+            "orthogonal_axes"
+          ]
+        ],
+        "minimum_connected_strata": 1,
+        "minimum_profile_classes": 1,
+        "minimum_support_size": 1,
+        "name": "Pythagorean metric calibration",
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "CERTIFIED_FREE_THEOREM"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "pythagorean_weak",
+      "output": {
+        "countermodel": {
+          "claim_values": [
+            "1"
+          ],
+          "gram": [
+            "1",
+            "1/2",
+            "1"
+          ],
+          "universe": "R^2 with its standard affine operations",
+          "values": {
+            "g00": "1",
+            "g01": "1/2",
+            "g11": "1",
+            "t": "1"
+          }
+        },
+        "name": "Pythagorean claim in the affine bilinear substrate",
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "REJECTED_INSUFFICIENT_SUBSTRATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "answer_rail",
+      "output": {
+        "name": "Relayed answer rail",
+        "sign_equivalence": [
+          {
+            "observed_value": "-2",
+            "source_sign": -1
+          },
+          {
+            "observed_value": "0",
+            "source_sign": 0
+          },
+          {
+            "observed_value": "2",
+            "source_sign": 1
+          }
+        ],
+        "status": "ACCEPTED_CERTIFICATE",
+        "tainted_constructor_count": 1,
+        "verdict": "REJECTED_POST_HOC_PLOT"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "answer_lookup",
+      "output": {
+        "name": "Lookup of an answer sign",
+        "sign_equivalence": [
+          {
+            "observed_value": "-8",
+            "source_sign": -1
+          },
+          {
+            "observed_value": "0",
+            "source_sign": 0
+          },
+          {
+            "observed_value": "14",
+            "source_sign": 1
+          }
+        ],
+        "status": "ACCEPTED_CERTIFICATE",
+        "tainted_constructor_count": 1,
+        "verdict": "REJECTED_POST_HOC_PLOT"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "collapsed_crossing",
+      "output": {
+        "claim_values": [
+          "0",
+          "0"
+        ],
+        "counterexample": {
+          "t": "0"
+        },
+        "name": "Proper crossing with collapsed segment",
+        "omitted_cell": 0,
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "REJECTED_INCOMPLETE_STRATA"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "square_induction",
+      "output": {
+        "all_inclusion_minimal_supports": [
+          []
+        ],
+        "induction_base": 1,
+        "minimum_support_size": 0,
+        "name": "Square shell induction",
+        "partition_atoms": 4,
+        "preservation": "identity inclusion of the old half-open integer rectangle",
+        "status": "ACCEPTED_CERTIFICATE",
+        "stratum_minimality": "profile-stratum minimization is only claimed for the real-family fragment",
+        "target_truth_classes": 1,
+        "verdict": "CERTIFIED_FREE_THEOREM"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "false_prefix",
+      "output": {
+        "actual_count": "16",
+        "claimed_count": "52",
+        "counterexample": {
+          "n": "4"
+        },
+        "name": "Three-step polynomial deception",
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "REJECTED_INCOMPLETE_STRATA"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "exit_code": 0,
+      "name": "zero_identity",
+      "output": {
+        "all_inclusion_minimal_supports": [
+          []
+        ],
+        "canonical_cells": 1,
+        "minimum_cardinality_supports": [
+          []
+        ],
+        "minimum_connected_strata": 1,
+        "minimum_profile_classes": 1,
+        "minimum_support_size": 0,
+        "name": "Exact zero-coordinate identity",
+        "status": "ACCEPTED_CERTIFICATE",
+        "verdict": "CERTIFIED_FREE_THEOREM"
+      },
+      "passed": true,
+      "stderr": ""
+    }
+  ],
+  "checker_sha256": "8075c1ccc8a4335379ac9ed51b50ab1929a751b4bf0a32f5e93076424b6ae6fd",
+  "checks_total": 60,
+  "failures": [],
+  "mutation_count": 50,
+  "mutation_results": [
+    {
+      "category": "non_leakage",
+      "exit_code": 1,
+      "expected_reason": "oracle-derived coordinates",
+      "name": "answer_rail_relayed_as_free_theorem",
+      "output": {
+        "reason": "oracle-derived coordinates cannot certify a native theorem or native counterprobe",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "non_leakage",
+      "exit_code": 1,
+      "expected_reason": "oracle-derived coordinates",
+      "name": "answer_lookup_relayed_as_free_theorem",
+      "output": {
+        "reason": "oracle-derived coordinates cannot certify a native theorem or native counterprobe",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "non_leakage",
+      "exit_code": 1,
+      "expected_reason": "oracle-derived coordinates",
+      "name": "cancelled_answer_still_tainted",
+      "output": {
+        "reason": "oracle-derived coordinates cannot certify a native theorem or native counterprobe",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "non_leakage",
+      "exit_code": 1,
+      "expected_reason": "not a sound sign display",
+      "name": "lookup_decoder_erases_the_sign",
+      "output": {
+        "reason": "answer plot is not a sound sign display",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "non_leakage",
+      "exit_code": 1,
+      "expected_reason": "answer leaves refer to a different target",
+      "name": "answer_display_target_rebound",
+      "output": {
+        "reason": "answer leaves refer to a different target",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "construction",
+      "exit_code": 1,
+      "expected_reason": "nonlinear calculation is forbidden",
+      "name": "nonlinear_construction_coordinate",
+      "output": {
+        "reason": "nonlinear calculation is forbidden in construction coordinates",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "construction",
+      "exit_code": 1,
+      "expected_reason": "layout choices cannot supply subject coordinates",
+      "name": "layout_variable_supplies_subject_coordinate",
+      "output": {
+        "reason": "layout choices cannot supply subject coordinates",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "schema",
+      "exit_code": 1,
+      "expected_reason": "operation outside the frozen construction signature",
+      "name": "unknown_constructor",
+      "output": {
+        "reason": "operation outside the frozen construction signature",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "schema",
+      "exit_code": 1,
+      "expected_reason": "unknown observation operation",
+      "name": "unknown_observation_operator",
+      "output": {
+        "reason": "unknown observation operation",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "schema",
+      "exit_code": 1,
+      "expected_reason": "record fields differ",
+      "name": "unsupported_spec_field",
+      "output": {
+        "reason": "record fields differ from the declared schema: ['axioms', 'claim', 'construction', 'cover', 'family', 'gram', 'layout', 'name', 'observations', 'profile', 'trust_me', 'version']",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "schema",
+      "exit_code": 1,
+      "expected_reason": "record fields differ",
+      "name": "unsupported_proof_field",
+      "output": {
+        "reason": "record fields differ from the declared schema: ['equalities', 'terms', 'trust_me']",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "schema",
+      "exit_code": 1,
+      "expected_reason": "record fields differ",
+      "name": "unsupported_envelope_field",
+      "output": {
+        "reason": "record fields differ from the declared schema: ['evidence', 'spec', 'trusted', 'verdict', 'version']",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "coverage",
+      "exit_code": 1,
+      "expected_reason": "omits a canonical cell",
+      "name": "omitted_boundary_in_certified_cover",
+      "output": {
+        "reason": "universal certificate omits a canonical cell",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "coverage",
+      "exit_code": 1,
+      "expected_reason": "duplicate or overlapping canonical cell",
+      "name": "duplicate_canonical_cover_cell",
+      "output": {
+        "reason": "duplicate or overlapping canonical cell",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "coverage",
+      "exit_code": 1,
+      "expected_reason": "incomplete cell-proof list",
+      "name": "missing_cell_proof",
+      "output": {
+        "reason": "incomplete cell-proof list",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "coverage",
+      "exit_code": 1,
+      "expected_reason": "duplicate or unexpected proof cell",
+      "name": "duplicate_cell_proof",
+      "output": {
+        "reason": "duplicate or unexpected proof cell",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "profiles",
+      "exit_code": 1,
+      "expected_reason": "profile omits a canonical cell",
+      "name": "missing_profile",
+      "output": {
+        "reason": "profile omits a canonical cell",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "profiles",
+      "exit_code": 1,
+      "expected_reason": "duplicate profile cell",
+      "name": "duplicate_profile",
+      "output": {
+        "reason": "duplicate profile cell",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "profiles",
+      "exit_code": 1,
+      "expected_reason": "representative disagrees with profile",
+      "name": "false_representative_profile_sign",
+      "output": {
+        "reason": "representative disagrees with profile",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "cone",
+      "exit_code": 1,
+      "expected_reason": "strict inequality has no strictly positive term",
+      "name": "zero_claim_forged_as_strict",
+      "output": {
+        "reason": "strict inequality has no strictly positive term",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "cone",
+      "exit_code": 1,
+      "expected_reason": "strict inequality has no strictly positive term",
+      "name": "zero_square_forged_as_strict",
+      "output": {
+        "reason": "strict inequality has no strictly positive term",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "cone",
+      "exit_code": 1,
+      "expected_reason": "cone coefficient must be positive",
+      "name": "negative_cone_coefficient",
+      "output": {
+        "reason": "cone coefficient must be positive",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "cone",
+      "exit_code": 1,
+      "expected_reason": "polynomial proof identity is false",
+      "name": "false_polynomial_identity",
+      "output": {
+        "reason": "polynomial proof identity is false",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "support",
+      "exit_code": 1,
+      "expected_reason": "support classification is incomplete",
+      "name": "missing_support_subset",
+      "output": {
+        "reason": "support classification is incomplete or the full theory has no proof",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "support",
+      "exit_code": 1,
+      "expected_reason": "duplicate support subset",
+      "name": "duplicate_support_subset",
+      "output": {
+        "reason": "duplicate support subset",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "support",
+      "exit_code": 1,
+      "expected_reason": "does not falsify the target",
+      "name": "fraudulent_minimum_support_model",
+      "output": {
+        "reason": "purported countermodel does not falsify the target",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "support",
+      "exit_code": 1,
+      "expected_reason": "violates a retained ambient axiom",
+      "name": "support_model_violates_retained_axiom",
+      "output": {
+        "reason": "countermodel violates a retained ambient axiom",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "support",
+      "exit_code": 1,
+      "expected_reason": "invalid equality assumption",
+      "name": "support_proof_uses_dropped_axiom",
+      "output": {
+        "reason": "invalid equality assumption",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "countermodel",
+      "exit_code": 1,
+      "expected_reason": "does not falsify the target",
+      "name": "substrate_model_does_not_falsify",
+      "output": {
+        "reason": "purported countermodel does not falsify the target",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "countermodel",
+      "exit_code": 1,
+      "expected_reason": "violates a retained ambient axiom",
+      "name": "substrate_model_violates_retained_axiom",
+      "output": {
+        "reason": "countermodel violates a retained ambient axiom",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "countermodel",
+      "exit_code": 1,
+      "expected_reason": "missing or additional variables",
+      "name": "substrate_model_omits_variable",
+      "output": {
+        "reason": "countermodel assignment has missing or additional variables",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "false induction base",
+      "name": "induction_false_base",
+      "output": {
+        "reason": "false induction base",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "not the successor of the declared construction",
+      "name": "induction_false_successor",
+      "output": {
+        "reason": "next rectangle is not the successor of the declared construction",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "old rectangle is not preserved by identity inclusion",
+      "name": "induction_old_piece_not_preserved",
+      "output": {
+        "reason": "old rectangle is not preserved by identity inclusion",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "overlap, leave a gap, or extend outside",
+      "name": "induction_overlapping_pieces",
+      "output": {
+        "reason": "inductive pieces overlap, leave a gap, or extend outside the successor",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "overlap, leave a gap, or extend outside",
+      "name": "induction_partition_gap",
+      "output": {
+        "reason": "inductive pieces overlap, leave a gap, or extend outside the successor",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "increment differs from the geometric shell count",
+      "name": "induction_false_shell_count",
+      "output": {
+        "reason": "claimed increment differs from the geometric shell count",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "false universal induction step",
+      "name": "induction_false_uniform_step",
+      "output": {
+        "reason": "false universal induction step",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "inductive claim must state rectangle count",
+      "name": "induction_claim_rebound",
+      "output": {
+        "reason": "inductive claim must state rectangle count equals the declared closed form",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "axis omits or invents an endpoint",
+      "name": "induction_missing_endpoint",
+      "output": {
+        "reason": "axis omits or invents an endpoint",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "induction",
+      "exit_code": 1,
+      "expected_reason": "duplicate symbolic endpoint",
+      "name": "induction_duplicate_endpoint",
+      "output": {
+        "reason": "duplicate symbolic endpoint",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "prefix",
+      "exit_code": 1,
+      "expected_reason": "finite prefix is not universal induction",
+      "name": "finite_prefix_claimed_universal",
+      "output": {
+        "reason": "finite prefix is not universal induction",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "prefix",
+      "exit_code": 1,
+      "expected_reason": "does not falsify the target",
+      "name": "prefix_counterexample_within_verified_prefix",
+      "output": {
+        "reason": "purported countermodel does not falsify the target",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "prefix",
+      "exit_code": 1,
+      "expected_reason": "nonintegral natural parameter",
+      "name": "prefix_counterexample_nonintegral",
+      "output": {
+        "reason": "nonintegral natural parameter",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "countermodel",
+      "exit_code": 1,
+      "expected_reason": "does not falsify the target",
+      "name": "omitted_true_boundary_is_not_a_refutation",
+      "output": {
+        "reason": "purported countermodel does not falsify the target",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "strict_json",
+      "exit_code": 1,
+      "expected_reason": "duplicate JSON key",
+      "name": "duplicate_json_key",
+      "output": {
+        "reason": "duplicate JSON key",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "strict_json",
+      "exit_code": 1,
+      "expected_reason": "floating-point and nonfinite JSON numbers are forbidden",
+      "name": "decimal_json_number",
+      "output": {
+        "reason": "floating-point and nonfinite JSON numbers are forbidden",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "strict_json",
+      "exit_code": 1,
+      "expected_reason": "floating-point and nonfinite JSON numbers are forbidden",
+      "name": "exponential_json_number",
+      "output": {
+        "reason": "floating-point and nonfinite JSON numbers are forbidden",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "strict_json",
+      "exit_code": 1,
+      "expected_reason": "floating-point and nonfinite JSON numbers are forbidden",
+      "name": "nan_json_number",
+      "output": {
+        "reason": "floating-point and nonfinite JSON numbers are forbidden",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "category": "strict_json",
+      "exit_code": 1,
+      "expected_reason": "floating-point and nonfinite JSON numbers are forbidden",
+      "name": "infinite_json_number",
+      "output": {
+        "reason": "floating-point and nonfinite JSON numbers are forbidden",
+        "status": "INVALID_CERTIFICATE"
+      },
+      "passed": true,
+      "stderr": ""
+    }
+  ],
+  "passed_checks": 60,
+  "rejected_mutations": 50,
+  "standalone_checks": 1,
+  "standalone_result": {
+    "directory_entries_after": [
+      "checker.py"
+    ],
+    "directory_entries_before": [
+      "checker.py"
+    ],
+    "exit_code": 0,
+    "output": {
+      "all_inclusion_minimal_supports": [
+        [
+          "orthogonal_axes"
+        ]
+      ],
+      "canonical_cells": 1,
+      "minimum_cardinality_supports": [
+        [
+          "orthogonal_axes"
+        ]
+      ],
+      "minimum_connected_strata": 1,
+      "minimum_profile_classes": 1,
+      "minimum_support_size": 1,
+      "name": "Pythagorean metric calibration",
+      "status": "ACCEPTED_CERTIFICATE",
+      "verdict": "CERTIFIED_FREE_THEOREM"
+    },
+    "passed": true,
+    "stderr": ""
+  },
+  "status": "PASSED"
+}

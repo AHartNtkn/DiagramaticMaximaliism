@@ -1,0 +1,56 @@
+{
+  "attempt": 1,
+  "commitment_sha256": "f6ae797a13373b6d7a382f7195252fc5c893b65faf6d9cb8e053ce31deb29a45",
+  "committed_inputs_verified": 1,
+  "finished_utc": "2026-12-02T02:30:47.377601+00:00",
+  "frozen_files_unchanged_after": 1,
+  "frozen_files_verified": 18,
+  "manifest_sha256": "7d03bd54ed8f650b5c56e08e7708cd3584a460af57eef3b42d3b4ce4b38b0593",
+  "receipt_sha256": "675ccefbc98d377b37d1dec18631e3363b40c20efe9ffbcbe8341f1c09d21cd1",
+  "runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "engine.py",
+        "--input",
+        "holdout/input.json",
+        "--output",
+        "holdout/input.receipt.json"
+      ],
+      "phase": "engine",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "GENERATED holdout/input.receipt.json\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "checker.py",
+        "--input",
+        "holdout/input.json",
+        "--receipt",
+        "holdout/input.receipt.json"
+      ],
+      "phase": "checker",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "VERIFIED input.json\nVERIFIED 1 input(s); freeze hashes match\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "holdout/check_expected.py",
+        "holdout/input.receipt.json"
+      ],
+      "phase": "independent_expectations",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "{\"independent_arithmetic_verified\": 1, \"receipt_compared\": 1, \"section_solution_counts\": {\"split\": 1, \"twisted\": 0}}\n"
+    }
+  ],
+  "started_utc": "2026-12-02T02:30:47.198343+00:00",
+  "success": 1
+}

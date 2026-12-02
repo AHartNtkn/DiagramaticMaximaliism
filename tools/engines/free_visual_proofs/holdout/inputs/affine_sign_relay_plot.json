@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "name": "Blind holdout: nonlinear sign lookup relayed into a triangle orientation",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": []
+      }
+    ]
+  },
+  "layout": [],
+  "gram": [
+    "1",
+    "0",
+    "1"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "Seed",
+      "op": "point",
+      "xy": [
+        [
+          "lookup_sign",
+          [
+            "-",
+            [
+              "-",
+              [
+                "pow",
+                "t",
+                3
+              ],
+              "t"
+            ],
+            "1"
+          ],
+          [
+            "-5",
+            "1",
+            "9"
+          ]
+        ],
+        "2"
+      ]
+    },
+    {
+      "id": "Anchor",
+      "op": "point",
+      "xy": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "Middle",
+      "op": "mix",
+      "terms": [
+        [
+          "1/2",
+          "Seed"
+        ],
+        [
+          "1/2",
+          "Anchor"
+        ]
+      ]
+    },
+    {
+      "id": "Horizontal",
+      "op": "translate",
+      "point": "Middle",
+      "from": "Anchor",
+      "to": "O"
+    },
+    {
+      "id": "Vertical",
+      "op": "point",
+      "xy": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "Tip",
+      "op": "translate",
+      "point": "Horizontal",
+      "from": "O",
+      "to": "Vertical"
+    }
+  ],
+  "observations": {
+    "gate": [
+      "orient",
+      "O",
+      "Tip",
+      "Vertical"
+    ]
+  },
+  "claim": [
+    {
+      "expr": "gate",
+      "relation": "ge"
+    }
+  ],
+  "profile": [
+    "gate"
+  ],
+  "cover": "all",
+  "display": {
+    "source": [
+      "-",
+      [
+        "-",
+        [
+          "pow",
+          "t",
+          3
+        ],
+        "t"
+      ],
+      "1"
+    ],
+    "relation": "ge"
+  }
+}

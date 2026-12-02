@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "name": "Pythagorean metric calibration",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": []
+      }
+    ]
+  },
+  "layout": [
+    "g00",
+    "g01",
+    "g11"
+  ],
+  "gram": [
+    "g00",
+    "g01",
+    "g11"
+  ],
+  "axioms": [
+    {
+      "id": "x_unit",
+      "expr": [
+        "-",
+        "g00",
+        "1"
+      ],
+      "relation": "eq"
+    },
+    {
+      "id": "orthogonal_axes",
+      "expr": "g01",
+      "relation": "eq"
+    },
+    {
+      "id": "y_unit",
+      "expr": [
+        "-",
+        "g11",
+        "1"
+      ],
+      "relation": "eq"
+    }
+  ],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "U",
+      "op": "point",
+      "xy": [
+        "t",
+        "0"
+      ]
+    },
+    {
+      "id": "V",
+      "op": "point",
+      "xy": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "W",
+      "op": "translate",
+      "point": "U",
+      "from": "O",
+      "to": "V"
+    }
+  ],
+  "observations": {
+    "defect": [
+      "-",
+      [
+        "q",
+        "O",
+        "W"
+      ],
+      [
+        "+",
+        [
+          "q",
+          "O",
+          "U"
+        ],
+        [
+          "q",
+          "O",
+          "V"
+        ]
+      ]
+    ]
+  },
+  "claim": [
+    {
+      "expr": "defect",
+      "relation": "eq"
+    }
+  ],
+  "profile": [
+    "defect"
+  ],
+  "cover": "all"
+}

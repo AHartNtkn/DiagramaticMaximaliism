@@ -62,6 +62,9 @@ Researchers often cited nearby files while their own report was in the pending f
 | Q91 | [Compositional multi-doctrine coupling & cross-engine receipt algebra complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q91-deliverables.zip) |
 | Q92 | [Intrinsic geometric-primitive vs. lookup-table realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q92-resolution.zip) |
 | Q93 | [Exact ordered real-algebraic field $\mathbb{Q}(\alpha)$ realizability complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/835c803/docs/research/responses/pending/Q93-resolution.zip) |
+| Q98 | [Genuine interior unification vs. provable limits of non-collapse complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/eb4a082/docs/research/responses/pending/Q98-resolution-bundle.zip) |
+| Q99 | [General theory of free theorems & certified universal visual proofs complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/eb4a082/docs/research/responses/pending/Q99-resolution-package.zip) |
+| Q100 | [Manipulative epistemology, cross-viewpoint trade-off laws & unified fixed-candidate auditor complete bundle](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/eb4a082/docs/research/responses/pending/Q100-complete.zip) |
 
 For links from the archived project index or work plan into the guide and charter, open the [project index](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/README.md) or the [work plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/426caaa/docs/research/plan.md) in its original tree.
 

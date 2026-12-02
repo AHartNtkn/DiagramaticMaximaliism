@@ -1,0 +1,598 @@
+{
+  "cases": 34,
+  "checker_sha256": "1496f2d2d440f65ae23f1fb212e6fe9093dce7365460389241b17e8818e30c98",
+  "controls": [
+    {
+      "accepted": true,
+      "flags": [
+        "-I"
+      ],
+      "input": "01_table_vs_intrinsic.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "input": "01_table_vs_intrinsic.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I"
+      ],
+      "input": "02_static_vs_drag.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "input": "02_static_vs_drag.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I"
+      ],
+      "input": "03_history_vs_reset.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "input": "03_history_vs_reset.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I"
+      ],
+      "input": "04_coupling_conditioning.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "input": "04_coupling_conditioning.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I"
+      ],
+      "input": "05_stabilizer_obstruction.json"
+    },
+    {
+      "accepted": true,
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "input": "05_stabilizer_obstruction.json"
+    }
+  ],
+  "engine_sha256": "0a1dd5f8683f0d05b87e54db8af7fe8d27cd77c407a03a653c16647503ad1b0f",
+  "positive_controls": 10,
+  "rejections": 68,
+  "results": [
+    {
+      "case": "illegal_drag_endpoint",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "illegal_drag_endpoint",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "undeclared_drag_command",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "undeclared_drag_command",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "false_invariant_atoms",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "false_invariant_atoms",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "hidden_invariant_claimed_observable",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "hidden_invariant_claimed_observable",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "omitted_refutation",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "omitted_refutation",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "erased_warrant_failure",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "erased_warrant_failure",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "erased_wall_crossings",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "erased_wall_crossings",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fake_minimal_cue_certificate",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fake_minimal_cue_certificate",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fake_absent_endpoint_output",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fake_absent_endpoint_output",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "omitted_reachable_state",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "omitted_reachable_state",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "hidden_cue_claimed_visible",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "hidden_cue_claimed_visible",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "unavailable_raw_cue_certificate",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "unavailable_raw_cue_certificate",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "bogus_commutation_certificate",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "bogus_commutation_certificate",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_task_radius",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_task_radius",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_voronoi_margin",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_voronoi_margin",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_grid_margin",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_grid_margin",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "grid_kernel_collapse_erased",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "grid_kernel_collapse_erased",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "false_pareto_dominance",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "false_pareto_dominance",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_comparison_coordinate",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "forged_comparison_coordinate",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "coupled_separation_suppressed",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "coupled_separation_suppressed",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fabricated_visible_trace",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fabricated_visible_trace",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "table_dependency_promoted_to_native",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "table_dependency_promoted_to_native",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "boolean_forged_as_integer",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "boolean_forged_as_integer",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "missing_audit_section",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "missing_audit_section",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "extra_certificate_field",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "extra_certificate_field",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "wrong_input_binding",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "wrong_input_binding",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "noncanonical_rational_margin",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "noncanonical_rational_margin",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "integer_substituted_for_rational",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "integer_substituted_for_rational",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fake_stabilizer_fixed_lift",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "fake_stabilizer_fixed_lift",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "chosen_lift_equivariance_erased",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "chosen_lift_equivariance_erased",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "floating_report_number",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "floating_report_number",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "duplicate_report_key",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "duplicate_report_key",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "duplicate_input_key",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "duplicate_input_key",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "boolean_input_index",
+      "flags": [
+        "-I"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "boolean_input_index",
+      "flags": [
+        "-I",
+        "-O"
+      ],
+      "rejected": true
+    }
+  ],
+  "schema": "q100.forgery-results/1",
+  "status": "passed"
+}

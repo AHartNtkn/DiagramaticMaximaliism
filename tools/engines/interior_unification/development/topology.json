@@ -1,0 +1,644 @@
+{
+  "version": "q98-finite-1",
+  "title": "Twisted local gluing over Z/2, and the loss of parity under rational relaxation",
+  "structures": [
+    {
+      "id": "G",
+      "sorts": {
+        "s": 2
+      },
+      "ops": [
+        {
+          "id": "a",
+          "in": [
+            "s",
+            "s"
+          ],
+          "out": "s",
+          "table": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "z",
+          "in": [],
+          "out": "s",
+          "table": [
+            [
+              0
+            ]
+          ]
+        }
+      ],
+      "rels": []
+    }
+  ],
+  "axioms": [
+    {
+      "id": "associative",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "z",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "G",
+          "a",
+          [
+            [
+              "op",
+              "G",
+              "a",
+              [
+                [
+                  "var",
+                  "x"
+                ],
+                [
+                  "var",
+                  "y"
+                ]
+              ]
+            ],
+            [
+              "var",
+              "z"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "G",
+          "a",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "op",
+              "G",
+              "a",
+              [
+                [
+                  "var",
+                  "y"
+                ],
+                [
+                  "var",
+                  "z"
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "identity",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "G",
+          "a",
+          [
+            [
+              "var",
+              "x"
+            ],
+            0
+          ]
+        ],
+        [
+          "var",
+          "x"
+        ]
+      ]
+    },
+    {
+      "id": "self_inverse",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "G",
+          "a",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ],
+        0
+      ]
+    },
+    {
+      "id": "commutative",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "y",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "predicate": [
+        "eq",
+        [
+          "op",
+          "G",
+          "a",
+          [
+            [
+              "var",
+              "x"
+            ],
+            [
+              "var",
+              "y"
+            ]
+          ]
+        ],
+        [
+          "op",
+          "G",
+          "a",
+          [
+            [
+              "var",
+              "y"
+            ],
+            [
+              "var",
+              "x"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "rational_half",
+      "vars": [],
+      "predicate": [
+        "eq",
+        [
+          "mul",
+          2,
+          {
+            "q": [
+              1,
+              2
+            ]
+          }
+        ],
+        1
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "twisted",
+      "vars": [
+        {
+          "name": "x0",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "x1",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "x2",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "edge01",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x1"
+            ],
+            [
+              "var",
+              "x0"
+            ]
+          ]
+        },
+        {
+          "id": "edge12",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x2"
+            ],
+            [
+              "var",
+              "x1"
+            ]
+          ]
+        },
+        {
+          "id": "edge20",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x0"
+            ],
+            [
+              "op",
+              "G",
+              "a",
+              [
+                [
+                  "var",
+                  "x2"
+                ],
+                1
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "untwisted",
+      "vars": [
+        {
+          "name": "x0",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "x1",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "x2",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "edge01",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x1"
+            ],
+            [
+              "var",
+              "x0"
+            ]
+          ]
+        },
+        {
+          "id": "edge12",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x2"
+            ],
+            [
+              "var",
+              "x1"
+            ]
+          ]
+        },
+        {
+          "id": "edge20",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x0"
+            ],
+            [
+              "var",
+              "x2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "vars": [
+        {
+          "name": "x0",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "x1",
+          "structure": "G",
+          "sort": "s"
+        },
+        {
+          "name": "x2",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "edge01",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x1"
+            ],
+            [
+              "var",
+              "x0"
+            ]
+          ]
+        },
+        {
+          "id": "edge12",
+          "predicate": [
+            "eq",
+            [
+              "var",
+              "x2"
+            ],
+            [
+              "var",
+              "x1"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parity_one",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "boundary",
+          "predicate": [
+            "eq",
+            [
+              "op",
+              "G",
+              "a",
+              [
+                [
+                  "var",
+                  "x"
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ]
+            ],
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parity_zero",
+      "vars": [
+        {
+          "name": "x",
+          "structure": "G",
+          "sort": "s"
+        }
+      ],
+      "constraints": [
+        {
+          "id": "boundary",
+          "predicate": [
+            "eq",
+            [
+              "op",
+              "G",
+              "a",
+              [
+                [
+                  "var",
+                  "x"
+                ],
+                [
+                  "var",
+                  "x"
+                ]
+              ]
+            ],
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rational_one",
+      "vars": [
+        {
+          "name": "x",
+          "domain": [
+            {
+              "q": [
+                1,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "boundary",
+          "predicate": [
+            "eq",
+            [
+              "mul",
+              2,
+              [
+                "var",
+                "x"
+              ]
+            ],
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rational_zero",
+      "vars": [
+        {
+          "name": "x",
+          "domain": [
+            0
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "id": "boundary",
+          "predicate": [
+            "eq",
+            [
+              "mul",
+              2,
+              [
+                "var",
+                "x"
+              ]
+            ],
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "polarities": [
+    {
+      "id": "P",
+      "task": "twisted"
+    },
+    {
+      "id": "Q",
+      "task": "open"
+    }
+  ],
+  "transports": [
+    {
+      "id": "forget",
+      "source": "P",
+      "target": "Q",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "columns": [
+        0,
+        1
+      ]
+    }
+  ],
+  "quotients": [
+    {
+      "id": "local_data",
+      "states": [
+        {
+          "task": "twisted",
+          "observation": [
+            "feasible",
+            "open"
+          ]
+        },
+        {
+          "task": "untwisted",
+          "observation": [
+            "feasible",
+            "open"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rational_feasibility",
+      "states": [
+        {
+          "task": "parity_one",
+          "observation": [
+            "feasible",
+            "rational_one"
+          ]
+        },
+        {
+          "task": "parity_zero",
+          "observation": [
+            "feasible",
+            "rational_zero"
+          ]
+        }
+      ]
+    }
+  ]
+}

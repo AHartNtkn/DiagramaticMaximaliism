@@ -1,0 +1,143 @@
+{
+  "evidence": {},
+  "spec": {
+    "axioms": [],
+    "claim": [
+      {
+        "expr": "gate",
+        "relation": "ge"
+      }
+    ],
+    "construction": [
+      {
+        "id": "O",
+        "op": "point",
+        "xy": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "id": "Seed",
+        "op": "point",
+        "xy": [
+          [
+            "lookup_sign",
+            [
+              "-",
+              [
+                "-",
+                [
+                  "pow",
+                  "t",
+                  3
+                ],
+                "t"
+              ],
+              "1"
+            ],
+            [
+              "-5",
+              "1",
+              "9"
+            ]
+          ],
+          "2"
+        ]
+      },
+      {
+        "id": "Anchor",
+        "op": "point",
+        "xy": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "id": "Middle",
+        "op": "mix",
+        "terms": [
+          [
+            "1/2",
+            "Seed"
+          ],
+          [
+            "1/2",
+            "Anchor"
+          ]
+        ]
+      },
+      {
+        "from": "Anchor",
+        "id": "Horizontal",
+        "op": "translate",
+        "point": "Middle",
+        "to": "O"
+      },
+      {
+        "id": "Vertical",
+        "op": "point",
+        "xy": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "from": "O",
+        "id": "Tip",
+        "op": "translate",
+        "point": "Horizontal",
+        "to": "Vertical"
+      }
+    ],
+    "cover": "all",
+    "display": {
+      "relation": "ge",
+      "source": [
+        "-",
+        [
+          "-",
+          [
+            "pow",
+            "t",
+            3
+          ],
+          "t"
+        ],
+        "1"
+      ]
+    },
+    "family": {
+      "kind": "real",
+      "parameters": [
+        {
+          "cuts": [],
+          "lower": null,
+          "name": "t",
+          "upper": null
+        }
+      ]
+    },
+    "gram": [
+      "1",
+      "0",
+      "1"
+    ],
+    "layout": [],
+    "name": "Blind holdout: nonlinear sign lookup relayed into a triangle orientation",
+    "observations": {
+      "gate": [
+        "orient",
+        "O",
+        "Tip",
+        "Vertical"
+      ]
+    },
+    "profile": [
+      "gate"
+    ],
+    "version": 1
+  },
+  "verdict": "REJECTED_POST_HOC_PLOT",
+  "version": 1
+}

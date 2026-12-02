@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "name": "Blind holdout: parallelogram identity, unit offset, and oriented-axis profile",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": [
+          "0"
+        ]
+      },
+      {
+        "name": "u",
+        "lower": null,
+        "upper": null,
+        "cuts": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "layout": [
+    "a"
+  ],
+  "gram": [
+    "a",
+    "0",
+    "a"
+  ],
+  "axioms": [
+    {
+      "id": "scale_positive",
+      "expr": "a",
+      "relation": "gt"
+    }
+  ],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "U",
+      "op": "point",
+      "xy": [
+        "t",
+        "0"
+      ]
+    },
+    {
+      "id": "V",
+      "op": "point",
+      "xy": [
+        "0",
+        "u"
+      ]
+    },
+    {
+      "id": "W",
+      "op": "translate",
+      "point": "U",
+      "from": "O",
+      "to": "V"
+    },
+    {
+      "id": "E",
+      "op": "point",
+      "xy": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "Z",
+      "op": "translate",
+      "point": "U",
+      "from": "O",
+      "to": "E"
+    }
+  ],
+  "observations": {
+    "parallelogram": [
+      "-",
+      [
+        "+",
+        [
+          "q",
+          "O",
+          "W"
+        ],
+        [
+          "q",
+          "U",
+          "V"
+        ]
+      ],
+      [
+        "scale",
+        "2",
+        [
+          "+",
+          [
+            "q",
+            "O",
+            "U"
+          ],
+          [
+            "q",
+            "O",
+            "V"
+          ]
+        ]
+      ]
+    ],
+    "orientation": [
+      "orient",
+      "O",
+      "U",
+      "V"
+    ],
+    "offset_quadrance": [
+      "q",
+      "O",
+      "Z"
+    ]
+  },
+  "claim": [
+    {
+      "expr": "parallelogram",
+      "relation": "eq"
+    },
+    {
+      "expr": "offset_quadrance",
+      "relation": "gt"
+    }
+  ],
+  "profile": [
+    "parallelogram",
+    "orientation",
+    "offset_quadrance"
+  ],
+  "cover": "all"
+}

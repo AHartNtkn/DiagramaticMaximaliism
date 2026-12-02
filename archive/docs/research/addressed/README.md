@@ -2,6 +2,12 @@
 
 ## Results established during frontier review
 
+- [Q98 · Genuine interior unification vs. provable limits of non-collapse: 7 abstract master theorem families, exact 4-regime bridges, 4 sharp non-collapse refutations (rationalization/nonabelian holonomy, finite-catalog vs. ambient consequence, difunctional/amalgamation coupling, halting dual wall), `28,490` witness checks, `35+17` forgery rejections, blind hybrid holdout (Closed)](Q98.md) · [Bundle eb4a082](../responses/incorporated/bundle-eb4a082/README.md)
+
+- [Q99 · General theory of free theorems & certified universal visual proofs: 3 unrestricted-freeness impossibility theorems, policy-relative non-leakage separation from post-hoc plots, all-codimension stratum/induction soundness, infinite-bifurcation & affine-shear/$\ell_1$ lower bounds, exact $2^m$ minimal axiom support, `60+20` forgery rejections, blind `5/5` holdout (Closed)](Q99.md) · [Bundle eb4a082](../responses/incorporated/bundle-eb4a082/README.md)
+
+- [Q100 · Manipulative epistemology, cross-viewpoint trade-off laws & unified fixed-candidate auditor (`q100.candidate/1`): strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ hierarchy, midpoint $2^{-(n+1)}$ & Euclidean $d \ge N-1$ trade-off laws, orbit-equivariant lifts & 21-coordinate Pareto order, `28,108` exhaustive algorithm checks, `34+12` forgery suites rejected, blind `111/111` planted-defect holdout (Closed)](Q100.md) · [Bundle eb4a082](../responses/incorporated/bundle-eb4a082/README.md)
+
 - [Q89 · Real semialgebraic, quantifier-eliminated & tropical realizability: exact rational Hermite/Sturm 2D CAD, 6 prompt corrections (Hermite rank vs. signature on $x^2+1$), discriminant-wall classification, acnodes, balanced tropical curves & Viro real-vs.-tropical mismatch family $F_k$, `58` jobs, `1,024` cubic signs, `27+12` forgery rejections, blind World 4 (`52/52`) (Closed)](Q89.md) · [Bundle 835c803](../responses/incorporated/bundle-835c803/README.md)
 
 - [Q90 · Concurrent, causal & distributed process realizability: Mazurkiewicz traces, prime event structures, Dilworth width vs. Dushnik–Miller 2D dimension ($S_3$, `eight_crown`, $K_{3,3}$), Birkhoff consistent cuts & Petri-net invariants/spurious markings, `122,429` checks, `69+9` forgery rejections, `78,559` Node + Chromium checks (`0` failures), blind World 4 (`89/89`) (Closed)](Q90.md) · [Bundle 835c803](../responses/incorporated/bundle-835c803/README.md)

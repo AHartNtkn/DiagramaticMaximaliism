@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "name": "Midpoint convexity",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "layout": [
+    "h"
+  ],
+  "gram": [
+    "1",
+    "0",
+    "h"
+  ],
+  "axioms": [
+    {
+      "id": "unit_vertical",
+      "expr": [
+        "-",
+        "h",
+        "1"
+      ],
+      "relation": "eq"
+    },
+    {
+      "id": "positive_vertical",
+      "expr": "h",
+      "relation": "gt"
+    },
+    {
+      "id": "nonnegative_vertical",
+      "expr": "h",
+      "relation": "ge"
+    }
+  ],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "U",
+      "op": "point",
+      "xy": [
+        "1",
+        "t"
+      ]
+    },
+    {
+      "id": "V",
+      "op": "point",
+      "xy": [
+        "1",
+        [
+          "scale",
+          "-1",
+          "t"
+        ]
+      ]
+    },
+    {
+      "id": "M",
+      "op": "mix",
+      "terms": [
+        [
+          "1/2",
+          "U"
+        ],
+        [
+          "1/2",
+          "V"
+        ]
+      ]
+    }
+  ],
+  "observations": {
+    "gap": [
+      "-",
+      [
+        "scale",
+        "1/2",
+        [
+          "+",
+          [
+            "q",
+            "O",
+            "U"
+          ],
+          [
+            "q",
+            "O",
+            "V"
+          ]
+        ]
+      ],
+      [
+        "q",
+        "O",
+        "M"
+      ]
+    ]
+  },
+  "claim": [
+    {
+      "expr": "gap",
+      "relation": "ge"
+    }
+  ],
+  "profile": [
+    "gap"
+  ],
+  "cover": "all"
+}

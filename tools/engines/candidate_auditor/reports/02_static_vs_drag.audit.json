@@ -1,0 +1,2471 @@
+{
+  "audits": [
+    {
+      "conditioning": {
+        "dimension": 2,
+        "drag_clearance": {
+          "value": "inf",
+          "witness": null
+        },
+        "grid_margin": {
+          "value": "1/2",
+          "witness": {
+            "coordinate": 0,
+            "snap": "0",
+            "state": 0
+          }
+        },
+        "snapped": [
+          {
+            "state": 0,
+            "value": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "state": 1,
+            "value": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "state": 2,
+            "value": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "state": 3,
+            "value": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "state_separation": {
+          "value": "1",
+          "witness": [
+            0,
+            1
+          ]
+        },
+        "task_radius": {
+          "value": "1/2",
+          "witness": [
+            0,
+            2
+          ]
+        },
+        "task_separation": {
+          "value": "1",
+          "witness": [
+            0,
+            2
+          ]
+        },
+        "viewport_bad": [],
+        "voronoi_margin": {
+          "value": "1/2",
+          "witness": {
+            "competitor": 0,
+            "selected": 1,
+            "state": 1
+          }
+        }
+      },
+      "coupling": {
+        "edits": [],
+        "equivariance_failures": [],
+        "group": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "lens_failures": [],
+        "symmetry_errors": [],
+        "sync_sound": true,
+        "views": []
+      },
+      "coverage": {
+        "empty": false,
+        "exact": true,
+        "fibers": [
+          {
+            "semantic": [
+              "0",
+              "0"
+            ],
+            "states": [
+              0
+            ]
+          },
+          {
+            "semantic": [
+              "0",
+              "1"
+            ],
+            "states": [
+              1
+            ]
+          },
+          {
+            "semantic": [
+              "1",
+              "0"
+            ],
+            "states": [
+              2
+            ]
+          },
+          {
+            "semantic": [
+              "1",
+              "1"
+            ],
+            "states": [
+              3
+            ]
+          }
+        ],
+        "missing": [],
+        "sound": true,
+        "unknown": [],
+        "wrong_task": []
+      },
+      "cues": [
+        {
+          "classification": [
+            {
+              "class": "Incidental",
+              "state": 0
+            },
+            {
+              "class": "Incidental",
+              "state": 2
+            }
+          ],
+          "id": "coincidence",
+          "invariant": false,
+          "meaning_not_semantic": [],
+          "observable": false,
+          "observation_bad_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "raw_classification": [
+            {
+              "class": "Unavailable",
+              "state": 0
+            },
+            {
+              "class": "Unavailable",
+              "state": 2
+            }
+          ],
+          "refutations": [
+            {
+              "end": 1,
+              "start": 0,
+              "states": [
+                0,
+                1
+              ],
+              "word": [
+                "g:toggle"
+              ]
+            },
+            {
+              "end": 3,
+              "start": 2,
+              "states": [
+                2,
+                3
+              ],
+              "word": [
+                "g:toggle"
+              ]
+            }
+          ],
+          "true": [
+            0,
+            2
+          ],
+          "unrefuted": [],
+          "warrant_bad": [
+            2
+          ]
+        },
+        {
+          "classification": [
+            {
+              "class": "Discriminative",
+              "state": 3
+            }
+          ],
+          "id": "positive_output",
+          "invariant": false,
+          "meaning_not_semantic": [],
+          "observable": true,
+          "observation_bad_pairs": [],
+          "raw_classification": [
+            {
+              "class": "Discriminative",
+              "state": 3
+            }
+          ],
+          "refutations": [
+            {
+              "end": 2,
+              "start": 3,
+              "states": [
+                3,
+                2
+              ],
+              "word": [
+                "g:toggle"
+              ]
+            }
+          ],
+          "true": [
+            3
+          ],
+          "unrefuted": [],
+          "warrant_bad": []
+        },
+        {
+          "classification": [
+            {
+              "class": "Discriminative",
+              "state": 0
+            },
+            {
+              "class": "Discriminative",
+              "state": 1
+            }
+          ],
+          "id": "zero_fiber",
+          "invariant": true,
+          "meaning_not_semantic": [],
+          "observable": false,
+          "observation_bad_pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "raw_classification": [
+            {
+              "class": "Unavailable",
+              "state": 0
+            },
+            {
+              "class": "Unavailable",
+              "state": 1
+            }
+          ],
+          "refutations": [],
+          "true": [
+            0,
+            1
+          ],
+          "unrefuted": [
+            0,
+            1
+          ],
+          "warrant_bad": []
+        }
+      ],
+      "epistemic": {
+        "base_returns": [
+          {
+            "end": 1,
+            "output_changed": false,
+            "start": 0,
+            "states": [
+              0,
+              1
+            ],
+            "word": [
+              "g:toggle"
+            ]
+          },
+          {
+            "end": 0,
+            "output_changed": false,
+            "start": 1,
+            "states": [
+              1,
+              0
+            ],
+            "word": [
+              "g:toggle"
+            ]
+          },
+          {
+            "end": 3,
+            "output_changed": true,
+            "start": 2,
+            "states": [
+              2,
+              3
+            ],
+            "word": [
+              "g:toggle"
+            ]
+          },
+          {
+            "end": 2,
+            "output_changed": true,
+            "start": 3,
+            "states": [
+              3,
+              2
+            ],
+            "word": [
+              "g:toggle"
+            ]
+          }
+        ],
+        "distinguished": {
+          "E0": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "E1": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "E2": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "E3": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ]
+        },
+        "illegal_moves": [],
+        "invariant_atoms": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "minimal_cue_certificates": [
+          {
+            "certificates": [
+              [
+                "zero_fiber"
+              ]
+            ],
+            "state": 0
+          },
+          {
+            "certificates": [
+              [
+                "zero_fiber"
+              ]
+            ],
+            "state": 1
+          },
+          {
+            "certificates": [],
+            "state": 2
+          },
+          {
+            "certificates": [
+              [
+                "positive_output"
+              ]
+            ],
+            "state": 3
+          }
+        ],
+        "noninjective": [],
+        "observable_invariant_atoms": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "partitions": {
+          "E0": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "E1": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "E2": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "E3": [
+            [
+              0,
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "raw_minimal_cue_certificates": [
+          {
+            "certificates": [],
+            "state": 0
+          },
+          {
+            "certificates": [],
+            "state": 1
+          },
+          {
+            "certificates": [],
+            "state": 2
+          },
+          {
+            "certificates": [
+              [
+                "positive_output"
+              ]
+            ],
+            "state": 3
+          }
+        ],
+        "reachability": [
+          {
+            "state": 0,
+            "targets": [
+              0,
+              1
+            ]
+          },
+          {
+            "state": 1,
+            "targets": [
+              0,
+              1
+            ]
+          },
+          {
+            "state": 2,
+            "targets": [
+              2,
+              3
+            ]
+          },
+          {
+            "state": 3,
+            "targets": [
+              2,
+              3
+            ]
+          }
+        ],
+        "separators": {
+          "E0_E1": {
+            "observation": [
+              "1"
+            ],
+            "other": 0,
+            "pair": [
+              0,
+              2
+            ],
+            "path": {
+              "end": 3,
+              "start": 2,
+              "states": [
+                2,
+                3
+              ],
+              "word": [
+                "g:toggle"
+              ]
+            },
+            "side": 2
+          },
+          "E1_E2": null,
+          "E2_E3": null
+        },
+        "walls": [
+          {
+            "command": "g:toggle",
+            "cue": "coincidence",
+            "state": 0,
+            "target": 1
+          },
+          {
+            "command": "g:toggle",
+            "cue": "coincidence",
+            "state": 1,
+            "target": 0
+          },
+          {
+            "command": "g:toggle",
+            "cue": "coincidence",
+            "state": 2,
+            "target": 3
+          },
+          {
+            "command": "g:toggle",
+            "cue": "coincidence",
+            "state": 3,
+            "target": 2
+          },
+          {
+            "command": "g:toggle",
+            "cue": "positive_output",
+            "state": 2,
+            "target": 3
+          },
+          {
+            "command": "g:toggle",
+            "cue": "positive_output",
+            "state": 3,
+            "target": 2
+          }
+        ]
+      },
+      "id": "coincidence.drag",
+      "laws": {
+        "details": [
+          {
+            "id": "phase_binary",
+            "local_bad": [],
+            "local_valid": false,
+            "raw_bad": [],
+            "repair_bad": [],
+            "repair_valid": true,
+            "tier": "A"
+          }
+        ],
+        "lookup_paths": [],
+        "partition": {
+          "A": [
+            "phase_binary"
+          ],
+          "E": [],
+          "L": [],
+          "U": []
+        },
+        "table_free": true
+      },
+      "modalities": [
+        {
+          "adequate": false,
+          "bad_pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "id": "observation"
+        },
+        {
+          "adequate": true,
+          "bad_pairs": [],
+          "id": "grid"
+        },
+        {
+          "adequate": true,
+          "bad_pairs": [],
+          "id": "numeric"
+        }
+      ],
+      "quality": {
+        "absorbed": [
+          "phase_binary"
+        ],
+        "adequate_modalities": [
+          "grid",
+          "numeric"
+        ],
+        "capabilities": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            "g:toggle"
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            "g:toggle"
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            "g:toggle"
+          ],
+          [
+            [
+              "1",
+              "1"
+            ],
+            "g:toggle"
+          ]
+        ],
+        "cue_access_sound": false,
+        "dimension": 2,
+        "drag_clearance": "inf",
+        "epistemic_E0": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "epistemic_E1": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "epistemic_E2": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "epistemic_E3": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "exact_coverage": true,
+        "grid_margin": "1/2",
+        "incidental": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            "coincidence"
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            "coincidence"
+          ]
+        ],
+        "local_supported": [
+          "phase_binary"
+        ],
+        "supported": [
+          "phase_binary"
+        ],
+        "sync_sound": true,
+        "table_free": true,
+        "task_radius": "1/2",
+        "unwarranted": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            "coincidence"
+          ]
+        ],
+        "viewport_ok": true,
+        "voronoi_margin": "1/2"
+      },
+      "repair": {
+        "available": true,
+        "bad": [],
+        "nonfixed": [],
+        "retraction": true,
+        "targets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "total": true
+      },
+      "states": {
+        "ambient": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "conditioning": {
+        "dimension": 2,
+        "drag_clearance": {
+          "value": "inf",
+          "witness": null
+        },
+        "grid_margin": {
+          "value": "1/2",
+          "witness": {
+            "coordinate": 0,
+            "snap": "0",
+            "state": 0
+          }
+        },
+        "snapped": [
+          {
+            "state": 0,
+            "value": [
+              "0",
+              "0"
+            ]
+          },
+          {
+            "state": 1,
+            "value": [
+              "0",
+              "1"
+            ]
+          },
+          {
+            "state": 2,
+            "value": [
+              "1",
+              "0"
+            ]
+          },
+          {
+            "state": 3,
+            "value": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "state_separation": {
+          "value": "1",
+          "witness": [
+            0,
+            1
+          ]
+        },
+        "task_radius": {
+          "value": "1/2",
+          "witness": [
+            0,
+            2
+          ]
+        },
+        "task_separation": {
+          "value": "1",
+          "witness": [
+            0,
+            2
+          ]
+        },
+        "viewport_bad": [],
+        "voronoi_margin": {
+          "value": "1/2",
+          "witness": {
+            "competitor": 0,
+            "selected": 1,
+            "state": 1
+          }
+        }
+      },
+      "coupling": {
+        "edits": [],
+        "equivariance_failures": [],
+        "group": [
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "lens_failures": [],
+        "symmetry_errors": [],
+        "sync_sound": true,
+        "views": []
+      },
+      "coverage": {
+        "empty": false,
+        "exact": true,
+        "fibers": [
+          {
+            "semantic": [
+              "0",
+              "0"
+            ],
+            "states": [
+              0
+            ]
+          },
+          {
+            "semantic": [
+              "0",
+              "1"
+            ],
+            "states": [
+              1
+            ]
+          },
+          {
+            "semantic": [
+              "1",
+              "0"
+            ],
+            "states": [
+              2
+            ]
+          },
+          {
+            "semantic": [
+              "1",
+              "1"
+            ],
+            "states": [
+              3
+            ]
+          }
+        ],
+        "missing": [],
+        "sound": true,
+        "unknown": [],
+        "wrong_task": []
+      },
+      "cues": [
+        {
+          "classification": [
+            {
+              "class": "Incidental",
+              "state": 0
+            },
+            {
+              "class": "Incidental",
+              "state": 2
+            }
+          ],
+          "id": "coincidence",
+          "invariant": true,
+          "meaning_not_semantic": [],
+          "observable": false,
+          "observation_bad_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "raw_classification": [
+            {
+              "class": "Unavailable",
+              "state": 0
+            },
+            {
+              "class": "Unavailable",
+              "state": 2
+            }
+          ],
+          "refutations": [],
+          "true": [
+            0,
+            2
+          ],
+          "unrefuted": [
+            0,
+            2
+          ],
+          "warrant_bad": [
+            2
+          ]
+        },
+        {
+          "classification": [
+            {
+              "class": "Discriminative",
+              "state": 3
+            }
+          ],
+          "id": "positive_output",
+          "invariant": true,
+          "meaning_not_semantic": [],
+          "observable": true,
+          "observation_bad_pairs": [],
+          "raw_classification": [
+            {
+              "class": "Discriminative",
+              "state": 3
+            }
+          ],
+          "refutations": [],
+          "true": [
+            3
+          ],
+          "unrefuted": [
+            3
+          ],
+          "warrant_bad": []
+        },
+        {
+          "classification": [
+            {
+              "class": "Discriminative",
+              "state": 0
+            },
+            {
+              "class": "Discriminative",
+              "state": 1
+            }
+          ],
+          "id": "zero_fiber",
+          "invariant": true,
+          "meaning_not_semantic": [],
+          "observable": false,
+          "observation_bad_pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "raw_classification": [
+            {
+              "class": "Unavailable",
+              "state": 0
+            },
+            {
+              "class": "Unavailable",
+              "state": 1
+            }
+          ],
+          "refutations": [],
+          "true": [
+            0,
+            1
+          ],
+          "unrefuted": [
+            0,
+            1
+          ],
+          "warrant_bad": []
+        }
+      ],
+      "epistemic": {
+        "base_returns": [],
+        "distinguished": {
+          "E0": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "E1": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "E2": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "E3": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ]
+        },
+        "illegal_moves": [],
+        "invariant_atoms": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "minimal_cue_certificates": [
+          {
+            "certificates": [
+              [
+                "zero_fiber"
+              ]
+            ],
+            "state": 0
+          },
+          {
+            "certificates": [
+              [
+                "zero_fiber"
+              ]
+            ],
+            "state": 1
+          },
+          {
+            "certificates": [],
+            "state": 2
+          },
+          {
+            "certificates": [
+              [
+                "positive_output"
+              ]
+            ],
+            "state": 3
+          }
+        ],
+        "noninjective": [],
+        "observable_invariant_atoms": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "partitions": {
+          "E0": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "E1": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "E2": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "E3": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "raw_minimal_cue_certificates": [
+          {
+            "certificates": [],
+            "state": 0
+          },
+          {
+            "certificates": [],
+            "state": 1
+          },
+          {
+            "certificates": [],
+            "state": 2
+          },
+          {
+            "certificates": [
+              [
+                "positive_output"
+              ]
+            ],
+            "state": 3
+          }
+        ],
+        "reachability": [
+          {
+            "state": 0,
+            "targets": [
+              0
+            ]
+          },
+          {
+            "state": 1,
+            "targets": [
+              1
+            ]
+          },
+          {
+            "state": 2,
+            "targets": [
+              2
+            ]
+          },
+          {
+            "state": 3,
+            "targets": [
+              3
+            ]
+          }
+        ],
+        "separators": {
+          "E0_E1": null,
+          "E1_E2": null,
+          "E2_E3": null
+        },
+        "walls": []
+      },
+      "id": "coincidence.static",
+      "laws": {
+        "details": [
+          {
+            "id": "phase_binary",
+            "local_bad": [],
+            "local_valid": false,
+            "raw_bad": [],
+            "repair_bad": [],
+            "repair_valid": true,
+            "tier": "A"
+          }
+        ],
+        "lookup_paths": [],
+        "partition": {
+          "A": [
+            "phase_binary"
+          ],
+          "E": [],
+          "L": [],
+          "U": []
+        },
+        "table_free": true
+      },
+      "modalities": [
+        {
+          "adequate": false,
+          "bad_pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "id": "observation"
+        },
+        {
+          "adequate": true,
+          "bad_pairs": [],
+          "id": "grid"
+        },
+        {
+          "adequate": true,
+          "bad_pairs": [],
+          "id": "numeric"
+        }
+      ],
+      "quality": {
+        "absorbed": [
+          "phase_binary"
+        ],
+        "adequate_modalities": [
+          "grid",
+          "numeric"
+        ],
+        "capabilities": [],
+        "cue_access_sound": false,
+        "dimension": 2,
+        "drag_clearance": "inf",
+        "epistemic_E0": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "epistemic_E1": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "epistemic_E2": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "epistemic_E3": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "1",
+              "1"
+            ]
+          ]
+        ],
+        "exact_coverage": true,
+        "grid_margin": "1/2",
+        "incidental": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            "coincidence"
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            "coincidence"
+          ]
+        ],
+        "local_supported": [
+          "phase_binary"
+        ],
+        "supported": [
+          "phase_binary"
+        ],
+        "sync_sound": true,
+        "table_free": true,
+        "task_radius": "1/2",
+        "unwarranted": [
+          [
+            [
+              "1",
+              "0"
+            ],
+            "coincidence"
+          ]
+        ],
+        "viewport_ok": true,
+        "voronoi_margin": "1/2"
+      },
+      "repair": {
+        "available": true,
+        "bad": [],
+        "nonfixed": [],
+        "retraction": true,
+        "targets": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "total": true
+      },
+      "states": {
+        "ambient": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "legal": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "coordinates": [
+        {
+          "left": [
+            "phase_binary"
+          ],
+          "name": "absorbed",
+          "order": "equal",
+          "right": [
+            "phase_binary"
+          ]
+        },
+        {
+          "left": [
+            "grid",
+            "numeric"
+          ],
+          "name": "adequate_modalities",
+          "order": "equal",
+          "right": [
+            "grid",
+            "numeric"
+          ]
+        },
+        {
+          "left": [],
+          "name": "capabilities",
+          "order": "worse",
+          "right": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              "g:toggle"
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              "g:toggle"
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              "g:toggle"
+            ],
+            [
+              [
+                "1",
+                "1"
+              ],
+              "g:toggle"
+            ]
+          ]
+        },
+        {
+          "left": false,
+          "name": "cue_access_sound",
+          "order": "equal",
+          "right": false
+        },
+        {
+          "left": 2,
+          "name": "dimension",
+          "order": "equal",
+          "right": 2
+        },
+        {
+          "left": "inf",
+          "name": "drag_clearance",
+          "order": "equal",
+          "right": "inf"
+        },
+        {
+          "left": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "name": "epistemic_E0",
+          "order": "equal",
+          "right": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ]
+        },
+        {
+          "left": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "name": "epistemic_E1",
+          "order": "worse",
+          "right": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ]
+        },
+        {
+          "left": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "name": "epistemic_E2",
+          "order": "worse",
+          "right": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ]
+        },
+        {
+          "left": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ],
+          "name": "epistemic_E3",
+          "order": "worse",
+          "right": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          ]
+        },
+        {
+          "left": true,
+          "name": "exact_coverage",
+          "order": "equal",
+          "right": true
+        },
+        {
+          "left": "1/2",
+          "name": "grid_margin",
+          "order": "equal",
+          "right": "1/2"
+        },
+        {
+          "left": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              "coincidence"
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              "coincidence"
+            ]
+          ],
+          "name": "incidental",
+          "order": "equal",
+          "right": [
+            [
+              [
+                "0",
+                "0"
+              ],
+              "coincidence"
+            ],
+            [
+              [
+                "1",
+                "0"
+              ],
+              "coincidence"
+            ]
+          ]
+        },
+        {
+          "left": [
+            "phase_binary"
+          ],
+          "name": "local_supported",
+          "order": "equal",
+          "right": [
+            "phase_binary"
+          ]
+        },
+        {
+          "left": [
+            "phase_binary"
+          ],
+          "name": "supported",
+          "order": "equal",
+          "right": [
+            "phase_binary"
+          ]
+        },
+        {
+          "left": true,
+          "name": "sync_sound",
+          "order": "equal",
+          "right": true
+        },
+        {
+          "left": true,
+          "name": "table_free",
+          "order": "equal",
+          "right": true
+        },
+        {
+          "left": "1/2",
+          "name": "task_radius",
+          "order": "equal",
+          "right": "1/2"
+        },
+        {
+          "left": [
+            [
+              [
+                "1",
+                "0"
+              ],
+              "coincidence"
+            ]
+          ],
+          "name": "unwarranted",
+          "order": "equal",
+          "right": [
+            [
+              [
+                "1",
+                "0"
+              ],
+              "coincidence"
+            ]
+          ]
+        },
+        {
+          "left": true,
+          "name": "viewport_ok",
+          "order": "equal",
+          "right": true
+        },
+        {
+          "left": "1/2",
+          "name": "voronoi_margin",
+          "order": "equal",
+          "right": "1/2"
+        }
+      ],
+      "incomparable_coordinates": [],
+      "left": "coincidence.static",
+      "left_advantages": [],
+      "reasons": [],
+      "right": "coincidence.drag",
+      "right_advantages": [
+        "capabilities",
+        "epistemic_E1",
+        "epistemic_E2",
+        "epistemic_E3"
+      ],
+      "verdict": "right_dominates"
+    }
+  ],
+  "input_sha256": "96476cd6841ffee33a912911dba99cb39c7bd8d338f599d8a56bfd7b348dd2ed",
+  "schema": "q100.audit/1"
+}

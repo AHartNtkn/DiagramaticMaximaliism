@@ -1,0 +1,104 @@
+{
+  "evidence": {
+    "values": {
+      "g00": "0",
+      "g01": "1",
+      "g11": "0",
+      "t": "1"
+    }
+  },
+  "spec": {
+    "axioms": [],
+    "claim": [
+      {
+        "expr": "defect",
+        "relation": "eq"
+      }
+    ],
+    "construction": [
+      {
+        "id": "O",
+        "op": "point",
+        "xy": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "id": "U",
+        "op": "point",
+        "xy": [
+          "t",
+          "0"
+        ]
+      },
+      {
+        "id": "V",
+        "op": "point",
+        "xy": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "from": "O",
+        "id": "W",
+        "op": "translate",
+        "point": "U",
+        "to": "V"
+      }
+    ],
+    "cover": "all",
+    "family": {
+      "kind": "real",
+      "parameters": [
+        {
+          "cuts": [],
+          "lower": null,
+          "name": "t",
+          "upper": null
+        }
+      ]
+    },
+    "gram": [
+      "g00",
+      "g01",
+      "g11"
+    ],
+    "layout": [
+      "g00",
+      "g01",
+      "g11"
+    ],
+    "name": "Pythagorean claim in the affine bilinear substrate",
+    "observations": {
+      "defect": [
+        "-",
+        [
+          "q",
+          "O",
+          "W"
+        ],
+        [
+          "+",
+          [
+            "q",
+            "O",
+            "U"
+          ],
+          [
+            "q",
+            "O",
+            "V"
+          ]
+        ]
+      ]
+    },
+    "profile": [
+      "defect"
+    ],
+    "version": 1
+  },
+  "verdict": "REJECTED_INSUFFICIENT_SUBSTRATE",
+  "version": 1
+}

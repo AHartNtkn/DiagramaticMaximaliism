@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "name": "Pythagorean claim in the affine bilinear substrate",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": []
+      }
+    ]
+  },
+  "layout": [
+    "g00",
+    "g01",
+    "g11"
+  ],
+  "gram": [
+    "g00",
+    "g01",
+    "g11"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "U",
+      "op": "point",
+      "xy": [
+        "t",
+        "0"
+      ]
+    },
+    {
+      "id": "V",
+      "op": "point",
+      "xy": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "W",
+      "op": "translate",
+      "point": "U",
+      "from": "O",
+      "to": "V"
+    }
+  ],
+  "observations": {
+    "defect": [
+      "-",
+      [
+        "q",
+        "O",
+        "W"
+      ],
+      [
+        "+",
+        [
+          "q",
+          "O",
+          "U"
+        ],
+        [
+          "q",
+          "O",
+          "V"
+        ]
+      ]
+    ]
+  },
+  "claim": [
+    {
+      "expr": "defect",
+      "relation": "eq"
+    }
+  ],
+  "profile": [
+    "defect"
+  ],
+  "cover": "all"
+}

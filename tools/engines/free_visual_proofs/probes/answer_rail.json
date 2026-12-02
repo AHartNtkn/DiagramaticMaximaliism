@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "name": "Relayed answer rail",
+  "family": {
+    "kind": "real",
+    "parameters": [
+      {
+        "name": "t",
+        "lower": null,
+        "upper": null,
+        "cuts": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "layout": [],
+  "gram": [
+    "1",
+    "0",
+    "1"
+  ],
+  "axioms": [],
+  "construction": [
+    {
+      "id": "O",
+      "op": "point",
+      "xy": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "A",
+      "op": "point",
+      "xy": [
+        [
+          "answer_sign",
+          [
+            "pow",
+            "t",
+            2
+          ]
+        ],
+        "0"
+      ]
+    },
+    {
+      "id": "B",
+      "op": "mix",
+      "terms": [
+        [
+          "2",
+          "A"
+        ],
+        [
+          "-1",
+          "O"
+        ]
+      ]
+    }
+  ],
+  "observations": {
+    "rail": [
+      "coord",
+      "B",
+      0
+    ]
+  },
+  "claim": [
+    {
+      "expr": "rail",
+      "relation": "ge"
+    }
+  ],
+  "profile": [
+    "rail"
+  ],
+  "cover": "all",
+  "display": {
+    "source": [
+      "pow",
+      "t",
+      2
+    ],
+    "relation": "ge"
+  }
+}
