@@ -56,6 +56,7 @@
         source = outcome.witness; witness = source; chosenOutcome = index;
       },
       apply() {
+        if (data.projection[source] !== target) return false;
         const next = stepAt(source);
         if (next === null) return false;
         if (!sourceNodes.has(next)) throw new Error("Edit destination is not a source node");
@@ -146,7 +147,7 @@
         if(to===null) continue;
         const a=sourceEls.get(from), b=sourceEls.get(to); if(!a || !b) continue;
         const points=route(a,b,ordinal++);
-        const path=svgElement("path",{d:points.d,class:"operation-path"+(from===state.source?" active":""),
+        const path=svgElement("path",{d:points.d,class:"operation-path"+(from===state.source && state.projected===state.target?" active":""),
           "data-edge-id":`step-${from}`,"data-from":from,"data-to":to,"marker-end":`url(#${ids.get(sourceSVG)})`});
         path.append(svgElement("title",{},`${state.operationName}: ${model.sourceLabel(from)} → ${model.sourceLabel(to)}`));
         layer.append(path);
@@ -181,20 +182,31 @@
     }
     function redraw() {
       const state=model.snapshot(); clearClasses(); select.value=String(state.operation);
-      flag(sourceEls,state.source,"selected"); flag(targetEls,state.projected,"projected");
+      const hasSource = state.projected === state.target;
       flag(targetEls,state.target,"ambiguous");
-      if(state.preview!==null) flag(sourceEls,state.preview,"preview");
-      flag(targetEls,state.previewTarget,"preview");
-      if(state.witness!==null) flag(sourceEls,state.witness,"witness");
-      sourceEls.get(state.source).setAttribute("aria-pressed","true");
+      if (hasSource) {
+        flag(sourceEls,state.source,"selected");
+        flag(targetEls,state.projected,"projected");
+        if(state.preview!==null) flag(sourceEls,state.preview,"preview");
+        flag(targetEls,state.previewTarget,"preview");
+        if(state.witness!==null) flag(sourceEls,state.witness,"witness");
+        sourceEls.get(state.source).setAttribute("aria-pressed","true");
+      }
       if(targetEls.has(state.target)) targetEls.get(state.target).setAttribute("aria-pressed","true");
-      apply.disabled=state.preview===null;
-      apply.textContent=state.preview===null?"Edit disabled":"Apply edit";
-      const exact=state.preview===null
-        ? `The edit is disabled at ${model.sourceLabel(state.source)}. No source transition is available.`
-        : `${state.operationName}: ${model.sourceLabel(state.source)} → ${model.sourceLabel(state.preview)}; image ${model.targetLabel(state.projected)} → ${model.targetLabel(state.previewTarget)}.`;
-      const witnessText=state.witness===null?"":` Witness revealed: ${model.sourceLabel(state.witness)}. `;
-      status.textContent=`Selected source: ${model.sourceLabel(state.source)}; related node: ${model.targetLabel(state.projected)}. ${exact}${witnessText}`;
+      apply.disabled=!hasSource || state.preview===null;
+      if (hasSource) {
+        apply.textContent=state.preview===null?"Edit disabled":"Apply edit";
+        const exact=state.preview===null
+          ? `The edit is disabled at ${model.sourceLabel(state.source)}.`
+          : `${state.operationName}: ${model.sourceLabel(state.source)} → ${model.sourceLabel(state.preview)}; image ${model.targetLabel(state.projected)} → ${model.targetLabel(state.previewTarget)}.`;
+        const witnessText=state.witness===null?"":` Witness revealed: ${model.sourceLabel(state.witness)}.`;
+        status.textContent=`Selected source: ${model.sourceLabel(state.source)}; related node: ${model.targetLabel(state.projected)}. ${exact}${witnessText}`;
+      } else {
+        apply.textContent="Choose a source";
+        status.textContent=state.outcomes.length
+          ? "Select an outcome below to inspect a source witness and preview its edit."
+          : "This disabled-outcome marker has no source state to edit.";
+      }
       outcomeStatus.textContent=`Selected related node: ${model.targetLabel(state.target)}. ${state.outcomes.length} possible outcome${state.outcomes.length===1?"":"s"}${state.outcomes.length?"; each arrow ends at its actual outcome node.":"; this tagged node has no source fiber."}`;
       drawSource(state); drawOutcomes(state);
       return state;

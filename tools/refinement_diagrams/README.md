@@ -6,13 +6,7 @@ Python **3.10+** (standard library only) is required for generation, rendering, 
 
 ## Quick start
 
-Run the test suite from the repository root:
-
-```bash
-python3 -m unittest discover -s tools/refinement_diagrams -v
-```
-
-Generate a diagram and certificate bundle from any input JSON (for example, one of the compact inputs in `examples/`):
+From the repository root, generate a diagram and certificate bundle for a singular quadratic form.
 
 ```bash
 python3 tools/refinement_diagrams/generator.py \
@@ -22,7 +16,7 @@ python3 tools/refinement_diagrams/generator.py \
 
 This writes `input.json`, `construction.json`, `trace.json`, `observations.json`, `diagram.svg`, `evidence.svg`, and `diagram.html` into `--out`. Open `diagram.html` locally in a browser to inspect interactive source/target transitions and witnesses.
 
-To test rule ablations (disabling one or more of `REFINE`, `ZERO_FACE`, `QUOTIENT`, `EMBED`):
+Disable a construction rule to test its role. For this quadratic the engine needs `REFINE`. The following command returns `SearchExhausted` with exit status 2. The original positivity claim still holds.
 
 ```bash
 python3 tools/refinement_diagrams/generator.py \
@@ -42,6 +36,12 @@ python3 -I tools/refinement_diagrams/checker.py \
 ```
 
 Exit status is `0` with `{"valid": true, ...}` on stdout for a verified certificate, `1` for an invalid certificate or malformed input, and `2` for wrong CLI usage.
+
+Run the test suite from the repository root:
+
+```bash
+python3 -m unittest discover -s tools/refinement_diagrams -v
+```
 
 ## Input schemas
 
@@ -105,12 +105,4 @@ Every input is a JSON object with no duplicate keys. Names are unique strings wi
 | `examples/` | Compact sample JSON inputs across all three families |
 | `test_*.py` | Behavioral, exhaustive, certificate-mutation, ablation, and viewer-model tests |
 
-## Provenance and hardening notes
-
-The untouched frozen Q54 submission (SHA256 `7defb2f6e92c944a13edf2cbef056ced081d401c2eb973aad559d227783eb5a5`) is archived in [`../../archive/docs/research/responses/incorporated/bundle-60d1fa9/Q54-resolution.zip`](../../archive/docs/research/responses/incorporated/bundle-60d1fa9/Q54-resolution.zip).
-
-This promoted copy keeps the mathematical constructions, scene grammar, and certificate format (`q54-refine-1`) identical while adding three input/trace-validation hardening fixes:
-
-1. **Aligned strict ASCII rational parsing:** Both `generator.py` and `checker.py` enforce `[+-]?[0-9]+(?:/[0-9]+)?\Z` with strictly positive integer denominators, rejecting signed denominators (`1/-2`, `1/+2`) and non-ASCII digits (e.g. `'١/٢'`).
-2. **Duplicate JSON key rejection in CLI:** `generator.py` loads input JSON with `object_pairs_hook=_no_duplicate_keys`, matching `checker.py`.
-3. **Trace-rule whitelist in checker:** `checker.py` rejects unrecognized trace `rule` names so unvalidated trace nodes cannot slip through or inflate `trace_nodes_checked`.
+The finite model is the full universe for its implication checks. For a quadratic, a kernel basis describes all equality cases of a positive-semidefinite form. For a projected edit, inspect the witnessed outcomes in a target fiber to see whether the edit descends to a single-valued operation. Construction search uses the four declared refinement rules. [Mathematical and visual vocabulary](VOCABULARY.md)

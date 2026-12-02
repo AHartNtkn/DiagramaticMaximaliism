@@ -1508,10 +1508,17 @@ CERTIFICATE_ROUTES = frozenset({
 })
 
 
+def is_reading_brief(value):
+    return (isinstance(value, dict) and {"subject", "window", "tasks", "profiles"} <= value.keys()
+            and isinstance(value["subject"], dict) and value["subject"].get("schema") == "q110.spec.v1")
+
+
 def detect_kind(raw: Any) -> str:
     """Auto-detect the input specification family."""
     if not isinstance(raw, dict):
         raise AuditSpecError("Top-level JSON document must be an object")
+    if is_reading_brief(raw):
+        return "carrier_readings"
     schema = raw.get("schema")
     if schema in ("dm.candidate/1", "dm.bundle/1"):
         return "dm_candidate"
@@ -2136,6 +2143,22 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
     """Auto-detect input format, run exact engine, and check mathematical results."""
     raw = load_exact_json(input_path)
     kind = detect_kind(raw)
+    if kind == "carrier_readings":
+        from design import run_design
+        # Other audit routes accept an existing directory. Keep each design
+        # bundle together so repeated runs cannot mix independent certificates.
+        destination = out_dir
+        if out_dir is not None and out_dir.is_dir():
+            destination = Path(tempfile.mkdtemp(prefix="carrier-readings-", dir=out_dir)) / "bundle"
+        try:
+            design = run_design(input_path, destination)
+        except (ValueError, TypeError, KeyError) as exc:
+            raise AuditSpecError(str(exc)) from exc
+        if out_dir is not None:
+            (out_dir / "carrier_readings_result.json").write_text(
+                json.dumps(design, indent=2) + "\n", encoding="utf-8")
+        return {"route": kind, "verified": design["verified"], "report": design,
+                "checker": {"artifacts": design["artifacts"]}}
     if kind in CERTIFICATE_ROUTES:
         return _audit_certificate(kind, input_path, out_dir)
     if kind == "dm_candidate":
@@ -2183,7 +2206,10 @@ def format_summary(result: dict[str, Any]) -> str:
     route = result["route"]
     rep = result["report"]
 
-    if route in CERTIFICATE_ROUTES:
+    if route == "carrier_readings":
+        from design import format_design
+        lines.append(format_design(rep))
+    elif route in CERTIFICATE_ROUTES:
         verdict = rep.get("status")
         if verdict is not None:
             lines.append(f"Engine verdict: {verdict}")

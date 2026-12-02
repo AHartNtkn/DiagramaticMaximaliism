@@ -1,8 +1,18 @@
 # Diagrammatic Maximalism
 
-[Read the PDF guide](Diagrammatic_Maximalism_Guide.pdf) for the mathematical constructions, worked examples, and limits of diagram synthesis. Chapter 2 treats visual evidence and incidental structure. Chapter 3 derives feasible mixture diagrams and complementary views of permutations. Chapter 10 shows how chart choice, proof validity and gesture repair interact, and how a reader can distinguish finite examples from a guarantee across all sizes.
+[Read the illustrated guide](Diagrammatic_Maximalism_Guide.pdf)
 
-Try the [interactive mixing example](../docs/domain-problems/mixing/README.md) to construct a state or give a certificate of unreachability. The [runnable tools](../tools/README.md) generate certified refinement diagrams, discover finite structure (edit cuts, independent factors, congruences, formal concepts, elementary Petri nets, symmetries), derive state measurements, bound Boolean pin conflicts and compare wire models. For the precise statements of the open mathematical problems, see the [research index](../docs/research/README.md).
+Two histories, AB and BA, can reach the same endpoint. Showing that point lets a learner compare counts. Undoing the learner’s last event requires knowing which path they took. Chapter 1 uses the pair to show how a mathematical subject, a task and a projection together determine what a drawing must preserve.
+
+| What should the learner be able to do? | Start here |
+| --- | --- |
+| See several related objects and determine which information passes between them | Chapters 1, 3, 4 and 6 |
+| Read a geometric proof or compare two ways to establish a claim | Chapters 2 and 7 |
+| Discover a carrier or compute by a geometric operation | Chapters 3–5 |
+| Edit a chosen object, drag a control or complete a partial construction | Chapters 8–9 |
+| Compare complete designs, including effects of the viewport, proof and gestures | Chapter 10 and the thematic appendix |
+
+A worked domain lets you construct a mixture or give evidence that it is unreachable. The tools index identifies the input expected by each executable. [Mixing example](../docs/domain-problems/mixing/README.md) · [Runnable tools](../tools/README.md) · [Open research](../docs/research/README.md)
 
 ## Build the guide
 
@@ -12,4 +22,4 @@ Install the Python package `typst` and the Inter font family. Run the following 
 python3 guide/build.py
 ```
 
-[Typst sources](src/) · [Figure generator](figures/generate_figures.py)
+[Chapter map](figures/fig02_architecture_map.svg) · [Typst sources](src/) · [Figure generator](figures/generate_figures.py)

@@ -33,6 +33,7 @@ class EngineSpec:
     test_cmd: tuple[str, ...]
     optional_deps: tuple[str, ...]
     summary: str
+    checker_args: tuple[str, ...] = ()
 
 
 REGISTRY: tuple[EngineSpec, ...] = (
@@ -76,7 +77,8 @@ REGISTRY: tuple[EngineSpec, ...] = (
         origin="Q56 + Q67",
         rel_dir="engines/law_absorption",
         entrypoint="Q67-verifier.py",
-        checker="q56_verify.py",
+        checker="Q67-verifier.py",
+        checker_args=("verify",),
         test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "tests"),
         optional_deps=(),
         summary="Forward A/L/E/U absorption & inverse universal-substrate verifier (Latin, submodular, leaf quotients)",
@@ -152,7 +154,7 @@ REGISTRY: tuple[EngineSpec, ...] = (
         stage="Dragging, Lenses & Interaction",
         origin="Q73",
         rel_dir="engines/bidirectional_lenses",
-        entrypoint="engine.py",
+        entrypoint="compiler.py",
         checker="checker.py",
         test_cmd=(sys.executable, "-m", "unittest", "test_core.py", "test_worlds.py", "test_lp.py"),
         optional_deps=(),
@@ -163,7 +165,7 @@ REGISTRY: tuple[EngineSpec, ...] = (
         stage="Dragging, Lenses & Interaction",
         origin="Q61",
         rel_dir="engines/live_views",
-        entrypoint="compile_html.py",
+        entrypoint="synthesize.py",
         checker="checker.py",
         test_cmd=(sys.executable, "-m", "unittest", "discover", "-s", "tests"),
         optional_deps=(),
@@ -229,7 +231,7 @@ REGISTRY: tuple[EngineSpec, ...] = (
         stage="Scale, Algorithms, Functors & Probability",
         origin="Q76",
         rel_dir="engines/algorithm_geometry",
-        entrypoint="generate.py",
+        entrypoint="compiler.py",
         checker="checker.py",
         test_cmd=(sys.executable, "-m", "unittest", "tests/test_checker.py", "tests/test_compiler.py", "tests/test_mathematics.py", "tests/test_worlds.py"),
         optional_deps=(),
@@ -689,7 +691,7 @@ REGISTRY: tuple[EngineSpec, ...] = (
         stage="Continuous & Symbolic (Optional SymPy)",
         origin="Q57",
         rel_dir="engines/continuous_proofs",
-        entrypoint="engine.py",
+        entrypoint="synthesize.py",
         checker="checker.py",
         test_cmd=(sys.executable, "-m", "unittest", "tests/test_analytic.py", "tests/test_engine.py"),
         optional_deps=("sympy",),
@@ -722,7 +724,7 @@ REGISTRY: tuple[EngineSpec, ...] = (
         stage="Continuous & Symbolic (Optional SymPy)",
         origin="Q66",
         rel_dir="engines/game_bifurcations",
-        entrypoint="build_reports.py",
+        entrypoint="synth.py",
         checker="checker.py",
         test_cmd=(sys.executable, "-m", "unittest", "test_synth.py", "test_checker.py", "test_parameters.py", "test_quality.py"),
         optional_deps=("sympy",),
@@ -757,6 +759,7 @@ def cmd_list(as_json: bool = False) -> int:
                 "dir": f"tools/{s.rel_dir}",
                 "entrypoint": s.entrypoint,
                 "checker": s.checker,
+                "checker_args": list(s.checker_args),
                 "optional_deps": list(s.optional_deps),
                 "available": all(_has_dep(d) for d in s.optional_deps),
                 "summary": s.summary,
@@ -828,7 +831,8 @@ def cmd_run(engine_name: str, extra_args: list[str], use_checker: bool = False) 
     if target is None or not target.is_file():
         print(f"Target script not found: {target}", file=sys.stderr)
         return 2
-    cmd = [sys.executable, "-B", str(target)] + extra_args
+    native_args = spec.checker_args if use_checker else ()
+    cmd = [sys.executable, "-B", str(target), *native_args, *extra_args]
     proc = subprocess.run(cmd, cwd=TOOLS_DIR / spec.rel_dir)
     return proc.returncode
 
@@ -868,6 +872,10 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("doctor", help="Check environment and verify all integrated engine files exist.")
 
+    p_design = sub.add_parser("design", help="Derive a checked diagram or readings from a mathematical subject and task.")
+    p_design.add_argument("input", type=Path, help="dm.design/1 brief or a supported native subject and task")
+    p_design.add_argument("--out", type=Path, help="New directory for the report, diagram and replayable evidence")
+    p_design.add_argument("--json", action="store_true", help="Print the full design report")
     p_audit = sub.add_parser(
         "audit",
         help="Audit a fixed interactive diagram candidate, visual proof, or opaque finite structure.",
@@ -900,9 +908,9 @@ def main(argv: list[str] | None = None) -> int:
     p_run.add_argument("engine", help="Engine name (see `list`).")
     p_run.add_argument("args", nargs=argparse.REMAINDER, help="Arguments passed through to the engine.")
 
-    p_chk = sub.add_parser("check", help="Run an integrated engine's isolated `python3 -I` checker.")
+    p_chk = sub.add_parser("check", help="Run the engine’s native certificate checker.")
     p_chk.add_argument("engine", help="Engine name (see `list`).")
-    p_chk.add_argument("args", nargs=argparse.REMAINDER, help="Arguments passed through to checker.py.")
+    p_chk.add_argument("args", nargs=argparse.REMAINDER, help="Arguments passed through to the native checker.")
 
     p_test = sub.add_parser("test", help="Run unit tests for one engine or `all`.")
     p_test.add_argument("target", nargs="?", default="all", help="Engine name or `all`.")
@@ -912,6 +920,15 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_list(as_json=args.json)
     if args.cmd == "doctor":
         return cmd_doctor()
+    if args.cmd == "design":
+        from design import format_design, run_design
+        try:
+            result = run_design(args.input, args.out)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            print(f"design error: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(result, indent=2) if args.json else format_design(result))
+        return 0 if result["verified"] else 2
     if args.cmd == "audit":
         from audit import format_summary, run_audit, AuditSpecError
         try:

@@ -3,9 +3,9 @@
 #part-page(
   "I",
   "Foundations: What Makes a Diagram Truly Diagrammatic?",
-  "We begin not with abstract definitions, but with a single concrete permutation, five synchronized ways to draw it, and two deceptively simple questions: when is geometry genuinely doing the mathematics, and how can we tell a good picture from a misleading one?",
+  "Two paths can reach the same point. Which drawing lets a learner compare their destinations, retrace a particular step, or tell when a visible coincidence proves something?",
   (
-    ("Chapter 1", "The Programme and the Five Views of One Permutation"),
+    ("Chapter 1", "Histories, Endpoints and What a Diagram Preserves"),
     ("Chapter 2", "Visual Proofs and Objective Diagram Quality"),
   ),
 )
@@ -13,40 +13,30 @@
 // =========================================================================
 // CHAPTER 1
 // =========================================================================
-= The Programme and the Five Views of One Permutation
+= Histories, Endpoints and What a Diagram Preserves
 
-#opening-puzzle(title: "Opening Puzzle · Five Views of One Swap Sequence")[
-  Suppose a learner starts with three tokens in order `1 2 3` and applies three adjacent swaps: first swap positions 1 and 2 ($s_1$), then positions 2 and 3 ($s_2$), then positions 1 and 2 again ($s_1$). The final order is `3 2 1`. Look at five interactive panes on screen: a two-line table, a $3 times 3$ permutation matrix, a cycle diagram, a braided three-strand wiring diagram, and a walk around a hexagon. Now suppose the learner applies a braid move, replacing $s_1 s_2 s_1$ with $s_2 s_1 s_2$. Three panes freeze completely; two panes rearrange themselves. _Why?_ And if two different systems present the exact same permutation algebra, how can mathematics tell which one is genuinely geometric?
+#opening-puzzle(title: "Can this point remember my last step?")[
+  Start at the origin. Let an A event take one step right and a B event one step up. Compare the histories AB and BA. You can answer “Did both use the same number of each event?” by looking at their endpoints. Suppose the paths are erased and only the points remain. Where should an undo button move each point?
 ]
-
-== The Core Idea of Diagrammatic Maximalism
-
-Most mathematical software treats diagrams as an afterthought: symbolic syntax does the real work underneath, and a picture is painted on top as an illustration. *Diagrammatic maximalism* inverts that priority. Its goal is:
-
-#quote(block: true)[
-  *The systematic realization of mathematical structure by geometric and combinatorial structure, with the objective of making mathematical construction, reasoning, and proof directly manipulable.*
-]
-
-#sidenote(title: "Four pillars")[
-  The subject rests on four interlocking capabilities: compositional calculi, proof geometry, geometric presentations of objects and theorems, and synchronized multi-view systems.
-]
-
-The central problem is to start from an _unambiguous specification_ of a mathematical subject---whether given by axioms, a finite model, an operation table, a semialgebraic space, or a list of forbidden patterns---and _derive_, _construct_, or _objectively judge_ its diagrammatic representations.
-
-Negative results play an equally constructive role. Knowing _why_ no single convex polytope can draw the swaps of a four-position star, or _why_ no algorithm can certify four-dimensional pasting under arbitrary cell reuse, pinpoints the exact hypothesis causing the obstruction and tells you which relaxation opens the door.
 
 #guide-figure(
-  "../figures/fig02_architecture_map.svg",
-  [The architecture of diagrammatic maximalism. Every investigation starts from a precise mathematical specification and ends in a constructive decision algorithm, a positive-only synthesis procedure, or a sharp impossibility or complexity obstruction.],
+  "../figures/history_and_endpoint.svg",
+  [Deleting the final step of each history returns to the hollow mark. Both final points have coordinates $(1,1)$, while the two hollow marks occupy different positions.],
   full: true,
-  label-name: "fig-arch",
+  label-name: "fig-history-count",
 )
 
-== The Five Views of One Permutation: Objects vs. Presentations
+== Choose the objects and the task
 
-Return to our opening puzzle. Imagine five linked views of the permutation $pi = 321$ (sending $1 mapsto 3, 2 mapsto 2, 3 mapsto 1$) reached by the swap word $s_1 s_2 s_1$. Why did three panes stay motionless during the braid move $s_1 s_2 s_1 arrow.r.long s_2 s_1 s_2$ while two panes changed?
+A history is an ordered sequence. A count pair records how many events of each type occurred. The map from the first object to the second gives our drawing its interpretation. Starting at zero, each A increments just the horizontal coordinate, so the final horizontal displacement counts every A in the entire history. This argument justifies the same reading for a history of any length. The choice to draw A horizontally belongs to the designer.
 
-Because there are actually _two different mathematical objects_ on the screen. A *swap history* is an ordered word of elementary adjacent moves ($s_1 s_2 s_1$); its *endpoint* is the bijection $pi = e(h)$ obtained by evaluating that word from `1 2 3`. The interface stores the history and computes the endpoint from it.
+Keep the entire path if the learner must undo their last step. Deleting the last edge of AB leaves $(1,0)$, while deleting the last edge of BA leaves $(0,1)$. An endpoint alone could show both possible predecessors. To identify the learner’s actual predecessor the interface must retain enough of their history. The difference matters whenever a proof determines a statement, an expression evaluates to a value, or several constructions yield the same object.
+
+*Diagrammatic maximalism* asks how an unambiguous specification of a subject can guide the derivation, construction and assessment of diagrams for such tasks. Which objects and relations are available? Which laws become visible through the chosen geometry? When the learner acts, which choices must survive? If several drawings work, which inferences can the intended reader make accurately and at what cost? Use whichever questions bear on the brief. A static proof, for example, can establish its claim without defining any gestures.
+
+== Five views of a swap history and its permutation
+
+Start with three tokens in order `1 2 3`. Let $s_1$ swap positions 1 and 2, and $s_2$ swap positions 2 and 3. Performing $s_1 s_2 s_1$ or $s_2 s_1 s_2$ from left to right yields `3 2 1`. Both histories project to the same bijection $pi$ sending $1 mapsto 3, 2 mapsto 2, 3 mapsto 1$. Replace one history with the other in an editor. Three of the following panes remain unchanged because they depict the bijection. The other two depict the history and show the replacement.
 
 #guide-figure(
   "../figures/fig03_permutation_five_views.svg",
@@ -93,14 +83,14 @@ Both systems present the _exact same mathematical category_ $bold(P)$. Therefore
 
 == Intrinsic Diagrammaticity: Law Absorption, Interior Unification, and the Audit Loop
 
-Wire gluing vs. serialized lists is a single instance of a universal phenomenon: _semantic faithfulness alone never separates genuine geometry from a disguised lookup table_. To make "intrinsically diagrammatic" mathematically sharp across arbitrary subjects, we evaluate a candidate substrate relative to its declared native operations, local rewrite schemas, and external verifiers. Every mathematical law of the subject then falls invariantly into one of four tiers:
+The wire and list presentations agree on the abstract operation and differ in how it is performed. Given a candidate substrate, its native operations, its local rewrites and its external checks, ask how it supports each required law. The four outcomes below express claims relative to that policy.
 
 - *Ambiently absorbed ($sans(A)$):* Holds automatically on every well-formed configuration without extra checks (e.g., bijection and associativity on permutation wires, or energy conservation on level sets where $d H(X) = 0$).
 - *Locally enforced ($sans(L)$):* Restored by table-free local rewrites (such as adjacent free-group cancellation).
 - *Extrinsically policed ($sans(E)$):* Requires an external verifier or lookup table.
 - *Unsupported ($sans(U)$):* Violated or unexpressible in the substrate.
 
-Under an explicit reading map $d_b: Q_b arrow.r cal(A)_b$ recovering legal states from geometric configurations, *exact coverage* holds _if and only if_ every well-formed configuration reads as a legal state ($d_b(Q_b) subset.eq cal(M)_b$) _and_ $d_b$ is injective (ruling out redundant encodings such as transitive edges in a Hasse diagram). As we will prove in Chapters 3 and 4, this boundary is necessarily *grammar- and policy-relative*: without arity-bounded, source-index-free geometric primitives, one-hot encoding inside an unrestricted mixed clone would absorb _every_ finite operation table trivially.
+Suppose legal states $m in cal(M)_b$ have encodings $rho_b(m) in Q_b$ with $d_b(rho_b(m)) = m$. For this reading $d_b: Q_b arrow.r cal(A)_b$, *exact coverage* holds _if and only if_ every well-formed configuration reads as a legal state ($d_b(Q_b) subset.eq cal(M)_b$) _and_ $d_b$ is injective (ruling out redundant encodings such as transitive edges in a Hasse diagram). As we will prove in Chapters 3 and 4, this boundary is necessarily *grammar- and policy-relative*: without arity-bounded, source-index-free geometric primitives, one-hot encoding inside an unrestricted mixed clone would absorb _every_ finite operation table trivially.
 
 #sidenote(title: "Shared interior vs. bridges")[
   A single domain-agnostic kernel (`interior_unification`) executes all seven abstract interior laws across discrete algebra, order, convex geometry, and descent---while sharp impossibility proofs show why classical domain bridges cannot be collapsed away.
@@ -115,7 +105,7 @@ Under an explicit reading map $d_b: Q_b arrow.r cal(A)_b$ recovering legal state
   - Classical regime bridges---Geiger Pol--Inv, closed-cone Farkas separation (failing unrestricted spectrahedra via a $2 times 2$ weakly infeasible PSD witness), composite-modulus integral annihilators ($4 x = 2$), and nonabelian holonomy---cannot be eliminated, whereas *interior signature amalgamation* combines regimes without forcing Eckmann--Hilton interchange.
 ]
 
-This structural backbone drives an end-to-end engineering workflow in the companion toolkit (`tools/dm.py`): start from an unambiguous specification or candidate diagram, run `dm.py audit` to classify law absorption, visual-cue warrant, interactive epistemic access, multi-view commutation, and geometric conditioning, apply automated defect repair whenever no topological or algebraic obstruction blocks it (Chapter 8), and compile certified interactive offline HTML/SVG workbenches directly via `dm.py build`.
+The toolkit implements these checks for declared input types. On a supported finite model, it can compare a proposed view against task answers or exhibit two states that it merges. Other routes search specified families of continuous charts or verify a proposed proof under its construction rules. Inspect the hypotheses of the route you select. An audit or an interactive rendering by itself supplies no completeness theorem for new visual media.
 
 == What Passes Between Views: Fibres, Metrics, Actions, and Histories
 
@@ -157,6 +147,6 @@ Two final finite-table constructions illustrate how much geometry a raw composit
 - *Factorization diagram of one arrow:* Fix an arrow $f: A arrow.r B$ in a finite category. Make every two-stage factorization $(X, h, k)$ with $k h = f$ a node, and every mediating arrow $m: X arrow.r Y$ with $m h = h'$ and $k' m = k$ a directed edge. Even in the tiny two-element idempotent monoid $\{1, e\}$ ($e^2 = e$), the node $(e, e)$ for $e$ has _two distinct self-maps_ ($1$ and $e$), which a naive reachability graph merges. The factorization category is invariant under categorical equivalence and complements the probe view (drawing how $f$ acts on incoming arrows $P arrow.r A$).
 - *What two commuting actions actually draw:* Given two commands $f, g$ and a state $s$, evaluate $s, f(s), g(s), g(f(s)), f(g(s))$ and merge occurrences iff the table equates them. Two independent bit-flips draw a genuine four-corner square; assigning _both_ commands to flip bit 1 still commutes, yet collapses the picture to two states bouncing back and forth; setting a bit to `0` vs. `1` fails commutation and keeps endpoints apart. Right angles, equal edge lengths, and shaded interiors are all _display conventions_ added after the algebra.
 
-#takeaway-box(title: "First Principle of Diagrammatic Design")[
-  Before drawing anything, separate the *mathematical object* from its *presentations* and from *extra choices* (orderings, complements, factorizations, layout angles). Classify laws into $sans(A) slash sans(L) slash sans(E) slash sans(U)$ relative to an explicit native grammar, distinguish shared interior unification from domain-specific bridges, use fibre constancy and stabilizer fixed points to check what transfers canonically, and verify candidates end-to-end with `dm.py audit` and `dm.py build`.
+#takeaway-box(title: "A test for a proposed view")[
+  Choose one question the learner must answer. Try to find two underlying objects that the proposed drawing identifies but for which the answers differ. If such a pair exists, changing the layout of the same visible data cannot recover the answer. Retain another distinction, expose the alternatives, or specify the more limited question the drawing does answer.
 ]

@@ -18,6 +18,141 @@ import pipeline  # noqa: E402
 
 
 class ToolkitIntegrationTests(unittest.TestCase):
+    def test_task_design_public_examples_and_native_audit(self) -> None:
+        briefs = TOOLS_DIR / "examples" / "briefs"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, status in (("finite-implication", "REFUTED"), ("quadratic", "CHECKED"),
+                                 ("history-undo", "CHECKED"), ("calibration", "CHECKED")):
+                with self.subTest(brief=name):
+                    directory = root / name
+                    result = subprocess.run([sys.executable, str(TOOLS_DIR / "dm.py"), "design",
+                                             str(briefs / f"{name}.json"), "--out", str(directory), "--json"],
+                                            capture_output=True, text=True, check=True)
+                    report = json.loads(result.stdout)
+                    self.assertTrue(report["verified"])
+                    self.assertEqual(report["status"], status)
+                    self.assertEqual(report, json.loads((directory / "report.json").read_text()))
+                    self.assertTrue(all((directory / f).is_file() for f in report["artifacts"]))
+                    if name == "calibration":
+                        self.assertTrue(report["comparisons"])
+                    else:
+                        check = subprocess.run(
+                            [sys.executable, "-I", str(TOOLS_DIR / "refinement_diagrams" / "checker.py"),
+                             *(str(directory / f) for f in ("input.json", "construction.json", "observations.json"))],
+                            capture_output=True, text=True, check=True)
+                        self.assertTrue(json.loads(check.stdout)["valid"])
+                    if name == "history-undo":
+                        fibre = next(f for f in report["results"][0]["fibers"] if f["target_name"] == "(1,1)")
+                        self.assertEqual({(o["source_witness"], o["target"]) for o in fibre["outcomes"]},
+                                         {("AB", "(1,0)"), ("BA", "(0,1)")})
+            audited = subprocess.run([sys.executable, str(TOOLS_DIR / "dm.py"), "audit",
+                                      str(TOOLS_DIR / "examples" / "calibration_readings.json"),
+                                      "--json", "--out", str(root / "audit")], capture_output=True, text=True, check=True)
+            audit = json.loads(audited.stdout)
+            self.assertTrue(audit["verified"])
+            self.assertEqual(audit["report"]["comparisons"],
+                             json.loads((root / "calibration" / "report.json").read_text())["comparisons"])
+
+    def test_task_design_distinguishes_obstruction_and_unsupported_handoff(self) -> None:
+        from design import run_design
+
+        examples = TOOLS_DIR / "engines" / "continuous_carrier_discovery" / "probes"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for filename, expected in (("01_circle", "UNSUPPORTED_HANDOFF"), ("06_elliptic", "NO_ELIGIBLE_CHART"),
+                                       ("09_high_degree", "INCONCLUSIVE")):
+                subject = json.loads((examples / f"{filename}.json").read_text())
+                variables = subject["variables"]
+                power = [1] + [0] * (len(variables) - 1)
+                native = {"subject": subject, "window": {variables[0]: [0, 1]},
+                          "tasks": [{"id": "read_axis", "observables": [[[1, power]]], "tolerance": 0}],
+                          "profiles": [{"id": "coordinate", "h": 0, "sensor": "identity"}]}
+                path = root / f"{filename}.json"
+                path.write_text(json.dumps(native))
+                result = run_design(path, root / filename)
+                self.assertEqual(result["status"], expected)
+                self.assertTrue(result["verified"])
+                self.assertFalse(result["comparisons"])
+                if expected == "NO_ELIGIBLE_CHART":
+                    self.assertEqual(result["carrier_status"], "OBSTRUCTED")
+                    self.assertTrue(result["obstructions"])
+
+    def test_design_rejects_unimplemented_nested_semantics(self) -> None:
+        from design import run_design
+
+        examples = TOOLS_DIR / "examples" / "briefs"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "input.json"
+            for name, location, key, value in (
+                ("finite-implication", ("task", "queries", 0), "negated", True),
+                ("calibration", ("task", "profiles", 0), "hidden_coordinates", ["loss"]),
+                ("calibration", ("task", "tasks", 0), "relative_tolerance", True),
+                ("calibration", ("task",), "search", {"unknown_budget": 1}),
+                ("calibration", ("subject",), "policy", {"only_local": True}),
+                ("calibration", ("subject", "equations", 0), "relation", "gt"),
+                ("calibration", ("subject",), "inequalities", [{"id": "positive", "poly": [], "relation": "gt"}]),
+                ("calibration", ("subject", "laws", 0), "except_at", 0),
+                ("calibration", ("subject",), "operations", [{"kind": "mixture", "id": "op", "weight": 1}]),
+                ("calibration", ("subject",), "symmetries", [{"kind": "linear_flow", "id": "g",
+                                                              "generator": [[0, 1], [0, 0]], "period": 2}]),
+                ("calibration", ("task", "tasks", 0), "observables", [{"terms": [], "except_at": 0}]),
+            ):
+                with self.subTest(location=location, key=key):
+                    brief = json.loads((examples / f"{name}.json").read_text())
+                    record = brief
+                    for step in location:
+                        record = record[step]
+                    record[key] = value
+                    source.write_text(json.dumps(brief))
+                    with self.assertRaises(ValueError):
+                        run_design(source, root / "invalid")
+                    self.assertFalse((root / "invalid").exists())
+
+    def test_native_reading_audit_rejects_unknown_profile_field_without_traceback(self) -> None:
+        native = json.loads((TOOLS_DIR / "examples" / "calibration_readings.json").read_text())
+        native["profiles"][0]["hidden_coordinates"] = ["loss"]
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "brief.json"
+            source.write_text(json.dumps(native))
+            cmd = [sys.executable, "-B", str(TOOLS_DIR / "dm.py"), "audit", str(source)]
+            result = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("hidden_coordinates", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
+    def test_task_design_declines_unsupported_and_preserves_existing_output(self) -> None:
+        from design import run_design
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "brief.json"
+            brief = {"schema": "dm.design/1", "subject": {"kind": "quadratic_form", "A": [[-2]]},
+                     "task": {"kind": "nonnegativity"}}
+            path.write_text(json.dumps(brief))
+            out = root / "result"
+            report = run_design(path, out)
+            self.assertEqual(report["status"], "REFUTED")
+            self.assertLess(int(report["results"][0]["value"]), 0)
+            with self.assertRaises(ValueError):
+                run_design(path, out)
+            self.assertEqual(json.loads((out / "report.json").read_text()), report)
+
+            for task, expected in (("edit_outcomes", "INCOMPATIBLE"), ("train_human_reader", "UNSUPPORTED")):
+                brief["task"] = {"kind": task}
+                path.write_text(json.dumps(brief))
+                result = run_design(path, root / task)
+                self.assertEqual(result["status"], expected)
+                self.assertFalse(result["verified"])
+                self.assertFalse((root / task / "diagram.html").exists())
+
+            brief["task"] = {"kind": "nonnegativity", "restricted_domain": "positive orthant"}
+            path.write_text(json.dumps(brief))
+            with self.assertRaises(ValueError):
+                run_design(path, root / "invalid")
+            self.assertFalse((root / "invalid").exists())
+
     def test_dm_doctor_all_registered_engines_present(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(TOOLS_DIR / "dm.py"), "doctor"],

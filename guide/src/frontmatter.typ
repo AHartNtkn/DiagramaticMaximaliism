@@ -25,11 +25,11 @@
     set text(size: 10.6pt, fill: ink)
     set par(leading: 0.70em, justify: false)
     [
-      Start with an unambiguous specification of a mathematical subject---axioms, finite operation tables, a space with distances, or a list of forbidden patterns. Which diagrammatic representations does the mathematics itself determine, what can a reader infer or manipulate directly from them, and where do sharp algorithmic or geometric limits intervene?
+      Given a mathematical subject, what should a learner be able to see, prove or do? Which visible relationship justifies an inference? What disappears when several histories, constructions or proofs have the same result?
     ]
     v(0.5em)
     [
-      This guide brings together the central theorems, constructions, counterexamples, and open problems of diagrammatic maximalism: from polytopes, formal concepts, and visual proofs to wiring calculi, proof surfaces, local editing, continuous dragging, and planar physical networks.
+      This guide develops ways to derive candidate diagrams from the mathematics and compare the choices left to the designer. Worked examples pair a successful construction with the conditions under which its reading holds.
     ]
   })
 
@@ -48,21 +48,17 @@
 
 #heading(level: 1, numbering: none)[How to Use This Guide]
 
-Mathematics is usually written as linear strings of symbols, with pictures added afterward as illustrations. *Diagrammatic maximalism* turns that habit upside down: it asks how to realize mathematical structure directly by geometric and combinatorial structure, so that construction, reasoning, and proof become directly visible and manipulable.
+Chapter 1 starts with two histories, AB and BA. Draw an A as a step right and a B as a step up. The two paths reach the same point. Their common endpoint is sufficient for comparing counts. Undoing the learner’s last step gives a different result on each path. One subject can therefore call for several views of different objects, connected by maps that forget information.
 
-This guide organizes the mathematical results of the subject into a single self-contained narrative---arranged in the order a mathematician or interface designer naturally encounters the questions when moving from a formal specification to working diagrams.
+Use the mathematical specification and the intended task to enter the guide. A model can supply the specification as readily as a system of axioms. A diagram may display an individual instance, carry a proof, or let a learner manipulate an expression. The relevant comparison is what the learner can recover from each candidate, what evidence supports the reading, and which choices remain available after an edit.
 
-=== Organization of the Book
+=== Choose a reading route
 
-- *Part I (Foundations)* begins with one permutation drawn in five synchronized ways, separates genuine geometric composition from disguised syntax, derives visual proofs from algebraic symmetries, and develops an objective framework for diagram quality.
-- *Part II (Objects, Models, and Metrics)* shows how symmetry groups, finite tables, homogeneous structures, and metric spaces determine their own polytopes, token orders, formal concepts, intrinsic marks, meshes, and coordinate axes.
-- *Part III (Wiring Calculi and Cross-Language Bridges)* covers automatic discovery of the four canonical wiring media (bare wires, bends, sharing, and junctions), maps the undecidability cliff for macros, gluing, and multi-pane views, and develops view menus and cross-language bridge rules.
-- *Part IV (Proof Geometry, Editing, and Motion)* brings diagrams to life: higher-dimensional pasting, classical vs. multiplicative proof surfaces, dependent-type graph normalization, bounded repaint locality, coherent undo, continuous dragging through singularities, and stateless role-assignment modes.
-- *Part V (Constraint Puzzles, Physical Networks, and the Designer's Field Guide)* connects planar constraints and network realization to practical design decisions. The final chapter works through choosing a chart, preserving a proof or gesture under that choice, and checking what a finite or parametric certificate establishes.
-
-=== Reading the Signposts
-
-Every chapter opens with a concrete *Opening Puzzle* introducing the tension before any general formalism appears. Throughout the text, four color-coded callouts let you skim or dive deep as needed: *Proof Idea* (the intuitive geometric or algorithmic mechanism), *Key Result* (exact characterizations and computability boundaries), *Sharp Counterexample* (small instances that refute tempting generalizations), and *Designer's Takeaway* (what an interface or proof editor can safely promise). Brief outer-margin notes flag subtle pitfalls right beside the text. If you already have a specific design task in mind, jump straight to the *Designer's Field Guide* in Chapter 10 or the *Thematic Decision Reference* in the Appendix.
+- *Show an object and something that determines it.* Chapter 1 separates histories from endpoints. Chapters 3 and 4 construct carriers from structural data. Chapter 6 determines which readings can be translated across views.
+- *Make a mathematical inference visible.* Chapter 2 derives geometric arguments and tests whether visual cues carry the claimed information. Chapter 7 treats derivations as objects when their identity, composition or normalization matters.
+- *Find a geometry in which an operation is native.* Chapters 3 and 4 infer coordinates, order and factors under stated hypotheses. Chapter 5 tests when graph gluing implements composition in specified wiring languages.
+- *Let the learner act or complete a partial construction.* Chapter 8 treats undo, repainting and continuous drags. Chapter 9 works out what partial pin assignments and boundary measurements determine in particular families.
+- *Choose between complete designs.* Chapter 10 shows how a proof, a gesture or a finite viewport can rule out an otherwise promising carrier. Its field guide and the Appendix index the technical results by the task they address.
 
 #pagebreak()
 

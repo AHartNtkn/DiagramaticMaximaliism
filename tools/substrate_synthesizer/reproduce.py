@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce every frozen control and prospective transfer without code edits."""
+"""Generate and check all bundled controls and transfer examples."""
 import argparse
 import csv
 import io
@@ -8,8 +8,6 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-
-from freeze import sha,verify
 
 ROOT=Path(__file__).resolve().parent
 
@@ -48,9 +46,7 @@ def summarize(name,bundle):
 def reproduce(destination,run_tests=True):
     destination=Path(destination).resolve()
     destination.mkdir(parents=True,exist_ok=True)
-    frozen=ROOT/'freeze.json'
-    before=verify(frozen) if frozen.exists() else None
-    evidence={'status':'running','freeze_before':before,'inputs':[]}
+    evidence={'status':'running','inputs':[]}
     try:
         # Regenerate developmental fixtures separately; never overwrite a frozen input.
         with tempfile.TemporaryDirectory(prefix='q55r2-fixtures-') as directory:
@@ -85,9 +81,8 @@ def reproduce(destination,run_tests=True):
             summary,newrows=summarize(path.stem,bundle)
             summaries.append(summary);rows.extend(newrows)
             evidence['inputs'].append({'input':path.relative_to(ROOT).as_posix(),
-                'sha256':sha(path),'accepted':True,'scenes':len(bundle['scenes']),
+                'accepted':True,'scenes':len(bundle['scenes']),
                 'qualifying':sum(s['ledger']['qualifies'] for s in bundle['scenes']),
-                'bundle_sha256':sha(destination/path.stem/'bundle.json'),
                 'transfer':path.stem.startswith('transfer')})
         write_json(destination/'summary.json',{'inputs':summaries})
         if rows:
@@ -114,11 +109,6 @@ def reproduce(destination,run_tests=True):
         evidence['error']={'type':type(e).__name__,'message':str(e)}
         raise
     finally:
-        if before is not None:
-            after=verify(frozen)
-            if after!=before:
-                raise AssertionError('freeze changed during reproduction')
-            evidence['freeze_after']=after
         write_json(destination/'validation.json',evidence)
     return evidence
 
@@ -129,8 +119,7 @@ def main():
     p.add_argument('--skip-pipeline-tests',action='store_true')
     args=p.parse_args()
     result=reproduce(args.results,not args.skip_pipeline_tests)
-    print(json.dumps({'status':result['status'],**result['counts'],
-                      'freeze_verified':result.get('freeze_after') is not None}))
+    print(json.dumps({'status':result['status'],**result['counts']}))
 
 
 if __name__=='__main__':

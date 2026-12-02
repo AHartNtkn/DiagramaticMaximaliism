@@ -1,73 +1,18 @@
-# Q55 revision 2 — executable resolution
+# Derive and compare views of a finite subject
 
-The package implements one finite-table schema, structural discovery, thirteen
-carrier grammars (ten qualifying structural families and three negative/raw
-baselines), native universal-law certificates, a separate checker, geometric
-quality measurements and unweighted Pareto comparison. All source code is
-complete. Python 3.10+ and its standard library are sufficient.
+Supply finite sorts, relation tuples, operation rows and the tasks a reader should answer. The engine looks for structure that can be expressed by ten carrier families. It also produces three raw or diagnostic baselines. Each candidate comes with a diagram, a ledger of the laws its construction enforces and a comparison on each task.
 
-Read `Q55-resolution.md` for results, `PROOFS.md` for proofs and exact scope,
-`VOCABULARY.md` for every authored detector/lowering/proof/metric, `SCHEMA.md`
-for the input grammar, and `CONTRACT.md` for certificate and scene semantics.
-`Q55-gallery.html` is a self-contained interactive inspection file.
+From the repository root, generate diagrams for a five-element loop and check the resulting bundle.
 
-## Reproduce
-
-From this directory:
-
-```bash
-python3 freeze.py verify freeze.json
-python3 -m unittest discover -v
-python3 reproduce.py --results reproduced
-python3 build_gallery.py reproduced reproduced-gallery.html
+```sh
+engine=tools/substrate_synthesizer
+python3 "$engine"/synth.py "$engine"/inputs/loop5.json /tmp/substrate-scenes
+python3 -I "$engine"/checker.py "$engine"/inputs/loop5.json /tmp/substrate-scenes/bundle.json "$engine"/observations.json
 ```
 
-Reproduction checks the content manifest before and after all calculations,
-regenerates developer inputs in a temporary directory and compares their bytes,
-runs every developer control and every `inputs/transfer*.json` input through the
-same pipeline, independently checks all results, and records the verification,
-relabelling, single-edit, isolated-checker and forged-certificate evidence.
+The output directory holds the mathematical bundle and semantic scene JSON and SVG for each view. The checker verifies the bundle against the input and observation policy. Use the SVG to inspect a candidate and its exact semantic geometry to evaluate a claim.
 
-`reproduced/validation.json` gives the aggregate result. Each input directory has
-`bundle.json`, `verification.json`, one semantic scene JSON and one inspectable
-SVG per view. `summary.json` retains structural/ledger/quality summaries;
-`summary.csv` gives one row per input, scene and task. The complete bundles also
-retain every task answer, every assignment's probe count and every admitted
-counterconfiguration.
-
-The freeze deliberately precedes selection of the new transfer theory. See
-`transfer_selection.md` and the transfer input for that prospective record.
-Run `freeze.py verify` again after any proposed rerun. Modifying a frozen source,
-policy, control, proof or vocabulary file invalidates the manifest.
-
-## Generate and check a single input
-
-```bash
-python3 synth.py inputs/loop5.json one-result
-python3 -I checker.py inputs/loop5.json one-result/bundle.json observations.json
-```
-
-The checker needs only `checker.py`, the raw input, the unlabelled mathematical
-bundle and the observation-policy JSON. It imports no generator, carrier module,
-renderer or evaluator. Names in the bundle are explicit input-reference maps;
-there are no explanatory labels to trust. SVG files are inspection artifacts;
-the exact semantic geometry in the bundle is the checked mathematical display.
-
-To check in an isolated directory:
-
-```bash
-python3 - <<'PY'
-from pathlib import Path
-import shutil, subprocess, sys, tempfile
-with tempfile.TemporaryDirectory() as directory:
-    d=Path(directory)
-    for source,target in [('checker.py','checker.py'),('inputs/loop5.json','input.json'),
-                          ('one-result/bundle.json','bundle.json'),('observations.json','observations.json')]:
-        shutil.copyfile(source,d/target)
-    subprocess.run([sys.executable,'-I',str(d/'checker.py'),str(d/'input.json'),
-                    str(d/'bundle.json'),str(d/'observations.json')],cwd=d,check=True)
-PY
-```
+[Input grammar](SCHEMA.md) · [Certificate and scene semantics](CONTRACT.md) · [Construction vocabulary](VOCABULARY.md) · [Mathematical guarantees](PROOFS.md)
 
 ## Supply a fresh theory
 
@@ -77,9 +22,8 @@ are opaque. Do not add a theory name, a kind field, coordinates, a decomposition
 or a preferred renderer. Run the same two commands above with the new JSON path.
 The supplied schema example is complete and can be run without filling any code.
 
-A new input needs no code change. New mathematical vocabulary does: this is a
-finite authored generic search library, not an unrestricted theorem or visual
-language inventor. The engine rejects canonicalization above its declared cap
+Inputs in the schema use the existing library. A new mathematical construction
+requires adding a rule to the authored vocabulary. The engine rejects canonicalization above its declared cap
 (8 elements per sort, 250,000 relabellings). Partial and heterogeneous operations
 remain valid inputs, but the current primary algebra carriers target total
 homogeneous reducts. Missing views and omitted symbols are reported explicitly.

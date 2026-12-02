@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 170" width="540" height="170">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#172536"/>
+    </marker>
+    <marker id="arrow-cobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1B5698"/>
+    </marker>
+    <marker id="arrow-sienna" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#A84824"/>
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#3A6658"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#526071"/>
+    </marker>
+    <style>.event {fill: none; stroke: #1B5698; stroke-width: 2.1}</style>
+  </defs>
+  <rect width="540" height="170" fill="white"/>
+  <title>Two histories and their shared endpoint</title>
+  <desc>AB goes right then up. BA goes up then right. Both end at (1,1), but deleting the final event leaves (1,0) and (0,1) respectively.</desc>
+  <g transform="translate(0,0)" font-family="Inter, DejaVu Sans, sans-serif">
+  <text x="135" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="#172536">AB</text>
+  <rect x="95" y="45" width="80" height="80" fill="none" stroke="#CBD5E1" stroke-dasharray="3 4"/>
+  <path class="event" d="M95 125 H170" marker-end="url(#arrow-cobalt)"/>
+  <path class="event" d="M175 125 V50" marker-end="url(#arrow-cobalt)"/>
+  <circle cx="95" cy="125" r="3" fill="#172536"/>
+  <circle cx="175" cy="125" r="4" fill="white" stroke="#A84824" stroke-width="2"/>
+  <circle cx="175" cy="45" r="3.5" fill="#172536"/>
+  <text x="184" y="48" font-size="12" fill="#172536">(1,1)</text>
+  <text x="86" y="131" text-anchor="end" font-size="12" fill="#172536">(0,0)</text>
+  <text x="135" y="157" text-anchor="middle" font-size="13" fill="#A84824">After undo: (1,0)</text></g>
+  <g transform="translate(270,0)" font-family="Inter, DejaVu Sans, sans-serif">
+  <text x="135" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="#172536">BA</text>
+  <rect x="95" y="45" width="80" height="80" fill="none" stroke="#CBD5E1" stroke-dasharray="3 4"/>
+  <path class="event" d="M95 125 V50" marker-end="url(#arrow-cobalt)"/>
+  <path class="event" d="M95 45 H170" marker-end="url(#arrow-cobalt)"/>
+  <circle cx="95" cy="125" r="3" fill="#172536"/>
+  <circle cx="95" cy="45" r="4" fill="white" stroke="#A84824" stroke-width="2"/>
+  <circle cx="175" cy="45" r="3.5" fill="#172536"/>
+  <text x="184" y="48" font-size="12" fill="#172536">(1,1)</text>
+  <text x="86" y="131" text-anchor="end" font-size="12" fill="#172536">(0,0)</text>
+  <text x="135" y="157" text-anchor="middle" font-size="13" fill="#A84824">After undo: (0,1)</text></g>
+</svg>

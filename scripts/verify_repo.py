@@ -28,6 +28,7 @@ import sys
 import tempfile
 import unicodedata
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -127,7 +128,7 @@ def check_links() -> list[str]:
                 file_part, anchor_part = target, ""
 
             if file_part:
-                resolved = (md_path.parent / file_part).resolve()
+                resolved = (md_path.parent / unquote(file_part)).resolve()
                 if not resolved.exists():
                     errors.append(f"{rel_src}: broken relative link -> {target}")
                     continue
@@ -291,9 +292,10 @@ def check_tools(fast: bool) -> list[str]:
             errors.append(f"CLI smoke ({label}) did not return valid JSON: {exc}")
     print(f"[tools] Verified {len(cli_smokes)} documented CLI example commands.")
 
-    tk_res = run_cmd([py, "-m", "unittest", "tools/test_toolkit.py", "tools/test_carrier_readings.py"])
+    tk_res = run_cmd([py, "-m", "unittest", "tools/test_toolkit.py", "tools/test_carrier_readings.py",
+                      "tools/test_engine_entrypoints.py"])
     if tk_res.returncode != 0:
-        errors.append(f"tools/test_toolkit.py failed:\n{tk_res.stdout}\n{tk_res.stderr}")
+        errors.append(f"Toolkit integration tests failed:\n{tk_res.stdout}\n{tk_res.stderr}")
     else:
         summary_line = [ln for ln in tk_res.stderr.splitlines() if ln.startswith("Ran ")]
         print(f"[tools] Unified toolkit integration tests passed ({summary_line[0] if summary_line else 'OK'}).")

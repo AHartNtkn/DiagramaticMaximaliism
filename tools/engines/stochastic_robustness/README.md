@@ -4,14 +4,15 @@ Given a finite system of stochastic or nondeterministic actions, determine wheth
 
 The geometry input describes true and false regions and the proposed visible cue as finite unions of rational axis-aligned boxes. It can expose a cue that works at zero error yet becomes misleading under arbitrarily small perturbations. Reports give the threshold and say whether its endpoint is safe. Complete binary discrimination, one-sided certification and a three-valued answer with an uncertain band are separate promises.
 
-Run the following from this directory.
+Run the following from the repository root.
 
 ```sh
-python3 engine.py probes/01_lumpability_repair.json -o /tmp/repair.json
-python3 -I checker.py probes/01_lumpability_repair.json /tmp/repair.json
-python3 engine.py probes/03_knife_edge.json -o /tmp/cue.json
-python3 -I checker.py probes/03_knife_edge.json /tmp/cue.json
-python3 test_suite.py
+engine=tools/engines/stochastic_robustness
+python3 "$engine/engine.py" "$engine/probes/01_lumpability_repair.json" -o /tmp/repair.json
+python3 -I "$engine/checker.py" "$engine/probes/01_lumpability_repair.json" /tmp/repair.json
+python3 "$engine/engine.py" "$engine/probes/03_knife_edge.json" -o /tmp/cue.json
+python3 -I "$engine/checker.py" "$engine/probes/03_knife_edge.json" /tmp/cue.json
+python3 "$engine/test_suite.py"
 ```
 
 The auditor uses rational transition probabilities, deterministic observation labels, and exact rational geometric inputs. Squared-Euclidean tolerance is entered in squared units. Explicit box-union erosion is available in the infinity norm. Repair frontiers use the declared candidates and objectives. A combined specification audits its dynamics, geometry and supplied laws separately. The user supplies any semantic relationship between those sections. [Input and output formats](SCHEMA.md) · [Proofs](PROOFS.md) · [Independent verifier](CHECKER_NOTES.md) · [Geometric algorithms](GEOMETRY_NOTES.md)

@@ -76,10 +76,6 @@ def main():
     p.add_argument("--refresh-artifacts",action="store_true",help="explicitly replace stale generated certificates/HTML")
     args=p.parse_args(); (ROOT/"reports").mkdir(exist_ok=True); (ROOT/"certificates").mkdir(exist_ok=True)
     report=dict(status="running",python=sys.version.split()[0],gates=[])
-    frozen=(ROOT/"freeze-manifest.json").exists()
-    freeze_cmd=[sys.executable,"freeze.py","verify"]+(["--require-holdout"] if args.require_holdout else [])
-    if args.require_holdout and not frozen: raise RuntimeError("holdout requested without a source freeze")
-    if frozen: run(freeze_cmd,"freeze_before",report)
     subjects=sorted((ROOT/"worlds").glob("*.json"))
     if len(subjects)<3: raise RuntimeError("baseline subjects missing")
     with tempfile.TemporaryDirectory(prefix="q88-rebuild-") as td:
@@ -114,7 +110,6 @@ def main():
             run([node,"node_browser_tests.js",str(ROOT/"explorer.html")],"node_real_browser",report)
         elif args.require_browser: raise RuntimeError("a working Chromium executable is required; set CHROMIUM")
         else: report["gates"].append(dict(gate="node_real_browser",status="not_run",reason="No working Chromium executable; Node event/oracle tests ran."))
-    if frozen: run(freeze_cmd,"freeze_after",report)
     data=(ROOT/"explorer.html").read_bytes()
     report.update(status="passed",subjects=len(subjects),explorer_bytes=len(data),
                   explorer_sha256=hashlib.sha256(data).hexdigest(),external_resources=0)

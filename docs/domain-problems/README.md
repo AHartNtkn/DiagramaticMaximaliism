@@ -1,20 +1,28 @@
 # Design diagrams for a mathematical subject
 
-**Start with a judgment or action—and check all four viewpoints.** Give the subject by a presentation, models, continuous equations or another precise specification, and say what someone should be able to see, prove or do. Evaluate any candidate diagram across all four viewpoints of the [conceptual framework](../framework.md): **Structural** (object kinds, symmetries, maps), **Ambient Geometric** (which laws the space absorbs and which illegal states it excludes), **Dynamic/Manipulative** (what stays invariant under edits or drags), and **Perceptual/Epistemic Quality** (parallel spatial readability vs. misleading artifacts). [Domain brief](brief.md) · [Cross-domain probes](cross-domain-probes.md)
+What should someone be able to tell, establish or change by using the diagram? Write down the mathematical objects involved and what would count as a correct answer. A model, a collection of models or a presentation can supply the subject. If the question concerns an individual object, keep track of which individual the reader has selected. [Fill out a design brief](brief.md)
 
-| Design decision | Use |
-| --- | --- |
-| Which geometric substrate absorbs the subject's laws for free? | [Conceptual framework and substrate atlas](../framework.md) · [Four cross-domain probes](cross-domain-probes.md) |
-| How can a task determine what to draw? | [Recover distinctions from legal edits](discovering-structure.md) · [Turn a predicate table into a figure that proves implications](implication-geometry.md) · [Draw two objects separately and read their relation](separate-inputs.md) |
-| What can be derived from the operations, equalities and proof rules? | [Representations and calculi (Tasks 1–4)](structure.md) |
-| Which objects belong on screen and how do they relate? | [Constructing views (Tasks 5–7)](views.md) · [Individual objects and their views](instance-views.md) |
-| Can a picture establish the claim across the stated hypotheses? | [Deriving a visual proof](visual-proofs.md) · [Refinement diagram generator](../../tools/refinement_diagrams/README.md) |
-| Which gestures are valid and which selections require a witness? | [Interaction and dynamics (Tasks 8–11)](interaction.md) · [Worked tasks](examples.md) |
-| What does the drawing invite a reader to infer, and what can they justify? | [Comparing diagram quality](diagram-quality.md) |
-| Can each state have its own panel of comparison readings? | [Continuous comparisons and geometric witnesses](../comparison-geometry.md) |
-| How do I connect these decisions in an interface? | [Mixtures of symmetries](mixing/README.md) |
-| How do I stress-test a proposed method across contrasting subjects? | [Twelve candidate test domains (including six non-wiring domains)](TestDomains.md) |
+## Identify what each view is a view of
 
-For each proposed view, state what every mark and spatial relation denotes, which laws of the subject disappear into the ambient geometry, a valid instance, a distinguishing failure or counterfactual, and a check the learner can perform. Keep mathematical consequences, reader-model assumptions, and display conventions explicitly separated. [Methods by input and output](../methods.md) · [Runnable tools](../../tools/README.md)
+Consider a history of actions and the counts of those actions. A history determines its counts. The reverse direction gives a *fibre*, the set of histories with those counts. AB and BA occupy the same fibre, yet undoing their last action gives different counts. A pane showing a chosen history, a pane showing the fibre and a pane showing counts can therefore answer three different questions. The same distinction arises for a proof and its conclusion or a run of an algorithm and its output.
 
-[Compose a discovered carrier with task-specific readings](carrier-readings.md) to see why separate stage checks must use the same viewing window.
+For a proposed gesture, apply it to every compatible source object and project the results. A single result can be displayed directly whenever the gesture is defined on all those objects. Several results call for a visible choice, retained witness or set of possibilities. If the gesture is undefined on part of the fibre, its availability also carries information. Which response suits the user depends on whether they selected a particular source object. [Run the history brief](../../tools/examples/briefs/history-undo.json) · [Individual objects and their views](instance-views.md) · [Constructing views](views.md)
+
+## Choose a construction
+
+| What the designer knows | What can be derived | Start here |
+| --- | --- | --- |
+| Which predicates hold of each object in a finite model | A figure in which face containment establishes implications, with an object witnessing any requested failure | [Implication geometry](implication-geometry.md) |
+| A rational symmetric matrix defining a quadratic expression | An exact residual construction for nonnegativity or a direction in which the expression is negative | [Quadratic brief](../../tools/examples/briefs/quadratic.json) · [Visual proofs](visual-proofs.md) |
+| Equations of a model and quantities the user must read | In a supported graph chart, a parameterization, the transported viewing window and comparisons between readings for each task | [Carrier and readings](carrier-readings.md) |
+| Legal edits, operations, relations or rules in another class | Candidate coordinates, quotients, calculi or representations justified by a structural property of the subject | [Discover structure from a task](discovering-structure.md) · [Structures and calculi](structure.md) · [Methods by input](../methods.md) |
+| Two independently given objects to compare | Separate depictions and an account of which relations can be read from them together | [Separate inputs](separate-inputs.md) · [Continuous comparisons](../comparison-geometry.md) |
+
+## Decide what the figure licenses
+
+- **For a reading or proof**, specify the visible relation, the inference it warrants and the hypotheses under which it holds. Try a nearby case where the same inference fails. [Visual proofs](visual-proofs.md)
+- **For interaction**, specify whose state changes, what an edit preserves, and which other views can update without guessing. [Interaction and dynamics](interaction.md) · [Worked tasks](examples.md)
+- **For diagram quality**, compare displays on the same task under a stated reader model. An incidental wire crossing can invite a false inference of contact. In a figure with no wires, accidental alignment can suggest an equally unwarranted equality. A visible feature that records a real swap or a required equality can instead be evidence. [Compare diagram quality](diagram-quality.md)
+- **For competing designs**, identify what comes from the mathematics, what comes from the task, and what the designer supplied about the display or the reader. Keep alternatives when the trade-off depends on those choices. [Conceptual framework](../framework.md) · [Contrasting probes](cross-domain-probes.md) · [Test domains](TestDomains.md)
+
+[Run the toolkit](../../tools/README.md) · [Explore an interactive design](mixing/README.md) · [Research frontier](../research/README.md)

@@ -1,0 +1,19 @@
+{
+  "schema": "dm.design/1",
+  "subject": {
+    "kind": "predicate_table",
+    "objects": ["1", "2", "3", "6"],
+    "predicates": {
+      "divisible_by_2": [0, 1, 0, 1],
+      "divisible_by_3": [0, 0, 1, 1],
+      "divisible_by_6": [0, 0, 0, 1]
+    }
+  },
+  "task": {
+    "kind": "implication",
+    "queries": [
+      {"premises": ["divisible_by_2", "divisible_by_3"], "conclusion": "divisible_by_6"},
+      {"premises": ["divisible_by_2"], "conclusion": "divisible_by_6"}
+    ]
+  }
+}

@@ -14,7 +14,7 @@ An embedding `e:A→B` is injective, preserves every operation, and satisfies `R
 
 For a vector of points, affine dimension means the rank of their difference span. For a rational Euclidean realization, standard-coordinate dimension means the number of columns in a rational matrix `X` whose Gram matrix is `XXᵀ`. These two numbers can differ. A coordinate alphabet's cardinality and the bit complexity of its rational parameters are separate resources.
 
-The proofs use exact finite sums, rational linear algebra, polynomial identities, and finite enumeration. The executable evidence and test commands are specified in `Q101-resolution.md` and `SCHEMA.md`. No numerical tolerance enters any theorem or certificate.
+The proofs use exact finite sums, rational linear algebra, polynomial identities, and finite enumeration. The [mathematical report](../../../archive/docs/research/responses/incorporated/bundle-689f8fe/Q101-resolution.md) gives the executable evidence. The [schema](SCHEMA.md) specifies the certificate language. No numerical tolerance enters any theorem or certificate.
 
 ## 1. What an invariant anti-table rule can certify
 

@@ -1,47 +1,38 @@
-# Run a diagram analysis
+# Use the diagram toolkit
 
-Use Python 3.10 or later and run these commands from the repository root. The core toolkit (`dm.py`, `audit.py`, `build_widget.py`, `pipeline.py`, `substrate_synthesizer/`, `refinement_diagrams/`, `53` pure-stdlib engines in `tools/engines/`, and all top-level finite solvers) uses the **Python standard library only** (Node.js is optional for JS/DOM viewer checks, and `sympy` is optional for the `4` continuous/symbolic engines).
+Run these commands from the repository root with Python 3.10 or newer. The four design tasks use the standard library. Some specialist engines use SymPy. Run `python3 tools/dm.py doctor` to check optional dependencies.
 
-For a direct handoff between engines, the [polynomial carrier and reading example](../docs/domain-problems/carrier-readings.md) translates source tasks and a viewing window through a discovered parameterization before running the next checker.
+## Start from a subject and a task
 
-## Unified CLI, auditor, interactive workbench compiler & pipeline (`dm.py`)
-
-Use [`dm.py`](dm.py) as the single entry point across all `59` registered engines, [`audit.py`](audit.py) to audit fixed interactive diagram candidates, synthesize automated finite/PL/nonlinear defect repairs, run guarded/3D or planar multi-step visual-proof synthesis, or run compositional/task-conditioned/algebraic carrier discovery with exact arithmetic, [`build_widget.py`](build_widget.py) (`dm.py build`) to compile audited/repaired specs into self-contained offline interactive HTML/SVG workbenches, and [`pipeline.py`](pipeline.py) to compose finite-carrier synthesis, Voronoi draggability, and finite-resolution chart conditioning in one end-to-end command:
+For instance, start with finite histories, their counts and a partial undo operation. Ask what can happen after undo when only counts are visible.
 
 ```sh
-python3 tools/dm.py list
-python3 tools/dm.py doctor
-python3 tools/dm.py audit tools/examples/mixing_hull_audit.json
-python3 tools/dm.py audit tools/examples/mixing_hull_continuous_audit.json
-python3 tools/dm.py audit tools/examples/metric_positivity_proof.json
-python3 tools/dm.py audit tools/engines/interactive_repair/probes/finite_02_fiber.json
-python3 tools/dm.py audit tools/engines/nonlinear_repair/probes/01_disk.json
-python3 tools/dm.py audit tools/engines/multistep_visual_proofs/evidence/probes/01-projection-depth2.json
-python3 tools/dm.py audit tools/engines/guarded_3d_proofs/evidence/reciprocal_guarded.request.json
-python3 tools/dm.py audit tools/engines/algebraic_carrier_discovery/probes/s4.spec.json
-python3 tools/dm.py audit tools/engines/compositional_carriers/probes/symmetry_on_boolean.json
-python3 tools/dm.py audit tools/engines/task_carrier_synthesis/probes/02-three-media.json
-python3 tools/dm.py build tools/examples/mixing_hull_audit.json -o /tmp/dm-mixing-workbench.html
-python3 tools/dm.py build tools/examples/mixing_hull_audit.json --repair -o /tmp/dm-mixing-repaired.html
-python3 tools/dm.py build tools/engines/multistep_visual_proofs/evidence/probes/01-projection-depth2.json -o /tmp/dm-proof-workbench.html
-python3 tools/dm.py build tools/engines/guarded_3d_proofs/evidence/paraboloid_graph.request.json -o /tmp/dm-paraboloid-workbench.html
-python3 tools/dm.py build tools/engines/algebraic_carrier_discovery/probes/fano.spec.json -o /tmp/dm-fano-workbench.html
-python3 tools/dm.py build tools/engines/compositional_carriers/probes/greedy_cycle.json -o /tmp/dm-compositional-workbench.html
-python3 tools/dm.py build tools/engines/task_carrier_synthesis/probes/04-linked.json -o /tmp/dm-task-workbench.html
-python3 tools/dm.py build tools/engines/nonlinear_repair/probes/02_folded_view.json -o /tmp/dm-nonlinear-workbench.html
-python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/transfer_05.json --engine compositional
-python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/loop5.json --engine uniform
-python3 tools/dm.py test all
+python3 tools/dm.py design tools/examples/briefs/history-undo.json --out /tmp/dm-history
 ```
 
-- `dm.py audit <spec.json>` auto-detects ergonomic finite candidates (`dm.candidate/1`, `dm.bundle/1`), ergonomic continuous/semialgebraic candidates and visual proofs (`dm.continuous/1`, `dm.proof/1`), finite/PL/affine and nonlinear continuous interactive repair specs (`interactive_repair`, `nonlinear_repair`), guarded/3D and 16-constructor planar visual-proof requests (`guarded_3d_proofs`, `multistep_visual_proofs`), compositional, task-conditioned, algebraic, multi-point, and two-point carrier discovery specs (`compositional_carriers`, `task_carrier_synthesis`, `algebraic_carrier_discovery`, `multipoint_carrier_discovery`, `carrier_discovery`), raw finite/continuous fixed-candidate specs (`candidate_auditor`, `symbolic_auditor`), universal visual-proof candidates (`free_visual_proofs`), or multi-sorted finite structures (`pipeline.py`). Pass `--json` for full JSON output or `--out DIR` to save lowered specs and reports.
-- `dm.py build <spec.json> [-o OUT.html] [--repair]` runs the exact auditor/synthesizer and compiles the verified result across all `9` core routes into a self-contained offline interactive HTML/SVG workbench: clickable state/gesture & retraction canvases with synchronized linked-view commutation panes and before/after Pareto repair comparison (finite auditing & automated repair, plus `--repair` lowering directly from finite `dm.candidate/1` / `dm.bundle/1` specs), live 2D pointer dragging with continuous retraction vectors and certified CAD counterexample jumps (continuous semialgebraic), live curved-manifold dragging with certified jump loci $\Sigma$, shaded rational Federer-reach safe collars, curved degree-2 cues, and folded-view enrichment comparison (nonlinear continuous repair), draggable planar premise points with a 16-constructor DAG step scrubber (multi-step visual proofs), guarded multi-DAG branch switchers with live parameter sliders, rotatable 3D-to-2D orthographic SVG projection, and branch-local vs. global minimal axiom supports (guarded & 3D proofs), family-native carrier explorers (algebraic carrier discovery), side-by-side multi-sort coupled carrier stages with cross-sort coupling arrows and factor-vs.-joint Pareto switchers (compositional carriers), and task/modality profile switchers showing syntactic congruence classes, Bellman read costs $C_P / C_{\mathrm{seq}}$, modality flips, and side-by-side linked two-view correspondences (task-conditioned carrier synthesis).
-- `dm.py pipeline` runs compositional (`--engine compositional`) or uniform (`--engine uniform`) synthesis, checks the emitted bundle mathematically, extracts every scene's exact rational target coordinates, computes exact Voronoi drag margins $\delta/2$ and collision checks, computes exact squared scale-normalized and affinely preconditioned margins (`normalized_margin_sq`, `preconditioned_margin_sq`), and returns the exact non-scalarized joint Pareto frontier using law-set inclusion and exact rational margin comparisons.
-- `dm.py run <engine> [args...]` and `dm.py check <engine> [args...]` dispatch directly to any integrated engine or its checker in [`tools/engines/`](engines/README.md).
+Read `report.json` in the output directory. For this subject the generated diagram distinguishes source histories inside each count fibre. Both AB and BA project to (1,1), but their projected undo outcomes differ. The finite implication and quadratic tasks also emit diagrams. The continuous reading comparison emits a chart translation and comparison evidence. Use a fresh output directory for each brief. [Four executable briefs, artifacts and result meanings](../docs/domain-problems/brief.md)
 
-### Check a mathematical certificate
+## Work from a proposed representation
 
-Run `dm.py audit` on an exact JSON input from the table. The command runs the producer and then runs the checker on the input and its certificate. Certificate acceptance concerns the reported claim and its declared grammar, candidates, and budgets. A checked counterexample, obstruction, or inconclusive result retains that meaning. These routes produce mathematical reports. The interactive HTML compiler supports the nine routes described above.
+| Given | Command | What to inspect |
+| --- | --- | --- |
+| Candidate states, gestures, readings or a proof in a recognized format | `dm.py audit FILE` | A mathematical report. Read the verdict and the hypotheses on which it depends. |
+| A candidate supported by the workbench compiler | `dm.py build FILE -o viewer.html` | An offline HTML/SVG interface. Supported views include finite and continuous audits, carrier exploration and proof constructions. |
+| Multi-sorted finite tables | `dm.py pipeline FILE --engine compositional` or `--engine uniform` | Discovered carriers, exact drag margins and non-dominated alternatives under the specified comparison. |
+| A specialist engine’s native input or certificate | `dm.py run ENGINE ...` or `dm.py check ENGINE ...` | The engine’s native output. Use its own documented arguments and working directory conventions. |
+
+```sh
+python3 tools/dm.py audit tools/examples/calibration_readings.json --out /tmp/dm-calibration
+python3 tools/dm.py build tools/examples/mixing_hull_audit.json -o /tmp/dm-mixing.html
+python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/loop5.json --engine uniform
+python3 tools/dm.py list
+```
+
+[Mathematical methods by design task](../docs/methods.md) · [Engine inputs and runnable examples](engines/README.md) · [Source-to-chart calculation](../docs/domain-problems/carrier-readings.md)
+
+## Check a mathematical certificate
+
+Run `dm.py audit` on an exact JSON input from the table. The command runs the producer and then runs the checker on the input and its certificate. Certificate acceptance concerns the reported claim and its declared grammar, candidates, and budgets. A checked counterexample, obstruction, or inconclusive result retains that meaning. These routes produce mathematical reports. The workbench compiler has its own set of supported formats.
 
 ```sh
 python3 tools/dm.py audit tools/engines/cross_stage_composition/probes/01_clean.json --out /tmp/dm-cross-stage
@@ -59,43 +50,9 @@ python3 tools/dm.py audit tools/engines/cross_stage_composition/probes/01_clean.
 
 Pass `--json` to inspect the full report. With `--out DIR`, a successful checker writes the certificate as `DIR/ENGINE_result.json`. To replay it separately, `dm.py check ENGINE` takes the native checker arguments. Use absolute paths for files outside the engine directory.
 
-| What do you have? | What do you want to find? | Program |
-| --- | --- | --- |
-| Any tag-free single- or multi-sorted finite structure (with optional reader tasks & modalities) | **Compositional multi-family coupled discovery** (`compositional_carriers`), **task-conditioned carrier synthesis & medium selection** (`task_carrier_synthesis`), polynomial-time algebraic discovery up to $|A|=64$ (`algebraic_carrier_discovery`), 31-profile multi-point discovery (`multipoint_carrier_discovery`), two-point discovery (`carrier_discovery`), or synthesis -> drag & conditioning (`dm.py pipeline`) | [`dm.py audit`](audit.py) · [`dm.py pipeline`](pipeline.py) · [Integrated engines](engines/README.md) |
-| A fixed or defective interactive diagram (finite, rational PL, or curved nonlinear semialgebraic), coupled doctrines, or abstract realizability spec | Unified finite (`candidate_auditor`) or continuous (`symbolic_auditor`) audit; **nonlinear continuous interactive repair & topological obstructions** (`nonlinear_repair`) and finite/PL/affine automated repair (`interactive_repair`); offline interactive HTML/SVG workbench compilation (`dm.py build`); interior realizability kernel (`interior_unification`); $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ absorption & active repair | [`dm.py audit`](audit.py) · [`dm.py build`](build_widget.py) · [`dm.py run`](engines/README.md#1-general-realizability-law-absorption--composition-core) |
-| A finite Boolean table, rational symmetric matrix, or finite surjection with partial edits | Generate a residual-refinement diagram, exact auxiliary construction, SVG/HTML views, and an observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
-| Interactive diagrams, `D2` draggable specs, deductive calculi, or multi-view lenses | Certify parallel spatial cue warrant, multi-modality kernel adequacy, crossing burden, `D2` Voronoi/reach, hybrid wall-crossing & hysteresis, proof-by-dragging, bidirectional lenses, or chart preconditioning | [`dm.py run`](engines/README.md#3-interaction-multi-view-lenses--perceptual-quality) |
-| Candidate visual proofs or premise-only claims over infinite families, multivariate polynomials, distance/LMI constraints, semialgebraic curves, or proof nets | **Guarded multi-DAG & $2\mathrm{D}\to 3\mathrm{D}$ dimension-lifting visual-proof synthesis** (`guarded_3d_proofs`), 16-constructor planar DAG synthesis (`multistep_visual_proofs`), policy-relative free-theorem auditing (`free_visual_proofs`), curved/irrational-root stratum closure (`symbolic_auditor`), exact rational SONC/SOS proofs, visual counterexamples, Schoenberg/Liu–Pataki/Connelly rigidity, ordered $\mathbb{Q}(\alpha)$ $LDL^T$, 2D Hermite/Sturm CAD & tropical curves, or MLL proof nets | [`dm.py audit`](audit.py) · [`dm.py run`](engines/README.md#4-exact-visual-proofs-counterexamples--realalgebraic-geometry) |
-| Cross-domain probe systems (algorithms, functors, probability, operators, homology, curvature, symmetry, concurrency, dynamics, games) | Run verified reference constructions and checkers across contrasting mathematical worlds | [`dm.py run`](engines/README.md#5-cross-domain-reference--probe-engines) |
-| A finite edit graph, legal configuration table, operation table, incidence table, transition graph, or relational structure | Derive partial-cube edit cuts, independent coordinate factors, coarsest operation-compatible congruences, formal concept lattices, minimal elementary Petri nets, or automorphism orbits | [Finite structure discovery](#discover-structure-in-finite-models) |
-| Operation tables for a model and a system | Which measurements distinguish states and which proposed readings can coexist? | [Finite measurements](#derive-and-check-state-measurements) |
-| Finite Boolean relations with a clockwise port order | How many pinned terminals can a user need to explain an impossible setting? | [Pin conflicts](#bound-the-size-of-a-conflict-explanation) |
-| Relations on wires with unary boxes or scalars | What is the smallest wire alphabet that preserves the family's diagram equalities? | [Unary wire models](#minimize-a-wire-alphabet) |
-| One-value wire models with boxes of arbitrary arity | Can one model express exactly the common equations? | [Singleton wire models](#compare-singleton-wire-models) |
+## Use a native construction directly
 
-## Synthesize competing substrates from one uniform schema
-
-A tag-free uniform synthesizer (`tools/substrate_synthesizer/`) accepts raw finite multi-sorted tables (`sorts`, `relations`, `operations`, `tasks`, up to 8 elements per sort), canonicalizes identifiers over all permutations, exhaustively discovers congruences/direct products, Latin cancellation/translation matchings, formal concepts/topologies, and Djoković partial-cube cuts (or exact obstructions), lowers them into 10 law-absorbing carrier grammars (+ 3 explicitly disqualified baselines including post-hoc `sign_rail`), emits universal native law-absorption ledgers with countercodes and 11 exact parallel spatial metrics across three unweighted Pareto fronts (`structural_frontier`, `feasible_frontier`, `frontier`), and checks every `bundle.json` with `checker.py`.
-
-```sh
-python3 tools/substrate_synthesizer/synth.py tools/substrate_synthesizer/inputs/loop5.json /tmp/synth-loop5
-python3 tools/substrate_synthesizer/checker.py tools/substrate_synthesizer/inputs/loop5.json /tmp/synth-loop5/bundle.json tools/substrate_synthesizer/observations.json
-python3 -m unittest discover -s tools/substrate_synthesizer -v
-```
-
-See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), universal law-absorption proofs (`PROOFS.md`), contract (`CONTRACT.md`), and 14-input examples (`reproduce.py`). Its 32-primitive compositional extension lives in [`tools/engines/compositional_synthesizer/`](engines/README.md#2-carrier-discovery--synthesis) (building directly on `tools/substrate_synthesizer/` without duplicating code).
-
-## Generate certified refinement diagrams
-
-A shared residual-refinement engine (`REFINE`, `ZERO_FACE`, `QUOTIENT`, `EMBED`) generates diagrams, traces, elementary coordinate-vs-zero observations, standalone SVGs and interactive HTML across three exact input schemas: finite Boolean implications (`kind: "finite"`), universal nonnegativity of rational symmetric quadratic forms (`kind: "quadratic"`), and linked source/quotient edit views (`kind: "system"`). A checker verifies every certificate with answer labels, equations and explanations removed.
-
-```sh
-python3 tools/refinement_diagrams/generator.py tools/refinement_diagrams/examples/quadratic_singular.json --out /tmp/refinement-demo
-python3 tools/refinement_diagrams/checker.py /tmp/refinement-demo/input.json /tmp/refinement-demo/construction.json /tmp/refinement-demo/observations.json
-python3 -m unittest discover -s tools/refinement_diagrams -v
-```
-
-See the [refinement diagrams guide](refinement_diagrams/README.md) for all three JSON schemas and rule-ablation flags (`--disable REFINE`).
+Use the [engine directory](engines/README.md) for input formats, commands, and proof scopes. For example, the [finite substrate synthesizer](substrate_synthesizer/README.md) generates competing carriers from finite multi-sorted tables, while [refinement diagrams](refinement_diagrams/README.md) exposes the primitive construction and observation certificates used by three design briefs. The remaining commands below operate directly on finite models.
 
 ## Discover structure in finite models
 

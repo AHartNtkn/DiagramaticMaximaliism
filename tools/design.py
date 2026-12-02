@@ -1,0 +1,211 @@
+"""Design a checked diagram or compare readings from a mathematical subject and task."""
+from pathlib import Path
+import json
+import subprocess
+import sys
+import tempfile
+
+from audit import is_reading_brief, load_exact_json
+import carrier_readings
+from carrier_readings import record_fields, records
+
+TOOLS = Path(__file__).resolve().parent
+REFINEMENT = TOOLS / "refinement_diagrams"
+
+# Each public task specifies the observable mathematical outcome. The native
+# format is an implementation choice made by the dispatcher.
+FAMILIES = {
+    "finite_projection": ("edit_outcomes", "system", {"S", "T", "pi", "edits"}, set(), set()),
+    "predicate_table": ("implication", "finite", {"objects", "predicates"}, set(), {"queries"}),
+    "quadratic_form": ("nonnegativity", "quadratic", {"A"}, {"change"}, set()),
+    "polynomial_model": ("compare_readings", None, {"variables"},
+                         {"equations", "inequalities", "laws", "symmetries", "operations", "policy"},
+                         {"window", "tasks", "profiles"}),
+}
+CONVENTIONS = {
+    "edit_outcomes": (
+        "The source and target states, their projection and the named partial edits.",
+        "The view of each fibre, its enabled and disabled outcomes and one source witness per outcome.",
+        "The shared canvas uses labelled states and fibre groups. The calculation preserves every source edit. Human layout quality remains unevaluated."),
+    "implication": (
+        "Predicate truth values, premise names and conclusions.",
+        "A refinement diagram for each query and a source row for each failed implication.",
+        "The construction uses sign comparisons on the premise and conclusion defects. Its conclusions range over the supplied objects."),
+    "nonnegativity": (
+        "A rational symmetric matrix, the universal real-vector claim and any supplied change of coordinates.",
+        "A rational congruence decomposition, an exact sign reading, and either the kernel or a negative witness.",
+        "The proof uses signed coordinates derived by algebraic refinement. Other visual proofs can exist."),
+    "compare_readings": (
+        "An exact model, source window, observables, tolerances and reader profiles.",
+        "Certified state carriers, pulled-back observables and window, and comparisons of full-parameter and individual source-coordinate readings.",
+        "The bridge accepts global polynomial graph or affine state charts with an axis-separable window. Ranking and inconclusive results are relative to the supplied reader and bounded decoder search."),
+}
+
+
+def write(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def public_brief(raw):
+    """Accept the published standalone inputs as well as the task envelope."""
+    if not isinstance(raw, dict):
+        raise ValueError("brief must be a JSON object")
+    if "schema" in raw:
+        return raw
+    if is_reading_brief(raw):
+        carrier_readings.validate_fields(raw)
+        subject = {k: v for k, v in raw["subject"].items() if k != "schema"}
+        task = {k: v for k, v in raw.items() if k != "subject"}
+        return {"schema": "dm.design/1", "subject": {**subject, "kind": "polynomial_model"},
+                "task": {**task, "kind": "compare_readings"}}
+    for kind, (goal, native, required, optional, requested) in FAMILIES.items():
+        if native is not None and raw.get("kind") == native:
+            record_fields(raw, required | requested | {"kind"}, optional, "native subject")
+            return {"schema": "dm.design/1",
+                    "subject": {"kind": kind, **{k: raw[k] for k in required | optional if k in raw}},
+                    "task": {"kind": goal, **{k: raw[k] for k in requested}}}
+    return raw
+
+
+def prepare(raw):
+    brief = public_brief(raw)
+    if brief.get("schema") != "dm.design/1":
+        return None, None, "UNSUPPORTED", "Expected a dm.design/1 subject and task or a supported native brief."
+    record_fields(brief, {"subject", "task", "schema"}, set(), "brief")
+    subject, task = brief["subject"], brief["task"]
+    if not all(isinstance(item, dict) and isinstance(item.get("kind"), str) for item in (subject, task)):
+        raise ValueError("subject and task must each have a string kind")
+    kind, goal = subject["kind"], task["kind"]
+    if kind not in FAMILIES or goal not in CONVENTIONS:
+        return None, goal, "UNSUPPORTED", f"No implemented construction for {kind!r} with task {goal!r}."
+    supported, native, required, optional, requested = FAMILIES[kind]
+    if goal != supported:
+        return None, goal, "INCOMPATIBLE", f"The {goal!r} task requires a different kind of subject than {kind!r}."
+    record_fields(subject, required | {"kind"}, optional, "subject")
+    record_fields(task, requested | {"kind"}, {"search"} if goal == "compare_readings" else set(), "task")
+    subject = {k: v for k, v in subject.items() if k != "kind"}
+    task = {k: v for k, v in task.items() if k != "kind"}
+    if goal == "implication":
+        for path, query in records(task["queries"], "task.queries"):
+            record_fields(query, {"premises", "conclusion"}, set(), path)
+    if goal == "compare_readings":
+        bound = {"subject": {"schema": "q110.spec.v1", **subject}, **task}
+    else:
+        bound = {"kind": native, **subject, **task}
+    return bound, goal, None, None
+
+
+def refinement(spec, directory):
+    source = directory / "input.json"
+    write(source, spec)
+    run = subprocess.run([sys.executable, "-B", REFINEMENT / "generator.py", source, "--out", directory],
+                         capture_output=True, text=True)
+    if run.returncode:
+        raise ValueError((run.stdout or run.stderr).strip())
+    check = subprocess.run([sys.executable, "-I", "-B", REFINEMENT / "checker.py", source,
+                            directory / "construction.json", directory / "observations.json"],
+                           capture_output=True, text=True)
+    if check.returncode:
+        raise ValueError(f"Construction failed independent checking: {(check.stdout or check.stderr).strip()}")
+    verdict = json.loads(check.stdout)
+    if verdict.get("valid") is not True:
+        raise ValueError("The checker did not accept the generated construction")
+    write(directory / "verification.json", verdict)
+    results = verdict["results"]
+    if spec["kind"] == "system":
+        for operation in results:
+            for fibre in operation["fibers"]:
+                fibre["target_name"] = spec["T"][fibre["target"]]
+                named = []
+                for code, index in zip(fibre["outcome_codes"], fibre["witnesses"]):
+                    outcome = {"kind": "disabled"} if code == len(spec["T"]) else {
+                        "kind": "target", "target": spec["T"][code]}
+                    named.append({**outcome, "source_witness": spec["S"][index]})
+                fibre["outcomes"] = named
+    status = "REFUTED" if any(row.get("verdict") == "refuted" for row in results) else "CHECKED"
+    return status, {"results": results, "observations_checked": verdict["observations_checked"]}
+
+
+def reading_design(spec, directory):
+    summary = carrier_readings.compare_readings(spec, directory)
+    readings = []
+    for comparison in summary["comparisons"]:
+        report = load_exact_json(directory / comparison["readings"])
+        readings.append({"carrier": comparison["carrier"], "frontiers": report["frontiers"],
+                         "chart_analysis": report["chart_analysis"]})
+    if readings:
+        status = "CHECKED" if all(f["complete"] for r in readings for f in r["frontiers"]) else "PARTIAL"
+    else:
+        status = {"INCONCLUSIVE": "INCONCLUSIVE", "OBSTRUCTED": "NO_ELIGIBLE_CHART"}.get(
+            summary["carrier_status"], "UNSUPPORTED_HANDOFF")
+    carriers = load_exact_json(directory / "carrier-result.json")
+    return status, {"carrier_status": summary["carrier_status"], "obstructions": carriers["obstructions"],
+                    "comparisons": readings}
+
+
+def run_design(source, out_dir=None):
+    raw = load_exact_json(Path(source))
+    spec, goal, status, reason = prepare(raw)
+    if out_dir is not None:
+        destination = Path(out_dir).resolve()
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if destination.exists():
+            raise ValueError(f"Choose a new output directory. {destination} already exists.")
+        parent = destination.parent
+    else:
+        parent = None
+    with tempfile.TemporaryDirectory(prefix="dm-design-stage-", dir=parent) as temporary:
+        directory = Path(temporary) / "output"
+        directory.mkdir()
+        write(directory / "brief.json", raw)
+        if spec is None:
+            result = {"status": status, "reason": reason, "verified": False}
+        else:
+            if goal == "compare_readings":
+                status, analysis = reading_design(spec, directory)
+            else:
+                status, analysis = refinement(spec, directory)
+            supplied, derived, limits = CONVENTIONS[goal]
+            if status in ("INCONCLUSIVE", "UNSUPPORTED_HANDOFF", "NO_ELIGIBLE_CHART"):
+                derived = "A checked carrier-search report. No eligible chart was passed to the reader comparison."
+            result = {"status": status, "task": goal, "verified": True, "supplied": supplied,
+                      "derived": derived, "limits": limits, **analysis}
+        if out_dir is None:
+            destination = Path(tempfile.mkdtemp(prefix="dm-design-")) / "bundle"
+        result["output"] = str(destination)
+        result["artifacts"] = sorted(p.name for p in directory.iterdir()) + ["report.json"]
+        write(directory / "report.json", result)
+        directory.rename(destination)
+    return result
+
+
+def format_design(report):
+    lines = [f"{report['status']}  {report.get('task', 'design brief')}"]
+    for key in ("reason", "supplied", "derived", "limits"):
+        if key in report:
+            lines.append(f"{key.capitalize()}: {report[key]}")
+    for row in report.get("results", []):
+        lines.append(f"{row['claim']}: {row['verdict']}")
+        if row.get("witness_object") is not None:
+            lines.append(f"  Counterexample object: {row['witness_object']}")
+        if row.get("negative_index") is not None:
+            lines.append(f"  At {row['witness']} the form equals {row['value']}.")
+        if "kernel_basis" in row:
+            lines.append(f"  Equality space basis: {row['kernel_basis']}")
+        ambiguous = [f for f in row.get("fibers", []) if len(f["outcomes"]) > 1]
+        if ambiguous:
+            fibre = ambiguous[0]
+            lines.append(f"  {len(ambiguous)} target state(s) have several possible outcomes.")
+            for outcome in fibre["outcomes"]:
+                destination = (f"target {outcome['target']!r}" if outcome["kind"] == "target"
+                               else "disabled")
+                lines.append(f"  At {fibre['target_name']!r}, source {outcome['source_witness']!r} gives {destination}.")
+    for comparison in report.get("comparisons", []):
+        for front in comparison["frontiers"]:
+            qualifier = "complete" if front["complete"] else "partial"
+            lines.append(f"{front['task']} ({front['profile']}, {qualifier}): {', '.join(front['candidates'])}")
+    prefix = Path(report["output"])
+    if "diagram.html" in report["artifacts"]:
+        lines.append(f"Diagram: {prefix / 'diagram.html'}")
+    lines.append(f"Result and artifacts: {prefix / 'report.json'}")
+    return "\n".join(lines)

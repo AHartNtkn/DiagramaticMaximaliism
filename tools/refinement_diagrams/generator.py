@@ -280,10 +280,10 @@ def finite(data, e):
             pid = 'query'+str(qi)+'-'+label
             e.plot([[r[i], h[i]] for i in range(n)], ['s'+str(i) for i in range(n)],
                    ['R = '+str(scale)+' G − H', 'H = 1 − '+conclusion],
-                   'Query '+str(qi+1)+' / '+label+' construction',
-                   'Each mark is a class of states with identical (R,H). '
-                   'Right/on the vertical zero rail and above/on the horizontal zero rail '
-                   'certify two nonnegative summands of '+str(scale)+' G.', pid)
+                   'Query '+str(qi+1)+': '+(' and '.join(premises) or 'true')+' ⇒ '+conclusion,
+                   'Each mark groups objects with the same residual R and conclusion defect H. '
+                   'An object at (−1, 1) satisfies every premise and fails the conclusion. '
+                   'If this position is empty, the implication holds for all listed objects.', pid)
             plans.append(encode(dict(name=label, scale=scale, r=r, plot_id=pid,
                                       refine_id=rid, zero_face_id=zf)))
             result['equations'].append('Query '+str(qi+1)+': '+str(scale)+' G = H + R; '
@@ -531,9 +531,7 @@ def write_artifacts(data, directory, disabled=()):
         (directory/name).write_text(json.dumps(value,indent=2,ensure_ascii=False)+'\n')
     (directory/'diagram.svg').write_text(render_svg(bundle))
     (directory/'diagram.html').write_text(render_html(bundle))
-    evidence = dict(bundle, views=[])
-    evidence.pop('interaction',None)
-    (directory/'evidence.svg').write_text(render_svg(evidence))
+    (directory/'evidence.svg').write_text(render_svg(bundle, evidence_only=True))
     return bundle,obs
 
 

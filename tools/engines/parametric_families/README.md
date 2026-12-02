@@ -2,13 +2,12 @@
 
 Give a symbolic family of states or markings indexed by positive integers and a proposed construction. The engine checks whether a claim holds for all sizes, locates its first failure when one exists, and can prove asymptotic comparisons within its supported families. For example, a flat one-hot encoding for pairs with n choices in the first component and n+1 in the second uses n(n+1) positions. Two independent one-hot strips use 2n+1. When two addressed positions can be read in parallel, both answer a pair-equality query in one round. The flat encoding uses fewer positions at n=1 and the split encoding wins at every n≥2.
 
-From this directory, generate the crossover certificate and verify it using a separate program.
+From the repository root, generate the crossover certificate and verify it using a separate program.
 
 ```sh
-python3 engine.py probes/03_crossover.json -o /tmp/crossover.json
-python3 -I checker.py probes/03_crossover.json /tmp/crossover.json
-python3 -m unittest discover
-python3 run_probes.py
+d=tools/engines/parametric_families
+python3 "$d/engine.py" "$d/probes/03_crossover.json" -o /tmp/dm-crossover.json
+python3 "$d/checker.py" "$d/probes/03_crossover.json" /tmp/dm-crossover.json
 ```
 
 Claim types include signs of rational functions of the index, proposed polynomial left inverses, candidate recurrences, coordinatewise finite-algebra laws, structural bounds on dimensions, prescribed wire crossings and viewport packing. Each proof names the task, metric or resource that makes its bound necessary. The checker reconstructs polynomial signs on the infinite tail rather than extrapolating from samples. A verified report can establish a counterexample. An unsupported construction has no mathematical verdict.

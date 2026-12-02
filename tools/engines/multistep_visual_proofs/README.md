@@ -6,12 +6,14 @@ Exact, pure-stdlib claim-only synthesizer and independent verifier for multi-ste
 - **Exact algebraic & stratum verification:** Checks DAG acyclicity, premise purity (rejecting post-hoc answer channels), sequential denominator and nonnegative-radicand totality across all strata via exact CAD/Sturm arithmetic, and exact $2^m$ minimal ambient-axiom support antichains (`fixed_DAG`, `semantic_claim`, `bounded_policy`).
 - **Sharp obstructions:** Certifies strict depth separations ($k=2,3$ vs. $k=1$), constructor-family separations ($\mathcal{A} \subsetneq \mathcal{I} \subsetneq \mathcal{E} \subsetneq \mathcal{Q}$), cubic Galois obstructions, degenerate-stratum traps, and false-claim counterexamples.
 
-## Usage
+Give the geometric premises, target predicate, domain and constructor budget. The projection example derives a two-step proof. Its certificate gives the construction order, the strata on which each step is defined and the axioms each step requires. A failed bounded search does not rule out an alternative construction outside the policy.
+
+## Repository-root example
 
 ```sh
-python3 -B engine.py evidence/probes/01-projection-depth2.json -o /tmp/proj.cert.json
-python3 -B checker.py /tmp/proj.cert.json
-python3 -B test_suite.py
+d=tools/engines/multistep_visual_proofs
+python3 "$d/engine.py" "$d/evidence/probes/01-projection-depth2.json" -o /tmp/dm-projection.json
+python3 "$d/checker.py" /tmp/dm-projection.json
 ```
 
 See [`SCHEMA.md`](SCHEMA.md) for the exact request/certificate format and [`PROOFS.md`](PROOFS.md) for all separation and obstruction theorems.

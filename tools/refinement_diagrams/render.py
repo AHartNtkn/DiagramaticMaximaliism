@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the family-independent Q54 scene grammar as portable SVG and HTML.
+"""Render the family-independent refinement scene grammar as portable SVG and HTML.
 
 The renderer reads only scene fields (title, plots, equations, views and
 interaction). It does not inspect kind, certificates, answer labels or traces.
@@ -167,7 +167,20 @@ def _preview(members):
     return ", ".join(short) + suffix
 
 
-def _plot_scene(plot):
+def _member_labels(bundle):
+    """Resolve a mark's atom ID to its displayed name when the views agree."""
+    labels = {}
+    for view in bundle.get("views", []):
+        for node in view["nodes"]:
+            key, label = node["id"], node["label"]
+            if key in labels and labels[key] != label:
+                labels[key] = key
+            else:
+                labels[key] = label
+    return labels
+
+
+def _plot_scene(plot, labels):
     ticks = _ticks(plot)
     dimension = len(ticks)
     title_rows = _lines(plot["title"], 90)
@@ -195,7 +208,7 @@ def _plot_scene(plot):
                         + _text(_rstr(value), rail_x-16, y+5, "tick", anchor="end") + '</g>')
         for mark in plot["marks"]:
             x, y = rail_x, positions[_rational(mark["coords"][0])]
-            members = list(mark.get("members", []))
+            members = [labels.get(key, key) for key in mark.get("members", [])]
             label = f'{mark["id"]} · {len(members)} member' + ("s" if len(members) != 1 else "")
             body.append(f'<g data-mark-id="{_e(mark["id"])}" data-x="{x}" data-y="{y}">'
                         f'<title>{_e(label + ": " + ", ".join(map(str, members)))}</title>'
@@ -233,7 +246,7 @@ def _plot_scene(plot):
                  _text("↑ " + plot["axes"][1], 24, top+8, "body", 110)]
         for mark in plot["marks"]:
             x, y = x_positions[_rational(mark["coords"][0])], y_positions[_rational(mark["coords"][1])]
-            members = list(mark.get("members", []))
+            members = [labels.get(key, key) for key in mark.get("members", [])]
             preview = _preview(members)
             title = f'{mark["id"]}; coordinates ({", ".join(map(str,mark["coords"]))}); {len(members)} members: ' + ", ".join(map(str,members))
             body.append(f'<g data-mark-id="{_e(mark["id"])}" data-x="{x}" data-y="{y}">'
@@ -344,7 +357,7 @@ def _svg(body, width, height, attrs="", include_style=True):
             + (f'<style>{SVG_STYLE}</style>' if include_style else "") + body + '</svg>')
 
 
-def render_svg(bundle):
+def render_svg(bundle, *, evidence_only=False):
     """Return one standalone SVG, with scrolling-scale rank charts and views."""
     title_rows = _lines(bundle.get("title", "Generated construction"), 78)
     y = 60+32*(len(title_rows)-1)
@@ -357,9 +370,10 @@ def render_svg(bundle):
         y += 20*len(rows)+10
     if equations:
         y += 16
-    views = bundle.get("views", [])
+    labels = _member_labels(bundle)
+    views = [] if evidence_only else bundle.get("views", [])
     decorations = {}
-    interaction = bundle.get("interaction")
+    interaction = None if evidence_only else bundle.get("interaction")
     if interaction and interaction.get("operations"):
         op = interaction["operations"][0]
         source = interaction["initial_source"]
@@ -384,7 +398,7 @@ def render_svg(bundle):
         decorations[interaction["target_view"]] = {
             "classes":target_classes,"disabled":["bottom"],
             "edges":[{"id":"outcome-"+str(i),"from":target,"to":outcome["node"],
-                      "label":"witness "+str(outcome["witness"]),"class":"outcome-edge"}
+                      "label":"witness "+str(labels.get(outcome["witness"], outcome["witness"])),"class":"outcome-edge"}
                      for i,outcome in enumerate(outcomes)]}
         caption = ("Initial operation: " + str(op["name"]) + ". Blue: selected source and image. "
                    "Green dashed: exact edit preview. Orange arrows: all outcomes for the selected related node. "
@@ -399,7 +413,7 @@ def render_svg(bundle):
             row_height=max(row_height,vh)
         y += row_height+24
     for plot in bundle.get("plots", []):
-        content,pw,ph = _plot_scene(plot)
+        content,pw,ph = _plot_scene(plot, labels)
         pieces.append(f'<g data-plot-id="{_e(plot["id"])}" transform="translate(0,{y})">{content}</g>')
         width=max(width,pw)
         y+=ph+30
@@ -418,9 +432,10 @@ def render_html(bundle):
            '<meta name="viewport" content="width=device-width,initial-scale=1">',
            f'<title>{_e(bundle.get("title","Generated construction"))}</title>',
            f'<style>{PAGE_STYLE}</style></head><body><main>',
-           '<div class="eyebrow">Q54 · GENERATED CONSTRUCTION</div>',
+           '<div class="eyebrow">REFINEMENT DIAGRAM</div>',
            f'<h1>{_e(bundle.get("title","Generated construction"))}</h1>',
            '<p class="intro">Exact labels identify the mathematical values. Rank charts preserve order and equality; equal visual gaps do not assert equal numerical differences. Hover over a mark or inspect its full member list below.</p>']
+    labels = _member_labels(bundle)
     views=list(bundle.get("views",[]))
     interaction=bundle.get("interaction")
     if interaction:
@@ -450,12 +465,13 @@ def render_html(bundle):
         parts.extend(f'<div class="equation">{_e(eq)}</div>' for eq in bundle["equations"])
         parts.append('</section>')
     for plot in bundle.get("plots",[]):
-        content,width,height=_plot_scene(plot)
+        content,width,height=_plot_scene(plot, labels)
         parts.append('<section class="card"><div class="scroll">'+_svg(content,width,height,f'class="plot-svg" data-plot-id="{_e(plot["id"])}" aria-label="{_e(plot["title"])}"')+'</div>')
         parts.append('<details><summary>Exact mark coordinates and all members</summary><ul>')
         for mark in plot["marks"]:
+            members = [labels.get(key, key) for key in mark.get("members", [])]
             parts.append(f'<li><strong>{_e(mark["id"])}</strong> — coordinates ({_e(", ".join(map(str,mark["coords"])))}) — '
-                         f'{len(mark.get("members",[]))} members: {_e(", ".join(map(str,mark.get("members",[]))))}</li>')
+                         f'{len(members)} {"member" if len(members) == 1 else "members"}: {_e(", ".join(map(str,members)))}</li>')
         parts.append('</ul></details></section>')
     payload=json.dumps(bundle,ensure_ascii=True,separators=(",",":"))
     # HTML parsing ends script elements before JavaScript/JSON parsing. Escape <.

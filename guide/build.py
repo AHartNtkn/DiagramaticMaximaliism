@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build script for Diagrammatic_Maximalism_Guide.pdf.
-Generates all 14 vector SVG figures and compiles the Typst monograph.
+Generates the vector SVG figures and compiles the Typst monograph.
 """
 
 from __future__ import annotations

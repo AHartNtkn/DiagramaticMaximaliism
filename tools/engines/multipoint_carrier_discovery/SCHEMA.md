@@ -215,10 +215,8 @@ Only arithmetic count varies within one fixed profile. Therefore the least feasi
 
 The general Pareto theorem supports primitive-set inclusion and variable absorbed-law sets as additional axes. This executable fixes the requested absorbed-law set and compares primitive-family counts; it does not pretend to enumerate every unrequested mathematical identity.
 
-## 11. Tests, freeze, and scope
+## 11. Tests and scope
 
-`python3 -I verify_freeze.py --require-holdout` checks every frozen digest and the pre-execution holdout bindings. `python3 -I test_suite.py --require-holdout` repeats those checks, runs the initial probes, hostile label/index permutations, and post-freeze holdouts, and compares the original-input certificates with the saved deterministic certificates. `python3 -I forgery_suite.py` runs malicious certificates in both normal and optimized isolated interpreters. Both use temporary directories outside the bundle and compare SHA-256 digests of all bundle files before and after execution. Generated certificates are temporary test data, not writes into the bundle.
-
-`FREEZE.json` records the four required frozen files and their digests before construction of holdout specifications. Holdout provenance records the freeze digest and the pre-execution specification hashes. Replay must use unchanged frozen files on attempt one. The manifest is an integrity/chronology record, not an external timestamp authority.
+Run `python3 -I test_suite.py --require-holdout` here to check the bundled sources, including two held-out examples. The suite checks profile outcomes under relabeling, verifies generated certificates in isolated interpreters, and compares them with the saved results.
 
 This is an exact but exponential finite compiler. Large inputs may take substantial time; the engine does not turn a timeout into an impossibility certificate. It supports one finite sort, the stated arities, the stated equation bounds, and the declared finite parameter suite. It does not classify arbitrary unbounded rational/projective constructions, all finite fields, arbitrary mixed circuits, unrestricted finite signatures, or unspecified notions of intrinsic geometric dimension. The general theorems and the concrete finite policy are stated separately so that these limits cannot be mistaken for universal obstructions.

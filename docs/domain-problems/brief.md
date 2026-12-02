@@ -1,6 +1,43 @@
-# Formulating a problem for a fixed domain
+# Turn a subject and a task into a diagram
 
-For a discovery brief, begin with “Given this subject, what should someone be able to see, infer, or do?” State the mathematical success condition before specifying how a picture might meet it. Ask for a construction of a representation and an account of why it works. A candidate view qualifies when its interpretation and operations support that task. If the lesson itself prescribes a medium or gesture, record that as input and identify the design choices still to be made.
+Start with the objects, laws or observations that specify your subject. Give the learner a concrete question to answer or an action to perform. The design command accepts a JSON document. Set `schema` to `dm.design/1`, describe the mathematics in `subject` and specify the required judgment in `task`. Use one of the four supported pairs below or use the brief at the end of this page to specify a task that needs further research.
+
+## Run a design
+
+From the repository root, choose a fresh output directory.
+
+```sh
+python3 tools/dm.py design tools/examples/briefs/history-undo.json --out /tmp/dm-history
+```
+
+Open `/tmp/dm-history/diagram.html` in a browser. Select the count pair **(1,1)** and inspect the possible outcomes of **undo**. Select **AB** in the source pane and apply undo. It becomes **A** and its counts become **(1,0)**. Repeat from **BA** and the counts become **(0,1)**. The empty history has a separate disabled outcome. Seeing only the two counts leaves the last command ambiguous. Selecting the history supplies the witness for one of the two outcomes. The input specifies the projection and the edit. The generator computes which histories lie over each count pair, which edits they permit and what each edit produces. The two panes and their inspection controls come from the renderer. [History and count input](../../tools/examples/briefs/history-undo.json)
+
+The output folder also contains `report.json`, the supplied brief, and the inputs and certificates used by the mathematical checkers. For the finite-projection, implication and quadratic tasks, `diagram.svg` shows the construction and `evidence.svg` shows its geometric observations. For a continuous reading comparison, inspect the certified charts, obstructions and frontiers in the reports. In either case distinguish what was constructed, what the checker establishes and which choices of visual language or reader are supplied.
+
+## Choose the subject and task
+
+| Subject and task kinds | What you give | What the example establishes |
+| --- | --- | --- |
+| `finite_projection` and `edit_outcomes` | Source and target lists `S` and `T`, a surjection `pi` listing one target per source and covering every target, and named partial maps in `edits`. | The diagram exposes both undo outcomes at one target and identifies a source witness for each. A missing edit is visibly disabled. [History and counts](../../tools/examples/briefs/history-undo.json) |
+| `predicate_table` and `implication` | Named objects, Boolean rows for each predicate, and queries with premises and one conclusion. | On the four listed divisors, being divisible by both 2 and 3 implies divisibility by 6. Divisibility by 2 alone admits the counterexample 2. Each query's figure groups the rows by their evidence. The input table bounds the claim. [Divisibility queries](../../tools/examples/briefs/finite-implication.json) |
+| `quadratic_form` and `nonnegativity` | A symmetric rational matrix `A`, optionally a rational invertible change of coordinates. | For the example the checker verifies a weighted-square decomposition of $(x_1-x_2)^2$. The positive term proves nonnegativity for every real input. Its zero set gives the equality line spanned by $(1,1)$. An indefinite matrix instead yields an exact negative witness. [Quadratic form](../../tools/examples/briefs/quadratic.json) |
+| `polynomial_model` and `compare_readings` | Named variables, polynomial laws, a bounded source window, task observables and a reader profile with a resolution and tolerance. | The program derives a chart for the calibration curve and tests which readings distinguish settings or losses. The full parameter and individual source coordinates form the candidate reading family. [Calibration input](../../tools/examples/briefs/calibration.json) · [Walkthrough](carrier-readings.md) |
+
+Run the other three examples from the same directory.
+
+```sh
+python3 tools/dm.py design tools/examples/briefs/finite-implication.json --out /tmp/dm-divisibility
+python3 tools/dm.py design tools/examples/briefs/quadratic.json --out /tmp/dm-quadratic
+python3 tools/dm.py design tools/examples/briefs/calibration.json --out /tmp/dm-calibration
+```
+
+The divisor example reports `REFUTED` and records the counterexample under the second query in `report.json`. The history and quadratic examples report `CHECKED`. In the continuous example, a collision rules out recovery from the selected reading on the specified window. An inconclusive search leaves the corresponding mathematical question open. A subject outside the supported input languages needs its own construction or a different [method](../methods.md).
+
+A chart report has two levels. Read `carrier_status` for the discovery claim and the top-level `status` for the requested comparison. For example, `NO_ELIGIBLE_CHART` can accompany a proved obstruction to rational parametrization. The comparison of readings then remains unanswered. If a comparison runs but some candidate readings remain undecided, the report says `PARTIAL` and identifies the affected task and reader.
+
+## Specify a research brief
+
+Begin with “Given this subject, what should someone be able to see, infer, or do?” State the mathematical success condition before specifying how a picture might meet it. Ask for a construction of a representation and an account of why it works. A candidate view qualifies when its interpretation and operations support that task. If the lesson itself prescribes a medium or gesture, record that as input and identify the design choices still to be made.
 
 | Specify | What to specify |
 | --- | --- |

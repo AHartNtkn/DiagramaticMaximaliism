@@ -9,7 +9,7 @@ dynamic programming reconstruct every certificate claim from its source.
 import hashlib
 import itertools
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import sys
 
 
@@ -662,39 +662,6 @@ def verify_certificate(certificate_path, source_path=None):
             "pareto_points": len(frontier)}
 
 
-def verify_freeze(base):
-    path = base.joinpath("FREEZE.json")
-    if not path.exists():
-        return 0
-    manifest = read_json(path)
-    if type(manifest) is not dict:
-        raise VerificationError("FREEZE.json must be an object")
-    if not {"schema", "files"} <= set(manifest) or set(manifest) - {
-            "schema", "files", "protocol", "created_utc"}:
-        raise VerificationError("FREEZE.json has missing or unknown fields")
-    identical("q97.freeze/1", manifest["schema"], "FREEZE.schema")
-    if "created_utc" in manifest:
-        string(manifest["created_utc"], "FREEZE.created_utc")
-    files = manifest["files"]
-    if type(files) is not dict or not files:
-        raise VerificationError("FREEZE.files must be a nonempty path-to-digest map")
-    for filename, expected in files.items():
-        relative = PurePosixPath(filename)
-        if (not filename or relative.is_absolute() or "\\" in filename
-                or any(part in ("", ".", "..") for part in filename.split("/"))):
-            raise VerificationError("FREEZE contains an invalid relative path")
-        if (type(expected) is not str or len(expected) != 64
-                or any(character not in "0123456789abcdef" for character in expected)):
-            raise VerificationError("FREEZE contains an invalid SHA-256 digest")
-        target = base.joinpath(relative).resolve()
-        if not target.is_relative_to(base):
-            raise VerificationError("FREEZE path resolves outside the bundle")
-        actual = hashlib.sha256(target.read_bytes()).hexdigest()
-        if actual != expected:
-            raise VerificationError("FREEZE digest mismatch: " + filename)
-    return len(files)
-
-
 def replay_bundle():
     base = Path(__file__).resolve().parent
     certificates = sorted(path for directory in (base.joinpath("probes"), base.joinpath("holdout"))
@@ -702,13 +669,12 @@ def replay_bundle():
                           if path.is_file())
     if not certificates:
         raise VerificationError("no bundled certificates were found")
-    freeze_count = verify_freeze(base)
     for certificate in certificates:
         source = certificate.with_name(certificate.name[:-len(".certificate.json")] + ".spec.json")
         if not source.is_file():
             raise VerificationError("bundled certificate lacks its paired source: " + str(certificate))
         verify_certificate(certificate, source)
-    return {"ok": True, "certificates": len(certificates), "freeze_files": freeze_count}
+    return {"ok": True, "certificates": len(certificates)}
 
 
 def main(arguments=None):

@@ -1,20 +1,18 @@
-# Algebraic & Invariant-Driven Carrier Discovery
+# Derive a carrier from the algebra of a finite subject
 
-Structure-driven, pure-stdlib table-free carrier discovery engine and independent mathematical verifier that replace brute-force finite-pool enumeration with exact algebraic synthesis scaling cleanly to $|A| \in [2, 64]$:
-
-- **Subdirect / congruence decomposition:** Polynomial-time separating subdirectly irreducible quotient extraction and exact necessary-and-sufficient relational lifting checks.
-- **Four exact algebraic synthesis families** (all enforcing strict anti-one-hot compression $0 < d < |A|$ and full-domain Tier-$\mathsf{A}$ law absorption):
-  1. Universal & compressed matrix-affine quotients over $\mathbb{Q}, \mathbb{F}_2, \mathbb{F}_3, \mathbb{F}_5, \mathbb{F}_7$;
-  2. Birkhoff join-irreducible & Dilworth chain-decomposition $(\min, \max)$ lattice carriers with exact $M_3 / N_5$ obstructions;
-  3. Compressed low-degree permutation and exact rational orthogonal/reflection carriers for finite groups (e.g., $S_4 \to 4$ strands, $D_6 \times C_2 \to 6$-port orthogonal) with exact prime-power cyclic obstructions;
-  4. Synthetic planar-ternary-ring coordinatization of prime-order projective planes $PG(2, p)$ ($Fano$, $PG(2,3)$, $PG(2,5)$) with exact characteristic determinant / addition-cycle obstructions over $\mathbb{Q}$.
-
-## Usage
+Give finite operation tables, relations and equations. The engine looks for congruences and separating subdirectly irreducible quotients, tests when relations lift through those factors, and constructs compressed carriers with native operations. The example derives a four-port permutation action from the tables for the symmetric group on four letters.
 
 ```sh
-python3 -B engine.py probes/s4.spec.json > /tmp/s4.cert.json
-python3 -B checker.py probes/s4.spec.json /tmp/s4.cert.json
-python3 -B -m unittest test_theory.py test_affine.py test_suite.py
+engine=tools/engines/algebraic_carrier_discovery
+python3 "$engine"/engine.py "$engine"/probes/s4.spec.json > /tmp/s4-carrier.json
+python3 "$engine"/checker.py "$engine"/probes/s4.spec.json /tmp/s4-carrier.json
 ```
 
-See [`SCHEMA.md`](SCHEMA.md) for the input/certificate schema and [`PROOFS.md`](PROOFS.md) for all decomposition, synthesis, and tractability proofs.
+Run these commands from the repository root. Inspect the compression dimension, native law certificates and obstruction scope for each family.
+
+- **Matrix-affine coordinates** use universal or compressed quotients over the rationals or the fields with 2, 3, 5 or 7 elements.
+- **Lattice coordinates** use join-irreducibles and chain decompositions. An $M_3$ or $N_5$ witness explains failure of distributivity.
+- **Group actions** use compressed permutation and rational orthogonal or reflection carriers. Special cyclic groups admit exact degree obstructions.
+- **Projective planes** use planar ternary rings to recover prime-order coordinates. Characteristic obstructions require the stated incidence hypotheses.
+
+The frontier compares the constructions actually emitted. An `unsupported` result leaves open constructions outside these rules. [Input and certificate formats](SCHEMA.md) · [Derivations and complexity](PROOFS.md)

@@ -17,8 +17,7 @@ rules or discover an unrestricted visual language.
 | evaluate.py | Geometry-only scene readings; eager task probes; loss; forced-crossing bounds; separate sequential and joint Pareto comparison |
 | checker.py | Separate stdlib implementation of raw/map/task checks, structures, carrier decoders, proof-rule kernel, scene binding, measurements and comparisons |
 | fixtures.py | Development controls, exhaustive reduced-loop construction, independently computed task expectations |
-| reproduce.py | Fixture byte replay, synthesis/checking, summaries, validation evidence, prospective input replay, before/after freeze verification |
-| freeze.py | SHA256 per-file and aggregate manifest creation/verification; explicit transfer exclusions |
+| reproduce.py | Fixture byte replay, synthesis/checking, summaries, validation evidence, transfer input replay |
 | build_gallery.py | Self-contained inspection of emitted SVGs, ledgers, task vectors and Pareto fronts; no mathematical routing |
 
 The retained core.py revision-1 scene reader is compatibility/regression code,

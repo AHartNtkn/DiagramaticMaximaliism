@@ -107,6 +107,18 @@ class RendererTests(unittest.TestCase):
         self.assertIn('data-view-id="source"', rendered)
         self.assertIn('data-view-id="target"', rendered)
 
+    def test_mark_labels_agree_with_object_views_in_all_artifacts(self):
+        bundle = scene()
+        bundle['views'][0]['nodes'][0]['label'] = 'Named source'
+        bundle['plots'][0]['marks'][0]['members'] = ['p']
+        rendered = self.renderer()
+        for svg in (rendered.render_svg(bundle), rendered.render_svg(bundle, evidence_only=True)):
+            tree = ET.fromstring(svg)
+            mark = next(e for e in tree.iter() if e.get('data-mark-id') == 'zero')
+            self.assertIn('Named source', ''.join(mark.itertext()))
+        html = rendered.render_html(bundle)
+        self.assertIn('1 member: Named source</li>', html)
+
     def test_two_axis_geometry_preserves_zero_incidence(self):
         bundle = scene()
         bundle['plots'] = [{'id':'orthant','title':'Two axes','axes':['x','y'],
@@ -148,8 +160,10 @@ assert.equal(m.snapshot().source, 'q');
 assert.equal(m.snapshot().target, 'z');
 assert.equal(m.snapshot().preview, null);
 assert.deepEqual(m.snapshot().outcomes, [{node:'z',witness:'p'},{node:'bottom',witness:'q'}]);
+m.selectSource('p');
 m.selectTarget('bottom');
-assert.equal(m.snapshot().source, 'q');
+assert.equal(m.apply(), false);
+assert.equal(m.snapshot().source, 'p');
 assert.deepEqual(m.snapshot().outcomes, []);
 m.selectTarget('z');
 m.selectOutcome(0);

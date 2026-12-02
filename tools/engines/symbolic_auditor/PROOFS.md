@@ -898,14 +898,6 @@ Sturm counts and Hermite signatures provide distinct root-count checks in the
 algebra tests. Source-level inspection, independent adversarial tests, and a
 post-freeze holdout supplement the shared algorithmic core.
 
-The input attachment and seven context documents were retrieved at the supplied
-GitHub commit `69e09cd`. The code reuse is attributed above. No existing
-repository, external service, or input attachment was modified by this package.
-Final executable test counts and first-attempt holdout outcomes belong to
-Q102-resolution.md and evidence receipts, which are written after the core
-freeze. The frozen mathematical statements do not depend on a future test pass.
-
-
 ## Supplement: regular zero levels in Euclidean space
 
 The implementation's `regular_zero_level` shortcut is restricted to legal locus

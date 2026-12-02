@@ -4,13 +4,12 @@ Specify a real parameter, a legal domain, a claim, and what a constructed witnes
 
 For example, the claim can hold throughout an interval even though a midpoint formula divides by zero at one endpoint. The midpoint case below has three exact solutions. The learner can give up that endpoint, use one guard to switch formulas, or keep all states and introduce a total constructor. Each wins on a different resource. The checker reconstructs the successful programs, their losses and their required named premises.
 
-Run from this directory with Python 3.10 or newer.
+Run from the repository root with Python 3.10 or newer.
 
 ```sh
-python3 engine.py probes/02_three_way_pareto.json -o /tmp/midpoint-repairs.json
-python3 -I checker.py probes/02_three_way_pareto.json /tmp/midpoint-repairs.json
-python3 -m unittest discover
-python3 run_probes.py --output /tmp/dynamic-proof-probes
+d=tools/engines/dynamic_proof_repair
+python3 "$d/engine.py" "$d/probes/02_three_way_pareto.json" -o /tmp/dm-midpoint.json
+python3 "$d/checker.py" "$d/probes/02_three_way_pareto.json" /tmp/dm-midpoint.json
 ```
 
 Read `diagnosis` for the failure, `drags` for a legal segment or its obstruction, and `frontier` for valid repairs with their coverage and costs. A rational segment can cross a failing irrational point midway. A failure in a different connected component cannot be reached from the chosen start. A `CERTIFIED` result can establish that no allowed repair exists. The checker's affirmative mathematical result has `claims_verified: true`.

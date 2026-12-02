@@ -9,16 +9,17 @@ Pure Python standard-library synthesizer and independent exact verifier for prem
 - **Ambient dimension-lifting ($2\mathrm{D} \to 3\mathrm{D}$):** Lifts planar claims into 3D incidence and paraboloid/power-plane constructors (`lift_plane`, `paraboloid`, `power_plane`, `join_plane`, `meet_plane_plane`, `meet_line_plane`, `project_base`), certifying Desargues's ambient-theory separation against a verified 91-point $\mathbb{F}_9$ nearfield non-Desarguesian plane, quadratic-to-linear power-axis residual collapse, and strict depth collapse—bounded by persistent cubic Galois obstructions.
 - **Independent exact verification:** `checker.py` independently checks guard non-leakage, disjoint coverage, sequential branch totality, symbolic identities, unpruned bounded-search exhaustion (`NO_COVER_WITHIN_BUDGET`), minimal-support antichains, obstructions, and finite incidence countermodels.
 
-## Quick Commands
+Supply premise objects, a semialgebraic domain, a claim, a constructor policy and a branch budget. The paraboloid example searches from the claim. The Desargues construction checks a supplied proof graph. A bounded exhaustion verdict rules out only the covers inside the specified policy.
+
+## Repository-root example
 
 ```sh
-python3 tools/dm.py audit tools/engines/guarded_3d_proofs/evidence/reciprocal_guarded.request.json
-python3 tools/dm.py audit tools/engines/guarded_3d_proofs/evidence/paraboloid_graph.request.json
-python3 tools/dm.py test guarded_3d_proofs
+d=tools/engines/guarded_3d_proofs
+python3 "$d/engine.py" "$d/evidence/paraboloid_graph.request.json" -o /tmp/dm-paraboloid.json
+python3 "$d/checker.py" /tmp/dm-paraboloid.json
 ```
 
 ## References
 
 - Mathematical proofs & scope boundaries: [PROOFS.md](PROOFS.md)
 - Input & certificate schema: [SCHEMA.md](SCHEMA.md)
-- Independent review record: [Archive review](../../../archive/docs/research/addressed/Q107.md)

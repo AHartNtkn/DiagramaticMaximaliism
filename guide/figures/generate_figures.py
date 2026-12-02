@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate all 14 publication-grade vector SVG diagrams for
+Generate the guide’s vector diagrams for
 "Diagrammatic Maximalism: From Mathematical Specifications to Geometry, Proofs, and Interactive Views".
 """
 
@@ -120,8 +120,8 @@ def fig02_architecture_map() -> None:
     w, h = 720, 272
     parts = [
         f'<rect x="145" y="8" width="430" height="44" rx="5" fill="{SLATE}"/>',
-        f'<text x="360" y="27" text-anchor="middle" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="white">UNAMBIGUOUS MATHEMATICAL SPECIFICATION</text>',
-        f'<text x="360" y="43" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.8" fill="#CBD5E1">Axioms · Finite Models · Operation Tables · Semialgebraic Spaces · Forbidden Lists</text>',
+        f'<text x="360" y="27" text-anchor="middle" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="white">WHAT DOES THE LEARNER NEED TO SEE, PROVE OR DO?</text>',
+        f'<text x="360" y="43" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.8" fill="#CBD5E1">Specify the objects, the task and the distinctions a successful drawing must preserve.</text>',
     ]
     xs = [92, 270, 448, 626]
     for x in xs:
@@ -157,7 +157,7 @@ def fig02_architecture_map() -> None:
         parts.append(f'<text x="{x+pw/2}" y="{y+ph-8.5}" text-anchor="middle" font-family="{FONT_SANS}" font-size="7.8" font-weight="600" fill="{col}">{ch_lbl}</text>')
 
     parts.append(f'<rect x="16" y="246" width="688" height="20" rx="3" fill="{STONE}" stroke="{GRID}" stroke-width="0.8"/>')
-    parts.append(f'<text x="360" y="259.5" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.5" font-weight="600" fill="{SLATE}">Three rigorous endpoints:   (1) Constructive Decision Algorithm    ·    (2) Positive Synthesis Only    ·    (3) Sharp Obstruction</text>')
+    parts.append(f'<text x="360" y="259.5" text-anchor="middle" font-family="{FONT_SANS}" font-size="8.5" font-weight="600" fill="{SLATE}">Read the guarantee for its stated class of inputs, construction rules, observations and tasks.</text>')
     write_svg("fig02_architecture_map.svg", w, h, "\n  ".join(parts))
 
 
@@ -940,7 +940,35 @@ def fig14_decidability_landscape() -> None:
     write_svg("fig14_decidability_landscape.svg", w, h, "\n  ".join(parts))
 
 
+def history_and_endpoint() -> None:
+    """Two paths have one count pair but different predecessors."""
+    parts = [
+        "<title>Two histories and their shared endpoint</title>",
+        "<desc>AB goes right then up. BA goes up then right. Both end at (1,1), "
+        "but deleting the final event leaves (1,0) and (0,1) respectively.</desc>",
+    ]
+    for offset, history, predecessor in [(0, "AB", "(1,0)"), (270, "BA", "(0,1)")]:
+        parts.append(f'<g transform="translate({offset},0)" font-family="{FONT_SANS}">')
+        parts.append(f'<text x="135" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="{SLATE}">{history}</text>')
+        parts.append(f'<rect x="95" y="45" width="80" height="80" fill="none" stroke="{GRID}" stroke-dasharray="3 4"/>')
+        if history == "AB":
+            first, second, middle = "M95 125 H170", "M175 125 V50", (175, 125)
+        else:
+            first, second, middle = "M95 125 V50", "M95 45 H170", (95, 45)
+        for move in (first, second):
+            parts.append(f'<path class="event" d="{move}" marker-end="url(#arrow-cobalt)"/>')
+        parts.append(f'<circle cx="95" cy="125" r="3" fill="{SLATE}"/>')
+        parts.append(f'<circle cx="{middle[0]}" cy="{middle[1]}" r="4" fill="white" stroke="{SIENNA}" stroke-width="2"/>')
+        parts.append(f'<circle cx="175" cy="45" r="3.5" fill="{SLATE}"/>')
+        parts.append(f'<text x="184" y="48" font-size="12" fill="{SLATE}">(1,1)</text>')
+        parts.append(f'<text x="86" y="131" text-anchor="end" font-size="12" fill="{SLATE}">(0,0)</text>')
+        parts.append(f'<text x="135" y="157" text-anchor="middle" font-size="13" fill="{SIENNA}">After undo: {predecessor}</text></g>')
+    path_style = f"<style>.event {{fill: none; stroke: {COBALT}; stroke-width: 2.1}}</style>"
+    write_svg("history_and_endpoint.svg", 540, 170, "\n  ".join(parts), path_style)
+
+
 def main() -> None:
+    history_and_endpoint()
     fig01_cover_motif()
     fig02_architecture_map()
     fig03_permutation_five_views()
@@ -955,7 +983,7 @@ def main() -> None:
     fig12_dragging_singularities()
     fig13_planar_springs_and_pins()
     fig14_decidability_landscape()
-    print(f"Generated all 14 clean SVG figures in {OUT_DIR}")
+    print(f"Generated guide figures in {OUT_DIR}")
 
 
 if __name__ == "__main__":
