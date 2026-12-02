@@ -18,7 +18,6 @@ Composes previously siloed capabilities into one exact end-to-end workflow:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import importlib.util
 import json
 import math
@@ -354,22 +353,11 @@ def run_pipeline(
             }
         )
 
-    canonical_input = json.dumps(raw, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    input_sha256 = hashlib.sha256(canonical_input.encode("utf-8")).hexdigest()
-    if not verify:
-        provenance = "unverified_external"
-    elif checker_verified:
-        provenance = "isolated_checker_verified"
-    else:
-        provenance = "verification_failed"
-
     report = {
         "schema": "dm-pipeline-v1",
         "input": str(input_path),
-        "input_sha256": input_sha256,
         "engine": engine_name,
-        "provenance": provenance,
-        "isolated_checker_verified": checker_verified,
+        "verified": checker_verified,
         "checker_summary": (
             checker_output.get("status", checker_output.get("ok"))
             if isinstance(checker_output, dict)
@@ -398,11 +386,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Synthesis engine (default: compositional).",
     )
     parser.add_argument("--out", type=Path, default=None, help="Optional directory to write bundle.json and pipeline_report.json.")
-    parser.add_argument("--no-verify", action="store_true", help="Skip isolated python3 -I checker.py verification.")
+    parser.add_argument("--no-verify", action="store_true", help="Skip mathematical checker pass.")
     args = parser.parse_args(argv)
     report = run_pipeline(args.input, engine_name=args.engine, out_dir=args.out, verify=not args.no_verify)
     print(json.dumps(report, indent=2))
-    return 0 if (args.no_verify or report["isolated_checker_verified"]) else 1
+    return 0 if (args.no_verify or report["verified"]) else 1
 
 
 if __name__ == "__main__":

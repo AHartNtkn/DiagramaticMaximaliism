@@ -116,11 +116,10 @@ class ToolkitIntegrationTests(unittest.TestCase):
     def test_pipeline_q59_split_retraction_category(self) -> None:
         inp = TOOLS_DIR / "substrate_synthesizer" / "inputs" / "transfer_05.json"
         rep = pipeline.run_pipeline(inp, engine_name="q59", verify=True)
-        self.assertTrue(rep["isolated_checker_verified"])
+        self.assertTrue(rep["verified"])
         self.assertGreaterEqual(rep["scene_count"], 3)
         self.assertEqual(rep["qualifying_d2_well_posed_count"], rep["scene_count"])
         self.assertTrue(len(rep["joint_pareto_scene_ids"]) >= 1)
-        # Scene 3 (full 4-law absorption) exhibits measurable Q75 affine preconditioning gain > 2.0
         by_id = {s["scene_id"]: s for s in rep["scenes"]}
         self.assertEqual(by_id[3]["absorption"]["absorbed_laws"], 4)
         self.assertGreater(by_id[3]["geometry_audit"]["preconditioning_gain"], 2.0)
@@ -128,17 +127,15 @@ class ToolkitIntegrationTests(unittest.TestCase):
     def test_pipeline_q55_loop5_latin(self) -> None:
         inp = TOOLS_DIR / "substrate_synthesizer" / "inputs" / "loop5.json"
         rep = pipeline.run_pipeline(inp, engine_name="q55", verify=True)
-        self.assertTrue(rep["isolated_checker_verified"])
+        self.assertTrue(rep["verified"])
         self.assertGreaterEqual(rep["scene_count"], 2)
         by_carrier = {s["carrier"]: s for s in rep["scenes"]}
         self.assertIn("latin_table", by_carrier)
         self.assertTrue(by_carrier["latin_table"]["absorption"]["qualifies"])
         self.assertGreaterEqual(by_carrier["latin_table"]["absorption"]["absorbed_laws"], 1)
         self.assertTrue(by_carrier["latin_table"]["geometry_audit"]["d2_well_posed"])
-        self.assertEqual(rep["provenance"], "isolated_checker_verified")
-        self.assertEqual(len(rep["input_sha256"]), 64)
 
-    def test_pipeline_exact_law_set_incomparability_and_provenance(self) -> None:
+    def test_pipeline_exact_law_set_incomparability(self) -> None:
         # Distinct law sets {L1, L2} vs {L3} must remain Pareto-incomparable (never compared by count)
         rows = [
             {
@@ -172,12 +169,6 @@ class ToolkitIntegrationTests(unittest.TestCase):
         front = pipeline._pareto_nondominated(rows)
         self.assertEqual(front, ["many_laws", "other_law"])
 
-        # --no-verify must report honest unverified_external provenance
-        inp = TOOLS_DIR / "substrate_synthesizer" / "inputs" / "loop5.json"
-        unverified = pipeline.run_pipeline(inp, engine_name="uniform", verify=False)
-        self.assertFalse(unverified["isolated_checker_verified"])
-        self.assertEqual(unverified["provenance"], "unverified_external")
-
     def test_audit_mixing_hull_bundle(self) -> None:
         spec_path = TOOLS_DIR / "examples" / "mixing_hull_audit.json"
         proc = subprocess.run(
@@ -188,7 +179,6 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["verified"])
-        self.assertEqual(data["provenance"], "isolated_checker_verified")
         self.assertEqual(data["route"], "fixed_candidate_auditor")
 
         audits = {a["id"]: a for a in data["report"]["audits"]}
@@ -263,7 +253,6 @@ class ToolkitIntegrationTests(unittest.TestCase):
         mp_data = json.loads(mp_proc.stdout)
         self.assertTrue(mp_data["verified"])
         self.assertEqual(mp_data["route"], "multipoint_carrier_discovery")
-        self.assertEqual(mp_data["provenance"], "isolated_checker_verified")
         self.assertEqual(mp_data["checker"]["profiles"], 31)
 
         sym_probe = TOOLS_DIR / "engines" / "symbolic_auditor" / "probes" / "04-premise-synthesis.json"
@@ -276,7 +265,6 @@ class ToolkitIntegrationTests(unittest.TestCase):
         sym_data = json.loads(sym_proc.stdout)
         self.assertTrue(sym_data["verified"])
         self.assertEqual(sym_data["route"], "symbolic_auditor")
-        self.assertEqual(sym_data["provenance"], "isolated_recomputation_verified")
         self.assertEqual(sym_data["checker"]["status"], "ACCEPTED_CERTIFICATE")
 
 

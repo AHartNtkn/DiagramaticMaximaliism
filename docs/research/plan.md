@@ -2,7 +2,7 @@
 
 ## Current State & Next Priorities
 
-All foundational general-theory pillars—together with the multi-point/mixed-grammar discovery lift, symbolic/continuous fixed-candidate auditing & premise-driven visual-proof synthesis lift, exact rational/law-set `pipeline.py` upgrade, and unified developer auditor (`dm.py audit`)—are now proved, audited, and integrated into [`tools/dm.py`](../../tools/dm.py) (`45` registered engines). There are currently **`0` open external briefs** in `open/`.
+All foundational general-theory pillars—together with the multi-point/mixed-grammar discovery lift, symbolic/continuous fixed-candidate auditing & premise-driven visual-proof synthesis lift, exact rational/law-set `pipeline.py` upgrade, and unified developer auditor (`dm.py audit`)—are now proved and integrated into [`tools/dm.py`](../../tools/dm.py) (`45` registered engines). There are currently **`0` open external briefs** in `open/`.
 
 **Anti-myopia discipline.** Reject both *vertical edge-case drilling* (chasing hard decidability corners of one narrow theorem) and *horizontal subject-matter sprawl* (commissioning standalone analyses of particular mathematical subjects). Specific mathematical domains serve strictly as compact, contrasting probes ([cross-domain probes](../domain-problems/cross-domain-probes.md)) to test or falsify general principles.
 
@@ -10,9 +10,9 @@ All foundational general-theory pillars—together with the multi-point/mixed-gr
 
 | Remaining general-theory ceiling | Why it matters in full generality | Dispatch gate |
 | --- | --- | --- |
-| **Algorithmically independent continuous CAD / visual-proof witness checking** | `symbolic_auditor/checker.py` currently verifies certificates by isolated shared-kernel recomputation rather than consuming compact algebraic witness certificates (sign-invariant sample cells, Positivstellensatz/Sturm proofs) in an independent small checker. | Open when a compact, solver-neutral exact certificate format is specified that achieves genuine producer-vs.-verifier separation and verification speed asymmetry. |
+| **Certified interactive synthesis & automated defect repair** | Carrier discovery currently produces static embeddings of small finite models, while fixed-candidate auditing diagnoses defects in hand-written diagrams without repairing them. | Open when a general mechanism for synthesizing or repairing gestures, linked views, and commuting repairs (or proving no cost-free repair exists) is formulated across contrasting worlds. |
 | **Multi-step & nonlinear premise-driven visual-proof synthesis** | Current policy-only synthesis is exhaustive over 2D affine coordinates, `coord`/`orient`/`quadrance`, and bounded `square`/`neg` wrappers; real geometric proofs also construct intersections, projections, duals, and conic loci from premises without leaking the conclusion. | Open when a non-cheating multi-step constructor policy and its sharp completeness/obstruction boundary are formulated across contrasting domains. |
-| **Practical auditing of real interactive mathematical widgets** | `dm.py audit` now audits fixed finite candidates (`dm.candidate/1`, `dm.bundle/1`), multi-point models, and symbolic/continuous bundles from one CLI, validated on the [Mixtures of Symmetries](../domain-problems/mixing/README.md) orbitope hull benchmark. | Continue strengthening ergonomic lowering (e.g., ergonomic continuous specs lowering to `symbolic_auditor`) and applying `dm.py audit` to real interactive diagrams to expose genuine theoretical gaps before opening new research dispatches. |
+| **Ergonomic continuous auditing of real interactive mathematical widgets** | `dm.py audit` now audits ergonomic finite candidates (`dm.candidate/1`, `dm.bundle/1`), multi-point models, and raw symbolic/continuous bundles (`q102.bundle/1`), validated on the [Mixtures of Symmetries](../domain-problems/mixing/README.md) orbitope hull benchmark. | Build an ergonomic continuous infix frontend lowering to `symbolic_auditor` and stress-test it on genuine continuous interactive diagrams to expose real theoretical gaps before opening new dispatches. |
 
 ## Reopening conditions for parked lines
 

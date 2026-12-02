@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import hashlib
 import itertools
 import json
 import re
@@ -1006,8 +1005,6 @@ def _audit_candidate_doc(
         return {
             "route": "fixed_candidate_auditor",
             "verified": verified,
-            "provenance": "isolated_checker_verified" if verified else "verification_failed",
-            "input_sha256": report.get("input_sha256"),
             "checker": checker_out,
             "report": report,
         }
@@ -1028,7 +1025,6 @@ def _audit_visual_proof(input_path: Path, *, out_dir: Path | None = None) -> dic
             return {
                 "route": "free_visual_proofs",
                 "verified": False,
-                "provenance": "search_inconclusive",
                 "checker": info,
                 "report": info,
             }
@@ -1048,12 +1044,9 @@ def _audit_visual_proof(input_path: Path, *, out_dir: Path | None = None) -> dic
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / "certificate.json").write_text(cert_file.read_text(encoding="utf-8"), encoding="utf-8")
 
-        raw_bytes = input_path.read_bytes()
         return {
             "route": "free_visual_proofs",
             "verified": verified,
-            "provenance": "isolated_checker_verified" if verified else "verification_failed",
-            "input_sha256": hashlib.sha256(raw_bytes).hexdigest(),
             "checker": checker_out,
             "report": cert,
         }
@@ -1096,8 +1089,6 @@ def _audit_carrier_discovery(input_path: Path, *, out_dir: Path | None = None) -
         return {
             "route": "carrier_discovery",
             "verified": verified,
-            "provenance": "isolated_checker_verified" if verified else "verification_failed",
-            "input_sha256": cert.get("spec_sha256"),
             "checker": checker_out,
             "report": cert,
         }
@@ -1139,8 +1130,6 @@ def _audit_multipoint_carrier_discovery(input_path: Path, *, out_dir: Path | Non
         return {
             "route": "multipoint_carrier_discovery",
             "verified": verified,
-            "provenance": "isolated_checker_verified" if verified else "verification_failed",
-            "input_sha256": cert.get("source_sha256"),
             "checker": checker_out,
             "report": cert,
         }
@@ -1161,7 +1150,6 @@ def _audit_symbolic_auditor(input_path: Path, *, out_dir: Path | None = None) ->
             return {
                 "route": "symbolic_auditor",
                 "verified": False,
-                "provenance": "search_inconclusive",
                 "checker": info,
                 "report": info,
             }
@@ -1184,8 +1172,6 @@ def _audit_symbolic_auditor(input_path: Path, *, out_dir: Path | None = None) ->
         return {
             "route": "symbolic_auditor",
             "verified": verified,
-            "provenance": "isolated_recomputation_verified" if verified else "verification_failed",
-            "input_sha256": cert.get("input_sha256"),
             "checker": checker_out,
             "report": cert,
         }
@@ -1199,16 +1185,14 @@ def _audit_multisorted_pipeline(input_path: Path, *, out_dir: Path | None = None
     rep = pipeline.run_pipeline(input_path, engine_name="compositional", out_dir=out_dir, verify=True)
     return {
         "route": "multisorted_pipeline",
-        "verified": bool(rep["isolated_checker_verified"]),
-        "provenance": rep["provenance"],
-        "input_sha256": rep["input_sha256"],
+        "verified": bool(rep["verified"]),
         "checker": {"summary": rep["checker_summary"]},
         "report": rep,
     }
 
 
 def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
-    """Auto-detect input format, run exact engine, and verify via isolated `python3 -I checker.py`."""
+    """Auto-detect input format, run exact engine, and check mathematical results."""
     raw = load_exact_json(input_path)
     kind = detect_kind(raw)
     if kind == "dm_candidate":
@@ -1232,17 +1216,9 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
 def format_summary(result: dict[str, Any]) -> str:
     """Render a concise, human-readable developer diagnostic summary."""
     lines: list[str] = []
-    if result["verified"]:
-        if result["provenance"] == "isolated_recomputation_verified":
-            status = "VERIFIED (isolated python3 -I checker.py; shared-kernel recomputation)"
-        else:
-            status = "VERIFIED (isolated python3 -I checker.py)"
-    else:
-        status = f"NOT VERIFIED ({result['provenance']})"
+    status = "CHECKED (exact arithmetic)" if result["verified"] else "UNCHECKED / INCONCLUSIVE"
     lines.append(f"=== Diagrammatic Maximalism Audit [{result['route']}] ===")
     lines.append(f"Status:       {status}")
-    if result.get("input_sha256"):
-        lines.append(f"Input SHA256: {result['input_sha256']}")
 
     route = result["route"]
     rep = result["report"]
