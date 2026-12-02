@@ -1,18 +1,20 @@
 # Research plan
 
-## Current State & Next Priorities
+## Current State & Active Tracks
 
-All major general-theory lines—canonical, multi-point, and algebraic carrier discovery (up to $|A|=64$), interior unification vs. non-collapse, policy-relative free theorems & 16-constructor multi-step nonlinear visual-proof synthesis, finite/continuous fixed-candidate auditing, and certified interactive synthesis & automated defect repair—are now proved and integrated into [`tools/dm.py`](../../tools/dm.py) (`48` registered engines) and [`tools/audit.py`](../../tools/audit.py). There are currently **`0` open external briefs** in `open/`.
+The core general-theory engines (`48` registered in [`tools/dm.py`](../../tools/dm.py)) and unified exact auditor ([`tools/audit.py`](../../tools/audit.py)) are live. Two parallel tracks now advance the frontier:
+
+1. **In-repo engineering (active):** End-to-end **interactive diagram compiler (`dm.py build`)** compiling audited/repaired specs (`dm.candidate/1`, `dm.continuous/1`, `dm.proof/1`, discovered algebraic carriers, and `interactive_repair` outputs) directly into self-contained interactive browser HTML/SVG workbenches with certified dragging, linked views, witness overlays, and before/after repair comparison.
+2. **External general-theory research (`4` active open briefs in [`open/`](open/)):**
+
+| Active external line | Next concrete action / checkpoint | Stopping condition |
+| --- | --- | --- |
+| [**Compositional & multi-family coupled carrier discovery**](open/Q106-request-01.md) | Await submission; independently verify heterogeneous factorization, cross-family coupling primitives, relational-lifting failure controls, and factor-vs.-joint Pareto separation up to $|A|\ge 32$. | Exact proofs + pure-stdlib engine/checker passing all 5+ probes, integrated into `dm.py`. |
+| [**Guarded multi-DAG & dimension-lifting visual proofs**](open/Q107-request-01.md) | Await submission; verify guard non-leakage, single-DAG vs. guarded separation, branch minimal-support antichains, and 3D Desargues/paraboloid lifting collapse vs. persistent obstructions. | Exact proofs + pure-stdlib engine/checker passing all 6+ probes, integrated into `dm.py`. |
+| [**Task-conditioned carrier synthesis & medium selection**](open/Q108-request-01.md) | Await submission; verify syntactic-congruence compression, single-subject 3-task divergence, modality flips, and linked two-view dominance over single views. | Exact proofs + pure-stdlib engine/checker passing all 5+ probes, integrated into `dm.py`. |
+| [**Nonlinear continuous interactive repair & topological obstructions**](open/Q109-request-01.md) | Await submission; verify topological retraction obstructions ($D^2 \not\to S^1$), minimal jump-locus synthesis, algebraic sheet enrichment, degree-bounded curved cue repair, and 2D/3D preconditioning. | Exact proofs + pure-stdlib engine/checker passing all 5+ probes, integrated into `dm.py`. |
 
 **Anti-myopia & hygiene discipline.** Reject both *vertical edge-case drilling* and *horizontal subject-matter sprawl* (domains appear strictly as compact contrasting probes). Keep verification strictly mathematical—no tamper detection, cryptographic hashing, forgery suites, or freeze-manifest theater.
-
-### Candidate Next Directions (Unopened)
-
-| Horizon | Why it matters in full generality | Gate |
-| --- | --- | --- |
-| **End-to-end interactive widget compiler (in-repo)** | We can now discover compressed carriers, audit finite and continuous designs via readable infix specs (`dm.candidate/1`, `dm.continuous/1`, `dm.proof/1`), and automatically synthesize repairs (`interactive_repair`), but the pieces are not yet unified into one live interactive HTML/SVG diagram generator. | Build and stress-test an end-to-end interactive workbench on real mathematical subjects before deciding whether new theoretical bottlenecks block practical synthesis. |
-| **Guarded multi-DAG piecewise visual-proof synthesis & 3D constructors** | Multi-step synthesis currently finds globally total planar DAGs; real proofs also split on degenerate strata (e.g. parallel vs. intersecting lines) and construct 3D/higher-dimensional auxiliary geometry. | Open when a clean guarded multi-DAG algebra and its separation/obstruction boundary are clearly formulated. |
-| **Broader algebraic carrier discovery (non-scalar affine & $PG(2,p^k)$)** | Algebraic discovery scales to $|A|=64$ on scalar affine, Birkhoff lattices, compressed group actions, and prime $PG(2,p)$, while non-scalar faithful affine basis optimization and prime-power/partial incidence geometries remain open. | Open only if practical multi-family carrier discovery genuinely blocks on these subclasses. |
 
 ## Reopening conditions for parked lines
 
