@@ -4,31 +4,27 @@ Use Python 3.10 or later and run these commands from the repository root. The co
 
 ## Unified CLI & cross-module pipeline (`dm.py` + `pipeline.py`)
 
-Use [`dm.py`](dm.py) as the single entry point across all **39 integrated engines** (`Q54`–`Q93`) and [`pipeline.py`](pipeline.py) to compose synthesis, isolated verification, `D2` Voronoi draggability (`Q69`), and finite-resolution chart conditioning (`Q75`) in one end-to-end command:
+Use [`dm.py`](dm.py) as the single entry point across all integrated engines and [`pipeline.py`](pipeline.py) to compose finite-carrier synthesis, isolated verification, `D2` Voronoi draggability, and finite-resolution chart conditioning in one end-to-end command:
 
 ```sh
 python3 tools/dm.py list
 python3 tools/dm.py doctor
-python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/transfer_05.json --engine q59
-python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/loop5.json --engine q55
+python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/transfer_05.json --engine compositional
+python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/loop5.json --engine uniform
 python3 tools/dm.py test all
 ```
 
-- `dm.py pipeline` runs compositional (`Q59`) or uniform (`Q55`) synthesis, verifies the emitted bundle via isolated `python3 -I checker.py`, extracts every scene's exact rational target coordinates, computes exact `Q69` Voronoi drag margins $\delta/2$ and collision checks, computes `Q75` scale-normalized margins $\mu_\Phi$, condition numbers $\kappa_\Phi$, safe quantization grid steps $\varepsilon_{\max}$, and lawful anisotropic affine preconditioning gains $\mu_{\Phi'}/\mu_\Phi$, and returns the joint Pareto frontier across law absorption, spatial cost, and finite-resolution conditioning.
+- `dm.py pipeline` runs compositional (`--engine compositional`) or uniform (`--engine uniform`) synthesis, verifies the emitted bundle via isolated `python3 -I checker.py`, extracts every scene's exact rational target coordinates, computes exact Voronoi drag margins $\delta/2$ and collision checks, computes scale-normalized margins $\mu_\Phi$, condition numbers $\kappa_\Phi$, safe quantization grid steps $\varepsilon_{\max}$, and lawful anisotropic affine preconditioning gains $\mu_{\Phi'}/\mu_\Phi$, and returns the joint Pareto frontier across law absorption, spatial cost, and finite-resolution conditioning.
 - `dm.py run <engine> [args...]` and `dm.py check <engine> [args...]` dispatch directly to any integrated engine or its isolated `python3 -I checker.py` in [`tools/engines/`](engines/README.md).
 
 | What do you have? | What do you want to find? | Program |
 | --- | --- | --- |
-| Any tag-free finite multi-sorted structure (algebras, partial categories, quandles, actions) | End-to-end synthesis (`Q55`/`Q59`) -> isolated `-I` check -> exact `Q69` `D2` Voronoi & `Q75` conditioning / preconditioning audit | [`dm.py pipeline`](pipeline.py) · [Integrated engines](engines/README.md) |
-| Any finite/rational doctrine (`q83.substrate/1`), curved piecewise-flat mesh / symplectic map, or crystallographic root system / linear group | Run universal Galois absorption, typed descent, primal–dual certificates & Pareto fronts (`Q83`), cyclotomic Gauss–Bonnet, parallel-transport holonomy & 2D/4D symplectic flows (`Q84`), or Cartan/Weyl chambers, Freudenthal weights & Chevalley–Shephard–Todd syzygy quotients (`Q85`) | [`dm.py run`](engines/README.md) |
-| Distance matrices / spectrahedra / bar-joint linkages, constrained $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ systems, or multi-reader visual/sequential/coarse modalities | Certify Schoenberg EDMs, Liu–Pataki facial reduction & Connelly PSD stresses (`Q86`), synthesize minimal confluent Tier-$\mathsf{L}$ rewrites & exact KKT/LP active repairs (`Q87`), or audit cross-modality cost inversion, channel-collapse repair & synchronized visual–linear bridges (`Q88`) | [`dm.py run`](engines/README.md) |
-| Bivariate semialgebraic/tropical families, concurrent posets/Petri nets, coupled multi-doctrine pipelines (`q91.receipt/1`), spatial-primitive queries, or ordered $\mathbb{Q}(\alpha)$ fields | Certify Hermite/Sturm 2D CAD, discriminant walls & Viro patchworking (`Q89`), Mazurkiewicz traces, Dilworth/2D dimension, Birkhoff cuts & Petri spurious markings (`Q90`), pullback/commutation/Pareto receipt chains (`Q91`), table-free affine/reflection/min-max/incidence realizability (`Q92`), or exact $\mathbb{Q}(\alpha)$ $LDL^T$, `Q86` $\sqrt{2}$ LMI closure, Perles & heptagon obstructions (`Q93`) | [`dm.py run`](engines/README.md) |
-| Any tag-free finite multi-sorted structure (up to 8 elements/sort) | Discover congruences, products, loops, formal concepts/topologies, or partial-cube cuts; lower into 10 law-absorbing carriers (+ 32 compositional combinators in `Q59`) | [Uniform multi-substrate synthesizer](#synthesize-competing-substrates-from-one-uniform-schema) · [`engines/compositional_synthesizer/`](engines/README.md) |
-| A finite Boolean table, a rational symmetric matrix, or a finite surjection with partial edits | Generate a residual-refinement diagram, exact auxiliary construction, SVG/HTML views and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
-| 2-categorical/braid calculi, rational operators/families, heterogeneous substrates to glue, or simplicial complexes/filtrations | Certify 2D/3D/4D isotopy, $K_5$/$P_4$ coherence & 3-cochain defects (`Q79`), SVD/Jordan/Kippenhahn $W(A)$/exact $\varepsilon$-pseudospectra & EP monodromy (`Q80`), pushout gluing, flat-block holonomy & seam preconditioning (`Q81`), or $\mathbb{F}_2/\mathbb{Q}/\mathbb{Z}$-SNF homology, torsion & bottleneck stability (`Q82`) | [`dm.py run`](engines/README.md) |
-| Parametric families $\mathcal{S}(n)$, large ($N\ge 20$) hierarchies, iterative algorithms, commutative diagrams/adjunctions, or probabilistic/transport/martingale systems | Certify inductive schematics & hierarchical quotient/fiber zooming (`Q68`), law-absorbing algorithm execution & optimality witnesses (`Q76`), simultaneous functorial/exact-sequence/pullback substrates (`Q77`), or rank-1 conditioning mosaics, Kantorovich optimal transport & martingale trees (`Q78`) | [`dm.py run`](engines/README.md) |
-| Multivariate polynomials, conjectures, MLL proof nets, or nonlinear ODEs | Prove positivity via exact rational SONC/SOS (`Q70`), synthesize Pareto visual counterexamples & refutation drag paths (`Q74`), check MLL Danos–Regnier & sharing/DPO confluence (`Q65`), or certify nonlinear/auxiliary/game systems (`Q57`/`Q60`/`Q62`/`Q66`) | [`dm.py run`](engines/README.md) |
-| Interactive diagrams, `D2` draggable specs, deductive calculi, or multi-view lenses | Certify `D2` Voronoi/reach (`Q69`), hybrid polynomial wall-crossing & atomic hysteresis (`Q72`), proof-by-dragging compilers (`Q71`), bidirectional lenses & counterfactuals (`Q73`), or finite-resolution preconditioning (`Q75`) | [`dm.py run`](engines/README.md) |
+| Any tag-free finite multi-sorted structure (algebras, partial categories, quandles, actions) | End-to-end carrier synthesis -> isolated `-I` verification -> exact Voronoi drag & finite-resolution conditioning audit | [`dm.py pipeline`](pipeline.py) · [Integrated engines](engines/README.md) |
+| A subject, laws, and candidate geometric/combinatorial substrate or coupled doctrines | Forward/inverse $\mathsf{A}/\mathsf{L}/\mathsf{E}/\mathsf{U}$ absorption, table-free spatial primitivity, minimal confluent rewrites & KKT/LP active repair, multi-doctrine cospan pullbacks & repair–projection commutation | [`dm.py run`](engines/README.md#1-general-realizability-law-absorption--composition-core) |
+| A finite Boolean table, rational symmetric matrix, or finite surjection with partial edits | Generate a residual-refinement diagram, exact auxiliary construction, SVG/HTML views, and an independently checkable observation certificate | [Refinement diagrams](#generate-certified-refinement-diagrams) |
+| Interactive diagrams, `D2` draggable specs, deductive calculi, or multi-view lenses | Certify parallel spatial cue warrant, multi-modality kernel adequacy, crossing burden, `D2` Voronoi/reach, hybrid wall-crossing & hysteresis, proof-by-dragging, bidirectional lenses, or chart preconditioning | [`dm.py run`](engines/README.md#3-interaction-multi-view-lenses--perceptual-quality) |
+| Multivariate polynomials, distance/LMI constraints, semialgebraic curves, or proof nets | Exact rational SONC/SOS proofs, visual counterexamples, Schoenberg/Liu–Pataki/Connelly rigidity, ordered $\mathbb{Q}(\alpha)$ $LDL^T$, 2D Hermite/Sturm CAD & tropical curves, or MLL proof nets | [`dm.py run`](engines/README.md#4-exact-visual-proofs-counterexamples--realalgebraic-geometry) |
+| Cross-domain probe systems (algorithms, functors, probability, operators, homology, curvature, symmetry, concurrency, dynamics, games) | Run verified reference constructions and isolated checkers across contrasting mathematical worlds | [`dm.py run`](engines/README.md#5-cross-domain-reference--probe-engines) |
 | A finite edit graph, legal configuration table, operation table, incidence table, transition graph, or relational structure | Derive partial-cube edit cuts, independent coordinate factors, coarsest operation-compatible congruences, formal concept lattices, minimal elementary Petri nets, or automorphism orbits | [Finite structure discovery](#discover-structure-in-finite-models) |
 | Operation tables for a model and a system | Which measurements distinguish states and which proposed readings can coexist? | [Finite measurements](#derive-and-check-state-measurements) |
 | Finite Boolean relations with a clockwise port order | How many pinned terminals can a user need to explain an impossible setting? | [Pin conflicts](#bound-the-size-of-a-conflict-explanation) |
@@ -37,16 +33,16 @@ python3 tools/dm.py test all
 
 ## Synthesize competing substrates from one uniform schema
 
-A tag-free uniform synthesizer (`tools/substrate_synthesizer/`, promoted from [Q55 Round 02](../archive/docs/research/addressed/Q55.md)) accepts raw finite multi-sorted tables (`sorts`, `relations`, `operations`, `tasks`, up to 8 elements per sort), canonicalizes identifiers over all permutations, exhaustively discovers congruences/direct products, Latin cancellation/translation matchings, formal concepts/topologies, and Djoković partial-cube cuts (or exact obstructions), lowers them into 10 law-absorbing carrier grammars (+ 3 explicitly disqualified baselines including post-hoc `sign_rail`), emits universal native law-absorption ledgers with countercodes and 11 exact parallel spatial metrics across three unweighted Pareto fronts (`structural_frontier`, `feasible_frontier`, `frontier`), and verifies every `bundle.json` with an isolated `-I checker.py`.
+A tag-free uniform synthesizer (`tools/substrate_synthesizer/`) accepts raw finite multi-sorted tables (`sorts`, `relations`, `operations`, `tasks`, up to 8 elements per sort), canonicalizes identifiers over all permutations, exhaustively discovers congruences/direct products, Latin cancellation/translation matchings, formal concepts/topologies, and Djoković partial-cube cuts (or exact obstructions), lowers them into 10 law-absorbing carrier grammars (+ 3 explicitly disqualified baselines including post-hoc `sign_rail`), emits universal native law-absorption ledgers with countercodes and 11 exact parallel spatial metrics across three unweighted Pareto fronts (`structural_frontier`, `feasible_frontier`, `frontier`), and verifies every `bundle.json` with an isolated `-I checker.py`.
 
 ```sh
 python3 tools/substrate_synthesizer/freeze.py verify tools/substrate_synthesizer/freeze.json
-python3 tools/substrate_synthesizer/synth.py tools/substrate_synthesizer/inputs/loop5.json /tmp/q55-loop5
-python3 -I tools/substrate_synthesizer/checker.py tools/substrate_synthesizer/inputs/loop5.json /tmp/q55-loop5/bundle.json tools/substrate_synthesizer/observations.json
+python3 tools/substrate_synthesizer/synth.py tools/substrate_synthesizer/inputs/loop5.json /tmp/synth-loop5
+python3 -I tools/substrate_synthesizer/checker.py tools/substrate_synthesizer/inputs/loop5.json /tmp/synth-loop5/bundle.json tools/substrate_synthesizer/observations.json
 python3 -m unittest discover -s tools/substrate_synthesizer -v
 ```
 
-See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), universal law-absorption proofs (`PROOFS.md`), contract (`CONTRACT.md`), and 14-input reproduction (`reproduce.py`). Its 32-primitive compositional extension (`Q59`) lives directly in [`tools/engines/compositional_synthesizer/`](engines/README.md) (building directly on `tools/substrate_synthesizer/` without duplicating code), alongside all other integrated engines (`Q56`–`Q67`, `Q69`–`Q75`). Verbatim frozen researcher archives remain preserved byte-for-byte in [archive/docs/research/responses/incorporated/](../archive/docs/research/responses/incorporated/README.md).
+See [substrate_synthesizer/README.md](substrate_synthesizer/README.md) for the uniform schema (`SCHEMA.md`), universal law-absorption proofs (`PROOFS.md`), contract (`CONTRACT.md`), and 14-input reproduction (`reproduce.py`). Its 32-primitive compositional extension lives in [`tools/engines/compositional_synthesizer/`](engines/README.md#2-carrier-discovery--synthesis) (building directly on `tools/substrate_synthesizer/` without duplicating code). Verbatim frozen archives remain preserved byte-for-byte in [the archive](../archive/docs/research/responses/incorporated/README.md).
 
 ## Generate certified refinement diagrams
 
@@ -58,7 +54,7 @@ python3 -I tools/refinement_diagrams/checker.py /tmp/refinement-demo/input.json 
 python3 -m unittest discover -s tools/refinement_diagrams -v
 ```
 
-See the [refinement diagrams guide](refinement_diagrams/README.md) for all three JSON schemas, rule-ablation flags (`--disable REFINE`), and provenance linking the untouched frozen Q54 submission archive.
+See the [refinement diagrams guide](refinement_diagrams/README.md) for all three JSON schemas, rule-ablation flags (`--disable REFINE`), and archival provenance.
 
 ## Discover structure in finite models
 

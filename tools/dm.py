@@ -509,9 +509,9 @@ def cmd_list(as_json: bool = False) -> int:
             current_stage = s.stage
             print(f"\n== {current_stage} ==")
         deps = f" [requires: {', '.join(s.optional_deps)}]" if s.optional_deps else " [pure stdlib]"
-        print(f"  {s.name:26s} ({s.origin:9s}){deps}")
+        print(f"  {s.name:26s}{deps}")
         print(f"      {s.summary}")
-    print("\nCross-module pipeline: python3 tools/dm.py pipeline <input.json> [--engine q59|q55]")
+    print("\nCross-module pipeline: python3 tools/dm.py pipeline <input.json> [--engine compositional|uniform]")
     return 0
 
 
@@ -582,10 +582,10 @@ def cmd_test(target: str) -> int:
             continue
         res = subprocess.run(list(s.test_cmd), cwd=TOOLS_DIR / s.rel_dir, capture_output=True, text=True)
         if res.returncode == 0:
-            print(f"[PASS] {s.name:26s} ({s.origin})")
+            print(f"[PASS] {s.name:26s}")
         else:
             failures += 1
-            print(f"[FAIL] {s.name:26s} ({s.origin}) rc={res.returncode}")
+            print(f"[FAIL] {s.name:26s} rc={res.returncode}")
             tail = (res.stderr or res.stdout).strip().splitlines()[-8:]
             for line in tail:
                 print(f"       {line}")
@@ -604,9 +604,9 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("doctor", help="Check environment and verify all integrated engine files exist.")
 
-    p_pipe = sub.add_parser("pipeline", help="Run cross-module synthesis + Q69/Q75 geometric conditioning pipeline.")
+    p_pipe = sub.add_parser("pipeline", help="Run cross-module carrier synthesis + Voronoi/conditioning geometric audit.")
     p_pipe.add_argument("input", type=Path, help="Finite multi-sorted structure JSON input.")
-    p_pipe.add_argument("--engine", choices=("q59", "q55"), default="q59")
+    p_pipe.add_argument("--engine", choices=("compositional", "uniform", "q59", "q55"), default="compositional")
     p_pipe.add_argument("--out", type=Path, default=None)
     p_pipe.add_argument("--no-verify", action="store_true")
 

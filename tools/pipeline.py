@@ -230,24 +230,27 @@ def _pareto_nondominated(rows: list[dict[str, Any]]) -> list[Any]:
 
 def run_pipeline(
     input_path: Path,
-    engine_name: str = "q59",
+    engine_name: str = "compositional",
     out_dir: Path | None = None,
     verify: bool = True,
 ) -> dict[str, Any]:
-    """Run synthesis -> isolated checker verification -> Q69/Q75 geometric audit."""
+    """Run carrier synthesis -> isolated checker verification -> Voronoi/conditioning geometric audit."""
     raw = json.loads(input_path.read_text(encoding="utf-8"))
-    if engine_name == "q59":
-        mod = _load_module("dm_q59_engine", Q59_DIR / "engine.py", Q59_DIR)
+    norm_engine = {"q59": "compositional", "q55": "uniform"}.get(engine_name, engine_name)
+    if norm_engine == "compositional":
+        mod = _load_module("dm_compositional_engine", Q59_DIR / "engine.py", Q59_DIR)
         bundle = mod.synthesize(raw)
         checker_path = Q59_DIR / "checker.py"
         obs_path = Q55_DIR / "observations.json"
-    elif engine_name == "q55":
-        mod = _load_module("dm_q55_synth", Q55_DIR / "synth.py", Q55_DIR)
+    elif norm_engine == "uniform":
+        mod = _load_module("dm_uniform_synth", Q55_DIR / "synth.py", Q55_DIR)
         bundle = mod.synthesize(raw)
         checker_path = Q55_DIR / "checker.py"
         obs_path = Q55_DIR / "observations.json"
     else:
-        raise ValueError(f"Unknown synthesis engine: {engine_name!r} (expected 'q59' or 'q55')")
+        raise ValueError(
+            f"Unknown synthesis engine: {engine_name!r} (expected 'compositional' or 'uniform')"
+        )
 
     # Isolated standalone verification via python3 -I checker.py
     checker_verified = False
@@ -261,7 +264,7 @@ def run_pipeline(
             (out_dir / "bundle.json").write_text(json.dumps(bundle, indent=2), encoding="utf-8")
         if verify:
             cmd = [sys.executable, "-I", str(checker_path), str(input_path.resolve()), str(bundle_file)]
-            if engine_name == "q55":
+            if norm_engine == "uniform":
                 cmd.append(str(obs_path))
             proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
             checker_verified = proc.returncode == 0
@@ -310,9 +313,14 @@ def run_pipeline(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run cross-module synthesis + Q69/Q75 geometric audit pipeline.")
+    parser = argparse.ArgumentParser(description="Run cross-module carrier synthesis + Voronoi/conditioning geometric audit pipeline.")
     parser.add_argument("input", type=Path, help="Path to a finite multi-sorted structure JSON input.")
-    parser.add_argument("--engine", choices=("q59", "q55"), default="q59", help="Synthesis engine (default: q59).")
+    parser.add_argument(
+        "--engine",
+        choices=("compositional", "uniform", "q59", "q55"),
+        default="compositional",
+        help="Synthesis engine (default: compositional).",
+    )
     parser.add_argument("--out", type=Path, default=None, help="Optional directory to write bundle.json and pipeline_report.json.")
     parser.add_argument("--no-verify", action="store_true", help="Skip isolated python3 -I checker.py verification.")
     args = parser.parse_args(argv)
