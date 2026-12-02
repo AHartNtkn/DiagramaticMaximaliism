@@ -1,17 +1,23 @@
 # Research plan
 
-## Current State & Next Priorities
+## Current State & Active Tracks
 
-All major general-theory lines—compositional multi-family carrier discovery (`compositional_carriers`), task-conditioned carrier synthesis & reader-driven medium selection (`task_carrier_synthesis`), algebraic & multi-point carrier discovery up to $|A|=64$, interior unification vs. non-collapse, guarded multi-DAG & $2\mathrm{D}\to 3\mathrm{D}$ dimension-lifting visual-proof synthesis (`guarded_3d_proofs`), 16-constructor planar visual proofs, finite/PL/affine interactive repair, and nonlinear continuous interactive repair with topological obstructions (`nonlinear_repair`)—are now proved, independently checked, and integrated across `52` engines in [`tools/dm.py`](../../tools/dm.py), [`tools/audit.py`](../../tools/audit.py), and the offline interactive HTML/SVG workbench compiler [`tools/build_widget.py`](../../tools/build_widget.py) (`dm.py build`). There are currently **`0` open external briefs** in `open/`.
+All `52` integrated engines pass exact verification under [`tools/dm.py`](../../tools/dm.py). Two parallel tracks now advance the universal theory and consolidate the repository:
+
+1. **In-repo consolidation (active):** (a) Unify [`docs/framework.md`](../framework.md) and the [`docs/domain-problems/`](../domain-problems/README.md) design guides to fully absorb all proved universal-theory results; (b) weave the universal theory into the actual body chapters of the monograph ([`guide/src/`](../../guide/src/)) and rebuild the PDF; and (c) expand [`tools/build_widget.py`](../../tools/build_widget.py) (`dm.py build`) to cover all four newest engines (`compositional_carriers`, `guarded_3d_proofs`, `task_carrier_synthesis`, `nonlinear_repair`) plus cross-stage repair-to-workbench chaining.
+2. **External universal-theory research (`7` active open briefs in [`open/`](open/)):**
+
+| Active external line | Next concrete action / checkpoint | Stopping condition |
+| --- | --- | --- |
+| [**Blank-page continuous carrier discovery**](open/Q110-request-01.md) | Await submission; verify continuous anti-cheat barriers, 4 constructive continuous carrier families, and genus/convexity/invariant obstructions. | Exact proofs + pure-stdlib engine/checker passing 5+ contrasting probes. |
+| [**Continuous task-conditioned medium selection**](open/Q111-request-01.md) | Await submission; verify continuous sufficient-statistic quotients, 3-task chart divergence, modality/resolution flips, and linked multi-chart atlas dominance. | Exact proofs + pure-stdlib engine/checker passing 5+ contrasting probes. |
+| [**Unified cross-stage compositional semantics**](open/Q112-request-01.md) | Await submission; verify shared Carrier–Proof–Interaction IR, exact preservation laws, and 3 greedy-vs.-joint non-separability witnesses. | Exact proofs + pure-stdlib engine/checker passing 5+ contrasting probes. |
+| [**Parametric & asymptotic universal theory $\mathcal{S}(n)$**](open/Q113-request-01.md) | Await submission; verify inductive all-$n$ law absorption, small-$n$ deception catches, exact scaling regimes, thresholds $n_0$, and crossovers $n^*$. | Exact proofs + pure-stdlib engine/checker passing 5+ contrasting probes. |
+| [**Non-deterministic, stochastic & $\varepsilon$-robust maximalism**](open/Q114-request-01.md) | Await submission; verify exact rational Markov lumpability, possibilistic vs. distributional epistemic separation, and $\varepsilon$-fragile vs. uncertainty-band repair. | Exact proofs + pure-stdlib engine/checker passing 5+ contrasting probes. |
+| [**Dynamic proof geometry & interactive proof repair**](open/Q115-request-01.md) | Await submission; verify drag-witness trichotomy, 3-way Pareto proof repair (R1/R2/R3), anti-vacuity checks, and unrepairability obstructions. | Exact proofs + pure-stdlib engine/checker passing 5+ contrasting probes. |
+| [**Lemmatized 3D algebraic-surface proofs & higher-degree repair**](open/Q116-request-01.md) | Await submission; verify claim-only depth-5+ 3D Desargues & sphere-cone/Dandelin synthesis, multi-constraint/cubic/torus repair, and non-diagonal curved-wall charts. | Exact proofs + pure-stdlib engine/checker passing 6+ contrasting probes. |
 
 **Anti-myopia & hygiene discipline.** Reject both *vertical edge-case drilling* and *horizontal subject-matter sprawl* (domains appear strictly as compact contrasting probes). Keep verification strictly mathematical—no tamper detection, cryptographic hashing, forgery suites, or freeze-manifest theater.
-
-### Candidate Next Directions (Unopened)
-
-| Horizon | Why it matters in full generality | Gate |
-| --- | --- | --- |
-| **Interactive workbench expansion (`dm.py build`)** | Extend live HTML/SVG workbench compilation to the four newly integrated engines (compositional coupled multi-sort views, guarded/3D lifted proof scenes, task-conditioned medium comparison panels, and curved jump-locus/fold continuous repair stages). | Build and stress-test end-to-end across contrasting subjects before opening further external theory threads. |
-| **Unifying continuous & multi-sorted task-conditioned synthesis** | Currently task-conditioned medium selection is exact on finite specifications while nonlinear continuous repair handles curved manifolds; characterizing task-driven chart/medium selection over continuous semialgebraic families remains open. | Open only when a crisp non-trivial continuous separation & exact decision/obstruction boundary is formulated. |
 
 ## Reopening conditions for parked lines
 
