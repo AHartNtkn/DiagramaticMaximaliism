@@ -4,22 +4,13 @@ Each file in [`open/`](open/) is a standalone assignment targeting a foundationa
 
 ---
 
-## Current Frontier Status
+## Active General-Theory Frontier
 
-**No active open briefs (`0` open dispatches).** Both the four foundational general-theory pillars and the two follow-on briefs lifting their finite/Boolean executable ceiling are now proved and integrated into [`tools/engines/`](../../tools/engines/README.md) and [`dm.py audit`](../../tools/audit.py):
+All core general-theory foundations—including 31-profile multi-point carrier discovery, interior unification vs. non-collapse, curved-stratum universal visual proofs, and finite/continuous fixed-candidate auditing—are proved and executable in [`tools/engines/`](../../tools/engines/README.md) and [`dm.py audit`](../../tools/audit.py). Three active general-theory briefs target the deepest remaining mathematical ceilings:
 
-- **Canonical & multi-point/mixed-grammar carrier discovery** (`carrier_discovery`, `multipoint_carrier_discovery`): 31-profile non-Boolean, multi-point, and staged mixed-grammar discovery across affine, Euclidean, order, mixed, permutation, Householder, and projective families blocking trivial one-hot encodings, with complete obstructions ($T_{\mathrm{hard}}$).
-- **Interior unification vs. non-collapse** (`interior_unification`): 7 abstract interior theorem families executed by one non-branching kernel alongside sharp non-collapse impossibility witnesses.
-- **Free visual proofs & premise-driven synthesis** (`free_visual_proofs`, `symbolic_auditor`): policy-relative non-leakage separation, all-codimension & curved/irrational-root stratum closure, exact $2^m$ minimal ambient axiom supports, and exhaustive policy-only premise-driven proof synthesis.
-- **Manipulative epistemology & finite/continuous fixed-candidate auditing** (`candidate_auditor`, `symbolic_auditor`, `dm.py audit`): strict $\mathcal{E}_0 \subsetneq \mathcal{E}_1 \subsetneq \mathcal{E}_2 \subsetneq \mathcal{E}_3$ interactive hierarchy, exact finite-jet commanded jump strata $\Sigma_{\mathcal{G}}$, exact infima/quantizers/rational-view repair commutation, 2-counter machine undecidability of unbounded continuous reachability, and non-scalarized Pareto verdicts.
-
-### Remaining General-Theory Ceilings (Not Yet Dispatched)
-
-New standalone briefs will be issued only when a remaining bottleneck genuinely moves the needle on the general theory:
-
-1. **Blank-page interactive synthesis & automated defect repair:** Currently, carrier discovery builds static embeddings of small finite models while fixed-candidate auditing diagnoses defects in hand-written finite or continuous diagrams. A general theory of **jointly synthesizing** ambient geometry, gestures, linked views, and commuting repairs—or automatically repairing failing cues/views/quantizers into Pareto-dominating candidates—remains open.
-2. **Multi-step & nonlinear premise-driven visual-proof synthesis:** Current policy-only synthesis is complete for its declared 2D affine-coordinate + `coord`/`orient`/`quadrance` + bounded `square`/`neg` grammar, leaving multi-step intersection, projection, dual, and conic constructions open.
-3. **Scalable multi-point discovery beyond bounded coordinate pools:** Exhaustive exact search over 31 multi-point/mixed profiles scales combinatorially with pool size and domain cardinality.
+1. **[Certified interactive diagram synthesis & automated defect repair](open/Q103-request-01.md)** — *Closing the blank-page synthesis & repair gap.* Bridge static carrier discovery and fixed-candidate auditing: characterize when a defective finite or rational continuous interactive diagram admits a Pareto-dominating lawful repair (view-repair commutation & minimal view enrichment, semantic cue repair, affine chart/quantizer rescaling, and joint multi-view synthesis) versus exact mathematical obstructions proving no cost-free repair exists.
+2. **[Multi-step & nonlinear premise-driven visual-proof synthesis](open/Q104-request-01.md)** — *Lifting premise synthesis off depth-1 affine terms.* Formulate a typed premise-only constructor DAG algebra (affine/barycentric, projective `join`/`meet`, orthogonal projection/reflection, and quadratic/circle intersections), prove strict depth- and constructor-separation theorems and algebraic/degeneracy obstructions, and build a claim-only multi-step visual-proof synthesizer with exact minimal ambient axiom supports.
+3. **[Algebraic & invariant-driven carrier discovery beyond small-pool enumeration](open/Q105-request-01.md)** — *Breaking the brute-force finite-pool wall.* Replace combinatorial subset/pool enumeration ($|A| \le 7$) with structure-driven algebraic synthesis (subdirect/congruence decomposition, compressed matrix-affine quotients, Birkhoff join-irreducibles, low-degree permutation/orthogonal actions, and finite-field coordinatization) scaling cleanly to $|A| \in [12, 64]$ with strict anti-one-hot compression ($d \ll |A|$) and sharp complexity separations.
 
 ---
 

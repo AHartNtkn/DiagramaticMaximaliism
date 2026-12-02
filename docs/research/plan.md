@@ -1,18 +1,18 @@
 # Research plan
 
-## Current State & Next Priorities
+## Active General-Theory Priorities & In-Repo Work
 
-All foundational general-theory pillars—together with the multi-point/mixed-grammar discovery lift, symbolic/continuous fixed-candidate auditing & premise-driven visual-proof synthesis lift, exact rational/law-set `pipeline.py` upgrade, and unified developer auditor (`dm.py audit`)—are now proved and integrated into [`tools/dm.py`](../../tools/dm.py) (`45` registered engines). There are currently **`0` open external briefs** in `open/`.
+With the foundational general-theory core and finite/continuous auditors integrated into [`tools/dm.py`](../../tools/dm.py) (`45` registered engines), work proceeds on two parallel tracks:
+1. **External general-theory briefs (`open/`):** Three standalone briefs attack the deepest remaining mathematical ceilings—interactive synthesis & automated defect repair, multi-step nonlinear premise-driven visual-proof synthesis, and algebraic/invariant-driven carrier discovery beyond small-pool enumeration.
+2. **In-repo usability & stress-testing (`tools/`):** Extending [`tools/audit.py`](../../tools/audit.py) with an ergonomic continuous and visual-proof infix frontend (`dm.continuous/1`, `dm.proof/1`) and stress-testing the continuous theory end-to-end on real continuous interactive widgets.
 
-**Anti-myopia discipline.** Reject both *vertical edge-case drilling* (chasing hard decidability corners of one narrow theorem) and *horizontal subject-matter sprawl* (commissioning standalone analyses of particular mathematical subjects). Specific mathematical domains serve strictly as compact, contrasting probes ([cross-domain probes](../domain-problems/cross-domain-probes.md)) to test or falsify general principles.
+**Anti-myopia & hygiene discipline.** Reject both *vertical edge-case drilling* and *horizontal subject-matter sprawl* (domains appear strictly as compact contrasting probes). Keep verification strictly mathematical—no tamper detection, cryptographic hashing, forgery suites, or freeze-manifest theater.
 
-### Candidate Next General-Theory Directions (Unopened)
-
-| Remaining general-theory ceiling | Why it matters in full generality | Dispatch gate |
+| Active general-theory brief | Ceiling lifted | Stopping condition |
 | --- | --- | --- |
-| **Certified interactive synthesis & automated defect repair** | Carrier discovery currently produces static embeddings of small finite models, while fixed-candidate auditing diagnoses defects in hand-written diagrams without repairing them. | Open when a general mechanism for synthesizing or repairing gestures, linked views, and commuting repairs (or proving no cost-free repair exists) is formulated across contrasting worlds. |
-| **Multi-step & nonlinear premise-driven visual-proof synthesis** | Current policy-only synthesis is exhaustive over 2D affine coordinates, `coord`/`orient`/`quadrance`, and bounded `square`/`neg` wrappers; real geometric proofs also construct intersections, projections, duals, and conic loci from premises without leaking the conclusion. | Open when a non-cheating multi-step constructor policy and its sharp completeness/obstruction boundary are formulated across contrasting domains. |
-| **Ergonomic continuous auditing of real interactive mathematical widgets** | `dm.py audit` now audits ergonomic finite candidates (`dm.candidate/1`, `dm.bundle/1`), multi-point models, and raw symbolic/continuous bundles (`q102.bundle/1`), validated on the [Mixtures of Symmetries](../domain-problems/mixing/README.md) orbitope hull benchmark. | Build an ergonomic continuous infix frontend lowering to `symbolic_auditor` and stress-test it on genuine continuous interactive diagrams to expose real theoretical gaps before opening new dispatches. |
+| **Certified interactive diagram synthesis & automated defect repair** | Bridges static carrier discovery and fixed-candidate auditing: turns defect diagnoses into Pareto-dominating repairs or exact trade-off obstructions across finite and rational continuous diagrams. | Sharp commutation/enrichment, cue-repair, quantizer-rescaling & joint-conflict theorems + pure-stdlib repair/synthesis engine, mathematical checker, and 5+ contrasting probes. [Open brief](open/Q103-request-01.md) |
+| **Multi-step & nonlinear premise-driven visual-proof synthesis** | Lifts policy-only visual-proof synthesis from depth-1 2D affine terms to multi-step DAG constructions (`join`/`meet`, orthogonal projection/reflection, circle/quadratic intersections) with full stratum closure. | Strict depth- and constructor-separation theorems, field/degeneracy obstructions, claim-only pure-stdlib DAG synthesizer, mathematical checker, and 6+ contrasting probes. [Open brief](open/Q104-request-01.md) |
+| **Algebraic & invariant-driven carrier discovery beyond small-pool enumeration** | Replaces brute-force subset/pool search ($|A| \le 7$) with polynomial-time algebraic synthesis (subdirect decomposition, matrix-affine quotients, Birkhoff join-irreducibles, compressed group/reflection actions, projective coordinatization) scaling to $|A| \in [12, 64]$. | Subdirect-lifting, polynomial-time synthesis, anti-one-hot compression & complexity-separation theorems + pure-stdlib compiler, mathematical checker, and 6+ scale/separation probes. [Open brief](open/Q105-request-01.md) |
 
 ## Reopening conditions for parked lines
 
