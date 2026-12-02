@@ -933,6 +933,562 @@ def lower_dm_spec(raw: dict[str, Any]) -> dict[str, Any]:
     raise AuditSpecError(f"Unsupported developer schema: {schema!r}")
 
 
+# ---------------------------------------------------------------------------
+# Exact multivariate polynomial & semialgebraic compiler (`dm.continuous/1`, `dm.proof/1`)
+# ---------------------------------------------------------------------------
+
+Poly = dict[tuple[int, ...], Fraction]
+
+
+def _poly_clean(p: Poly) -> Poly:
+    return {exp: c for exp, c in p.items() if c != 0}
+
+
+def _poly_const(c: Fraction, n: int) -> Poly:
+    return {(0,) * n: c} if c != 0 else {}
+
+
+def _poly_var(idx: int, n: int) -> Poly:
+    exp = [0] * n
+    exp[idx] = 1
+    return {tuple(exp): Fraction(1)}
+
+
+def _poly_add(a: Poly, b: Poly) -> Poly:
+    out = dict(a)
+    for exp, c in b.items():
+        out[exp] = out.get(exp, Fraction(0)) + c
+    return _poly_clean(out)
+
+
+def _poly_neg(a: Poly) -> Poly:
+    return {exp: -c for exp, c in a.items()}
+
+
+def _poly_sub(a: Poly, b: Poly) -> Poly:
+    return _poly_add(a, _poly_neg(b))
+
+
+def _poly_mul(a: Poly, b: Poly) -> Poly:
+    if not a or not b:
+        return {}
+    out: Poly = {}
+    for e1, c1 in a.items():
+        for e2, c2 in b.items():
+            exp = tuple(x + y for x, y in zip(e1, e2))
+            out[exp] = out.get(exp, Fraction(0)) + c1 * c2
+    return _poly_clean(out)
+
+
+def _poly_pow(a: Poly, power: int, n: int) -> Poly:
+    if power < 0:
+        raise AuditSpecError(f"Polynomial exponent must be a nonnegative integer, got {power}")
+    res = _poly_const(Fraction(1), n)
+    base = a
+    k = power
+    while k > 0:
+        if k & 1:
+            res = _poly_mul(res, base)
+        k >>= 1
+        if k > 0:
+            base = _poly_mul(base, base)
+    return res
+
+
+def _poly_is_const(p: Poly, n: int) -> Fraction | None:
+    if not p:
+        return Fraction(0)
+    zero_exp = (0,) * n
+    if len(p) == 1 and zero_exp in p:
+        return p[zero_exp]
+    return None
+
+
+def _poly_to_sparse(p: Poly) -> list[list[Any]]:
+    return [[_fmt_fraction(c), *exp] for exp, c in sorted(p.items())]
+
+
+def _eval_rat_ast(node: ast.AST, var_map: dict[str, int], n: int, location: str) -> tuple[Poly, Poly]:
+    """Compile an arithmetic AST node into an exact rational function (num_poly, den_poly)."""
+    one = _poly_const(Fraction(1), n)
+    if isinstance(node, ast.Constant):
+        if isinstance(node.value, bool):
+            raise AuditSpecError(f"{location}: boolean {node.value!r} cannot appear in polynomial expression")
+        if isinstance(node.value, int):
+            return _poly_const(Fraction(node.value), n), one
+        raise AuditSpecError(f"{location}: unsupported constant {node.value!r} (only integers allowed)")
+    if isinstance(node, ast.Name):
+        if node.id not in var_map:
+            raise AuditSpecError(
+                f"{location}: unknown variable {node.id!r} (declared variables: {list(var_map)})"
+            )
+        return _poly_var(var_map[node.id], n), one
+    if isinstance(node, ast.UnaryOp):
+        num, den = _eval_rat_ast(node.operand, var_map, n, location)
+        if isinstance(node.op, ast.UAdd):
+            return num, den
+        if isinstance(node.op, ast.USub):
+            return _poly_neg(num), den
+        raise AuditSpecError(f"{location}: unsupported unary operator {type(node.op).__name__}")
+    if isinstance(node, ast.BinOp):
+        n1, d1 = _eval_rat_ast(node.left, var_map, n, location)
+        n2, d2 = _eval_rat_ast(node.right, var_map, n, location)
+        if isinstance(node.op, ast.Add):
+            return _poly_add(_poly_mul(n1, d2), _poly_mul(n2, d1)), _poly_mul(d1, d2)
+        if isinstance(node.op, ast.Sub):
+            return _poly_sub(_poly_mul(n1, d2), _poly_mul(n2, d1)), _poly_mul(d1, d2)
+        if isinstance(node.op, ast.Mult):
+            return _poly_mul(n1, n2), _poly_mul(d1, d2)
+        if isinstance(node.op, ast.Div):
+            if not n2:
+                raise AuditSpecError(f"{location}: identically zero denominator in division")
+            return _poly_mul(n1, d2), _poly_mul(d1, n2)
+        if isinstance(node.op, ast.Pow):
+            c2 = _poly_is_const(n2, n)
+            cd2 = _poly_is_const(d2, n)
+            if c2 is None or cd2 is None or cd2 == 0 or (c2 / cd2).denominator != 1:
+                raise AuditSpecError(f"{location}: exponent must be a constant nonnegative integer")
+            exp_int = int((c2 / cd2).numerator)
+            if exp_int < 0:
+                raise AuditSpecError(f"{location}: negative exponent {exp_int} not supported directly; use division")
+            return _poly_pow(n1, exp_int, n), _poly_pow(d1, exp_int, n)
+        raise AuditSpecError(f"{location}: unsupported binary operator {type(node.op).__name__}")
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Name) and node.func.id == "q" and len(node.args) == 2 and not node.keywords:
+            n1, d1 = _eval_rat_ast(node.args[0], var_map, n, location)
+            n2, d2 = _eval_rat_ast(node.args[1], var_map, n, location)
+            c1, c2 = _poly_is_const(n1, n), _poly_is_const(n2, n)
+            if c1 is None or c2 is None or c2 == 0:
+                raise AuditSpecError(f"{location}: q(num, den) requires integer constants with den != 0")
+            return _poly_const(c1 / c2, n), one
+        raise AuditSpecError(f"{location}: unsupported call in polynomial expression")
+    raise AuditSpecError(f"{location}: unsupported polynomial AST node {type(node).__name__}")
+
+
+def compile_poly_expr(expr: Any, var_names: list[str], location: str = "poly") -> list[list[Any]]:
+    """Compile an exact infix string, integer, or raw sparse polynomial into canonical sparse form."""
+    if isinstance(expr, list):
+        return expr
+    n = len(var_names)
+    var_map = {name: i for i, name in enumerate(var_names)}
+    if isinstance(expr, bool):
+        raise AuditSpecError(f"{location}: boolean {expr!r} is not a polynomial")
+    if isinstance(expr, int):
+        return _poly_to_sparse(_poly_const(Fraction(expr), n))
+    if isinstance(expr, str):
+        s = expr.strip()
+        if not s:
+            raise AuditSpecError(f"{location}: empty polynomial string")
+        try:
+            tree = ast.parse(s, mode="eval")
+        except SyntaxError as exc:
+            raise AuditSpecError(f"{location}: syntax error in {expr!r}: {exc.msg}") from exc
+        num, den = _eval_rat_ast(tree.body, var_map, n, location)
+        c_den = _poly_is_const(den, n)
+        if c_den is None or c_den == 0:
+            raise AuditSpecError(f"{location}: expression {expr!r} has non-constant denominator where a polynomial is required")
+        scaled = {exp: c / c_den for exp, c in num.items()}
+        return _poly_to_sparse(_poly_clean(scaled))
+    raise AuditSpecError(f"{location}: unsupported polynomial value {expr!r}")
+
+
+def compile_rational_expr(expr: Any, var_names: list[str], location: str = "rational") -> Any:
+    """Compile an infix string or scalar into a sparse polynomial or `{numerator, denominator}`."""
+    if isinstance(expr, (list, dict)):
+        return expr
+    n = len(var_names)
+    var_map = {name: i for i, name in enumerate(var_names)}
+    if isinstance(expr, bool):
+        raise AuditSpecError(f"{location}: boolean {expr!r} is not a rational expression")
+    if isinstance(expr, int):
+        return _poly_to_sparse(_poly_const(Fraction(expr), n))
+    if isinstance(expr, str):
+        s = expr.strip()
+        try:
+            tree = ast.parse(s, mode="eval")
+        except SyntaxError as exc:
+            raise AuditSpecError(f"{location}: syntax error in {expr!r}: {exc.msg}") from exc
+        num, den = _eval_rat_ast(tree.body, var_map, n, location)
+        c_den = _poly_is_const(den, n)
+        if c_den is not None:
+            if c_den == 0:
+                raise AuditSpecError(f"{location}: zero denominator in {expr!r}")
+            scaled = {exp: c / c_den for exp, c in num.items()}
+            return _poly_to_sparse(_poly_clean(scaled))
+        return {"numerator": _poly_to_sparse(num), "denominator": _poly_to_sparse(den)}
+    raise AuditSpecError(f"{location}: unsupported rational expression {expr!r}")
+
+
+def _compile_formula_ast(node: ast.AST, var_map: dict[str, int], n: int, location: str) -> Any:
+    if isinstance(node, ast.Constant) and isinstance(node.value, bool):
+        return node.value
+    if isinstance(node, ast.Name):
+        if node.id in ("true", "True"):
+            return True
+        if node.id in ("false", "False"):
+            return False
+        raise AuditSpecError(f"{location}: bare variable {node.id!r} cannot be used as a formula")
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        return {"op": "not", "args": [_compile_formula_ast(node.operand, var_map, n, location)]}
+    if isinstance(node, ast.BoolOp):
+        op_name = "and" if isinstance(node.op, ast.And) else "or"
+        return {"op": op_name, "args": [_compile_formula_ast(v, var_map, n, location) for v in node.values]}
+    if isinstance(node, ast.Call):
+        if isinstance(node.func, ast.Name) and node.func.id in ("implies", "iff") and len(node.args) == 2 and not node.keywords:
+            return {
+                "op": node.func.id,
+                "args": [
+                    _compile_formula_ast(node.args[0], var_map, n, location),
+                    _compile_formula_ast(node.args[1], var_map, n, location),
+                ],
+            }
+        raise AuditSpecError(f"{location}: unsupported formula function call")
+    if isinstance(node, ast.Compare):
+        op_map = {
+            ast.Eq: "=",
+            ast.NotEq: "!=",
+            ast.Lt: "<",
+            ast.LtE: "<=",
+            ast.Gt: ">",
+            ast.GtE: ">=",
+        }
+        parts: list[Any] = []
+        cur_num, cur_den = _eval_rat_ast(node.left, var_map, n, location)
+        cur_c = _poly_is_const(cur_den, n)
+        if cur_c is None or cur_c == 0:
+            raise AuditSpecError(f"{location}: formula comparisons require polynomial sides (clear denominators first)")
+        cur_poly = _poly_clean({e: c / cur_c for e, c in cur_num.items()})
+        for cmp_op, rhs in zip(node.ops, node.comparators):
+            rel = op_map.get(type(cmp_op))
+            if rel is None:
+                raise AuditSpecError(f"{location}: unsupported comparison operator {type(cmp_op).__name__}")
+            r_num, r_den = _eval_rat_ast(rhs, var_map, n, location)
+            r_c = _poly_is_const(r_den, n)
+            if r_c is None or r_c == 0:
+                raise AuditSpecError(f"{location}: formula comparisons require polynomial sides (clear denominators first)")
+            rhs_poly = _poly_clean({e: c / r_c for e, c in r_num.items()})
+            parts.append({"op": rel, "poly": _poly_to_sparse(_poly_sub(cur_poly, rhs_poly))})
+            cur_poly = rhs_poly
+        return parts[0] if len(parts) == 1 else {"op": "and", "args": parts}
+    raise AuditSpecError(f"{location}: unsupported formula syntax {type(node).__name__}")
+
+
+def compile_formula_expr(expr: Any, var_names: list[str], location: str = "formula") -> Any:
+    """Compile a semialgebraic infix formula string, bool, or raw formula dict."""
+    if isinstance(expr, bool):
+        return expr
+    if isinstance(expr, dict):
+        return expr
+    if isinstance(expr, str):
+        s = expr.strip()
+        if not s:
+            raise AuditSpecError(f"{location}: empty formula string")
+        try:
+            tree = ast.parse(s, mode="eval")
+        except SyntaxError as exc:
+            raise AuditSpecError(f"{location}: syntax error in formula {expr!r}: {exc.msg}") from exc
+        var_map = {name: i for i, name in enumerate(var_names)}
+        return _compile_formula_ast(tree.body, var_map, len(var_names), location)
+    raise AuditSpecError(f"{location}: unsupported formula value {expr!r}")
+
+
+def _compile_pw_map(spec: Any, var_names: list[str], expected_dim: int, location: str) -> Any:
+    if spec is None:
+        return None
+    if not isinstance(spec, list) or not spec:
+        raise AuditSpecError(f"{location}: piecewise map must be a nonempty list")
+    # Shorthand: single unguarded vector ["u", "w"] -> [{"when": True, "value": [...]}]
+    if not isinstance(spec[0], dict) or "when" not in spec[0]:
+        if len(spec) != expected_dim:
+            raise AuditSpecError(f"{location}: expected {expected_dim} components, got {len(spec)}")
+        return [
+            {
+                "when": True,
+                "value": [compile_rational_expr(e, var_names, f"{location}[{i}]") for i, e in enumerate(spec)],
+            }
+        ]
+    branches = []
+    for bi, br in enumerate(spec):
+        if not isinstance(br, dict) or "when" not in br or "value" not in br:
+            raise AuditSpecError(f"{location}[{bi}]: branch must have 'when' and 'value'")
+        val = br["value"]
+        if not isinstance(val, list) or len(val) != expected_dim:
+            raise AuditSpecError(f"{location}[{bi}].value: expected {expected_dim} components")
+        branches.append(
+            {
+                "when": compile_formula_expr(br["when"], var_names, f"{location}[{bi}].when"),
+                "value": [compile_rational_expr(e, var_names, f"{location}[{bi}].value[{i}]") for i, e in enumerate(val)],
+            }
+        )
+    return branches
+
+
+def _lower_continuous_candidate(raw: dict[str, Any], default_contract: str | None = None) -> dict[str, Any]:
+    cid = raw.get("id")
+    if not isinstance(cid, str) or not cid:
+        raise AuditSpecError("Continuous candidate requires nonempty string 'id'")
+    variables = raw.get("variables")
+    if not isinstance(variables, list) or not variables or not all(isinstance(v, str) and v for v in variables):
+        raise AuditSpecError(f"Continuous candidate {cid!r}: 'variables' must be a nonempty list of names")
+    n = len(variables)
+    var_to_idx = {v: i for i, v in enumerate(variables)}
+
+    ambient = compile_formula_expr(raw.get("ambient", True), variables, f"{cid}.ambient")
+    legal = compile_formula_expr(raw.get("legal", True), variables, f"{cid}.legal")
+    semantics = [
+        compile_poly_expr(s, variables, f"{cid}.semantics[{i}]")
+        for i, s in enumerate(raw.get("semantics", []))
+    ]
+    repair = _compile_pw_map(raw.get("repair"), variables, n, f"{cid}.repair")
+    gestures = raw.get("gestures")
+    if gestures is None:
+        gestures = ["segment", "repair_segment"] if repair is not None else ["segment"]
+
+    cues = [
+        {
+            "id": str(c["id"]),
+            "predicate": compile_formula_expr(c["predicate"], variables, f"{cid}.cues[{c.get('id')}].predicate"),
+            "meaning": compile_formula_expr(c.get("meaning", True), variables, f"{cid}.cues[{c.get('id')}].meaning"),
+        }
+        for c in raw.get("cues", [])
+    ]
+
+    views = []
+    for vw in raw.get("views", []):
+        vid = str(vw["id"])
+        if "projection" in vw:
+            v_names = vw.get("names")
+            if v_names is None:
+                dim = int(vw["dimension"])
+                v_names = [f"v{i}" for i in range(dim)]
+            else:
+                dim = len(v_names)
+            views.append(
+                {
+                    "id": vid,
+                    "dimension": dim,
+                    "projection": _compile_pw_map(vw["projection"], variables, dim, f"{cid}.views[{vid}].projection"),
+                    "domain": compile_formula_expr(vw.get("domain", True), v_names, f"{cid}.views[{vid}].domain"),
+                    "repair": _compile_pw_map(vw["repair"], v_names, dim, f"{cid}.views[{vid}].repair"),
+                }
+            )
+        else:
+            raw_coords = vw["coordinates"]
+            coord_idxs: list[int] = []
+            coord_names: list[str] = []
+            for item in raw_coords:
+                if isinstance(item, str):
+                    if item not in var_to_idx:
+                        raise AuditSpecError(f"{cid}.views[{vid}]: unknown coordinate variable {item!r}")
+                    coord_idxs.append(var_to_idx[item])
+                    coord_names.append(item)
+                elif type(item) is int and 0 <= item < n:
+                    coord_idxs.append(item)
+                    coord_names.append(variables[item])
+                else:
+                    raise AuditSpecError(f"{cid}.views[{vid}]: invalid coordinate selector {item!r}")
+            v_names = vw.get("names") or coord_names
+            views.append(
+                {
+                    "id": vid,
+                    "coordinates": coord_idxs,
+                    "domain": compile_formula_expr(vw.get("domain", True), v_names, f"{cid}.views[{vid}].domain"),
+                    "repair": _compile_pw_map(vw["repair"], v_names, len(coord_idxs), f"{cid}.views[{vid}].repair"),
+                }
+            )
+
+    margins = [
+        {
+            "id": str(m["id"]),
+            "poly": compile_poly_expr(m["poly"], variables, f"{cid}.margins[{m.get('id')}].poly"),
+            "lower_bound": _to_rational_str(m["lower_bound"], f"{cid}.margins[{m.get('id')}].lower_bound"),
+            "gradient_bound_squared": _to_rational_str(
+                m["gradient_bound_squared"], f"{cid}.margins[{m.get('id')}].gradient_bound_squared"
+            ),
+            "perturbation": _to_rational_str(m["perturbation"], f"{cid}.margins[{m.get('id')}].perturbation"),
+        }
+        for m in raw.get("margins", [])
+    ]
+
+    out: dict[str, Any] = {
+        "schema": "symbolic_candidate/1",
+        "id": cid,
+        "contract": str(raw.get("contract", default_contract or "default")),
+        "variables": variables,
+        "ambient": ambient,
+        "legal": legal,
+        "semantics": semantics,
+        "repair": repair,
+        "gestures": list(gestures),
+        "search_height": int(raw.get("search_height", 2)),
+        "cues": cues,
+        "views": views,
+        "margins": margins,
+    }
+    if raw.get("repair_frobenius_bound_squared") is not None:
+        out["repair_frobenius_bound_squared"] = _to_rational_str(
+            raw["repair_frobenius_bound_squared"], f"{cid}.repair_frobenius_bound_squared"
+        )
+    if raw.get("slack_infima"):
+        out["slack_infima"] = [
+            {
+                "id": str(si["id"]),
+                "poly": compile_poly_expr(si["poly"], variables, f"{cid}.slack_infima[{si.get('id')}]"),
+                "exact_infimum": bool(si.get("exact_infimum", True)),
+            }
+            for si in raw["slack_infima"]
+        ]
+    if raw.get("observation_audits"):
+        out["observation_audits"] = [
+            {
+                "id": str(oa["id"]),
+                "observations": [
+                    compile_poly_expr(p, variables, f"{cid}.observation_audits[{oa.get('id')}][{i}]")
+                    for i, p in enumerate(oa["observations"])
+                ],
+            }
+            for oa in raw["observation_audits"]
+        ]
+    if raw.get("quantizers"):
+        out["quantizers"] = [
+            {
+                "id": str(qz["id"]),
+                "pieces": [
+                    {
+                        "when": compile_formula_expr(pc["when"], variables, f"{cid}.quantizers[{qz.get('id')}][{i}]"),
+                        "label": str(pc["label"]),
+                    }
+                    for i, pc in enumerate(qz["pieces"])
+                ],
+            }
+            for qz in raw["quantizers"]
+        ]
+    return out
+
+
+def _lower_proof_claim(raw: dict[str, Any]) -> dict[str, Any]:
+    cid = raw.get("id")
+    if not isinstance(cid, str) or not cid:
+        raise AuditSpecError("Proof claim requires nonempty string 'id'")
+    params = list(raw.get("parameters", []))
+    layout = list(raw.get("layout", []))
+    all_vars = params + layout
+    if not all_vars:
+        raise AuditSpecError(f"Proof claim {cid!r}: must declare at least one parameter or layout variable")
+
+    claim_obj = raw.get("claim")
+    if isinstance(claim_obj, dict):
+        domain_raw = claim_obj.get("domain", True)
+        target_raw = claim_obj["target"]
+    else:
+        domain_raw = raw.get("domain", True)
+        target_raw = raw["target"]
+
+    pol = raw.get("policy") or {}
+    axioms = [
+        {
+            "id": str(ax["id"]),
+            "formula": compile_formula_expr(ax["formula"], all_vars, f"{cid}.policy.axioms[{ax.get('id')}]"),
+        }
+        for ax in pol.get("axioms", [])
+    ]
+    active_axioms = pol.get("active_axioms")
+    if active_axioms is None:
+        active_axioms = [ax["id"] for ax in axioms]
+
+    gram_raw = pol.get("gram") or [["1", "0"], ["0", "1"]]
+    gram = [
+        [compile_poly_expr(entry, all_vars, f"{cid}.policy.gram[{r}][{c}]") for c, entry in enumerate(row)]
+        for r, row in enumerate(gram_raw)
+    ]
+
+    cg = pol.get("coordinate_grammar") or {}
+    coord_grammar = {
+        "coefficients": [_to_rational_str(v, f"{cid}.coordinate_grammar.coefficients") for v in cg.get("coefficients", ["0", "1"])],
+        "constants": [_to_rational_str(v, f"{cid}.coordinate_grammar.constants") for v in cg.get("constants", ["0", "1"])],
+        "max_terms": int(cg.get("max_terms", 1)),
+    }
+    wr = pol.get("wrappers") or {}
+    wrappers = {
+        "max_depth": int(wr.get("max_depth", 0)),
+        "operations": list(wr.get("operations", [])),
+    }
+
+    return {
+        "schema": "free_proof_synthesis/1",
+        "id": cid,
+        "parameters": params,
+        "layout": layout,
+        "claim": {
+            "domain": compile_formula_expr(domain_raw, all_vars, f"{cid}.domain"),
+            "target": compile_formula_expr(target_raw, all_vars, f"{cid}.target"),
+        },
+        "policy": {
+            "axioms": axioms,
+            "active_axioms": list(active_axioms),
+            "gram": gram,
+            "coordinate_grammar": coord_grammar,
+            "observations": list(pol.get("observations", ["quadrance"])),
+            "wrappers": wrappers,
+        },
+    }
+
+
+def lower_dm_continuous(raw: dict[str, Any]) -> dict[str, Any]:
+    """Lower a `dm.continuous/1` or `dm.proof/1` spec into canonical `q102.bundle/1`."""
+    schema = raw.get("schema")
+    defaults = raw.get("defaults") or {}
+    candidates_out: list[dict[str, Any]] = []
+    claims_out: list[dict[str, Any]] = []
+
+    if schema == "dm.continuous/1":
+        if "candidates" in raw:
+            for entry in raw["candidates"]:
+                merged = dict(defaults)
+                merged.update(entry)
+                candidates_out.append(_lower_continuous_candidate(merged, default_contract=raw.get("contract")))
+        else:
+            candidates_out.append(_lower_continuous_candidate(raw, default_contract=raw.get("contract")))
+        for cl in raw.get("claims", []):
+            claims_out.append(_lower_proof_claim(cl))
+        comparisons = raw.get("comparisons")
+        if comparisons is None:
+            comparisons = (
+                [[candidates_out[0]["id"], candidates_out[1]["id"]]]
+                if len(candidates_out) == 2
+                else []
+            )
+        return {
+            "schema": "q102.bundle/1",
+            "candidates": candidates_out,
+            "claims": claims_out,
+            "comparisons": comparisons,
+            "algebra": [],
+        }
+
+    if schema == "dm.proof/1":
+        if "claims" in raw:
+            for entry in raw["claims"]:
+                merged = dict(defaults)
+                merged.update(entry)
+                if isinstance(defaults.get("policy"), dict) and isinstance(entry.get("policy"), dict):
+                    mp = dict(defaults["policy"])
+                    mp.update(entry["policy"])
+                    merged["policy"] = mp
+                claims_out.append(_lower_proof_claim(merged))
+        else:
+            claims_out.append(_lower_proof_claim(raw))
+        return {
+            "schema": "q102.bundle/1",
+            "candidates": [],
+            "claims": claims_out,
+            "comparisons": [],
+            "algebra": [],
+        }
+
+    raise AuditSpecError(f"Unsupported continuous/proof schema: {schema!r}")
+
+
 def detect_kind(raw: Any) -> str:
     """Auto-detect the input specification family."""
     if not isinstance(raw, dict):
@@ -940,6 +1496,8 @@ def detect_kind(raw: Any) -> str:
     schema = raw.get("schema")
     if schema in ("dm.candidate/1", "dm.bundle/1"):
         return "dm_candidate"
+    if schema in ("dm.continuous/1", "dm.proof/1"):
+        return "dm_continuous"
     if schema in ("q100.candidate/1", "q100.bundle/1"):
         return "q100_candidate"
     if schema == "q101.spec/1":
@@ -956,7 +1514,8 @@ def detect_kind(raw: Any) -> str:
         return "multisorted_pipeline"
     raise AuditSpecError(
         "Unrecognized input schema. Expected one of: "
-        "`dm.candidate/1`, `dm.bundle/1`, `q100.candidate/1`, `q100.bundle/1`, "
+        "`dm.candidate/1`, `dm.bundle/1`, `dm.continuous/1`, `dm.proof/1`, "
+        "`q100.candidate/1`, `q100.bundle/1`, "
         "multi-point carrier spec (`q101.spec/1`), symbolic/continuous bundle (`q102.bundle/1`), "
         "visual-proof spec (`family`/`construction`/`claim`), "
         "opaque finite model (`elements`/`operations`/`equations`), "
@@ -1177,6 +1736,18 @@ def _audit_symbolic_auditor(input_path: Path, *, out_dir: Path | None = None) ->
         }
 
 
+def _audit_symbolic_doc(lowered_doc: dict[str, Any], *, out_dir: Path | None = None) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        in_file = tmp_dir / "lowered_symbolic.json"
+        in_file.write_text(json.dumps(lowered_doc, sort_keys=True, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        res = _audit_symbolic_auditor(in_file, out_dir=out_dir)
+        if out_dir is not None:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "lowered_input.json").write_text(in_file.read_text(encoding="utf-8"), encoding="utf-8")
+        return res
+
+
 def _audit_multisorted_pipeline(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any]:
     if str(TOOLS_DIR) not in sys.path:
         sys.path.insert(0, str(TOOLS_DIR))
@@ -1198,6 +1769,9 @@ def run_audit(input_path: Path, *, out_dir: Path | None = None) -> dict[str, Any
     if kind == "dm_candidate":
         lowered = lower_dm_spec(raw)
         return _audit_candidate_doc(lowered, out_dir=out_dir)
+    if kind == "dm_continuous":
+        lowered = lower_dm_continuous(raw)
+        return _audit_symbolic_doc(lowered, out_dir=out_dir)
     if kind == "q100_candidate":
         return _audit_candidate_doc(raw, out_dir=out_dir)
     if kind == "multipoint_carrier_discovery":
@@ -1402,17 +1976,104 @@ def format_summary(result: dict[str, Any]) -> str:
             f"comparisons={chk.get('comparisons')} queries={chk.get('queries')}"
         )
         for cand in res.get("audits", []):
+            qual = cand.get("quality") or {}
+            dim = qual.get("ambient_dimension")
+            rep_info = cand.get("repair") or {}
+            lines.append("")
+            lines.append(f"--- Continuous Candidate: {cand.get('id')} (dim={dim}) ---")
+            amb_ne = cand.get("ambient_nonempty")
+            leg_ne = cand.get("legal_nonempty")
+            amb_ok = amb_ne.get("exists") if isinstance(amb_ne, dict) else amb_ne
+            leg_ok = leg_ne.get("exists") if isinstance(leg_ne, dict) else leg_ne
             lines.append(
-                f"  - candidate {cand.get('id')}: dim={cand.get('ambient_dimension')} "
-                f"table_free={cand.get('table_free')} repair_valid={cand.get('repair', {}).get('valid')}"
+                f"Domain:       ambient_nonempty={amb_ok} "
+                f"legal_nonempty={leg_ok} "
+                f"| table_free={cand.get('table_free')} "
+                f"| repair_valid={rep_info.get('valid')}"
             )
+            defects: list[str] = []
+            if rep_info.get("available") and not rep_info.get("valid"):
+                defects.append(f"Invalid continuous repair: maps_to_legal={rep_info.get('maps_to_legal', {}).get('holds')}, fixes_legal={rep_info.get('fixes_legal', {}).get('holds')}")
+            for cue in cand.get("cues", []):
+                w = cue.get("warrant") or {}
+                u = cue.get("universal_on_legal") or {}
+                rstat = cue.get("reachability_status")
+                drag = cue.get("drag")
+                if not w.get("holds", True):
+                    cex = (w.get("counterexample") or {}).get("sample")
+                    drag_txt = (
+                        f" | drag refutation ({drag['kind']}): {drag['start']} -> {drag['end']}"
+                        if isinstance(drag, dict)
+                        else ""
+                    )
+                    defects.append(f"Unwarranted continuous cue {cue['id']!r}: counterexample={cex}{drag_txt}")
+                elif not u.get("holds", True):
+                    drag_txt = (
+                        f" ({drag['kind']}: {drag['start']} -> {drag['end']})"
+                        if isinstance(drag, dict)
+                        else ""
+                    )
+                    lines.append(f"  cue {cue['id']!r}: warranted, non-universal [{rstat}]{drag_txt}")
+                else:
+                    lines.append(f"  cue {cue['id']!r}: universal & warranted")
+            for vw in cand.get("views", []):
+                if vw.get("commutes") is False:
+                    wt = vw.get("witness")
+                    if isinstance(wt, dict) and wt.get("state") is not None:
+                        defects.append(
+                            f"Non-commuting continuous view {vw['id']!r}: "
+                            f"state={wt.get('state')} pi(R(x))={wt.get('left')} != r(pi(x))={wt.get('right')}"
+                        )
+                    else:
+                        cex = ((vw.get("proof") or {}).get("counterexample") or {}).get("sample")
+                        defects.append(f"Non-commuting continuous view {vw['id']!r}: CAD counterexample={cex}")
+                else:
+                    lines.append(f"  view {vw['id']!r}: {vw.get('status')}")
+            for mg in cand.get("margins", []):
+                if not mg.get("quantization_safe"):
+                    defects.append(
+                        f"Margin {mg['id']!r} not quantization-safe: lower_bound={mg.get('lower_bound')} "
+                        f"zero_infimum={mg.get('zero_infimum_certified')}"
+                    )
+                else:
+                    lines.append(
+                        f"  margin {mg['id']!r}: quantization_safe=True (lower_bound={mg.get('lower_bound')}, "
+                        f"safe_radius_sq>={mg.get('safe_radius_squared_lower_bound')})"
+                    )
+            for qz in cand.get("quantizers", []):
+                ok_q = qz.get("adequate", qz.get("collision_free"))
+                if ok_q is False:
+                    defects.append(f"Quantizer {qz['id']!r}: task collision detected")
+                else:
+                    lines.append(f"  quantizer {qz['id']!r}: ok={ok_q}")
+            if defects:
+                lines.append(f"Defects ({len(defects)}):")
+                for d in defects:
+                    lines.append(f"  - {d}")
+            else:
+                lines.append("Defects (0):  None detected across the continuous domain.")
+
         for pr in res.get("proofs", []):
-            lines.append(
-                f"  - proof {pr.get('id')}: verdict={pr.get('verdict')} "
-                f"min_supports={pr.get('minimal_supports')}"
-            )
-        for cmp_rec in res.get("comparisons", []):
-            lines.append(f"  - compare {cmp_rec.get('left')} vs {cmp_rec.get('right')}: {cmp_rec.get('verdict')}")
+            lines.append("")
+            lines.append(f"--- Premise-Driven Visual Proof: {pr.get('id')} ---")
+            lines.append(f"Verdict:      {pr.get('status')}")
+            lines.append(f"Min supports: {pr.get('minimal_supports')}")
+            cons = pr.get("construction")
+            if isinstance(cons, dict) and cons.get("program"):
+                lines.append(f"Construction: {json.dumps(cons['program'], sort_keys=True)}")
+            cex = pr.get("counterexample")
+            if isinstance(cex, dict) and cex.get("sample") is not None:
+                lines.append(f"Counterexample: sample={cex.get('sample')} (dim={cex.get('dimension')})")
+
+        if res.get("comparisons"):
+            lines.append("")
+            lines.append("--- Continuous Candidate Comparisons (7-axis exact Pareto) ---")
+            for cmp_rec in res.get("comparisons", []):
+                lines.append(f"{cmp_rec.get('left')} vs {cmp_rec.get('right')}: {cmp_rec.get('verdict')}")
+                if cmp_rec.get("left_advantages"):
+                    lines.append(f"  {cmp_rec['left']} advantages:  {cmp_rec['left_advantages']}")
+                if cmp_rec.get("right_advantages"):
+                    lines.append(f"  {cmp_rec['right']} advantages: {cmp_rec['right_advantages']}")
 
     elif route == "multisorted_pipeline":
         lines.append(

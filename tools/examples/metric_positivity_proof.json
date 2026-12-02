@@ -1,0 +1,45 @@
+{
+  "schema": "dm.proof/1",
+  "defaults": {
+    "parameters": ["x"],
+    "layout": ["h"],
+    "domain": true,
+    "target": "h * x**2 >= 0",
+    "policy": {
+      "axioms": [
+        {
+          "id": "metric_nonnegative",
+          "formula": "h >= 0"
+        }
+      ],
+      "gram": [
+        ["h", "0"],
+        ["0", "h"]
+      ],
+      "coordinate_grammar": {
+        "coefficients": [0, 1],
+        "constants": [0, 1],
+        "max_terms": 1
+      },
+      "observations": ["quadrance"],
+      "wrappers": {
+        "max_depth": 0,
+        "operations": []
+      }
+    }
+  },
+  "claims": [
+    {
+      "id": "with_positive_metric",
+      "policy": {
+        "active_axioms": ["metric_nonnegative"]
+      }
+    },
+    {
+      "id": "without_metric_axiom",
+      "policy": {
+        "active_axioms": []
+      }
+    }
+  ]
+}

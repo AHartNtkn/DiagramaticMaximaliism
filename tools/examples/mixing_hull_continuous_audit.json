@@ -1,0 +1,74 @@
+{
+  "schema": "dm.continuous/1",
+  "contract": "continuous_z2x2_orbitope_v1",
+  "defaults": {
+    "variables": ["u", "w"],
+    "ambient": "-2 <= u <= 2 and -1 <= w <= 1",
+    "legal": "-1 <= u <= 1 and -1 <= w <= 1",
+    "semantics": ["0"],
+    "gestures": ["segment", "repair_segment"],
+    "search_height": 2,
+    "views": [
+      {
+        "id": "vertical_pane",
+        "coordinates": ["w"],
+        "domain": "-1 <= w <= 1",
+        "repair": ["w"]
+      }
+    ],
+    "margins": [
+      {
+        "id": "viewport_slack",
+        "poly": "2 - u",
+        "lower_bound": "1",
+        "gradient_bound_squared": "1",
+        "perturbation": "1/2"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "orbitope_defective",
+      "repair": [
+        {"when": "u <= -1", "value": ["-1", "w"]},
+        {"when": "-1 <= u <= 1", "value": ["u", "w"]},
+        {"when": "u >= 1", "value": ["1", "w * (2 - u)"]}
+      ],
+      "cues": [
+        {
+          "id": "positive_mixture_cue",
+          "predicate": "u + w == 0",
+          "meaning": "u >= 0"
+        },
+        {
+          "id": "hull_bound_cue",
+          "predicate": "u <= 1",
+          "meaning": "u <= 1"
+        }
+      ]
+    },
+    {
+      "id": "orbitope_sound",
+      "repair": [
+        {"when": "u <= -1", "value": ["-1", "w"]},
+        {"when": "-1 <= u <= 1", "value": ["u", "w"]},
+        {"when": "u >= 1", "value": ["1", "w"]}
+      ],
+      "cues": [
+        {
+          "id": "positive_mixture_cue",
+          "predicate": "u >= 0",
+          "meaning": "u >= 0"
+        },
+        {
+          "id": "hull_bound_cue",
+          "predicate": "u <= 1",
+          "meaning": "u <= 1"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    ["orbitope_defective", "orbitope_sound"]
+  ]
+}

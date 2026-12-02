@@ -10,14 +10,15 @@ Use [`dm.py`](dm.py) as the single entry point across all integrated engines, [`
 python3 tools/dm.py list
 python3 tools/dm.py doctor
 python3 tools/dm.py audit tools/examples/mixing_hull_audit.json
+python3 tools/dm.py audit tools/examples/mixing_hull_continuous_audit.json
+python3 tools/dm.py audit tools/examples/metric_positivity_proof.json
 python3 tools/dm.py audit tools/engines/multipoint_carrier_discovery/probes/p001.json
-python3 tools/dm.py audit tools/engines/symbolic_auditor/probes/04-premise-synthesis.json
 python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/transfer_05.json --engine compositional
 python3 tools/dm.py pipeline tools/substrate_synthesizer/inputs/loop5.json --engine uniform
 python3 tools/dm.py test all
 ```
 
-- `dm.py audit <spec.json>` auto-detects developer fixed-candidate specs (`dm.candidate/1`, `dm.bundle/1` with exact infix expressions and named coordinates—see [`tools/examples/mixing_hull_audit.json`](examples/mixing_hull_audit.json) auditing defective vs. repaired variants of the [Mixtures of Symmetries](../docs/domain-problems/mixing/README.md) convex-hull widget), raw finite fixed-candidate specs, symbolic/continuous candidate & premise-synthesis bundles (`symbolic_auditor`), universal visual-proof candidates (`free_visual_proofs`), 31-profile multi-point or two-point opaque finite models (`multipoint_carrier_discovery`, `carrier_discovery`), or multi-sorted finite structures (`pipeline.py`). Pass `--json` for full JSON output or `--out DIR` to save lowered specs and reports.
+- `dm.py audit <spec.json>` auto-detects ergonomic finite candidates (`dm.candidate/1`, `dm.bundle/1`—see [`tools/examples/mixing_hull_audit.json`](examples/mixing_hull_audit.json)), ergonomic exact continuous/semialgebraic candidates and premise-driven visual proofs (`dm.continuous/1`, `dm.proof/1` with human-readable polynomial/inequality infix expressions—see [`tools/examples/mixing_hull_continuous_audit.json`](examples/mixing_hull_continuous_audit.json) and [`tools/examples/metric_positivity_proof.json`](examples/metric_positivity_proof.json)), raw finite/continuous specs (`candidate_auditor`, `symbolic_auditor`), universal visual-proof candidates (`free_visual_proofs`), 31-profile multi-point or two-point opaque finite models (`multipoint_carrier_discovery`, `carrier_discovery`), or multi-sorted finite structures (`pipeline.py`). Pass `--json` for full JSON output or `--out DIR` to save lowered specs and reports.
 - `dm.py pipeline` runs compositional (`--engine compositional`) or uniform (`--engine uniform`) synthesis, checks the emitted bundle mathematically, extracts every scene's exact rational target coordinates, computes exact Voronoi drag margins $\delta/2$ and collision checks, computes exact squared scale-normalized and affinely preconditioned margins (`normalized_margin_sq`, `preconditioned_margin_sq`), and returns the exact non-scalarized joint Pareto frontier using law-set inclusion and exact rational margin comparisons.
 - `dm.py run <engine> [args...]` and `dm.py check <engine> [args...]` dispatch directly to any integrated engine or its checker in [`tools/engines/`](engines/README.md).
 

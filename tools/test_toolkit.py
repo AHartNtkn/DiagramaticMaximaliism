@@ -267,6 +267,41 @@ class ToolkitIntegrationTests(unittest.TestCase):
         self.assertEqual(sym_data["route"], "symbolic_auditor")
         self.assertEqual(sym_data["checker"]["status"], "ACCEPTED_CERTIFICATE")
 
+    def test_audit_ergonomic_continuous_and_proof_specs(self) -> None:
+        proof_spec = TOOLS_DIR / "examples" / "metric_positivity_proof.json"
+        pr_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(proof_spec), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        pr_data = json.loads(pr_proc.stdout)
+        self.assertTrue(pr_data["verified"])
+        proofs = {p["id"]: p for p in pr_data["report"]["result"]["proofs"]}
+        self.assertEqual(proofs["with_positive_metric"]["status"], "CERTIFIED_FREE_THEOREM")
+        self.assertEqual(proofs["with_positive_metric"]["minimal_supports"], [["metric_nonnegative"]])
+        self.assertEqual(proofs["without_metric_axiom"]["status"], "REJECTED_INSUFFICIENT_SUBSTRATE")
+
+        cont_spec = TOOLS_DIR / "examples" / "mixing_hull_continuous_audit.json"
+        ct_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(cont_spec), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        ct_data = json.loads(ct_proc.stdout)
+        self.assertTrue(ct_data["verified"])
+        audits = {a["id"]: a for a in ct_data["report"]["result"]["audits"]}
+        bad = audits["orbitope_defective"]
+        good = audits["orbitope_sound"]
+        bad_cues = {c["id"]: c for c in bad["cues"]}
+        good_cues = {c["id"]: c for c in good["cues"]}
+        self.assertFalse(bad_cues["positive_mixture_cue"]["warrant"]["holds"])
+        self.assertTrue(good_cues["positive_mixture_cue"]["warrant"]["holds"])
+        self.assertFalse(bad["views"][0]["commutes"])
+        self.assertTrue(good["views"][0]["commutes"])
+        self.assertEqual(ct_data["report"]["result"]["comparisons"][0]["verdict"], "right_dominates")
+
 
 if __name__ == "__main__":
     unittest.main()
