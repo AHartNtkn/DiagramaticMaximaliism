@@ -1,0 +1,111 @@
+{
+  "schema": "dm.bundle/1",
+  "contract": "mixing_z4_orbitope_hull_v1",
+  "grid": "2",
+  "viewport": ["-3", "3"],
+  "defaults": {
+    "space": {
+      "names": ["u", "w", "cert"],
+      "axes": [
+        [-2, 0, 2],
+        [-2, 0, 2],
+        [0, 1]
+      ],
+      "ambient": true,
+      "legal": "cert == (1 if abs(u) + abs(w) <= 2 else 0)"
+    },
+    "semantic": ["u", "w"],
+    "task": ["1 if abs(u) + abs(w) <= 2 else 0"],
+    "observation": ["u", "w"],
+    "base": ["u", "w"],
+    "laws": [
+      {
+        "id": "cert_matches_hull",
+        "test": "cert == (1 if abs(u) + abs(w) <= 2 else 0)"
+      }
+    ],
+    "local": ["u", "w", "1 if abs(u) + abs(w) <= 2 else 0"],
+    "repair": ["u", "w", "1 if abs(u) + abs(w) <= 2 else 0"],
+    "gestures": [
+      {
+        "id": "step_east",
+        "guard": "u < 2",
+        "next": ["u + 2", "w", "1 if abs(u + 2) + abs(w) <= 2 else 0"]
+      },
+      {
+        "id": "step_west",
+        "guard": "u > -2",
+        "next": ["u - 2", "w", "1 if abs(u - 2) + abs(w) <= 2 else 0"]
+      },
+      {
+        "id": "step_north",
+        "guard": "w < 2",
+        "next": ["u", "w + 2", "1 if abs(u) + abs(w + 2) <= 2 else 0"]
+      },
+      {
+        "id": "step_south",
+        "guard": "w > -2",
+        "next": ["u", "w - 2", "1 if abs(u) + abs(w - 2) <= 2 else 0"]
+      }
+    ],
+    "symmetries": [
+      {
+        "id": "rot90",
+        "next": ["-w", "u", "cert"]
+      },
+      {
+        "id": "reflect_x",
+        "next": ["-u", "w", "cert"]
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "mixing_defective",
+      "geometry": ["u / 2", "w / 2"],
+      "cues": [
+        {
+          "id": "hull_highlight",
+          "test": "abs(u + w) <= 2",
+          "meaning": "abs(u) + abs(w) <= 2"
+        }
+      ],
+      "views": [
+        {
+          "id": "summary_pane",
+          "names": ["l1_radius", "badge"],
+          "project": ["abs(u) + abs(w)", "cert"],
+          "repair": [
+            "2 if (badge == 1 and l1_radius > 2) else (4 if (badge == 0 and l1_radius <= 2) else l1_radius)",
+            "badge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixing_sound",
+      "geometry": ["u", "w"],
+      "cues": [
+        {
+          "id": "hull_highlight",
+          "test": "abs(u) + abs(w) <= 2",
+          "meaning": "abs(u) + abs(w) <= 2"
+        }
+      ],
+      "views": [
+        {
+          "id": "summary_pane",
+          "names": ["l1_radius", "badge"],
+          "project": ["abs(u) + abs(w)", "cert"],
+          "repair": [
+            "l1_radius",
+            "1 if l1_radius <= 2 else 0"
+          ]
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    ["mixing_defective", "mixing_sound"]
+  ]
+}

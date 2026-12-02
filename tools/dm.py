@@ -578,7 +578,8 @@ def cmd_list(as_json: bool = False) -> int:
         deps = f" [requires: {', '.join(s.optional_deps)}]" if s.optional_deps else " [pure stdlib]"
         print(f"  {s.name:26s}{deps}")
         print(f"      {s.summary}")
-    print("\nCross-module pipeline: python3 tools/dm.py pipeline <input.json> [--engine compositional|uniform]")
+    print("\nCross-module pipeline:  python3 tools/dm.py pipeline <input.json> [--engine compositional|uniform]")
+    print("Fixed-candidate audit:  python3 tools/dm.py audit <spec.json> [--json] [--out DIR]")
     return 0
 
 
@@ -671,6 +672,14 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("doctor", help="Check environment and verify all integrated engine files exist.")
 
+    p_audit = sub.add_parser(
+        "audit",
+        help="Audit a fixed interactive diagram candidate, visual proof, or opaque finite structure.",
+    )
+    p_audit.add_argument("input", type=Path, help="Specification JSON file (`dm.candidate/1`, `dm.bundle/1`, visual proof, or finite model).")
+    p_audit.add_argument("--json", action="store_true", dest="as_json", help="Emit full verified JSON report.")
+    p_audit.add_argument("--out", type=Path, default=None, help="Optional directory to save lowered input and verified report.")
+
     p_pipe = sub.add_parser("pipeline", help="Run cross-module carrier synthesis + Voronoi/conditioning geometric audit.")
     p_pipe.add_argument("input", type=Path, help="Finite multi-sorted structure JSON input.")
     p_pipe.add_argument("--engine", choices=("compositional", "uniform", "q59", "q55"), default="compositional")
@@ -693,6 +702,18 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_list(as_json=args.json)
     if args.cmd == "doctor":
         return cmd_doctor()
+    if args.cmd == "audit":
+        from audit import format_summary, run_audit, AuditSpecError
+        try:
+            result = run_audit(args.input, out_dir=args.out)
+        except (AuditSpecError, RuntimeError, OSError, json.JSONDecodeError) as exc:
+            print(f"audit error: {exc}", file=sys.stderr)
+            return 2
+        if args.as_json:
+            print(json.dumps(result, indent=2, sort_keys=True))
+        else:
+            print(format_summary(result))
+        return 0 if result["verified"] else 1
     if args.cmd == "pipeline":
         from pipeline import run_pipeline
         report = run_pipeline(args.input, engine_name=args.engine, out_dir=args.out, verify=not args.no_verify)

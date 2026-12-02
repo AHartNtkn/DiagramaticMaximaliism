@@ -133,6 +133,122 @@ class ToolkitIntegrationTests(unittest.TestCase):
         self.assertTrue(by_carrier["latin_table"]["absorption"]["qualifies"])
         self.assertGreaterEqual(by_carrier["latin_table"]["absorption"]["absorbed_laws"], 1)
         self.assertTrue(by_carrier["latin_table"]["geometry_audit"]["d2_well_posed"])
+        self.assertEqual(rep["provenance"], "isolated_checker_verified")
+        self.assertEqual(len(rep["input_sha256"]), 64)
+
+    def test_pipeline_exact_law_set_incomparability_and_provenance(self) -> None:
+        # Distinct law sets {L1, L2} vs {L3} must remain Pareto-incomparable (never compared by count)
+        rows = [
+            {
+                "scene_id": "many_laws",
+                "absorption": {"qualifies": True, "absorbed_laws": 2, "absorbed_law_set": ["L1", "L2"]},
+                "geometry_audit": {
+                    "d2_well_posed": True,
+                    "preconditioned_margin_sq": "1/3",
+                    "point_count": 4,
+                },
+            },
+            {
+                "scene_id": "other_law",
+                "absorption": {"qualifies": True, "absorbed_laws": 1, "absorbed_law_set": ["L3"]},
+                "geometry_audit": {
+                    "d2_well_posed": True,
+                    "preconditioned_margin_sq": "333333/1000000",
+                    "point_count": 4,
+                },
+            },
+            {
+                "scene_id": "strictly_dominated",
+                "absorption": {"qualifies": True, "absorbed_laws": 1, "absorbed_law_set": ["L1"]},
+                "geometry_audit": {
+                    "d2_well_posed": True,
+                    "preconditioned_margin_sq": "333333/1000000",
+                    "point_count": 4,
+                },
+            },
+        ]
+        front = pipeline._pareto_nondominated(rows)
+        self.assertEqual(front, ["many_laws", "other_law"])
+
+        # --no-verify must report honest unverified_external provenance
+        inp = TOOLS_DIR / "substrate_synthesizer" / "inputs" / "loop5.json"
+        unverified = pipeline.run_pipeline(inp, engine_name="uniform", verify=False)
+        self.assertFalse(unverified["isolated_checker_verified"])
+        self.assertEqual(unverified["provenance"], "unverified_external")
+
+    def test_audit_mixing_hull_bundle(self) -> None:
+        spec_path = TOOLS_DIR / "examples" / "mixing_hull_audit.json"
+        proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(spec_path), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        data = json.loads(proc.stdout)
+        self.assertTrue(data["verified"])
+        self.assertEqual(data["provenance"], "isolated_checker_verified")
+        self.assertEqual(data["route"], "fixed_candidate_auditor")
+
+        audits = {a["id"]: a for a in data["report"]["audits"]}
+        bad = audits["mixing_defective"]
+        good = audits["mixing_sound"]
+
+        # Bug 1: unwarranted cue on off-diagonal outside corners
+        self.assertEqual(len(bad["cues"][0]["warrant_bad"]), 2)
+        self.assertTrue(len(bad["cues"][0]["refutations"]) >= 1)
+        self.assertEqual(good["cues"][0]["warrant_bad"], [])
+
+        # Bug 2: non-commuting summary_pane repair vs commuting repair
+        self.assertEqual(bad["coupling"]["views"][0]["status"], "fail")
+        self.assertEqual(good["coupling"]["views"][0]["status"], "pass")
+
+        # Bug 3: coarse grid collision on defective vs adequate grid on sound
+        bad_mods = {m["id"]: m for m in bad["modalities"]}
+        good_mods = {m["id"]: m for m in good["modalities"]}
+        self.assertFalse(bad_mods["grid"]["adequate"])
+        self.assertTrue(good_mods["grid"]["adequate"])
+        self.assertEqual(bad["conditioning"]["grid_margin"]["value"], "0")
+        self.assertEqual(good["conditioning"]["grid_margin"]["value"], "1")
+
+        # Exact 21-axis comparison certifies mixing_sound dominates mixing_defective
+        comp = data["report"]["comparisons"][0]
+        self.assertEqual(comp["verdict"], "right_dominates")
+
+    def test_audit_rejects_floats_in_exact_specs(self) -> None:
+        import tempfile
+        import audit as dm_audit
+
+        bad_doc = '{"schema":"dm.candidate/1","id":"f","space":{"axes":[[0,0.5]]},"semantic":["x0"],"task":["x0"],"observation":["x0"]}'
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "float_spec.json"
+            p.write_text(bad_doc, encoding="utf-8")
+            with self.assertRaises(dm_audit.AuditSpecError):
+                dm_audit.run_audit(p)
+
+    def test_audit_auto_routes_visual_proof_and_carrier_discovery(self) -> None:
+        vp_probe = TOOLS_DIR / "engines" / "free_visual_proofs" / "probes" / "midpoint.json"
+        vp_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(vp_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        vp_data = json.loads(vp_proc.stdout)
+        self.assertTrue(vp_data["verified"])
+        self.assertEqual(vp_data["route"], "free_visual_proofs")
+        self.assertEqual(vp_data["checker"]["verdict"], "CERTIFIED_FREE_THEOREM")
+
+        cd_probe = TOOLS_DIR / "engines" / "carrier_discovery" / "probes" / "01_rectangular.spec.json"
+        cd_proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "dm.py"), "audit", str(cd_probe), "--json"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        cd_data = json.loads(cd_proc.stdout)
+        self.assertTrue(cd_data["verified"])
+        self.assertEqual(cd_data["route"], "carrier_discovery")
+        self.assertEqual(cd_data["checker"]["pareto_points"], 6)
 
 
 if __name__ == "__main__":

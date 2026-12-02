@@ -3,21 +3,22 @@
 
 Composes previously siloed capabilities into one exact end-to-end workflow:
   1. Tag-free structure discovery & law-absorbing carrier synthesis
-     (`Q59` compositional synthesizer built on `Q55` `substrate_synthesizer`,
-     or `Q55` baseline directly), emitting `Q56` universal law-absorption
-     ledgers and `Q58` parallel spatial quality metrics.
+     (compositional or uniform synthesizer), emitting universal law-absorption
+     ledgers and parallel spatial quality metrics.
   2. Isolated standalone verification (`python3 -I checker.py`).
-  3. Exact rational geometric audit bridging `Q69` (Dragology `D2` Voronoi
-     drag margin delta/2 & target-collision detection) and `Q75` (scale-normalized
-     finite-resolution margin mu_Phi, condition number kappa_Phi, safe quantization
-     grid step eps_max, and lawful anisotropic affine chart preconditioning).
-  4. Unified multi-criteria Pareto ranking combining Q56 absorbed laws,
-     Q58 parallel spatial metrics, Q69 D2 well-posedness, and Q75 conditioning.
+  3. Exact rational geometric audit bridging declarative dragging (`D2` Voronoi
+     drag margin delta/2 & target-collision detection) and finite-resolution
+     chart conditioning (exact squared scale-normalized margins, condition
+     numbers, safe quantization grid steps, and lawful anisotropic affine
+     preconditioning).
+  4. Unified non-scalarized Pareto ranking using exact law-set inclusion,
+     exact rational squared preconditioned margin, and point count.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import math
@@ -59,8 +60,26 @@ def _extract_scene_points(scene: dict[str, Any]) -> list[tuple[str, Fraction, Fr
     return pts
 
 
+def _fmt_frac(value: Fraction | None) -> str | None:
+    if value is None:
+        return None
+    return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
+
+
+def _parse_frac_opt(value: Any) -> Fraction | None:
+    if value is None:
+        return None
+    if isinstance(value, Fraction):
+        return value
+    return Fraction(str(value))
+
+
 def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
-    """Compute exact Q69 (D2 Voronoi) and Q75 (conditioning/preconditioning) metrics."""
+    """Compute exact rational Voronoi separation and finite-resolution conditioning metrics.
+
+    Exact proof/Pareto fields use reduced rational strings (`*_sq`, `norm_tag: "L2_squared"`).
+    Rounded decimal fields are display statistics only and are never used in Pareto dominance.
+    """
     pts = _extract_scene_points(scene)
     n = len(pts)
     if n < 2:
@@ -69,7 +88,10 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
             "unique_point_count": n,
             "collision_pairs": 0,
             "d2_well_posed": n <= 1,
+            "norm_tag": "L2_squared",
             "min_sep_sq": None,
+            "normalized_margin_sq": None,
+            "preconditioned_margin_sq": None,
             "voronoi_margin": None,
             "bbox": None,
             "normalized_margin": None,
@@ -79,7 +101,6 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
             "preconditioning_gain": 1.0,
         }
 
-    # Exact pairwise separation & collision detection (Q69)
     xs = [p[1] for p in pts]
     ys = [p[2] for p in pts]
     min_x, max_x = min(xs), max(xs)
@@ -94,7 +115,6 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
     unique_coords = list(coord_groups.keys())
     collision_pairs = sum(c * (c - 1) // 2 for c in coord_groups.values() if c > 1)
 
-    # Exact minimum positive squared separation among distinct coordinates
     min_d2: Fraction | None = None
     if len(unique_coords) >= 2:
         for i in range(len(unique_coords)):
@@ -112,10 +132,13 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
             "unique_point_count": len(unique_coords),
             "collision_pairs": collision_pairs,
             "d2_well_posed": False,
-            "min_sep_sq": "0" if collision_pairs > 0 else (str(min_d2) if min_d2 is not None else "0"),
+            "norm_tag": "L2_squared",
+            "min_sep_sq": "0" if collision_pairs > 0 else (_fmt_frac(min_d2) if min_d2 is not None else "0"),
+            "normalized_margin_sq": "0",
+            "preconditioned_margin_sq": "0",
             "distinct_min_sep": round(math.sqrt(float(min_d2)), 6) if min_d2 else 0.0,
             "voronoi_margin": 0.0,
-            "bbox": {"dx": str(dx), "dy": str(dy)},
+            "bbox": {"dx": _fmt_frac(dx), "dy": _fmt_frac(dy)},
             "normalized_margin": 0.0,
             "condition_number": None,
             "safe_grid_step": 0.0,
@@ -124,6 +147,7 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
             "effective_delta": effective_delta,
         }
 
+    mu_raw_sq = min_d2 / (span * span)
     delta = math.sqrt(float(min_d2))
     span_f = float(span)
     mu_raw = delta / span_f
@@ -131,8 +155,7 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
     voronoi_margin = delta / 2.0
     safe_grid_step = delta / (2.0 * math.sqrt(2.0))
 
-    # Lawful anisotropic affine chart preconditioning onto [0, 1]^2 (Q75)
-    # Preserves axis-aligned order, collinearity, and grid structure while removing aspect stretch.
+    # Lawful anisotropic affine chart preconditioning onto [0, 1]^2
     if dx > 0 and dy > 0:
         pre_d2: Fraction | None = None
         norm_pts = [((x - min_x) / dx, (y - min_y) / dy) for (x, y) in unique_coords]
@@ -143,19 +166,26 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
                 d2 = (xi - xj) * (xi - xj) + (yi - yj) * (yi - yj)
                 if pre_d2 is None or d2 < pre_d2:
                     pre_d2 = d2
-        mu_pre = math.sqrt(float(pre_d2)) if pre_d2 is not None else mu_raw
+        mu_pre_sq = pre_d2 if pre_d2 is not None else mu_raw_sq
+        mu_pre = math.sqrt(float(mu_pre_sq))
     else:
+        mu_pre_sq = mu_raw_sq
         mu_pre = mu_raw
 
+    gain_sq = (mu_pre_sq / mu_raw_sq) if mu_raw_sq > 0 else Fraction(1)
     gain = (mu_pre / mu_raw) if mu_raw > 0 else 1.0
     return {
         "point_count": n,
         "unique_point_count": len(unique_coords),
         "collision_pairs": 0,
         "d2_well_posed": True,
-        "min_sep_sq": str(min_d2),
+        "norm_tag": "L2_squared",
+        "min_sep_sq": _fmt_frac(min_d2),
+        "normalized_margin_sq": _fmt_frac(mu_raw_sq),
+        "preconditioned_margin_sq": _fmt_frac(mu_pre_sq),
+        "preconditioning_gain_sq": _fmt_frac(gain_sq),
         "voronoi_margin": round(voronoi_margin, 6),
-        "bbox": {"dx": str(dx), "dy": str(dy)},
+        "bbox": {"dx": _fmt_frac(dx), "dy": _fmt_frac(dy)},
         "aspect_ratio": round(float(max(dx, dy) / min(dx, dy)), 4) if dx > 0 and dy > 0 else None,
         "normalized_margin": round(mu_raw, 6),
         "condition_number": round(kappa_raw, 4),
@@ -165,21 +195,39 @@ def audit_scene_geometry(scene: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _canonical_law_id(entry: Any) -> str:
+    if isinstance(entry, str):
+        return entry
+    if isinstance(entry, dict):
+        law = str(entry.get("law") or entry.get("id") or "")
+        scope = entry.get("scope")
+        if scope is not None:
+            return f"{law}::{json.dumps(scope, sort_keys=True, separators=(',', ':'))}"
+        return law
+    return json.dumps(entry, sort_keys=True, separators=(",", ":"))
+
+
 def _scene_ledger_summary(scene: dict[str, Any]) -> dict[str, Any]:
     ledger = scene.get("ledger") or {}
     counts = {"A": 0, "L": 0, "E": 0, "U": 0}
+    absorbed_set: set[str] = set()
     if "entries" in ledger:
         for e in ledger.get("entries") or []:
             st = e.get("status")
             if st in counts:
                 counts[st] += 1
+            if st == "A":
+                absorbed_set.add(_canonical_law_id(e))
     else:
+        for item in ledger.get("absorbed") or []:
+            absorbed_set.add(_canonical_law_id(item))
         counts["A"] = len(ledger.get("absorbed") or [])
         counts["E"] = len(ledger.get("external") or [])
     return {
         "qualifies": bool(ledger.get("qualifies", False)),
         "counts": counts,
         "absorbed_laws": counts["A"],
+        "absorbed_law_set": sorted(absorbed_set),
     }
 
 
@@ -195,9 +243,39 @@ def _load_module(module_name: str, file_path: Path, sys_dir: Path) -> Any:
     return mod
 
 
+def _exact_dominates(b: dict[str, Any], a: dict[str, Any]) -> bool:
+    """Exact non-scalarized dominance:
+    - law-set inclusion (never raw count comparison),
+    - exact rational L2_squared preconditioned margin (None only comparable with None),
+    - nonincreasing point_count,
+    with at least one strict improvement.
+    """
+    laws_a = set(a["absorption"].get("absorbed_law_set") or [])
+    laws_b = set(b["absorption"].get("absorbed_law_set") or [])
+    if not laws_a.issubset(laws_b):
+        return False
+
+    m_a = _parse_frac_opt(a["geometry_audit"].get("preconditioned_margin_sq"))
+    m_b = _parse_frac_opt(b["geometry_audit"].get("preconditioned_margin_sq"))
+    if (m_a is None) != (m_b is None):
+        return False
+    if m_a is not None and m_b is not None and m_b < m_a:
+        return False
+
+    pts_a = int(a["geometry_audit"]["point_count"])
+    pts_b = int(b["geometry_audit"]["point_count"])
+    if pts_b > pts_a:
+        return False
+
+    strict_laws = laws_a < laws_b
+    strict_margin = (m_a is not None and m_b is not None and m_b > m_a)
+    strict_pts = pts_b < pts_a
+    return strict_laws or strict_margin or strict_pts
+
+
 def _pareto_nondominated(rows: list[dict[str, Any]]) -> list[Any]:
-    """Compute unweighted Pareto frontier maximizing (absorbed_laws, preconditioned_margin)
-    and minimizing (point_count) among qualifying, D2-well-posed scenes."""
+    """Compute exact non-scalarized Pareto frontier via law-set inclusion, exact rational
+    preconditioned_margin_sq, and point_count among qualifying, well-posed scenes."""
     candidates = [
         r for r in rows
         if r["absorption"]["qualifies"] and r["geometry_audit"]["d2_well_posed"]
@@ -206,23 +284,10 @@ def _pareto_nondominated(rows: list[dict[str, Any]]) -> list[Any]:
         candidates = rows
     front: list[Any] = []
     for a in candidates:
-        va = (
-            a["absorption"]["absorbed_laws"],
-            a["geometry_audit"]["preconditioned_margin"] or 0.0,
-            -a["geometry_audit"]["point_count"],
+        dominated = any(
+            b["scene_id"] != a["scene_id"] and _exact_dominates(b, a)
+            for b in candidates
         )
-        dominated = False
-        for b in candidates:
-            if b["scene_id"] == a["scene_id"]:
-                continue
-            vb = (
-                b["absorption"]["absorbed_laws"],
-                b["geometry_audit"]["preconditioned_margin"] or 0.0,
-                -b["geometry_audit"]["point_count"],
-            )
-            if all(bi >= ai for bi, ai in zip(vb, va)) and any(bi > ai for bi, ai in zip(vb, va)):
-                dominated = True
-                break
         if not dominated:
             front.append(a["scene_id"])
     return front
@@ -273,7 +338,7 @@ def run_pipeline(
             except json.JSONDecodeError:
                 checker_output = (proc.stdout + "\n" + proc.stderr).strip()
 
-    # Audit every synthesized scene with exact Q69 Voronoi + Q75 conditioning metrics
+    # Audit every synthesized scene with exact rational Voronoi + conditioning metrics
     scenes_report: list[dict[str, Any]] = []
     for scene in bundle.get("scenes", []):
         sid = scene.get("id")
@@ -289,10 +354,21 @@ def run_pipeline(
             }
         )
 
+    canonical_input = json.dumps(raw, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    input_sha256 = hashlib.sha256(canonical_input.encode("utf-8")).hexdigest()
+    if not verify:
+        provenance = "unverified_external"
+    elif checker_verified:
+        provenance = "isolated_checker_verified"
+    else:
+        provenance = "verification_failed"
+
     report = {
         "schema": "dm-pipeline-v1",
         "input": str(input_path),
+        "input_sha256": input_sha256,
         "engine": engine_name,
+        "provenance": provenance,
         "isolated_checker_verified": checker_verified,
         "checker_summary": (
             checker_output.get("status", checker_output.get("ok"))
