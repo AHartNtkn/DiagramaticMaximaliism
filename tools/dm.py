@@ -887,6 +887,10 @@ def main(argv: list[str] | None = None) -> int:
     p_design.add_argument("input", type=Path, help="dm.design/1 brief or a supported native subject and task")
     p_design.add_argument("--out", type=Path, help="New directory for the report, diagram and replayable evidence")
     p_design.add_argument("--json", action="store_true", help="Print the full design report")
+    p_compare = sub.add_parser("compare", help="Compare the evidence visible in rendered SVG figures.")
+    p_compare.add_argument("input", type=Path, help="A diagram comparison brief")
+    p_compare.add_argument("--out", type=Path, help="New directory for the comparison and its SVG files")
+    p_compare.add_argument("--json", action="store_true", help="Print a machine-readable summary")
     p_audit = sub.add_parser(
         "audit",
         help="Audit a fixed interactive diagram candidate, visual proof, or opaque finite structure.",
@@ -940,6 +944,19 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         print(json.dumps(result, indent=2) if args.json else format_design(result))
         return 0 if result["verified"] else 2
+    if args.cmd == "compare":
+        from design import run_comparison
+        try:
+            result = run_comparison(args.input, args.out)
+        except (ValueError, OSError) as exc:
+            print(f"comparison error: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(result, indent=2))
+        else:
+            print(f"{result['status']}  {result['supported']}/{result['candidates']} figures analyzed")
+            print(f"Comparison: {Path(result['output']) / 'index.html'}")
+        return 2 if result["status"] == "UNSUPPORTED" else 0
     if args.cmd == "audit":
         from audit import format_summary, run_audit, AuditSpecError
         try:

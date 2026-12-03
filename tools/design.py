@@ -1,4 +1,5 @@
 """Design a checked diagram or compare readings from a mathematical subject and task."""
+from contextlib import contextmanager
 from pathlib import Path
 import json
 import subprocess
@@ -15,6 +16,10 @@ REFINEMENT = TOOLS / "refinement_diagrams"
 # Each public task specifies the observable mathematical outcome. The native
 # format is an implementation choice made by the dispatcher.
 FAMILIES = {
+    "finite_transition_system": (
+        "distinguish_states", None, {"states", "edits", "observations"}, set(), {"readings"}),
+    "moving_line_segment": (
+        "prove_intersection", None, {"slope", "intercept", "segment", "parameter_domain"}, set(), set()),
     "finite_projection": ("edit_outcomes", "system", {"S", "T", "pi", "edits"}, set(), set()),
     "predicate_table": ("implication", "finite", {"objects", "predicates"}, set(), {"queries"}),
     "quadratic_form": ("nonnegativity", "quadratic", {"A"}, {"change"}, set()),
@@ -23,6 +28,14 @@ FAMILIES = {
                          {"window", "tasks", "profiles"}),
 }
 CONVENTIONS = {
+    "distinguish_states": (
+        "Finite states, named partial edits, and the observations requested by the task.",
+        "The coarsest classes preserving those readings and edit availability under every finite sequence, and a distinguishing experiment for each separated pair.",
+        "Each named edit is deterministic where enabled. The guarantee concerns observable behavior for this task; a selected original state can carry additional information."),
+    "prove_intersection": (
+        "A moving line, a fixed horizontal segment, and a parameter interval with exact rational coefficients and bounds.",
+        "A checked classification of the original intersection claim and its geometric witnesses over the parameter interval.",
+        "This construction covers a single real parameter and a horizontal segment. The display distinguishes false claims, failed witness constructions and unresolved searches."),
     "edit_outcomes": (
         "The source and target states, their projection and the named partial edits.",
         "The view of each fibre, its enabled and disabled outcomes and one source witness per outcome.",
@@ -82,7 +95,8 @@ def prepare(raw):
     if goal != supported:
         return None, goal, "INCOMPATIBLE", f"The {goal!r} task requires a different kind of subject than {kind!r}."
     record_fields(subject, required | {"kind"}, optional, "subject")
-    record_fields(task, requested | {"kind"}, {"search"} if goal == "compare_readings" else set(), "task")
+    task_options = {"compare_readings": {"search"}, "prove_intersection": {"max_cells"}}
+    record_fields(task, requested | {"kind"}, task_options.get(goal, set()), "task")
     subject = {k: v for k, v in subject.items() if k != "kind"}
     task = {k: v for k, v in task.items() if k != "kind"}
     if goal == "implication":
@@ -90,6 +104,10 @@ def prepare(raw):
             record_fields(query, {"premises", "conclusion"}, set(), path)
     if goal == "compare_readings":
         bound = {"subject": {"schema": "q110.spec.v1", **subject}, **task}
+    elif goal == "prove_intersection":
+        bound = brief
+    elif native is None:
+        bound = {**subject, **task}
     else:
         bound = {"kind": native, **subject, **task}
     return bound, goal, None, None
@@ -128,6 +146,8 @@ def refinement(spec, directory):
 
 def reading_design(spec, directory):
     summary = carrier_readings.compare_readings(spec, directory)
+    from reading_viewer import write_reading_viewer
+    write_reading_viewer(spec, directory, summary)
     readings = []
     for comparison in summary["comparisons"]:
         report = load_exact_json(directory / comparison["readings"])
@@ -143,9 +163,9 @@ def reading_design(spec, directory):
                     "comparisons": readings}
 
 
-def run_design(source, out_dir=None):
-    raw = load_exact_json(Path(source))
-    spec, goal, status, reason = prepare(raw)
+@contextmanager
+def output_bundle(out_dir, prefix):
+    """Publish a complete generated bundle only after its producer succeeds."""
     if out_dir is not None:
         destination = Path(out_dir).resolve()
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -153,30 +173,56 @@ def run_design(source, out_dir=None):
             raise ValueError(f"Choose a new output directory. {destination} already exists.")
         parent = destination.parent
     else:
+        destination = None
         parent = None
-    with tempfile.TemporaryDirectory(prefix="dm-design-stage-", dir=parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix=f"dm-{prefix}-stage-", dir=parent) as temporary:
         directory = Path(temporary) / "output"
         directory.mkdir()
+        if destination is None:
+            destination = Path(tempfile.mkdtemp(prefix=f"dm-{prefix}-")) / "bundle"
+        try:
+            yield directory, destination
+            directory.rename(destination)
+        finally:
+            if out_dir is None and not destination.exists():
+                destination.parent.rmdir()
+
+
+def run_design(source, out_dir=None):
+    raw = load_exact_json(Path(source))
+    spec, goal, status, reason = prepare(raw)
+    with output_bundle(out_dir, "design") as (directory, destination):
         write(directory / "brief.json", raw)
         if spec is None:
             result = {"status": status, "reason": reason, "verified": False}
         else:
             if goal == "compare_readings":
                 status, analysis = reading_design(spec, directory)
+            elif goal == "distinguish_states":
+                from finite_task_view import design_transition_view
+                status, analysis = design_transition_view(spec, directory)
+            elif goal == "prove_intersection":
+                from proof_viewer import build
+                analysis = dict(build(spec, directory))
+                status = analysis.pop("status")
             else:
                 status, analysis = refinement(spec, directory)
             supplied, derived, limits = CONVENTIONS[goal]
-            if status in ("INCONCLUSIVE", "UNSUPPORTED_HANDOFF", "NO_ELIGIBLE_CHART"):
+            if goal == "compare_readings" and status in ("INCONCLUSIVE", "UNSUPPORTED_HANDOFF", "NO_ELIGIBLE_CHART"):
                 derived = "A checked carrier-search report. No eligible chart was passed to the reader comparison."
             result = {"status": status, "task": goal, "verified": True, "supplied": supplied,
                       "derived": derived, "limits": limits, **analysis}
-        if out_dir is None:
-            destination = Path(tempfile.mkdtemp(prefix="dm-design-")) / "bundle"
         result["output"] = str(destination)
         result["artifacts"] = sorted(p.name for p in directory.iterdir()) + ["report.json"]
         write(directory / "report.json", result)
-        directory.rename(destination)
     return result
+
+
+def run_comparison(source, out_dir=None):
+    from rendered_quality.presentation import compare_figures
+    with output_bundle(out_dir, "compare") as (directory, destination):
+        summary = compare_figures(Path(source), directory)
+    return {**summary, "output": str(destination)}
 
 
 def format_design(report):
@@ -184,6 +230,9 @@ def format_design(report):
     for key in ("reason", "supplied", "derived", "limits"):
         if key in report:
             lines.append(f"{key.capitalize()}: {report[key]}")
+    if "class_count" in report:
+        lines.append(f"{report['class_count']} observable classes; "
+                     f"{report['distinguished_pair_count']} distinguishable source pairs.")
     for row in report.get("results", []):
         lines.append(f"{row['claim']}: {row['verdict']}")
         if row.get("witness_object") is not None:

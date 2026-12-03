@@ -12,14 +12,20 @@ Run this example from the repository root, choosing a fresh output directory. Th
 python3 tools/dm.py design tools/examples/briefs/history-undo.json --out /tmp/dm-history
 ```
 
-To use your own subject, choose a supported task and replace the example data. The design brief also covers subjects that require a different mathematical method. [Write a brief](docs/domain-problems/brief.md) · [Design guide](docs/domain-problems/README.md)
+If you know the source operations and what the reader needs to observe, the toolkit can also derive the projection. Run the state-distinction brief to see which states stay distinguishable after future edits. To use your own subject, choose a supported task and replace the example data. The design brief also covers subjects that require a different mathematical method. [Write a brief](docs/domain-problems/brief.md) · [Design guide](docs/domain-problems/README.md)
 
 | What should the reader be able to do? | Executable brief |
 | --- | --- |
+| Derive the distinctions needed under future edits and play a sequence that separates two states | [State-distinction brief](tools/examples/briefs/transition-view.json) |
 | Follow an edit across a map between different kinds of objects | [Histories and counts](tools/examples/briefs/history-undo.json) · [Whole sequences and retained selections](tools/engines/linked_witness_views/README.md) |
 | Read a valid implication from a figure or identify an object that refutes it | [Finite predicate table](tools/examples/briefs/finite-implication.json) |
 | Establish nonnegativity of a rational quadratic form or find a negative direction | [Quadratic form](tools/examples/briefs/quadratic.json) |
 | Choose readings that distinguish the states needed for a task on a polynomial model | [Calibration readings](tools/examples/briefs/calibration.json) · [Worked calculation](docs/domain-problems/carrier-readings.md) |
+| Inspect a moving geometric proof, change its parameter, and see which step or claim survives | [Line and segment](tools/examples/briefs/moving-intersection.json) |
+
+## Compare the rendered figures
+
+Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json --out /tmp/dm-relations` and open `index.html` in that directory. Select a judgment to see which marks support it and which intersections merely reflect the layout. A second example tests whether the evidence for a wire-free area proof survives in the final SVG. [Figures, evidence and replay commands](tools/roadmap.md)
 
 ## Use the results
 

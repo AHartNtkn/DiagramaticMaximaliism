@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TASK}} · Diagram comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203042;background:#f5f4f0;font:16px/1.5 "Source Sans 3",Arial,sans-serif}
+main{max-width:1450px;margin:auto;padding:clamp(1.1rem,3vw,3.25rem)}h1,h2,h3,p{margin-top:0}
+h1{font:600 clamp(2rem,4vw,3.6rem)/1.1 "Source Sans 3",Arial,sans-serif;letter-spacing:-.035em;margin-bottom:.55rem}h2{font-size:1.4rem;margin-bottom:.15rem}
+header{border-bottom:1px solid #9da8ae;padding-bottom:1rem}header p{max-width:75ch;margin-bottom:.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1rem;margin-top:1.25rem}
+article{padding:1rem;background:white;border:1px solid #c4cbce;border-radius:4px;min-width:0}
+.verdict,.missing{font-size:.92rem;color:#465d67}.picture{overflow:auto;min-height:10rem;max-height:32rem;background:white;border:1px solid #d8dfe1;margin:.8rem 0}
+.art{width:max-content;margin:auto;line-height:0;position:relative}.art img{display:block;max-width:none}
+.overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}.mark,.point{position:absolute;border:2px dashed #822752;box-shadow:0 0 0 1px white;min-width:4px;min-height:4px}
+.point{width:14px;height:14px;border-radius:50%;border-style:solid;background:#fff5;transform:translate(-50%,-50%)}
+h3{font-size:1rem;margin:1rem 0 .4rem}.judgments button{display:block;border:0;border-left:3px solid #c1c9cc;text-align:left;padding:.45rem .6rem;background:#f4f6f7;color:#25364a;font:inherit;font-size:.9rem;width:100%;margin:.22rem 0;cursor:pointer}
+.judgments button[aria-pressed=true]{background:#f4e6ed;border-color:#822752}.judgments button:focus-visible,a:focus-visible{outline:3px solid #245e85;outline-offset:2px}
+.explanation{font-size:.92rem;margin:.7rem 0 0}.explanation span{display:block;color:#515f6c}.scope{margin:1.25rem 0 .65rem}.metrics{font-size:.86rem;color:#42545d;margin:.6rem 0}.metrics strong{color:#203042}
+footer{display:flex;gap:1.2rem;flex-wrap:wrap;border-top:1px solid #c4cbce;padding-top:1rem;margin-top:1.4rem}a{color:#215878}
+</style>
+<main><header><h1>{{TASK}}</h1><p>{{DESCRIPTION}}</p><p>Declared resolution: {{RESOLUTION}} SVG units. Select a reading or a visual event to highlight its marks. Figures use their audited native size and can be scrolled horizontally.</p></header>
+<div class="cards">{{CARDS}}</div><section aria-label="Comparison"><h2 class="scope">Comparison under this reader</h2><div id="comparison"></div></section>
+<footer><a href="report.json">Full judgments and coordinates</a><a href="replay.json">Replay brief</a></footer></main>
+<script type="application/json" id="input">{{REPORT}}</script>
+<script>
+"use strict";
+const report = JSON.parse(document.getElementById("input").textContent);
+const pretty = value => String(value).replace(/[_-]/g," ");
+function element(tag,text) { const node=document.createElement(tag);node.textContent=text;return node; }
+function select(card, finding, button, result) {
+  card.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  const overlay=card.querySelector(".overlay"), info=card.querySelector(".explanation");
+  info.replaceChildren(element("strong",finding.reason || finding.description || finding.label || pretty(finding.id || finding.kind)));
+  if (finding.marks && finding.marks.length) info.append(element("span","Marks: "+finding.marks.join(", ")));
+  if (!overlay) return;
+  overlay.replaceChildren();
+  const viewport=result.viewport;
+  if (!Array.isArray(viewport)) return;
+  const [w,h]=viewport, boxes=result.boxes || {};
+  for (const id of finding.marks || []) {
+    const b=boxes[id];
+    if (!Array.isArray(b) || b.length!==4) continue;
+    const mark=element("span","");
+    mark.className="mark";mark.dataset.mark=id;
+    Object.assign(mark.style,{left:(100*b[0]/w)+"%",top:(100*b[1]/h)+"%",width:(100*(b[2]-b[0])/w)+"%",height:(100*(b[3]-b[1])/h)+"%"});
+    overlay.append(mark);
+  }
+  // Highlight a copy of the audited mark itself. Bounding rectangles also
+  // locate a clipped or hidden mark whose original paint cannot be visible.
+  const img=card.querySelector(".art img");
+  if (!img.dataset.original) img.dataset.original=img.src;
+  const bytes=Uint8Array.from(atob(img.dataset.original.split(",")[1]), c=>c.charCodeAt(0));
+  const svg=new DOMParser().parseFromString(new TextDecoder().decode(bytes),"image/svg+xml");
+  for (const id of finding.marks || []) {
+    const mark=svg.getElementById(id);
+    if (!mark) continue;
+    if (mark.localName==="text") mark.setAttribute("fill","#822752");
+    else {mark.setAttribute("stroke","#822752"); mark.setAttribute("stroke-width","3");}
+  }
+  img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  const xy=finding.point;
+  if (Array.isArray(xy) && xy.length===2) {
+    const mark=element("span","");mark.className="point";mark.style.left=(100*xy[0]/w)+"%";mark.style.top=(100*xy[1]/h)+"%";overlay.append(mark);
+  }
+}
+for (const card of document.querySelectorAll("article[data-name]")) {
+  const result=report.designs[card.dataset.name], controls=card.querySelector(".judgments");
+  if (String(result.status).toLowerCase()!=="supported") {
+    controls.append(element("p",result.reason || "No verified readings for this drawing."));continue;
+  }
+  const m=result.metrics;
+  const metrics=element("p","Failed readings "+m.failed_readings+" · Incidental cues "+m.incidental_events+" · Worst-case inspections "+m.inspection_bound+" · Inspection sites "+m.inspection_sites);
+  metrics.className="metrics"; controls.append(metrics);
+  for (const [heading,group] of [["Incidental cues",result.events.filter(e=>e.role==="incidental")],["Requested readings",result.readings]]) {
+    if (!group || !group.length) continue;
+    controls.append(element("h3",heading));
+    for (const finding of group) {
+      const prefix=finding.role?pretty(finding.role):finding.ok?"Available":"Unavailable";
+      const button=element("button",prefix+" · "+pretty(finding.label || finding.kind || finding.id));
+      button.type="button";button.setAttribute("aria-pressed","false");
+      button.onclick=()=>select(card,finding,button,result);
+      controls.append(button);
+    }
+  }
+}
+const summary=document.getElementById("comparison");
+const pairs=report.dominance || [];
+summary.append(element("p",pairs.length ? "A design with all requested readings ranks above an inadequate one. Among adequate designs, dominance means no higher cost in incidental cues, worst-case inspections or inspection sites, and a lower cost on at least one." : "No strict dominance was established among the supported depictions under the compared measures."));
+for (const [better,worse] of pairs) summary.append(element("div",better+" dominates "+worse+"."));
+</script>
+</html>

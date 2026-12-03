@@ -1,27 +1,38 @@
-# Toolkit engineering priorities
+# Derive a view and inspect its evidence
 
-These projects use existing mathematical results. A project is complete when someone can submit a fresh subject or claim through the documented entry point, inspect the resulting figure, and replay its evidence against their input. The [research frontier](../docs/research/README.md) tracks the broader theorems.
+Run the examples from the repository root. Choose a fresh output directory for each run. Design briefs produce `diagram.html` and `report.json`. The rendered comparison produces `index.html`, the figures and a replayable comparison brief.
 
-## 1. Derive an editable view from a finite subject and task
+## Derive an editable view
 
-Give the designer one place to specify states, named partial operations and observations. Let them ask which distinctions must remain visible to read the observations after any sequence of operations, including whether an operation is enabled. Derive the coarsest stable partition, use its classes as the target of the linked view, and let the user select an original state or a whole class. For two states that must remain separate, show an observation or a sequence of operations that reveals the difference. Distinguishability and minimality concern this task. Other tasks can require other drawings of the same subject.
+```sh
+python3 tools/dm.py design tools/examples/briefs/transition-view.json --out /tmp/dm-cycle
+python3 tools/finite_task_view.py check tools/examples/briefs/transition-view.json /tmp/dm-cycle
+```
 
-The finite solvers already compute task-sufficient partitions. The linked-view engine already checks whole executions and renders selections, fibres and edits. The engineering work is to pass the actual derived projection to that renderer through the design command and check the answers against the designer’s original brief. [Task-conditioned synthesis](engines/task_carrier_synthesis/README.md) · [Linked witness views](engines/linked_witness_views/README.md)
+Four states form a cycle under `advance`. With `at_origin` as the task reading, the figure needs four classes. Compare east and south. Advance both twice. South reaches the origin while east reaches west. Change the task to `"readings": ["alternating"]` in a copy of the same brief and rerun. The output has two classes and advancing toggles between them. The subject, operations and available observations are identical in both runs.
 
-**Acceptance test.** Supply four unnamed states in a successor cycle, a mark on alternating states, and the task of reading that mark after any number of steps. The generated view has two states with a toggle between them. Change only the mark to select one state. The new view needs four positions because the distance to the next marked state distinguishes each one. Require a playable distinguishing sequence, unchanged answers after renaming, and a second input where enabledness alone separates two states. The author supplies no target set, projection or coordinates.
+Give your own names to the states, provide an observation value for each state, and list each edit as a partial map. An omitted transition is disabled. A missing transition can separate two states even if their current readings agree. The output binds a projection back to the original states and includes a distinguishing sequence for each separated pair. The quotient is minimal for the chosen readings and enabledness under finite command sequences. The linked interface also lets the user choose an individual source state. [Input](examples/briefs/transition-view.json) · [Linked witness views](engines/linked_witness_views/README.md)
 
-## 2. Compare the diagrams the user actually sees
+## Compare what the final figures show
 
-Generate or accept two depictions of the same task. For a supported subset of the toolkit’s SVG output, read the final mark geometry, labels, transforms and clipping. Use the renderer’s correspondence between marks and source objects to test which visible relations support an inference. Let the designer select a judgment and see the evidence, an incidental cue, or an example where the cue misleads. Report comparisons under stated reading operations and resolution. Keep alternatives when neither wins on all requested measures.
+```sh
+python3 tools/dm.py compare tools/rendered_quality/examples/relation.json --out /tmp/dm-relation
+python3 tools/dm.py compare tools/rendered_quality/examples/area-tiling.json --out /tmp/dm-tiling
+python3 tools/dm.py compare /tmp/dm-tiling/replay.json --out /tmp/dm-tiling-replay
+```
 
-The spatial-quality engine measures warrant and inspection costs once it receives a scene and the available observations. The missing connection is from the rendered figure to those observations. [Spatial-quality engine](engines/spatial_quality/README.md) · [Diagram quality across media](../docs/domain-problems/diagram-quality.md)
+In `index.html`, select a judgment and inspect the marks it depends on in each figure. For a finite relation, compare the incidence evidence with the crossings introduced by the layout. For a wire-free area proof, compare the partition of the rectangle with the apparent alignment of its seams. A layout can lose that alignment and still establish the same partition. Hiding an essential mark can remove evidence from the drawing while the mathematical statement stays true.
 
-**Acceptance test.** In a drawing of a finite relation, change the layout so two unrelated edges cross. The comparison locates the crossing and verifies that the intended incidences stayed fixed. In a wire-free proof, vary a legal placement so an accidental alignment disappears while the relation used in the proof survives. Then hide or clip a mark essential to the claimed visual inference. The mathematical result stays true, but the affected display must lose credit for showing its evidence. A table of scores alone cannot pass these tests.
+To inspect your own renderings, supply SVG files and a correspondence between mark IDs and the mathematical roles in the chosen brief. The evaluator reads their final geometry within the supported SVG language and uses the stated resolution. Its conclusions concern the declared readings. They do not estimate how long a human will take to notice a cue. [Comparison format and limits](rendered_quality/README.md) · [Example with supplied SVGs](rendered_quality/examples/imported-relation.json)
 
-## 3. Make a proof or counterexample inspectable in the original subject
+## Inspect source values and proof steps
 
-Starting from one source claim or reading task, display the particular states, marks and hypotheses on which the result depends. Begin with the continuous reading comparison, which produces checked reports and source-to-chart maps. Show the actual viewing window and link a point in chart coordinates back to its source values. For a supported proof construction, let the user select a proof step, see the marks and premises it uses, and inspect what happens after changing a parameter. Report separately whether a construction becomes undefined, a claim becomes false, or the search is inconclusive. [Continuous reading comparison](../docs/domain-problems/carrier-readings.md) · [Proof repair](engines/dynamic_proof_repair/README.md)
+```sh
+python3 tools/dm.py design tools/examples/briefs/calibration.json --out /tmp/dm-calibration
+python3 tools/dm.py design tools/examples/briefs/moving-intersection.json --out /tmp/dm-intersection
+python3 tools/proof_viewer.py tools/examples/briefs/moving-intersection.json --check /tmp/dm-intersection
+```
 
-**Acceptance test.** On the calibration curve, selecting a collision must reveal two different settings with the same loss. Narrow the window to one branch. The old witness must disappear, and the display must preserve the checker’s inconclusive verdict for the bounded inverse search. For a proof, test an edit that preserves the displayed justification and another that invalidates a step. In each case the user must be able to inspect the reason in the original variables.
+**Continuous readings.** Pick the collision for the setting task. Two distinct settings, 3/4 and 5/4, give the same loss, 33/16. Inspect each witness in the discovered parameterization and the original coordinates. Change the setting window to `[0, "1/2"]` in the brief and regenerate. The old pair disappears. The bounded decoder search for the setting from the loss is inconclusive on that smaller interval. [Worked calculation](../docs/domain-problems/carrier-readings.md)
 
-The first project supplies a useful finite design route on its own. The second can start with existing rendered figures. The calibration example gives the third a small, independently shippable first release.
+**Moving intersection.** The example asks whether the line $y=t x+t^2-t$ meets the segment $0\leq x\leq1$ on the horizontal axis for every $0\leq t\leq2$. Inspect the construction of the intercept and its membership in the segment. At $t=1/2$ the intercept lies inside. At $t=0$ division by the slope is undefined, but the whole segment lies on the line. At $t=2$ the intercept is outside and refutes the claim. With an insufficient cell budget the checker can report an inconclusive analysis. These outcomes have different mathematical meanings. [Editable brief](examples/briefs/moving-intersection.json) · [Dynamic proof repair](engines/dynamic_proof_repair/README.md)

@@ -1,8 +1,8 @@
 # Use the diagram toolkit
 
-Run these commands from the repository root with Python 3.10 or newer. The four design tasks use the standard library. Some specialist engines use SymPy. Run `python3 tools/dm.py doctor` to check optional dependencies.
+Run these commands from the repository root with Python 3.10 or newer. The finite-state, refinement and continuous reading examples use the standard library. Some specialist engines use SymPy. Run `python3 tools/dm.py doctor` to check optional dependencies.
 
-[Open toolkit engineering projects and acceptance tests](roadmap.md)
+[Worked workflows for derived views, rendered comparisons and proof inspection](roadmap.md)
 
 ## Start from a subject and a task
 
@@ -12,7 +12,26 @@ For instance, start with finite histories, their counts and a partial undo opera
 python3 tools/dm.py design tools/examples/briefs/history-undo.json --out /tmp/dm-history
 ```
 
-Read `report.json` in the output directory. For this subject the generated diagram distinguishes source histories inside each count fibre. Both AB and BA project to (1,1), but their projected undo outcomes differ. The finite implication and quadratic tasks also emit diagrams. The continuous reading comparison emits a chart translation and comparison evidence. Use a fresh output directory for each brief. [Four executable briefs, artifacts and result meanings](../docs/domain-problems/brief.md)
+Read `report.json` in the output directory. For this subject the generated diagram distinguishes source histories inside each count fibre. Both AB and BA project to (1,1), but their projected undo outcomes differ. The finite implication and quadratic tasks also emit diagrams. The continuous reading comparison also links chart coordinates and collision witnesses to the original model in an offline viewer. Use a fresh output directory for each brief. [Executable briefs, artifacts and result meanings](../docs/domain-problems/brief.md)
+
+## Derive a view or inspect a proof
+
+```sh
+python3 tools/dm.py design tools/examples/briefs/transition-view.json --out /tmp/dm-states
+python3 tools/dm.py design tools/examples/briefs/moving-intersection.json --out /tmp/dm-proof
+python3 tools/dm.py design tools/examples/briefs/calibration.json --out /tmp/dm-readings
+```
+
+Each command writes `diagram.html` and the checked mathematical evidence in its output directory. Give each run a fresh directory.
+
+## Compare rendered SVGs
+
+```sh
+python3 tools/dm.py compare tools/rendered_quality/examples/relation.json --out /tmp/dm-relation
+python3 tools/dm.py compare tools/rendered_quality/examples/area-tiling.json --out /tmp/dm-area
+```
+
+Open the comparison’s `index.html` and select a judgment to locate its evidence in each drawing. The input declares the mathematical task and reading resolution. The evaluator measures the final supported SVG geometry. [Inputs, examples and scope](roadmap.md)
 
 ## Work from a proposed representation
 

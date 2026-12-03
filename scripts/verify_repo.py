@@ -292,8 +292,9 @@ def check_tools(fast: bool) -> list[str]:
             errors.append(f"CLI smoke ({label}) did not return valid JSON: {exc}")
     print(f"[tools] Verified {len(cli_smokes)} documented CLI example commands.")
 
-    tk_res = run_cmd([py, "-m", "unittest", "tools/test_toolkit.py", "tools/test_carrier_readings.py",
-                      "tools/test_engine_entrypoints.py"])
+    suites = sorted((ROOT / "tools").glob("test_*.py"))
+    suites.extend(sorted((ROOT / "tools/rendered_quality").glob("test_*.py")))
+    tk_res = run_cmd([py, "-m", "unittest", *(str(f.relative_to(ROOT)) for f in suites)])
     if tk_res.returncode != 0:
         errors.append(f"Toolkit integration tests failed:\n{tk_res.stdout}\n{tk_res.stderr}")
     else:

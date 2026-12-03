@@ -1,6 +1,6 @@
 # Turn a subject and a task into a diagram
 
-Start with the objects, laws or observations that specify your subject. Give the learner a concrete question to answer or an action to perform. The design command accepts a JSON document. Set `schema` to `dm.design/1`, describe the mathematics in `subject` and specify the required judgment in `task`. Use one of the four supported pairs below or use the brief at the end of this page to specify a task that needs further research.
+Start with the objects, laws or observations that specify your subject. Give the user a concrete question to answer or an action to perform. The design command accepts a JSON document. Set `schema` to `dm.design/1`, describe the mathematics in `subject` and specify the required judgment in `task`. Use one of the supported pairs below or use the brief at the end of this page to specify a task that needs further research.
 
 ## Run a design
 
@@ -12,18 +12,20 @@ python3 tools/dm.py design tools/examples/briefs/history-undo.json --out /tmp/dm
 
 Open `/tmp/dm-history/diagram.html` in a browser. Select the count pair **(1,1)** and inspect the possible outcomes of **undo**. Select **AB** in the source pane and apply undo. It becomes **A** and its counts become **(1,0)**. Repeat from **BA** and the counts become **(0,1)**. The empty history has a separate disabled outcome. Seeing only the two counts leaves the last command ambiguous. Selecting the history supplies the witness for one of the two outcomes. The input specifies the projection and the edit. The generator computes which histories lie over each count pair, which edits they permit and what each edit produces. The two panes and their inspection controls come from the renderer. [History and count input](../../tools/examples/briefs/history-undo.json)
 
-The output folder also contains `report.json`, the supplied brief, and the inputs and certificates used by the mathematical checkers. For the finite-projection, implication and quadratic tasks, `diagram.svg` shows the construction and `evidence.svg` shows its geometric observations. For a continuous reading comparison, inspect the certified charts, obstructions and frontiers in the reports. In either case distinguish what was constructed, what the checker establishes and which choices of visual language or reader are supplied.
+The output folder also contains `report.json`, the supplied brief, and the inputs and certificates used by the mathematical checkers. For the finite-projection, implication and quadratic tasks, `diagram.svg` shows the construction and `evidence.svg` shows its geometric observations. The continuous reading viewer links chart coordinates and collision witnesses back to the original source quantities. In either case distinguish what was constructed, what the checker establishes and which choices of visual language or reader are supplied.
 
 ## Choose the subject and task
 
 | Subject and task kinds | What you give | What the example establishes |
 | --- | --- | --- |
+| `finite_transition_system` and `distinguish_states` | `states`, named partial `edits`, tables of `observations`, and the requested `readings`. | Derives the coarsest state classes preserving the readings and edit availability after any finite command sequence. Select two source states and inspect a sequence distinguishing them, or see their shared class. [Four-state cycle](../../tools/examples/briefs/transition-view.json) |
+| `moving_line_segment` and `prove_intersection` | Rational polynomial `slope` and `intercept`, a horizontal `segment` on the x-axis and a `parameter_domain`. Coefficient arrays start with the constant term. | Inspect the reason a line does or does not meet a fixed segment. Changing the parameter can invalidate a particular witness even when another proves the claim. [Moving intersection](../../tools/examples/briefs/moving-intersection.json) |
 | `finite_projection` and `edit_outcomes` | Source and target lists `S` and `T`, a surjection `pi` listing one target per source and covering every target, and named partial maps in `edits`. | The diagram exposes both undo outcomes at one target and identifies a source witness for each. A missing edit is visibly disabled. [History and counts](../../tools/examples/briefs/history-undo.json) |
 | `predicate_table` and `implication` | Named objects, Boolean rows for each predicate, and queries with premises and one conclusion. | On the four listed divisors, being divisible by both 2 and 3 implies divisibility by 6. Divisibility by 2 alone admits the counterexample 2. Each query's figure groups the rows by their evidence. The input table bounds the claim. [Divisibility queries](../../tools/examples/briefs/finite-implication.json) |
 | `quadratic_form` and `nonnegativity` | A symmetric rational matrix `A`, optionally a rational invertible change of coordinates. | For the example the checker verifies a weighted-square decomposition of $(x_1-x_2)^2$. The positive term proves nonnegativity for every real input. Its zero set gives the equality line spanned by $(1,1)$. An indefinite matrix instead yields an exact negative witness. [Quadratic form](../../tools/examples/briefs/quadratic.json) |
 | `polynomial_model` and `compare_readings` | Named variables, polynomial laws, a bounded source window, task observables and a reader profile with a resolution and tolerance. | The program derives a chart for the calibration curve and tests which readings distinguish settings or losses. The full parameter and individual source coordinates form the candidate reading family. [Calibration input](../../tools/examples/briefs/calibration.json) · [Walkthrough](carrier-readings.md) |
 
-Run the other three examples from the same directory.
+Run further examples from the same directory.
 
 ```sh
 python3 tools/dm.py design tools/examples/briefs/finite-implication.json --out /tmp/dm-divisibility

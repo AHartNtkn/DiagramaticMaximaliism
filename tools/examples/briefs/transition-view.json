@@ -1,0 +1,13 @@
+{
+  "schema": "dm.design/1",
+  "subject": {
+    "kind": "finite_transition_system",
+    "states": ["north", "east", "south", "west"],
+    "edits": {"advance": {"north": "east", "east": "south", "south": "west", "west": "north"}},
+    "observations": {
+      "at_origin": {"north": true, "east": false, "south": false, "west": false},
+      "alternating": {"north": true, "east": false, "south": true, "west": false}
+    }
+  },
+  "task": {"kind": "distinguish_states", "readings": ["at_origin"]}
+}
