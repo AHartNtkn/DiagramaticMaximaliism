@@ -1,0 +1,100 @@
+{
+  "format": "root-proof/1",
+  "name": "Equilibrium branches and their stability",
+  "variables": [
+    "c",
+    "q"
+  ],
+  "units": {
+    "c": "1",
+    "q": "1"
+  },
+  "window": {
+    "c": [
+      "0",
+      "4"
+    ],
+    "q": [
+      "0",
+      "12"
+    ]
+  },
+  "model": {
+    "=": "q+6*c**2-11*c-c**3"
+  },
+  "task": {
+    "kind": "fiber_count",
+    "parameter": "q",
+    "classifiers": {
+      "attracting": {
+        ">": "11-12*c+3*c**2"
+      },
+      "repelling": {
+        "<": "11-12*c+3*c**2"
+      },
+      "inconclusive": {
+        "=": "11-12*c+3*c**2"
+      }
+    },
+    "select": {
+      "class": "attracting",
+      "count": 2
+    }
+  },
+  "initial": {
+    "c": "1",
+    "q": "6"
+  },
+  "edits": [
+    {
+      "id": "feed_within_coexistence",
+      "kind": "assign",
+      "values": {
+        "q": "25/4"
+      }
+    },
+    {
+      "id": "feed_above_coexistence",
+      "kind": "assign",
+      "values": {
+        "q": "13/2"
+      }
+    },
+    {
+      "id": "repelling_concentration",
+      "kind": "assign",
+      "values": {
+        "c": "2"
+      }
+    },
+    {
+      "id": "zero_feed",
+      "kind": "assign",
+      "values": {
+        "q": "0"
+      }
+    },
+    {
+      "id": "concentration_at_window_limit",
+      "kind": "assign",
+      "values": {
+        "c": "4"
+      }
+    },
+    {
+      "id": "negative_feed",
+      "kind": "assign",
+      "values": {
+        "q": "-1"
+      }
+    },
+    {
+      "id": "incompatible_pair",
+      "kind": "assign",
+      "values": {
+        "c": "1",
+        "q": "25/4"
+      }
+    }
+  ]
+}

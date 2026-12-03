@@ -21,6 +21,7 @@ If you know the source operations and what the reader needs to observe, the tool
 | Read a valid implication from a figure or identify an object that refutes it | [Finite predicate table](tools/examples/briefs/finite-implication.json) |
 | Establish nonnegativity of a rational quadratic form or find a negative direction | [Quadratic form](tools/examples/briefs/quadratic.json) |
 | Choose readings that distinguish the states needed for a task on a polynomial model | [Calibration readings](tools/examples/briefs/calibration.json) · [Worked calculation](docs/domain-problems/carrier-readings.md) |
+| Generate charts that explain a polynomial claim and track its hypotheses when a source edit changes branches | [Two-branch curve](tools/engines/root_coordinate_proofs/examples/branches.json) · [Proof and edit walkthrough](docs/domain-problems/root-coordinate-proofs.md) |
 | Inspect a moving geometric proof, change its parameter, and see which step or claim survives | [Line and segment](tools/examples/briefs/moving-intersection.json) |
 
 ## Compare the rendered figures
@@ -32,4 +33,4 @@ Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json -
 - **Design for a different subject or task.** Find what can be constructed from the information you have, which diagrammatic choices the method makes, and where its guarantees end. [Mathematical methods](docs/methods.md) · [Runnable toolkit](tools/README.md)
 - **Try a working interface.** Mix transformed states to reach a target point. A solution gives exact mixture weights. An unreachable target admits a separating line you can inspect. [Mixtures of symmetries](docs/domain-problems/mixing/README.md)
 - **Read the theory.** Study how diagrams acquire meaning, support inference, respond to edits and direct attention. [Framework](docs/framework.md) · [Illustrated guide (PDF)](guide/Diagrammatic_Maximalism_Guide.pdf)
-- **Find the frontier.** Find open problems about deriving a diagram from different descriptions of the same mathematics, discovering which objects to draw, and preserving the reason for a proof through interaction. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
+- **Find the frontier.** Find open problems about deriving a diagram from different descriptions of the same mathematics and discovering which objects to draw. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)

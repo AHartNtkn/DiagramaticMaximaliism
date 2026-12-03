@@ -18,6 +18,30 @@ import pipeline  # noqa: E402
 
 
 class ToolkitIntegrationTests(unittest.TestCase):
+    def test_semialgebraic_design_keeps_source_claim_and_counterexample(self) -> None:
+        from design import run_design
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            brief = {"schema": "dm.design/1",
+                     "subject": {"kind": "semialgebraic_model", "variables": ["x"],
+                                 "units": {"x": "1"}, "window": {"x": ["-1", "1"]},
+                                 "initial": {"x": "1"}},
+                     "task": {"kind": "prove_with_edits", "claim": {">=": "x"},
+                              "hypotheses": {">=": "x+1"}}}
+            source = root / "input.json"
+            source.write_text(json.dumps(brief))
+            out = root / "output"
+            report = run_design(source, out)
+            self.assertEqual(report["status"], "REFUTED")
+            self.assertEqual(report["verdict"]["status"], "DISPROVED")
+            self.assertNotEqual(report["verdict"]["counterexample"], {"x": "1"})
+            self.assertTrue((out / report["diagram"]).is_file())
+            self.assertTrue((out / report["counterexample_diagram"]).is_file())
+            native = json.loads((out / "root-diagram/source.json").read_text())
+            self.assertEqual(native["hypotheses"], brief["task"]["hypotheses"])
+            self.assertEqual(native["task"]["claim"], brief["task"]["claim"])
+            self.assertTrue(all((out / name).is_file() for name in report["artifacts"]))
+
     def test_task_design_public_examples_and_native_audit(self) -> None:
         briefs = TOOLS_DIR / "examples" / "briefs"
         with tempfile.TemporaryDirectory() as temporary:
@@ -162,7 +186,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 60)
+        self.assertEqual(data["engine_count"], 61)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -174,7 +198,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 60)
+        self.assertEqual(len(items), 61)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -187,6 +211,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "hybrid_dragging",
             "bidirectional_lenses",
             "linked_witness_views",
+            "root_coordinate_proofs",
             "sonc_proofs",
             "visual_counterexamples",
             "chart_conditioning",

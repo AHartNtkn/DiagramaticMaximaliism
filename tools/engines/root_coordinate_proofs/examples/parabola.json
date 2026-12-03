@@ -1,0 +1,48 @@
+{
+  "format": "root-proof/1",
+  "name": "Shifted parabola: a generated square reason",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "units": {
+    "x": "1",
+    "y": "1"
+  },
+  "window": {
+    "x": [
+      "0",
+      "2"
+    ],
+    "y": [
+      "0",
+      "5"
+    ]
+  },
+  "model": {
+    "=": "y-(x-1)**2-2"
+  },
+  "hypotheses": {
+    "true": true
+  },
+  "task": {
+    "kind": "prove",
+    "claim": {
+      ">=": "y-2"
+    }
+  },
+  "edits": [
+    {
+      "id": "increment",
+      "kind": "map",
+      "updates": {
+        "x": "x+1/4",
+        "y": "(x+1/4-1)**2+2"
+      }
+    }
+  ],
+  "initial": {
+    "x": "3/4",
+    "y": "33/16"
+  }
+}

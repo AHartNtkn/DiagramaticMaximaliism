@@ -1,0 +1,118 @@
+{
+  "format": "root-proof/1",
+  "name": "What can a thresholded vote-share disclosure certify?",
+  "variables": [
+    "share",
+    "excess"
+  ],
+  "units": {
+    "share": "1",
+    "excess": "1"
+  },
+  "window": {
+    "share": [
+      0,
+      1
+    ],
+    "excess": [
+      0,
+      "1/2"
+    ]
+  },
+  "model": {
+    "or": [
+      {
+        "and": [
+          {
+            "<=": "share-1/4"
+          },
+          {
+            "=": "excess-(1/4-share)"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            ">=": "share-1/4"
+          },
+          {
+            "<=": "share-3/4"
+          },
+          {
+            "=": "excess"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            ">=": "share-3/4"
+          },
+          {
+            "=": "excess-(share-3/4)"
+          }
+        ]
+      }
+    ]
+  },
+  "hypotheses": {
+    "<=": "excess-1/8"
+  },
+  "task": {
+    "kind": "prove",
+    "claim": {
+      "and": [
+        {
+          ">=": "share-1/8"
+        },
+        {
+          "<=": "share-7/8"
+        }
+      ]
+    }
+  },
+  "edits": [
+    {
+      "id": "exchange_blocs",
+      "kind": "map",
+      "updates": {
+        "share": "1-share",
+        "excess": "excess"
+      }
+    },
+    {
+      "id": "unanimous",
+      "kind": "map",
+      "updates": {
+        "share": "1",
+        "excess": "1/4"
+      }
+    },
+    {
+      "id": "publish_eighth",
+      "kind": "assign",
+      "values": {
+        "excess": "1/8"
+      }
+    },
+    {
+      "id": "publish_zero",
+      "kind": "assign",
+      "values": {
+        "excess": "0"
+      }
+    },
+    {
+      "id": "publish_three_eighths",
+      "kind": "assign",
+      "values": {
+        "excess": "3/8"
+      }
+    }
+  ],
+  "initial": {
+    "share": "1/8",
+    "excess": "1/8"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": "root-proof/1",
+  "name": "Circle: generated algebraic branch charts",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "units": {
+    "x": "1",
+    "y": "1"
+  },
+  "window": {
+    "x": [
+      "-2",
+      "2"
+    ],
+    "y": [
+      "-2",
+      "2"
+    ]
+  },
+  "model": {
+    "=": "x*x+y*y-1"
+  },
+  "task": {
+    "kind": "prove",
+    "claim": {
+      ">=": "1-x*x"
+    }
+  },
+  "edits": [
+    {
+      "id": "rotate",
+      "kind": "map",
+      "updates": {
+        "x": "-y",
+        "y": "x"
+      }
+    }
+  ],
+  "initial": {
+    "x": "3/5",
+    "y": "4/5"
+  }
+}

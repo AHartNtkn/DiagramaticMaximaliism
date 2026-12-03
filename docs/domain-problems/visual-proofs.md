@@ -40,6 +40,10 @@ If one construction has a pole, try a family of constructions that covers the do
 
 If the quadratic term $x^2+y^2$ recurs, introduce a spatial point with $z=x^2+y^2$. A circle equation in the plane then cuts out a plane in the lifted coordinates. The supplied paraboloid rule makes the reduction discoverable for the supported claims. For Desargues’s theorem, a supplied spatial proof graph can be audited against the additional incidence assumptions. A non-Desarguesian plane witnesses why those assumptions matter. Raising dimension alone still leaves the rational/quadratic degree obstruction in place. [Constructing lifts and checking supplied proofs](../../tools/engines/guarded_3d_proofs/README.md) · [Separation and countermodel](../../archive/docs/research/addressed/Q107.md)
 
+## Follow a proof through a change of chart
+
+For a bounded rational polynomial subject, the root-coordinate construction derives an atlas and a sign proof from the model, window, task and permitted edits. On the curve $y^2=(x^2-1)^2$, following a single point through a sign flip can invalidate the hypothesis while the theorem stays valid. The exact proof uses root order, sign and cell coverage. The drawing supplies a schematic way to inspect that evidence. [Worked construction and replay](root-coordinate-proofs.md)
+
 ## Runnable proof auditing, synthesis & interactive workbenches
 
 Run exact premise-driven proof auditing, multi-step planar synthesis, guarded/3D synthesis, and interactive DAG HTML/SVG compilation via [`tools/dm.py`](../../tools/dm.py):

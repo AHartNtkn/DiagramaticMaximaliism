@@ -20,6 +20,8 @@ FAMILIES = {
         "distinguish_states", None, {"states", "edits", "observations"}, set(), {"readings"}),
     "moving_line_segment": (
         "prove_intersection", None, {"slope", "intercept", "segment", "parameter_domain"}, set(), set()),
+    "semialgebraic_model": ("prove_with_edits", None, {"variables", "units", "window"},
+                           {"name", "model", "initial", "edits"}, {"claim"}),
     "finite_projection": ("edit_outcomes", "system", {"S", "T", "pi", "edits"}, set(), set()),
     "predicate_table": ("implication", "finite", {"objects", "predicates"}, set(), {"queries"}),
     "quadratic_form": ("nonnegativity", "quadratic", {"A"}, {"change"}, set()),
@@ -36,6 +38,10 @@ CONVENTIONS = {
         "A moving line, a fixed horizontal segment, and a parameter interval with exact rational coefficients and bounds.",
         "A checked classification of the original intersection claim and its geometric witnesses over the parameter interval.",
         "This construction covers a single real parameter and a horizontal segment. The display distinguishes false claims, failed witness constructions and unresolved searches."),
+    "prove_with_edits": (
+        "A bounded dimensionless real polynomial model, an exact task and any named source edits.",
+        "An atlas of ordered roots and intervening intervals, checked against the original task, with a runnable edit program.",
+        "The language supplies root lines, polynomial signs and Boolean inference. The certificate uses exact arithmetic. Diagram quality and efficient generation are separate questions."),
     "edit_outcomes": (
         "The source and target states, their projection and the named partial edits.",
         "The view of each fibre, its enabled and disabled outcomes and one source witness per outcome.",
@@ -81,6 +87,8 @@ def public_brief(raw):
 
 
 def prepare(raw):
+    if isinstance(raw, dict) and raw.get("format") in ("root-proof/1", "Q117/1"):
+        return raw, "prove_with_edits", None, None
     brief = public_brief(raw)
     if brief.get("schema") != "dm.design/1":
         return None, None, "UNSUPPORTED", "Expected a dm.design/1 subject and task or a supported native brief."
@@ -95,7 +103,8 @@ def prepare(raw):
     if goal != supported:
         return None, goal, "INCOMPATIBLE", f"The {goal!r} task requires a different kind of subject than {kind!r}."
     record_fields(subject, required | {"kind"}, optional, "subject")
-    task_options = {"compare_readings": {"search"}, "prove_intersection": {"max_cells"}}
+    task_options = {"compare_readings": {"search"}, "prove_intersection": {"max_cells"},
+                    "prove_with_edits": {"hypotheses"}}
     record_fields(task, requested | {"kind"}, task_options.get(goal, set()), "task")
     subject = {k: v for k, v in subject.items() if k != "kind"}
     task = {k: v for k, v in task.items() if k != "kind"}
@@ -104,6 +113,10 @@ def prepare(raw):
             record_fields(query, {"premises", "conclusion"}, set(), path)
     if goal == "compare_readings":
         bound = {"subject": {"schema": "q110.spec.v1", **subject}, **task}
+    elif goal == "prove_with_edits":
+        bound = {"format": "root-proof/1", **subject, "task": {"kind": "prove", "claim": task["claim"]}}
+        if "hypotheses" in task:
+            bound["hypotheses"] = task["hypotheses"]
     elif goal == "prove_intersection":
         bound = brief
     elif native is None:
@@ -142,6 +155,30 @@ def refinement(spec, directory):
                 fibre["outcomes"] = named
     status = "REFUTED" if any(row.get("verdict") == "refuted" for row in results) else "CHECKED"
     return status, {"results": results, "observations_checked": verdict["observations_checked"]}
+
+
+def root_coordinate_design(spec, directory):
+    source = directory / "subject-task.json"
+    write(source, spec)
+    bundle = directory / "root-diagram"
+    runner = TOOLS / "engines" / "root_coordinate_proofs" / "guide.py"
+    completed = subprocess.run([sys.executable, str(runner), str(source), "--out", str(bundle)],
+                               capture_output=True, text=True)
+    if completed.returncode:
+        raise ValueError(completed.stderr.strip() or "Root-coordinate diagram generation failed.")
+    source.unlink()  # The engine publishes the source it actually checked inside the bundle.
+    native = json.loads(completed.stdout)
+    verdict = native["verdict"]
+    status = {"DISPROVED": "REFUTED", "NO_WITNESS": "NO_WITNESS"}.get(verdict["status"], "CHECKED")
+    goal = {"prove": "prove_with_edits", "witness": "find_witness",
+            "fiber_count": "count_fibres", "value": "read_value"}[spec["task"]["kind"]]
+    return status, {"task": goal, "source_task": spec["task"]["kind"], "verdict": verdict,
+                    "charts": native["charts"], "edits": native["edits"],
+                    "displayed_start": native["displayed_start"],
+                    "diagram": "root-diagram/diagram.svg" if (bundle / "diagram.svg").is_file() else None,
+                    "program": "root-diagram/program.json",
+                    "counterexample_diagram": ("root-diagram/counterexample.svg"
+                                               if (bundle / "counterexample.svg").is_file() else None)}
 
 
 def reading_design(spec, directory):
@@ -198,6 +235,8 @@ def run_design(source, out_dir=None):
         else:
             if goal == "compare_readings":
                 status, analysis = reading_design(spec, directory)
+            elif goal == "prove_with_edits":
+                status, analysis = root_coordinate_design(spec, directory)
             elif goal == "distinguish_states":
                 from finite_task_view import design_transition_view
                 status, analysis = design_transition_view(spec, directory)
@@ -213,7 +252,11 @@ def run_design(source, out_dir=None):
             result = {"status": status, "task": goal, "verified": True, "supplied": supplied,
                       "derived": derived, "limits": limits, **analysis}
         result["output"] = str(destination)
-        result["artifacts"] = sorted(p.name for p in directory.iterdir()) + ["report.json"]
+        if goal == "prove_with_edits" and spec is not None:
+            artifacts = (p.relative_to(directory) for p in directory.rglob("*") if p.is_file())
+        else:
+            artifacts = (p.name for p in directory.iterdir())
+        result["artifacts"] = sorted(map(str, artifacts)) + ["report.json"]
         write(directory / "report.json", result)
     return result
 
@@ -230,6 +273,11 @@ def format_design(report):
     for key in ("reason", "supplied", "derived", "limits"):
         if key in report:
             lines.append(f"{key.capitalize()}: {report[key]}")
+    if "source_task" in report:
+        verdict = report["verdict"]
+        lines.append(f"Source task {report['source_task']}: {verdict['status']}")
+        if verdict.get("nonvacuous") is False:
+            lines.append("The hypothesis holds at no legal state.")
     if "class_count" in report:
         lines.append(f"{report['class_count']} observable classes; "
                      f"{report['distinguished_pair_count']} distinguishable source pairs.")
@@ -256,5 +304,9 @@ def format_design(report):
     prefix = Path(report["output"])
     if "diagram.html" in report["artifacts"]:
         lines.append(f"Diagram: {prefix / 'diagram.html'}")
+    if report.get("diagram"):
+        lines.append(f"Diagram: {prefix / report['diagram']}")
+    if report.get("counterexample_diagram"):
+        lines.append(f"Counterexample: {prefix / report['counterexample_diagram']}")
     lines.append(f"Result and artifacts: {prefix / 'report.json'}")
     return "\n".join(lines)

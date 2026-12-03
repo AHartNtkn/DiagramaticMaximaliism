@@ -1,0 +1,48 @@
+{
+  "format": "root-proof/1",
+  "name": "Two branches: theorem hypotheses and current verdict",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "units": {
+    "x": "1",
+    "y": "1"
+  },
+  "window": {
+    "x": [
+      "-2",
+      "2"
+    ],
+    "y": [
+      "-3",
+      "3"
+    ]
+  },
+  "model": {
+    "=": "y*y-(x*x-1)**2"
+  },
+  "hypotheses": {
+    ">=": "y"
+  },
+  "task": {
+    "kind": "prove",
+    "claim": {
+      ">=": "y-x*x+1"
+    }
+  },
+  "edits": [
+    {
+      "id": "flip",
+      "kind": "map",
+      "updates": {
+        "x": "x",
+        "y": "-y"
+      }
+    }
+  ],
+  "initial": {
+    "x": "2",
+    "y": "3"
+  }
+}

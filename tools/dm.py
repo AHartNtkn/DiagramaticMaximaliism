@@ -676,6 +676,17 @@ REGISTRY: tuple[EngineSpec, ...] = (
         summary="Finite stochastic and nondeterministic observations, exact lumpability and rational robustness checks",
     ),
     EngineSpec(
+        name="root_coordinate_proofs",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q117",
+        rel_dir="engines/root_coordinate_proofs",
+        entrypoint="guide.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-B", "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Generate and check real root-coordinate proof diagrams with source-bound polynomial edits and assignment choices",
+    ),
+    EngineSpec(
         name="dynamic_proof_repair",
         stage="Visual Proofs & Counterexamples",
         origin="Q115",

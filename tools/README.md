@@ -24,6 +24,14 @@ python3 tools/dm.py design tools/examples/briefs/calibration.json --out /tmp/dm-
 
 Each command writes `diagram.html` and the checked mathematical evidence in its output directory. Give each run a fresh directory.
 
+For a model given by polynomial equations or inequalities, generate a proof diagram and an edit program directly from the subject and claim.
+
+```sh
+python3 tools/dm.py design tools/engines/root_coordinate_proofs/examples/parabola.json --out /tmp/dm-root-proof
+```
+
+Open `root-diagram/diagram.svg` to inspect the generated root lines. On the shifted parabola the figure shows that $(x-1)^2$ has a double root at $x=1$ and stays positive on either side. The curve equation then gives $y\ge 2$ everywhere in the window. The bundle retains the exact atlas, the edit program and the source task for replay. [Root-coordinate engine and edit commands](engines/root_coordinate_proofs/README.md)
+
 ## Compare rendered SVGs
 
 ```sh

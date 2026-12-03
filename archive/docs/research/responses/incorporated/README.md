@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Root-coordinate proofs and source edits](bundle-f676931/README.md) | [Q117 · addressed](../../addressed/Q117.md) |
 | [Linked views and witness retention](bundle-0ef3a14/README.md) | [Q118 · addressed](../../addressed/Q118.md) |
 | [Embedded reply on presentation independence](../../../InitialDump/FirstConvo.md#L2035) | [Q01](../../addressed/Q01.md) |
 | [Free coherence and presentation equations](../../../InitialDump/ResearcherNote1.md) | [Q02-request-01](../../archive/Q02-request-01.md) |

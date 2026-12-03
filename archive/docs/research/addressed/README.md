@@ -1,5 +1,7 @@
 # Addressed research
 
+[Root-coordinate proofs and source edits](Q117.md)
+
 [Linked views and witness retention](Q118.md)
 
 [Continuous discovery, composition, parametric families, uncertainty and proof repair — seven scoped reviews](../responses/incorporated/bundle-720a021/README.md)

@@ -1,5 +1,7 @@
 # Request history
 
+[Issued root-coordinate proof request](Q117-request-01.md) · [Disposition](../addressed/Q117.md)
+
 [Issued linked-view request](Q118-request-01.md) · [Disposition](../addressed/Q118.md)
 
 [Dispositions and issued texts for Q110–Q116](../responses/incorporated/bundle-720a021/README.md)
