@@ -2,6 +2,8 @@
 
 What should someone be able to tell, establish or change by using the diagram? Write down the mathematical objects involved and what would count as a correct answer. A model, a collection of models or a presentation can supply the subject. If the question concerns an individual object, keep track of which individual the reader has selected. [Fill out a design brief](brief.md)
 
+For a subject that will need several connected diagrams, keep a working account of what those diagrams cover in combination and where a new construction or a choice by the designer is needed. [Develop a subject from its current state](develop-a-subject.md)
+
 ## Identify what each view is a view of
 
 Consider a history of actions and the counts of those actions. A history determines its counts. The reverse direction gives a *fibre*, the set of histories with those counts. AB and BA occupy the same fibre, yet undoing their last action gives different counts. A pane showing a chosen history, a pane showing the fibre and a pane showing counts can therefore answer three different questions. The same distinction arises for a proof and its conclusion or a run of an algorithm and its output.

@@ -4,6 +4,8 @@ Start with an unambiguous account of a subject. The designer usually knows the m
 
 A designer may know the subject before knowing what is worth asking about it. The operations and symmetries can suggest distinctions worth depicting. For a finite bijection, the next image of an element and the orbit it belongs to are two different readings. Knowing how to support one does not decide whether to foreground the other. A subject-level design can offer alternatives and make their consequences explicit. A specified task is a way to compare or refine those alternatives. [Choosing a design brief](domain-problems/brief.md)
 
+Coverage has two sides. The subject and intended uses motivate requirements. The existing diagrams and their justified combinations establish which requirements a reader can meet. A gap can require a new view, a proof licensing a translation, information lost in the starting description, or a decision about use. In some mathematical families there is an exact theorem describing the entire coverage of a menu of views. [Subject workflow and an exact closure example](domain-problems/develop-a-subject.md)
+
 ## A history, an endpoint, and an undo button
 
 Suppose a history is a sequence of events of types A and B. Its endpoint records the number of each type. Draw an A as one step to the right and a B as one step up, starting at the origin. The history AB goes through (1,0) to (1,1). BA goes through (0,1) to the same point. Distinct histories can therefore have one endpoint. The axes and their orientation are display choices. Once chosen, the endpoint rule follows from addition of the steps.

@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| How to decide which requirements remain for a whole subject | [Subject-level coverage and design decisions](decisions/subject-requirement-coverage.md) |
 | Which mathematical presentations the research portfolio assumes, and what transfers to outside sources | [Applicability review](decisions/applicability-from-native-specifications.md) |
 | Visual proofs for construction rules and shared views under uncertain alignment | [Submissions and reviews](docs/research/responses/incorporated/bundle-7b25227/README.md) |
 | Mixed constraint diagrams and independently prepared drawings | [Four submissions and their reviews](docs/research/responses/incorporated/bundle-8c1c796/README.md) |

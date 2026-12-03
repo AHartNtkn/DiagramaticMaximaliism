@@ -2,6 +2,8 @@
 
 A mathematical checker can confirm a construction, a counterexample or a claim scoped to a particular search. Some inputs yield only an inconclusive result. A verified result from one engine transfers to another when their states, observations, domains and permitted operations agree under a justified translation.
 
+For a whole subject, there are exact coverage results for some languages of readings and bounded collections of designs. The designer still has to judge which activities are worth including and supply constructions outside those languages. Use the [subject workflow](../domain-problems/develop-a-subject.md) to distinguish an omitted capability from one already available through several views together.
+
 | Designer’s question | Available result | Boundary that matters |
 | --- | --- | --- |
 | Can a reader build expressions and reason locally? | Finite commutative-semiring tables with matrix composition and block sum yield a complete bounded local calculus for all finite rectangular shapes. [Matrix calculus](../../tools/engines/diagram_calculus/README.md) | Ordered acyclic port wiring and matrix semantics are supplied. The designer separately specifies whether derivations with equal conclusions count as the same proof. For finite typed path presentations admitting the required phase and exchange laws, [proof orders](../../tools/engines/proof_orders/README.md) derive faithful diagrams, readback and native composition. A failed recognition test leaves other proof geometries open. |

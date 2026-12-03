@@ -2,6 +2,8 @@
 
 Given a precise mathematical subject, what could a diagram help someone see, prove or do? If the person already has a question, which diagram would help them answer it? The subject might be specified by axioms, by a model, or by a family of models. The aim is to derive the representation where possible and give a mathematical reason to prefer one representation to another where a choice remains.
 
+If you are developing diagrams for a whole subject, start by identifying what the starting description licenses, what the existing figures let someone do together, and which missing distinction would change the next design decision. [Develop a family of diagrams for one subject](docs/domain-problems/develop-a-subject.md)
+
 ## Design a diagram
 
 Suppose a log records actions A and B. You want to show how often each action occurred and let someone undo the last action. Histories AB and BA have the same counts. Undoing AB leaves A, while undoing BA leaves B. A counts display alone cannot determine which result to show. A diagram can show the selected history alongside its counts, or show the set of possible outcomes when only counts are known.
@@ -47,4 +49,4 @@ Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json -
 - **Design for a different subject or task.** Find what can be constructed from the information you have, which diagrammatic choices the method makes, and where its guarantees end. [Mathematical methods](docs/methods.md) · [Runnable toolkit](tools/README.md)
 - **Try a working interface.** Mix transformed states to reach a target point. A solution gives exact mixture weights. An unreachable target admits a separating line you can inspect. [Mixtures of symmetries](docs/domain-problems/mixing/README.md)
 - **Read the theory.** Study how diagrams acquire meaning, support inference, respond to edits and direct attention. [Framework](docs/framework.md) · [Illustrated guide (PDF)](guide/Diagrammatic_Maximalism_Guide.pdf)
-- **Find the frontier.** Find open work on deriving feasible moves from equations, discovering the parts of a calculation, and drawing only the symmetries the subject permits. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
+- **Find the frontier.** Find open work on discovering which requirements a subject’s diagrams still leave open, deriving feasible moves from equations, discovering the parts of a calculation, and drawing only the symmetries the subject permits. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
