@@ -21,6 +21,14 @@ python3 tools/engines/root_coordinate_proofs/interact.py tools/engines/root_coor
 
 Use `show` to inspect the current state, and `fiber` with a `parameter` for an exact fibre-count task. `--view identity` or `--view normalized` selects a generated coordinate presentation for the figure. Use `--inspect` to permit explicit state or chart resets. These are inspection operations. Commands declared by the subject retain their stated guards and effects. [Fibre classifications and assignment choices](examples/reactor.json)
 
+## Check a text contrast threshold
+
+For ordinary text subject to the WCAG 2.2 minimum contrast of 4.5 to 1, fix the background relative luminance at $9/50$. Which foreground luminances work? Let $L$ range from zero to one. Depending on which colour is lighter, either $(L+1/20)/(9/50+1/20)$ or its reciprocal must reach $9/2$. The brief supplies these two tests. The generated atlas partitions the entire interval at the exact thresholds. The passing foregrounds are $[0,1/900]$ and $[197/200,1]$, including both boundaries. At background $1/5$ the dark interval extends to $1/180$ and even a white foreground falls short. Computing the relative luminances from encoded colours is a separate step in applying the standard. [Source brief](examples/text-contrast.json) · [Contrast requirement](https://www.w3.org/TR/WCAG22/#contrast-minimum) · [Ratio](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) · [Relative luminance](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance)
+
+```sh
+python3 tools/dm.py design tools/engines/root_coordinate_proofs/examples/text-contrast.json --out /tmp/text-contrast
+```
+
 ## Specify a new subject
 
 | Field | Meaning |

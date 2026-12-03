@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Which mathematical presentations the research portfolio assumes, and what transfers to outside sources | [Applicability review](decisions/applicability-from-native-specifications.md) |
 | Visual proofs for construction rules and shared views under uncertain alignment | [Submissions and reviews](docs/research/responses/incorporated/bundle-7b25227/README.md) |
 | Mixed constraint diagrams and independently prepared drawings | [Four submissions and their reviews](docs/research/responses/incorporated/bundle-8c1c796/README.md) |
 | How earlier questions shaped their answers, and which tests carry forward | [Formulation review across the archive](decisions/formulation-across-the-archive.md) |

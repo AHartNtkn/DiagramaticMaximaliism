@@ -1,0 +1,18 @@
+{
+  "format": "root-proof/1",
+  "name": "Which foreground luminances meet 4.5 to 1 contrast?",
+  "variables": ["L"],
+  "units": {"L": "1"},
+  "window": {"L": ["0", "1"]},
+  "task": {
+    "kind": "witness",
+    "condition": {
+      "or": [
+        {">=": "(L + 1/20) - (9/2)*(9/50 + 1/20)"},
+        {">=": "(9/50 + 1/20) - (9/2)*(L + 1/20)"}
+      ]
+    }
+  },
+  "initial": {"L": "0"},
+  "edits": []
+}
