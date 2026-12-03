@@ -1,0 +1,96 @@
+{
+  "kind": "finite",
+  "brief": {
+    "kind": "finite",
+    "name": "count-with-position-readings-and-retention",
+    "W": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "V": [
+      "0",
+      "1",
+      "2"
+    ],
+    "p": {
+      "00": "0",
+      "01": "1",
+      "10": "1",
+      "11": "2"
+    },
+    "edits": {},
+    "source_readings": {
+      "0": {
+        "00": 0,
+        "01": 0,
+        "10": 1,
+        "11": 1
+      },
+      "1": {
+        "00": 0,
+        "01": 1,
+        "10": 0,
+        "11": 1
+      }
+    },
+    "target_readings": {
+      "count": {
+        "0": 0,
+        "1": 1,
+        "2": 2
+      }
+    },
+    "tasks": {
+      "source": [
+        "0",
+        "1"
+      ],
+      "target": [
+        "0",
+        "1"
+      ],
+      "retain": [
+        "0",
+        "1"
+      ],
+      "exact": true
+    },
+    "lifts": {
+      "increase": [
+        [
+          "00",
+          "01"
+        ],
+        [
+          "00",
+          "10"
+        ],
+        [
+          "01",
+          "11"
+        ],
+        [
+          "10",
+          "11"
+        ]
+      ]
+    }
+  },
+  "previews": [],
+  "requests": [
+    {
+      "source": "00",
+      "lift": "increase",
+      "target": "1",
+      "choice": null
+    },
+    {
+      "source": "01",
+      "lift": "increase",
+      "target": "2",
+      "choice": null
+    }
+  ]
+}

@@ -38,6 +38,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Carry one witness through a sequence of edits or show every outcome compatible with a projected view | [linked_witness_views](linked_witness_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q118.md) |
 | Test aggregation of uncertain transitions and robust observation claims | [stochastic_robustness](stochastic_robustness/README.md) | [Proof and review](../../archive/docs/research/addressed/Q114.md) |
 | Analyze retractions, safe regions and obstructions for nonlinear interaction | [nonlinear_repair](nonlinear_repair/README.md) | [Proof & review](../../archive/docs/research/addressed/Q109.md) |
 | Compare repairs for finite, piecewise-linear and affine candidates | [interactive_repair](interactive_repair/README.md) | [Proof & review](../../archive/docs/research/addressed/Q103.md) |

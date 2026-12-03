@@ -18,6 +18,19 @@ def invoke(*args):
 
 
 class EngineEntrypointTests(unittest.TestCase):
+    def test_linked_witness_trace_uses_the_same_source_at_each_step(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "result.json"
+            html = Path(directory) / "view.html"
+            source = "inputs/trace-impossible.json"
+            compiled = invoke("run", "linked_witness_views", source, "-o", output, "--html", html)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            self.assertTrue(html.read_text().startswith("<!doctype html>"))
+            preview = json.loads(output.read_text())["previews"][0]["result"]
+            self.assertEqual(preview["certificate"]["kind"], "incompatible-trace")
+            checked = invoke("check", "linked_witness_views", source, output)
+            self.assertTrue(json.loads(checked.stdout)["ok"], checked.stderr)
+
     def test_lens_compiler_writes_a_checkable_certificate(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "source.json"

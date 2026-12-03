@@ -150,6 +150,17 @@ REGISTRY: tuple[EngineSpec, ...] = (
         summary="Sound, separated, paginated D2 proof-by-dragging workbench compiler with history/canonical certs",
     ),
     EngineSpec(
+        name="linked_witness_views",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q118",
+        rel_dir="engines/linked_witness_views",
+        entrypoint="synth.py",
+        checker="semantic_checker.py",
+        test_cmd=(sys.executable, "-B", "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Interactive finite witness and projection views with whole-trace, lift and uniform quota certificates",
+    ),
+    EngineSpec(
         name="bidirectional_lenses",
         stage="Dragging, Lenses & Interaction",
         origin="Q73",
