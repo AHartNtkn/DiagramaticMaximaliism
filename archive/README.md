@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Portfolio audit from a raw subject and from a partially constructed instance | [Scope, separating cases and priority decisions](decisions/frontier-from-the-designers-start.md) |
 | Related object kinds, warranted visual relations and reading costs | [Submissions and reviews](docs/research/responses/incorporated/bundle-0eedc6c/README.md) |
 | Competing polynomial edits, quadratic spatial warrants and diagrams for proof identity | [Three submissions and reviews](docs/research/responses/incorporated/bundle-4b24eb2/README.md) |
 | Spatial inference, view transport, matrix calculi, task discovery and two direct-manipulation responses | [Six submissions and reviews](docs/research/responses/incorporated/bundle-18feb17/README.md) |
