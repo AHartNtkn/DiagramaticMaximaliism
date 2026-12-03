@@ -1,0 +1,37 @@
+{
+  "description": "Two diamond contexts attached to a central edge. The two distinct minimum leaf marks have equal central traces.",
+  "threshold": 2,
+  "contexts": [
+    {
+      "id": "center",
+      "vertices": ["x", "y"],
+      "edges": [["x", "y"]]
+    },
+    {
+      "id": "left",
+      "vertices": ["x", "y", "a", "b"],
+      "edges": [["x", "y"], ["x", "a"], ["y", "a"], ["x", "b"], ["y", "b"]]
+    },
+    {
+      "id": "right",
+      "vertices": ["x", "y", "c", "d"],
+      "edges": [["x", "y"], ["x", "c"], ["y", "c"], ["x", "d"], ["y", "d"]]
+    }
+  ],
+  "links": [
+    {
+      "left": "left",
+      "right": "center",
+      "overlap": ["x", "y"],
+      "left_map": {"x": "x", "y": "y"},
+      "right_map": {"x": "x", "y": "y"}
+    },
+    {
+      "left": "center",
+      "right": "right",
+      "overlap": ["x", "y"],
+      "left_map": {"x": "x", "y": "y"},
+      "right_map": {"x": "x", "y": "y"}
+    }
+  ]
+}

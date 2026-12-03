@@ -1,6 +1,6 @@
 # Diagrammatic maximalism
 
-Given a precise mathematical subject and something a person wants to see, prove or do, what should the diagram be? The subject might be specified by axioms, by a model, or by a family of models. The aim is to derive the representation where possible and give a mathematical reason to prefer one representation to another where a choice remains.
+Given a precise mathematical subject, what could a diagram help someone see, prove or do? If the person already has a question, which diagram would help them answer it? The subject might be specified by axioms, by a model, or by a family of models. The aim is to derive the representation where possible and give a mathematical reason to prefer one representation to another where a choice remains.
 
 ## Design a diagram
 
@@ -16,6 +16,8 @@ If you know the source operations and what the reader needs to observe, the tool
 
 | What should the reader be able to do? | Executable brief |
 | --- | --- |
+| Explore which questions a finite operation table could make easy before choosing one | [Discover quotients and action readings](tools/engines/discovered_readings/README.md) |
+| Build and transform matrix expressions using local graphical rules | [Derive a calculus from scalar laws](tools/engines/diagram_calculus/README.md) |
 | Derive the distinctions needed under future edits and play a sequence that separates two states | [State-distinction brief](tools/examples/briefs/transition-view.json) |
 | Follow an edit across a map between different kinds of objects | [Histories and counts](tools/examples/briefs/history-undo.json) · [Whole sequences and retained selections](tools/engines/linked_witness_views/README.md) |
 | Read a valid implication from a figure or identify an object that refutes it | [Finite predicate table](tools/examples/briefs/finite-implication.json) |
@@ -35,4 +37,4 @@ Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json -
 - **Design for a different subject or task.** Find what can be constructed from the information you have, which diagrammatic choices the method makes, and where its guarantees end. [Mathematical methods](docs/methods.md) · [Runnable toolkit](tools/README.md)
 - **Try a working interface.** Mix transformed states to reach a target point. A solution gives exact mixture weights. An unreachable target admits a separating line you can inspect. [Mixtures of symmetries](docs/domain-problems/mixing/README.md)
 - **Read the theory.** Study how diagrams acquire meaning, support inference, respond to edits and direct attention. [Framework](docs/framework.md) · [Illustrated guide (PDF)](guide/Diagrammatic_Maximalism_Guide.pdf)
-- **Find the frontier.** Find the highest-priority work on deriving a graphical language for a subject, discovering what a drawing can reveal, and designing manipulable views. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
+- **Find the frontier.** Find the highest-priority work on discovering spatial methods across subjects, identifying alternative edits from an object, and deriving diagrams for proof identity. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)

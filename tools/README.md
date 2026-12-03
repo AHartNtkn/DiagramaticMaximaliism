@@ -4,6 +4,12 @@ Run these commands from the repository root with Python 3.10 or newer. The finit
 
 [Worked workflows for derived views, rendered comparisons and proof inspection](roadmap.md)
 
+## Start with the information you have
+
+With finite objects and operation tables alone, [explore readings](engines/discovered_readings/README.md) before selecting a task. With a matrix assembly semantics, [derive local graphical rules](engines/diagram_calculus/README.md). To explain whether two records satisfy a linear assembly requirement, [derive a spatial comparison](engines/spatial_readings/README.md). To retain witnesses between local subjects, [check the overlap](engines/coherent_views/README.md).
+
+If the permissible changes are already known, [linear preservation constraints](engines/affine_handles/README.md) and [cover edits on ordered states](engines/prefix_gestures/README.md) can each determine which parts of a drawing a user can move.
+
 ## Start from a subject and a task
 
 For instance, start with finite histories, their counts and a partial undo operation. Ask what can happen after undo when only counts are visible.

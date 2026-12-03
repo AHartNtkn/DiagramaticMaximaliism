@@ -34,9 +34,78 @@ class EngineSpec:
     optional_deps: tuple[str, ...]
     summary: str
     checker_args: tuple[str, ...] = ()
+    entry_args: tuple[str, ...] = ()
 
 
 REGISTRY: tuple[EngineSpec, ...] = (
+    EngineSpec(
+        name="spatial_readings",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q121",
+        rel_dir="engines/spatial_readings",
+        entrypoint="synthesize.py",
+        checker="check.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_geometry.py"),
+        optional_deps=(),
+        summary="Derive optimal affine comparison panels for projected difference constraints",
+    ),
+    EngineSpec(
+        name="coherent_views",
+        stage="Realizability & Composition",
+        origin="Q122",
+        rel_dir="engines/coherent_views",
+        entrypoint="coherent.py",
+        checker="verify.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_views.py"),
+        optional_deps=(),
+        summary="Derive minimum-cost compatible mark covers for a tree of finite graph contexts",
+    ),
+    EngineSpec(
+        name="diagram_calculus",
+        stage="Realizability & Composition",
+        origin="Q123",
+        rel_dir="engines/diagram_calculus",
+        entrypoint="guide.py",
+        checker="guide.py",
+        entry_args=("run",),
+        checker_args=("check",),
+        test_cmd=(sys.executable, "-m", "unittest", "test_calculus.py"),
+        optional_deps=(),
+        summary="Derive a complete local calculus for matrices over a finite commutative semiring",
+    ),
+    EngineSpec(
+        name="discovered_readings",
+        stage="Discovery & Synthesis",
+        origin="Q124",
+        rel_dir="engines/discovered_readings",
+        entrypoint="discovery.py",
+        checker="verify_certificate.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_readings.py"),
+        optional_deps=(),
+        summary="Discover operation-preserving quotients and action readings from finite tables",
+    ),
+    EngineSpec(
+        name="affine_handles",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q125-request-01",
+        rel_dir="engines/affine_handles",
+        entrypoint="synthesize.py",
+        checker="check.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_handles.py"),
+        optional_deps=(),
+        summary="Derive selectable rails and legal paths for linear preservation requirements",
+    ),
+    EngineSpec(
+        name="prefix_gestures",
+        stage="Dragging, Lenses & Interaction",
+        origin="Q125-request-02",
+        rel_dir="engines/prefix_gestures",
+        entrypoint="lattice_synth.py",
+        checker="check.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_prefix.py"),
+        optional_deps=(),
+        summary="Derive and optimize prefix gestures from ordered states and legal cover edits",
+    ),
     # Core standalone & promoted tools
     EngineSpec(
         name="substrate_synthesizer",
@@ -806,6 +875,7 @@ def cmd_list(as_json: bool = False) -> int:
                 "entrypoint": s.entrypoint,
                 "checker": s.checker,
                 "checker_args": list(s.checker_args),
+                "entry_args": list(s.entry_args),
                 "optional_deps": list(s.optional_deps),
                 "available": all(_has_dep(d) for d in s.optional_deps),
                 "summary": s.summary,
@@ -877,7 +947,7 @@ def cmd_run(engine_name: str, extra_args: list[str], use_checker: bool = False) 
     if target is None or not target.is_file():
         print(f"Target script not found: {target}", file=sys.stderr)
         return 2
-    native_args = spec.checker_args if use_checker else ()
+    native_args = spec.checker_args if use_checker else spec.entry_args
     cmd = [sys.executable, "-B", str(target), *native_args, *extra_args]
     proc = subprocess.run(cmd, cwd=TOOLS_DIR / spec.rel_dir)
     return proc.returncode

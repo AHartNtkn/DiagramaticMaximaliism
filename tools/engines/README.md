@@ -9,6 +9,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Build a complete local calculus for semiring matrices | [diagram_calculus](diagram_calculus/README.md) | [Proof and review](../../archive/docs/research/addressed/Q123.md) |
 | Infer a useful kind of witness from a relation or command table, then compare alternative readings | [Auxiliary objects](auxiliary_objects/README.md) | [Proof, symmetry and transfer trials](../../archive/docs/research/addressed/Q120.md) |
 | Choose a finite memory display, interval summaries, chain coordinates or an append-only monitor under a stated reader contract | [Task display discovery](task_display_discovery/README.md) | [Proofs, controls and independent matching trial](../../archive/docs/research/addressed/Q119.md) |
 | Derive a proof and runnable edits on a bounded semialgebraic subject | [Root-coordinate proof diagrams](root_coordinate_proofs/README.md) | [Proof and independent trial](../../archive/docs/research/addressed/Q117.md) |
@@ -26,6 +27,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Discover quotient readings and action indexes from operation tables | [discovered_readings](discovered_readings/README.md) | [Proof and review](../../archive/docs/research/addressed/Q124.md) |
 | Find a polynomial or rational state chart or orbit description in a bounded grammar | [continuous_carrier_discovery](continuous_carrier_discovery/README.md) | [Proof and review](../../archive/docs/research/addressed/Q110.md) |
 | Compare continuous readings for given tasks, windows and reader models | [continuous_task_charts](continuous_task_charts/README.md) | [Proof and review](../../archive/docs/research/addressed/Q111.md) |
 | Factor finite sorts and check whether relations lift across the factors | [compositional_carriers](compositional_carriers/README.md) | [Proof & review](../../archive/docs/research/addressed/Q106.md) |
@@ -41,6 +43,9 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Find globally compatible witnesses across locally overlapping graphs | [coherent_views](coherent_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q122.md) |
+| Derive selectable coordinates under linear preservation constraints | [affine_handles](affine_handles/README.md) | [Proof and review](../../archive/docs/research/addressed/Q125-round-01.md) |
+| Optimize prefix gestures for a cover policy on ordered states | [prefix_gestures](prefix_gestures/README.md) | [Proof and review](../../archive/docs/research/addressed/Q125-round-02.md) |
 | Carry one witness through a sequence of edits or show every outcome compatible with a projected view | [linked_witness_views](linked_witness_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q118.md) |
 | Test aggregation of uncertain transitions and robust observation claims | [stochastic_robustness](stochastic_robustness/README.md) | [Proof and review](../../archive/docs/research/addressed/Q114.md) |
 | Analyze retractions, safe regions and obstructions for nonlinear interaction | [nonlinear_repair](nonlinear_repair/README.md) | [Proof & review](../../archive/docs/research/addressed/Q109.md) |
@@ -61,6 +66,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Inspect optimal affine endpoint evidence for a pair of records | [spatial_readings](spatial_readings/README.md) | [Proof and review](../../archive/docs/research/addressed/Q121.md) |
 | Test one-parameter proof changes and compare repairs in a declared grammar | [dynamic_proof_repair](dynamic_proof_repair/README.md) | [Proof and review](../../archive/docs/research/addressed/Q115.md) |
 | Search with structural lemmas and check supported higher-degree curve repairs | [lemmatized_proofs_repair](lemmatized_proofs_repair/README.md) | [Proof and review](../../archive/docs/research/addressed/Q116.md) |
 | Construct guarded proof branches and test when a spatial lift is warranted | [guarded_3d_proofs](guarded_3d_proofs/README.md) | [Proof & review](../../archive/docs/research/addressed/Q107.md) |

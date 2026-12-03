@@ -35,6 +35,8 @@ Detached scalar components can remain visible, be erased, or satisfy other equat
 
 ## 3. Reason and normalize
 
+For rectangular matrices over a finite commutative semiring, the scalar tables determine a finite gate signature and a complete stock of bounded local equations in ordered acyclic wiring. Copying an input along two routes and summing them acts as the identity under Boolean OR and as zero under XOR. The replacement remains valid inside every compatible surrounding diagram. A checker can also give an input separating two maps. [Build the two routes](../../tools/engines/diagram_calculus/README.md)
+
 Given a claim, seek a picture whose construction establishes it throughout the hypotheses. An area partition, a bijection visible on an array and an altitude bounding a geometric mean exhibit three different ways geometry can supply the inference. [Deriving visual proofs](visual-proofs.md)
 
 Finite function tables let a user test a particular equation. Generating finitely many complete local rules for all diagrams is undecidable in general even for one such model, with explicit operations for sharing and discarding. [Finite-basis reduction](../../archive/docs/research/addressed/macro-boxes.md#can-finite-model-tables-generate-a-finite-complete-equational-wiring-calculus)

@@ -2,9 +2,11 @@
 
 Start with the objects, laws or observations that specify your subject. Include a particular question or required action if one is already known. The executable design command accepts a JSON document for a supported task. Set `schema` to `dm.design/1`, describe the mathematics in `subject` and specify the required judgment in `task`. Use one of the supported pairs below or use the brief at the end of this page to specify a task that needs further research.
 
+If you have the objects and their operations but no particular question yet, start by comparing what can be learned from different views. On a finite operation table, a quotient can compute with a summary label and an action index can expose which states are reachable. They can preserve different information about the same object. Selecting a reading still leaves open what a user should be able to change. [Explore readings first](../../tools/engines/discovered_readings/README.md)
+
 ## When the subject is known before the task
 
-One way to develop a brief is to propose two uses of the *same* object that depend on different distinctions. Given a finite bijection, try finding the image of one element and deciding whether two elements lie in the same orbit. Which part of a proposed picture would you inspect for each? What source work did the builder perform when it placed those marks? A second possible view is informative when you can say what becomes easier to read or change and what extra work it costs. Retain both if choosing between them requires knowing the designer’s purpose. The executable briefs below start once a supported task is selected. Deriving those candidate uses from the subject itself is a research goal. [Open research](../research/README.md)
+One way to develop a brief is to propose two uses of the *same* object that depend on different distinctions. Given a finite bijection, try finding the image of one element and deciding whether two elements lie in the same orbit. Which part of a proposed picture would you inspect for each? What source work did the builder perform when it placed those marks? A second possible view is informative when you can say what becomes easier to read or change and what extra work it costs. Retain both if choosing between them requires knowing the designer’s purpose. The design command below starts once a supported task is selected. The finite-algebra procedure above can propose readings before the brief reaches that point.
 
 ## Run a design
 

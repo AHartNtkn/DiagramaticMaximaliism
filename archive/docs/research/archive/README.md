@@ -1,6 +1,10 @@
 # Request history
 
-[Direct manipulation with a supplied change contract](Q125-request-01.md) · Superseded by Q125-request-02, which also asks the researcher to discover possible edits.
+- [Q121-request-01](Q121-request-01.md) · [Spatial evidence for projected constraints](../addressed/Q121.md)
+- [Q122-request-01](Q122-request-01.md) · [Coherent local views and common histories](../addressed/Q122.md)
+- [Q123-request-01](Q123-request-01.md) · [A complete matrix calculus from scalar tables](../addressed/Q123.md)
+- [Q124-request-01](Q124-request-01.md) · [Readings before a task is chosen](../addressed/Q124.md)
+- [Q125-request-01](Q125-request-01.md) and [Q125-request-02](Q125-request-02.md) · [Separate reviews and remaining design question](../addressed/Q125.md)
 
 [Issued auxiliary-object discovery request](Q120-request-01.md) · [Disposition](../addressed/Q120.md)
 

@@ -186,9 +186,23 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 63)
+        self.assertEqual(data["engine_count"], 69)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
+
+    def test_matrix_calculus_public_subcommands(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            evidence = Path(temporary) / "routes.json"
+            cli = [sys.executable, str(TOOLS_DIR / "dm.py")]
+            example = "examples/two-routes.json"
+            subprocess.run([*cli, "run", "diagram_calculus", example, "--out", str(evidence)],
+                           capture_output=True, check=True)
+            check = subprocess.run([*cli, "check", "diagram_calculus", example, str(evidence)],
+                                   capture_output=True, text=True, check=True)
+            result = json.loads(check.stdout)
+            self.assertTrue(result["verified"])
+            self.assertFalse(result["equal"])
+            self.assertEqual(result["distinguishing_input"]["left"], "off")
 
     def test_dm_list_json(self) -> None:
         proc = subprocess.run(
@@ -198,7 +212,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 63)
+        self.assertEqual(len(items), 69)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -214,6 +228,12 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "root_coordinate_proofs",
             "task_display_discovery",
             "auxiliary_objects",
+            "spatial_readings",
+            "coherent_views",
+            "diagram_calculus",
+            "discovered_readings",
+            "affine_handles",
+            "prefix_gestures",
             "sonc_proofs",
             "visual_counterexamples",
             "chart_conditioning",
