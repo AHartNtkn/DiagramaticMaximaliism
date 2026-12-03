@@ -48,6 +48,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Discover possible common views of two command models and test a series of pairings | [shared_command_views](shared_command_views/README.md) | [Review](../../archive/docs/research/addressed/Q137.md) |
 | Discover what commitments a tree of Boolean tables admits and when a single cut explains them | [mixed_constraint_views](mixed_constraint_views/README.md) | [Proofs and review](../../archive/docs/research/addressed/Q134.md) |
 | Derive and check a graphical authoring workspace for bounded integer conservation equations | [conservation_workspace](conservation_workspace/README.md) | [Proof and review](../../archive/docs/research/addressed/Q133.md) |
 | Discover visible relations and test their consequences on finite raster readings | [raster_evidence](raster_evidence/README.md) | [Proof and review](../../archive/docs/research/addressed/Q129.md) |
@@ -75,6 +76,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Build proofs from multiset rules and recover positive construction histories | [construction_proofs](construction_proofs/README.md) | [Review](../../archive/docs/research/addressed/Q136.md) |
 | Build and read noise-tolerant evidence for order and threshold queries on rational data | [measurement_evidence](measurement_evidence/README.md) | [Proof and review](../../archive/docs/research/addressed/Q131.md) |
 | Derive planar point constructions and inspectable spatial evidence for rational quadratic laws | [quadratic_spatial_warrants](quadratic_spatial_warrants/README.md) | [Proof and review](../../archive/docs/research/addressed/Q126.md) |
 | Inspect optimal affine endpoint evidence for a pair of records | [spatial_readings](spatial_readings/README.md) | [Proof and review](../../archive/docs/research/addressed/Q121.md) |

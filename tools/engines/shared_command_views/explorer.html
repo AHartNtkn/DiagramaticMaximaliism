@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared command explorer</title>
+<style>
+:root{--ink:#142f34;--muted:#4e6469;--line:#becdc9;--paper:#fffcf5;--panel:#fff;--teal:#006b63;--deep:#104e4d;--rust:#9b4a26;--pale:#e2f1ec}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 system-ui,sans-serif}main{max-width:1110px;margin:auto;padding:28px clamp(12px,4vw,50px) 60px}h1,h2,h3,p{margin:0}h1{font:clamp(33px,5vw,55px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:8px 0 10px}h2{font:27px/1.2 Georgia,serif}h3{font-size:17px}header{border-bottom:3px solid var(--ink);padding-bottom:18px;margin-bottom:17px}p,.note{color:var(--muted)}button,select,textarea{font:inherit}button,select{border:1px solid #9fafa9;border-radius:5px;padding:6px 10px;color:var(--ink);background:white;max-width:100%}button{cursor:pointer}button.primary{background:var(--deep);border-color:var(--deep);color:white}button:hover:not(:disabled){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bf6c2a;outline-offset:2px}label{display:grid;gap:4px;font-size:14px;font-weight:650}select{font-weight:400}.row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.row+.row{margin-top:10px}.band{margin:18px 0}.card{border:1px solid var(--line);border-radius:9px;padding:16px;background:var(--panel);margin:13px 0}.strong{font-weight:700}.note{font-size:14px}.status{min-height:1.4em;margin:7px 0;font-size:14px}.reported{padding:8px 12px;background:#f1f5ef;border-left:3px solid var(--teal)}.reported.bad{background:#fff2e9;border-color:var(--rust)}.legend{display:flex;gap:19px;align-items:center;font-size:13px;color:var(--muted);margin:8px 0}.swatch{display:inline-block;width:24px;border-top:3px solid var(--teal);vertical-align:middle;margin-right:4px}.swatch.dash{border-top:2px dashed #62817c}.board{overflow-x:auto;border-bottom:1px solid var(--line);margin:8px 0 14px}.board svg{display:block;width:100%;min-width:450px}.block{font-family:ui-monospace,monospace}section[hidden],div[hidden]{display:none}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;margin:8px 0 3px}th,td{text-align:left;padding:4px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f5ef}summary{cursor:pointer;font-weight:650}textarea{width:100%;height:230px;display:block;resize:vertical;font:13px/1.35 ui-monospace,monospace;margin:10px 0;border:1px solid var(--line);border-radius:5px;padding:8px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{background:var(--pale);border-radius:3px;padding:2px 6px;font-size:13px}.pairs{overflow-wrap:anywhere}#partners{overflow-wrap:anywhere;margin-bottom:8px}.secthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}details.card>p{margin-top:7px}#info{margin-top:8px}#event{overflow-wrap:anywhere}svg .src{cursor:pointer}svg .src:focus{outline:none}svg .src:focus rect{stroke:#bf6c2a;stroke-width:3}
+.markpanel{border:1px solid var(--line);border-radius:6px;padding:13px;background:#f7faf6;min-width:0}.markpanel p{margin:5px 0;overflow-wrap:anywhere}.markpanel code{display:block;background:#fff;border:1px solid var(--line);padding:9px 10px;margin:6px 0 11px;font:600 21px/1.2 ui-monospace,monospace;letter-spacing:.06em;overflow-wrap:anywhere}.markpanel button{margin-top:4px}#markInfo{margin:5px 0 13px}#markVerdict{font-weight:650}.markpanel h3{color:var(--deep)}
+@media(max-width:650px){.twocol{grid-template-columns:1fr}.card{padding:11px}main{padding-top:18px}.row{gap:7px}h2{font-size:24px}}
+</style></head><body><main>
+<header><h1>Shared command explorer</h1><p>Choose a common target, then test which state pairs can agree under the same two maps.</p></header>
+<div class="row"><label>Raw-table example<select id="example"></select></label><button id="load">Load example</button><button id="rename">Rename and reorder both sides</button></div>
+<details class="card"><summary>Edit the command tables</summary><p class="note">Each command lists zero-based output row indices in local state order. Both sides must use the same command names. Recomputing starts a new exploration. Exact enumeration can require exponential time or more.</p><textarea id="raw" aria-label="Raw command tables" spellcheck="false"></textarea><div class="row"><button class="primary" id="compute">Compute from these tables</button><button id="stop" disabled>Stop computation</button></div></details>
+<div id="status" class="status" role="status"></div>
+<section id="results" hidden>
+<div class="card"><div class="row"><label>Common target type<select id="type"></select></label></div><p id="info" class="note"></p>
+<details class="band"><summary>Target commands and refinement results</summary><div class="twocol"><div><h3>Target command table</h3><div id="targetTable" class="scroll"></div></div><div><h3>Types and finest witnesses</h3><div id="typeTable" class="scroll"></div></div></div><p class="note">A finest witness has no strictly finer pair of maps. A maximal type admits no surjection onto it from a larger common type. Target names C0, C1, … belong only to the displayed target.</p></details></div>
+<div class="card"><div class="secthead"><h2>Trial pair</h2><span id="remaining" class="tag"></span></div>
+<div class="row band"><label>Left state<select id="left"></select></label><label>Right state<select id="right"></select></label><button id="test">Test pair</button><button class="primary" id="retain">Retain pair</button></div>
+<div class="row"><label>Command<select id="cmd"></select></label><button id="step">Follow on both sides</button></div>
+<div id="event" class="status" role="status"></div>
+<div class="legend"><span><i class="swatch"></i>Forced</span><span><i class="swatch dash"></i>Possible, unforced</span></div>
+<div id="graph" class="board"></div>
+<div id="partners"></div><div class="row"><button id="undo">Undo last selection</button><button id="reset">Clear selections</button></div><p id="history" class="note pairs"></p></div>
+<div class="card"><h2>Comparison marks</h2><p id="markInfo" class="note"></p>
+<div class="twocol"><div class="markpanel"><h3>Left panel</h3><p id="markLeft"></p><code id="outMark" aria-label="Outgoing mark"></code><button class="primary" id="transfer">Transfer mark</button></div>
+<div class="markpanel"><h3>Right panel</h3><p id="markRight"></p><p id="acceptedMarks"></p><code id="inMark" aria-label="Received mark"></code><button id="readMark" disabled>Test received mark</button><p id="markVerdict" aria-live="polite"></p></div></div>
+<details class="band"><summary>Public mark codebook</summary><p class="note">Left states have the same mark exactly when they have the same possible right partners. The right panel tests the received mark against its selected row.</p><div id="codebook" class="scroll"></div></details></div>
+<div class="card"><h2>One witness</h2><div class="row band"><label>Inspect a retained pair of maps<select id="witness"></select></label></div><p class="note">Inspecting a witness leaves every compatible alternative eligible. Equal marks in this table name the same target state for this witness.</p><div id="mapTable" class="scroll"></div></div>
+</section></main>
+<script>
+'use strict';
+function solve(raw,validateOnly=false) {
+  function key(x) {
+    if (x && typeof x==='object' && !Array.isArray(x))
+      return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+key(x[k])).join(',')+'}';
+    return Array.isArray(x)?'['+x.map(key).join(',')+']':JSON.stringify(x);
+  }
+  function model(side,name) {
+    if(!side || !Array.isArray(side.states) || !side.states.length) throw Error(name+' must have a nonempty states array.');
+    if(side.states.some(s=>typeof s!=='string')) throw Error(name+' state names must be strings.');
+    if(new Set(side.states).size!==side.states.length) throw Error(name+' state names must be distinct.');
+    if(!side.commands || typeof side.commands!=='object' || Array.isArray(side.commands)) throw Error(name+' commands must be a JSON object.');
+    const symbols=Object.keys(side.commands).sort(), n=side.states.length;
+    const tables=symbols.map(symbol=>{
+      const t=side.commands[symbol];
+      if(!Array.isArray(t)||t.length!==n||t.some(j=>!Number.isInteger(j)||j<0||j>=n)) throw Error(name+' command '+symbol+' needs one valid output row index per state.');
+      return t;
+    });
+    return {symbols,n,tables};
+  }
+  const a=model(raw.left,'Left'), b=model(raw.right,'Right');
+  if(key(a.symbols)!==key(b.symbols)) throw Error('The two alphabets differ.');
+  if(validateOnly) return;
+  // Each new starting image determines every state reached by a command word.
+  function* homs(source,target) {
+    if(source.n<target.n) return;
+    function* visit(map) {
+      const root=map.indexOf(-1);
+      if(root===-1) {if(new Set(map).size===target.n) yield map;return;}
+      for(let y=0; y<target.n; y++) {
+        const next=map.slice(), todo=[[root,y]];
+        let ok=true;
+        while(todo.length&&ok) {
+          const [x,t]=todo.pop();
+          if(next[x]!==-1){ok=next[x]===t;continue;}
+          next[x]=t;
+          for(let s=0;s<source.tables.length;s++) todo.push([source.tables[s][x],target.tables[s][t]]);
+        }
+        if(ok) yield* visit(next);
+      }
+    }
+    yield* visit(Array(source.n).fill(-1));
+  }
+  const types=[], witnesses=[];
+  // Restricted-growth labels choose a canonical numbering for each left kernel.
+  const p=Array(a.n).fill(0);
+  function evaluate(n) {
+    const tables=a.tables.map(()=>Array(n).fill(-1));
+    for(let s=0;s<a.tables.length;s++) for(let i=0;i<a.n;i++){
+      const v=p[a.tables[s][i]], old=tables[s][p[i]];
+      if(old!==-1&&old!==v) return;
+      tables[s][p[i]]=v;
+    }
+    const target={n,tables};
+    let type=null, align=null;
+    for(const q of homs(b,target)){
+      if(!type) {
+        for(const candidate of types){
+          if(candidate.n!==n) continue;
+          const iso=homs(target,candidate).next();
+          if(!iso.done){type=candidate;align=iso.value;break;}
+        }
+        if(!type){type={...target,id:types.length,wids:[],maximal:true};types.push(type);align=Array.from({length:n},(_,i)=>i);}
+      }
+      const w={p:p.map(i=>align[i]),q:q.map(i=>align[i]),tid:type.id,finest:true};
+      type.wids.push(witnesses.length);witnesses.push(w);
+    }
+  }
+  function partitions(i,n) {
+    if(i===a.n){evaluate(n);return;}
+    for(let x=0;x<Math.min(n+1,b.n);x++){p[i]=x;partitions(i+1,Math.max(n,x+1));}
+  }
+  partitions(1,1);
+  function refines(f,g) {
+    const h=Array(types[f.tid].n).fill(-1);
+    for(const side of ['p','q']) for(let i=0;i<f[side].length;i++){
+      const x=f[side][i],y=g[side][i];
+      if(h[x]!==-1&&h[x]!==y) return false;
+      h[x]=y;
+    }
+    return true;
+  }
+  for(const t of types) t.maximal=!types.some(u=>u.n>t.n&&!homs(u,t).next().done);
+  for(const w of witnesses) w.finest=!witnesses.some(f=>types[f.tid].n>types[w.tid].n&&refines(f,w));
+  return {symbols:a.symbols,types,witnesses};
+}
+function compatible(w,history){return history.every(([a,b])=>w.p[a]===w.q[b]);}
+// One message per distinct possible-partner set. The receiver has no left row input.
+function comparisonMarks(ws){
+  const countRight=ws[0].q.length, countLeft=ws[0].p.length;
+  const classes=[],classForLeft=[],byPartners=new Map();
+  const accepts=Array.from({length:countRight},()=>[]);
+  for(let a=0;a<countLeft;a++){
+    const partners=[];
+    for(let b=0;b<countRight;b++)if(ws.some(w=>w.p[a]===w.q[b]))partners.push(b);
+    const key=partners.join(',');
+    let code=byPartners.get(key);
+    if(code===undefined){
+      code=classes.length;byPartners.set(key,code);classes.push({left:[],partners});
+      for(const b of partners)accepts[b].push(code);
+    }
+    classes[code].left.push(a);classForLeft.push(code);
+  }
+  return {classes,classForLeft,accepts,width:Math.ceil(Math.log2(classes.length))};
+}
+function encodeMark(code,width){return width?code.toString(2).padStart(width,'0'):'';}
+function receiveMark(acceptedCodes,width,token,rightRow){
+  // Empty string is the valid fixed-width token when every left row has one code.
+  return acceptedCodes[rightRow].some(code=>encodeMark(code,width)===token);
+}
+function conflict(ws,history,trial) {
+  let core=history.concat([trial]);
+  for(let i=0;i<core.length;){
+    const smaller=core.slice(0,i).concat(core.slice(i+1));
+    if(ws.some(w=>compatible(w,smaller))) i++; else core=smaller;
+  }
+  return core;
+}
+function renamed(raw,orders={}) {
+  function permute(side,prefix,field) {
+    const order=Array.from(side.states.keys());
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+    orders[field]=order.slice();
+    const inv=Array(order.length);order.forEach((old,fresh)=>inv[old]=fresh);
+    const salt=Math.random().toString(36).slice(2,7);
+    return {states:order.map((_,i)=>prefix+'-'+salt+'-'+(i+1)),commands:Object.fromEntries(Object.entries(side.commands).map(([s,t])=>[s,order.map(old=>inv[t[old]])]))};
+  }
+  return {left:permute(raw.left,'L','left'),right:permute(raw.right,'R','right')};
+}
+function examples() {
+  function from(prefix,n,commands){return {states:Array.from({length:n},(_,i)=>prefix+i),commands};}
+  function cycles(prefix,sizes){
+    const s=[];for(const n of sizes){const offset=s.length;for(let i=0;i<n;i++)s.push(offset+(i+1)%n);}
+    return from(prefix,s.length,{s});
+  }
+  function mono(l,r){return {left:cycles('a',l),right:cycles('b',r)};}
+  function joint(changed){return {left:from('a',4,{s:[1,2,3,0],t:[0,1,0,1]}),right:from('b',4,{s:[1,2,3,0],t:changed?[0,0,2,2]:[0,1,0,1]})};}
+  function affine(prefix,twist){
+    const rows=Array.from({length:8},(_,i)=>i);
+    return from(prefix,8,{Tu:rows.map(i=>i^1),Tv:rows.map(i=>i^2),Tz:rows.map(i=>i^4),f:rows.map(i=>i^((i>>1)&1)^twist)});
+  }
+  return [['Cycles of six and four',mono([6],[4])],['Competing periods',mono([2,3],[1,6])],['Split six-cycle',mono([2,3],[1,2,4])],['Joint commands',joint(false)],['Changed right command',joint(true)],['Affine alternatives', {left:affine('a',0),right:affine('b',4)}]];
+}
+const $=id=>document.getElementById(id);
+const samples=examples(), ctx={raw:null,res:null,type:0,history:[],worker:null,run:0,view:null,histories:new Map(),marks:null,markKey:null,received:null};
+function label(x){
+  if(typeof x!=='string'||!x.trim())return JSON.stringify(x);
+  try{JSON.parse(x);return JSON.stringify(x);}catch{return x;}
+}
+function node(tag,txt){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e;}
+function option(value,txt){const o=node('option',txt);o.value=value;return o;}
+function svg(tag,attrs={},txt){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(txt!==undefined)el.textContent=txt;return el;
+}
+function table(headers,rows){
+  const t=node('table'),head=node('thead'),body=node('tbody'),hrow=node('tr');
+  headers.forEach(v=>hrow.append(node('th',v)));head.append(hrow);
+  for(const row of rows){const r=node('tr');row.forEach(v=>r.append(node('td',v)));body.append(r);}
+  t.append(head,body);return t;
+}
+function signature(t){
+  if(ctx.res.symbols.length===1&&new Set(t.tables[0]).size===t.n) {
+    const seen=new Set(),lens=[];
+    for(let i=0;i<t.n;i++)if(!seen.has(i)){let j=i,n=0;while(!seen.has(j)){seen.add(j);n++;j=t.tables[0][j];}lens.push(n);}
+    return 'cycles ('+lens.sort((a,b)=>a-b).join(', ')+')';
+  }
+  const facts=[];
+  if(t.n>1){
+    t.tables.forEach((action,j)=>{
+      if(action.every((v,i)=>v===i)) facts.push(ctx.res.symbols[j]+' fixes every mark');
+      else{
+        const other=t.tables.slice(0,j).findIndex(f=>f.every((v,i)=>v===action[i]));
+        if(other>=0)facts.push(ctx.res.symbols[j]+' = '+ctx.res.symbols[other]);
+      }
+    });
+  }
+  return t.n+' target state'+(t.n===1?'':'s')+(facts.length?' · '+facts.join(', '):'');
+}
+function typeName(t){return 'Type '+(t.id+1)+' · '+signature(t);}
+function selectedType(){return ctx.res.types[ctx.type];}
+function selectedWitnesses(){return selectedType().wids.filter(i=>compatible(ctx.res.witnesses[i],ctx.history));}
+function trial(){return [Number($('left').value),Number($('right').value)];}
+function names(pair){return '('+label(ctx.raw.left.states[pair[0]])+', '+label(ctx.raw.right.states[pair[1]])+')';}
+function message(str='',bad=false){
+  $('event').textContent=str;$('event').className='status'+(str?' reported':'')+(bad?' bad':'');
+}
+function setInput(raw){$('raw').value=JSON.stringify(raw,null,2);}
+function stop(){
+  ++ctx.run;if(ctx.worker){ctx.worker.terminate();ctx.worker=null;}$('stop').disabled=true;
+}
+function compute(transform=false){
+  stop();const seq=ctx.run;
+  $('results').hidden=true;$('status').textContent='Reading command tables…';
+  let raw;
+  try{raw=JSON.parse($('raw').value);if(transform){solve(raw,true);raw=renamed(raw);setInput(raw);}}
+  catch(e){$('status').textContent=e.message;return;}
+  $('status').textContent='Enumerating common descriptions…';
+  function finish(result,error){
+    if(seq!==ctx.run)return;
+    stop();
+    if(error){$('status').textContent='Could not compute these tables. '+error;return;}
+    ctx.raw=raw;ctx.res=result;ctx.view=null;ctx.histories.clear();ctx.markKey=null;
+    const ordered=result.types.slice().sort((a,b)=>Number(b.maximal)-Number(a.maximal)||b.n-a.n||a.id-b.id);
+    $('type').replaceChildren(...ordered.map(t=>option(t.id,typeName(t)+(t.maximal?' · maximal':''))));
+    $('type').value=ordered[0].id;
+    $('left').replaceChildren(...raw.left.states.map((x,i)=>option(i,label(x))));
+    $('right').replaceChildren(...raw.right.states.map((x,i)=>option(i,label(x))));
+    $('left').value='0';$('right').value='0';
+    $('cmd').replaceChildren(...result.symbols.map((s,i)=>option(i,s)));
+    $('step').disabled=!result.symbols.length;$('cmd').disabled=!result.symbols.length;
+    $('status').textContent=result.witnesses.length+' witnessed description'+(result.witnesses.length===1?'':'s')+' · '+result.types.length+' common target type'+(result.types.length===1?'':'s')+' · '+result.witnesses.filter(w=>w.finest).length+' finest';
+    $('results').hidden=false;selectType();
+  }
+  try{
+    const source='const solve='+solve.toString()+';onmessage=e=>{try{postMessage({value:solve(e.data)})}catch(err){postMessage({error:String(err.message||err)})}};';
+    const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+    try{ctx.worker=new Worker(url);}finally{URL.revokeObjectURL(url);}
+    ctx.worker.onmessage=e=>finish(e.data.value,e.data.error);ctx.worker.onerror=e=>finish(null,e.message);
+    $('stop').disabled=false;ctx.worker.postMessage(raw);
+  }catch(e){
+    setTimeout(()=>{if(seq!==ctx.run)return;try{finish(solve(raw));}catch(err){finish(null,err.message);}},15);
+  }
+}
+function selectType(){
+  ctx.type=Number($('type').value);
+  if(!ctx.histories.has(ctx.type))ctx.histories.set(ctx.type,[]);
+  ctx.history=ctx.histories.get(ctx.type);ctx.view=null;message();
+  const t=selectedType(),count=t.wids.filter(i=>ctx.res.witnesses[i].finest).length;
+  $('info').textContent=(t.maximal?'Maximal type. ':'This type is a quotient of a larger common type. ')+t.wids.length+' simultaneous-isomorphism class'+(t.wids.length===1?'':'es')+' of map pairs. '+count+' finest witnessed description'+(count===1?'':'s')+(count===1?' has':' have')+' this target type. Selections are kept separately for each type.';
+  $('targetTable').replaceChildren(table(['State',...ctx.res.symbols],Array.from({length:t.n},(_,i)=>['C'+i,...t.tables.map(s=>'C'+s[i])])));
+  $('typeTable').replaceChildren(table(['Type','Maximal','Finest / all'],ctx.res.types.slice().sort((a,b)=>b.n-a.n).map(u=>[typeName(u),u.maximal?'yes':'no',u.wids.filter(i=>ctx.res.witnesses[i].finest).length+' / '+u.wids.length])));
+  refresh();
+}
+function drawGraph(counts,total){
+  const [a,b]=trial(), left=ctx.raw.left.states,right=ctx.raw.right.states;
+  const height=60+40*Math.max(left.length,right.length);
+  const g=svg('svg',{viewBox:'0 0 760 '+height,role:'group','aria-label':'Possible and forced partners of the selected left state'});
+  const tlabel=(x,y,txt)=>g.append(svg('text',{x,y,'font-size':14,'font-weight':650,fill:'#47615e'},txt));
+  tlabel(12,22,'Left source');tlabel(530,22,'Right source');
+  const y=i=>50+i*40;
+  for(let j=0;j<right.length;j++)if(counts[j]){
+    const forced=counts[j]===total;
+    g.append(svg('path',{d:'M 233 '+y(a)+' C 365 '+y(a)+' 395 '+y(j)+' 526 '+y(j),fill:'none',stroke:forced?'#006b63':'#62817c','stroke-width':forced?3:2,'stroke-dasharray':forced?'none':'6 5'}));
+  }
+  function source(values,x,side,chosen){
+    values.forEach((v,i)=>{
+      const active=i===chosen, txt=label(v);
+      const group=svg('g',{class:'src',role:'button',tabindex:0,'aria-label':'Select '+side+' '+txt,'aria-pressed':active});
+      group.append(svg('title',{},txt),svg('rect',{x,y:y(i)-14,width:222,height:29,rx:5,fill:active?'#dceee4':'#f9faf5',stroke:active?'#006b63':'#c7d4cb','stroke-width':active?2:1}));
+      const text=svg('text',{x:x+10,y:y(i)+5,'font-size':14,fill:'#143832'},txt.length>22?txt.slice(0,21)+'…':txt);
+      group.append(text);
+      if(side==='right'){
+        const description=counts[i]===0?'×':counts[i]===total?'●':'○';
+        group.append(svg('text',{x:x+201,y:y(i)+5,'text-anchor':'middle',fill:counts[i]?'#006b63':'#76645e','aria-hidden':'true'},description));
+      }
+      function choose(){ $(side).value=i;message();refresh(); }
+      group.addEventListener('click',choose);
+      group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
+      g.append(group);
+    });
+  }
+  source(left,10,'left',a);source(right,527,'right',b);$('graph').replaceChildren(g);
+}
+function showMap(){
+  const w=ctx.res.witnesses[Number($('witness').value)],t=selectedType();ctx.view=Number($('witness').value);
+  const rows=Array.from({length:t.n},(_,i)=>{
+    const cells=(side,map)=>ctx.raw[side].states.filter((_,j)=>map[j]===i).map(label).join(', ');
+    return ['C'+i,cells('left',w.p),cells('right',w.q)];
+  });
+  $('mapTable').replaceChildren(table(['Target mark','Left states','Right states'],rows));
+  if(t.n>1){
+    const j=w.p.findIndex(x=>x!==w.p[0]);
+    $('mapTable').append(node('p','This witness distinguishes left '+label(ctx.raw.left.states[0])+' (C'+w.p[0]+') and '+label(ctx.raw.left.states[j])+' (C'+w.p[j]+').'));
+  }
+  for(const [side,map] of [['left',w.p],['right',w.q]]){
+    const j=map.findIndex((c,i)=>map.indexOf(c)<i);
+    if(j<0)continue;
+    const i=map.indexOf(map[j]);$('mapTable').append(node('p','The collapse identifies '+side+' '+label(ctx.raw[side].states[i])+' and '+label(ctx.raw[side].states[j])+' at C'+map[j]+'.'));break;
+  }
+}
+function displayToken(token){return token===''?'ε (empty mark)':token;}
+function drawMarks(ids,ws,a,b){
+  const key=ids.join(',');
+  if(ctx.markKey!==key){
+    ctx.marks=comparisonMarks(ws);ctx.markKey=key;
+    const book=ctx.marks,rows=book.classes.map((entry,code)=>[
+      displayToken(encodeMark(code,book.width)),
+      entry.left.map(i=>label(ctx.raw.left.states[i])).join(', '),
+      entry.partners.map(i=>label(ctx.raw.right.states[i])).join(', ')
+    ]);
+    $('codebook').replaceChildren(table(['Mark','Left states','Possible right partners'],rows));
+  }
+  const book=ctx.marks;
+  ctx.received=null;
+  $('markInfo').textContent=book.classes.length+' distinct partner set'+(book.classes.length===1?'':'s')+' · '+book.width+' bit'+(book.width===1?'':'s')+' per fixed-width transfer.';
+  $('markLeft').textContent='Selected left state '+label(ctx.raw.left.states[a]);
+  $('outMark').textContent=displayToken(encodeMark(book.classForLeft[a],book.width));
+  $('markRight').textContent='Selected right state '+label(ctx.raw.right.states[b]);
+  $('acceptedMarks').textContent='Accepts '+book.accepts[b].map(code=>displayToken(encodeMark(code,book.width))).join(', ')+'.';
+  $('inMark').textContent='Awaiting transfer';$('markVerdict').textContent='';$('readMark').disabled=true;
+}
+function transferMark(){
+  const book=ctx.marks,a=Number($('left').value);
+  ctx.received=encodeMark(book.classForLeft[a],book.width);
+  $('inMark').textContent=displayToken(ctx.received);$('readMark').disabled=false;$('markVerdict').textContent='';
+}
+function testReceived(){
+  if(ctx.received===null)return;
+  const book=ctx.marks,b=Number($('right').value);
+  const yes=receiveMark(book.accepts,book.width,ctx.received,b);
+  $('markVerdict').textContent=yes?'Yes. The proposed pairing is feasible.':'No. The proposed pairing is infeasible.';
+}
+function refresh(){
+  const ids=selectedWitnesses(),ws=ids.map(i=>ctx.res.witnesses[i]),[a,b]=trial();
+  const counts=ctx.raw.right.states.map((_,j)=>ws.reduce((n,w)=>n+Number(w.p[a]===w.q[j]),0)),tot=ids.length;
+  $('remaining').textContent=tot+' of '+selectedType().wids.length+' witness classes retained';
+  $('undo').disabled=$('reset').disabled=!ctx.history.length;
+  $('history').textContent=ctx.history.length?'Retained selections '+ctx.history.map(names).join(' · '):'No retained selections.';
+  const possible=counts.flatMap((n,i)=>n?[label(ctx.raw.right.states[i])]:[]);
+  const forced=counts.flatMap((n,i)=>n===tot?[label(ctx.raw.right.states[i])]:[]);
+  $('partners').replaceChildren(node('div','Possible partners of '+label(ctx.raw.left.states[a])+' — '+possible.join(', ')),node('div','Forced partners — '+(forced.length?forced.join(', '):'none')));
+  drawGraph(counts,tot);drawMarks(ids,ws,a,b);
+  $('witness').replaceChildren(...ids.map(i=>option(i,'Witness '+(i+1)+(ctx.res.witnesses[i].finest?' · finest':' · has a finer witness'))));
+  if(ids.includes(ctx.view))$('witness').value=ctx.view;showMap();
+}
+function act(commit){
+  const pair=trial(),ids=selectedWitnesses(),matches=ids.filter(i=>compatible(ctx.res.witnesses[i],[pair]));
+  if(!matches.length){
+    const ws=selectedType().wids.map(i=>ctx.res.witnesses[i]);
+    const core=conflict(ws,ctx.history,pair);
+    const explain=core.length===1?'No map pair into this type supports '+names(pair)+'.':'No single map pair supports all of '+core.map(names).join(' and ')+'. Removing any one of these pairs restores feasibility for this subset.';
+    const witness=ctx.res.witnesses[ids[0]];
+    const marks=' Witness '+(ids[0]+1)+' sends the trial states to C'+witness.p[pair[0]]+' and C'+witness.q[pair[1]]+'.';
+    message('Refused. '+explain+marks+' Retained selections are unchanged.',true);return;
+  }
+  if(commit){
+    if(!ctx.history.some(([a,b])=>a===pair[0]&&b===pair[1]))ctx.history.push(pair);
+    message('Retained '+names(pair)+'. '+matches.length+' witness class'+(matches.length===1?' remains.':'es remain.'));
+    refresh();
+  } else message((ids.length===matches.length?'Forced. ':'Possible. ')+matches.length+' of '+ids.length+' retained witness classes support '+names(pair)+'.');
+}
+$('example').append(...samples.map((s,i)=>option(i,s[0])));
+$('load').onclick=()=>{setInput(samples[Number($('example').value)][1]);compute();};
+$('compute').onclick=()=>compute();$('rename').onclick=()=>compute(true);$('type').onchange=selectType;
+$('stop').onclick=()=>{stop();$('status').textContent='Computation stopped.';};
+for(const side of ['left','right'])$(side).onchange=()=>{message();refresh();};
+$('transfer').onclick=transferMark;$('readMark').onclick=testReceived;
+$('test').onclick=()=>act(false);$('retain').onclick=()=>act(true);$('witness').onchange=showMap;
+$('step').onclick=()=>{
+  const c=ctx.res.symbols[Number($('cmd').value)],[a,b]=trial();
+  $('left').value=ctx.raw.left.commands[c][a];$('right').value=ctx.raw.right.commands[c][b];
+  refresh();message('Followed '+c+' from '+names([a,b])+' to '+names(trial())+'.');
+};
+$('undo').onclick=()=>{ctx.history.pop();message();refresh();};$('reset').onclick=()=>{ctx.history.length=0;message();refresh();};
+setInput(samples[0][1]);compute();
+</script></body></html>

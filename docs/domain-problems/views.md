@@ -12,6 +12,14 @@ Checking a finished proof and suggesting a completable next step have different 
 
 For a pinned planar relation-table puzzle, test whether pruning assignments on at most k wires detects every impossible drawing for some fixed k. Complete cases include Boolean, Mal’tsev and the finite-domain cases with planarly definable small lists or tightly restricted unary supports. Affine and Latin obstructions and unary-sublibrary tests give additional decisions. [Planar constraint classifications](../../archive/docs/research/addressed/Q28.md) · [Scope of the general completeness problem](../../archive/docs/research/deferred/Q28.md)
 
+## Compare models that have no given alignment
+
+Suppose two devices each have a “next” command, one cycling through six states and the other through four. The devices share a period of two. Either phase alignment respects every command. Choosing one state from each device as a corresponding pair fixes their relative phase. From then on their respective successors correspond, while a single step on the left and two steps on the right are incompatible. Labelling both initial states zero would silently choose an alignment for the user.
+
+For general finite total command tables, a common description consists of a smaller command system and a surjection onto it from each side that respects every command. Put the two state sets side by side. Each common state groups the original states mapped to it. Every group must meet both sides, and applying a command to two members must put their outputs in the same group. Conversely any partition with these properties constructs a common description. The partition records *which* states correspond. Keeping just the isomorphism type of the smaller system can lose that information. Each new tentative pair must hold for the same maps as all earlier ones. A refusal means the accumulated comparisons cannot coexist in the explored description.
+
+For recognized affine commands with shared basis translations on two finite vector spaces, the allowed alignments can be stored as shifts modulo a derived subspace. One accepted pair fixes the relative shift for future comparisons in that quotient, even if the target labels themselves can still be renamed. Other finite command systems have an exact enumeration method whose cost can grow rapidly. [Find the common views and try further selections](../../tools/engines/shared_command_views/README.md)
+
 ## 6. Choose observations
 
 For one finite model, enumerating its automorphisms gives the tuple orbits. Every parameter-free first-order distinction is a union of these orbits. Use the symmetries preserving the given task data to check whether they fix any acceptable choice of depiction. If they exchange all choices, their orbit still gives a family one can return. [Finite-model test](../../archive/docs/research/addressed/finite-model-choices.md)

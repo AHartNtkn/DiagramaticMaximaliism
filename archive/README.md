@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Visual proofs for construction rules and shared views under uncertain alignment | [Submissions and reviews](docs/research/responses/incorporated/bundle-7b25227/README.md) |
 | Mixed constraint diagrams and independently prepared drawings | [Four submissions and their reviews](docs/research/responses/incorporated/bundle-8c1c796/README.md) |
 | How earlier questions shaped their answers, and which tests carry forward | [Formulation review across the archive](decisions/formulation-across-the-archive.md) |
 | What the discovery briefs left to researchers, and how their acceptance tests changed | [Formulation audit](decisions/testing-discovery-requests.md) |

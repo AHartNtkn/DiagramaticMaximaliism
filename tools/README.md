@@ -6,6 +6,8 @@ Run these commands from the repository root with Python 3.10 or newer. The finit
 
 ## Start with the information you have
 
+From a list of multiset rules, [build a graphical proof convention](engines/construction_proofs/README.md) before choosing the starting inventory or target. For two models with shared commands and separate state names, [discover the possible alignments](engines/shared_command_views/README.md) and test what a selection implies for later pairings.
+
 For a tree of Boolean tables, [discover a cut diagram and inspect a refusal](engines/mixed_constraint_views/README.md). For independently arriving subsets, [prepare separate drawings and locate a compatible pair](engines/independent_layers/README.md).
 
 A [finite order table](engines/lattice_languages/README.md) can give a mark language and a way to translate through a bounded lattice homomorphism. [Rational readings and thresholds](engines/measurement_evidence/README.md) can give a positional code with a guarantee under a specified error. For a [binary affine model](engines/affine_activity_views/README.md), compare the activities supported by different bases. For [integer conservation equations](engines/conservation_workspace/README.md), generate a workspace in which the user can restrict a quantity and see which commitments remain feasible.

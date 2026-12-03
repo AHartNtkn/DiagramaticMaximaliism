@@ -1,5 +1,7 @@
 # Addressed research
 
+[Graphical proofs for multiset constructions](Q136.md) · [Comparing models with unknown alignments](Q137.md)
+
 [Mixed constraint diagrams](Q134.md) · [Independent drawings and witness recovery](Q135.md)
 
 [Lattice languages](Q130.md) · [Measurement evidence](Q131.md) · [Affine activity discovery](Q132.md) · [Constructing flows](Q133.md)

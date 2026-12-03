@@ -39,6 +39,28 @@ class EngineSpec:
 
 REGISTRY: tuple[EngineSpec, ...] = (
     EngineSpec(
+        name="construction_proofs",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q136",
+        rel_dir="engines/construction_proofs",
+        entrypoint="producer.py",
+        checker="checker.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Compile reusable reachability proofs and read histories for multiset constructions",
+    ),
+    EngineSpec(
+        name="shared_command_views",
+        stage="Discovery & Synthesis",
+        origin="Q137",
+        rel_dir="engines/shared_command_views",
+        entrypoint="discover.py",
+        checker="check.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Discover common command quotients and compare proposed state correspondences",
+    ),
+    EngineSpec(
         name="mixed_constraint_views",
         stage="Discovery & Synthesis",
         origin="Q134",

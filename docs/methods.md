@@ -6,6 +6,8 @@ Start with the object or relation that is specified and the judgment someone nee
 
 | Given | Designer’s decision | Method and guarantee |
 | --- | --- | --- |
+| A list of directed multiset rules | Which inventories can a reader prove reachable or impossible? | [Construction proofs](../tools/engines/construction_proofs/README.md) builds charts for planar production and for supported guarded marker systems. It can return a source history, a reason for exclusion or an inconclusive result. |
+| Two models with a common alphabet of total commands | Which comparisons survive when the alignment is unspecified? | [Shared command views](../tools/engines/shared_command_views/README.md) keeps the quotient maps, discovers alternative common descriptions and tests successive pairings against one alignment. |
 | A tree of Boolean tables sharing variables along connected subtrees | Which commitments can coexist, and can a drawing show why? | [Mixed constraint views](../tools/engines/mixed_constraint_views/README.md) derives cuts from recognized table joins and uses joint-separator messages elsewhere. |
 | A finite compatibility relation and two subsets prepared separately | Can I locate a compatible pair and reuse evidence when one object changes? | [Independent layers](../tools/engines/independent_layers/README.md) supports binary-cell readings and compares storage, edit and inspection costs. |
 | A nonempty affine binary solution space and named linear structure maps | Which observations or changes benefit from a different basis? | [Affine activity views](../tools/engines/affine_activity_views/README.md) constructs coordinate and split-basis drawings. The coefficients of a query or translation in a basis determine the addressed bit reads or writes it needs. |

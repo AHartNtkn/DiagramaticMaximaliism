@@ -16,6 +16,8 @@ If you know the source operations and what the reader needs to observe, the tool
 
 | What should the reader be able to do? | Executable brief |
 | --- | --- |
+| Build a proof before choosing an inventory to test | [Derive construction proofs from raw rules](tools/engines/construction_proofs/README.md) |
+| Discover how two models can be compared while their states have different names | [Inspect and constrain the possible alignments](tools/engines/shared_command_views/README.md) |
 | See why two choices conflict across many local rules | [Derive and inspect a cut diagram](tools/engines/mixed_constraint_views/README.md) |
 | Prepare each object before its partner is known and locate a compatible pair | [Read independent layers](tools/engines/independent_layers/README.md) |
 | Choose commitments that keep an integer flow completable | [Construct a flow and inspect a refusal](tools/engines/conservation_workspace/README.md) |
@@ -45,4 +47,4 @@ Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json -
 - **Design for a different subject or task.** Find what can be constructed from the information you have, which diagrammatic choices the method makes, and where its guarantees end. [Mathematical methods](docs/methods.md) · [Runnable toolkit](tools/README.md)
 - **Try a working interface.** Mix transformed states to reach a target point. A solution gives exact mixture weights. An unreachable target admits a separating line you can inspect. [Mixtures of symmetries](docs/domain-problems/mixing/README.md)
 - **Read the theory.** Study how diagrams acquire meaning, support inference, respond to edits and direct attention. [Framework](docs/framework.md) · [Illustrated guide (PDF)](guide/Diagrammatic_Maximalism_Guide.pdf)
-- **Find the frontier.** Find open work on deriving reusable visual proofs from construction rules and discovering common views across models without a supplied correspondence. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
+- **Find the frontier.** Find open work on discovering the parts of a calculation and deriving drawings whose visible symmetries respect the subject. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
