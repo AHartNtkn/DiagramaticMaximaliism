@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203132;background:#f6f6f0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:clamp(22px,5vw,64px) 22px}h1{font:500 clamp(2rem,4vw,3.3rem)/1.12 Georgia,serif;max-width:720px;margin:0 0 18px}
+h2{font:600 1.1rem system-ui;margin:0 0 12px}p{max-width:72ch}section{background:white;border:1px solid #c9d0c4;border-radius:8px;margin:16px 0;padding:20px}
+#scene{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;overflow:auto}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-basis:100%;margin:2px 0}
+button,select{font:inherit;color:inherit;border:1px solid #9baea3;border-radius:5px;background:#fff;padding:6px 12px}
+button{cursor:pointer}button:hover,button:focus{background:#e3f2ec}button:disabled{opacity:.5;cursor:default}
+#controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+.tile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:75px;min-height:64px;padding:5px 10px;border:1.5px solid #789387;border-radius:6px;background:#f5f8f3}
+.tile strong{font-size:1.25rem}.tile small{font-size:.8rem}.active{background:#ffedd8!important;border-color:#b45c1d!important}.filled{background:#dbece4}.dim{color:#66776f}code{overflow-wrap:anywhere}a{color:#185d50}#result{white-space:pre-wrap}table{border-collapse:collapse;max-width:100%}td,th{padding:4px 10px;border:1px solid #ccd4cd;text-align:left}
+</style></head><body><main><h1>{{TITLE}}</h1><p>{{INTRO}}</p><p id="status"></p>
+<section><h2 id="scene-title">Selected display</h2><div id="scene"></div><div id="controls"></div><p id="result" aria-live="polite"></p></section>
+<section id="secondary" hidden><h2 id="secondary-title"></h2><div id="secondary-body"></div></section>
+<p>{{SCOPE}}</p><p><a href="source.json">Original specialist input</a> · <a href="certificate.json">Certificate</a> · <a href="verification.json">Checker result</a></p>
+<noscript>Enable JavaScript to operate the display. The source and checked certificate are linked above.</noscript></main>
+<script id="checked-data" type="application/json">{{DATA}}</script><script>{{SCRIPT}}</script></body></html>

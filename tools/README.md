@@ -32,6 +32,16 @@ python3 tools/dm.py design tools/engines/root_coordinate_proofs/examples/parabol
 
 Open `root-diagram/diagram.svg` to inspect the generated root lines. On the shifted parabola the figure shows that $(x-1)^2$ has a double root at $x=1$ and stays positive on either side. The curve equation then gives $y\ge 2$ everywhere in the window. The bundle retains the exact atlas, the edit program and the source task for replay. [Root-coordinate engine and edit commands](engines/root_coordinate_proofs/README.md)
 
+## Compare two presentations of the same task
+
+For two finite query and update tables, give a state translation and a binary source word for each state. The comparison checks every named query and update, then builds and checks a display independently on each side.
+
+```sh
+python3 tools/engines/task_display_discovery/compare_presentations.py tools/engines/task_display_discovery/examples/presentations.json --out /tmp/dm-presentations
+```
+
+Read `comparison.json`. For a two-bit word, reading the second prefix parity directly takes two probes in the raw encoding and one in the cumulative encoding. Flipping the first input bit changes one original cell or two, respectively. Each certificate concerns the common post-loading budget. [Design examples and cost assumptions](engines/task_display_discovery/README.md)
+
 ## Compare rendered SVGs
 
 ```sh

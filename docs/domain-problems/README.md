@@ -17,6 +17,7 @@ For a proposed gesture, apply it to every compatible source object and project t
 | Equations of a model and quantities the user must read | In a supported graph chart, a parameterization, the transported viewing window and comparisons between readings for each task | [Carrier and readings](carrier-readings.md) |
 | A polynomial model, conditional claim and edit on a bounded window | A root-coordinate atlas that displays a sign proof and separates theorem validity from current applicability after a change of branch | [Proof across a change of coordinates](root-coordinate-proofs.md) |
 | Legal edits, operations, relations or rules in another class | Candidate coordinates, quotients, calculi or representations justified by a structural property of the subject | [Discover structure from a task](discovering-structure.md) · [Structures and calculi](structure.md) · [Methods by input](../methods.md) |
+| Equivalent descriptions of a subject and named queries or edits | Derive a common display and determine which costs depend on the source representation | [Discovery across presentations](presentation-costs.md) |
 | Two independently given objects to compare | Separate depictions and an account of which relations can be read from them together | [Separate inputs](separate-inputs.md) · [Continuous comparisons](../comparison-geometry.md) |
 
 ## Decide what the figure licenses

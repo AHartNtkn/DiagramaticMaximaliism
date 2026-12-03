@@ -1,5 +1,7 @@
 # Request history
 
+[Issued presentation-discovery request](Q119-request-01.md) · [Disposition](../addressed/Q119.md)
+
 [Issued root-coordinate proof request](Q117-request-01.md) · [Disposition](../addressed/Q117.md)
 
 [Issued linked-view request](Q118-request-01.md) · [Disposition](../addressed/Q118.md)

@@ -967,7 +967,35 @@ def history_and_endpoint() -> None:
     write_svg("history_and_endpoint.svg", 540, 170, "\n  ".join(parts), path_style)
 
 
+def interval_parity_tree() -> None:
+    positions = [(32, 94), (104, 55), (104, 127), (190, 90), (190, 164)]
+    selected = {
+        "Read prefix 4": {(0, 2), (2, 4)},
+        "Flip bit 3": {(2, 3), (2, 4)},
+    }
+    parts = ["<title>One interval tree, two operations</title>",
+             "<desc>Reading prefix four follows edges zero–two and two–four. "
+             "Flipping bit three changes edges two–three and two–four.</desc>"]
+    for column, (title, active) in enumerate(selected.items()):
+        parts.append(f'<g transform="translate({20 + 255 * column},0)" font-family="{FONT_SANS}">')
+        parts.append(f'<text x="110" y="24" font-weight="700" font-size="16" fill="{SLATE}">{title}</text>')
+        for i, j in [(0, 1), (0, 2), (2, 3), (2, 4)]:
+            x, y = positions[i]
+            u, v = positions[j]
+            chosen = (i, j) in active
+            color = (COBALT if column == 0 else SIENNA) if chosen else MUTED
+            weight = 4 if chosen else 1
+            parts.append(f'<line x1="{x}" y1="{y}" x2="{u}" y2="{v}" stroke="{color}" stroke-width="{weight}"/>')
+        for i, (x, y) in enumerate(positions):
+            parts.append(f'<circle cx="{x}" cy="{y}" r="11" fill="white" stroke="{SLATE}"/>')
+            parts.append(f'<text x="{x}" y="{y+4}" font-size="12" fill="{SLATE}">{i}</text>')
+        parts.append('</g>')
+    write_svg("interval-parity-tree.svg", 520, 184, "\n  ".join(parts),
+              defs="<style>text { text-anchor: middle; }</style>")
+
+
 def main() -> None:
+    interval_parity_tree()
     history_and_endpoint()
     fig01_cover_motif()
     fig02_architecture_map()

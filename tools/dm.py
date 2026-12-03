@@ -599,6 +599,18 @@ REGISTRY: tuple[EngineSpec, ...] = (
         summary="Guarded multi-DAG visual-proof covers (guard non-leakage & branch minimal-support antichains) & 2D->3D ambient dimension-lifting synthesis (Desargues/paraboloid/cubic)",
     ),
     EngineSpec(
+        name="task_display_discovery",
+        stage="Discovery & Synthesis",
+        origin="Q119",
+        rel_dir="engines/task_display_discovery",
+        entrypoint="guide.py",
+        checker="guide.py",
+        checker_args=("--check",),
+        test_cmd=(sys.executable, "-B", "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Discover and inspect source-bound memory layouts, interval-parity routes, chain coordinates and minimum monitors",
+    ),
+    EngineSpec(
         name="task_carrier_synthesis",
         stage="Discovery & Synthesis",
         origin="Q108",

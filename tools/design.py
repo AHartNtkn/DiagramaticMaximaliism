@@ -7,6 +7,7 @@ import sys
 import tempfile
 
 from audit import is_reading_brief, load_exact_json
+from engines.task_display_discovery.display_contract import GOALS as DISPLAY_GOALS, PROFILES as DISPLAY_PROFILES, native_profile
 import carrier_readings
 from carrier_readings import record_fields, records
 
@@ -61,6 +62,24 @@ CONVENTIONS = {
 }
 
 
+for subject_kind, (fields, goal, task_fields, _, _) in DISPLAY_PROFILES.items():
+    FAMILIES[subject_kind] = (goal, None, fields, set(), task_fields)
+CONVENTIONS.update({
+    "design_bit_memory": ("A finite state set, query and update tables, and budgets for mutable bit cells, reads and writes.",
+                          "A checked memory interpretation and executable routines, or a scoped infeasibility certificate.",
+                          "The guarantee covers post-loading operations with unrestricted immutable program code and transient control."),
+    "design_prefix_parity": ("A word length, source encoding, requested budgets and the interval-summary and routing classes.",
+                             "A checked interval layout and its routes, or an obstruction for the declared class.",
+                             "The objective and route accounting apply to explicit unshared routes."),
+    "design_monitor": ("An alphabet, forbidden factors and any persistent-state budget.",
+                       "A minimum append-only monitor, source histories and separating suffixes.",
+                       "The lower bound assumes deterministic processing without rereading the word."),
+    "design_chain_coordinates": ("A finite partial order or distributive lattice operation tables.",
+                                 "Chain coordinates and a matching antichain lower bound.",
+                                 "The dimension guarantee covers coordinatewise chain embeddings. It makes no assertion about total runtime or perceptual quality."),
+})
+
+
 def write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -89,6 +108,9 @@ def public_brief(raw):
 def prepare(raw):
     if isinstance(raw, dict) and raw.get("format") in ("root-proof/1", "Q117/1"):
         return raw, "prove_with_edits", None, None
+    display_kind = native_profile(raw)
+    if display_kind:
+        return raw, DISPLAY_PROFILES[display_kind][1], None, None
     brief = public_brief(raw)
     if brief.get("schema") != "dm.design/1":
         return None, None, "UNSUPPORTED", "Expected a dm.design/1 subject and task or a supported native brief."
@@ -105,13 +127,16 @@ def prepare(raw):
     record_fields(subject, required | {"kind"}, optional, "subject")
     task_options = {"compare_readings": {"search"}, "prove_intersection": {"max_cells"},
                     "prove_with_edits": {"hypotheses"}}
+    task_options["design_monitor"] = {"state_budget"}
     record_fields(task, requested | {"kind"}, task_options.get(goal, set()), "task")
     subject = {k: v for k, v in subject.items() if k != "kind"}
     task = {k: v for k, v in task.items() if k != "kind"}
     if goal == "implication":
         for path, query in records(task["queries"], "task.queries"):
             record_fields(query, {"premises", "conclusion"}, set(), path)
-    if goal == "compare_readings":
+    if goal in DISPLAY_GOALS:
+        bound = brief
+    elif goal == "compare_readings":
         bound = {"subject": {"schema": "q110.spec.v1", **subject}, **task}
     elif goal == "prove_with_edits":
         bound = {"format": "root-proof/1", **subject, "task": {"kind": "prove", "claim": task["claim"]}}
@@ -233,7 +258,10 @@ def run_design(source, out_dir=None):
         if spec is None:
             result = {"status": status, "reason": reason, "verified": False}
         else:
-            if goal == "compare_readings":
+            if goal in DISPLAY_GOALS:
+                from engines.task_display_discovery.guide import build
+                status, analysis = build(spec, directory)
+            elif goal == "compare_readings":
                 status, analysis = reading_design(spec, directory)
             elif goal == "prove_with_edits":
                 status, analysis = root_coordinate_design(spec, directory)
@@ -304,7 +332,7 @@ def format_design(report):
     prefix = Path(report["output"])
     if "diagram.html" in report["artifacts"]:
         lines.append(f"Diagram: {prefix / 'diagram.html'}")
-    if report.get("diagram"):
+    elif report.get("diagram"):
         lines.append(f"Diagram: {prefix / report['diagram']}")
     if report.get("counterexample_diagram"):
         lines.append(f"Counterexample: {prefix / report['counterexample_diagram']}")

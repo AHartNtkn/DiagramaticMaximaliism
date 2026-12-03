@@ -9,6 +9,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Choose a finite memory display, interval summaries, chain coordinates or an append-only monitor under a stated reader contract | [Task display discovery](task_display_discovery/README.md) | [Proofs, controls and independent matching trial](../../archive/docs/research/addressed/Q119.md) |
 | Derive a proof and runnable edits on a bounded semialgebraic subject | [Root-coordinate proof diagrams](root_coordinate_proofs/README.md) | [Proof and independent trial](../../archive/docs/research/addressed/Q117.md) |
 | Test whether a carrier, proof and gestures work together in a finite catalogue | [cross_stage_composition](cross_stage_composition/README.md) | [Proof and review](../../archive/docs/research/addressed/Q112.md) |
 | Certify a symbolic assertion across a family or find a failure index | [parametric_families](parametric_families/README.md) | [Proof and review](../../archive/docs/research/addressed/Q113.md) |

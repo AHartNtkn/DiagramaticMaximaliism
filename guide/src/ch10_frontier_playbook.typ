@@ -52,6 +52,18 @@ For a stochastic edit, two displayed-as-equal states can enable exactly the same
 
 For a rendered figure, ask where the evidence can actually be inspected. Two relation edges can cross while each still joins the intended vertices. In a rectangular area proof, translating pieces can remove an incidental alignment, while clipping a required mark can remove the displayed warrant. The SVG comparator uses a specified mark correspondence, supported painting operations and a declared reading resolution. The designer can select a judgment and locate the supporting or conflicting marks in both drawings. #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/tools/README.md#compare-rendered-svgs")[Compare the final drawings]
 
+=== Which costs belong to the source and which to the diagram?
+
+Raw bits $x_1, dots, x_n$ and cumulative parities $p_j=x_1 ⊕ dots ⊕ x_j$ determine one another. Suppose the learner reads a named prefix or flips a named raw bit. The designer allows each mutable display cell to hold the parity of an interval. Regard that cell as an edge $(a,b)$ between prefix boundaries carrying $p_a ⊕ p_b$, where $p_0=0$. Along a path from zero to $j$, the interior terms cancel. Flipping bit $i$ changes precisely the intervals containing $i$.
+
+#guide-figure(
+  "../figures/interval-parity-tree.svg",
+  [Two operations on the same four summary cells. To read prefix 4, combine the two highlighted edge values on its path from zero. To flip bit 3, toggle the two highlighted intervals that contain position 3.],
+  full: true, label-name: "fig-interval-parity",
+)
+
+For four bits, storing the individual bits gives worst-case costs of four inspections and one changed bit. Storing all prefixes reverses the costs. The tree in @fig-interval-parity needs at most two of each. These are the three undominated pairs among interval-summary designs. Every admissible graph must connect all five vertices, and taking a shortest-path tree preserves the root distances while reducing or preserving each edit cut. Comparing all 125 trees is therefore enough. Those costs concern the loaded diagram. If the source copy remains live, flipping the first raw bit also changes one entry in a raw array or four entries in a cumulative array. Static routes and loading incur their own costs. #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/domain-problems/presentation-costs.md")[Runnable design and its cost model]
+
 === Determine what the proof covers
 
 A diagram for one size can work for the wrong reason. If $m$ independent symbols each have $q$ possibilities, a reader recovering the whole word with at most $b$ such observations per round needs at least $ceil(m/b)$ rounds. There are $q^m$ possible words and at most $q^(b t)$ transcripts after $t$ rounds. Grouping the coordinates in blocks of $b$ attains the bound. The conclusion depends on the finite alphabet available to each observation and a layout that supplies no other state-dependent signal. Uniform certificates for supported schemes can establish all-size bounds or thresholds beyond the cases drawn. #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/tree/main/tools/engines/parametric_families")[Parametric families]

@@ -22,6 +22,8 @@ Several useful views follow even in this small subject. A path exposes prefixes.
 
 **The reading conditions.** Compare which observations each display actually affords at its intended resolution. A scalar encoding of three answers at 0, 1 and 2 costs just one exact inspection. A viewport with two cells on that axis cannot distinguish all three. Three vertices of a triangle can occupy separate cells in a two-by-two viewport. Optimizing ideal read cost first could discard the only usable candidate of the pair. A model of inspection can prove that one drawing takes fewer reads or exposes an unsupported cue. A claim about human attention or learning calls for evidence about people. [Judging diagram quality](domain-problems/diagram-quality.md) · [Finite cross-stage comparison](../tools/engines/cross_stage_composition/)
 
+**The cost of changing presentations.** A source may give raw bits or cumulative parities. Either determines the other. If a learner frequently reads prefixes and flips named bits, the display can store parities of selected intervals, independently of which source the designer received. Two equivalent inputs can then attain the same read and edit costs once loaded, while keeping their source arrays current requires different numbers of writes. State which observer, allowed summaries, initialization and synchronization the comparison charges. [Worked discovery and cost bounds](domain-problems/presentation-costs.md)
+
 ## Four viewpoints on a design
 
 Use whichever of these questions bears on the claim. A static proof can be complete without an edit policy. An interactive construction can need an exact gesture even when it makes no claim about human attention.

@@ -38,6 +38,10 @@ The divisor example reports `REFUTED` and records the counterexample under the s
 
 A chart report has two levels. Read `carrier_status` for the discovery claim and the top-level `status` for the requested comparison. For example, `NO_ELIGIBLE_CHART` can accompany a proved obstruction to rational parametrization. The comparison of readings then remains unanswered. If a comparison runs but some candidate readings remain undecided, the report says `PARTIAL` and identifies the affected task and reader.
 
+## Compare how presentations implement one task
+
+Use `finite_query_system` with `design_bit_memory` when the source gives explicit query and update tables. Give a budget for mutable bits, inspections and writes. The interface shows the resulting cell program. Use `bit_sequence` with `design_prefix_parity` for interval summaries, `append_only_words` with `design_monitor` for forbidden substrings, or `finite_poset` and `finite_lattice` with `design_chain_coordinates` for coordinatewise join and meet. Each contract measures different work. Source loading, static routes and synchronization have separate costs. [Finite memory brief](../../tools/examples/briefs/display-memory.json) · [Worked parity construction](presentation-costs.md)
+
 ## Specify a research brief
 
 Begin with “Given this subject, what should someone be able to see, infer, or do?” State the mathematical success condition before specifying how a picture might meet it. Ask for a construction of a representation and an account of why it works. A candidate view qualifies when its interpretation and operations support that task. If the lesson itself prescribes a medium or gesture, record that as input and identify the design choices still to be made.
