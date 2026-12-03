@@ -71,3 +71,9 @@ python3 tools/dm.py build tools/engines/multistep_visual_proofs/evidence/probes/
 ```
 
 [Conceptual framework](../framework.md) · [Mathematical methods](../methods.md) · [Judging diagram quality](diagram-quality.md)
+
+## When a finite running summary loses the reason
+
+Start with an empty two-kind inventory. Each legal production adds $(2,2)$, $(1,2)$ or $(2,3)$. The second count minus the first never decreases. If the final counts agree, every step must have preserved that difference, so only the first production could have occurred. Precisely the even diagonal inventories are reachable. The same argument at difference one leaves exactly one of the last two productions, giving every $(k,k+1)$ for $k\ge1$.
+
+Suppose a drawing has finitely many states, supports adding each individual piece by a fixed deterministic update, and must distinguish every odd diagonal target from every reachable inventory using its final state alone. It cannot do so. Repeatedly applying the update for a piece of the second kind eventually cycles. Finiteness gives a common positive period $p$ and a common threshold for all starting drawing states. For any sufficiently large odd $j$, load $j$ pieces of the first kind. Loading $j$ or $j+p$ pieces of the second kind now ends at the same drawing state. Yet $(j,j+p)$ is reachable. Use $p$ difference-one productions, taking zero or one copies of $(2,3)$ so their total first count has the parity of $j$. Fill the remaining even difference in the first count with copies of $(2,2)$. The resulting collision excludes every finite summary under this reading contract. An unbounded difference mark, or a separately justified restriction to the equal-count boundary followed by a parity mark, exposes the missing proof.

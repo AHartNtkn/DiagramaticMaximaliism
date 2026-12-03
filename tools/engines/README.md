@@ -9,6 +9,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Locate a compatible pair from two independently prepared binary drawings and compare read and update costs | [independent_layers](independent_layers/README.md) | [Proofs and review](../../archive/docs/research/addressed/Q135.md) |
 | Derive overlap marks, closure rules and their interpretation across finite bounded lattices | [lattice_languages](lattice_languages/README.md) | [Proof and review](../../archive/docs/research/addressed/Q130.md) |
 | Derive faithful proof orders and compose them for recognized typed path presentations | [proof_orders](proof_orders/README.md) | [Proof and review](../../archive/docs/research/addressed/Q127.md) |
 | Build a complete local calculus for semiring matrices | [diagram_calculus](diagram_calculus/README.md) | [Proof and review](../../archive/docs/research/addressed/Q123.md) |
@@ -47,6 +48,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Discover what commitments a tree of Boolean tables admits and when a single cut explains them | [mixed_constraint_views](mixed_constraint_views/README.md) | [Proofs and review](../../archive/docs/research/addressed/Q134.md) |
 | Derive and check a graphical authoring workspace for bounded integer conservation equations | [conservation_workspace](conservation_workspace/README.md) | [Proof and review](../../archive/docs/research/addressed/Q133.md) |
 | Discover visible relations and test their consequences on finite raster readings | [raster_evidence](raster_evidence/README.md) | [Proof and review](../../archive/docs/research/addressed/Q129.md) |
 | Discover competing gestures from minimum-size polynomial formula charts | [formula_edits](formula_edits/README.md) | [Proof and review](../../archive/docs/research/addressed/Q125-round-03.md) |

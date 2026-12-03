@@ -1,5 +1,7 @@
 # Addressed research
 
+[Mixed constraint diagrams](Q134.md) · [Independent drawings and witness recovery](Q135.md)
+
 [Lattice languages](Q130.md) · [Measurement evidence](Q131.md) · [Affine activity discovery](Q132.md) · [Constructing flows](Q133.md)
 
 [Kinds and witnessed translations](Q128.md) · [Discovering evidence on a raster](Q129.md)

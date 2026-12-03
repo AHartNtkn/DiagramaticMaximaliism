@@ -1,0 +1,19 @@
+{
+  "mode": "fanout",
+  "height": 2,
+  "relation": [
+    [0, 1, 0, 0, 0],
+    [0, 0, 0, 1, 1],
+    [0, 1, 0, 0, 0],
+    [1, 0, 1, 0, 0],
+    [0, 0, 1, 0, 0]
+  ],
+  "left":  [0, 0, 1, 0, 0],
+  "right": [0, 1, 0, 0, 0],
+  "questions": ["find", {"task": "verify", "pair": [3, 2]}, "acquire_right"],
+  "changes": [
+    {"kind": "replace", "side": "left", "row": [0, 0, 0, 0, 1]},
+    {"kind": "relation", "pair": [5, 2], "value": 1},
+    {"kind": "flip", "side": "right", "name": 2}
+  ]
+}

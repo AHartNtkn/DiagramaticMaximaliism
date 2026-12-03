@@ -1,5 +1,7 @@
 # Request history
 
+[Revised mixed-constraint comparison](Q134-request-02.md) · [Revised independent-drawing comparison](Q135-request-02.md) · [Results for both rounds](../responses/incorporated/bundle-8c1c796/README.md)
+
 [Mixed local constraints, first dispatch](Q134-request-01.md) · [Independently prepared drawings, first dispatch](Q135-request-01.md) · [Reason for reissuing both](../../../decisions/formulation-across-the-archive.md)
 
 [Cross-model readings](Q130-request-01.md) · [Recoverable evidence](Q131-request-01.md) · [Subject-first discovery](Q132-request-01.md) · [Construction workspaces](Q133-request-01.md) · [Assessments](../responses/incorporated/bundle-6ad225e/README.md)

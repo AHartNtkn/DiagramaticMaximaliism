@@ -39,6 +39,30 @@ class EngineSpec:
 
 REGISTRY: tuple[EngineSpec, ...] = (
     EngineSpec(
+        name="mixed_constraint_views",
+        stage="Discovery & Synthesis",
+        origin="Q134",
+        rel_dir="engines/mixed_constraint_views",
+        entrypoint="build.py",
+        checker="check.py",
+        test_cmd=(sys.executable, "-B", "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Discover cut diagrams and check partial commitments in trees of Boolean constraints",
+    ),
+    EngineSpec(
+        name="independent_layers",
+        stage="Realizability & Composition",
+        origin="Q135",
+        rel_dir="engines/independent_layers",
+        entrypoint="layers.py",
+        entry_args=("run",),
+        checker="layers.py",
+        checker_args=("check",),
+        test_cmd=(sys.executable, "layers.py", "test"),
+        optional_deps=(),
+        summary="Prepare independent binary drawings and recover compatible pairs across updates",
+    ),
+    EngineSpec(
         name="lattice_languages",
         stage="Realizability & Composition",
         origin="Q130",

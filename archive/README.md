@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Mixed constraint diagrams and independently prepared drawings | [Four submissions and their reviews](docs/research/responses/incorporated/bundle-8c1c796/README.md) |
 | How earlier questions shaped their answers, and which tests carry forward | [Formulation review across the archive](decisions/formulation-across-the-archive.md) |
 | What the discovery briefs left to researchers, and how their acceptance tests changed | [Formulation audit](decisions/testing-discovery-requests.md) |
 | Cross-model readings, measurement displays, affine activities and flow construction | [Submissions and reviews](docs/research/responses/incorporated/bundle-6ad225e/README.md) |

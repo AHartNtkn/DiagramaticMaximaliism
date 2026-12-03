@@ -1,0 +1,9 @@
+{
+  "nodes": [
+    {"id": "upstream", "vars": ["gate", "inlet", "arm"], "rows": ["000", "010", "110", "111"]},
+    {"id": "downstream", "vars": ["outlet", "latch", "arm"], "rows": ["111", "011", "001", "000"]},
+    {"id": "indicator", "vars": ["gate", "lamp", "arm"], "rows": ["111", "001", "100", "010"]},
+    {"id": "alarm contact", "vars": ["arm", "alarm", "latch"], "rows": ["110", "000", "011", "101"]}
+  ],
+  "edges": [["upstream", "indicator"], ["upstream", "downstream"], ["downstream", "alarm contact"]]
+}

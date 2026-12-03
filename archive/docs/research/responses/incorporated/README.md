@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Mixed constraints and independent drawings](bundle-8c1c796/README.md) | Both rounds of Q134 and Q135 |
 | [Four submissions and their dispositions](bundle-6ad225e/README.md) | Q130–Q133 |
 | [Related kinds and final drawings](bundle-0eedc6c/README.md) | [Q128 · action views](../../addressed/Q128.md) · [Q129 · raster evidence](../../addressed/Q129.md) |
 | [Three independently assessed submissions](bundle-4b24eb2/README.md) | [Q125 round 03](../../addressed/Q125-round-03.md) · [Q126](../../addressed/Q126.md) · [Q127](../../addressed/Q127.md) |
