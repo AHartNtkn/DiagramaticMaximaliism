@@ -1,5 +1,7 @@
 # Request history
 
+[Discovering related objects](Q128-request-01.md) · [Effects of visible features](Q129-request-01.md) · [Assessments](../responses/incorporated/bundle-0eedc6c/README.md)
+
 [Edit discovery](Q125-request-03.md) · [Spatial-language discovery](Q126-request-01.md) · [Proof diagrams](Q127-request-01.md) · [Responses and dispositions](../responses/incorporated/bundle-4b24eb2/README.md)
 
 - [Q121-request-01](Q121-request-01.md) · [Spatial evidence for projected constraints](../addressed/Q121.md)

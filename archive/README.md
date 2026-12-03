@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Related object kinds, warranted visual relations and reading costs | [Submissions and reviews](docs/research/responses/incorporated/bundle-0eedc6c/README.md) |
 | Competing polynomial edits, quadratic spatial warrants and diagrams for proof identity | [Three submissions and reviews](docs/research/responses/incorporated/bundle-4b24eb2/README.md) |
 | Spatial inference, view transport, matrix calculi, task discovery and two direct-manipulation responses | [Six submissions and reviews](docs/research/responses/incorporated/bundle-18feb17/README.md) |
 | Portfolio review of decision-making before a task or graphical language is supplied | [Assessment and frontier decisions](decisions/portfolio-discovery.md) |

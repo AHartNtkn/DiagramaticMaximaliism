@@ -186,9 +186,19 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 72)
+        self.assertEqual(data["engine_count"], 74)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
+
+    def test_action_raster_examples_retain_the_justified_distinctions(self) -> None:
+        script = TOOLS_DIR.parent / "docs" / "domain-problems" / "action_raster_readings.py"
+        with tempfile.TemporaryDirectory() as root:
+            output = Path(root) / "trial"
+            subprocess.run([sys.executable, str(script), str(output)], capture_output=True, check=True)
+            for display, expected in (("incidence", 3), ("color-pair", 2), ("first-row", "infinity")):
+                report = json.loads((output / f"{display}-full-report.json").read_text())
+                self.assertEqual(report["modes"]["cells"]["reader"]["cost"], expected)
+                self.assertTrue((output / f"{display}.svg").is_file())
 
     def test_matrix_calculus_public_subcommands(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -212,7 +222,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 72)
+        self.assertEqual(len(items), 74)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -228,6 +238,8 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "root_coordinate_proofs",
             "task_display_discovery",
             "auxiliary_objects",
+            "action_views",
+            "raster_evidence",
             "formula_edits",
             "quadratic_spatial_warrants",
             "proof_orders",

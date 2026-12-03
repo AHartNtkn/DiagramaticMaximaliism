@@ -39,6 +39,29 @@ class EngineSpec:
 
 REGISTRY: tuple[EngineSpec, ...] = (
     EngineSpec(
+        name="action_views",
+        stage="Discovery & Synthesis",
+        origin="Q128",
+        rel_dir="engines/action_views",
+        entrypoint="discover.py",
+        checker="discover.py",
+        checker_args=("--verify",),
+        test_cmd=(sys.executable, "-m", "unittest", "test_views.py"),
+        optional_deps=(),
+        summary="Derive effects, related objects and their witnessed translations from finite command tables",
+    ),
+    EngineSpec(
+        name="raster_evidence",
+        stage="Law Absorption & Quality",
+        origin="Q129",
+        rel_dir="engines/raster_evidence",
+        entrypoint="analyze.py",
+        checker="check.py",
+        test_cmd=(sys.executable, "-m", "unittest", "test_evidence.py"),
+        optional_deps=(),
+        summary="Locate visual relations and compute what a calibrated raster reader can distinguish",
+    ),
+    EngineSpec(
         name="formula_edits",
         stage="Dragging, Lenses & Interaction",
         origin="Q125-request-03",

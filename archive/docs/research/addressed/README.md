@@ -1,5 +1,7 @@
 # Addressed research
 
+[Kinds and witnessed translations](Q128.md) · [Discovering evidence on a raster](Q129.md)
+
 [Competing changes from an object](Q125-round-03.md) · [Discovering spatial reading rules](Q126.md) · [Diagrams of proofs under composition](Q127.md)
 
 [Spatial evidence for projected constraints](Q121.md) · [Coherent local views and common histories](Q122.md) · [A complete matrix calculus from scalar tables](Q123.md) · [Readings before a task is chosen](Q124.md) · [Two direct-manipulation results and their shared limit](Q125.md)
