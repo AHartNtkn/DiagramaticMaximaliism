@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Portfolio review of decision-making before a task or graphical language is supplied | [Assessment and frontier decisions](decisions/portfolio-discovery.md) |
 | Inferring auxiliary objects, costs and symmetry alternatives | [Research submission and disposition](docs/research/responses/incorporated/bundle-1883e67/README.md) |
 | Discovering task displays and transporting their costs | [Research submission and disposition](docs/research/responses/incorporated/bundle-4706296/README.md) |
 | Root-coordinate proofs and source edits | [Submission and review](docs/research/responses/incorporated/bundle-f676931/README.md) |

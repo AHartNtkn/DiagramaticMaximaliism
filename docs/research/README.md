@@ -4,10 +4,13 @@ Each [open assignment](open/) is self-contained. Priority reflects what a soluti
 
 | Priority | Open assignment | Consequence for the project |
 | --- | --- | --- |
-| 1 | [Discover a reusable spatial construction that makes an inference visible](open/Q121-request-01.md) | Give the designer a way to derive a figure whose geometry supplies inspectable evidence, tell which features do the mathematical work, and compare that construction with simply displaying a computed answer. |
-| 2 | [Discover diagrams that agree across overlapping views](open/Q122-request-01.md) | Derive when a selected object or explanatory mark can keep its meaning across views of different parts of a subject. Expose incompatible local optima and distinguish an actual shared witness from compatible-looking local answers. |
+| 1 | [Derive a compositional graphical language for reasoning in a subject](open/Q123-request-01.md) | Let someone build a new expression and justify a change inside it. A result would show which local graphical moves suffice throughout the specified fragment, at arbitrary expression size. |
+| 2 | [Discover a reusable spatial construction that makes an inference visible](open/Q121-request-01.md) | Give a designer a way to derive a figure whose geometry supplies inspectable evidence and to tell which features do the mathematical work. |
+| 3 | [Discover what a subject lets a diagram make easy to see](open/Q124-request-01.md) | Help a designer who has the subject but has yet to choose the questions. Derive competing views together with the source-defined families of readings that benefit and the preferences left to the designer. |
+| 4 | [Derive a directly manipulable drawing of an individual object](open/Q125-request-01.md) | Given what may change and what must stay fixed, derive the parts to draw and take hold of. Determine when a gesture can preserve the user’s selected constituent throughout a motion. |
+| 5 | [Discover diagrams that agree across overlapping views](open/Q122-request-01.md) | Determine when a selected object or explanatory mark can keep its meaning across views. Expose incompatible local choices and distinguish a common witness from compatible-looking local answers. |
 
-These assignments can proceed independently. A single view can give a spatial reason for a conclusion even when its witnesses cannot be identified in another view. Conversely, two views can preserve a common witness without explaining it geometrically. [Constructing visual proofs](../domain-problems/visual-proofs.md) · [Discovering auxiliary objects](../../tools/engines/auxiliary_objects/README.md)
+The language and spatial-inference assignments address different uses of a diagram. A reusable calculus can justify substitutions without making a particular theorem easy to see. A single figure can explain that theorem without giving the learner a language for forming the next expression. The remaining assignments address choosing a perspective, acting on an instance, and carrying evidence between contexts. Each has its own input and can proceed independently.
 
 ## Where to start
 

@@ -2,6 +2,10 @@
 
 Start with the objects, laws or observations that specify your subject. Give the user a concrete question to answer or an action to perform. The design command accepts a JSON document. Set `schema` to `dm.design/1`, describe the mathematics in `subject` and specify the required judgment in `task`. Use one of the supported pairs below or use the brief at the end of this page to specify a task that needs further research.
 
+## When the subject is known before the task
+
+Begin with two uses of the *same* object that depend on different distinctions. Given a finite bijection, try finding the image of one element and deciding whether two elements lie in the same orbit. Which part of a proposed picture would you inspect for each? What source work did the builder perform when it placed those marks? A second possible view is informative when you can say what becomes easier to read or change and what extra work it costs. Retain both if choosing between them requires knowing the designer’s purpose. The executable briefs below start once a supported task is selected. Deriving those candidate uses from the subject itself is a research goal. [Open research](../research/README.md)
+
 ## Run a design
 
 From the repository root, choose a fresh output directory.
