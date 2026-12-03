@@ -32,6 +32,12 @@ In a wire-free example, fill an eight-unit row from opposite ends using widths 3
 
 To run the same reader on drawings of a different subject, supply an explicit gallery of its legal source/render pairs. The [worked action comparison](action-raster-readings.md) measures two tasks on the same six mathematical effects and gives a collision even unlimited sampling cannot resolve.
 
+## Preserve a threshold witness on a noisy device
+
+Load named rational measurements before the reader chooses a pair. If the question is whether $x_j-x_i>t$ for a threshold from a finite public list, generate the terms $x_i+t$ together with all original measurements. Record the number of distinct generated values below each term. Equal ranks witness equality, including when two different terms have the same value. This construction supplies the rank interpretation and derives the terms and physical code for the given thresholds and device.
+
+In the worked trial $x_0=11/32$, $x_3=24/32$ and $t=13/32$. The rank of $x_0+t$ equals the rank of $x_3$, so the strict gap test fails. With integer positions 0 through 7 and an observation error of at most one site, placing a dot at 0, 3 or 6 gives three distinguishable symbols per addressed lane. Two such digits suffice to represent the possible ranks here. After reading both fields, the reader can reuse the positive rank of $x_3$ to conclude that measurement 3 is not minimal, since the least permitted shift here is zero. Acquisition cost includes page openings and the lanes read. Offering new thresholds after loading can require rebuilding the display. [Inspect the calibrated code and replay a reading](../../tools/engines/measurement_evidence/README.md)
+
 ## A reusable comparison
 
 1. **Fix what must survive.** Identify the object or claim, the range of legal instances and the readings, proof steps or actions promised. Two pictures of different instances can present the same proof. Comparing two views of one specified object requires holding that object fixed. For views of different kinds, compare on the shared task and report the additional information each view provides.

@@ -9,6 +9,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive overlap marks, closure rules and their interpretation across finite bounded lattices | [lattice_languages](lattice_languages/README.md) | [Proof and review](../../archive/docs/research/addressed/Q130.md) |
 | Derive faithful proof orders and compose them for recognized typed path presentations | [proof_orders](proof_orders/README.md) | [Proof and review](../../archive/docs/research/addressed/Q127.md) |
 | Build a complete local calculus for semiring matrices | [diagram_calculus](diagram_calculus/README.md) | [Proof and review](../../archive/docs/research/addressed/Q123.md) |
 | Infer a useful kind of witness from a relation or command table, then compare alternative readings | [Auxiliary objects](auxiliary_objects/README.md) | [Proof, symmetry and transfer trials](../../archive/docs/research/addressed/Q120.md) |
@@ -28,6 +29,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive coordinate views and exact read and toggle costs from affine binary structure | [affine_activity_views](affine_activity_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q132.md) |
 | Construct effects, profiles and joint witnesses from command tables | [action_views](action_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q128.md) |
 | Discover quotient readings and action indexes from operation tables | [discovered_readings](discovered_readings/README.md) | [Proof and review](../../archive/docs/research/addressed/Q124.md) |
 | Find a polynomial or rational state chart or orbit description in a bounded grammar | [continuous_carrier_discovery](continuous_carrier_discovery/README.md) | [Proof and review](../../archive/docs/research/addressed/Q110.md) |
@@ -45,6 +47,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive and check a graphical authoring workspace for bounded integer conservation equations | [conservation_workspace](conservation_workspace/README.md) | [Proof and review](../../archive/docs/research/addressed/Q133.md) |
 | Discover visible relations and test their consequences on finite raster readings | [raster_evidence](raster_evidence/README.md) | [Proof and review](../../archive/docs/research/addressed/Q129.md) |
 | Discover competing gestures from minimum-size polynomial formula charts | [formula_edits](formula_edits/README.md) | [Proof and review](../../archive/docs/research/addressed/Q125-round-03.md) |
 | Find globally compatible witnesses across locally overlapping graphs | [coherent_views](coherent_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q122.md) |
@@ -70,6 +73,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Build and read noise-tolerant evidence for order and threshold queries on rational data | [measurement_evidence](measurement_evidence/README.md) | [Proof and review](../../archive/docs/research/addressed/Q131.md) |
 | Derive planar point constructions and inspectable spatial evidence for rational quadratic laws | [quadratic_spatial_warrants](quadratic_spatial_warrants/README.md) | [Proof and review](../../archive/docs/research/addressed/Q126.md) |
 | Inspect optimal affine endpoint evidence for a pair of records | [spatial_readings](spatial_readings/README.md) | [Proof and review](../../archive/docs/research/addressed/Q121.md) |
 | Test one-parameter proof changes and compare repairs in a declared grammar | [dynamic_proof_repair](dynamic_proof_repair/README.md) | [Proof and review](../../archive/docs/research/addressed/Q115.md) |

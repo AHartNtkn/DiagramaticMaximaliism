@@ -33,6 +33,12 @@ A junction, a bend and copying impose different equations on the same process sy
 
 Detached scalar components can remain visible, be erased, or satisfy other equations. If translations between the proposed boxes and the source are supplied, a finite test determines whether scalar laws alone suffice and returns them. [Scalar test](../../archive/docs/research/addressed/structural-wires.md#discovering-scalar-equations-once-the-translations-are-proposed) · [Simultaneous discovery](../../archive/docs/research/addressed/Q38.md)
 
+## Carry a graphical rule to another finite lattice
+
+Suppose a designer wants a binary mark display in which meet can always be read by intersecting selections. Given a finite bounded lattice, place a mark at each join-irreducible element and light it precisely when the displayed value lies above it. The construction derives the marks and the implications needed to close their union in one round. Reading join by union alone works on all elements exactly when the lattice is distributive.
+
+Take the five-element lattice with $0<a<b<1$ and $0<c<1$, where $c$ is incomparable to $a$ and $b$. The selections for $a$ and $c$ contain just their own marks. Their join is the top element, so closing their union must add $b$. Now quotient the lattice by identifying $a$ and $b$. Their images coincide and the quotient allows plain union. An equality read in the quotient may therefore conceal a failed inference in the source. The compiler takes the two orders and a proposed map, checks that it preserves bounds, meets and joins, and derives how to transport a selected value. Its minimum rule count is for single-conclusion gates that must close every raw selection in one simultaneous round. [Run the quotient experiment](../../tools/engines/lattice_languages/README.md)
+
 ## 3. Reason and normalize
 
 For rectangular matrices over a finite commutative semiring, the scalar tables determine a finite gate signature and a complete stock of bounded local equations in ordered acyclic wiring. Copying an input along two routes and summing them acts as the identity under Boolean OR and as zero under XOR. The replacement remains valid inside every compatible surrounding diagram. A checker can also give an input separating two maps. [Build the two routes](../../tools/engines/diagram_calculus/README.md)

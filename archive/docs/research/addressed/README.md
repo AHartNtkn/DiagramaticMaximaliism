@@ -1,5 +1,7 @@
 # Addressed research
 
+[Lattice languages](Q130.md) · [Measurement evidence](Q131.md) · [Affine activity discovery](Q132.md) · [Constructing flows](Q133.md)
+
 [Kinds and witnessed translations](Q128.md) · [Discovering evidence on a raster](Q129.md)
 
 [Competing changes from an object](Q125-round-03.md) · [Discovering spatial reading rules](Q126.md) · [Diagrams of proofs under composition](Q127.md)

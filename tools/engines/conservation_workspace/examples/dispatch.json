@@ -1,0 +1,10 @@
+{
+  "balances": {"depot": 2, "hub": 0, "client": 2},
+  "quantities": {
+    "north":  {"terms": {"depot": 1, "hub": 1}, "bounds": [0, 2]},
+    "south":  {"terms": {"depot": 1, "hub": 1}, "bounds": [0, 2]},
+    "trunk":  {"terms": {"hub": -1, "client": 1}, "bounds": [0, 2]},
+    "bypass": {"terms": {"depot": 1, "client": 1}, "bounds": [0, 2]}
+  },
+  "actions": [{"raise_min": "north"}, {"raise_min": "south"}, {"raise_min": "bypass"}, {"retract": 1}, {"raise_min": "bypass"}]
+}

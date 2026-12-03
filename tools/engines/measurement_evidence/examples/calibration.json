@@ -1,0 +1,11 @@
+{
+  "source": ["11/32", "11/32", "17/32", "24/32"],
+  "thresholds": ["13/32"],
+  "device": {"width": 7, "error": 1, "lanes": 4, "pages": 4},
+  "trials": [
+    {"query": {"kind": "gap_gt", "i": 0, "j": 3, "t": "13/32"},
+     "options": {"noise": [-1, 1], "full_witness": true},
+     "reuse": [{"kind": "minimum", "i": 3}]},
+    {"query": {"kind": "compare", "i": 0, "j": 1}, "options": {"read_budget": 1}}
+  ]
+}

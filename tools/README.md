@@ -6,6 +6,8 @@ Run these commands from the repository root with Python 3.10 or newer. The finit
 
 ## Start with the information you have
 
+A [finite order table](engines/lattice_languages/README.md) can give a mark language and a way to translate through a bounded lattice homomorphism. [Rational readings and thresholds](engines/measurement_evidence/README.md) can give a positional code with a guarantee under a specified error. For a [binary affine model](engines/affine_activity_views/README.md), compare the activities supported by different bases. For [integer conservation equations](engines/conservation_workspace/README.md), generate a workspace in which the user can restrict a quantity and see which commitments remain feasible.
+
 For a finite action, [derive the objects worth distinguishing](engines/action_views/README.md) and [check what survives display](engines/raster_evidence/README.md). A [worked handoff](../docs/domain-problems/action-raster-readings.md) feeds actual derived effects into three rendering experiments and compares reading a selected token with identifying the full action.
 
 With finite objects and operation tables alone, [explore readings](engines/discovered_readings/README.md) before selecting a task. With a matrix assembly semantics, [derive local graphical rules](engines/diagram_calculus/README.md). To explain whether two records satisfy a linear assembly requirement, [derive a spatial comparison](engines/spatial_readings/README.md). To retain witnesses between local subjects, [check the overlap](engines/coherent_views/README.md).

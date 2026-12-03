@@ -47,6 +47,12 @@ python3 tools/dm.py audit tools/engines/nonlinear_repair/probes/01_disk.json
 python3 tools/dm.py build tools/examples/mixing_hull_audit.json -o /tmp/dm-mixing-workbench.html
 ```
 
+## Make commitments while keeping the other choices available
+
+Give the equations and integer bounds of a conservation problem. When each quantity occurs with unit coefficient in two distinct equations and consistent row signs turn its coefficients into a minus and a plus, the two equations become endpoints of a directed channel. A user may raise a channel's lower bound or lower its upper bound by one. Visible bounds record the commitments. A provisional feasible flow lets the editor calculate which moves preserve some completion. After any accepted move, all the solutions compatible with the visible commitments are still constructible. A refused move can be explained by a cut whose required flow exceeds what its channels can carry.
+
+Suppose two units must reach a client. They can go by a northern route and a southern route through a hub with a shared trunk, or go directly by a bypass. Requiring one unit on each hub route consumes both units. The editor then refuses one unit on the bypass. Retracting either route commitment makes the bypass possible again. The method derives channel directions from coefficients. The author specifies that gestures narrow or retract bounds. After a feasible flow has been found, a residual-graph computation obtains the whole unit-step menu in linear graph work. Retracing a witness and displaying a refusal have their own costs. [Open the workspace and inspect its choices](../../tools/engines/conservation_workspace/README.md)
+
 ## 9. Lift continuous controls
 
 Specify a space E of realizations, visible controls B, and the map p from E to B. A display reconstructed from the current controls alone needs a continuous section on its operating region. Tracking a drag from a supplied starting realization asks instead for a lift of each allowed path with that initial value. A closed drag may return a different hidden realization. Decide whether this is allowed, what may happen at collisions, and whether the implementation may switch among local choices. For a mode budget k, ask for a cover by at most k open regions and a continuous section on each. Independent local modes alone do not specify how to hand off a running drag. Swapping two indistinguishable points around one another tests the difference even without collisions. [Two-point naming example](examples.md#naming-moving-points)

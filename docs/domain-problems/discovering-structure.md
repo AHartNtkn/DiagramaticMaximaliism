@@ -51,6 +51,12 @@ Partial-cube edit cuts solve one concrete discovery problem: recovering binary c
    - *Single-subject, three-task divergence & modality flips:* on one fixed 4-element cyclic structure, three different tasks yield three disjoint optimal media (square, axial orbit, polynomial) with no common minimizer; on fixed $(\mathbb{F}_2^2, \text{parity})$, shifting only reader modality weights strictly flips the Pareto optimum from `(1,2)` to `(2,1)`.
    - *Linked two-view dominance & complexity:* a coordinated two-view pair can strictly dominate every single-view carrier even after charging view-switch and coupling costs (`3/2 < 2`), while general adaptive primitive-cost minimization and multi-view selection are NP-hard ([task-conditioned carrier synthesis](../../archive/docs/research/addressed/Q108.md)).
 
+## Compare the activities available before selecting a task
+
+For bits subject to affine equations, the same object can be drawn in several lossless coordinate systems. The source may also give linear maps such as a boundary or a sum of coefficients. The device allows a reader to inspect one stored bit or toggle it. For each proposed basis the compiler gives the original meaning of those actions. A parity needs one inspection for each nonzero coefficient in its expression in the displayed bits. Even an adaptive exact reader must inspect them all: flipping an unread contributing bit is compatible with the transcript and reverses the result.
+
+Consider four switches with $a+b+c+d=1$ modulo two and structural readings $a+b$ and $b+c$. One display stores $b,c,d$. Another stores $a+b+1$, $b+c$ and $b$. In the first, $a+b=1+c+d$ costs two inspections, while $c$ costs one. In the second these costs reverse. Toggling only the last displayed bit in the second changes all four original switches and preserves both structural readings. The first needs three toggles for the same change. The designer can now choose which activity matters. This comparison assumes addressable binary cells and supplied linear structure. [Generate the two drawings and try the edit](../../tools/engines/affine_activity_views/README.md)
+
 ## Runnable discovery workflows
 
 All five levels run directly with exact arithmetic and standalone verification via [`tools/dm.py`](../../tools/dm.py) and [`tools/structure_discovery.py`](../../tools/structure_discovery.py):
