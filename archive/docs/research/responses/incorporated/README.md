@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Three independently assessed submissions](bundle-4b24eb2/README.md) | [Q125 round 03](../../addressed/Q125-round-03.md) · [Q126](../../addressed/Q126.md) · [Q127](../../addressed/Q127.md) |
 | [Six individually reviewed submissions](bundle-18feb17/README.md) | Q121–Q124 and [both Q125 responses](../../addressed/Q125.md) |
 | [Discovering auxiliary objects](bundle-1883e67/README.md) | [Q120 · addressed](../../addressed/Q120.md) |
 | [Task displays across equivalent presentations](bundle-4706296/README.md) | [Q119 · addressed](../../addressed/Q119.md) |

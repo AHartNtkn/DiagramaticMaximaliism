@@ -4,6 +4,21 @@
 
 Give each gesture a start state, an allowed change and an observable end condition. Test what happens to hidden information after an undo, a closed drag or a switch between views. Then compare feasible designs on the reading or manipulation the user must perform.
 
+## Discover what a gesture could preserve
+
+Start with the polynomial $X^2-1$, specified by its coefficients. One possible action takes it to $X^2-4$, keeping the linear coefficient zero. Another takes it to $X^2+X-2$, keeping the root $1$. How could the designer obtain both suggestions without telling the program which quantity to hold fixed?
+
+Give the program polynomial addition and multiplication, scalar parameters and the indeterminate $X$. Ask for the smallest binary formula trees that describe the whole family of monic quadratics with two locally independent parameters. Up to exchanging parameters and identifying identical polynomial maps, exactly two survive. The device lets someone move one scalar while keeping the other fixed.
+
+| Derived description | A single move from the same polynomial | Observable consequence |
+| --- | --- | --- |
+| $X(X+a)+b$ | At $(a,b)=(0,-1)$, decrease $b$ to $-4$. | Both roots move. The coefficient of $X$ stays zero throughout. |
+| $(X+a)(X+b)$ | At $(a,b)=(-1,1)$, increase $b$ to $2$. | The selected factor $X-1$ still divides the result. Both lower coefficients change. |
+
+The straight segments in these examples keep the roots simple and the parameter coordinates regular. Each destination requires at least two moves in the other description. Asking that $1$ stay a root selects the second move. If the user follows an identified factor through several moves, retain its parameter assignment. A closed loop of coefficients can exchange the two roots.
+
+The size criterion extends to degree $n$. A full-rank monic formula needs at least $n$ occurrences of $X$ and $n$ independent scalar slots, hence at least $4n-1$ records in a binary tree. Both the nested coefficient expression and the product of linear factors attain the bound. At larger degrees, hybrid descriptions can tie with them. The device, formula language and size criterion come from the method. The input contains the polynomial. Each surviving regular description yields source changes and their preservation promises. The executable uses exact Gaussian-rational input coefficients. Independent exhaustive formula checks cover degrees two and three. [Discover and check formula-derived edits](../../tools/engines/formula_edits/README.md)
+
 ## 8. Specify the gestures
 
 If a quantity to preserve is already known, use it to derive the handle. Fixing the row and column sums of a two-by-two table leaves a one-dimensional family. Moving one mark then changes all four entries in a checkable way. On a finite distributive lattice, permitted cover changes can instead be exposed by dragging the boundary of an occupied prefix. What those changes mean comes from the preservation or cover policy. When only the object is given, choosing the policy is an additional design decision. [Affine handles](../../tools/engines/affine_handles/README.md) · [Prefix gestures](../../tools/engines/prefix_gestures/README.md)

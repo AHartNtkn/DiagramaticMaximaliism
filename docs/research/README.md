@@ -2,10 +2,9 @@
 
 | Priority | Assignment | What a resolution would change |
 | --- | --- | --- |
-| 1 | [Discover which spatial language can explain a subject](open/Q126-request-01.md) | A designer with a judgment could obtain a reusable visual method without having to recognize in advance which specialist construction applies. Two subjects would test whether one synthesis principle actually discovers different grounds for a visual inference. |
-| 2 | [Discover competing ways to change the same object](open/Q125-request-03.md) | A designer with an object could see the mathematical consequences of alternative interactions before choosing one. Existing handle constructors become useful once a choice of permitted changes or invariants has been made. |
-| 3 | [Derive diagrams that distinguish proofs of the same judgment](open/Q127-request-01.md) | A reader could follow what a particular demonstration uses, see which reorderings preserve it, and compose it with another proof without losing the distinctions the subject specifies. |
+| 1 | [Discover which related objects deserve views of their own](open/Q128-request-01.md) | A designer could start with a subject and derive which objects to depict together, what each view retains, and what moving a selection between them means. Today one can derive particular quotients or witnesses and optimize correspondences for supplied overlaps. Choosing the collection is still a consequential design decision. |
+| 2 | [Discover which visible features help or obstruct a reading](open/Q129-request-01.md) | A designer could compare actual drawings without first annotating all their meaningful and distracting features. A result would locate the evidence, distinguish harmless clutter from an actual lost distinction, and show whether a change of layout or medium repairs it at an acceptable cost. |
 
-The first problem can be solved for a static figure. The second can be solved with a fixed device that supports selection and dragging. The third asks what a proof diagram must retain even after its conclusion is known. All three can proceed independently. Each file is a standalone assignment.
+The first assignment concerns what the diagram is *of*. The second concerns what can be learned from the marks that reach the reader. They can proceed independently. Each file is a standalone assignment.
 
 [Constructions you can use](../methods.md) · [Capabilities and limits](coverage.md) · [Research plan](plan.md) · [Submit a response](responses/pending/README.md) · [Reviewed evidence](../../archive/README.md)

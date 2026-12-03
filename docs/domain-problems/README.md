@@ -12,6 +12,7 @@ For a proposed gesture, apply it to every compatible source object and project t
 
 | What the designer knows | What can be derived | Start here |
 | --- | --- | --- |
+| A polynomial given by coefficients, with no proposed edits | Derive distinct motions and then construct a drawing showing what each does to an initially selected root | [From edits to spatial evidence](polynomial-edit-readings.md) |
 | Which tuples are related, or which named steps can occur, without any supplied parts | Test whether introducing overlapping marks or reusable resource coordinates helps. Display the evidence, retain equally good alternatives, and compare answering directly | [Discover auxiliary objects](discovering-auxiliary-objects.md) |
 | Which predicates hold of each object in a finite model | A figure in which face containment establishes implications, with an object witnessing any requested failure | [Implication geometry](implication-geometry.md) |
 | A rational symmetric matrix defining a quadratic expression | An exact residual construction for nonnegativity or a direction in which the expression is negative | [Quadratic brief](../../tools/examples/briefs/quadratic.json) · [Visual proofs](visual-proofs.md) |

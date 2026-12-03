@@ -9,6 +9,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive faithful proof orders and compose them for recognized typed path presentations | [proof_orders](proof_orders/README.md) | [Proof and review](../../archive/docs/research/addressed/Q127.md) |
 | Build a complete local calculus for semiring matrices | [diagram_calculus](diagram_calculus/README.md) | [Proof and review](../../archive/docs/research/addressed/Q123.md) |
 | Infer a useful kind of witness from a relation or command table, then compare alternative readings | [Auxiliary objects](auxiliary_objects/README.md) | [Proof, symmetry and transfer trials](../../archive/docs/research/addressed/Q120.md) |
 | Choose a finite memory display, interval summaries, chain coordinates or an append-only monitor under a stated reader contract | [Task display discovery](task_display_discovery/README.md) | [Proofs, controls and independent matching trial](../../archive/docs/research/addressed/Q119.md) |
@@ -43,6 +44,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Discover competing gestures from minimum-size polynomial formula charts | [formula_edits](formula_edits/README.md) | [Proof and review](../../archive/docs/research/addressed/Q125-round-03.md) |
 | Find globally compatible witnesses across locally overlapping graphs | [coherent_views](coherent_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q122.md) |
 | Derive selectable coordinates under linear preservation constraints | [affine_handles](affine_handles/README.md) | [Proof and review](../../archive/docs/research/addressed/Q125-round-01.md) |
 | Optimize prefix gestures for a cover policy on ordered states | [prefix_gestures](prefix_gestures/README.md) | [Proof and review](../../archive/docs/research/addressed/Q125-round-02.md) |
@@ -66,6 +68,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive planar point constructions and inspectable spatial evidence for rational quadratic laws | [quadratic_spatial_warrants](quadratic_spatial_warrants/README.md) | [Proof and review](../../archive/docs/research/addressed/Q126.md) |
 | Inspect optimal affine endpoint evidence for a pair of records | [spatial_readings](spatial_readings/README.md) | [Proof and review](../../archive/docs/research/addressed/Q121.md) |
 | Test one-parameter proof changes and compare repairs in a declared grammar | [dynamic_proof_repair](dynamic_proof_repair/README.md) | [Proof and review](../../archive/docs/research/addressed/Q115.md) |
 | Search with structural lemmas and check supported higher-degree curve repairs | [lemmatized_proofs_repair](lemmatized_proofs_repair/README.md) | [Proof and review](../../archive/docs/research/addressed/Q116.md) |

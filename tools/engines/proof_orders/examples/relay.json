@@ -1,0 +1,119 @@
+{
+  "states": [
+    "even",
+    "odd",
+    "sealed"
+  ],
+  "transitions": [
+    [
+      "even",
+      "flip",
+      "odd"
+    ],
+    [
+      "even",
+      "pulse",
+      "even"
+    ],
+    [
+      "even",
+      "burst",
+      "odd"
+    ],
+    [
+      "odd",
+      "flip",
+      "even"
+    ],
+    [
+      "odd",
+      "pulse",
+      "odd"
+    ],
+    [
+      "odd",
+      "burst",
+      "even"
+    ],
+    [
+      "even",
+      "seal",
+      "sealed"
+    ],
+    [
+      "sealed",
+      "flip",
+      "sealed"
+    ],
+    [
+      "sealed",
+      "pulse",
+      "sealed"
+    ],
+    [
+      "sealed",
+      "burst",
+      "sealed"
+    ]
+  ],
+  "equations": [
+    {
+      "start": "even",
+      "left": [
+        "burst"
+      ],
+      "right": [
+        "flip",
+        "pulse"
+      ]
+    },
+    {
+      "start": "even",
+      "left": [
+        "burst"
+      ],
+      "right": [
+        "pulse",
+        "flip"
+      ]
+    },
+    {
+      "start": "odd",
+      "left": [
+        "burst"
+      ],
+      "right": [
+        "flip",
+        "pulse"
+      ]
+    },
+    {
+      "start": "odd",
+      "left": [
+        "burst"
+      ],
+      "right": [
+        "pulse",
+        "flip"
+      ]
+    }
+  ],
+  "start": "odd",
+  "parts": [
+    [
+      "burst",
+      "seal"
+    ],
+    [
+      "pulse",
+      "flip"
+    ]
+  ],
+  "compare": [
+    "pulse",
+    "flip",
+    "seal",
+    "flip",
+    "pulse"
+  ]
+}

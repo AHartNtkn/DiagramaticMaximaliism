@@ -12,6 +12,19 @@ For each construction, distinguish the mathematical input, the feature the const
 
 For a discovery brief, withhold the proposed visual method from the input. Require the generator to explain how it arrived at the auxiliary construction, which laws the geometry absorbs, *and* what licenses the reader’s inference. Try the same mechanism on another subject and on a changed claim. Independently checking a solution and drawing a sign plot of its answer leaves genuine geometric discovery open. For a supported claim the toolkit can search a supplied construction language or check a proposed figure. Which primitives to permit and which observation constitutes a proof are still substantive design decisions. [Proof methods by input](../methods.md#make-an-inference-visible) · [Framework](../framework.md)
 
+## Recover a spatial test from a scalar law
+
+Suppose the judgment is whether a rational quadratic expression vanishes. Allow the loader to put points in the plane by affine functions of the input. Each elementary reading can inspect three identified points. Require a degree-at-most-two scalar reading that survives translating the points and applying horizontal or vertical shears, and that vanishes when the points coincide. In displacement coordinates $U,V$ from the first point, the permitted readings are scalar multiples of the determinant $D(U,V)=U_xV_y-U_yV_x$. Thus a choice about which changes of a picture should preserve its meaning yields signed double area as a measurement. The policy supplies the plane, the symmetries, the degree and arity bounds, a bounded palette for affine coordinates, and an additive reader.
+
+The same search chooses different placements and readings for these two judgments.
+
+| Source judgment | What to draw from the input | What the reader can recover |
+| --- | --- | --- |
+| $xy=z$ | Plot the origin and the points $U=(x,1)$ and $V=(z,y)$. | Collinearity means $V=yU$. The line through the origin and $U$ also gives the product at another height $t$, at its point $(xt,t)$. |
+| $x^2+y^2+z^2=1$ | In two panels use displacement pairs $((x,1),(1,x))$ and $((y,z),(-z,y))$. | Their signed double areas are $x^2-1$ and $y^2+z^2$. Reverse the first triangle and compare the signed areas. The reader can also recover $x^2$ from the first reading alone. |
+
+For instance, $(2/3,1/3,2/3)$ and $(6/7,2/7,3/7)$ both lie on the sphere. Only the second satisfies $x^2>1/2$. The first panel lets the reader answer that additional question. For the three-dimensional sphere, any fixed affine placement with only finitely many Boolean tests of coordinate order, equality, orientation and segment intersection loses the ability to decide sphere membership on all inputs. Changing the sign of the $z^2$ term produces a law that *does* admit a single collinearity reading. The optimum here counts measurements that exactly reproduce the given scalar expression. A different expression with the same zero set can have a cheaper decision test. [Generate the placements and inspect the recovered measurements](../../tools/engines/quadratic_spatial_warrants/README.md)
+
 ## How an auxiliary figure can emerge from the claim
 
 Start with two positive real quantities a,b and the task of explaining why their geometric mean h=√(ab) cannot exceed their arithmetic mean m=(a+b)/2. Exchanging the inputs preserves both quantities. On linear coordinates the exchange has two eigendirections: the sum is fixed and the difference changes sign. Choose d=(a−b)/2, so a=m+d and b=m−d. Substitution gives h²=m²−d². This already gives one reading: the shortfall in **squared** means is exactly d², and it vanishes precisely when the inputs coincide.
