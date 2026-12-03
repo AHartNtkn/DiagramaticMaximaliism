@@ -1,5 +1,7 @@
 # Addressed research
 
+[Discovering auxiliary objects](Q120.md)
+
 [Task displays and presentation costs](Q119.md)
 
 [Root-coordinate proofs and source edits](Q117.md)

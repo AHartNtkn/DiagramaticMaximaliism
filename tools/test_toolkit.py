@@ -186,7 +186,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 62)
+        self.assertEqual(data["engine_count"], 63)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -198,7 +198,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 62)
+        self.assertEqual(len(items), 63)
         names = {i["name"] for i in items}
         for required in (
             "substrate_synthesizer",
@@ -213,6 +213,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
             "linked_witness_views",
             "root_coordinate_proofs",
             "task_display_discovery",
+            "auxiliary_objects",
             "sonc_proofs",
             "visual_counterexamples",
             "chart_conditioning",

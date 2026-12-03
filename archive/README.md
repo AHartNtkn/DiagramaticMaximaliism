@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Inferring auxiliary objects, costs and symmetry alternatives | [Research submission and disposition](docs/research/responses/incorporated/bundle-1883e67/README.md) |
 | Discovering task displays and transporting their costs | [Research submission and disposition](docs/research/responses/incorporated/bundle-4706296/README.md) |
 | Root-coordinate proofs and source edits | [Submission and review](docs/research/responses/incorporated/bundle-f676931/README.md) |
 | Linked views, histogram traces and witness retention | [Submission and review](docs/research/responses/incorporated/bundle-0ef3a14/README.md) |

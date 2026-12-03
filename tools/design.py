@@ -8,6 +8,7 @@ import tempfile
 
 from audit import is_reading_brief, load_exact_json
 from engines.task_display_discovery.display_contract import GOALS as DISPLAY_GOALS, PROFILES as DISPLAY_PROFILES, native_profile
+from engines.auxiliary_objects.contract import GOAL as AUX_GOAL, SIGNATURES as AUX_SIGNATURES
 import carrier_readings
 from carrier_readings import record_fields, records
 
@@ -62,6 +63,13 @@ CONVENTIONS = {
 }
 
 
+for signature, (required, optional, _) in AUX_SIGNATURES.items():
+    FAMILIES[signature] = (AUX_GOAL, None, required, optional, set())
+CONVENTIONS[AUX_GOAL] = (
+    "Finite source tables, their mathematical signature, and any restrictions on evidence, endpoints or Boolean effects.",
+    "Minimum structural witness families, deployed readers and comparisons under fixed field-cost and evidence profiles.",
+    "Optimality is relative to the declared witness/probe classes and reader library. Field counts, live memory and execution costs are separate.",
+)
 for subject_kind, (fields, goal, task_fields, _, _) in DISPLAY_PROFILES.items():
     FAMILIES[subject_kind] = (goal, None, fields, set(), task_fields)
 CONVENTIONS.update({
@@ -108,6 +116,8 @@ def public_brief(raw):
 def prepare(raw):
     if isinstance(raw, dict) and raw.get("format") in ("root-proof/1", "Q117/1"):
         return raw, "prove_with_edits", None, None
+    if isinstance(raw, dict) and isinstance(raw.get("signature"), str) and raw["signature"] in AUX_SIGNATURES:
+        return raw, AUX_GOAL, None, None
     display_kind = native_profile(raw)
     if display_kind:
         return raw, DISPLAY_PROFILES[display_kind][1], None, None
@@ -128,13 +138,15 @@ def prepare(raw):
     task_options = {"compare_readings": {"search"}, "prove_intersection": {"max_cells"},
                     "prove_with_edits": {"hypotheses"}}
     task_options["design_monitor"] = {"state_budget"}
+    if goal == AUX_GOAL:
+        task_options[goal] = AUX_SIGNATURES[kind][2]
     record_fields(task, requested | {"kind"}, task_options.get(goal, set()), "task")
     subject = {k: v for k, v in subject.items() if k != "kind"}
     task = {k: v for k, v in task.items() if k != "kind"}
     if goal == "implication":
         for path, query in records(task["queries"], "task.queries"):
             record_fields(query, {"premises", "conclusion"}, set(), path)
-    if goal in DISPLAY_GOALS:
+    if goal in DISPLAY_GOALS or goal == AUX_GOAL:
         bound = brief
     elif goal == "compare_readings":
         bound = {"subject": {"schema": "q110.spec.v1", **subject}, **task}
@@ -258,7 +270,10 @@ def run_design(source, out_dir=None):
         if spec is None:
             result = {"status": status, "reason": reason, "verified": False}
         else:
-            if goal in DISPLAY_GOALS:
+            if goal == AUX_GOAL:
+                from engines.auxiliary_objects.guide import build
+                status, analysis = build(spec, directory)
+            elif goal in DISPLAY_GOALS:
                 from engines.task_display_discovery.guide import build
                 status, analysis = build(spec, directory)
             elif goal == "compare_readings":

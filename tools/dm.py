@@ -599,6 +599,18 @@ REGISTRY: tuple[EngineSpec, ...] = (
         summary="Guarded multi-DAG visual-proof covers (guard non-leakage & branch minimal-support antichains) & 2D->3D ambient dimension-lifting synthesis (Desargues/paraboloid/cubic)",
     ),
     EngineSpec(
+        name="auxiliary_objects",
+        stage="Discovery & Synthesis",
+        origin="Q120",
+        rel_dir="engines/auxiliary_objects",
+        entrypoint="guide.py",
+        checker="guide.py",
+        checker_args=("--check",),
+        test_cmd=(sys.executable, "-B", "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Derive shared witnesses and guarded resources, run their readers and compare direct and quotient alternatives",
+    ),
+    EngineSpec(
         name="task_display_discovery",
         stage="Discovery & Synthesis",
         origin="Q119",

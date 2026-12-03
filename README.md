@@ -19,6 +19,7 @@ If you know the source operations and what the reader needs to observe, the tool
 | Derive the distinctions needed under future edits and play a sequence that separates two states | [State-distinction brief](tools/examples/briefs/transition-view.json) |
 | Follow an edit across a map between different kinds of objects | [Histories and counts](tools/examples/briefs/history-undo.json) · [Whole sequences and retained selections](tools/engines/linked_witness_views/README.md) |
 | Read a valid implication from a figure or identify an object that refutes it | [Finite predicate table](tools/examples/briefs/finite-implication.json) |
+| Decide whether shared marks, tuple records or a direct lookup best explain a finite relation | [Derive and inspect auxiliary objects](tools/engines/auxiliary_objects/README.md) |
 | Discover a display for the same mathematical task under different source encodings | [Two presentations and their costs](docs/domain-problems/presentation-costs.md) |
 | Establish nonnegativity of a rational quadratic form or find a negative direction | [Quadratic form](tools/examples/briefs/quadratic.json) |
 | Choose readings that distinguish the states needed for a task on a polynomial model | [Calibration readings](tools/examples/briefs/calibration.json) · [Worked calculation](docs/domain-problems/carrier-readings.md) |
@@ -34,4 +35,4 @@ Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json -
 - **Design for a different subject or task.** Find what can be constructed from the information you have, which diagrammatic choices the method makes, and where its guarantees end. [Mathematical methods](docs/methods.md) · [Runnable toolkit](tools/README.md)
 - **Try a working interface.** Mix transformed states to reach a target point. A solution gives exact mixture weights. An unreachable target admits a separating line you can inspect. [Mixtures of symmetries](docs/domain-problems/mixing/README.md)
 - **Read the theory.** Study how diagrams acquire meaning, support inference, respond to edits and direct attention. [Framework](docs/framework.md) · [Illustrated guide (PDF)](guide/Diagrammatic_Maximalism_Guide.pdf)
-- **Find the frontier.** Find open problems about deriving a spatial reason for a conclusion and discovering which objects to draw. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
+- **Find the frontier.** Find open problems about deriving a spatial reason for a conclusion and discovering how diagrams of overlapping subjects can share witnesses. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)

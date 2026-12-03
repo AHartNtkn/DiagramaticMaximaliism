@@ -32,6 +32,14 @@ python3 tools/dm.py design tools/engines/root_coordinate_proofs/examples/parabol
 
 Open `root-diagram/diagram.svg` to inspect the generated root lines. On the shifted parabola the figure shows that $(x-1)^2$ has a double root at $x=1$ and stays positive on either side. The curve equation then gives $y\ge 2$ everywhere in the window. The bundle retains the exact atlas, the edit program and the source task for replay. [Root-coordinate engine and edit commands](engines/root_coordinate_proofs/README.md)
 
+## Discover which objects to draw
+
+```sh
+python3 tools/dm.py design tools/examples/briefs/auxiliary-witnesses.json --out /tmp/dm-auxiliaries
+```
+
+Inspect the alternative descriptions in `diagram.html`. A table can decide adjacency in one lookup. When the reader needs to point to a shared part, the incidences of a derived mark supply evidence. Different minimum families can explain every edge of the same graph. [Input language, resource coordinates and symmetry](engines/auxiliary_objects/README.md)
+
 ## Compare two presentations of the same task
 
 For two finite query and update tables, give a state translation and a binary source word for each state. The comparison checks every named query and update, then builds and checks a display independently on each side.

@@ -38,6 +38,10 @@ The divisor example reports `REFUTED` and records the counterexample under the s
 
 A chart report has two levels. Read `carrier_status` for the discovery claim and the top-level `status` for the requested comparison. For example, `NO_ELIGIBLE_CHART` can accompany a proved obstruction to rational parametrization. The comparison of readings then remains unanswered. If a comparison runs but some candidate readings remain undecided, the report says `PARTIAL` and identifies the affected task and reader.
 
+## Decide which auxiliary objects to draw
+
+For a finite table whose parts are unknown, give the subject kind `symmetric_irreflexive_relation`, `finite_relation` or `partial_unary_operations` and the task `derive_auxiliary_objects`. Supply the source names and tables. The derived marks or resource coordinates must support a reader that answers questions on those original inputs. The workbench compares direct and auxiliary descriptions and lets the learner inspect a witness or follow a command. [Six-state brief](../../tools/examples/briefs/auxiliary-witnesses.json) · [When two explanations fit the same source](discovering-auxiliary-objects.md)
+
 ## Compare how presentations implement one task
 
 Use `finite_query_system` with `design_bit_memory` when the source gives explicit query and update tables. Give a budget for mutable bits, inspections and writes. The interface shows the resulting cell program. Use `bit_sequence` with `design_prefix_parity` for interval summaries, `append_only_words` with `design_monitor` for forbidden substrings, or `finite_poset` and `finite_lattice` with `design_chain_coordinates` for coordinatewise join and meet. Each contract measures different work. Source loading, static routes and synchronization have separate costs. [Finite memory brief](../../tools/examples/briefs/display-memory.json) · [Worked parity construction](presentation-costs.md)

@@ -5,9 +5,9 @@ Each [open assignment](open/) is self-contained. Priority reflects what a soluti
 | Priority | Open assignment | Consequence for the project |
 | --- | --- | --- |
 | 1 | [Discover a reusable spatial construction that makes an inference visible](open/Q121-request-01.md) | Give the designer a way to derive a figure whose geometry supplies inspectable evidence, tell which features do the mathematical work, and compare that construction with simply displaying a computed answer. |
-| 2 | [Discover additional object kinds that make a task visible](open/Q120-request-01.md) | A designer could start with only the objects and relations available in the subject and discover, for example, that drawing a shared part explains many relationships at once. The result would identify the evidence for that part and any equally justified alternatives. |
+| 2 | [Discover diagrams that agree across overlapping views](open/Q122-request-01.md) | Derive when a selected object or explanatory mark can keep its meaning across views of different parts of a subject. Expose incompatible local optima and distinguish an actual shared witness from compatible-looking local answers. |
 
-These assignments can proceed independently. A useful object can explain a judgment before anyone knows how to place it. A useful geometric inference can also relate objects already present in the input. The [presentation-cost construction](../domain-problems/presentation-costs.md) gives both assignments a comparison with a reader that can inspect and change stored marks.
+These assignments can proceed independently. A single view can give a spatial reason for a conclusion even when its witnesses cannot be identified in another view. Conversely, two views can preserve a common witness without explaining it geometrically. [Constructing visual proofs](../domain-problems/visual-proofs.md) · [Discovering auxiliary objects](../../tools/engines/auxiliary_objects/README.md)
 
 ## Where to start
 

@@ -38,6 +38,20 @@ What if a subject never names a quotient or derived object kind in advance? Even
 
 Notice a sharp design trap when transporting a selected concept along an incidence-preserving map $(f, g)$ between two tables: transporting the concept's _objects_ and closing yields $f(S)''$, while transporting its _attributes_ and taking matching objects yields $g(T)'$. Always $f(S)'' subset.eq g(T)'$, and they can strictly diverge. Send one row `a` carrying `p` to `u` carrying `{q, r}` alongside another row `v` carrying only `{q}`: object transport selects `{u}`, whereas attribute transport selects `{u, v}`. An interface must declare which side a drag transports---or highlight both and point out that `v` lacks `r`.
 
+=== When different auxiliary objects explain the same relation
+
+Think of six states as the two-letter subsets of A, B, C and D. Connect distinct states that share a letter. Give the designer just the resulting adjacency table with opaque state names. The reading rule lets two rows explain a connection by pointing to a shared mark. It supplies no parts in advance. Which parts does the table justify?
+
+#guide-figure(
+  "../figures/shared-part-choices.svg",
+  [Each dot records that a state carries a mark. The shaded rows AB and AC share A in the first design and ABC in the second. Looking at AD and BC distinguishes the two explanations while keeping the source states fixed.],
+  full: true, label-name: "fig-shared-parts",
+)
+
+Each mark can cover at most three of the twelve edges, so four marks are necessary. Both families shown in @fig-shared-parts reach four. They cannot be identified by renaming the marks alone. A symmetry of the *source* that takes each pair to its complementary pair exchanges the families. A learner who wants only yes/no membership can instead use three classes of complementary pairs and test inequality. The quotient costs nine static fields under the stated reader tariff, while either four-mark explanation uses sixteen. A designer wanting an actual common part has a reason to pay the difference.
+
+For a table of partial commands, one can instead seek Boolean resources whose local changes agree with every legal step and whose guards block every forbidden one. Independent one-shot commands can end in the same resource state in either order. The coordinates can explain a supplied sequence and its first failed step. Identifying the sequence someone actually performed still requires a history that distinguishes it. #link("https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/main/docs/domain-problems/discovering-auxiliary-objects.md")[Worked construction and reader comparisons]
+
 === Infinite Homogeneous Subjects: Finite Tuple Codes vs. Uncountable Explosions
 
 Now step from finite tables to a countably infinite _homogeneous_ relational structure $M$ (a Fraïssé limit specified by a finite list of forbidden induced substructures). Two sharp theorems tell a designer when derived objects can be drawn using _finite sets of tuples of the subject's own elements_ (invariant under every renaming):

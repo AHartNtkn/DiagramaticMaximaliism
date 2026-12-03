@@ -24,6 +24,8 @@ Several useful views follow even in this small subject. A path exposes prefixes.
 
 **The cost of changing presentations.** A source may give raw bits or cumulative parities. Either determines the other. If a learner frequently reads prefixes and flips named bits, the display can store parities of selected intervals, independently of which source the designer received. Two equivalent inputs can then attain the same read and edit costs once loaded, while keeping their source arrays current requires different numbers of writes. State which observer, allowed summaries, initialization and synchronization the comparison charges. [Worked discovery and cost bounds](domain-problems/presentation-costs.md)
 
+**Which other objects should exist in the drawing?** A relation table can justify introducing reusable parts whose incidences explain positive answers. In a six-state example, one optimal family groups pairs by a common endpoint and another groups them by membership in a triangle. They give different explanations of the same pair, though both recover every table entry and have the same cost. Requiring only yes/no answers favors a smaller quotient. A command table can instead justify coordinates that expose the first blocked step. Such evidence certifies a possible execution; identifying a particular past execution requires information that distinguishes it. [Discover auxiliary objects and compare their readers](domain-problems/discovering-auxiliary-objects.md)
+
 ## Four viewpoints on a design
 
 Use whichever of these questions bears on the claim. A static proof can be complete without an edit policy. An interactive construction can need an exact gesture even when it makes no claim about human attention.

@@ -994,7 +994,37 @@ def interval_parity_tree() -> None:
               defs="<style>text { text-anchor: middle; }</style>")
 
 
+def shared_part_choices() -> None:
+    """Two minimum common-mark covers on one fixed six-object relation."""
+    objects = ["AB", "AC", "AD", "BC", "BD", "CD"]
+    panels = [("Star marks", ["A", "B", "C", "D"], COBALT, COBALT_SOFT),
+              ("Triangle marks", ["ABC", "ABD", "ACD", "BCD"], SIENNA, SIENNA_SOFT)]
+    parts = ["<title>Two ways to explain the adjacency of AB and AC</title>",
+             "<desc>Each row carries its marked columns. AB and AC share star A "
+             "in the first panel and triangle ABC in the second. AD also has star A, "
+             "whereas BC belongs to triangle ABC.</desc>"]
+    for index, (title, columns, color, shade) in enumerate(panels):
+        parts.append(f'<g transform="translate({index*290},0)" font-family="{FONT_SANS}">')
+        parts.append(f'<text x="143" y="20" font-size="16" font-weight="700" fill="{SLATE}">{title}</text>')
+        for j, column in enumerate(columns):
+            parts.append(f'<text x="{85+48*j}" y="48" font-size="13" font-weight="700" fill="{SLATE}">{column}</text>')
+        for i, item in enumerate(objects):
+            y = 69 + 24*i
+            if i < 2:
+                parts.append(f'<rect x="28" y="{y-11}" width="222" height="22" fill="{shade}"/>')
+            parts.append(f'<text x="50" y="{y+4}" font-size="13" fill="{SLATE}">{item}</text>')
+            for j, column in enumerate(columns):
+                carries = set(column) <= set(item) if index == 0 else set(item) <= set(column)
+                if carries:
+                    fill = color if i < 2 and j == 0 else SLATE
+                    parts.append(f'<circle cx="{85+48*j}" cy="{y}" r="4.5" fill="{fill}"/>')
+        parts.append('</g>')
+    write_svg("shared-part-choices.svg", 580, 207, "\n  ".join(parts),
+              defs="<style>text { text-anchor: middle; }</style>")
+
+
 def main() -> None:
+    shared_part_choices()
     interval_parity_tree()
     history_and_endpoint()
     fig01_cover_motif()

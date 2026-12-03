@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Discovering auxiliary objects](bundle-1883e67/README.md) | [Q120 · addressed](../../addressed/Q120.md) |
 | [Task displays across equivalent presentations](bundle-4706296/README.md) | [Q119 · addressed](../../addressed/Q119.md) |
 | [Root-coordinate proofs and source edits](bundle-f676931/README.md) | [Q117 · addressed](../../addressed/Q117.md) |
 | [Linked views and witness retention](bundle-0ef3a14/README.md) | [Q118 · addressed](../../addressed/Q118.md) |
