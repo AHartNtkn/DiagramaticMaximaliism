@@ -2,6 +2,8 @@
 
 Run these commands from the repository root with Python 3.10 or newer. The four design tasks use the standard library. Some specialist engines use SymPy. Run `python3 tools/dm.py doctor` to check optional dependencies.
 
+[Open toolkit engineering projects and acceptance tests](roadmap.md)
+
 ## Start from a subject and a task
 
 For instance, start with finite histories, their counts and a partial undo operation. Ask what can happen after undo when only counts are visible.
