@@ -1,5 +1,7 @@
 # Request history
 
+[Direct manipulation with a supplied change contract](Q125-request-01.md) · Superseded by Q125-request-02, which also asks the researcher to discover possible edits.
+
 [Issued auxiliary-object discovery request](Q120-request-01.md) · [Disposition](../addressed/Q120.md)
 
 [Issued presentation-discovery request](Q119-request-01.md) · [Disposition](../addressed/Q119.md)

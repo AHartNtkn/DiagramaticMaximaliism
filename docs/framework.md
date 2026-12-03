@@ -1,6 +1,6 @@
 # From a mathematical subject to a diagram
 
-Start with an unambiguous account of a subject and something a learner should be able to see, prove or do. A set of axioms, a model, a collection of models or a specification of allowed operations can supply the mathematics. Diagrammatic maximalism asks which diagrams can be derived from that input, what their geometry lets a reader infer, and how to compare the choices the mathematics leaves open.
+Start with an unambiguous account of a subject. The designer usually knows the mathematical objects and may already have a question about them. What a reader should inspect and which changes should count as edits are generally still open. A set of axioms, a model, a collection of models or a specification of allowed operations can supply the mathematics. Diagrammatic maximalism asks which diagrams can be derived from that input, what their geometry lets a reader infer, and how to compare the choices the mathematics leaves open.
 
 A designer may know the subject before knowing what is worth asking about it. The operations and symmetries can suggest distinctions worth depicting. For a finite bijection, the next image of an element and the orbit it belongs to are two different readings. Knowing how to support one does not decide whether to foreground the other. A subject-level design can offer alternatives and make their consequences explicit. A specified task is a way to compare or refine those alternatives. [Choosing a design brief](domain-problems/brief.md)
 

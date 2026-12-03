@@ -1,10 +1,10 @@
 # Turn a subject and a task into a diagram
 
-Start with the objects, laws or observations that specify your subject. Give the user a concrete question to answer or an action to perform. The design command accepts a JSON document. Set `schema` to `dm.design/1`, describe the mathematics in `subject` and specify the required judgment in `task`. Use one of the supported pairs below or use the brief at the end of this page to specify a task that needs further research.
+Start with the objects, laws or observations that specify your subject. Include a particular question or required action if one is already known. The executable design command accepts a JSON document for a supported task. Set `schema` to `dm.design/1`, describe the mathematics in `subject` and specify the required judgment in `task`. Use one of the supported pairs below or use the brief at the end of this page to specify a task that needs further research.
 
 ## When the subject is known before the task
 
-Begin with two uses of the *same* object that depend on different distinctions. Given a finite bijection, try finding the image of one element and deciding whether two elements lie in the same orbit. Which part of a proposed picture would you inspect for each? What source work did the builder perform when it placed those marks? A second possible view is informative when you can say what becomes easier to read or change and what extra work it costs. Retain both if choosing between them requires knowing the designer’s purpose. The executable briefs below start once a supported task is selected. Deriving those candidate uses from the subject itself is a research goal. [Open research](../research/README.md)
+One way to develop a brief is to propose two uses of the *same* object that depend on different distinctions. Given a finite bijection, try finding the image of one element and deciding whether two elements lie in the same orbit. Which part of a proposed picture would you inspect for each? What source work did the builder perform when it placed those marks? A second possible view is informative when you can say what becomes easier to read or change and what extra work it costs. Retain both if choosing between them requires knowing the designer’s purpose. The executable briefs below start once a supported task is selected. Deriving those candidate uses from the subject itself is a research goal. [Open research](../research/README.md)
 
 ## Run a design
 
@@ -59,7 +59,7 @@ Begin with “Given this subject, what should someone be able to see, infer, or 
 | Domain and use | Theory or structure family, encodings and promises, size parameter, mathematical task and what a user would do on one concrete instance. |
 | State and equality | Objects or proofs, partial states, boundaries and labels, observable equivalence, symmetries and the distinctions the task must retain. |
 | Geometry and interpretation | Which constraints come from the task or the available display? Which kinds of marks, arrangements, movements and meanings should the toolkit derive? Identify the source of each consequential choice in the result. |
-| Observation or command | What the reader can compute, what the user can change, what counts as one move, what happens elsewhere, and any required undo or continuity law. |
+| Observation or command | Record any known requirements. Where these are open, ask the method to propose what a reader could inspect, what would count as a meaningful change, what it preserves, and how the user would carry it out. |
 | Visual proof, when relevant | Which construction makes the conclusion follow, what geometric inference can the reader use, and how does it apply throughout the hypotheses? Say whether the construction is supplied or must be discovered. [Proof examples](visual-proofs.md) |
 | Diagram quality | Which features will stand out, which readings do they support, and what must a reader look past? Compare another adequate depiction on a stated task. Give a counterfactual change, an observable cost or a limit on what can be concluded. [Worked proof](diagram-quality.md) |
 | Target and scope | Write the correspondence or equation, its quantifiers, obligations on legal inputs and invalid commands, and the cost model if a budget matters. |
