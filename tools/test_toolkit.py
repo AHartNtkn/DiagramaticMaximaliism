@@ -186,7 +186,7 @@ class ToolkitIntegrationTests(unittest.TestCase):
         )
         data = json.loads(proc.stdout)
         self.assertTrue(data["ok"], data)
-        self.assertEqual(data["engine_count"], 87)
+        self.assertEqual(data["engine_count"], 89)
         self.assertEqual(data["missing_files"], [])
         self.assertTrue(all(e["entrypoint_ok"] and e["checker_ok"] for e in data["engines"]))
 
@@ -199,6 +199,39 @@ class ToolkitIntegrationTests(unittest.TestCase):
                 report = json.loads((output / f"{display}-full-report.json").read_text())
                 self.assertEqual(report["modes"]["cells"]["reader"]["cost"], expected)
                 self.assertTrue((output / f"{display}.svg").is_file())
+
+    def test_action_raster_names_the_source_words_on_a_noninvertible_action(self) -> None:
+        script = TOOLS_DIR.parent / "docs/domain-problems/action_raster_readings.py"
+        with tempfile.TemporaryDirectory() as root:
+            source = Path(root) / "source.json"
+            source.write_text(json.dumps({"states": ["a", "b", "c"], "commands": [
+                {"name": "reset-c", "table": [0, 1, 0]}]}))
+            output = Path(root) / "trial"
+            subprocess.run([sys.executable, str(script), str(output), "--source", str(source),
+                            "--selected", "b"], capture_output=True, check=True)
+            summary = json.loads((output / "comparison.json").read_text())
+            self.assertEqual(summary["row_order"], ["b", "a", "c"])
+            cells = next(row for row in summary["comparisons"]
+                         if row["display"] == "color-pair" and row["reading"] == "full")
+            self.assertEqual(cells["cost"], "infinity")
+            witnesses = cells["indistinguishable_actions"]
+            self.assertEqual({tuple(row["word"]) for row in witnesses}, {(), ("reset-c",)})
+            self.assertEqual({tuple(row["images"]) for row in witnesses}, {("a", "b", "c"), ("a", "b", "a")})
+
+    def test_checked_witness_readings_survive_only_in_the_supported_media(self) -> None:
+        script = TOOLS_DIR.parent / "docs/domain-problems/witness_layouts.py"
+        source = TOOLS_DIR / "examples/briefs/auxiliary-witnesses.json"
+        with tempfile.TemporaryDirectory() as root:
+            output = Path(root) / "gallery"
+            subprocess.run([sys.executable, str(script), "build", str(source), str(output),
+                            "--resolution", "3"], capture_output=True, check=True)
+            subprocess.run([sys.executable, str(script), "check", str(output)], capture_output=True, check=True)
+            summary = json.loads((output / "readings.json").read_text())
+            self.assertEqual(len(summary["families"]), 2)
+            for family in summary["families"]:
+                visible = {name: sum(pair["related"] is not None for pair in view["source_pairs"])
+                           for name, view in family["designs"].items()}
+                self.assertEqual(visible, {"Listed order": 0, "Reversed order": 0, "Incidence matrix": 15})
 
     def test_matrix_calculus_public_subcommands(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -222,9 +255,11 @@ class ToolkitIntegrationTests(unittest.TestCase):
             check=True,
         )
         items = json.loads(proc.stdout)
-        self.assertEqual(len(items), 87)
+        self.assertEqual(len(items), 89)
         names = {i["name"] for i in items}
         for required in (
+            "operation_probes",
+            "pinned_readings",
             "proof_transfer",
             "replacement_diagrams",
             "visible_symmetries",

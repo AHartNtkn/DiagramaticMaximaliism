@@ -9,6 +9,8 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Choose probes that distinguish operations and show how their effects compose | [Operation probes](operation_probes/README.md) | [Construction and limits](../../archive/docs/research/addressed/Q144.md) |
+| Test whether a value is forced on all specimens consistent with selected readings | [Pinned readings](pinned_readings/README.md) | [Proofs and checks](../../archive/docs/research/addressed/Q143.md) |
 | Find the parts of a legal exchange and where its graphical proof transfers | [Proof transfer](proof_transfer/README.md) | [Mathematical result and review](../../archive/docs/research/addressed/Q142.md) |
 | Determine which uses a collection of readings supports and find a distinguishing question | [Requirements and coverage](portfolio_requirements/README.md) | [Result and scope](../../archive/docs/research/addressed/Q141.md) |
 | Show a path or separating obstruction under two independent limits | [Budgeted motion](budgeted_motion/README.md) | [Result and scope](../../archive/docs/research/addressed/Q140.md) |
@@ -35,6 +37,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Find alternative geometric carriers for finite sorts, operations and tasks under a declared grammar | [Uniform substrate synthesis](../substrate_synthesizer/README.md) | [Construction and scope](../../archive/docs/research/addressed/Q55.md) |
 | Derive coordinate views and exact read and toggle costs from affine binary structure | [affine_activity_views](affine_activity_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q132.md) |
 | Construct effects, profiles and joint witnesses from command tables | [action_views](action_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q128.md) |
 | Discover quotient readings and action indexes from operation tables | [discovered_readings](discovered_readings/README.md) | [Proof and review](../../archive/docs/research/addressed/Q124.md) |
@@ -81,6 +84,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Generate refinement diagrams with witnesses for finite implications, quadratic forms and projected edits | [Refinement diagrams](../refinement_diagrams/README.md) | [Construction and scope](../../archive/docs/research/addressed/Q54.md) |
 | Build proofs from multiset rules and recover positive construction histories | [construction_proofs](construction_proofs/README.md) | [Review](../../archive/docs/research/addressed/Q136.md) |
 | Build and read noise-tolerant evidence for order and threshold queries on rational data | [measurement_evidence](measurement_evidence/README.md) | [Proof and review](../../archive/docs/research/addressed/Q131.md) |
 | Derive planar point constructions and inspectable spatial evidence for rational quadratic laws | [quadratic_spatial_warrants](quadratic_spatial_warrants/README.md) | [Proof and review](../../archive/docs/research/addressed/Q126.md) |

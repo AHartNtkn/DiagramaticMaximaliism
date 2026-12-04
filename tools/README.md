@@ -2,9 +2,13 @@
 
 Run these commands from the repository root with Python 3.10 or newer. The finite-state, refinement and continuous reading examples use the standard library. Some specialist engines use SymPy. Run `python3 tools/dm.py doctor` to check optional dependencies.
 
-[Worked workflows for derived views, rendered comparisons and proof inspection](roadmap.md)
+[Use the CAD library from a subject through a design decision](library.md) · [Worked workflows for derived views, rendered comparisons and proof inspection](roadmap.md)
+
+Run `python3 tools/dm.py cad` to browse by design decision, `python3 tools/dm.py cad --search finite command` to find methods by input, or `python3 tools/dm.py cad action_views` for a method’s guide, native commands and scope. [Direct tools and worked programs](standalone-tools.md)
 
 ## Start with the information you have
+
+To distinguish operations that ordinary points cannot see, [discover a faithful probe and trace a composition](engines/operation_probes/README.md). To find what selected readings of one specimen imply throughout a model class, [inspect the locked readings](engines/pinned_readings/README.md) and try releasing a pin.
 
 Given two legal objects, [derive which parts can be exchanged together](engines/proof_transfer/README.md). A lesson learned on a bijection can be interpreted on an exact cover. In a conservation problem, two individually legal exchanges can overlap in an illegal one. The diagram identifies the balance that still has to hold.
 

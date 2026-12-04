@@ -1,5 +1,7 @@
 # Addressed research
 
+[Global law and component rigidity](Q143.md) · [Discovering geometric probes](Q144.md)
+
 [Transfer of a graphical exchange proof](Q142.md)
 
 [Replacement instructions](Q138.md) · [Faithful visible symmetries](Q139.md) · [Movements under competing limits](Q140.md) · [Discovering residual requirements](Q141.md)

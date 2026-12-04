@@ -1,5 +1,7 @@
 # Judging diagram quality
 
+From a symmetric relation, you can derive shared witnesses, draw them as wires or matrix cells, and check which pairs of original objects a reader can still distinguish. Reordering the same witnesses changes incidental crossings, while changing resolution can remove warranted readings. [Run the source-to-SVG comparison](witness-layouts.md)
+
 A drawing makes some relationships conspicuous simply by putting marks on a page. Which of those relationships does the subject warrant? Which help the reader do the intended mathematics? Which must the reader look past? These questions apply to a static picture, a proof, a view of an individual object, or a manipulable construction. Minimum dimension measures one cost. A drawing can attain that minimum and still make an irrelevant relationship conspicuous. [Comparing feasible designs](interaction.md#11-compare-feasible-designs) · [Minimum-axis synthesis](../../archive/docs/research/addressed/Q46.md)
 
 ## One relation, two representations

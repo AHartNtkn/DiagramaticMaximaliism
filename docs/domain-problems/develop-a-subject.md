@@ -2,6 +2,8 @@
 
 A subject can support a language for calculating, figures for particular objects, geometric arguments, and relations between objects that reveal something each individual figure hides. Which of these belong depends on the mathematics and on what people could do with them. Use the following workflow to develop a subject over time. It works as a design procedure today. Several decisions in it still require mathematical invention.
 
+To put a requirement to work, find a construction whose input you actually have and trace its answer back to the subject. The [CAD library guide](../../tools/library.md) identifies the conversions that already run and the design choices those conversions require.
+
 ## Establish what the starting point licenses
 
 | What you have | What you can use directly | What would need further justification |
@@ -54,6 +56,10 @@ The script reads the actual children and marks of the discovered design and chec
 ## Test whether a proof belongs to another view
 
 A proof learned by comparing two bijections says that certain choices have to change together. Give the same instruction two completed grids and the laws defining legal boards. With just row and column constraints it recovers four possible boards. Requiring each box to contain each digit as well leaves two. The engine derives which choices the proof binds together in each subject. The graphical inference and the task of mixing two complete objects are part of the method’s starting assumptions. [Try the same two selections in both diagrams](exchange-readings.md)
+
+## Take a witness from the theory back to a specimen
+
+A response family can distinguish two operations even when their outputs agree on the specimen currently drawn. Ask for a permitted response on which they differ. Pass that actual witness to the specimen view and inspect what changes when a measurement is pinned. In the calibration example a nonzero magnitude leaves two possible signs, each fixed along its own component. Requiring a single shared interaction coefficient instead makes the operations agree throughout the new family. [Run the two constructions together](response-witness.md)
 
 ## When does “hull” have a precise meaning?
 

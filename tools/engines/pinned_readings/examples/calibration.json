@@ -1,0 +1,11 @@
+{
+  "name": "Squared calibration readings",
+  "coordinates": ["offset", "slope", "reserve"],
+  "laws": [],
+  "readings": {
+    "at_zero": "offset**2",
+    "at_one": "(offset+slope)**2",
+    "load": "offset**2+slope**2+reserve**2",
+    "midpoint": "(offset+slope/2)**2"
+  }
+}

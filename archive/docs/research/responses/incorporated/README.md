@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Pinned readings and operation probes](bundle-bed66fc/README.md) | Q143 and Q144 |
 | [Proof transfer across subject descriptions](bundle-cd180cd/README.md) | Q142 |
 | [Substitution, symmetry, movement and requirement discovery](bundle-b5f85c1/README.md) | Q138 through Q141 |
 | [Reusable graphical rules and model comparisons](bundle-7b25227/README.md) | Q136 and Q137 |

@@ -18,6 +18,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from . import cad_catalog
+else:
+    import cad_catalog
+
 TOOLS_DIR = Path(__file__).resolve().parent
 ENGINES_DIR = TOOLS_DIR / "engines"
 
@@ -38,6 +43,30 @@ class EngineSpec:
 
 
 REGISTRY: tuple[EngineSpec, ...] = (
+    EngineSpec(
+        name="operation_probes",
+        stage="Discovery & Synthesis",
+        origin="Q144",
+        rel_dir="engines/operation_probes",
+        entrypoint="producer.py",
+        checker="producer.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover"),
+        optional_deps=("sympy",),
+        summary="Discover faithful probes on which algebraic operations can be drawn and composed",
+        checker_args=("check",),
+    ),
+    EngineSpec(
+        name="pinned_readings",
+        stage="Discovery & Synthesis",
+        origin="Q143",
+        rel_dir="engines/pinned_readings",
+        entrypoint="engine.py",
+        checker="engine.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover"),
+        optional_deps=("sympy",),
+        summary="Show whether a reading is forced, fixed on one component, or movable under the selected pins",
+        checker_args=("check",),
+    ),
     EngineSpec(
         name="proof_transfer",
         stage="Visual Proofs & Counterexamples",
@@ -1187,6 +1216,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Unified CLI for the Diagrammatic Maximalism toolkit.",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
+    cad_catalog.add_parser(sub)
 
     p_list = sub.add_parser("list", help="List all integrated engines and capabilities.")
     p_list.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
@@ -1241,6 +1271,8 @@ def main(argv: list[str] | None = None) -> int:
     p_test.add_argument("target", nargs="?", default="all", help="Engine name or `all`.")
 
     args = parser.parse_args(argv)
+    if args.cmd == "cad":
+        return cad_catalog.run(args, REGISTRY, TOOLS_DIR)
     if args.cmd == "list":
         return cmd_list(as_json=args.json)
     if args.cmd == "doctor":

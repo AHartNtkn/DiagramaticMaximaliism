@@ -4,6 +4,8 @@ Given a precise mathematical subject, what could a diagram help someone see, pro
 
 If you are developing diagrams for a whole subject, start by identifying what the starting description licenses, what the existing figures let someone do together, and which missing distinction would change the next design decision. [Develop a family of diagrams for one subject](docs/domain-problems/develop-a-subject.md)
 
+Use the [diagram-design library](tools/library.md) to find which tool accepts your starting material, what it produces and where another tool can use the result.
+
 ## Design a diagram
 
 Suppose a log records actions A and B. You want to show how often each action occurred and let someone undo the last action. Histories AB and BA have the same counts. Undoing AB leaves A, while undoing BA leaves B. A counts display alone cannot determine which result to show. A diagram can show the selected history alongside its counts, or show the set of possible outcomes when only counts are known.
@@ -42,11 +44,11 @@ If you know the source operations and what the reader needs to observe, the tool
 
 ## Compare the rendered figures
 
-Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json --out /tmp/dm-relations` and open `index.html` in that directory. Select a judgment to see which marks support it and which intersections merely reflect the layout. A second example tests whether the evidence for a wire-free area proof survives in the final SVG. [Figures, evidence and replay commands](tools/roadmap.md)
+Run `python3 tools/dm.py compare tools/rendered_quality/examples/relation.json --out /tmp/dm-relations` and open `index.html` in that directory. Select a judgment to see which marks support it and which intersections merely reflect the layout. A second example tests whether the evidence for a wire-free area proof survives in the final SVG. [Figures, evidence and replay commands](tools/roadmap.md) · [Derive the witnesses, then audit their actual layouts](docs/domain-problems/witness-layouts.md)
 
 ## Use the results
 
 - **Design for a different subject or task.** Find what can be constructed from the information you have, which diagrammatic choices the method makes, and where its guarantees end. [Mathematical methods](docs/methods.md) · [Runnable toolkit](tools/README.md)
 - **Try a working interface.** Mix transformed states to reach a target point. A solution gives exact mixture weights. An unreachable target admits a separating line you can inspect. [Mixtures of symmetries](docs/domain-problems/mixing/README.md)
 - **Read the theory.** Study how diagrams acquire meaning, support inference, respond to edits and direct attention. [Framework](docs/framework.md) · [Illustrated guide (PDF)](guide/Diagrammatic_Maximalism_Guide.pdf)
-- **Find the frontier.** Explore open work on choosing what a point should represent and explaining what one specimen can establish about a whole subject. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
+- **Find the frontier.** Explore open work on discovering visual correspondences and preserving a selected item when its source changes. [Open research and priorities](docs/research/README.md) · [Capabilities and gaps](docs/research/coverage.md) · [Research archive](archive/README.md)
