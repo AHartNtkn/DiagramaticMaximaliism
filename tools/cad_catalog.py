@@ -36,6 +36,7 @@ TASKS = {
         "spatial_primitives": "Finite operation table, lattice or incidence data and target primitive",
     }),
     "connect": ("Relate objects, translate readings or compose local views", {
+        "natural_correspondences": "Finite-support constructors, named labels, identification laws and a selected item",
         "shared_command_views": "Two finite state models acted on by shared commands",
         "linked_witness_views": "Finite source states, projection, observations, partial edits and trace",
         "coherent_views": "A tree of overlapping finite graph contexts with mark costs",
@@ -49,6 +50,8 @@ TASKS = {
         "functorial_diagrams": "Finite abelian groups, finite posets or rational polytopes with typed arrows",
     }),
     "manipulate": ("Choose edits, move a specimen or repair a gesture", {
+        "selection_tracking": "Finite permutation-labelled control graph, initial selection, observable events and sensor costs",
+        "source_interventions": "Ordered acyclic Boolean or three-element-field calculation, named gates, interventions and endpoint queries",
         "affine_handles": "Rational linear preservation constraints and requested changes",
         "budgeted_motion": "Legal settings, two continuous readings and selectable settings",
         "conservation_workspace": "Bounded integer variables and conservation equations",
@@ -123,7 +126,7 @@ ALSO = {
     "represent": ("operation_probes", "auxiliary_objects", "quadratic_spatial_warrants", "visible_symmetries"),
     "connect": ("action_views", "proof_transfer", "compositional_carriers", "proof_orders"),
     "manipulate": ("pinned_readings", "linked_witness_views", "bidirectional_lenses", "dynamic_proof_repair"),
-    "reason": ("higher_categories", "law_enforcement", "conic_rigidity", "proof_dragging"),
+    "reason": ("natural_correspondences", "higher_categories", "law_enforcement", "conic_rigidity", "proof_dragging"),
     "quality": ("task_display_discovery", "affine_activity_views", "continuous_task_charts", "visual_counterexamples"),
     "laws": ("diagram_calculus", "spatial_primitives", "free_visual_proofs", "construction_proofs"),
 }
@@ -177,7 +180,7 @@ def method_records(registry, tools_dir):
 # program can exercise several methods without defining a general conversion.
 DIRECT = {
     # role, decisions, designer supplies, result, public command, guide
-    "subject": ("subject workspace", "readings represent connect quality", "Native subject or checked design brief, optional tracked requirements and revised source",
+    "subject": ("subject workspace", "readings represent connect manipulate quality", "Native subject or checked design brief, optional tracked requirements and revised source",
                 "Open several views and see which design claims and witnesses survive a change",
                 "python3 tools/dm.py subject", "tools/subject-workspace.md"),
     "grapheme_boundaries": ("reusable workflow", "readings reason", "ASCII letters and Unicode Regional Indicators",
@@ -247,6 +250,8 @@ DIRECT = {
 # Each key is a documented program, and only named participants consume or
 # produce data in that specific program. A listed pair is not an arbitrary API.
 WORKFLOW_MEMBERS = {
+    "subject": ("action_views", "witness_layouts", "carrier_readings", "text_contrast",
+                "grapheme_boundaries", "source_interventions"),
     "pipeline": ("substrate_synthesizer", "compositional_synthesizer"),
     "carrier_readings": ("continuous_carrier_discovery", "continuous_task_charts"),
     "action_raster_readings": ("action_views", "raster_evidence"),
@@ -259,6 +264,9 @@ WORKFLOW_MEMBERS = {
 }
 
 VOCABULARY = {
+    "natural_correspondences": "naturality bijection matching selected partner label merger identification",
+    "selection_tracking": "hidden motion timely sensing track a root partial observation memory",
+    "source_interventions": "reachability cancellation deletion edits restore gate path evidence",
     "diagram_calculus": "graphical language graphical calculus graphical reasoning proof theory equational theory",
     "lattice_languages": "graphical language visual grammar",
     "proof_orders": "proof theory graphical calculus proof dependencies",

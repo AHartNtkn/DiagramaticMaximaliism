@@ -1,0 +1,206 @@
+{
+  "name": "three cube-root routes",
+  "degree": 3,
+  "vertices": [
+    "base",
+    "radial",
+    "upper",
+    "lower"
+  ],
+  "task": "selected",
+  "initial_vertex": "base",
+  "horizon": 3,
+  "answer_times": [
+    3
+  ],
+  "retarget_cost": 2,
+  "edges": [
+    {
+      "id": "0-0",
+      "src": "base",
+      "dst": "radial",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        0
+      ]
+    },
+    {
+      "id": "0-1",
+      "src": "radial",
+      "dst": "radial",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        1
+      ]
+    },
+    {
+      "id": "0-2",
+      "src": "radial",
+      "dst": "base",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        2
+      ]
+    },
+    {
+      "id": "1-0",
+      "src": "base",
+      "dst": "upper",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        0
+      ]
+    },
+    {
+      "id": "1-1",
+      "src": "upper",
+      "dst": "upper",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        1
+      ]
+    },
+    {
+      "id": "1-2",
+      "src": "upper",
+      "dst": "base",
+      "perm": [
+        1,
+        2,
+        0
+      ],
+      "times": [
+        2
+      ]
+    },
+    {
+      "id": "2-0",
+      "src": "base",
+      "dst": "lower",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        0
+      ]
+    },
+    {
+      "id": "2-1",
+      "src": "lower",
+      "dst": "lower",
+      "perm": [
+        0,
+        1,
+        2
+      ],
+      "times": [
+        1
+      ]
+    },
+    {
+      "id": "2-2",
+      "src": "lower",
+      "dst": "base",
+      "perm": [
+        2,
+        0,
+        1
+      ],
+      "times": [
+        2
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "head0",
+      "span": 1,
+      "read_cost": 1,
+      "times": [
+        0,
+        1
+      ],
+      "emit": {
+        "0-0": [
+          "hit"
+        ],
+        "0-1": [
+          "hit"
+        ],
+        "1-0": [
+          "miss"
+        ],
+        "1-1": [
+          "miss"
+        ],
+        "2-0": [
+          "miss"
+        ],
+        "2-1": [
+          "miss"
+        ]
+      },
+      "config": "head0"
+    },
+    {
+      "id": "head1",
+      "span": 1,
+      "read_cost": 2,
+      "times": [
+        0,
+        1
+      ],
+      "emit": {
+        "0-0": [
+          "miss"
+        ],
+        "0-1": [
+          "miss"
+        ],
+        "1-0": [
+          "hit"
+        ],
+        "1-1": [
+          "hit"
+        ],
+        "2-0": [
+          "miss"
+        ],
+        "2-1": [
+          "miss"
+        ]
+      },
+      "config": "head1"
+    },
+    {
+      "id": "skip",
+      "span": 1,
+      "read_cost": 0,
+      "default": [
+        null
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q146 · Follow a selected solution</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#172633;background:#f4f6f7}*{box-sizing:border-box}
+body{max-width:1250px;margin:0 auto;padding:28px}h1{font-size:30px;line-height:1.15}h2{font-size:23px;margin-top:0}
+h3{font-size:18px}section{background:white;border:1px solid #cbd4da;border-radius:10px;padding:24px;margin:20px 0}
+p{max-width:100ch}.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end}label{display:block;font-weight:600}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid #9daebc;border-radius:5px;background:white}button{cursor:pointer}
+input[type=text]{width:250px}input[type=checkbox]{width:auto}small,.muted{color:#50616f}code{background:#eef1f4;padding:2px 5px;border-radius:3px}
+.summary{padding:12px 16px;border-left:4px solid #227d78;background:#edf8f6;margin:15px 0}
+.ambiguous{border-left-color:#ad5c00;background:#fff4e6}.scroll{overflow:auto}svg{font:15px system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #dce3e8;padding:8px 12px;vertical-align:top}
+th{background:#eef2f5}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.tag{font-weight:700;color:#006e68}
+.warning{color:#9b4b00}pre{background:#eef2f5;padding:15px;overflow:auto}details{margin:14px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:800px){body{padding:12px}section{padding:16px}.two{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Follow a selected solution</h1>
+<p>Q146 · An exact reader for two specified experiments. A highlighted strand denotes an initial selection. Every displayed alternative has a legal source path. Sensor readings are inputs; the drawing does not manufacture missing observations.</p>
+
+<section id="cubic"><h2>1. Cubic roots: retain identity through a loop word</h2>
+<p>At <code>w = 0</code>, rows are <code>L = −√3</code>, <code>M = 0</code>, and <code>R = √3</code>. The specified based loop <b>a</b> around −2 exchanges M and R; <b>b</b> around +2 exchanges L and M; <b>i</b> is idle. Words are chronological.</p>
+<div class="controls"><div><label for="word">Source word (experimenter input; at most 14)</label><input id="word" value="bab" maxlength="14"></div>
+<div><label for="initial">Initially selected root</label><select id="initial"><option value="0">L</option><option value="1">M</option><option value="2">R</option></select></div>
+<div><label for="cobs">Acquired record</label><select id="cobs"><option value="ordered">Ordered loop identities</option><option value="counts">One final count report</option><option value="endpoint">Endpoint frames only</option></select></div>
+<button id="ab">Try ab</button><button id="ba">Try ba</button></div>
+<p class="muted">Editing starts a new experiment. “One final count report” supplies counts only after the complete run; no changing count display is observed during it. Endpoint mode supplies the length and repeated control 0, with idle legal.</p>
+<div id="csummary" class="summary"></div>
+<div class="controls"><div><label for="cwitness">Trace a compatible source history</label><select id="cwitness"></select></div>
+<div><label for="late">Post-run query: which initial root?</label><select id="late"><option value="0">L</option><option value="1">M</option><option value="2">R</option></select></div></div>
+<div class="scroll" id="cfigure"></div><p>Follow one labelled stroke. A crossing is not a junction. Join its outgoing row to the same incoming row at the next tick.</p>
+<div class="scroll"><table><thead><tr><th>Compatible source word</th><th>Transport (L, M, R)</th><th>Chosen root ends at</th><th>Post-run query ends at</th></tr></thead><tbody id="crows"></tbody></table></div>
+<details><summary>Evidence and reading contract</summary><p>The table gives one legal word per attainable permutation, not every word. Each a or b expands to the fixed based path in the report. Reading a strand through a word of length ℓ uses ℓ gate lookups. A retained full word costs ℓ symbols. Without a separate count record, three current-root states suffice for an advance choice; six permutation states suffice for any later choice. With count parity already retained, the image of one root determines the cubic permutation: the sign must be charged or supplied to both designs.</p></details></section>
+
+<section><h2>2. Hidden branches and aliased gates</h2>
+<p>There are three stages. A hidden fork chooses <code>bᵢ</code>. The α gate flips bit i when bᵢ = 1; its matching β gate flips bit 0. The two routes visit distinct controls. Each displayed vector is ordered <code>(bit 0, bit 1, bit 2, bit 3)</code>. Initial selection is 0000.</p>
+<div class="controls"><div><label for="bits">Source branch word (three bits)</label><input id="bits" value="101" maxlength="3"></div>
+<div><label>Timely branch readings</label><label><input type="checkbox" id="p0" checked> Stage 1</label><label><input type="checkbox" id="p1" checked> Stage 2</label><label><input type="checkbox" id="p2" checked> Stage 3</label></div>
+<div><label for="dwitness">Trace a compatible branch word</label><select id="dwitness"></select></div></div>
+<div id="dsummary" class="summary"></div><div class="scroll" id="dfigure"></div>
+<div class="scroll"><table><thead><tr><th>Tick / required answer</th><th>Acquired event</th><th>Possible selected states</th><th>Needed distinction</th></tr></thead><tbody id="drows"></tbody></table></div>
+<details open><summary>Why these are actual source histories</summary><p>At stage i, the only routes are <code>cᵢ → uᵢ.0 → vᵢ.0 → cᵢ₊₁</code> and <code>cᵢ → uᵢ.1 → vᵢ.1 → cᵢ₊₁</code>. An α edge ending at vᵢ.0 cannot be followed by a β edge starting at vᵢ.1. Discarding the control labels would admit that false path. All paths in the figure obey endpoint incidence.</p><p>A probe must acquire bᵢ at uᵢ, before α. The permitted local probe reads nothing after that window. After the routes merge, no later control or gate report can recover bᵢ. Clearing a checkbox therefore shows the actual loss; selecting another compatible route is an explanation, not a recovered measurement.</p></details>
+<p id="dpaths"></p></section>
+
+<section><h2>3. Attainable observation plan</h2>
+<p>For r guarded stages and initial sheet 0, the exact bounds are r additional informative reads, <code>K + R ≥ r</code> for K prepositioned heads and R retargetings, and r bits of retained continuation information. Count all output marks, archives, and adaptive head positions as retained information. The 2r mandatory α/β reports and the public schedule have separate costs.</p>
+<p>With one head, place it at the first still-unobserved stage, read the branch before α, and retarget for the next stage. The display records the acquired bit beside its two legal routes and highlights the justified strand. For r = 3, unit read and retarget prices give <code>6 gate reads + 3 branch reads + 2 retargets = 11</code>, excluding installation and storage. Splitting the two physical α gates gives cost 6 under the same unit read convention, but requires a different installed discriminator at each stage.</p>
+<p>Removing the bᵢ = 1 motion removes that stage’s unknown bit. Removing the ability to discriminate its two branch controls leaves both histories legal and destroys guaranteed tracking. The latter has no repair within the same restricted sensor catalogue; reinstall the discrimination or add a priced gate-identity sensor before the deadline.</p>
+</section>
+<script>
+const $=id=>document.getElementById(id), names=['L','M','R'], perms={a:[0,2,1],b:[1,0,2],i:[0,1,2]}, colors=['#b86600','#007e91','#8253a2'];
+let cubicAlternatives=[];
+function compose(p,g){return p.map(x=>g[x]);}
+function transport(w){return [...w].reduce((p,c)=>compose(p,perms[c]),[0,1,2]);}
+function validWord(){return $('word').value.toLowerCase().replace(/[^abi]/g,'').slice(0,14);}
+function cubicCandidates(word,mode){
+ if(mode==='ordered')return [{word,p:transport(word)}];
+ let states=new Map([['0,1,2|0,0,0',{p:[0,1,2],count:[0,0,0],word:''}]]),goal=[...word].reduce((a,c)=>(a['abi'.indexOf(c)]++,a),[0,0,0]);
+ for(let j=0;j<word.length;j++){
+  let next=new Map(); for(const st of states.values()) for(let k=0;k<3;k++){
+   let count=st.count.slice();count[k]++;if(mode==='counts'&&count[k]>goal[k])continue;
+   let p=compose(st.p,perms['abi'[k]]),key=p.join(',')+(mode==='counts'?'|'+count.join(','):'');
+   if(!next.has(key))next.set(key,{p,count,word:st.word+'abi'[k]});
+  }states=next;
+ }
+ let unique=new Map();for(const st of states.values()){if(mode==='counts'&&st.count.some((n,i)=>n!==goal[i]))continue;unique.set(st.p.join(','),st);}
+ return [...unique.values()].sort((a,b)=>a.word.localeCompare(b.word));
+}
+function svgCubic(word,selected){
+ const W=Math.max(550,word.length*95+120),H=260,x=j=>55+j*(W-110)/Math.max(1,word.length),y=r=>65+r*70;
+ let s=`<svg role="img" aria-label="Three root strands for the compatible word ${word||'empty'}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+ for(let j=0;j<=word.length;j++){s+=`<line x1="${x(j)}" y1="44" x2="${x(j)}" y2="222" stroke="#d8e1e7"/>`;for(let r=0;r<3;r++)s+=`<text x="${x(j)}" y="${y(r)-10}" text-anchor="middle" fill="#354754">${names[r]}</text>`;if(j<word.length)s+=`<text x="${(x(j)+x(j+1))/2}" y="25" text-anchor="middle" font-weight="700">${word[j]}</text>`;}
+ for(let initial=2;initial>=0;initial--){let row=initial;for(let j=0;j<word.length;j++){let out=perms[word[j]][row];s+=`<path d="M ${x(j)} ${y(row)} C ${x(j)+25} ${y(row)},${x(j+1)-25} ${y(out)},${x(j+1)} ${y(out)}" fill="none" stroke="${colors[initial]}" stroke-width="${initial===selected?5:2.5}"/>`;row=out;}s+=`<circle cx="${x(0)}" cy="${y(initial)}" r="${initial===selected?7:4}" fill="${colors[initial]}"/><text x="${W-6}" y="${y(row)+5}" text-anchor="end" fill="${colors[initial]}">from ${names[initial]}</text>`;}
+ return s+'</svg>';
+}
+function updateCubic(){
+ const word=validWord(),mode=$('cobs').value,selected=+$('initial').value,late=+$('late').value;
+ cubicAlternatives=cubicCandidates(word,mode);let old=$('cwitness').value;
+ $('cwitness').innerHTML=cubicAlternatives.map((x,i)=>`<option value="${i}">${x.word||'empty'} → (${x.p.map(n=>names[n]).join(', ')})</option>`).join('');
+ if(old!==''&&+old<cubicAlternatives.length)$('cwitness').value=old;
+ const chosen=new Set(cubicAlternatives.map(x=>x.p[selected])),post=new Set(cubicAlternatives.map(x=>x.p[late]));
+ $('csummary').className='summary'+(chosen.size>1?' ambiguous':'');
+ $('csummary').textContent=`${cubicAlternatives.length} compatible transport permutation(s). Initial ${names[selected]} can end at ${[...chosen].map(n=>names[n]).sort().join(', ')}. The later query about initial ${names[late]} permits ${[...post].map(n=>names[n]).sort().join(', ')}.`;
+ $('crows').innerHTML=cubicAlternatives.map(x=>`<tr><td><code>${x.word||'empty'}</code></td><td>(${x.p.map(n=>names[n]).join(', ')})</td><td>${names[x.p[selected]]}</td><td>${names[x.p[late]]}</td></tr>`).join('');
+ drawCubic();
+}
+function drawCubic(){const row=cubicAlternatives[+$('cwitness').value]||cubicAlternatives[0];$('cfigure').innerHTML=svgCubic(row.word,+$('initial').value);}
+function bitvec(b,alphaStage=-1){let v=[0,0,0,0];for(let i=0;i<b.length;i++){let bit=+b[i];v[i+1]=bit;v[0]^=bit;}return v.join('');}
+function paths(bits){return [...bits].flatMap((b,i)=>[`f${i}.${b}`,`a${i}.${b}`,`b${i}.${b}`]).join(' → ');}
+function drawDiamond(bits){
+ let s='<svg role="img" aria-label="Matching hidden branch routes for each stage" viewBox="0 0 1120 360" width="1120" height="360">';
+ for(let i=0;i<3;i++){let x=30+i*370,b=+bits[i];s+=`<text x="${x+165}" y="24" text-anchor="middle" font-weight="700">Stage ${i+1}: witness b=${b}</text>`;
+  for(let j=0;j<2;j++){let y=90+j*145,c=j===b?'#007e78':'#bcc7cd',width=j===b?4:2;
+   s+=`<path d="M ${x} 165 L ${x+95} ${y} L ${x+235} ${y} L ${x+330} 165" stroke="${c}" stroke-width="${width}" fill="none"/>`;
+   s+=`<circle cx="${x+95}" cy="${y}" r="6" fill="${c}"/><circle cx="${x+235}" cy="${y}" r="6" fill="${c}"/>`;
+   s+=`<text x="${x+95}" y="${y-13}" text-anchor="middle">u${i}.${j}</text><text x="${x+235}" y="${y-13}" text-anchor="middle">v${i}.${j}</text>`;
+   s+=`<text x="${x+165}" y="${y+25}" text-anchor="middle">α: +${j?'e'+(i+1):'0'}</text><text x="${x+285}" y="${j?225:117}" text-anchor="middle">β: +${j?'e0':'0'}</text>`;
+  }
+  s+=`<circle cx="${x}" cy="165" r="7" fill="#263d4c"/><circle cx="${x+330}" cy="165" r="7" fill="#263d4c"/><text x="${x}" y="190" text-anchor="middle">c${i}</text><text x="${x+330}" y="190" text-anchor="middle">c${i+1}</text>`;
+  s+=`<text x="${x+95}" y="290" text-anchor="middle" font-weight="700">probe deadline</text><text x="${x+95}" y="312" text-anchor="middle">before α</text>`;
+ }
+ return s+'</svg>';
+}
+function updateDiamonds(){
+ let bits=$('bits').value.replace(/[^01]/g,'').padEnd(3,'0').slice(0,3),probed=[0,1,2].map(i=>$('p'+i).checked),candidates=[];
+ for(let n=0;n<8;n++){let b=n.toString(2).padStart(3,'0');if(probed.every((p,i)=>!p||b[i]===bits[i]))candidates.push(b);}
+ let old=$('dwitness').value;$('dwitness').innerHTML=candidates.map(b=>`<option>${b}</option>`).join('');if(candidates.includes(old))$('dwitness').value=old;
+ $('dsummary').className='summary'+(candidates.length>1?' ambiguous':'');
+ $('dsummary').textContent=`${candidates.length} compatible source histories. Final labels: ${candidates.map(bitvec).join(', ')}. ${probed.every(Boolean)?'Every required continuation is justified.':'At least one α deadline lacks its necessary branch distinction.'}`;
+ let rows='',possible=[{bits:'',state:[0,0,0,0]}];
+ for(let i=0;i<3;i++){
+  let next=[];for(const p of possible)for(let b=0;b<2;b++)if(!probed[i]||String(b)===bits[i]){let v=p.state.slice();v[i+1]^=b;next.push({bits:p.bits+b,state:v,b});}
+  rows+=`<tr><td>${3*i+1} / probe window</td><td>${probed[i]?'bit '+bits[i]:'no branch read'}</td><td>fork controls u${i}.0 / u${i}.1 before conditioning</td><td>${probed[i]?'acquired':'read b'+(i+1)+' now'}</td></tr>`;
+  rows+=`<tr><td>${3*i+2} / after α</td><td>α</td><td>${next.map(p=>`v${i}.${p.b}: ${p.state.join('')}`).join('; ')}</td><td>${probed[i]?'retained bit justifies route':'too late for the permitted u probe'}</td></tr>`;
+  for(const p of next)p.state[0]^=p.b;
+  rows+=`<tr><td>${3*i+3} / after β</td><td>β</td><td>${next.map(p=>`c${i+1}: ${p.state.join('')}`).join('; ')}</td><td>keep distinct source histories</td></tr>`;possible=next;
+ }
+ $('drows').innerHTML=rows;$('dpaths').innerHTML='<b>Complete compatible source paths:</b><br>'+candidates.map(b=>`<code>${paths(b)}</code> → ${bitvec(b)}`).join('<br>');drawDiamonds();
+}
+function drawDiamonds(){$('dfigure').innerHTML=drawDiamond($('dwitness').value);}
+['word','initial','cobs','late'].forEach(id=>$(id).addEventListener('input',updateCubic));$('cwitness').addEventListener('change',drawCubic);
+$('ab').onclick=()=>{$('word').value='ab';updateCubic();};$('ba').onclick=()=>{$('word').value='ba';updateCubic();};
+['bits','p0','p1','p2'].forEach(id=>$(id).addEventListener('input',updateDiamonds));$('dwitness').addEventListener('change',drawDiamonds);
+updateCubic();updateDiamonds();
+</script></body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow a selected object</title>
+<style>
+*{box-sizing:border-box}body{background:#fbfaf7;color:#17333c;font:1rem/1.55 system-ui,sans-serif;margin:auto;padding:2rem 1.1rem;max-width:66rem}
+h1,h2,h3{line-height:1.2}h2{margin-top:2rem;border-top:1px solid #bad0d5;padding-top:1rem}
+a{color:#075f70}button,select{font:inherit;padding:.35rem .7rem;margin:.15rem .3rem .2rem 0}button{cursor:pointer}
+.scroll{max-width:100%;overflow:auto;background:#fff;border:1px solid #c8d3d4}svg text{font:13px system-ui;fill:#15303c}
+table{border-collapse:collapse}td,th{padding:.3rem .65rem;text-align:left;border-bottom:1px solid #c9d6d8;vertical-align:top}
+summary{cursor:pointer;padding:.35rem}#policy{padding:.6rem 1rem;background:#eaf3f2}code{overflow-wrap:anywhere}
+</style><main><h1><!--SUBJECT--></h1><p><strong><!--CLAIM--></strong></p>
+<p><a href="source.json">Source graph and sensors</a> · <a href="certificate.json">Checked certificate</a></p>
+<!--RESULT--></main>
+<script>
+if(document.querySelector('#data')){
+ const data=JSON.parse(document.querySelector('#data').textContent);
+ const nodes=new Map(data.nodes.map(n=>[n.id,n]));
+ const panel=document.querySelector('#policy');
+ const steps=[];
+ const back=document.querySelector('#back');
+ function add(parent,tag,text){
+   const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el;
+ }
+ function reportLabel(symbols){return symbols.length?JSON.stringify(symbols):'[] (silence)';}
+ function describe(values){return values.map(i=>data.sheetNames?data.sheetNames[i]:'sheet '+i).join(', ');}
+ function show(){
+   panel.replaceChildren();back.disabled=!steps.length;
+   const node=nodes.get(steps.length?steps[steps.length-1].id:data.root);
+   add(panel,'h3','Tick '+node.time+(data.deadlines.includes(node.time)?' · answer due':''));
+   const answers=[...new Set(node.belief.map(([v,images])=>v+' / '+describe(images)))];
+   add(panel,'p','Possible answers · '+answers.join(' or '));
+   if(steps.length)add(panel,'p','Reports so far · '+steps.map(s=>s.mode+' ('+reportLabel(s.observation)+')').join(' → '));
+   if(!node.actions.length){add(panel,'p',node.reason||'End of policy.');return;}
+   add(panel,'p',node.choice===null?'All available modes can miss a deadline.':'Minimum-cost mode · '+node.choice);
+   const label=add(panel,'label','Observation mode ');
+   const menu=add(label,'select','');
+   for(const action of node.actions){
+     const opt=add(menu,'option',action.mode+' · '+(action.value===null?'can fail':'total cost '+action.value));
+     opt.value=action.mode;
+   }
+   if(node.choice!==null)menu.value=node.choice;
+   const reports=add(panel,'div','');
+   function buttons(){
+     reports.replaceChildren();add(reports,'p','Select the report received');
+     const action=node.actions.find(a=>a.mode===menu.value);
+     for(const branch of action.children){
+       const btn=add(reports,'button',reportLabel(branch.observation));
+       btn.onclick=()=>{steps.push({time:node.time,mode:action.mode,observation:branch.observation,id:branch.node});show();};
+     }
+   }
+   menu.onchange=buttons;buttons();
+ }
+ back.onclick=()=>{steps.pop();show();};
+ document.querySelector('#download').onclick=()=>{
+   const transcript=steps.map(({time,mode,observation})=>({time,mode,observation}));
+   const file=new Blob([JSON.stringify(transcript,null,2)],{type:'application/json'});
+   const url=URL.createObjectURL(file), link=document.createElement('a');
+   link.href=url;link.download='transcript.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+ show();
+}
+</script></html>

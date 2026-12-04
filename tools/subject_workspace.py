@@ -16,6 +16,8 @@ from urllib.parse import quote
 ROUTES = {
     "actions": ("Finite command actions", "Action views",
                 "Commands are total functions on the named states. A selected endpoint can belong to several histories."),
+    "source_interventions": ("Interventions in an ordered calculation", "Interval transfer matrices",
+                             "The source supplies named gates and forward dependencies in order. The reader tests reachability or computes a coefficient modulo three after the specified edits."),
     "relation": ("Shared witnesses and adjacency", "Auxiliary objects and rendered SVG comparisons",
                  "The relation is symmetric and irreflexive. A shared mark establishes a positive pair. Visibility depends on the selected SVG resolution."),
     "readings": ("Readings of a polynomial model", "Continuous carrier discovery and task charts",
@@ -40,6 +42,8 @@ def route_for(source):
         return "readings"
     if kind == "regional_indicator_text":
         return "graphemes"
+    if source.get("kind") == "source_interventions":
+        return "source_interventions"
     if kind == "text_contrast":
         return "contrast"
     if set(source) == {"states", "commands"}:
@@ -55,6 +59,8 @@ def collect(route, source, output, previous, resolution):
         from subject_readings import build
     elif route == "actions":
         from subject_actions import build
+    elif route == "source_interventions":
+        from subject_interventions import build
     elif route == "graphemes":
         from grapheme_trial.trial import build_subject as build
     elif route == "contrast":

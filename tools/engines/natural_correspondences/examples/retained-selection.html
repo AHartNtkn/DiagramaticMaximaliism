@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Follow a selected correspondence</title><style>body{font:1rem/1.5 system-ui;margin:2rem auto;max-width:72rem;padding:0 1rem;color:#17363c}h1,h2,h3{line-height:1.18}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:1rem}.columns>div{background:#edf4f3;padding:.8rem 1rem;overflow:auto}section{border-top:1px solid #aabcb9;margin-top:2rem}li{list-style:none}.tree,.tree ul{margin:.25rem 0;padding-left:.9rem}.tree ul{border-left:1px solid #397c87}.tree li li:before{content:"";display:inline-block;width:.7rem;border-top:1px solid #397c87;vertical-align:middle;margin-left:-.9rem;margin-right:.2rem}table{border-collapse:collapse}th,td{text-align:left;padding:.3rem .8rem;border-bottom:1px solid #b6c6c3}a{color:#245c78}pre{overflow:auto}</style><main><h1>Follow a selected correspondence</h1><p>Synchronized binary histories</p><h2>Merge two of three labels</h2><table><tr><th>Triple color</th><th>Roles on the left</th><th>Roles on the right</th></tr><tr><td>red</td><td>u, v</td><td>u, v</td></tr><tr><td>blue</td><td>u, v</td><td>v, u</td></tr></table><nav><a href="#stage-0">Initial selection</a> · <a href="#stage-1">Map 1</a> · <a href="#stage-2">Map 2</a></nav><section id="stage-0"><h2>Initial selection</h2><div class="columns"><div><h3>Selected left item</h3><ul class="tree"><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>a</span></li></ul></li><li><span>second</span><ul><li><span>b</span></li></ul></li></ul></li></ul></li><li><span>second</span><ul><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>c</span></li></ul></li><li><span>second</span><ul><li><span>d</span></li></ul></li></ul></li></ul></li></ul></li></ul></div><div><h3>Partner in the right description</h3><ul class="tree"><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>d</span></li></ul></li><li><span>second</span><ul><li><span>c</span></li></ul></li></ul></li></ul></li><li><span>second</span><ul><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>a</span></li></ul></li><li><span>second</span><ul><li><span>b</span></li></ul></li></ul></li></ul></li></ul></li></ul></div></div><p>8 possible partners for this source after synchronized histories. Retain rank 5 using 3 bits. Exchange the readings and retain rank 6 to recover the source.</p><p>To read only the outer constructor after any later identifications, retain class 1 using 1 bits.</p><p>The identification a → 0, b → 1, c → 0, d → 1 separates this reading from class 0. One outer pair collapses to a singleton.</p><details><summary>Why this many partners?</summary><p>Multiply the two child counts. Double the result only for different unordered child types.</p><table><tr><th>Subtree type</th><th>Construction</th><th>Possible readings</th></tr><tr><td>0</td><td>label a</td><td>1</td></tr><tr><td>1</td><td>label b</td><td>1</td></tr><tr><td>2</td><td>children 0, 1</td><td>2</td></tr><tr><td>3</td><td>label c</td><td>1</td></tr><tr><td>4</td><td>label d</td><td>1</td></tr><tr><td>5</td><td>children 3, 4</td><td>2</td></tr><tr><td>6</td><td>children 2, 5</td><td>8</td></tr></table></details></section><section id="stage-1"><h2>After label map 1</h2><p>a → x, b → y, c → x, d → y</p><div class="columns"><div><h3>Selected left item</h3><ul class="tree"><li><span>one</span><ul><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>x</span></li></ul></li><li><span>second</span><ul><li><span>y</span></li></ul></li></ul></li></ul></li></ul></div><div><h3>Partner in the right description</h3><ul class="tree"><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>y</span></li></ul></li><li><span>second</span><ul><li><span>x</span></li></ul></li></ul></li></ul></li><li><span>second</span><ul><li><span>ordered pair</span><ul><li><span>first</span><ul><li><span>x</span></li></ul></li><li><span>second</span><ul><li><span>y</span></li></ul></li></ul></li></ul></li></ul></li></ul></div></div><p>4 possible partners for this source after synchronized histories. Retain rank 2 using 2 bits. Exchange the readings and retain rank 3 to recover the source.</p><p>To read only the outer constructor after any later identifications, retain class 1 using 1 bits.</p><p>The identification x → 0, y → 1 separates this reading from class 0. One outer pair collapses to a singleton.</p><details><summary>Why this many partners?</summary><p>Multiply the two child counts. Double the result only for different unordered child types.</p><table><tr><th>Subtree type</th><th>Construction</th><th>Possible readings</th></tr><tr><td>0</td><td>label x</td><td>1</td></tr><tr><td>1</td><td>label y</td><td>1</td></tr><tr><td>2</td><td>children 0, 1</td><td>2</td></tr><tr><td>3</td><td>children 2, 2</td><td>4</td></tr></table></details></section><section id="stage-2"><h2>After label map 2</h2><p>x → z, y → z</p><div class="columns"><div><h3>Selected left item</h3><ul class="tree"><li><span>one</span><ul><li><span>one</span><ul><li><span>z</span></li></ul></li></ul></li></ul></div><div><h3>Partner in the right description</h3><ul class="tree"><li><span>one</span><ul><li><span>one</span><ul><li><span>z</span></li></ul></li></ul></li></ul></div></div><p>1 possible partners for this source after synchronized histories. Retain rank 0 using 0 bits. Exchange the readings and retain rank 0 to recover the source.</p><p>To read only the outer constructor after any later identifications, retain class 0 using 0 bits.</p><details><summary>Why this many partners?</summary><p>Multiply the two child counts. Double the result only for different unordered child types.</p><table><tr><th>Subtree type</th><th>Construction</th><th>Possible readings</th></tr><tr><td>0</td><td>label z</td><td>1</td></tr><tr><td>1</td><td>children 0, 0</td><td>1</td></tr><tr><td>2</td><td>children 1, 1</td><td>1</td></tr></table></details></section><details><summary>Input descriptions and selection</summary><pre>{
+  &quot;source&quot;: {
+    &quot;left&quot;: {
+      &quot;kind&quot;: &quot;iterate&quot;,
+      &quot;height&quot;: 2,
+      &quot;mode&quot;: &quot;majority&quot;
+    },
+    &quot;right&quot;: {
+      &quot;kind&quot;: &quot;iterate&quot;,
+      &quot;height&quot;: 2,
+      &quot;mode&quot;: &quot;mixed&quot;
+    },
+    &quot;preserve_colors&quot;: true
+  },
+  &quot;selection&quot;: {
+    &quot;leaves&quot;: [
+      &quot;a&quot;,
+      &quot;b&quot;,
+      &quot;c&quot;,
+      &quot;d&quot;
+    ],
+    &quot;rank&quot;: 5,
+    &quot;readout&quot;: &quot;outer_constructor&quot;,
+    &quot;maps&quot;: [
+      {
+        &quot;a&quot;: &quot;x&quot;,
+        &quot;b&quot;: &quot;y&quot;,
+        &quot;c&quot;: &quot;x&quot;,
+        &quot;d&quot;: &quot;y&quot;
+      },
+      {
+        &quot;x&quot;: &quot;z&quot;,
+        &quot;y&quot;: &quot;z&quot;
+      }
+    ]
+  }
+}</pre></details></main></html>

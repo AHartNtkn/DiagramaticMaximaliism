@@ -56,6 +56,9 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Carry out a source intervention and recover a path or arithmetic explanation | [Source interventions](source_interventions/README.md) | [Proof and tested scope](../../archive/docs/research/addressed/Q147.md) |
+| Plan observations that keep a selected item identifiable | [Selection tracking](selection_tracking/README.md) | [Observation deadlines and memory bounds](../../archive/docs/research/addressed/Q146.md) |
+| Find corresponding items through label mergers and inspect a policy for retaining a partner | [Natural correspondences](natural_correspondences/README.md) | [Proofs, histories and scope](../../archive/docs/research/addressed/Q145.md) |
 | Discover possible common views of two command models and test a series of pairings | [shared_command_views](shared_command_views/README.md) | [Review](../../archive/docs/research/addressed/Q137.md) |
 | Discover what commitments a tree of Boolean tables admits and when a single cut explains them | [mixed_constraint_views](mixed_constraint_views/README.md) | [Proofs and review](../../archive/docs/research/addressed/Q134.md) |
 | Derive and check a graphical authoring workspace for bounded integer conservation equations | [conservation_workspace](conservation_workspace/README.md) | [Proof and review](../../archive/docs/research/addressed/Q133.md) |

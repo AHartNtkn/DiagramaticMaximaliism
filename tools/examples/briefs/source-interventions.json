@@ -1,0 +1,17 @@
+{
+  "kind": "source_interventions",
+  "source": {
+    "schema": "interventions.source/1",
+    "algebra": "bool",
+    "width": 3,
+    "labels": ["request", "north", "south", "collector", "delivered"],
+    "edges": [[0,1,1], [0,2,1], [1,3,1], [2,3,1], [3,4,1]],
+    "editable": [false, true, true, true, false]
+  },
+  "workload": [
+    {"op":"set","vertex":1,"value":0},
+    {"op":"query","from":0,"to":4,"evidence":true},
+    {"op":"set","vertex":2,"value":0},
+    {"op":"query","from":0,"to":4,"evidence":true}
+  ]
+}

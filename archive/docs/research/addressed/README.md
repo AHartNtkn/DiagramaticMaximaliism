@@ -1,5 +1,7 @@
 # Addressed research
 
+[Natural correspondences](Q145.md) · [Tracking with partial observations](Q146.md) · [Source interventions](Q147.md)
+
 [Global law and component rigidity](Q143.md) · [Discovering geometric probes](Q144.md)
 
 [Transfer of a graphical exchange proof](Q142.md)

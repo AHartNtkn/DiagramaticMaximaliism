@@ -23,11 +23,31 @@ At two SVG units the six-state relation can be read from either wire layout or t
 
 | Mathematical input | What the record lets the designer inspect |
 | --- | --- |
+| An ordered Boolean dependency graph or linear calculation modulo three, with a gate workload | Switch named vertices, inspect endpoint answers and replay a native path or coefficient calculation under a changed source. [Intervention brief](examples/briefs/source-interventions.json) · [Transfer diagram](engines/source_interventions/README.md) |
 | A native finite command table | Complete effects, individual images, compatible histories, and a choice of reading. [Action source](engines/action_views/examples/register.json) |
 | A finite symmetric irreflexive relation | A direct adjacency view and shared witnesses. Compare deciding a relation with exhibiting a common mark. Use a design brief to select the purpose, or a native relation to see alternatives. [Relation source](examples/briefs/auxiliary-witnesses.json) |
 | A supported polynomial model, window, task and reader | A global chart, source-coordinate decoders and collision witnesses. On the calibration curve, narrowing the setting window to [0, 1/2] excludes both old witness states. The chart survives. The comparison of recovering the setting from the loss becomes inconclusive in the polynomial decoder search. [Calibration brief](examples/briefs/calibration.json) · [Chart assumptions](../docs/domain-problems/carrier-readings.md) |
 | Effective relative luminance and an ordinary-text contrast requirement | Which foreground intervals pass the original ratio and which disappear when the background changes. [Contrast workflow](../docs/domain-problems/text-contrast.md) |
 | Text consisting of ASCII letters and Regional Indicators | Select a cluster, locate its boundaries in the source, and compare the derived state diagram with a direct parity reader. [Unicode example, conformance scope and costs](grapheme_trial/README.md) |
+
+## Check the same interventions on a changed source
+
+The relay brief asks whether a request can be delivered after disabling the north relay and then the south relay. Open it, add a direct dependency from request to collector, and replay the same interventions and endpoints.
+
+```sh
+python3 tools/dm.py subject open tools/examples/briefs/source-interventions.json /tmp/relay-study
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+brief = json.loads(Path("tools/examples/briefs/source-interventions.json").read_text())
+brief["source"]["edges"].append([0, 3, 1])
+Path("/tmp/relay-bypass.json").write_text(json.dumps(brief))
+PYTHON
+python3 tools/dm.py subject refresh /tmp/relay-study --source /tmp/relay-bypass.json
+```
+
+With both relays disabled, the original source loses delivery. The changed source exhibits the native path request → collector → delivered. The revision card names the gates, compares the answers and links the evidence. The diagram also accepts other legal interventions and endpoint choices. For linear calculations the record gives the coefficient modulo three and can show how the named intermediate values account for cancellation. Changing the algebra, the named query or the requested evidence changes the comparison contract. [Input format, evidence and costs](engines/source_interventions/README.md)
 
 ## Read the result
 
