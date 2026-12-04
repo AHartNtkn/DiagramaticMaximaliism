@@ -1,5 +1,7 @@
 # Addressed research
 
+[Transfer of a graphical exchange proof](Q142.md)
+
 [Replacement instructions](Q138.md) · [Faithful visible symmetries](Q139.md) · [Movements under competing limits](Q140.md) · [Discovering residual requirements](Q141.md)
 
 [Graphical proofs for multiset constructions](Q136.md) · [Comparing models with unknown alignments](Q137.md)

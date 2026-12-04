@@ -1,5 +1,7 @@
 # Request history
 
+[Discovering and transferring a graphical proof](Q142-request-01.md) · [Result and scope](../addressed/Q142.md)
+
 [Substitution](Q138-request-01.md) · [Symmetry](Q139-request-01.md) · [Movement](Q140-request-01.md) · [Subject-wide requirements](Q141-request-01.md) · [All four reviews](../responses/incorporated/bundle-b5f85c1/README.md)
 
 [Reusable visual reasons](Q136-request-01.md) · [Discovering shared command views](Q137-request-01.md) · [Submissions](../responses/incorporated/bundle-7b25227/README.md)

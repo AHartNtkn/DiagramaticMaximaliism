@@ -1,0 +1,233 @@
+{
+  "version": "fact-exchange/1",
+  "name": "Exchange placements in an exact cover",
+  "sorts": {
+    "Placement": [
+      "pair",
+      "south",
+      "north",
+      "span",
+      "wrap",
+      "west",
+      "far"
+    ]
+  },
+  "relations": {
+    "chosen": {
+      "sorts": [
+        "Placement"
+      ]
+    }
+  },
+  "facts": [
+    {
+      "id": "pair",
+      "relation": "chosen",
+      "args": [
+        "pair"
+      ]
+    },
+    {
+      "id": "south",
+      "relation": "chosen",
+      "args": [
+        "south"
+      ]
+    },
+    {
+      "id": "north",
+      "relation": "chosen",
+      "args": [
+        "north"
+      ]
+    },
+    {
+      "id": "span",
+      "relation": "chosen",
+      "args": [
+        "span"
+      ]
+    },
+    {
+      "id": "wrap",
+      "relation": "chosen",
+      "args": [
+        "wrap"
+      ]
+    },
+    {
+      "id": "west",
+      "relation": "chosen",
+      "args": [
+        "west"
+      ]
+    },
+    {
+      "id": "far",
+      "relation": "chosen",
+      "args": [
+        "far"
+      ]
+    }
+  ],
+  "u": {
+    "pair": 1,
+    "south": 1,
+    "north": 0,
+    "span": 0,
+    "wrap": 1,
+    "west": 0,
+    "far": 0
+  },
+  "v": {
+    "pair": 0,
+    "south": 0,
+    "north": 1,
+    "span": 1,
+    "wrap": 0,
+    "west": 1,
+    "far": 1
+  },
+  "laws": [
+    {
+      "id": "cover east",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "pair"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "span"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "id": "cover north",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "pair"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "north"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "id": "cover south",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "south"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "span"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "id": "cover west",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "wrap"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "west"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "id": "cover far",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "wrap"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "far"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    }
+  ]
+}

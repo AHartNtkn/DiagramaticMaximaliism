@@ -1,0 +1,365 @@
+{
+  "version": "fact-exchange/1",
+  "name": "Exchange parts of two bijections",
+  "sorts": {
+    "Point": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  "relations": {
+    "image": {
+      "sorts": [
+        "Point",
+        "Point"
+      ],
+      "function": true
+    }
+  },
+  "facts": [
+    {
+      "id": "aa",
+      "relation": "image",
+      "args": [
+        "a",
+        "a"
+      ]
+    },
+    {
+      "id": "ab",
+      "relation": "image",
+      "args": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "ac",
+      "relation": "image",
+      "args": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "ad",
+      "relation": "image",
+      "args": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "ba",
+      "relation": "image",
+      "args": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "id": "bb",
+      "relation": "image",
+      "args": [
+        "b",
+        "b"
+      ]
+    },
+    {
+      "id": "bc",
+      "relation": "image",
+      "args": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "bd",
+      "relation": "image",
+      "args": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "ca",
+      "relation": "image",
+      "args": [
+        "c",
+        "a"
+      ]
+    },
+    {
+      "id": "cb",
+      "relation": "image",
+      "args": [
+        "c",
+        "b"
+      ]
+    },
+    {
+      "id": "cc",
+      "relation": "image",
+      "args": [
+        "c",
+        "c"
+      ]
+    },
+    {
+      "id": "cd",
+      "relation": "image",
+      "args": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "da",
+      "relation": "image",
+      "args": [
+        "d",
+        "a"
+      ]
+    },
+    {
+      "id": "db",
+      "relation": "image",
+      "args": [
+        "d",
+        "b"
+      ]
+    },
+    {
+      "id": "dc",
+      "relation": "image",
+      "args": [
+        "d",
+        "c"
+      ]
+    },
+    {
+      "id": "dd",
+      "relation": "image",
+      "args": [
+        "d",
+        "d"
+      ]
+    }
+  ],
+  "u": {
+    "aa": 1,
+    "ab": 0,
+    "ac": 0,
+    "ad": 0,
+    "ba": 0,
+    "bb": 1,
+    "bc": 0,
+    "bd": 0,
+    "ca": 0,
+    "cb": 0,
+    "cc": 1,
+    "cd": 0,
+    "da": 0,
+    "db": 0,
+    "dc": 0,
+    "dd": 1
+  },
+  "v": {
+    "aa": 0,
+    "ab": 1,
+    "ac": 0,
+    "ad": 0,
+    "ba": 1,
+    "bb": 0,
+    "bc": 0,
+    "bd": 0,
+    "ca": 0,
+    "cb": 0,
+    "cc": 0,
+    "cd": 1,
+    "da": 0,
+    "db": 0,
+    "dc": 1,
+    "dd": 0
+  },
+  "laws": [
+    {
+      "id": "each image a",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "aa"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "ba"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "ca"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "da"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "id": "each image b",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "ab"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "bb"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "cb"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "db"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "id": "each image c",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "ac"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "bc"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "cc"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "dc"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    },
+    {
+      "id": "each image d",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "ad"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "bd"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "cd"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "dd"
+                  }
+                ]
+              }
+            ]
+          },
+          1
+        ]
+      }
+    }
+  ]
+}

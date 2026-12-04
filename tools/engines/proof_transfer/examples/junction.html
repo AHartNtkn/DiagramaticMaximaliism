@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A run meeting a branching junction</title><style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#172f3e;background:#f6f8fb}
+body{max-width:1220px;margin:28px auto;padding:0 22px;line-height:1.5}h1{font-size:30px;line-height:1.2}h2{margin-top:36px}
+nav{display:flex;gap:20px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid #cbd6de}a{color:#075580}
+section{background:white;border:1px solid #d9e0e6;border-radius:12px;margin-top:24px;padding:22px}
+svg{width:100%;height:auto}details{border:1px solid #d7e1e8;padding:12px;margin:10px 0;border-radius:6px}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}td,th{padding:8px;border-bottom:1px solid #dfe5e9;text-align:left}
+code,pre{font-family:ui-monospace,monospace;font-size:13px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow:auto;background:#f1f5f8;padding:14px}
+.controls{display:flex;gap:20px;flex-wrap:wrap;padding:12px;background:#eef4f7}.status{padding:14px;margin-top:10px;border-radius:6px}
+.good{background:#e0f1e4}.bad{background:#ffe7dc}.meta{color:#526976;font-size:14px}.boundary{border-left:5px solid #a6782f;padding:12px 18px;background:#fff4dc}
+</style><body><h1>A run meeting a branching junction</h1><p>Start with the first object. Select a group to take its facts from the second object. Inspect a group to see which facts must change together.</p><details open><summary>Transferred instruction</summary><p>Free switching of every group: premise fails.</p><p>Each selected group must satisfy the remaining source constraints.</p><pre>{
+  &quot;status&quot;: &quot;premise fails&quot;,
+  &quot;native_witness&quot;: {
+    &quot;block&quot;: 0,
+    &quot;switch&quot;: [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    &quot;violated_laws&quot;: [
+      &quot;at junction&quot;
+    ],
+    &quot;native_facts&quot;: {
+      &quot;approach&quot;: 1,
+      &quot;east&quot;: 1,
+      &quot;north&quot;: 0,
+      &quot;return&quot;: 0,
+      &quot;canal&quot;: 0
+    }
+  }
+}</pre></details><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 578" role="img" aria-label="exchanges discovered proof">
+<rect width="1120" height="100%" fill="#f8fafb"/>
+<g font-family="sans-serif" font-size="16" fill="#152d3d">
+<text x="24" y="30" font-weight="700" font-size="22">exchanges — proof roles discovered from native laws</text>
+<text x="24" y="56">h=0 chooses u; h=1 chooses v. Equality concerns switch bits, not native truth values.</text>
+<path d="M 430 117 C 510 117,550 115,630 115" fill="none" stroke="#9f7b3e" stroke-width="2"/>
+<text x="457" y="112" font-size="12">1</text>
+<path d="M 430 229 C 510 229,550 115,630 115" fill="none" stroke="#9f7b3e" stroke-width="2"/>
+<text x="457" y="224" font-size="12">-1</text>
+<path d="M 430 341 C 510 341,550 115,630 115" fill="none" stroke="#9f7b3e" stroke-width="2"/>
+<text x="457" y="336" font-size="12">1</text>
+<path d="M 430 453 C 510 453,550 115,630 115" fill="none" stroke="#9f7b3e" stroke-width="2"/>
+<text x="457" y="448" font-size="12">-1</text>
+<a href="#exchanges-B1"><rect id="exchanges-rect-0" x="24" y="78" width="406" height="88" rx="9" fill="#e5edf4" stroke="#3e657c"/>
+<text x="38" y="101" font-weight="700">[B1] 2 native fact(s)</text>
+<text id="exchanges-value-0" x="38" y="124">h = 0</text>
+<text x="38" y="147" font-size="12">E1</text></a>
+<a href="#exchanges-B2"><rect id="exchanges-rect-1" x="24" y="190" width="406" height="88" rx="9" fill="#e5edf4" stroke="#3e657c"/>
+<text x="38" y="213" font-weight="700">[B2] 1 native fact(s)</text>
+<text id="exchanges-value-1" x="38" y="236">h = 0</text>
+<text x="38" y="259" font-size="12">Singleton; no equality premise needed.</text></a>
+<a href="#exchanges-B3"><rect id="exchanges-rect-2" x="24" y="302" width="406" height="88" rx="9" fill="#e5edf4" stroke="#3e657c"/>
+<text x="38" y="325" font-weight="700">[B3] 1 native fact(s)</text>
+<text id="exchanges-value-2" x="38" y="348">h = 0</text>
+<text x="38" y="371" font-size="12">Singleton; no equality premise needed.</text></a>
+<a href="#exchanges-B4"><rect id="exchanges-rect-3" x="24" y="414" width="406" height="88" rx="9" fill="#e5edf4" stroke="#3e657c"/>
+<text x="38" y="437" font-weight="700">[B4] 1 native fact(s)</text>
+<text id="exchanges-value-3" x="38" y="460">h = 0</text>
+<text x="38" y="483" font-size="12">Singleton; no equality premise needed.</text></a>
+<a href="#exchanges-J1"><rect x="630" y="78" width="465" height="82" rx="9" fill="#fff0d5" stroke="#a27832"/>
+<text x="645" y="101" font-weight="700">[J1] B1 − B2 + B3 − B4 = 0</text>
+<text id="exchanges-gate-0" x="645" y="126" font-size="14">Check this balance after propagating P2.</text>
+<text x="645" y="147" font-size="12">Click for original-law combination.</text></a>
+</g></svg><div class="controls"><label><input id="exchanges-choice-0" type="checkbox"> Select B1</label><label><input id="exchanges-choice-1" type="checkbox"> Select B2</label><label><input id="exchanges-choice-2" type="checkbox"> Select B3</label><label><input id="exchanges-choice-3" type="checkbox"> Select B4</label></div><p id="exchanges-status" class="status" aria-live="polite"></p><details open><summary>Result in source terms</summary><pre id="exchanges-readback"></pre></details><h2>Native parts in each group</h2><details id="exchanges-B1"><summary>[B1] complete native legend and equality paths</summary>
+<table><thead><tr><th>Fact ID</th><th>Native atom</th><th>u</th><th>v</th></tr></thead><tbody>
+<tr><td><code>approach</code></td><td><code>open(approach)</code></td><td>0</td><td>1</td></tr>
+<tr><td><code>east</code></td><td><code>open(east)</code></td><td>0</td><td>1</td></tr>
+</tbody></table>
+<p><a href="#exchanges-E1">[E1]</a> h(approach) = h(east)</p>
+</details>
+<details id="exchanges-B2"><summary>[B2] complete native legend and equality paths</summary>
+<table><thead><tr><th>Fact ID</th><th>Native atom</th><th>u</th><th>v</th></tr></thead><tbody>
+<tr><td><code>canal</code></td><td><code>open(canal)</code></td><td>0</td><td>1</td></tr>
+</tbody></table>
+</details>
+<details id="exchanges-B3"><summary>[B3] complete native legend and equality paths</summary>
+<table><thead><tr><th>Fact ID</th><th>Native atom</th><th>u</th><th>v</th></tr></thead><tbody>
+<tr><td><code>north</code></td><td><code>open(north)</code></td><td>0</td><td>1</td></tr>
+</tbody></table>
+</details>
+<details id="exchanges-B4"><summary>[B4] complete native legend and equality paths</summary>
+<table><thead><tr><th>Fact ID</th><th>Native atom</th><th>u</th><th>v</th></tr></thead><tbody>
+<tr><td><code>return</code></td><td><code>open(return)</code></td><td>0</td><td>1</td></tr>
+</tbody></table>
+</details><h2>Proof behind each mark</h2><details id="exchanges-E1"><summary>[E1] h(approach) = h(east)</summary>
+<p>The following weighted sum of original restricted laws proves this mark.</p>
+<table><thead><tr><th>Weight</th><th>Native law</th><th>Restricted equation</th></tr></thead><tbody>
+<tr><td>1</td><td>same run</td><td>h(approach) − h(east) = 0</td></tr>
+</tbody></table>
+<p>Exact rational arithmetic checks the claimed coefficient vector. Native law syntax is available below.</p>
+</details>
+<details id="exchanges-J1"><summary>[J1] B1 − B2 + B3 − B4 = 0</summary>
+<p>The following weighted sum of original restricted laws proves this mark.</p>
+<table><thead><tr><th>Weight</th><th>Native law</th><th>Restricted equation</th></tr></thead><tbody>
+<tr><td>1</td><td>at junction</td><td>−h(canal) + h(east) + h(north) − h(return) = 0</td></tr>
+</tbody></table>
+<p>Exact rational arithmetic checks the claimed coefficient vector. Native law syntax is available below.</p>
+</details>
+<details><summary>P3: original restricted rows before and after equality substitution</summary>
+<p>The same native row may reference both a freely switchable group and coupled groups. Its individual positive and negative terms remain visible here before cancellation.</p>
+<table><thead><tr><th>Native law</th><th>Before substitution</th><th>After substitution</th></tr></thead><tbody>
+<tr><td>same run</td><td>h(approach) − h(east) = 0</td><td>0 = 0</td></tr>
+<tr><td>at junction</td><td>−h(canal) + h(east) + h(north) − h(return) = 0</td><td>B1 − B2 + B3 − B4 = 0</td></tr>
+</tbody></table></details>
+<details><summary>Native laws, endpoint bindings, and proof certificate</summary>
+<h4>Native laws</h4><pre>[
+  {
+    &quot;id&quot;: &quot;same run&quot;,
+    &quot;formula&quot;: {
+      &quot;eq&quot;: [
+        {
+          &quot;add&quot;: [
+            {
+              &quot;mul&quot;: [
+                1,
+                {
+                  &quot;fact&quot;: &quot;approach&quot;
+                }
+              ]
+            },
+            {
+              &quot;mul&quot;: [
+                -1,
+                {
+                  &quot;fact&quot;: &quot;east&quot;
+                }
+              ]
+            }
+          ]
+        },
+        0
+      ]
+    }
+  },
+  {
+    &quot;id&quot;: &quot;at junction&quot;,
+    &quot;formula&quot;: {
+      &quot;eq&quot;: [
+        {
+          &quot;add&quot;: [
+            {
+              &quot;mul&quot;: [
+                1,
+                {
+                  &quot;fact&quot;: &quot;east&quot;
+                }
+              ]
+            },
+            {
+              &quot;mul&quot;: [
+                1,
+                {
+                  &quot;fact&quot;: &quot;north&quot;
+                }
+              ]
+            },
+            {
+              &quot;mul&quot;: [
+                -1,
+                {
+                  &quot;fact&quot;: &quot;return&quot;
+                }
+              ]
+            },
+            {
+              &quot;mul&quot;: [
+                -1,
+                {
+                  &quot;fact&quot;: &quot;canal&quot;
+                }
+              ]
+            }
+          ]
+        },
+        0
+      ]
+    }
+  }
+]</pre>
+<h4>Certificate</h4><pre>{
+  &quot;version&quot;: &quot;fact-exchange/1&quot;,
+  &quot;mode&quot;: &quot;linear&quot;,
+  &quot;disputed&quot;: [
+    &quot;approach&quot;,
+    &quot;canal&quot;,
+    &quot;east&quot;,
+    &quot;north&quot;,
+    &quot;return&quot;
+  ],
+  &quot;equalities&quot;: [
+    {
+      &quot;mark&quot;: &quot;E1&quot;,
+      &quot;left&quot;: &quot;approach&quot;,
+      &quot;right&quot;: &quot;east&quot;,
+      &quot;lambda&quot;: [
+        &quot;1&quot;,
+        &quot;0&quot;
+      ]
+    }
+  ],
+  &quot;blocks&quot;: [
+    [
+      &quot;approach&quot;,
+      &quot;east&quot;
+    ],
+    [
+      &quot;canal&quot;
+    ],
+    [
+      &quot;north&quot;
+    ],
+    [
+      &quot;return&quot;
+    ]
+  ],
+  &quot;row_names&quot;: [
+    &quot;same run&quot;,
+    &quot;at junction&quot;
+  ],
+  &quot;quotient&quot;: [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      -1,
+      1,
+      -1
+    ]
+  ],
+  &quot;residual_gates&quot;: [
+    {
+      &quot;mark&quot;: &quot;J1&quot;,
+      &quot;coefficients&quot;: [
+        &quot;1&quot;,
+        &quot;-1&quot;,
+        &quot;1&quot;,
+        &quot;-1&quot;
+      ],
+      &quot;lambda&quot;: [
+        &quot;0&quot;,
+        &quot;1&quot;
+      ]
+    }
+  ],
+  &quot;independent&quot;: false,
+  &quot;semantic_maximality&quot;: &quot;not claimed; equality is proved over the rational kernel&quot;,
+  &quot;failed_free_switch&quot;: {
+    &quot;block&quot;: 0,
+    &quot;switch&quot;: [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    &quot;violated_laws&quot;: [
+      &quot;at junction&quot;
+    ],
+    &quot;native_facts&quot;: {
+      &quot;approach&quot;: 1,
+      &quot;east&quot;: 1,
+      &quot;north&quot;: 0,
+      &quot;return&quot;: 0,
+      &quot;canal&quot;: 0
+    }
+  },
+  &quot;block_marks&quot;: [
+    &quot;B1&quot;,
+    &quot;B2&quot;,
+    &quot;B3&quot;,
+    &quot;B4&quot;
+  ],
+  &quot;independence_scope&quot;: &quot;the currently certified equality classes; semantic maximality is a separate field&quot;
+}</pre></details><script type="application/json" id="data">{"exchanges":{"spec":{"facts":[{"id":"approach","relation":"open","args":["approach"]},{"id":"east","relation":"open","args":["east"]},{"id":"north","relation":"open","args":["north"]},{"id":"return","relation":"open","args":["return"]},{"id":"canal","relation":"open","args":["canal"]}],"u":{"approach":0,"east":0,"north":0,"return":0,"canal":0},"v":{"approach":1,"east":1,"north":1,"return":1,"canal":1},"relations":{"open":{"sorts":["Channel"]}}},"cert":{"blocks":[["approach","east"],["canal"],["north"],["return"]],"disputed":["approach","canal","east","north","return"],"residual_gates":[{"mark":"J1","coefficients":["1","-1","1","-1"],"lambda":["0","1"]}]},"laws":[{"id":"same run","formula":{"eq":[{"add":[{"mul":["1",{"fact":"approach"}]},{"mul":["-1",{"fact":"east"}]}]},"0"]}},{"id":"at junction","formula":{"eq":[{"add":[{"mul":["1",{"fact":"east"}]},{"mul":["1",{"fact":"north"}]},{"mul":["-1",{"fact":"return"}]},{"mul":["-1",{"fact":"canal"}]}]},"0"]}}]}}</script><script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gcd=(a,b)=>{a=a<0n?-a:a; b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+const frac=s=>{let p=String(s).split('/');return [BigInt(p[0]),BigInt(p[1]||'1')]};
+const add=(a,b)=>{let n=a[0]*b[1]+b[0]*a[1],d=a[1]*b[1],g=gcd(n,d);return[n/g,d/g]};
+const show=a=>a[1]===1n?String(a[0]):a[0]+'/'+a[1];
+function arith(e,v){if(typeof e==='string')return BigInt(e);if('fact'in e)return BigInt(v[e.fact]);if('indicator'in e)return formula(e.indicator,v)?1n:0n;if('add'in e)return e.add.reduce((a,x)=>a+arith(x,v),0n);if('mul'in e)return BigInt(e.mul[0])*arith(e.mul[1],v);throw Error('Unsupported arithmetic');}
+function formula(e,v){if(typeof e==='boolean')return e;if('eq'in e)return arith(e.eq[0],v)===arith(e.eq[1],v);if('le'in e)return arith(e.le[0],v)<=arith(e.le[1],v);if('same'in e)return JSON.stringify(e.same[0])===JSON.stringify(e.same[1]);if('not'in e)return !formula(e.not,v);if('and'in e)return e.and.every(x=>formula(x,v));if('or'in e)return e.or.some(x=>formula(x,v));throw Error('Unsupported formula');}
+function render(name){let d=data[name], c=d.cert,s=d.spec,q=c.blocks.map((_,i)=>Number(document.getElementById(name+'-choice-'+i).checked));let native=Object.assign(Object.create(null),s.u);c.blocks.forEach((g,i)=>g.forEach(f=>native[f]=s.u[f]+(s.v[f]-s.u[f])*q[i]));
+c.blocks.forEach((g,i)=>{document.getElementById(name+'-rect-'+i).setAttribute('fill',q[i]?'#d5ecd9':'#e5edf4');document.getElementById(name+'-value-'+i).textContent='h = '+q[i];});
+(c.residual_gates||[]).forEach((g,j)=>{let sum=g.coefficients.reduce((a,x,i)=>add(a,q[i]?frac(x):[0n,1n]),[0n,1n]);document.getElementById(name+'-gate-'+j).textContent='Current selection: '+show(sum)+' = 0'+(sum[0]===0n?' ✓':' — false');});
+let bad=d.laws.filter(l=>!formula(l.formula,native));let status=document.getElementById(name+'-status');status.className='status '+(bad.length?'bad':'good');status.textContent=bad.length?'This complete selection fails native law(s): '+bad.map(l=>l.id).join(', '):'This complete selection satisfies every native law. P5 reads back the actual selected tuples below.';
+let out=Object.create(null);for(let rel of Object.keys(s.relations)){let rows=s.facts.filter(f=>f.relation===rel&&native[f.id]===1).map(f=>f.args);out[rel]=s.relations[rel].function?rows.map(a=>({input:a.slice(0,-1),output:a[a.length-1]})):rows;}document.getElementById(name+'-readback').textContent=JSON.stringify(out,null,2);
+}
+Object.keys(data).forEach(name=>{data[name].cert.blocks.forEach((_,i)=>document.getElementById(name+'-choice-'+i).addEventListener('change',()=>render(name)));render(name)});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{let t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS')t.open=true;}));
+</script></body></html>

@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Where a proof of exchange transfers between subjects and where a balance constraint breaks it | [Submission, review and frontier decision](docs/research/responses/incorporated/bundle-cd180cd/README.md) |
 | Which replacements, symmetries, continuous paths and subject-wide readings a diagram can justify | [Four responses and review decisions](docs/research/responses/incorporated/bundle-b5f85c1/README.md) |
 | How to decide which requirements remain for a whole subject | [Subject-level coverage and design decisions](decisions/subject-requirement-coverage.md) |
 | Which mathematical presentations the research portfolio assumes, and what transfers to outside sources | [Applicability review](decisions/applicability-from-native-specifications.md) |

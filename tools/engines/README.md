@@ -9,6 +9,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Find the parts of a legal exchange and where its graphical proof transfers | [Proof transfer](proof_transfer/README.md) | [Mathematical result and review](../../archive/docs/research/addressed/Q142.md) |
 | Determine which uses a collection of readings supports and find a distinguishing question | [Requirements and coverage](portfolio_requirements/README.md) | [Result and scope](../../archive/docs/research/addressed/Q141.md) |
 | Show a path or separating obstruction under two independent limits | [Budgeted motion](budgeted_motion/README.md) | [Result and scope](../../archive/docs/research/addressed/Q140.md) |
 | Draw the permitted joint symmetries of a finite object | [Visible symmetries](visible_symmetries/README.md) | [Result and scope](../../archive/docs/research/addressed/Q139.md) |

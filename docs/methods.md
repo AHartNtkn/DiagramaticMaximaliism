@@ -6,6 +6,7 @@ Start with the object or relation that is specified and the judgment someone nee
 
 | Given | Designer’s decision | Method and guarantee |
 | --- | --- | --- |
+| Finite laws and two legal interpretations whose facts can be mixed | Which choices can be exchanged together, and does the argument still work in another subject? | [Proof transfer](../tools/engines/proof_transfer/README.md) discovers equality groups and the additional constraints required for their joint use. The proof vocabulary and what counts as mixing are supplied. |
 | Finite states, observations, transitions and a partial portfolio | Which distinctions are missing for a declared family of questions? | [Requirement discovery](../tools/engines/portfolio_requirements/README.md) produces distinguishing questions and a scoped coverage test. |
 | A complete finite input/output table | Can a reader see which replacements are interchangeable? | [Replacement diagrams](../tools/engines/replacement_diagrams/README.md) derives a hierarchy of local contributions and tests inverse constraints at a join. |
 | A finite sorted relational object | Which joint rearrangements should a drawing allow? | [Visible symmetries](../tools/engines/visible_symmetries/README.md) constructs a faithful registered depiction and prices auxiliary pairs in an orientation-sensitive device. |

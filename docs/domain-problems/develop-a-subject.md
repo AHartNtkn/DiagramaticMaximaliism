@@ -51,6 +51,10 @@ When the reader may replace either entire part with a known donor, four distingu
 
 The script reads the actual children and marks of the discovered design and checks both policies against the same source table. The author chose those policies and which marks to expose. The result decides semantic sufficiency for all finite sequences of the declared forward commands. It leaves the cost of inspecting rendered marks as a separate requirement. [Worked script](replacement_coverage.py) · [Calculations and replacements](../../tools/engines/replacement_diagrams/README.md) · [Requirements and separating questions](../../tools/engines/portfolio_requirements/README.md)
 
+## Test whether a proof belongs to another view
+
+A proof learned by comparing two bijections says that certain choices have to change together. Give the same instruction two completed grids and the laws defining legal boards. With just row and column constraints it recovers four possible boards. Requiring each box to contain each digit as well leaves two. The engine derives which choices the proof binds together in each subject. The graphical inference and the task of mixing two complete objects are part of the method’s starting assumptions. [Try the same two selections in both diagrams](exchange-readings.md)
+
 ## When does “hull” have a precise meaning?
 
 Separate the capabilities one wants from the capabilities a collection of views already supports. With uniform readings closed under composition, one can close a view collection under all readings that can be implemented from it. Reusing a derived reading then adds no expressive power. With a bound on inspections, record the cost of composing readers. A chain of individually affordable operations can exceed the original budget. For manipulations, the intermediate results also need a compatible source execution. This closure of existing capabilities can be compared with promised ones. Selecting the promises requires a separate argument about the subject and its uses.

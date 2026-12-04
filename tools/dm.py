@@ -39,6 +39,18 @@ class EngineSpec:
 
 REGISTRY: tuple[EngineSpec, ...] = (
     EngineSpec(
+        name="proof_transfer",
+        stage="Visual Proofs & Counterexamples",
+        origin="Q142",
+        rel_dir="engines/proof_transfer",
+        entrypoint="exchange.py",
+        checker="exchange.py",
+        test_cmd=(sys.executable, "-m", "unittest", "discover"),
+        optional_deps=(),
+        summary="Derive exchange regions, transfer their proof and inspect a blocked combination",
+        checker_args=("check",),
+    ),
+    EngineSpec(
         name="portfolio_requirements",
         stage="Discovery & Synthesis",
         origin="Q141",

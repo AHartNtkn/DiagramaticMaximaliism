@@ -1,0 +1,145 @@
+{
+  "version": "fact-exchange/1",
+  "name": "A run meeting a branching junction",
+  "sorts": {
+    "Channel": [
+      "approach",
+      "east",
+      "north",
+      "return",
+      "canal"
+    ]
+  },
+  "relations": {
+    "open": {
+      "sorts": [
+        "Channel"
+      ]
+    }
+  },
+  "facts": [
+    {
+      "id": "approach",
+      "relation": "open",
+      "args": [
+        "approach"
+      ]
+    },
+    {
+      "id": "east",
+      "relation": "open",
+      "args": [
+        "east"
+      ]
+    },
+    {
+      "id": "north",
+      "relation": "open",
+      "args": [
+        "north"
+      ]
+    },
+    {
+      "id": "return",
+      "relation": "open",
+      "args": [
+        "return"
+      ]
+    },
+    {
+      "id": "canal",
+      "relation": "open",
+      "args": [
+        "canal"
+      ]
+    }
+  ],
+  "u": {
+    "approach": 0,
+    "east": 0,
+    "north": 0,
+    "return": 0,
+    "canal": 0
+  },
+  "v": {
+    "approach": 1,
+    "east": 1,
+    "north": 1,
+    "return": 1,
+    "canal": 1
+  },
+  "laws": [
+    {
+      "id": "same run",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "approach"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  -1,
+                  {
+                    "fact": "east"
+                  }
+                ]
+              }
+            ]
+          },
+          0
+        ]
+      }
+    },
+    {
+      "id": "at junction",
+      "formula": {
+        "eq": [
+          {
+            "add": [
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "east"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  1,
+                  {
+                    "fact": "north"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  -1,
+                  {
+                    "fact": "return"
+                  }
+                ]
+              },
+              {
+                "mul": [
+                  -1,
+                  {
+                    "fact": "canal"
+                  }
+                ]
+              }
+            ]
+          },
+          0
+        ]
+      }
+    }
+  ]
+}
