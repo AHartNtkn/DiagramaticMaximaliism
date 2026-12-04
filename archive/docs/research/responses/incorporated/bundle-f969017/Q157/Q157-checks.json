@@ -1,0 +1,2382 @@
+{
+  "status": "passed",
+  "check_groups": 10,
+  "checks": [
+    {
+      "name": "control, duplicate command, and square",
+      "orders": 24
+    },
+    {
+      "name": "graph semantic adapters and blocker duality",
+      "graphs": 64
+    },
+    {
+      "name": "interval semantics",
+      "subsets": 254
+    },
+    {
+      "name": "cycle family complete frontier",
+      "sizes": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "rank-two families and exact joint interval budgets",
+      "sizes": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "five-vector native certificates and complete profiles",
+      "orders": 120,
+      "valuation_count": 16,
+      "subsets_checked": 32
+    },
+    {
+      "name": "invertible coordinate change and native identifier permutation",
+      "subsets": 32
+    },
+    {
+      "name": "changed law and unavailable recovery status",
+      "maximal_profiles": 3
+    },
+    {
+      "name": "larger fan introduces new obstructions",
+      "elements": 7,
+      "orders": 5040
+    },
+    {
+      "name": "empty, tautological, and unavailable cases",
+      "cases": 4
+    }
+  ],
+  "five_vector_result": {
+    "source": {
+      "type": "vectors",
+      "p": 2,
+      "vectors": [
+        {
+          "id": "a",
+          "coords": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "coords": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "c",
+          "coords": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "d",
+          "coords": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "e",
+          "coords": [
+            1,
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    "policy": "all minimal positive and negative entailment certificates",
+    "active_capabilities": [
+      {
+        "id": "W:a",
+        "kind": "W",
+        "target": "a",
+        "required_sets": [
+          [
+            "b",
+            "c"
+          ],
+          [
+            "d",
+            "e"
+          ]
+        ]
+      },
+      {
+        "id": "B:a",
+        "kind": "B",
+        "target": "a",
+        "required_sets": [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "c",
+            "d"
+          ],
+          [
+            "b",
+            "e"
+          ],
+          [
+            "c",
+            "e"
+          ]
+        ]
+      },
+      {
+        "id": "W:b",
+        "kind": "W",
+        "target": "b",
+        "required_sets": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "c",
+            "d",
+            "e"
+          ]
+        ]
+      },
+      {
+        "id": "B:b",
+        "kind": "B",
+        "target": "b",
+        "required_sets": [
+          [
+            "c"
+          ],
+          [
+            "a",
+            "d"
+          ],
+          [
+            "a",
+            "e"
+          ]
+        ]
+      },
+      {
+        "id": "W:c",
+        "kind": "W",
+        "target": "c",
+        "required_sets": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "d",
+            "e"
+          ]
+        ]
+      },
+      {
+        "id": "B:c",
+        "kind": "B",
+        "target": "c",
+        "required_sets": [
+          [
+            "b"
+          ],
+          [
+            "a",
+            "d"
+          ],
+          [
+            "a",
+            "e"
+          ]
+        ]
+      },
+      {
+        "id": "W:d",
+        "kind": "W",
+        "target": "d",
+        "required_sets": [
+          [
+            "a",
+            "e"
+          ],
+          [
+            "b",
+            "c",
+            "e"
+          ]
+        ]
+      },
+      {
+        "id": "B:d",
+        "kind": "B",
+        "target": "d",
+        "required_sets": [
+          [
+            "e"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "W:e",
+        "kind": "W",
+        "target": "e",
+        "required_sets": [
+          [
+            "a",
+            "d"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ]
+        ]
+      },
+      {
+        "id": "B:e",
+        "kind": "B",
+        "target": "e",
+        "required_sets": [
+          [
+            "d"
+          ],
+          [
+            "a",
+            "b"
+          ],
+          [
+            "a",
+            "c"
+          ]
+        ]
+      }
+    ],
+    "statuses": [],
+    "families": [
+      {
+        "target": "a",
+        "supports": [
+          {
+            "elements": [
+              "b",
+              "c"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "b": 1,
+                "c": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "b",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "c",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "d",
+              "e"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "d": 1,
+                "e": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "d",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "e",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "b",
+              "d"
+            ],
+            "retained": [
+              "c",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "b",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "e": 0
+                  }
+                }
+              },
+              {
+                "restore": "d",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "c": 0,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "c",
+              "d"
+            ],
+            "retained": [
+              "b",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "c",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "e": 0
+                  }
+                }
+              },
+              {
+                "restore": "d",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 0,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "b",
+              "e"
+            ],
+            "retained": [
+              "c",
+              "d"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "b",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "d": 0
+                  }
+                }
+              },
+              {
+                "restore": "e",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "c": 0,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "c",
+              "e"
+            ],
+            "retained": [
+              "b",
+              "d"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "c",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "d": 0
+                  }
+                }
+              },
+              {
+                "restore": "e",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 0,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "b",
+        "supports": [
+          {
+            "elements": [
+              "a",
+              "c"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "a": 1,
+                "c": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "a",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "c",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "c",
+              "d",
+              "e"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "c": 1,
+                "d": 1,
+                "e": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "c",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "d",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "e",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "c"
+            ],
+            "retained": [
+              "a",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "c",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "c": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "d"
+            ],
+            "retained": [
+              "c",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "c": 1,
+                    "e": 0
+                  }
+                }
+              },
+              {
+                "restore": "d",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "c": 1,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "e"
+            ],
+            "retained": [
+              "c",
+              "d"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "c": 1,
+                    "d": 0
+                  }
+                }
+              },
+              {
+                "restore": "e",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "c": 1,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "c",
+        "supports": [
+          {
+            "elements": [
+              "a",
+              "b"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "a": 1,
+                "b": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "a",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "b",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "b",
+              "d",
+              "e"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "b": 1,
+                "d": 1,
+                "e": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "b",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "d",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "e",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "b"
+            ],
+            "retained": [
+              "a",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "b",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "d"
+            ],
+            "retained": [
+              "b",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 1,
+                    "e": 0
+                  }
+                }
+              },
+              {
+                "restore": "d",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "e"
+            ],
+            "retained": [
+              "b",
+              "d"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 1,
+                    "d": 0
+                  }
+                }
+              },
+              {
+                "restore": "e",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "d": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "d",
+        "supports": [
+          {
+            "elements": [
+              "a",
+              "e"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "a": 1,
+                "e": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "a",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "e",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "b",
+              "c",
+              "e"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "b": 1,
+                "c": 1,
+                "e": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "b",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "c",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "e",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "e"
+            ],
+            "retained": [
+              "a",
+              "b",
+              "c"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "e",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "b"
+            ],
+            "retained": [
+              "c",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "c": 0,
+                    "e": 1
+                  }
+                }
+              },
+              {
+                "restore": "b",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "c"
+            ],
+            "retained": [
+              "b",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 0,
+                    "e": 1
+                  }
+                }
+              },
+              {
+                "restore": "c",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "e": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "e",
+        "supports": [
+          {
+            "elements": [
+              "a",
+              "d"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "a": 1,
+                "d": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "a",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "d",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "b",
+              "c",
+              "d"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "b": 1,
+                "c": 1,
+                "d": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "b",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "c",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "d",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "d"
+            ],
+            "retained": [
+              "a",
+              "b",
+              "c"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "d",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 0,
+                    "c": 0,
+                    "d": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "b"
+            ],
+            "retained": [
+              "c",
+              "d"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "c": 0,
+                    "d": 1
+                  }
+                }
+              },
+              {
+                "restore": "b",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "d": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "a",
+              "c"
+            ],
+            "retained": [
+              "b",
+              "d"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 0,
+                    "d": 1
+                  }
+                }
+              },
+              {
+                "restore": "c",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "d": 1
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "display": {
+      "interval_budget": 1,
+      "orders_checked": 120,
+      "distinct_profiles": 12,
+      "maximal_profiles": [
+        {
+          "capabilities": [
+            "W:a"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "orders_with_exact_profile": 24
+        },
+        {
+          "capabilities": [
+            "B:b",
+            "B:c",
+            "W:d"
+          ],
+          "order": [
+            "b",
+            "c",
+            "e",
+            "a",
+            "d"
+          ],
+          "orders_with_exact_profile": 4
+        },
+        {
+          "capabilities": [
+            "B:b",
+            "B:c",
+            "W:e"
+          ],
+          "order": [
+            "b",
+            "c",
+            "d",
+            "a",
+            "e"
+          ],
+          "orders_with_exact_profile": 4
+        },
+        {
+          "capabilities": [
+            "W:b",
+            "B:d",
+            "B:e"
+          ],
+          "order": [
+            "b",
+            "a",
+            "c",
+            "d",
+            "e"
+          ],
+          "orders_with_exact_profile": 4
+        },
+        {
+          "capabilities": [
+            "W:c",
+            "B:d",
+            "B:e"
+          ],
+          "order": [
+            "c",
+            "a",
+            "b",
+            "d",
+            "e"
+          ],
+          "orders_with_exact_profile": 4
+        }
+      ],
+      "minimal_infeasible_bundles": [
+        [
+          "B:a"
+        ],
+        [
+          "W:a",
+          "W:b"
+        ],
+        [
+          "W:a",
+          "B:b"
+        ],
+        [
+          "W:b",
+          "B:b"
+        ],
+        [
+          "W:a",
+          "W:c"
+        ],
+        [
+          "W:b",
+          "W:c"
+        ],
+        [
+          "B:b",
+          "W:c"
+        ],
+        [
+          "W:a",
+          "B:c"
+        ],
+        [
+          "W:b",
+          "B:c"
+        ],
+        [
+          "W:c",
+          "B:c"
+        ],
+        [
+          "W:a",
+          "W:d"
+        ],
+        [
+          "W:b",
+          "W:d"
+        ],
+        [
+          "W:c",
+          "W:d"
+        ],
+        [
+          "W:a",
+          "B:d"
+        ],
+        [
+          "B:b",
+          "B:d"
+        ],
+        [
+          "B:c",
+          "B:d"
+        ],
+        [
+          "W:d",
+          "B:d"
+        ],
+        [
+          "W:a",
+          "W:e"
+        ],
+        [
+          "W:b",
+          "W:e"
+        ],
+        [
+          "W:c",
+          "W:e"
+        ],
+        [
+          "W:d",
+          "W:e"
+        ],
+        [
+          "B:d",
+          "W:e"
+        ],
+        [
+          "W:a",
+          "B:e"
+        ],
+        [
+          "B:b",
+          "B:e"
+        ],
+        [
+          "B:c",
+          "B:e"
+        ],
+        [
+          "W:d",
+          "B:e"
+        ],
+        [
+          "W:e",
+          "B:e"
+        ]
+      ],
+      "device_equivalent_capabilities": [
+        [
+          "B:b",
+          "B:c"
+        ],
+        [
+          "B:d",
+          "B:e"
+        ]
+      ]
+    }
+  },
+  "changed_law_result": {
+    "source": {
+      "type": "vectors",
+      "p": 2,
+      "vectors": [
+        {
+          "id": "a",
+          "coords": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "coords": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "c",
+          "coords": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "d",
+          "coords": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "e",
+          "coords": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "policy": "all minimal positive and negative entailment certificates",
+    "active_capabilities": [
+      {
+        "id": "W:a",
+        "kind": "W",
+        "target": "a",
+        "required_sets": [
+          [
+            "b",
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "B:a",
+        "kind": "B",
+        "target": "a",
+        "required_sets": [
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "W:b",
+        "kind": "W",
+        "target": "b",
+        "required_sets": [
+          [
+            "a",
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "B:b",
+        "kind": "B",
+        "target": "b",
+        "required_sets": [
+          [
+            "a"
+          ],
+          [
+            "c"
+          ]
+        ]
+      },
+      {
+        "id": "W:c",
+        "kind": "W",
+        "target": "c",
+        "required_sets": [
+          [
+            "a",
+            "b"
+          ]
+        ]
+      },
+      {
+        "id": "B:c",
+        "kind": "B",
+        "target": "c",
+        "required_sets": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      }
+    ],
+    "statuses": [
+      {
+        "target": "d",
+        "status": "no_alternative_entailment",
+        "blocking_deletion": []
+      },
+      {
+        "target": "e",
+        "status": "no_alternative_entailment",
+        "blocking_deletion": []
+      }
+    ],
+    "families": [
+      {
+        "target": "a",
+        "supports": [
+          {
+            "elements": [
+              "b",
+              "c"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "b": 1,
+                "c": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "b",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "c",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "b"
+            ],
+            "retained": [
+              "c",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "b",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "c"
+            ],
+            "retained": [
+              "b",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "c",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "b": 1,
+                    "c": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "b",
+        "supports": [
+          {
+            "elements": [
+              "a",
+              "c"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "a": 1,
+                "c": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "a",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "c",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "a"
+            ],
+            "retained": [
+              "c",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "c": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "c"
+            ],
+            "retained": [
+              "a",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "c",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "c": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "c",
+        "supports": [
+          {
+            "elements": [
+              "a",
+              "b"
+            ],
+            "witness": {
+              "kind": "linear_combination",
+              "coefficients": {
+                "a": 1,
+                "b": 1
+              }
+            },
+            "minimality": [
+              {
+                "remove": "a",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              },
+              {
+                "remove": "b",
+                "countermodel": {
+                  "kind": "annihilating_functional",
+                  "coordinates": [
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "retained_values": 0,
+                  "target_value": 1,
+                  "meaning": "zero and this functional agree on retained readings, differ on target"
+                }
+              }
+            ]
+          }
+        ],
+        "blockers": [
+          {
+            "elements": [
+              "a"
+            ],
+            "retained": [
+              "b",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "a",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "elements": [
+              "b"
+            ],
+            "retained": [
+              "a",
+              "d",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": [
+              {
+                "restore": "b",
+                "witness": {
+                  "kind": "linear_combination",
+                  "coefficients": {
+                    "a": 1,
+                    "b": 1,
+                    "d": 0,
+                    "e": 0
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "target": "d",
+        "supports": [],
+        "blockers": [
+          {
+            "elements": [],
+            "retained": [
+              "a",
+              "b",
+              "c",
+              "e"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": []
+          }
+        ]
+      },
+      {
+        "target": "e",
+        "supports": [],
+        "blockers": [
+          {
+            "elements": [],
+            "retained": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "countermodel": {
+              "kind": "annihilating_functional",
+              "coordinates": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "retained_values": 0,
+              "target_value": 1,
+              "meaning": "zero and this functional agree on retained readings, differ on target"
+            },
+            "minimality": []
+          }
+        ]
+      }
+    ],
+    "display": {
+      "interval_budget": 1,
+      "orders_checked": 120,
+      "distinct_profiles": 7,
+      "maximal_profiles": [
+        {
+          "capabilities": [
+            "W:a",
+            "B:a",
+            "W:b",
+            "B:b",
+            "B:c"
+          ],
+          "order": [
+            "a",
+            "c",
+            "b",
+            "d",
+            "e"
+          ],
+          "orders_with_exact_profile": 12
+        },
+        {
+          "capabilities": [
+            "W:a",
+            "B:a",
+            "B:b",
+            "W:c",
+            "B:c"
+          ],
+          "order": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e"
+          ],
+          "orders_with_exact_profile": 12
+        },
+        {
+          "capabilities": [
+            "B:a",
+            "W:b",
+            "B:b",
+            "W:c",
+            "B:c"
+          ],
+          "order": [
+            "b",
+            "a",
+            "c",
+            "d",
+            "e"
+          ],
+          "orders_with_exact_profile": 12
+        }
+      ],
+      "minimal_infeasible_bundles": [
+        [
+          "W:a",
+          "W:b",
+          "W:c"
+        ]
+      ],
+      "device_equivalent_capabilities": [
+        [
+          "B:a",
+          "B:b",
+          "B:c"
+        ]
+      ]
+    }
+  }
+}

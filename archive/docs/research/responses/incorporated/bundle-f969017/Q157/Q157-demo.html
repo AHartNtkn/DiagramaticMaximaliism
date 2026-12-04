@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q157 — Try the generated capabilities</title>
+<style>
+:root{--ink:#182d41;--muted:#53677a;--border:#cbd5df;--paper:#fff;--base:#f3f6f8;--teal:#087f8c;--orange:#b9521a}*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1240px;margin:auto;padding:30px 24px 64px}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 16px}h2{font-size:1.4rem;margin:0 0 12px}h3{font-size:1.05rem;margin:0 0 8px}p{margin:0 0 12px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:750;color:var(--teal);margin-bottom:12px}.intro{max-width:850px}.intro p{font-size:18px}.notice{padding:12px 16px;border-left:4px solid var(--teal);background:#e7f1f2;max-width:1000px}.panel{padding:24px;margin-top:22px;border:1px solid var(--border);background:var(--paper);border-radius:12px}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.controls{display:flex;align-items:end;gap:16px;flex-wrap:wrap}.controls>label{flex:1;min-width:190px}label{display:block;font-size:14px;font-weight:650}select,textarea,button{font:inherit}select{display:block;width:100%;margin-top:6px;border:1px solid #8a9cac;border-radius:6px;padding:9px;background:white;color:var(--ink)}textarea{display:block;resize:vertical;width:100%;min-height:225px;margin:8px 0 14px;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid #9aabba;border-radius:6px;color:#18354e;background:#fbfcfd}button{cursor:pointer;border:1px solid var(--teal);border-radius:7px;color:#fff;background:var(--teal);padding:10px 16px;font-weight:650}button:hover{filter:brightness(.94)}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #eea743;outline-offset:3px}button:disabled{cursor:default;opacity:.45}.secondary{color:var(--ink);background:#fff;border-color:#9aabba}.small,small{font-size:13px;color:var(--muted)}.status{min-height:25px;margin-top:12px}.error{color:#a12920;font-weight:650}.success{color:#08705e;font-weight:650}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left}thead{background:#eaf0f5}tr.target th{color:var(--orange)}tr.selected{background:#d8f0f1}.native-svg svg{display:block;width:100%;max-height:270px}.native-pair{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr);gap:16px}.native-pair:has(.native-svg:empty){grid-template-columns:1fr}.native-svg:empty{display:none}.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.cap-card{border:1px solid var(--border);border-radius:8px;padding:16px;min-width:0}.family{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;font-size:13px}.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.profile-card{background:#fff;color:var(--ink);border:1px solid #9aabba;text-align:left;display:flex;flex-direction:column;gap:5px}.profile-card[aria-pressed=true]{border:3px solid var(--teal);padding:8px 14px;background:#e7f4f4}.profile-card span{font-size:14px;font-weight:500}.profile-card small{font-weight:400}.line{display:flex;gap:4px;width:100%;border:1px solid #a4b3c0;border-radius:8px;padding:8px;touch-action:none;user-select:none;margin:20px 0 10px;cursor:crosshair;background:#eef3f7}.token{flex:1 1 0;min-width:0;min-height:84px;border:2px solid #9dacba;border-radius:7px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 3px;transition:background .08s}.token strong{font-size:19px;word-break:break-all;line-height:1.15}.token small{font-size:11px;overflow-wrap:anywhere;text-align:center;margin-top:7px}.token.target{border:3px dashed var(--orange);color:var(--orange)}.token.selected{background:#bde7e9;border-color:var(--teal)}.token.target.selected{background:#f9dbce}.trial{background:#fbfcfd;padding:14px 18px;border:1px solid var(--border);border-radius:8px;margin:16px 0}.evidence{padding:16px;background:#f2f6f9;border-radius:8px;min-height:90px;margin-top:16px}.evidence p:last-child{margin-bottom:0}summary{cursor:pointer;font-weight:650;padding:6px 0}details{margin-top:12px}ul{padding-left:24px}.status-inactive{color:#8b4623}.legend{display:flex;gap:18px;flex-wrap:wrap}.legend span{font-size:13px}.legend b{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px}.footer{font-size:13px;color:var(--muted);margin-top:28px}.subtle{color:var(--muted)}.rule{height:1px;background:var(--border);margin:20px 0}.kbd{margin-top:14px}.kbd .controls>label{min-width:100px}.source-caption{margin-top:10px}.inline-label{display:inline}.hide-empty:empty{display:none}[hidden]{display:none!important}
+@media(max-width:760px){main{padding:20px 12px 40px}.panel{padding:18px 14px}.columns{grid-template-columns:1fr}.native-pair{grid-template-columns:1fr 1fr}.controls{gap:12px}.controls>label{min-width:130px}.token strong{font-size:15px}.token small{font-size:9px}.line{gap:2px;padding:5px}.token{min-height:75px;padding:5px 1px}.profiles{grid-template-columns:1fr}.intro p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="intro"><p class="eyebrow">Q157 · Reproducible choice</p><h1>Try what the subject permits.</h1><p>Supply edges or indexed vectors. The same closure rule derives minimal ways to support a target and minimal ways to block it. Then every possible line order is checked against those complete promises.</p></header>
+<p class="notice">The decision concerns a fixed line, one token per native element, and at most <em>k</em> contiguous interval selections per task. Source editing and choosing a different figure are setup. They are not available during a selection trial.</p>
+<section class="panel" aria-labelledby="source-heading"><h2 id="source-heading">1. Supply a native source</h2><div class="controls"><label for="preset">Input fixture<select id="preset"><option value="joined" selected>Five vectors with two linked dependencies</option><option value="changed">Change the fifth vector to an independent direction</option><option value="cycle">Graph: cycle on five vertices</option><option value="diagonal">Graph: square with one diagonal</option><option value="uniform">Vectors: five different slopes over F11</option></select></label><label for="budget">Permitted interval selections per task<select id="budget"><option value="1">k = 1</option><option value="2">k = 2</option><option value="3">k = 3</option></select></label></div>
+<details><summary>Edit the source JSON or paste a fresh example</summary><label for="source">Graph or finite-field vector data</label><textarea id="source" spellcheck="false" aria-describedby="source-limits"></textarea><button id="generate" type="button">Generate capabilities and figures</button><p id="source-limits" class="small source-caption">Browser limits: 1–7 edges or indexed vectors; simple graphs with at most 30 vertices; vector dimension 1–12; prime p ≤ 997. These caps bound the demonstration, not the theorem. Native IDs must be distinct. All arithmetic is exact in the declared finite field.</p><p class="small">Graph schema: {"type":"graph","vertices":["0","1"],"edges":[{"id":"a","u":"0","v":"1"}]}. Vector schema: {"type":"vectors","p":2,"vectors":[{"id":"a","coords":[1,0]}]}.</p></details><p id="error" class="error status" role="alert"></p><p id="engine-status" class="small" role="status" aria-live="polite"></p></section>
+<div id="results" hidden>
+<section class="panel"><h2 id="native-title">Native source</h2><p id="meaning"></p><div class="native-pair"><div id="native-table"></div><div id="native-svg" class="native-svg"></div></div><details><summary>All generated and unavailable target statuses</summary><div id="statuses"></div></details></section>
+<section class="panel"><h2>2. Inspect the generated capabilities</h2><p class="subtle">W:e means “select any minimal support for e.” B:e means “select any minimal blocker for e.” No target or preference was given to the generator. Empty or impossible tasks are reported in the status list above.</p><div id="capabilities" class="caps"></div><p id="aliases" class="small source-caption"></p></section>
+<section class="panel"><h2>3. Compare all maximal alternatives</h2><p class="subtle">Each card preserves a maximal set of complete promises. A smaller promise set is covered by at least one of these cards. The cards are not ranked by desirability. A shared physical feasibility class keeps all its distinct semantic names.</p><div id="profiles" class="profiles"></div><p id="missing" class="small source-caption"></p></section>
+<section class="panel" aria-labelledby="try-heading"><h2 id="try-heading">4. Exercise a reading before choosing</h2><div class="controls"><label for="cap-select">Capability to try<select id="cap-select"></select></label><label for="support-select">Requested native set<select id="support-select"></select></label></div><p id="trial-note" class="trial"></p><p><strong>Drag across the token line.</strong> A click selects one token; a drag selects every token between its endpoints. At k &gt; 1, successive intervals accumulate. The requested set is a reference only: it is never selected for you.</p><div class="legend"><span><b style="background:#087f8c"></b>Selected native elements</span><span><b style="background:#b9521a"></b>Target, excluded from the chosen set</span></div><div id="line" class="line" role="list" aria-label="Fixed token line; drag to select a contiguous interval"></div><p id="selection" aria-live="polite"></p><button id="clear" class="secondary" type="button">Clear selection and interval count</button><details class="kbd"><summary>Keyboard equivalent of an interval selection</summary><p class="small">Choose two slot endpoints and activate “Select interval.” This is one logical interval operation. It is not described as one physical keystroke.</p><div class="controls"><label for="start-select">First endpoint<select id="start-select"></select></label><label for="end-select">Second endpoint<select id="end-select"></select></label><button id="keyboard-add" type="button">Select interval</button></div></details><div id="feedback" class="evidence" aria-live="polite"></div></section>
+<section class="panel"><h2>What an answer changes</h2><p>“I want these complete capabilities” retains the cards whose promise sets include them. If no card remains, no permitted fixed line supports that combination at the chosen interval budget. Increase k and regenerate to test a changed device promise. If a card supports all desired uses, keep them together.</p><p>“I meant a particular path or linear combination” changes the scope: that single reading is weaker than the displayed capability, which promises every minimal support. “I need another kind of activity” requests a different candidate-generating principle. Neither answer is silently converted into a preference score.</p><p class="small">Only fixed injective line layouts and the stated interval operations are excluded by a negative result. Computed selection commands, token copies, dynamic reordering, additional panels, and other geometric gestures define different devices. Native tables and a symbolic set-selection interface may meet a different contract.</p></section>
+</div><footer class="footer">Self-contained offline demonstration. No network requests, user-data transmission, libraries, or random generation. Input fixtures are editable data; the mathematical engine is the same for every accepted source. All native witnesses are recomputed from the entered source.</footer>
+</main>
+<script id="q157-engine">
+/* Q157 exact finite demonstration engine. No dependencies. MIT-0. */
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Q157 = api;
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const bit = i => 1 << i;
+  const popcount = x => { let n = 0; for (; x; x &= x - 1) n++; return n; };
+  const indices = (mask, n) => Array.from({length:n}, (_,i)=>i).filter(i=>mask & bit(i));
+  const isSubset = (a,b) => (a & b) === a;
+  const mod = (x,p) => ((x % p) + p) % p;
+  const prime = p => { if (!Number.isInteger(p) || p < 2 || p > 997) return false; for(let d=2;d*d<=p;d++) if(p%d===0) return false; return true; };
+  const inverse = (a,p) => { a=mod(a,p); if(!a) throw Error('Zero has no field inverse.'); let v=1,b=a,e=p-2; while(e){if(e&1) v=mod(v*b,p); b=mod(b*b,p); e=Math.floor(e/2);} return v; };
+  function normalize(source) {
+    if(!source || typeof source !== 'object' || Array.isArray(source)) throw Error('The source must be a JSON object.');
+    let model;
+    const kind=source.type || source.kind;
+    if(kind==='graph') {
+      if(!Array.isArray(source.edges)) throw Error('A graph needs an edges array.');
+      const edges=source.edges.map((e,i)=>{
+        if(Array.isArray(e)) {
+          if(e.length!==2&&e.length!==3)throw Error('An edge array must have two endpoints, optionally preceded by an ID.');
+          return {id:String(e.length===3?e[0]:i),u:String(e[e.length-2]),v:String(e[e.length-1])};
+        }
+        if(!e||typeof e!=='object'||!('id' in e)||!('u' in e)||!('v' in e))throw Error('Every edge must specify id, u, and v.');
+        return {id:String(e.id),u:String(e.u),v:String(e.v)};
+      });
+      if(source.vertices!==undefined&&!Array.isArray(source.vertices))throw Error('vertices must be an array of distinct names.');
+      const vertices=source.vertices ? source.vertices.map(String) : [...new Set(edges.flatMap(e=>[e.u,e.v]))];
+      if(new Set(vertices).size!==vertices.length) throw Error('Vertex names must be distinct.');
+      if(vertices.length>30) throw Error('This browser demonstration permits at most 30 graph vertices.');
+      const pairs=new Set();
+      for(const e of edges) {
+        if(!vertices.includes(e.u)||!vertices.includes(e.v)) throw Error('Every endpoint must name a listed vertex.');
+        if(e.u===e.v) throw Error('This graph input class is simple: loops are excluded.');
+        const key=JSON.stringify([e.u,e.v].sort()); if(pairs.has(key)) throw Error('Parallel edges are excluded from this simple-graph input class.'); pairs.add(key);
+      }
+      model={type:'graph',edges,vertices,ids:edges.map(e=>e.id)};
+    } else if(kind==='vectors') {
+      const p=source.p;
+      if(!prime(p)) throw Error('p must be a prime integer between 2 and 997 in this browser demonstration.');
+      if(!Array.isArray(source.vectors)) throw Error('A vector source needs a vectors array.');
+      const vectors=source.vectors.map((v,i)=>{
+        if(Array.isArray(v))return {id:String(i),coords:v};
+        if(!v||typeof v!=='object'||!('id' in v))throw Error('Every indexed vector must specify an ID and coordinates.');
+        return {id:String(v.id),coords:v.coords || v.vector};
+      });
+      const dim=vectors[0]?.coords?.length;
+      if(!Number.isInteger(dim)||dim<1||dim>12) throw Error('Vector dimension must be between 1 and 12.');
+      for(const v of vectors) if(!Array.isArray(v.coords)||v.coords.length!==dim||v.coords.some(x=>!Number.isSafeInteger(x))) throw Error('Coordinates must be safe integers in a common dimension.');
+      model={type:'vectors',p,dim,vectors:vectors.map(v=>({id:v.id,coords:v.coords.map(x=>mod(x,p))})),ids:vectors.map(v=>v.id)};
+    } else throw Error('type must be graph or vectors.');
+    model.n=model.ids.length;
+    if(model.n<1||model.n>7) throw Error('This browser demonstration accepts 1 through 7 edges or indexed vectors.');
+    if(new Set(model.ids).size!==model.n||model.ids.some(x=>!x.length||x.length>48)) throw Error('Element IDs must be distinct nonempty strings of at most 48 characters.');
+    model.full=(1<<model.n)-1;
+    return model;
+  }
+  function graphReach(model, mask, start) {
+    const visited=new Set([start]), queue=[start];
+    for(let i=0;i<queue.length;i++) for(let j=0;j<model.n;j++) if(mask&bit(j)) {
+      const {u,v}=model.edges[j]; const next=u===queue[i]?v:v===queue[i]?u:null;
+      if(next!==null&&!visited.has(next)){visited.add(next);queue.push(next);}
+    }
+    return visited;
+  }
+  function solveLinear(matrix,rhs,p) {
+    const rows=matrix.length, cols=rows?matrix[0].length:0;
+    const a=matrix.map((row,i)=>[...row.map(x=>mod(x,p)),mod(rhs[i],p)]), pivots=[];
+    let r=0;
+    for(let c=0;c<cols&&r<rows;c++) {
+      let s=r; while(s<rows&&a[s][c]===0)s++; if(s===rows)continue;
+      [a[r],a[s]]=[a[s],a[r]]; const inv=inverse(a[r][c],p);
+      for(let j=c;j<=cols;j++) a[r][j]=mod(a[r][j]*inv,p);
+      for(let i=0;i<rows;i++) if(i!==r&&a[i][c]) {const q=a[i][c];for(let j=c;j<=cols;j++)a[i][j]=mod(a[i][j]-q*a[r][j],p);}
+      pivots.push(c);r++;
+    }
+    for(let i=r;i<rows;i++) if(a[i].slice(0,cols).every(x=>x===0)&&a[i][cols]!==0)return null;
+    const x=Array(cols).fill(0);pivots.forEach((c,i)=>x[c]=a[i][cols]);return x;
+  }
+  function coefficients(model,mask,e) {
+    const js=indices(mask,model.n);
+    return solveLinear(Array.from({length:model.dim},(_,r)=>js.map(j=>model.vectors[j].coords[r])),model.vectors[e].coords,model.p);
+  }
+  function closure(model,mask) {
+    if(model.type==='graph') { let answer=mask; for(let e=0;e<model.n;e++) {const edge=model.edges[e]; if(graphReach(model,mask,edge.u).has(edge.v))answer|=bit(e);}return answer; }
+    let answer=mask;for(let e=0;e<model.n;e++)if(coefficients(model,mask,e)!==null)answer|=bit(e);return answer;
+  }
+  function minimalMasks(universe,predicate) {
+    const candidates=[]; for(let mask=0;mask<=universe;mask++) if(isSubset(mask,universe)&&predicate(mask))candidates.push(mask);
+    candidates.sort((a,b)=>popcount(a)-popcount(b)||a-b);
+    const out=[];for(const mask of candidates)if(!out.some(s=>isSubset(s,mask)))out.push(mask);return out;
+  }
+  function supports(model,e,cache) {const u=model.full^bit(e);return minimalMasks(u,m=>((cache?cache[m]:closure(model,m))&bit(e))!==0);}
+  function blockers(model,e,cache) {const u=model.full^bit(e);return minimalMasks(u,m=>((cache?cache[u^m]:closure(model,u^m))&bit(e))===0);}
+  function runCount(mask,order) {let r=0,on=false;for(const i of order){const now=Boolean(mask&bit(i));if(now&&!on)r++;on=now;}return r;}
+  function *permutations(xs) { if(!xs.length){yield [];return;}for(let i=0;i<xs.length;i++)for(const tail of permutations([...xs.slice(0,i),...xs.slice(i+1)]))yield [xs[i],...tail]; }
+  function analyze(source,k=1) {
+    if(!Number.isInteger(k)||k<1||k>7)throw Error('The run budget must be an integer from 1 to 7.');
+    const model=normalize(source), cache=Array.from({length:1<<model.n},(_,m)=>closure(model,m)), capabilities=[], statuses=[];
+    for(let e=0;e<model.n;e++) {
+      const h=supports(model,e,cache), b=blockers(model,e,cache);
+      for(const [kind,sets] of [['W',h],['B',b]]) {
+        const id=kind+':'+model.ids[e];
+        if(!sets.length)statuses.push({id,kind,target:e,status:'unavailable',message:kind==='W'?'No support from the other elements.':'No deletion of other elements can block this target.'});
+        else if(sets.includes(0))statuses.push({id,kind,target:e,status:'empty',message:kind==='W'?'The empty set already supports this target; no nonempty selection is needed.':'The target is already unsupported by all other elements; the empty deletion suffices.'});
+        else {capabilities.push({id,kind,target:e,sets,label:(kind==='W'?'Witness ':'Block ')+model.ids[e]});statuses.push({id,kind,target:e,status:'generated',message:sets.length+' minimal '+(kind==='W'?'supports':'blockers')});}
+      }
+    }
+    const profiles=new Map(), signatures=capabilities.map(()=>''), feasibleCounts=capabilities.map(()=>0);
+    let orderCount=0;
+    for(const order of permutations(Array.from({length:model.n},(_,i)=>i))) {
+      let profile=0;
+      capabilities.forEach((c,i)=>{const yes=c.sets.every(m=>runCount(m,order)<=k);signatures[i]+=yes?'1':'0';if(yes){profile|=bit(i);feasibleCounts[i]++;}});
+      if(!profiles.has(profile))profiles.set(profile,{mask:profile,order,count:0});profiles.get(profile).count++;orderCount++;
+    }
+    const exact=new Uint8Array(1<<capabilities.length);for(const m of profiles.keys())exact[m]=1;
+    const upward=exact.slice();for(let i=0;i<capabilities.length;i++)for(let m=0;m<upward.length;m++)if(!(m&bit(i))&&upward[m|bit(i)])upward[m]=1;
+    const maximal=[...profiles.values()].filter(p=>!capabilities.some((_,i)=>!(p.mask&bit(i))&&upward[p.mask|bit(i)])).sort((a,b)=>popcount(b.mask)-popcount(a.mask)||a.mask-b.mask);
+    const groups=new Map();signatures.forEach((sig,i)=>{if(!groups.has(sig))groups.set(sig,[]);groups.get(sig).push(i);});
+    return {model,k,capabilities,statuses,profiles:maximal.map(p=>({...p,capabilityIndices:indices(p.mask,capabilities.length)})),profileCount:profiles.size,orderCount,feasibleCounts,displayEquivalence:[...groups.values()],allProfileMasks:[...profiles.keys()]};
+  }
+  function nativeWitness(model,e,mask,kind) {
+    if(mask & bit(e)) return {valid:false,message:'The target itself is excluded from supporting or deleted sets.'};
+    const rest=model.full^bit(e), selected=indices(mask,model.n), kept=rest^mask;
+    if(kind==='W') {
+      if(model.type==='vectors') {const coeff=coefficients(model,mask,e);return coeff===null?{valid:false,message:'These vectors do not span the target.'}:{valid:true,kind:'linear-combination',terms:selected.map((i,j)=>({id:model.ids[i],coefficient:coeff[j]})),target:model.ids[e],p:model.p};}
+      const target=model.edges[e], queue=[target.u], seen=new Set(queue), previous=new Map();
+      for(let i=0;i<queue.length;i++)for(const j of selected){const a=model.edges[j];const next=a.u===queue[i]?a.v:a.v===queue[i]?a.u:null;if(next!==null&&!seen.has(next)){seen.add(next);queue.push(next);previous.set(next,{vertex:queue[i],edge:j});}}
+      if(!seen.has(target.v))return{valid:false,message:'The selected edges do not join the target endpoints.'};
+      const pathEdges=[],pathVertices=[target.v];let v=target.v;while(v!==target.u){const q=previous.get(v);pathEdges.push(model.ids[q.edge]);pathVertices.push(q.vertex);v=q.vertex;}
+      return{valid:true,kind:'path',vertices:pathVertices.reverse(),edges:pathEdges.reverse(),target:model.ids[e]};
+    }
+    if(mask&bit(e))return{valid:false,message:'The target itself cannot be deleted.'};
+    if(model.type==='graph') {const target=model.edges[e], reach=graphReach(model,kept,target.u);return {valid:!reach.has(target.v),kind:'cut',left:model.vertices.filter(v=>reach.has(v)),right:model.vertices.filter(v=>!reach.has(v)),target:model.ids[e],removed:selected.map(i=>model.ids[i])};}
+    const keptIndices=indices(kept,model.n), equations=keptIndices.map(i=>model.vectors[i].coords), rhs=keptIndices.map(()=>0);equations.push(model.vectors[e].coords);rhs.push(1);
+    const functional=solveLinear(equations,rhs,model.p);return functional===null?{valid:false,message:'The remaining vectors still span the target.'}:{valid:true,kind:'annihilator',functional,p:model.p,kept:keptIndices.map(i=>model.ids[i]),target:model.ids[e],removed:selected.map(i=>model.ids[i])};
+  }
+  function selectionEvidence(model,e,mask,kind) {
+    if(mask & bit(e)) return {correct:false,minimal:false,message:'The target itself must not be selected.'};
+    const rest=model.full^bit(e), tested=kind==='W'?mask:rest^mask;
+    const spans=Boolean(closure(model,tested)&bit(e)), correct=kind==='W'?spans:!spans;
+    if(!correct) return {correct:false,minimal:false,counterexample:kind==='W'?nativeWitness(model,e,rest^mask,'B'):nativeWitness(model,e,rest^mask,'W')};
+    const checks=indices(mask,model.n).map(i=>{
+      const changed=kind==='W'?(mask^bit(i)):(tested|bit(i));
+      const now=Boolean(closure(model,changed)&bit(e));
+      return {id:model.ids[i],essential:kind==='W'?!now:now,witness:now?nativeWitness(model,e,changed,'W'):nativeWitness(model,e,rest^changed,'B')};
+    });
+    return {correct:true,minimal:checks.every(c=>c.essential),witness:nativeWitness(model,e,mask,kind),checks};
+  }
+  return {normalize,analyze,closure,supports,blockers,runCount,nativeWitness,selectionEvidence,solveLinear,indices,popcount,isSubset,permutations};
+}));
+
+</script>
+<script id="q157-ui">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+const presets={
+ cycle:{type:'graph',vertices:['0','1','2','3','4'],edges:[{id:'a',u:'0',v:'1'},{id:'b',u:'1',v:'2'},{id:'c',u:'2',v:'3'},{id:'d',u:'3',v:'4'},{id:'e',u:'4',v:'0'}]},
+ diagonal:{type:'graph',vertices:['0','1','2','3'],edges:[{id:'a',u:'0',v:'1'},{id:'b',u:'1',v:'2'},{id:'c',u:'2',v:'3'},{id:'d',u:'3',v:'0'},{id:'e',u:'0',v:'2'}]},
+ uniform:{type:'vectors',p:11,vectors:[{id:'a',coords:[1,0]},{id:'b',coords:[1,1]},{id:'c',coords:[1,2]},{id:'d',coords:[1,3]},{id:'e',coords:[1,4]}]},
+ joined:{type:'vectors',p:2,vectors:[{id:'a',coords:[1,0,0,0]},{id:'b',coords:[0,1,0,0]},{id:'c',coords:[1,1,0,0]},{id:'d',coords:[0,0,1,0]},{id:'e',coords:[1,0,1,0]}]},
+ changed:{type:'vectors',p:2,vectors:[{id:'a',coords:[1,0,0,0]},{id:'b',coords:[0,1,0,0]},{id:'c',coords:[1,1,0,0]},{id:'d',coords:[0,0,1,0]},{id:'e',coords:[0,0,0,1]}]}
+};
+let analysis=null, profile=null, cap=null, selected=0, drags=0, dragging=null, preview=0;
+const displayID=s=>/^[A-Za-z0-9_-]+$/.test(s)?s:JSON.stringify(s);
+const setName=m=>'{'+Q157.indices(m,analysis.model.n).map(i=>displayID(analysis.model.ids[i])).join(', ')+'}';
+const capName=c=>(c.kind==='W'?'Witness ':'Block ')+analysis.model.ids[c.target];
+function option(value,label){const o=el('option',label);o.value=value;return o;}
+function replaceOptions(node,opts){node.replaceChildren(...opts);}
+function updateSource(){
+ const m=analysis.model; $('native-title').textContent=m.type==='graph'?'Native source: finite simple graph':'Native source: indexed vectors over F'+m.p;
+ const table=el('table'), head=el('thead'), hr=el('tr'); ['ID',m.type==='graph'?'Endpoints':'Coordinates'].forEach(x=>hr.append(el('th',x)));head.append(hr);table.append(head);
+ const body=el('tbody');for(let i=0;i<m.n;i++){const tr=el('tr');tr.dataset.element=i;tr.append(el('th',m.ids[i]),el('td',m.type==='graph'?m.edges[i].u+' — '+m.edges[i].v:'('+m.vectors[i].coords.join(', ')+')'));body.append(tr);}table.append(body);$('native-table').replaceChildren(table);
+ $('native-svg').replaceChildren(); if(m.type==='graph')drawGraph();
+ $('meaning').textContent=m.type==='graph'?'Witness e: choose a minimal path joining the two endpoints of e without using e. Block e: choose a minimal deletion from the other edges that prevents every such path.':'Witness e: choose a minimal set of other indexed vectors that spans e. Block e: choose a minimal deletion from the other indexed vectors so that the remainder no longer spans e.';
+ const statuses=el('ul');analysis.statuses.forEach(s=>{const li=el('li',s.id+' — '+s.message);if(s.status!=='generated')li.className='status-inactive';statuses.append(li);});$('statuses').replaceChildren(statuses);
+}
+function svg(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e;}
+function drawGraph(){
+ const m=analysis.model,root=svg('svg',{viewBox:'0 0 350 250',role:'img','aria-label':'Graph with native edge IDs. Selected edges are teal and the excluded target is orange.'});
+ const coords=m.vertices.map((_,i)=>[175+98*Math.cos(-Math.PI/2+2*Math.PI*i/m.vertices.length),125+94*Math.sin(-Math.PI/2+2*Math.PI*i/m.vertices.length)]);
+ m.edges.forEach((e,i)=>{const [x1,y1]=coords[m.vertices.indexOf(e.u)],[x2,y2]=coords[m.vertices.indexOf(e.v)];const g=svg('g',{'data-edge':i});g.append(svg('line',{x1,y1,x2,y2,stroke:'#7b8794','stroke-width':3}));const t=svg('text',{x:(x1+x2)/2,y:(y1+y2)/2-7,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#23354b','paint-order':'stroke',stroke:'#fff','stroke-width':4});t.textContent=e.id;g.append(t);root.append(g);});
+ m.vertices.forEach((v,i)=>{const [cx,cy]=coords[i];root.append(svg('circle',{cx,cy,r:15,fill:'#fff',stroke:'#a7b3c1','stroke-width':2}));const t=svg('text',{x:cx,y:cy+4,'text-anchor':'middle','font-size':12,fill:'#23354b'});t.textContent=v;root.append(t);});$('native-svg').append(root);
+}
+function describeCertificate(w){
+ if(!w)return 'No certificate.';if(!w.valid)return w.message||'The claimed property does not hold.';
+ if(w.kind==='path')return 'Path '+w.vertices.join(' → ')+'; native edges '+w.edges.join(', ')+'.';
+ if(w.kind==='linear-combination')return w.target+' = '+(w.terms.length?w.terms.map(t=>t.coefficient+'·'+t.id).join(' + '):'0')+' over F'+w.p+'.';
+ if(w.kind==='cut')return 'After these deletions, the target endpoints lie on different sides: {'+w.left.join(', ')+'} | {'+w.right.join(', ')+'}. No retained edge crosses this partition.';
+ if(w.kind==='annihilator')return 'Linear functional z = ('+w.functional.join(', ')+'): z·'+w.target+' = 1, while z·x = 0 for every retained vector x ('+(w.kept.join(', ')||'none')+'), over F'+w.p+'.';
+ return JSON.stringify(w);
+}
+function buildCapabilities(){
+ const cards=[];analysis.capabilities.forEach((c,i)=>{const card=el('article',undefined,'cap-card');const h=el('h3',capName(c));card.append(h,el('p','Must permit every set in this family:','small'));
+ const list=el('p',c.sets.map(setName).join(' · '),'family');card.append(list,el('p',analysis.feasibleCounts[i]+' of '+analysis.orderCount+' line orders satisfy this complete promise at k = '+analysis.k+'.','small'));cards.push(card);});
+ if(!cards.length)cards.push(el('p','This source generates no nontrivial nonempty selection capabilities. The status list explains each target.'));
+ $('capabilities').replaceChildren(...cards);
+ const aliases=analysis.displayEquivalence.filter(g=>g.length>1).map(g=>g.map(i=>analysis.capabilities[i].id).join(' = '));$('aliases').textContent=aliases.length?'Equal feasibility on all enumerated line orders (semantic names retained): '+aliases.join('; ')+'.':'No distinct generated capabilities have equal feasibility on every enumerated line order.';
+}
+function buildProfiles(){
+ const cards=analysis.profiles.map((p,i)=>{const label=p.capabilityIndices.map(j=>analysis.capabilities[j].id).join(', ')||'No active requirements';const button=el('button',undefined,'profile-card');button.type='button';button.append(el('strong','Alternative '+(i+1)),el('span',label),el('small','Witness order: '+p.order.map(j=>analysis.model.ids[j]).join(' · ')));button.addEventListener('click',()=>chooseProfile(i));button.dataset.profile=i;return button;});$('profiles').replaceChildren(...cards);chooseProfile(0);
+}
+function chooseProfile(i){
+ profile=analysis.profiles[i];document.querySelectorAll('.profile-card').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));});
+ const old=cap?.id;replaceOptions($('cap-select'),analysis.capabilities.map((c,j)=>option(j,capName(c)+(profile.mask&(1<<j)?' — all sets fit':' — full promise fails on this order'))));
+ let idx=analysis.capabilities.findIndex(c=>c.id===old);if(idx<0)idx=profile.capabilityIndices[0]??0;$('cap-select').value=idx;chooseCapability();drawLine();
+ const missing=[];analysis.capabilities.forEach((c,j)=>{if(!(profile.mask&(1<<j))){const m=c.sets.find(s=>Q157.runCount(s,profile.order)>analysis.k);missing.push(c.id+': '+setName(m)+' needs '+Q157.runCount(m,profile.order)+' intervals on this line.');}});
+ $('missing').textContent=missing.length?'Checked failures on this order: '+missing.join(' '):'This line satisfies every generated capability under the current interval budget.';
+}
+function chooseCapability(){
+ cap=analysis.capabilities[Number($('cap-select').value)]||null;
+ replaceOptions($('support-select'),cap?cap.sets.map((s,i)=>option(i,setName(s))):[option(0,'No active selection task')]);
+ $('cap-select').disabled=!cap;$('support-select').disabled=!cap;desiredChanged();
+}
+function desiredChanged(){
+ clearSelection();if(!cap){$('trial-note').textContent='No nontrivial selection is required by this source.';return;}
+ const mask=cap.sets[Number($('support-select').value)], runs=Q157.runCount(mask,profile.order);
+ $('trial-note').textContent='Try '+setName(mask)+' for '+capName(cap)+'. This set needs '+runs+' interval'+(runs===1?'':'s')+' on the displayed order. The complete capability requires every listed set, not just this trial.';
+}
+function drawLine(){
+ const m=analysis.model;const tokens=profile.order.map((i,pos)=>{const token=el('div',undefined,'token');token.dataset.pos=pos;token.dataset.element=i;token.setAttribute('role','listitem');token.append(el('strong',m.ids[i]),el('small',m.type==='graph'?m.edges[i].u+'–'+m.edges[i].v:m.vectors[i].coords.join(',')));token.title=m.ids[i]+': '+(m.type==='graph'?m.edges[i].u+' — '+m.edges[i].v:'('+m.vectors[i].coords.join(', ')+')');return token;});$('line').replaceChildren(...tokens);
+ const opts=profile.order.map((i,p)=>option(p,(p+1)+': '+m.ids[i]));replaceOptions($('start-select'),opts);replaceOptions($('end-select'),profile.order.map((i,p)=>option(p,(p+1)+': '+m.ids[i])));updateSelection();
+}
+function rangeMask(a,b){let m=0;for(let p=Math.min(a,b);p<=Math.max(a,b);p++)m|=1<<profile.order[p];return m;}
+function updateSelection(){
+ const shown=selected|preview;document.querySelectorAll('[data-element]').forEach(n=>{const i=Number(n.dataset.element);n.classList.toggle('selected',Boolean(shown&(1<<i)));n.classList.toggle('target',Boolean(cap&&i===cap.target));});document.querySelectorAll('[data-edge]').forEach(g=>{const i=Number(g.dataset.edge);const line=g.querySelector('line');line.setAttribute('stroke',cap&&i===cap.target?'#b9521a':shown&(1<<i)?'#087f8c':'#9ca8b5');line.setAttribute('stroke-width',shown&(1<<i)?6:3);});
+ $('selection').textContent='Selected '+setName(selected)+' · '+drags+' / '+analysis.k+' interval selections used.';
+ $('keyboard-add').disabled=!cap||drags>=analysis.k;
+}
+function clearSelection(){selected=0;preview=0;drags=0;dragging=null;if(!analysis)return;updateSelection();$('feedback').replaceChildren(el('p','Make a selection to inspect its native evidence.'));}
+function commitRange(a,b){if(!cap)return;if(drags>=analysis.k){$('feedback').replaceChildren(el('p','Interval budget exhausted. Clear the selection before another trial.','error'));return;}selected|=rangeMask(a,b);drags++;preview=0;updateSelection();showEvidence();}
+function showEvidence(){
+ const evidence=Q157.selectionEvidence(analysis.model,cap.target,selected,cap.kind), desired=cap.sets[Number($('support-select').value)], exact=selected===desired, fragment=document.createDocumentFragment();
+ const verdict=evidence.correct&&evidence.minimal?(exact?'Exact requested minimal '+(cap.kind==='W'?'support.':'blocker.'):'A different valid minimal '+(cap.kind==='W'?'support':'blocker')+'; it does not match the requested trial.'):(evidence.message||(!evidence.correct?(cap.kind==='W'?'This selection does not support the target.':'This deletion does not block the target.'):'The property holds, but the selection is not minimal.'));
+ fragment.append(el('p',verdict,evidence.correct&&evidence.minimal?'success':'error'));
+ if(evidence.correct){fragment.append(el('p',describeCertificate(evidence.witness)));if(evidence.checks?.length){const details=el('details'),summary=el('summary','Check minimality one element at a time');details.append(summary);const list=el('ul');for(const c of evidence.checks)list.append(el('li',(cap.kind==='W'?'Remove ':'Restore ')+c.id+': '+(c.essential?'required change confirmed. ':'redundant selection. ')+describeCertificate(c.witness)));details.append(list);fragment.append(details);}}
+ else if(evidence.counterexample)fragment.append(el('p','Native counterevidence: '+describeCertificate(evidence.counterexample)));
+ fragment.append(el('p','A successful trial checks this selected set. The profile certificate was checked against every set in the complete capability.','small'));$('feedback').replaceChildren(fragment);
+}
+function positionAt(x){const r=$('line').getBoundingClientRect();return Math.max(0,Math.min(profile.order.length-1,Math.floor((x-r.left)/r.width*profile.order.length)));}
+$('line').addEventListener('pointerdown',event=>{if(!analysis||!cap||drags>=analysis.k||event.button!==0)return;event.preventDefault();dragging={start:positionAt(event.clientX),end:positionAt(event.clientX),pointer:event.pointerId};preview=rangeMask(dragging.start,dragging.end);$('line').setPointerCapture(event.pointerId);updateSelection();});
+$('line').addEventListener('pointermove',event=>{if(!dragging||event.pointerId!==dragging.pointer)return;dragging.end=positionAt(event.clientX);preview=rangeMask(dragging.start,dragging.end);updateSelection();});
+$('line').addEventListener('pointerup',event=>{if(!dragging||event.pointerId!==dragging.pointer)return;const {start,end}=dragging;dragging=null;preview=0;commitRange(start,end);});
+$('line').addEventListener('pointercancel',()=>{dragging=null;preview=0;if(analysis)updateSelection();});
+$('clear').addEventListener('click',clearSelection);$('keyboard-add').addEventListener('click',()=>commitRange(Number($('start-select').value),Number($('end-select').value)));$('cap-select').addEventListener('change',()=>{chooseCapability();updateSelection();});$('support-select').addEventListener('change',desiredChanged);
+function recompute(){
+ $('error').textContent='';$('generate').disabled=true;$('engine-status').textContent='Computing all minimal sets and all line orders…';
+ setTimeout(()=>{try{const source=JSON.parse($('source').value);analysis=Q157.analyze(source,Number($('budget').value));updateSource();buildCapabilities();buildProfiles();$('engine-status').textContent=analysis.capabilities.length+' generated capabilities; '+analysis.orderCount+' line orders checked; '+analysis.profiles.length+' inclusion-maximal alternatives. No preference scores supplied.';$('results').hidden=false;}catch(e){$('error').textContent=e.message;$('engine-status').textContent='Source rejected; the previous result is hidden.';$('results').hidden=true;}finally{$('generate').disabled=false;}},20);
+}
+$('generate').addEventListener('click',recompute);$('budget').addEventListener('change',recompute);$('preset').addEventListener('change',()=>{$('source').value=JSON.stringify(presets[$('preset').value],null,2);recompute();});
+$('source').value=JSON.stringify(presets.joined,null,2);recompute();
+window.Q157Demo={getAnalysis:()=>analysis,getSelection:()=>({selected,drags}),chooseProfile,chooseCapability,commitRange,recompute};
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,83 @@
+Q158 REPRODUCIBLE READER TRANSCRIPT
+All numbers below are produced from the native input tables.
+
+1. DISCOVER OPERATION ROLES AND PREREQUISITE TESTS
+Native operation names: ['amber', 'indigo']
+Role assignments checked: 4
+Valid lattice orientations: 2
+No semantic anchors: 4 interpretations.
+Possible joint states (S,T): [[12, 18], [18, 12], [2, 3], [3, 2]]
+Supply new observation: native state 1 has empty prerequisite readout.
+Surviving interpretations: 2
+Derived native tests: [2, 3, 4, 9]
+Read fresh S={a1,b0} and related T={a0,b1}, preserving one dictionary per row.
+Possible joint states: [[12, 18], [18, 12]]
+Certain native meet: [6]
+Certain native join: [36]
+The repeated-coordinate pairs (12,12) and (18,18) are not admissible.
+Native tables alone do not settle which of S,T denotes 12:
+unresolvable: 'I:1.3.2.5' and 'I:2.5.1.3' predict (('native_gcd(2,3)', 1),), but grant (12, 18) and (18, 12)
+Supply new cross-source observation R(a0,2)=true.
+Surviving interpretations: 1
+Derived native role dictionary: {'native_meet_operation': 'amber', 'native_join_operation': 'indigo', 'native_bottom_constant': 'tau', 'native_top_constant': 'upsilon', 'native_bottom_state': 1, 'native_top_state': 36}
+Derived thresholds: {'a0': 2, 'a1': 4, 'b0': 3, 'b1': 9}
+Fresh U={b1} returns state 9 and records ['b0', 'b1'].
+Native incidence certificate for U:
+  a0: threshold=2, meet(threshold,9)=1, satisfied=False
+  a1: threshold=4, meet(threshold,9)=1, satisfied=False
+  b0: threshold=3, meet(threshold,9)=3, satisfied=True
+  b1: threshold=9, meet(threshold,9)=9, satisfied=True
+Alongside retained S: meet=[3], join=[36]
+One newly enabled requirement a1: 6 -> 12; native intermediate states=[]
+
+2. CHANGED SOURCE WITH THE SAME SEPARATE ANSWERS
+X,Y separate answers before: {'X': {'possible_native_states': [4, 9], 'native_state_certain': False}, 'Y': {'possible_native_states': [4, 9], 'native_state_certain': False}}
+X,Y separate answers after:  {'X': {'possible_native_states': [4, 9], 'native_state_certain': False}, 'Y': {'possible_native_states': [4, 9], 'native_state_certain': False}}
+Joint states before: [[4, 9], [9, 4]]
+Joint states after:  [[4, 4], [9, 9]]
+Meet before: [1]; meet after: [4, 9]
+Join before: [36]; join after: [4, 9]
+Distinct nonidentical-subset variant on divisors of 210:
+  meet before=[1], after=[3, 5, 7, 2]
+Native answers commute with renaming: True
+Native readouts commute with renaming: True
+Duplicated equivalent record has exact inverse-image readout: True
+
+3. GRAPH: PAIR EVIDENCE, NATIVE VERTICES, ONE TRIPLE TEST
+Pair evidence admits 12 native interpretations.
+Select commonEndpoint(a,b): possible native vertices are s, x, y, z.
+Select commonEndpoint(a,c) with the same interpretation retained.
+The three pair selections have seven joint tuples: (s,s,s) and the six permutations of (x,y,z).
+Observe source concurrence=true: 6 interpretations remain; all three witnesses are s.
+Observe source concurrence=false instead: 6 interpretations remain; the witnesses are pairwise distinct.
+The surviving edge permutations remain unresolved in both branches.
+Renaming target vertices transports the entire interpretation family and its native readbacks.
+Exact joint vertex tuples:
+  ('s', 's', 's')
+  ('x', 'y', 'z')
+  ('x', 'z', 'y')
+  ('y', 'x', 'z')
+  ('y', 'z', 'x')
+  ('z', 'x', 'y')
+  ('z', 'y', 'x')
+Derived minimum-cost source observation for the equality pattern:
+optimal worst-case cost: 1
+ask 'source_triple_concurrence(a,b,c)', cost 1
+  answer True:
+    certain ('one_common_vertex',); 6 candidates
+  answer False:
+    certain ('three_distinct_vertices',); 6 candidates
+This does not determine every literal target vertex in the nonconcurrent branch:
+unresolvable: 'g0006' and 'g0007' predict (('source_triple_concurrence(a,b,c)', False),), but grant ('x', 'y', 'z') and ('y', 'x', 'z')
+K4 edge-view alignments before/after one concurrence observation: 48/24
+Complementing K4 edges preserves pairs: True
+Complementing the star triple preserves concurrence: False
+
+4. DIRECTIONAL AND FAILURE BOUNDARIES
+Directional two-requirement collapse interpretations: 1
+Its completed-intersection preservation: False
+M3 faithful reading: no_alignment
+M3 indistinguishable native states: ['zero', 'p']
+N5 directional interpretations: 4
+
+All interpretation families, native readbacks and diagnostic certificates are in reader_evidence.json.

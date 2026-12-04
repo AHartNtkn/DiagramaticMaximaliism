@@ -1,0 +1,56 @@
+{
+  "schema": "refinement.source.v1",
+  "selection": {
+    "id": "selected-affine-specimen",
+    "version": "1"
+  },
+  "dimension": 2,
+  "variable_names": [
+    "u",
+    "v"
+  ],
+  "laws": {
+    "A": [],
+    "b": []
+  },
+  "probes": [
+    {
+      "id": "U",
+      "row": [
+        "1",
+        "0"
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "V",
+      "row": [
+        "0",
+        "1"
+      ],
+      "cost": "1"
+    },
+    {
+      "id": "S",
+      "row": [
+        "1",
+        "1"
+      ],
+      "cost": "1"
+    }
+  ],
+  "task": {
+    "kind": "sign",
+    "forms": [
+      {
+        "id": "difference",
+        "row": [
+          "1",
+          "-1"
+        ],
+        "constant": "0"
+      }
+    ],
+    "existence_promise": false
+  }
+}

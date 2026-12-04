@@ -2,15 +2,16 @@
 
 ## Decisions that still need research
 
-| Design decision | Next action and discriminating checkpoint | Completion condition |
-| --- | --- | --- |
-| How can the subject suggest a reader operation? | Give a cycle and reverse its successor while keeping the distance between every pair fixed. Distinguish advancing the selected object from inspecting a distance. | Derive the mathematical roles and an operation on actual marks under explicit device assumptions. Explain what one step allows the reader to recover. [Reader operations](open/Q155-request-01.md) |
-| How can an inspection survive a redraw? | Reorder lamps after toggling one switch. Individual locations can lose their names while a change in the total count remains meaningful. | Derive a repeatable observation or demonstrate an actual ambiguity and an attainable repair when marks can change identity. [Inspection under redraw](open/Q156-request-01.md) |
-| What can a designer propose before anyone chooses the questions? | Compare two pairings of four native states under a line display and a square display. Check which uses a single available figure can serve. | Derive activities and a clarification tied to their real design consequences before a menu of uses is supplied. [Discover candidate uses](open/Q157-request-01.md) |
-| How does a selection translate to a view of differently described objects? | Three edges can be pairwise incident in both a star and a triangle. Determine what a common-endpoint reading needs beyond the three pairwise answers. | Discover which native interpretations remain possible and derive the evidence permitting reuse of a joint selection. [Translate across descriptions](open/Q158-request-01.md) |
-| Which intermediate fact is needed for a visual inference? | A forbidden state may have a legal predecessor even though the initial state can never reach it. Compare an assertion ruling out the endpoint with one preserved throughout the construction. | Derive the auxiliary assertion and the visible step that lets a reader use it on a new case. [Find an intermediate assertion](open/Q159-request-01.md) |
-| Can a single rule meet several agreement requirements? | Compare separate continuous and symmetry-respecting choices with a choice that must respect both. Test whether a remedy for one preserves the other. | Derive the interacting constraint in native terms, with an inspectable joint rule or repair. [Simultaneous compatibility](open/Q160-request-01.md) |
-| How should a reader refine a current view of the same object? | With only improving interval bounds, compare detecting strict positivity away from zero with deciding equality at zero. Compare a promised eventual event with reading its first position. | Derive a useful refinement and show which selections and evidence carry through it. Distinguish eventual termination on an individual case from a uniform bound for the family. [Refinement and stopping](open/Q161-request-01.md) |
+| Design decision | Experiment and completion condition |
+| --- | --- |
+| [Choose what a subject makes worth asking](open/Q167-request-01.md) | Compare a history, its effect and dependencies between its stages. Give a reader a consequential choice of purpose, and show which native use each attainable design enables. |
+| [Design a graphical rule for a class of models](open/Q166-request-01.md) | Transfer a proposed visual inference to a lawful model where its apparent premise changes. Recover the common inference, the needed condition, or a countermodel in native terms. |
+| [Derive a space for native paths](open/Q169-request-01.md) | Preserve the readings at marked objects and test a proposed intermediate position. A successful construction recovers a native witness where the reader may traverse and marks or rules out the unsupported moves. |
+| [Derive how parts of a drawing must cooperate](open/Q162-request-01.md) | Expose a genuinely joint dependency. Price its realization against recoding the object and using a lookup, while retaining the other promised readings. |
+| [Discover the kind of assertion a graphical proof needs](open/Q164-request-01.md) | Separate failure of one search from failure of its language. Derive a different visible assertion and have a reader use it on a fresh instance. |
+| [Identify the calibration needed to judge competing diagrams](open/Q168-request-01.md) | Hold isolated readings fixed and change which nearby marks can be distinguished together. Compare designs on the same task and retain an unresolved ranking where evidence cannot distinguish them. |
+| [Inspect a single object without losing necessary evidence](open/Q163-request-01.md) | Distinguish individual access from joint access. Execute a protocol or show two incompatible remaining uses, then test a feasible record or intervention. |
+| [Choose a repair by the native work it preserves](open/Q165-request-01.md) | Compare opening an unmarked view with resuming a previous selection. Give source-level witnesses for lost or recovered uses and charge any added resources. |
 
 ## Work on formulating gaps
 

@@ -1,5 +1,7 @@
 # Request history
 
+[Seven issued requests on graphical operations, uses, evidence and selections](../responses/incorporated/bundle-f969017/README.md)
+
 [Seven questions, nine issued rounds and their submissions](../responses/incorporated/bundle-253aed4/README.md)
 
 [Representative arguments in path queries](Q148-request-01.md) · [Continuous choices over surfaces](Q149-request-01.md) · [Why the general requests were reissued](../../../decisions/scope-of-a-research-headline.md)

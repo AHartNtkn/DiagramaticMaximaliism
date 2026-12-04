@@ -2,20 +2,22 @@
 
 ## Highest priorities
 
-1. **Derive the operation the reader performs on a drawing.** A ruler compiler can already derive optimal channels once the reader counts threshold tests. Choosing a usable operation when that convention is still open would move the design decision closer to the native subject. [Reader operations and their meaning](open/Q155-request-01.md)
-2. **Find consequential activities before a use language has been chosen.** A designer who has only a subject could offer a choice grounded in what actual figures let someone accomplish. Designers who already have a task can proceed directly to representation. [From subject to design brief](open/Q157-request-01.md)
-3. **Discover an intermediate assertion that makes a visual proof work.** This would let a designer derive what the reader needs to keep track of when the claim alone gives too little information for the next inference. [Auxiliary assertions in visual reasoning](open/Q159-request-01.md)
+1. **Discover the questions a subject can support.** A designer who supplies only a formal subject needs help deciding whether to depict an object, its construction, a reason, or another consequential relationship. A method can find supports for every target in an entailment relation while still assuming that finding support is the desired activity. [Discover possible uses](open/Q167-request-01.md)
+2. **Make a graphical inference trustworthy across the intended models.** A useful specimen can suggest a law that fails elsewhere. Deriving both the visible rule and its conditions would let the same library serve a single model and a theory admitting many models. [Design for a class of models](open/Q166-request-01.md)
+3. **Discover where objects go and what a path through the drawing means.** Distances can be correct at every marked object while the drawing suggests an intermediate state that cannot occur. Deriving both the space and the meaning of its paths would make geometric representations of individual objects more trustworthy. [Derive a space for native paths](open/Q169-request-01.md)
+4. **Derive a graphical operation when parts of the drawing interact.** When coordinates cannot act independently, a designer still has to invent how the reader combines or moves them. A constructive solution could change the choice of medium itself. [Discover how parts cooperate](open/Q162-request-01.md)
 
 ## All open requests
 
 | Design decision | What a resolution would make possible |
 | --- | --- |
-| [Derive a reader operation and its mathematical interpretation](open/Q155-request-01.md) | Design how the reader acts on marks when the subject specifies the use but leaves the graphical operation open. |
-| [Choose an inspection that survives a redraw](open/Q156-request-01.md) | Recover meaningful evidence even when marks reorder, split or merge and no stable site labels have been given. |
-| [Decide which activities to propose from a subject](open/Q157-request-01.md) | Show a consequential choice of brief before the designer has named a language of uses. |
-| [Translate a selection between independently described views](open/Q158-request-01.md) | Reuse an existing depiction when the two descriptions name different objects and the dictionary between them is missing. |
-| [Discover the assertion an argument must carry](open/Q159-request-01.md) | Derive a useful intermediate fact and a figure that lets the reader establish and reuse it. |
-| [Choose marks under simultaneous compatibility requirements](open/Q160-request-01.md) | Decide whether one rule respects interacting requirements on the same selection and derive a usable repair when they conflict. |
-| [Choose how to refine a finite view of an object](open/Q161-request-01.md) | Derive the next observation and tell a reader when it warrants stopping, including where no finite refinement decides the reading. |
+| [Choose what a subject makes worth asking](open/Q167-request-01.md) | Derive useful alternatives even when the designer has named neither an outcome nor a kind of question. |
+| [Design a graphical rule for a class of models](open/Q166-request-01.md) | Separate consequences of the theory from regularities of a drawable specimen, with a usable rule and its validity conditions. |
+| [Derive a space for native paths](open/Q169-request-01.md) | Choose where to place objects and show which intermediate positions correspond to actual objects or routes. |
+| [Derive how parts of a drawing must cooperate](open/Q162-request-01.md) | Construct an operation when independent local changes to the marks lose native meaning. |
+| [Discover the kind of assertion a graphical proof needs](open/Q164-request-01.md) | Give the reader a sound inference when the current language cannot express a sufficient reason. |
+| [Identify the calibration needed to judge competing diagrams](open/Q168-request-01.md) | Discover which measurable interaction between marks can change a quality ranking or motivate a repair. |
+| [Inspect a single object without losing necessary evidence](open/Q163-request-01.md) | Derive what to observe or retain when obtaining one reading may destroy the next. |
+| [Choose a repair by the native work it preserves](open/Q165-request-01.md) | Compare plural selections, retained state, restrictions and other feasible remedies by what the reader can still do. |
 
 [Formulation work and research plan](plan.md) · [Methods you can use](../methods.md) · [Capabilities and limits](coverage.md) · [Submit a response](responses/pending/README.md) · [Reviews and original reports](../../archive/README.md)

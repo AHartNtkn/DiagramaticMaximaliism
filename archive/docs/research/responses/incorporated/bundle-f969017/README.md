@@ -1,0 +1,25 @@
+# From a formal subject to graphical operations and evidence
+
+Seven submissions arrived at f969017. Each resolves its issued dispatch for a stated family and access contract. The individual assessments separate what the mathematical source implies from the choices the designer still makes.
+
+| Issued request | Submission | Mathematical review |
+| --- | --- | --- |
+| [Q155](../../../archive/Q155-request-01.md) | [Report](Q155/Q155-resolution.md) · [Original package](Q155/Q155-replay.zip) | [Reader operations](../../../addressed/Q155.md) |
+| [Q156](../../../archive/Q156-request-01.md) | [Report](Q156/Q156-resolved.md) · [Original package](Q156/Q156-resolution.zip) | [Inspections under redraw](../../../addressed/Q156.md) |
+| [Q157](../../../archive/Q157-request-01.md) | [Report](Q157/README.md) · [Original package](Q157/Q157-complete.zip) | [Activities from entailment](../../../addressed/Q157.md) |
+| [Q158](../../../archive/Q158-request-01.md) | [Report](Q158/Q158-resolved.md) · [Original package](Q158/q158-resolution.zip) | [Dictionaries between views](../../../addressed/Q158.md) |
+| [Q159](../../../archive/Q159-request-01.md) | [Report](Q159/Q159-resolved.md) · [Original package](Q159/Q159-resolution.zip) | [Auxiliary assertions](../../../addressed/Q159.md) |
+| [Q160](../../../archive/Q160-request-01.md) | [Report](Q160/Q160-resolution.md) · [Original package](Q160/Q160-complete.zip) | [Persistent joint choices](../../../addressed/Q160.md) |
+| [Q161](../../../archive/Q161-request-01.md) | [Report](Q161/Q161-resolved.md) · [Original package](Q161/Q161-complete.zip) | [Refinable readings](../../../addressed/Q161.md) |
+
+## Decisions on the frontier
+
+Starting from an unspecified use of a formal subject gives a different problem from enumerating ways to support or block a specified outcome. A change in the reader's purpose can change even the kind of object depicted. This led to the activity-discovery dispatch. Starting from axioms admitting many models produces another distinction. A drawable model can validate an inference that the theory does not license. Synthesizing a usable conditional rule across models requires more than checking a proposed law on one specimen or transferring a fixed proof. Both decisions take priority regardless of the availability of computational machinery for a narrower input.
+
+Two results establish expressiveness boundaries worth crossing. Independent register updates can be impossible even when the native operation is elementary. Equations in a fixed family of features can fail to provide a separating invariant at every degree. The missing design decisions concern how parts of a drawing communicate and how to derive a different kind of proof assertion. Each has its own dispatch. Adding one register or increasing the polynomial degree would leave these choices unresolved.
+
+Repeatable interventions and single-specimen inspections carry different promises. Two observations that each work in isolation may destroy each other's evidence. A dispatch asks how to derive a joint protocol and what information can legitimately be retained. A separate quality decision concerns interference between marks. Two access laws can agree on every isolated-mark calibration yet rank whole displays differently on the same native task. This calls for an identifying calibration or a justified limit to the ranking. The joint-choice result supplies a precise optimum when persistent circle marks or covering memory are admissible. Comparing materially different remedies by the uses they preserve has a different completion condition and warrants its own dispatch.
+
+A specific internal handoff settles a cross-view ambiguity. A census of a drawing of the same connected edge selection disposes of six of twelve interpretations. A star determines the common center, while a triangle still needs independently observed anchors to name particular edges. A question about a larger graph family would add little to this decision. In the affine refinement method an independently priced control demonstrates that local progress per unit cost need not minimize total expenditure. There is no single cost optimum without a choice of specimen distribution, margin or worst-case objective. Revisit acquisition optimization when a concrete design supplies that objective and its decision changes despite the available adaptive-planning baselines. [Run the cross-view example](../../../../../../tools/engines/view_dictionaries/README.md#resolve-a-dictionary-using-a-drawing) · [Priced control](../../../addressed/Q161.md)
+
+The medium itself also deserves a distinct request. Distances between all marked objects can be right even when a route through an unmarked point depicts an impossible intermediate state. Native route recovery requires deriving which positions can realize specimens and how the reader can traverse them. Tree realizations, injective hulls and transition graphs are concrete baselines. This goes beyond executing a new operation on an existing portrayal and beyond calibrating the perception of two given layouts.

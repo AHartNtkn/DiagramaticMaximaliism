@@ -1,0 +1,24 @@
+{
+  "format": "redraw-inspections.recipe/1",
+  "domain": "nonnegative_rational",
+  "kinds": ["apricot", "plum", "lime"],
+  "pigments": ["teal"],
+  "emissions": {
+    "apricot": [{"pigment": "teal", "length": 1}],
+    "plum": [{"pigment": "teal", "length": 1}],
+    "lime": [{"pigment": "teal", "length": 1}]
+  },
+  "controls": {
+    "double apricot": {
+      "apricot": [{"kind": "apricot", "quantity":2}],
+      "plum": [{"kind": "plum", "quantity":1}],
+      "lime": [{"kind": "lime", "quantity":1}]
+    },
+    "exchange lime and apricot": {
+      "apricot": [{"kind": "lime", "quantity":1}],
+      "plum": [{"kind": "plum", "quantity":1}],
+      "lime": [{"kind": "apricot", "quantity":1}]
+    }
+  },
+  "task": {"lime": 1}
+}

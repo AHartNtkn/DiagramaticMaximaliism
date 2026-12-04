@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q159 — Reusable visible inferences</title>
+<style>
+:root{color-scheme:light;--ink:#172333;--muted:#526276;--line:#cbd3dc;--blue:#175f9f;--teal:#087665;--purple:#7752a3;--red:#ae343d;--gold:#a56900;--paper:#fff;--soft:#f3f6f9}
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;margin:0 auto;padding:34px 24px 64px}h1{font-size:2.05rem;line-height:1.2;margin:0 0 15px}h2{font-size:1.48rem;line-height:1.3;margin:0 0 12px}h3{font-size:1rem;margin:22px 0 8px}p{margin:10px 0}.lead{max-width:900px}.note{color:var(--muted);font-size:.88rem}.tag{font:600 .75rem/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}.section{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:24px}.figure{border:1px solid var(--line);border-radius:5px;margin:18px 0;background:#fff;overflow:hidden}.figure svg{display:block;width:100%;height:auto}.caption{padding:10px 14px;background:var(--soft);font-size:.86rem;border-top:1px solid var(--line)}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:13px 0}label{display:flex;flex-direction:column;font-size:.86rem;gap:4px}input,select,button{font:inherit;border:1px solid #aab6c4;border-radius:4px;padding:7px 9px;background:#fff;color:var(--ink)}input{min-width:0}input.short{width:98px}.word{min-width:260px;flex:1}.word input{width:100%}select{max-width:100%}button{font-size:.86rem;cursor:pointer;background:var(--soft)}button:hover{background:#e7edf3}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #82b2dc;outline-offset:2px}.status{padding:12px 14px;border-left:4px solid var(--teal);background:#eff8f5;overflow-wrap:anywhere;margin:12px 0}.status.bad{border-left-color:var(--red);background:#fdf0f0}.status.warn{border-left-color:var(--gold);background:#fff8e8}.math{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.94em;white-space:normal;overflow-wrap:anywhere}.proof{display:grid;grid-template-columns:1fr 1fr;gap:14px}.proof>div{background:var(--soft);padding:12px 14px;border-radius:4px}.proof strong{display:block;margin-bottom:5px}.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,1fr);gap:20px;align-items:start}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #dde3e9;vertical-align:top}th{font-weight:600;color:var(--muted)}.matrix-controls{display:grid;grid-template-columns:repeat(2,92px);gap:7px}.matrix-controls input{width:92px}.matrix-controls label{font-size:.78rem}.matrix-group{display:flex;align-items:start;gap:20px;flex-wrap:wrap}.small-formula{font-size:.88rem}.path{max-height:160px;overflow:auto;white-space:normal}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;background:var(--blue)}.legend .red:before{background:var(--red)}.legend .teal:before{background:var(--teal)}.legend .gold:before{background:var(--gold)}.legend .purple:before{background:var(--purple)}details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}summary{cursor:pointer;font-size:.9rem;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.76rem;background:var(--soft);padding:14px;border-radius:4px;max-height:370px;overflow:auto}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{margin-top:25px;font-size:.85rem;color:var(--muted)}.eq{font-size:1.08rem;color:var(--blue);margin:12px 0}.compact{margin:5px 0}.source-label{font:12px ui-monospace,monospace}.cert{color:var(--teal)}.line-note{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}noscript{display:block;background:#fff0d1;padding:18px}
+@media(max-width:750px){main{padding:22px 12px 40px}.section{padding:17px}.proof,.two{grid-template-columns:1fr}.controls{align-items:stretch}.word{min-width:200px}h1{font-size:1.65rem}h2{font-size:1.3rem}}
+@media print{body{background:white}main{max-width:none;padding:0}.section{break-inside:avoid}button,.controls,.matrix-group{display:none}details pre{max-height:none}.figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">Q159 · Exact labels, reusable relations</p>
+<h1>A relation that licenses the next inference</h1>
+<p class="lead">These figures show relations derived from the source operations. Choose a continuation or a new affine use after the figures are prepared. The readback identifies the original quantities and checks the resulting arithmetic exactly.</p>
+<p class="note">SVG coordinates are approximate illustrations. Integer and fraction labels, source identities, and the displayed algebra have exact meanings. The figures are a reader interface for the accompanying proof and certificate checker; they do not independently re-prove the synthesis algorithm.</p>
+</header>
+<noscript>The figures require JavaScript for the late choices and exact fraction readback. The mathematical argument is also provided in Q159-resolved.md.</noscript>
+
+<section class="section" id="modular">
+<p class="tag">1 · Modular continuation</p>
+<h2>The residue class rules out the misleading predecessor</h2>
+<p>Start at <span class="math">0 ∈ ℤ/8</span>. Each original step adds <span class="math">2</span> or <span class="math">−2</span>. The goal is that the current residue differs from <span class="math">7</span>.</p>
+<div class="controls">
+<label>Legal source<select id="mod-source"><option value="mod8">Original: +2 or −2</option><option value="mod8_plus_one">Changed: +2, −2, or +1</option></select></label>
+<label class="word">Fresh word of increments<input id="mod-word" value="+2 +2 -2 +2" spellcheck="false" aria-describedby="mod-help"></label>
+<button id="mod-run" type="button">Read this continuation</button>
+<button id="mod-counter" type="button">Add +1 and reach 7</button>
+</div>
+<p class="note" id="mod-help">Use signed integers separated by spaces or commas, at most 128 steps. An increment not listed in the selected source is rejected. An empty word reads the start state.</p>
+<div id="mod-status" class="status" role="status" aria-live="polite"></div>
+<figure class="figure">
+<svg id="mod-svg" viewBox="0 0 1000 300" role="img" aria-label="Even and odd residue lanes, with the forbidden residue and a failed predecessor marked"></svg>
+<figcaption class="caption" id="mod-caption"></figcaption>
+</figure>
+<div class="proof">
+<div><strong>Derive the mark from the source</strong><div class="math" id="mod-derive"></div></div>
+<div><strong>Use the mark at the next step</strong><div class="math" id="mod-use"></div></div>
+</div>
+<h3>Exact native readback</h3>
+<div id="mod-path" class="math path"></div>
+<details>
+<summary>A locally sufficient fact can still fail at its second use</summary>
+<p>Let <span class="math">J = {0, 2, 3, 4, 6}</span>. It includes <span class="math">0</span>, and every one-step <span class="math">±2</span> successor of a state in <span class="math">J</span> differs from <span class="math">7</span>. But <span class="math">3 → 5</span> leaves <span class="math">J</span>, and a further <span class="math">+2</span> reaches <span class="math">7</span>. The proposed reuse lacks preservation. This is a counterexample to that reuse; <span class="math">3</span> is unreachable in the original source.</p>
+</details>
+<details><summary>Embedded source and arithmetic certificate</summary><pre id="mod-data"></pre></details>
+</section>
+
+<section class="section" id="plane">
+<p class="tag">2 · Plane continuation</p>
+<h2>The derived quadratic controls a fresh projection</h2>
+<p>The operation is given by a rational matrix <span class="math">Tₜ</span>, for any real parameter <span class="math">t</span>, together with the half-turn. The drawing shows its derived quadratic equality. No coordinate of a point is inferred from its pixel position.</p>
+<div class="controls">
+<label>Independently specified source<select id="plane-source"><option value="rotations">All rotations: unit circle</option><option value="scaled_rotations">Changed matrices: scaled ellipse</option><option value="sheared_rotations">Changed matrices: sheared ellipse</option></select></label>
+<label>Parameter numerator<input id="plane-num" class="short" value="1" inputmode="numeric"></label>
+<label>Parameter denominator<input id="plane-den" class="short" value="2" inputmode="numeric"></label>
+<label>Continuation<select id="plane-action"><option value="parameter">Tₜ (legal)</option><option value="half_turn">Half-turn (legal)</option><option value="dilation">Add dilation ×2 (changed source)</option></select></label>
+<button id="plane-run" type="button">Read this continuation</button>
+</div>
+<div id="plane-status" class="status" role="status" aria-live="polite"></div>
+<div class="legend"><span>Actual successor</span><span class="gold">Original bound</span><span class="red">Misleading predecessor and its successor</span></div>
+<figure class="figure">
+<svg id="plane-svg" viewBox="0 0 1000 470" role="img" aria-label="A derived ellipse, its coordinate bound, and an exact selected successor"></svg>
+<figcaption class="caption" id="plane-caption"></figcaption>
+</figure>
+<div class="two">
+<div>
+<h3>Source and derived mark</h3>
+<p class="math" id="plane-matrix"></p>
+<p class="math eq" id="plane-equation"></p>
+<p class="math small-formula" id="plane-pullback"></p>
+<p class="math small-formula" id="plane-bound"></p>
+</div>
+<div>
+<h3>Exact native readback</h3>
+<table><tbody id="plane-values"></tbody></table>
+</div>
+</div>
+<details>
+<summary>Why the half-plane alone fails, and what the stronger mark allows</summary>
+<p id="plane-failure"></p>
+<p>The quadratic equality licenses the same coordinate bound after every legal continuation, including one chosen after this figure was prepared. The inequality obtained by replacing equality with <span class="math">≤</span> also proves the coordinate bound, but does not prove the exact quadratic value. A drawn boundary is not being claimed necessary in every possible proof language.</p>
+</details>
+<details><summary>Embedded native matrices and synthesized certificate</summary><pre id="plane-data"></pre></details>
+</section>
+
+<section class="section" id="static">
+<p class="tag">3 · Static use with identified endpoints</p>
+<h2>Two midpoint displacements use the same named diagonal</h2>
+<p>Four points have source IDs <span class="math">P0, P1, P2, P3</span>. The source defines <span class="math">Mᵢ = (Pᵢ + Pᵢ₊₁)/2</span>, with cyclic indices. The synthesized relation licenses equality of two directed displacements, and therefore equality of their lengths.</p>
+<div class="matrix-group">
+<div><h3>Fresh linear part B</h3><div class="matrix-controls">
+<label>B₁₁<input id="b11" value="1"></label><label>B₁₂<input id="b12" value="0"></label>
+<label>B₂₁<input id="b21" value="0"></label><label>B₂₂<input id="b22" value="1"></label>
+</div></div>
+<div><h3>Fresh translation b</h3><div class="matrix-controls">
+<label>b₁<input id="shift1" value="0"></label><label>b₂<input id="shift2" value="0"></label>
+</div></div>
+<div><h3>Apply Pᵢ′ = B Pᵢ + b</h3><div class="controls">
+<button id="static-run" type="button">Read this static use</button><button id="static-shear" type="button">Shear and translate</button><button id="static-collapse" type="button">Coincide all points</button><button id="static-reset" type="button">Reset</button>
+</div></div>
+</div>
+<p class="note">Inputs may be integers, fractions, or terminating decimals. Singular matrices are permitted. This widget varies a fixed quadruple by an affine map; the source certificate itself applies to every quadruple of points.</p>
+<div id="static-status" class="status" role="status" aria-live="polite"></div>
+<div class="legend"><span class="gold">P0′ → P2′</span><span class="teal">M0′ → M1′</span><span class="purple">M3′ → M2′</span></div>
+<figure class="figure">
+<svg id="static-svg" viewBox="0 0 1000 440" role="img" aria-label="A quadrilateral and the equal midpoint-side displacement vectors"></svg>
+<figcaption class="caption">The two colored arrows denote exact vector differences between their labelled endpoints. The orange arrow denotes the single source diagonal <span class="math">P0′ → P2′</span>. Coincident coordinates do not identify distinct source IDs.</figcaption>
+</figure>
+<div class="proof">
+<div><strong>Derived relation and local readback</strong><p class="math compact">M0 − M1 + M2 − M3 = 0</p><p class="math compact">2(M1′ − M0′) = P2′ − P0′<br>2(M2′ − M3′) = P2′ − P0′</p><p class="note">Both uses refer to the same <span class="math">P0′</span> and the same <span class="math">P2′</span>.</p></div>
+<div><strong>Fresh equality and length judgment</strong><div id="static-vectors" class="math"></div></div>
+</div>
+<h3>Recover the source IDs and their exact values</h3>
+<table><thead><tr><th>Source ID</th><th>Original coordinate</th><th>Value after the selected map</th><th>Native definition</th></tr></thead><tbody id="static-values"></tbody></table>
+<details>
+<summary>What fails when two local midpoint lemmas use different endpoints?</summary>
+<p>Keep <span class="math">M0=(P0+P1)/2</span> and <span class="math">M1=(P1+P2)/2</span>, so the first half-diagonal identity is valid. Change the last midpoint to <span class="math">M3=(P3+Q0)/2</span>, where <span class="math">Q0=P0+(2,0)</span> has a distinct source ID. The other local identity is then <span class="math">2(M2−M3)=P2−Q0</span>. It cannot be reused with <span class="math">P0</span> substituted for <span class="math">Q0</span>.</p>
+<p class="math">On the original coordinates: M1−M0=(5/2,1), M2−M3=(3/2,1). Their squared lengths are 29/4 and 13/4.</p>
+<p>The independent local midpoint calculations remain valid. The claimed common-diagonal conclusion fails because their endpoint IDs differ.</p>
+</details>
+<details><summary>Embedded source incidence and synthesized relation</summary><pre id="static-data"></pre></details>
+</section>
+<footer>All late-input arithmetic in this page uses reduced fractions of JavaScript BigInts. Matrix identities and source-wide completeness are proved and checked in the accompanying report and Python package. No network access or external library is needed to use this page.</footer>
+</main>
+<script type="application/json" id="example-data">{"mod8":{"source":{"kind":"modular","modulus":8,"start":0,"increments":[2,-2],"target":7},"gcd":2,"bezout":[0,0,-1]},"mod8_plus_one":{"source":{"kind":"modular","modulus":8,"start":0,"increments":[2,-2,1],"target":7},"gcd":1,"bezout":[0,0,0,1]},"rotations":{"source":{"kind":"affine","variables":["x","y"],"degree":2,"initial":[[1,0]],"operations":[{"name":"parameter_rotation","numerator":[[[1,0],[0,1]],[[0,-2],[2,0]],[[-1,0],[0,-1]]],"denominator":[1,0,1]},{"name":"half_turn","matrix":[[-1,0],[0,-1]]}],"failed_predecessors":[[0,2]],"goal":{"kind":"linear_upper","direction":[1,0],"bound":1}},"features":[[0,0],[1,0],[0,1],[2,0],[1,1],[0,2]],"equations":[["1","0","0","-1","0","-1"]],"selected_equations":[["1","0","0","-1","0","-1"]],"selected_pullbacks":[[["1"]],[["0"]],[["2"]],[["0"]],[["1"]],[["1"]]],"goal_certificate":{"kind":"ellipsoid_support","equation_index":0,"sign":"-1","quadratic":[["1","0"],["0","1"]],"linear":["0","0"],"constant":"-1","lower":[["1","0"],["0","1"]],"diagonal":["1","1"],"inverse":[["1","0"],["0","1"]],"center":["0","0"],"radius_squared":"1","direction":["1","0"],"bound":"1","gap":"1","support_squared":"1","proved":true,"scope":"This one derived ellipsoid; false means no proof by this certificate, not source unsafety","selected_row_coordinates":["1"]}},"scaled_rotations":{"source":{"kind":"affine","variables":["x","y"],"degree":2,"initial":[[2,0]],"operations":[{"name":"parameter_rotation","numerator":[[[1,0],[0,1]],[[0,-4],[1,0]],[[-1,0],[0,-1]]],"denominator":[1,0,1]},{"name":"half_turn","matrix":[[-1,0],[0,-1]]}],"failed_predecessors":[[0,2]],"goal":{"kind":"linear_upper","direction":[1,0],"bound":2}},"features":[[0,0],[1,0],[0,1],[2,0],[1,1],[0,2]],"equations":[["4","0","0","-1","0","-4"]],"selected_equations":[["4","0","0","-1","0","-4"]],"selected_pullbacks":[[["1"]],[["0"]],[["2"]],[["0"]],[["1"]],[["1"]]],"goal_certificate":{"kind":"ellipsoid_support","equation_index":0,"sign":"-1","quadratic":[["1","0"],["0","4"]],"linear":["0","0"],"constant":"-4","lower":[["1","0"],["0","1"]],"diagonal":["1","4"],"inverse":[["1","0"],["0","1/4"]],"center":["0","0"],"radius_squared":"4","direction":["1","0"],"bound":"2","gap":"2","support_squared":"4","proved":true,"scope":"This one derived ellipsoid; false means no proof by this certificate, not source unsafety","selected_row_coordinates":["1"]}},"sheared_rotations":{"source":{"kind":"affine","variables":["x","y"],"degree":2,"initial":[[2,0]],"operations":[{"name":"parameter_rotation","numerator":[[[1,0],[0,1]],[[1,-5],[1,-1]],[[-1,0],[0,-1]]],"denominator":[1,0,1]},{"name":"half_turn","matrix":[[-1,0],[0,-1]]}],"failed_predecessors":[[0,2]],"goal":{"kind":"linear_upper","direction":[1,0],"bound":3}},"features":[[0,0],[1,0],[0,1],[2,0],[1,1],[0,2]],"equations":[["4","0","0","-1","2","-5"]],"selected_equations":[["4","0","0","-1","2","-5"]],"selected_pullbacks":[[["1"]],[["0"]],[["2"]],[["0"]],[["1"]],[["1"]]],"goal_certificate":{"kind":"ellipsoid_support","equation_index":0,"sign":"-1","quadratic":[["1","-1"],["-1","5"]],"linear":["0","0"],"constant":"-4","lower":[["1","0"],["-1","1"]],"diagonal":["1","4"],"inverse":[["5/4","1/4"],["1/4","1/4"]],"center":["0","0"],"radius_squared":"4","direction":["1","0"],"bound":"3","gap":"3","support_squared":"5","proved":true,"scope":"This one derived ellipsoid; false means no proof by this certificate, not source unsafety","selected_row_coordinates":["1"]}},"midpoint4":{"source":{"kind":"static","source_ids":["P0","P1","P2","P3"],"output_ids":["M0","M1","M2","M3"],"matrix":[["1/2","1/2","0","0"],["0","1/2","1/2","0"],["0","0","1/2","1/2"],["1/2","0","0","1/2"]]},"features":["1","M0","M1","M2","M3"],"equations":[["0","1","-1","1","-1"]]}}</script>
+<script>
+"use strict";
+(function(){
+const DATA=JSON.parse(document.getElementById("example-data").textContent);
+const abs=n=>n<0n?-n:n;
+function gcd(a,b){a=abs(a);b=abs(b);while(b){const r=a%b;a=b;b=r;}return a;}
+class Q{
+  constructor(n,d=1n){n=BigInt(n);d=BigInt(d);if(d===0n)throw Error("A denominator must be nonzero.");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);this.n=n/g;this.d=d/g;}
+  static of(x){if(x instanceof Q)return x;if(typeof x==="bigint"||typeof x==="number")return new Q(x);return Q.parse(String(x));}
+  static parse(s){s=String(s).trim();if(s.length>100)throw Error("Use at most 100 characters per exact number.");if(/^[+-]?\d+$/.test(s))return new Q(BigInt(s));let m=s.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);if(m)return new Q(BigInt(m[1]),BigInt(m[2]));m=s.match(/^([+-]?)(\d*)\.(\d+)$/);if(m){const n=BigInt((m[2]||"0")+m[3]);return new Q(m[1]==="-"?-n:n,10n**BigInt(m[3].length));}throw Error("Enter an integer, a fraction such as 3/5, or a terminating decimal.");}
+  add(b){b=Q.of(b);return new Q(this.n*b.d+b.n*this.d,this.d*b.d);}
+  sub(b){return this.add(Q.of(b).neg());}
+  mul(b){b=Q.of(b);return new Q(this.n*b.n,this.d*b.d);}
+  div(b){b=Q.of(b);return new Q(this.n*b.d,this.d*b.n);}
+  neg(){return new Q(-this.n,this.d);}
+  eq(b){b=Q.of(b);return this.n===b.n&&this.d===b.d;}
+  le(b){b=Q.of(b);return this.n*b.d<=b.n*this.d;}
+  str(){return this.d===1n?String(this.n):this.n+"/"+this.d;}
+  num(){const n=Number(this.n),d=Number(this.d);if(Number.isFinite(n)&&Number.isFinite(d))return n/d;const a=abs(this.n).toString(),b=this.d.toString();const v=Number(a.slice(0,15))/Number(b.slice(0,15))*10**(a.length-b.length);return this.n<0n?-v:v;}
+}
+const q=x=>Q.of(x),zero=()=>new Q(0n),one=()=>new Q(1n);
+const vadd=(a,b)=>a.map((x,i)=>q(x).add(b[i]));
+const vsub=(a,b)=>a.map((x,i)=>q(x).sub(b[i]));
+const vscale=(a,c)=>a.map(x=>q(x).mul(c));
+const dot=(a,b)=>a.reduce((s,x,i)=>s.add(q(x).mul(b[i])),zero());
+const matvec=(a,v)=>a.map(row=>dot(row,v));
+const vstr=v=>"("+v.map(x=>q(x).str()).join(", ")+")";
+const eqv=(a,b)=>a.length===b.length&&a.every((x,i)=>q(x).eq(b[i]));
+const poly=(a,t)=>a.reduceRight((s,c)=>s.mul(t).add(c),zero());
+const el=id=>document.getElementById(id);
+const set=(id,s)=>el(id).textContent=s;
+function status(id,s,cls=""){const e=el(id);e.className="status"+(cls?" "+cls:"");e.textContent=s;}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function exactInt(s){s=String(s).trim();if(!/^[+-]?\d+$/.test(s)||s.length>40)throw Error("Use an integer with at most 40 characters for each parameter part.");return BigInt(s);}
+const numstr=x=>Number(x.toFixed(2)).toString();
+function marker(id,color){return `<marker id="${id}" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="${color}"/></marker>`;}
+function arrowhead(u,v,color,size=12){const dx=v[0]-u[0],dy=v[1]-u[1],length=Math.hypot(dx,dy);if(length<1e-10)return "";const ux=dx/length,uy=dy/length,bx=v[0]-size*ux,by=v[1]-size*uy,w=size*.42;return `<polygon points="${v[0]},${v[1]} ${bx-w*uy},${by+w*ux} ${bx+w*uy},${by-w*ux}" fill="${color}"/>`;}
+function svgtext(x,y,s,color="#172333",size=15,extra=""){return `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-family="system-ui,sans-serif" ${extra}>${esc(s)}</text>`;}
+function circle(x,y,r,fill,stroke="#fff",sw=2){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;}
+function sourceText(data){return JSON.stringify(data,null,2);}
+
+function modularRead(source,word){
+ const tokens=word.trim()?word.trim().split(/[\s,]+/):[];
+ if(tokens.length>128)throw Error("This figure accepts at most 128 steps per word.");
+ const allowed=source.increments.map(BigInt),m=BigInt(source.modulus),steps=[];
+ let x=BigInt(source.start);const states=[x];
+ for(let i=0;i<tokens.length;i++){
+  const a=exactInt(tokens[i]);
+  if(!allowed.some(b=>a===b))throw Error("Step "+(i+1)+" is "+a+", which is not legal in the selected source.");
+  x=((x+a)%m+m)%m;steps.push(a);states.push(x);
+ }
+ return {states,steps,endpoint:x,safe:states.every(s=>s!==BigInt(source.target))};
+}
+function drawModular(result,changed){
+ const xs=[195,385,575,765],ye=88,yo=216;
+ let s=`<defs>${marker("mod-blue","#175f9f")}${marker("mod-red","#ae343d")}</defs>`;
+ s+=`<rect x="145" y="45" width="690" height="90" rx="30" fill="#edf7f4"/><rect x="145" y="173" width="690" height="90" rx="30" fill="#f6f6f6"/>`;
+ s+=svgtext(25,ye+5,"x ≡ 0 (mod 2)","#087665",16)+svgtext(25,yo+5,"x ≡ 1 (mod 2)","#697481",16);
+ if(!changed){
+  for(let i=0;i<3;i++){const a=[xs[i]+24,ye],b=[xs[i+1]-24,ye];s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#175f9f" stroke-width="2"/>`+arrowhead(a,b,"#175f9f")+arrowhead(b,a,"#175f9f");}
+  s+=`<path d="M${xs[3]},${ye-24} C${xs[3]},10 ${xs[0]},10 ${xs[0]},${ye-24}" fill="none" stroke="#175f9f" stroke-width="2"/>`+arrowhead([xs[3],ye-35],[xs[3],ye-24],"#175f9f")+arrowhead([xs[0],ye-35],[xs[0],ye-24],"#175f9f");
+  s+=svgtext(465,58,"legal ±2", "#175f9f",14);
+  s+=`<line x1="${xs[2]+25}" y1="${yo}" x2="${xs[3]-25}" y2="${yo}" stroke="#ae343d" stroke-width="2" stroke-dasharray="6 4"/>`+arrowhead([xs[2]+25,yo],[xs[3]-25,yo],"#ae343d");
+  s+=svgtext(650,yo-17,"+2", "#ae343d",15);
+  s+=svgtext(870,205,"5 ≠ 7 is true", "#ae343d",13)+svgtext(870,226,"5 is unreachable", "#ae343d",13);
+ } else {
+  s+=svgtext(400,29,"+1 changes parity: the old mark is not preserved", "#ae343d",15);
+  for(let i=0;i<4;i++)s+=`<line x1="${xs[i]}" y1="${ye+25}" x2="${xs[i]}" y2="${yo-25}" stroke="#ae343d" stroke-width="2"/>`+arrowhead([xs[i],ye+25],[xs[i],yo-25],"#ae343d");
+  s+=svgtext(850,151,"added +1", "#ae343d",15);
+ }
+ for(let i=0;i<4;i++)for(let lane=0;lane<2;lane++){
+  const n=2*i+lane,y=lane?yo:ye,hit=result.states.some(v=>v===BigInt(n)),end=result.endpoint===BigInt(n);
+  const color=n===7?"#ae343d":hit?"#087665":lane?"#8b949e":"#175f9f";
+  if(end)s+=circle(xs[i],y,29,"none",color,3);
+  s+=circle(xs[i],y,22,color)+svgtext(xs[i],y+6,n,"#fff",18,'text-anchor="middle"');
+ }
+ s+=svgtext(195,ye+48,"start 0", "#526276",13,'text-anchor="middle"');
+ s+=svgtext(765,yo+48,"forbidden 7", "#ae343d",13,'text-anchor="middle"');
+ el("mod-svg").innerHTML=s;
+}
+function runModular(){
+ const name=el("mod-source").value,data=DATA[name],changed=name!=="mod8";
+ try{
+  const r=modularRead(data.source,el("mod-word").value);
+  drawModular(r,changed);
+  status("mod-status",(changed?"Changed source. ":"Original source. ")+"This word ends at "+r.endpoint+". "+(r.safe?"Every state in the selected word differs from 7.":"The selected legal word visits 7, so the universal claim is false for this source."),r.safe?(changed?"warn":""):"bad");
+  set("mod-path",r.states.map((v,i)=>i===0?String(v):" —["+(r.steps[i-1]>=0n?"+":"")+r.steps[i-1]+"]→ "+v).join(""));
+  set("mod-derive",changed?"gcd(8, 2, −2, 1) = 1. Every residue satisfies x ≡ 0 (mod 1). This mark excludes no target.":"gcd(8, 2, −2) = 2. 8 = 2·4, 2 = 2·1, −2 = 2·(−1); Bézout: 2 = −1·(−2).");
+  set("mod-use",changed?"The added +1 maps 0 to 1 and changes parity. Its repeated use gives a genuine path from 0 to 7.":"If x = 2k, then (x ± 2) mod 8 = 2(k ± 1 − 4q). The next residue is even. Since 7 is odd, it is excluded.");
+  set("mod-caption",changed?"The vertical arrows are newly legal +1 steps. Selecting this source changes the mathematical premise; the even-class proof no longer applies.":"The green lane is justified by divisibility of every native increment and the modulus. The red step is admitted by x ≠ 7 alone, but its predecessor is excluded by the derived mark.");
+  set("mod-data",sourceText(data));
+ }catch(e){status("mod-status",e.message+" The displayed previous readback has not been updated.","bad");}
+}
+
+function parameterMatrix(source,t){
+ const op=source.operations.find(o=>o.numerator);
+ if(!op)throw Error("No parameter operation in this source.");
+ const den=poly(op.denominator,t);if(den.eq(0))throw Error("Undefined source operation at this parameter.");
+ return Array.from({length:2},(_,i)=>Array.from({length:2},(_,j)=>poly(op.numerator.map(a=>a[i][j]),t).div(den)));
+}
+function planeRead(name,t,action){
+ const data=DATA[name],source=data.source,start=source.initial[0].map(q),cert=data.goal_certificate;
+ let matrix;
+ if(action==="dilation")matrix=[[q(2),q(0)],[q(0),q(2)]];
+ else if(action==="half_turn")matrix=source.operations.find(o=>o.name==="half_turn").matrix.map(r=>r.map(q));
+ else matrix=parameterMatrix(source,t);
+ const point=matvec(matrix,start),Qm=cert.quadratic.map(r=>r.map(q)),norm=dot(point,matvec(Qm,point)),radius=q(cert.radius_squared);
+ const ghost=[q(0),q(2)],ghostNext=matvec(parameterMatrix(source,q(-1)),ghost);
+ const eq=norm.eq(radius),safe=point[0].le(source.goal.bound);
+ return {data,source,start,cert,matrix,point,Qm,norm,radius,eq,safe,ghost,ghostNext,action,t};
+}
+function equationLabel(name){
+ const data=DATA[name],certificate=data.goal_certificate,sign=q(certificate.sign);
+ const row=data.equations[certificate.equation_index].map(c=>q(c).mul(sign));
+ const variables=data.source.variables,parts=[];let constant=zero();
+ for(let i=0;i<row.length;i++){
+  const coefficient=row[i],powers=data.features[i];
+  if(coefficient.eq(0))continue;
+  if(powers.every(p=>p===0)){constant=constant.add(coefficient);continue;}
+  const factors=powers.map((p,j)=>p===0?"":variables[j]+(p===1?"":p===2?"²":p===3?"³":"^"+p)).filter(Boolean);
+  const magnitude=coefficient.n<0n?coefficient.neg():coefficient;
+  const term=(magnitude.eq(1)?"":magnitude.str()+"·")+factors.join("·");
+  parts.push((parts.length?(coefficient.n<0n?" − ":" + "):(coefficient.n<0n?"−":""))+term);
+ }
+ return (parts.join("")||"0")+" = "+constant.neg().str();
+}
+function fitPlot(points,w,h,pad=62){
+ let minx=Math.min(...points.map(p=>p[0])),maxx=Math.max(...points.map(p=>p[0])),miny=Math.min(...points.map(p=>p[1])),maxy=Math.max(...points.map(p=>p[1]));
+ if(![minx,maxx,miny,maxy].every(Number.isFinite))throw Error("These numbers are too large for the approximate drawing; exact values are still mathematically valid. Use smaller display inputs.");
+ let dx=maxx-minx,dy=maxy-miny;if(dx<1e-10){minx-=1;maxx+=1;dx=2;}if(dy<1e-10){miny-=1;maxy+=1;dy=2;}
+ const scale=Math.min((w-2*pad)/dx,(h-2*pad)/dy),cx=(minx+maxx)/2,cy=(miny+maxy)/2;
+ return {p:p=>[w/2+(p[0]-cx)*scale,h/2-(p[1]-cy)*scale],scale,minx,maxx,miny,maxy};
+}
+function drawPlane(r){
+ const w=1000,h=470,Qm=r.Qm.map(row=>row.map(x=>x.num())),rad=r.radius.num(),a=Qm[0][0],b=Qm[0][1],c=Qm[1][1],low=c-b*b/a;
+ const curve=Array.from({length:181},(_,i)=>{const th=2*Math.PI*i/180,y=Math.sqrt(rad/low)*Math.sin(th);return[Math.sqrt(rad/a)*Math.cos(th)-b/a*y,y];});
+ const actual=r.point.map(x=>x.num()),start=r.start.map(x=>x.num()),ghost=r.ghost.map(x=>x.num()),gn=r.ghostNext.map(x=>x.num()),bound=Number(r.source.goal.bound);
+ const f=fitPlot([...curve,actual,start,ghost,gn,[bound,0],[0,0]],w,h,70),p=f.p;
+ const [ox,oy]=p([0,0]),[bx]=p([bound,0]);
+ let s=`<defs>${marker("plane-blue","#175f9f")}${marker("plane-red","#ae343d")}</defs>`;
+ if(bx<w)s+=`<rect x="${Math.max(0,bx)}" y="16" width="${Math.max(0,w-bx)}" height="${h-32}" fill="#fcf1ef"/>`;
+ s+=`<line x1="25" y1="${oy}" x2="${w-25}" y2="${oy}" stroke="#a9b3bf"/><line x1="${ox}" y1="20" x2="${ox}" y2="${h-25}" stroke="#a9b3bf"/>`;
+ s+=svgtext(w-29,oy-8,"x","#526276",15)+svgtext(ox+10,26,"y","#526276",15);
+ const curvepath=curve.map((v,i)=>{const z=p(v);return(i?"L":"M")+z.map(numstr).join(",");}).join(" ");
+ s+=`<path d="${curvepath} Z" fill="#eaf4fb" fill-opacity=".65" stroke="#175f9f" stroke-width="2.4"/>`;
+ s+=`<line x1="${bx}" y1="22" x2="${bx}" y2="${h-24}" stroke="#a56900" stroke-width="2" stroke-dasharray="7 4"/>`+svgtext(bx+8,44,"x = "+bound,"#a56900",15);
+ const aa=p(actual),st=p(start),gg=p(ghost),hh=p(gn),proj=p([actual[0],0]);
+ s+=`<line x1="${gg[0]}" y1="${gg[1]}" x2="${hh[0]}" y2="${hh[1]}" stroke="#ae343d" stroke-width="2" stroke-dasharray="5 4"/>`+arrowhead(gg,hh,"#ae343d",15);
+ s+=circle(gg[0],gg[1],6,"#fff","#ae343d",2)+circle(hh[0],hh[1],6,"#fff","#ae343d",2);
+ s+=svgtext(gg[0]+11,gg[1]-12,"spurious predecessor "+vstr(r.ghost),"#ae343d",13);
+ s+=svgtext(Math.min(w-170,hh[0]+11),hh[1]+25,"T₋₁: "+vstr(r.ghostNext),"#ae343d",13);
+ s+=`<line x1="${aa[0]}" y1="${aa[1]}" x2="${proj[0]}" y2="${proj[1]}" stroke="#175f9f" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+ s+=circle(st[0],st[1],5,"#fff","#526276",2)+svgtext(st[0]-12,st[1]+28,"start "+vstr(r.start),"#526276",13,'text-anchor="end"');
+ s+=circle(aa[0],aa[1],7,r.action==="dilation"?"#ae343d":"#175f9f");
+ let labelX=aa[0]+12,labelY=aa[1]-13,anchor="start";if(aa[0]>w*.65){labelX=aa[0]-13;anchor="end";}
+ const plabel=vstr(r.point);s+=svgtext(labelX,labelY,plabel.length<60?plabel:"selected exact point (see table)",r.action==="dilation"?"#ae343d":"#175f9f",14,`text-anchor="${anchor}"`);
+ s+=svgtext(30,h-22,"The red move starts outside the derived ellipse.","#ae343d",13);
+ el("plane-svg").innerHTML=s;
+}
+function matrixLabel(matrix){return "["+matrix.map(row=>row.map(v=>q(v).str()).join(", ")).join("; ")+"]";}
+function runPlane(){
+ try{
+  const name=el("plane-source").value,t=new Q(exactInt(el("plane-num").value),exactInt(el("plane-den").value)),action=el("plane-action").value,r=planeRead(name,t,action),bound=r.source.goal.bound;
+  if(action!=="dilation"&&(!r.eq||!r.safe))throw Error("The exact certificate reading failed; no inference is licensed.");
+  drawPlane(r);
+  const message=action==="dilation"?"Changed source: dilation ×2 has been added. It sends the start to "+vstr(r.point)+", whose first coordinate exceeds "+bound+". This is a genuine counterexample to the changed source.":"Legal continuation. The exact successor is "+vstr(r.point)+". Its derived quadratic value is "+r.norm.str()+", so its first coordinate is at most "+bound+".";
+  status("plane-status",message,action==="dilation"?"bad":"");
+  set("plane-equation",equationLabel(name));
+  set("plane-matrix","t = "+t.str()+"; selected matrix = "+matrixLabel(r.matrix));
+  set("plane-pullback","The generated row e = ("+r.data.selected_equations[0].join(", ")+") acts on (1,x,y,x²,xy,y²). The certified pullback is (1+t²)² e(Tₜp) = (1+2t²+t⁴)e(p); the half-turn also preserves e.");
+  set("plane-bound","For any p satisfying the displayed mark: (x)² ≤ (pᵀQp)·(Q⁻¹)₁₁ = "+r.cert.support_squared+" ≤ "+q(bound).mul(bound).str()+". Since "+bound+" ≥ 0, x ≤ "+bound+".");
+  const vals=[["Source start",vstr(r.start)],["Selected parameter",t.str()],["Selected successor",vstr(r.point)],["Quadratic value",r.norm.str()],["Required quadratic value",r.radius.str()],["Equality preserved?",r.eq?"yes":"no — changed operation"],["First coordinate ≤ "+bound+"?",r.safe?"yes":"no"]];
+  el("plane-values").innerHTML=vals.map(([a,b])=>`<tr><th>${esc(a)}</th><td class="math">${esc(b)}</td></tr>`).join("");
+  set("plane-failure","The state "+vstr(r.ghost)+" satisfies x ≤ "+bound+". The legal operation T₋₁ sends it to "+vstr(r.ghostNext)+", which violates that bound. Its quadratic value differs from the start's, so the derived mark excludes it. No legal history from the start is asserted for this misleading predecessor.");
+  set("plane-caption",action==="dilation"?"The solid red successor is reached from the actual start by the newly added dilation. Its failure differs from the red step from the misleading predecessor, which was never reachable under the original source.":"The blue point is obtained by the selected exact source operation. Its vertical projection gives the coordinate used in the goal; the preserved quadratic bounds that projection for every legal parameter.");
+  set("plane-data",sourceText(r.data));
+ }catch(e){status("plane-status",e.message+" The previous readback has not been updated.","bad");}
+}
+
+const ORIGINAL=[[0,0],[1,3],[5,2],[4,-2]].map(v=>v.map(q));
+function staticRead(B,shift){
+ const P=ORIGINAL.map(p=>vadd(matvec(B,p),shift));
+ const source=DATA.midpoint4.source;
+ const M=source.matrix.map(row=>[0,1].map(j=>dot(row,P.map(p=>p[j]))));
+ const v=vsub(M[1],M[0]),w=vsub(M[2],M[3]),diag=vsub(P[2],P[0]);
+ return {B,shift,P,M,v,w,diag,normV:dot(v,v),normW:dot(w,w),valid:eqv(v,w)&&eqv(vscale(v,2),diag)};
+}
+function drawStatic(r){
+ const points=[...r.P,...r.M].map(v=>v.map(x=>x.num())),f=fitPlot(points,1000,440,80),p=f.p;
+ let s=`<defs>${marker("st-teal","#087665")}${marker("st-purple","#7752a3")}${marker("st-gold","#a56900")}</defs>`;
+ const P=r.P.map(v=>p(v.map(x=>x.num()))),M=r.M.map(v=>p(v.map(x=>x.num())));
+ s+=`<path d="${P.map((v,i)=>(i?"L":"M")+v.map(numstr).join(",")).join(" ")} Z" fill="#f5f7fa" stroke="#8c99a8" stroke-width="1.8"/>`;
+ s+=`<path d="${M.map((v,i)=>(i?"L":"M")+v.map(numstr).join(",")).join(" ")} Z" fill="none" stroke="#c1ceda" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ const line=(u,v,color,id,sw)=>`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="${color}" stroke-width="${sw}"/>`+arrowhead(u,v,color,16);
+ s+=line(P[0],P[2],"#a56900","st-gold",2.4)+line(M[0],M[1],"#087665","st-teal",3.5)+line(M[3],M[2],"#7752a3","st-purple",3.5);
+ const all=[...P,...M],counts=new Map();
+ for(let i=0;i<all.length;i++){
+  const z=all[i],key=z.map(a=>a.toFixed(5)).join(","),seen=counts.get(key)||0;counts.set(key,seen+1);
+  const isM=i>=4,name=(isM?"M":"P")+(i%4)+"′";
+  const color=isM?"#175f9f":"#526276";
+  s+=circle(z[0],z[1],isM?5:5.5,isM?"#175f9f":"#fff",color,1.5);
+  const offset=seen===0?[11,-11]:[17+32*(seen%3),-14-18*Math.floor((seen+1)/3)];
+  s+=svgtext(z[0]+offset[0],z[1]+offset[1],name,color,14);
+ }
+ if(counts.size<8)s+=svgtext(30,405,"Some plotted coordinates coincide. The source IDs remain distinct; exact rows below give their values.","#526276",13);
+ else s+=svgtext(30,405,"Both colored vectors equal one half of the single named diagonal P0′ → P2′.","#526276",13);
+ el("static-svg").innerHTML=s;
+}
+function readStaticInputs(){return {B:[["b11","b12"],["b21","b22"]].map(row=>row.map(id=>Q.parse(el(id).value))),shift:["shift1","shift2"].map(id=>Q.parse(el(id).value))};}
+function runStatic(){
+ try{
+  const {B,shift}=readStaticInputs(),r=staticRead(B,shift);if(!r.valid)throw Error("The exact source identity failed; no inference is licensed.");
+  drawStatic(r);
+  status("static-status","For this fresh map, both directed displacements are "+vstr(r.v)+". Their squared lengths are both "+r.normV.str()+". The equality follows from the same source endpoints P0′ and P2′, including when the map is singular.");
+  set("static-vectors","M1′ − M0′ = "+vstr(r.v)+"\nM2′ − M3′ = "+vstr(r.w)+"\nP2′ − P0′ = "+vstr(r.diag)+"\nSquared lengths: "+r.normV.str()+" = "+r.normW.str());
+  el("static-vectors").style.whiteSpace="pre-line";
+  const rows=r.P.map((v,i)=>["P"+i, vstr(ORIGINAL[i]),vstr(v),"P"+i+"′ = B P"+i+" + b"]);
+  r.M.forEach((v,i)=>{const original=vscale(vadd(ORIGINAL[i],ORIGINAL[(i+1)%4]),q("1/2"));rows.push(["M"+i,vstr(original),vstr(v),"M"+i+"′ = (P"+i+"′ + P"+(i+1)%4+"′)/2"]);});
+  el("static-values").innerHTML=rows.map(row=>"<tr>"+row.map(cell=>`<td class="math">${esc(cell)}</td>`).join("")+"</tr>").join("");
+  set("static-data",sourceText(DATA.midpoint4));
+ }catch(e){status("static-status",e.message+" The previous readback has not been updated.","bad");}
+}
+function setStatic(values){["b11","b12","b21","b22","shift1","shift2"].forEach((id,i)=>el(id).value=values[i]);runStatic();}
+el("mod-run").addEventListener("click",runModular);el("mod-source").addEventListener("change",runModular);
+el("mod-counter").addEventListener("click",()=>{el("mod-source").value="mod8_plus_one";el("mod-word").value="+1 +1 +1 +1 +1 +1 +1";runModular();});
+el("plane-run").addEventListener("click",runPlane);el("plane-source").addEventListener("change",runPlane);el("plane-action").addEventListener("change",runPlane);
+el("static-run").addEventListener("click",runStatic);
+el("static-shear").addEventListener("click",()=>setStatic(["1","1/2","-1/3","1","2","-1"]));
+el("static-collapse").addEventListener("click",()=>setStatic(["0","0","0","0","3","2"]));
+el("static-reset").addEventListener("click",()=>setStatic(["1","0","0","1","0","0"]));
+for(const id of ["mod-word","plane-num","plane-den","b11","b12","b21","b22","shift1","shift2"]){el(id).addEventListener("keydown",e=>{if(e.key==="Enter"){if(id.startsWith("mod"))runModular();else if(id.startsWith("plane"))runPlane();else runStatic();}});}
+window.Q159={Q,DATA,modularRead,parameterMatrix,planeRead,equationLabel,staticRead,runModular,runPlane,runStatic,fitPlot};
+runModular();runPlane();runStatic();
+})();
+</script>
+</body>
+</html>

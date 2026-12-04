@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activities and line designs</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#142d38;background:#f6f5f0}
+body{margin:2rem auto;max-width:64rem;padding:0 1rem}
+h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:2.3rem}
+section{border-top:1px solid #9db3ac;padding:1rem 0}
+label{display:inline-flex;gap:.4rem;align-items:center;margin:.3rem .8rem .3rem 0}
+fieldset{border:0;padding:0}select,button{font:inherit;padding:.4rem}
+.track{display:flex;gap:.3rem;flex-wrap:wrap;margin:.8rem 0}.track button{background:white;border:1px solid #617879;border-radius:.25rem}
+.track button[aria-pressed=true]{background:#21695f;color:white}.track button.pending{outline:3px solid #ca713c}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:1rem}
+</style><h1>Activities and line designs</h1><p id="scope"></p>
+<section><h2>Which promises should the line support?</h2><fieldset id="wants" aria-label="Required activities"></fieldset>
+<p id="decision" role="status"></p><p id="status"></p></section>
+<section><h2>Try a line</h2><label>Feasible design <select id="design"></select></label>
+<label>Activity <select id="activity"></select></label><label>Required selection <select id="trial"></select></label>
+<p id="instruction"></p><div class="track" id="track"></div>
+<button id="clear">Clear selection</button> <button id="inspect">Read selection</button>
+<p id="feedback" role="status"></p><pre id="evidence" hidden></pre></section>
+<script id="data" type="application/json">__ACTIVITIES__</script>
+<script>
+const result=JSON.parse(document.getElementById("data").textContent);
+const d=result.display, cards=d.maximal_profiles, caps=result.active_capabilities;
+const el=id=>document.getElementById(id);
+const wants=new Set(); let spans=[],start=null;
+function caption(id){return (id.startsWith("W:")?"Support ":"Block ")+id.slice(2)}
+function option(select,value,title){const o=document.createElement("option");o.value=value;o.textContent=title;select.append(o)}
+el("scope").textContent="Each native item has one slot. Each selection uses up to "+d.interval_budget+" contiguous interval(s). Supporting an activity promises access to every one of its minimal explanations or blocking deletions.";
+el("status").textContent=result.statuses.map(s=>s.target+(s.status==="no_alternative_entailment"?" has no support from the other items.":" follows without any premise.")).join(" ");
+for(const c of caps){const label=document.createElement("label"), checkbox=document.createElement("input");checkbox.type="checkbox";
+checkbox.onchange=()=>{if(checkbox.checked)wants.add(c.id);else wants.delete(c.id);choose()};label.append(checkbox,document.createTextNode(caption(c.id)));el("wants").append(label)}
+function choose(){const sel=el("design");sel.replaceChildren();
+cards.forEach((card,i)=>{if([...wants].every(id=>card.capabilities.includes(id)))option(sel,i,card.order.join(" · ")||"Empty line")});
+el("decision").textContent=sel.options.length?sel.options.length+" maximal design option(s) can honor the requested promises.":"No permitted line supports that combination. Remove a promise to try an alternative.";
+loadDesign()}
+function card(){return cards[Number(el("design").value)]}
+function loadDesign(){const sel=el("activity");sel.replaceChildren();
+if(el("design").options.length){for(const id of card().capabilities)option(sel,id,caption(id))}loadTrials()}
+function records(){const id=el("activity").value, family=result.families.find(f=>f.target===id.slice(2));return family?(id[0]==="W"?family.supports:family.blockers):[]}
+function loadTrials(){const sel=el("trial");sel.replaceChildren();records().forEach((r,i)=>option(sel,i,r.elements.join(" + ")));reset()}
+function reset(){spans=[];start=null;el("feedback").textContent="";el("evidence").hidden=true;draw()}
+function draw(){const track=el("track");track.replaceChildren();const available=el("design").options.length>0,active=el("trial").options.length>0;
+el("inspect").disabled=!active;el("clear").disabled=!active;
+el("instruction").textContent=active?"Select the two endpoints of an interval. For a single token, select it twice. Then read the native result.":available?"This subject has no nontrivial activity for this design.":"";
+if(!available)return;
+card().order.forEach((name,i)=>{const btn=document.createElement("button");btn.textContent=name;btn.disabled=!active;
+btn.setAttribute("aria-pressed",spans.some(([a,b])=>a<=i&&i<=b));if(i===start)btn.className="pending";
+btn.onclick=()=>{if(start===null&&spans.length===d.interval_budget){el("feedback").textContent="Interval budget reached. Clear the selection to try again.";return}
+if(start===null)start=i;else{spans.push([Math.min(i,start),Math.max(i,start)]);start=null}
+el("feedback").textContent="";el("evidence").hidden=true;draw();track.children[i].focus()};track.append(btn)})}
+el("design").onchange=loadDesign;el("activity").onchange=loadTrials;el("trial").onchange=reset;el("clear").onclick=reset;
+el("inspect").onclick=()=>{if(start!==null){el("feedback").textContent="Choose the second endpoint.";return}
+const got=card().order.filter((x,i)=>spans.some(([a,b])=>a<=i&&i<=b)),r=records()[Number(el("trial").value)];
+const ok=got.length===r.elements.length&&got.every(x=>r.elements.includes(x));
+el("feedback").textContent=(ok?"Selection matches. ":"Try again. ")+"You selected "+(got.join(", ")||"no tokens")+".";
+el("evidence").hidden=!ok;if(ok)el("evidence").textContent=JSON.stringify(r.witness||r.countermodel,null,2)};
+choose();
+</script></html>

@@ -1,0 +1,111 @@
+{
+  "action": {
+    "edges": {
+      "e:a:0": "e:a:1",
+      "e:a:1": "e:a:0",
+      "e:b:0": "e:b:1",
+      "e:b:1": "e:b:0"
+    },
+    "faces": {
+      "f:first:0": "f:first:1",
+      "f:first:1": "f:first:0",
+      "f:second:0": "f:second:1",
+      "f:second:1": "f:second:0"
+    },
+    "vertices": {
+      "v0": "v1",
+      "v1": "v0"
+    }
+  },
+  "edges": [
+    {
+      "dst": "v1",
+      "id": "e:a:0",
+      "src": "v0"
+    },
+    {
+      "dst": "v0",
+      "id": "e:a:1",
+      "src": "v1"
+    },
+    {
+      "dst": "v0",
+      "id": "e:b:0",
+      "src": "v0"
+    },
+    {
+      "dst": "v1",
+      "id": "e:b:1",
+      "src": "v1"
+    }
+  ],
+  "faces": [
+    {
+      "boundary": [
+        [
+          "e:a:0",
+          1
+        ],
+        [
+          "e:a:1",
+          1
+        ],
+        [
+          "e:b:0",
+          1
+        ]
+      ],
+      "id": "f:first:0"
+    },
+    {
+      "boundary": [
+        [
+          "e:a:1",
+          1
+        ],
+        [
+          "e:a:0",
+          1
+        ],
+        [
+          "e:b:1",
+          1
+        ]
+      ],
+      "id": "f:first:1"
+    },
+    {
+      "boundary": [
+        [
+          "e:b:0",
+          1
+        ],
+        [
+          "e:b:0",
+          1
+        ]
+      ],
+      "id": "f:second:0"
+    },
+    {
+      "boundary": [
+        [
+          "e:b:1",
+          1
+        ],
+        [
+          "e:b:1",
+          1
+        ]
+      ],
+      "id": "f:second:1"
+    }
+  ],
+  "m": 2,
+  "name": "coupled",
+  "r": 1,
+  "vertices": [
+    "v0",
+    "v1"
+  ]
+}

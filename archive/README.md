@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| From native questions to graphical operations, proof marks and trustworthy readings | [Seven submissions, checks and frontier decisions](docs/research/responses/incorporated/bundle-f969017/README.md) |
 | Designing proof panels, witness choices, instance languages, inspections and reusable selections | [Nine responses and frontier decisions](docs/research/responses/incorporated/bundle-253aed4/README.md) |
 | Where mandatory technical conditions narrowed broad design questions | [Scope audit and dispatch decisions](decisions/scope-of-a-research-headline.md) |
 | Correspondences under mergers, timely observations and edits in a constructed view | [Three responses, checks and frontier decisions](docs/research/responses/incorporated/bundle-8138b9c/README.md) |

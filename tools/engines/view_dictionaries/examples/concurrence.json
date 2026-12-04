@@ -1,0 +1,21 @@
+{
+  "kind": "graph",
+  "source": {
+    "points": ["a", "b", "c"],
+    "pair_meets": [["a", "b"], ["a", "c"], ["b", "c"]]
+  },
+  "target": {
+    "vertices": ["s", "l1", "l2", "l3", "x", "y", "z"],
+    "adjacency": [
+      ["s", "l1"], ["s", "l2"], ["s", "l3"],
+      ["x", "y"], ["x", "z"], ["y", "z"]
+    ]
+  },
+  "anchors": [],
+  "triple_observations": [],
+  "queries": [
+    {"id": "first_selection", "pairs": [["a", "b"]]},
+    {"id": "related_selection", "pairs": [["a", "c"]]},
+    {"id": "joint", "pairs": [["a", "b"], ["a", "c"], ["b", "c"]]}
+  ]
+}

@@ -11,6 +11,8 @@ import sys
 # The current result and its evidence come from the mathematical engine index.
 TASKS = {
     "readings": ("Decide what objects, distinctions or questions to expose", {
+        "refinement_readings": "Fixed affine specimen, priced nested interval probes and a sign or witness task",
+        "subject_activities": "A finite graph, indexed vectors or a truth table, with an interval-selection budget",
         "selection_identities": "Finite typed operations and native observations on selectable records",
         "design_clarifications": "Partial commands, a language of possible uses and a capacity for the display",
         "portfolio_requirements": "Finite states, relations, observations, actions and a proposed purpose",
@@ -23,6 +25,7 @@ TASKS = {
         "pinned_readings": "Affine laws, affine or supported quadratic readings, a specimen and selected locks",
     }),
     "represent": ("Choose coordinates, marks or a display medium", {
+        "reader_operations": "Finite carriers with native operation tables or a factored divisor domain",
         "instance_languages": "Shortest-path distance matrix of a partial cube, or finite lattice operations",
         "substrate_synthesizer": "Finite sorts, relation tuples, operation rows and tasks",
         "compositional_synthesizer": "Finite sorts, partial or total operations, relations and typed tasks",
@@ -39,6 +42,8 @@ TASKS = {
         "spatial_primitives": "Finite operation table, lattice or incidence data and target primitive",
     }),
     "connect": ("Relate objects, translate readings or compose local views", {
+        "joint_choices": "Oriented polygonal cells, a free cyclic relabelling and circle-valued answers",
+        "view_dictionaries": "Prerequisite relations and lattice operations, or vertex incidence and edge overlap",
         "compatible_choices": "Finite affine witness constraints or compatible plane fields on a triangulated surface",
         "natural_correspondences": "Finite-support constructors, named labels, identification laws and a selected item",
         "shared_command_views": "Two finite state models acted on by shared commands",
@@ -70,6 +75,7 @@ TASKS = {
         "proof_dragging": "Calculus, constructors, guarded rules, legal handles and a goal predicate",
     }),
     "reason": ("Build or inspect a proof, calculus or counterexample", {
+        "auxiliary_assertions": "Cyclic translations, affine static constructions, or total affine updates with a polynomial feature degree",
         "open_deductions": "Typed lexical templates or guarded calculations with limited resources",
         "representative_arguments": "Graph patterns or exact evaluation identities and a fresh instance",
         "auxiliary_proofs": "Real-algebraic, counting, tiling or linear-incidence claim with hypotheses",
@@ -92,6 +98,7 @@ TASKS = {
         "visual_counterexamples": "Claim, domain and search bounds in a supported refutation family",
     }),
     "quality": ("Judge a proposed drawing and what a reader can distinguish", {
+        "redraw_inspections": "Native emissions, permitted redraws and grounded material measurements",
         "visual_relationships": "Calibrated raw depictions and native readings in a finite affine model",
         "candidate_auditor": "Candidate with finite states, gestures, readings and visible cues",
         "chart_conditioning": "Rational planar points and lines, predicates, preserved laws and chart choices",
@@ -186,6 +193,11 @@ def method_records(registry, tools_dir):
 # Entries outside the engine registry use their own public commands. A worked
 # program can exercise several methods without defining a general conversion.
 DIRECT = {
+    "displayed_graph": ("reusable workflow", "readings connect quality",
+                        "Selected edge overlap data and a disk-and-port drawing of the same connected graph",
+                        "Resolve a joint reading by measuring the drawing and comparing candidate dictionaries",
+                        "python3 tools/engines/view_dictionaries/displayed_graph.py",
+                        "tools/engines/view_dictionaries/README.md#resolve-a-dictionary-using-a-drawing"),
     # role, decisions, designer supplies, result, public command, guide
     "subject": ("subject workspace", "readings represent connect manipulate quality", "Native subject or checked design brief, optional tracked requirements and revised source",
                 "Open several views and see which design claims and witnesses survive a change",
@@ -261,6 +273,7 @@ DIRECT = {
 # Each key is a documented program, and only named participants consume or
 # produce data in that specific program. A listed pair is not an arbitrary API.
 WORKFLOW_MEMBERS = {
+    "displayed_graph": ("redraw_inspections", "view_dictionaries"),
     "ruler_bookmarks": ("instance_languages", "selection_identities"),
     "subject": ("action_views", "witness_layouts", "carrier_readings", "text_contrast",
                 "grapheme_boundaries", "source_interventions"),

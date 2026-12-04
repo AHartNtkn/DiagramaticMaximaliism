@@ -1,0 +1,134 @@
+{
+  "kind": "lattice_unoriented",
+  "records": [
+    "left",
+    "right",
+    "finish"
+  ],
+  "prerequisite": [
+    [
+      "left",
+      "finish"
+    ],
+    [
+      "right",
+      "finish"
+    ]
+  ],
+  "native_algebra": {
+    "elements": [
+      "bare",
+      "linen",
+      "ink",
+      "both",
+      "cured"
+    ],
+    "operations": {
+      "blend": [
+        [
+          "bare",
+          "linen",
+          "ink",
+          "both",
+          "cured"
+        ],
+        [
+          "linen",
+          "linen",
+          "both",
+          "both",
+          "cured"
+        ],
+        [
+          "ink",
+          "both",
+          "ink",
+          "both",
+          "cured"
+        ],
+        [
+          "both",
+          "both",
+          "both",
+          "both",
+          "cured"
+        ],
+        [
+          "cured",
+          "cured",
+          "cured",
+          "cured",
+          "cured"
+        ]
+      ],
+      "window": [
+        [
+          "bare",
+          "bare",
+          "bare",
+          "bare",
+          "bare"
+        ],
+        [
+          "bare",
+          "linen",
+          "bare",
+          "linen",
+          "linen"
+        ],
+        [
+          "bare",
+          "bare",
+          "ink",
+          "ink",
+          "ink"
+        ],
+        [
+          "bare",
+          "linen",
+          "ink",
+          "both",
+          "both"
+        ],
+        [
+          "bare",
+          "linen",
+          "ink",
+          "both",
+          "cured"
+        ]
+      ]
+    },
+    "constants": {
+      "a": "bare",
+      "b": "cured"
+    }
+  },
+  "selections": {
+    "L": [
+      "left"
+    ],
+    "R": [
+      "right"
+    ]
+  },
+  "joint_queries": [
+    {
+      "left": "L",
+      "right": "R"
+    }
+  ],
+  "inspection": {
+    "selections": [
+      "L",
+      "R"
+    ],
+    "probes": [
+      {
+        "name": "inspect linen",
+        "record": "left",
+        "state": "linen"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<meta charset="utf-8"><title>Apply a derived reader operation</title>
+<style>
+body{max-width:52rem;margin:3rem auto;padding:0 1rem;font:1rem/1.5 system-ui;color:#212630}
+select,button{font:inherit;margin:.25rem;padding:.35rem}table{border-collapse:collapse}td,th{text-align:left;padding:.4rem .7rem;border-bottom:1px solid #bbb}
+</style>
+<h1>Apply a reader operation</h1>
+<div id="panel"></div>
+<script id="design" type="application/json">__DESIGN__</script>
+<script>
+const result=JSON.parse(document.getElementById("design").textContent);
+const panel=document.getElementById("panel");
+function element(tag, text, parent){
+  const el=document.createElement(tag);
+  if(text!==null)el.textContent=text;
+  parent.appendChild(el);
+  return el;
+}
+function select(label, options, parent){
+  const el=element("select",null,element("label",label,parent));
+  for(const opt of options)element("option",opt,el);
+  return el;
+}
+if(result.status==="inseparable"){
+  element("p","Every compatible binary mark agrees on "+result.pair.join(" and ")+".",panel);
+}else{
+  const reader=result.reader, machine=result.machine, codes=reader.codes, names=Object.keys(codes);
+  const dictionary=element("details",null,panel);
+  element("summary","Native names and marks",dictionary);
+  const codebook=element("table",null,dictionary);
+  const title=element("tr",null,codebook);
+  for(const cell of ["Name", ...reader.coordinate_sizes.map((_,i)=>"Mark "+(i+1))])element("th",cell,title);
+  for(const name of names){
+    const row=element("tr",null,codebook);
+    for(const cell of [name,...codes[name]])element("td",cell,row);
+  }
+  if(Object.keys(reader.operations).length===0){
+    dictionary.open=true;
+  }else{
+  const operation=select("Operation ",Object.keys(reader.operations),panel);
+  const inputs=element("div",null,panel);
+  const apply=element("button","Apply",panel);
+  const answer=element("p",null,panel);
+  const table=element("table",null,panel);
+  let operands=[];
+  function render(){
+    const args=operands.map(el=>codes[el.value]), out=[];
+    table.replaceChildren();
+    const head=element("tr",null,table);
+    for(const title of ["Mark","Operands","Action","Result","Positions"])element("th",title,head);
+    const ids=machine.certificates.reader.operations[operation.value].coordinate_programs;
+    ids.forEach((id,j)=>{
+      const prog=machine.coordinate_programs[id], values=args.map(x=>x[j]);
+      const i=values.slice(1).reduce((z,c)=>z*prog.states+c,0);
+      const desc=machine.descriptors[prog.controlled_descriptors[i]];
+      const next=desc.kind==="reset"?desc.value:desc.kind==="cyclic_shift"?(values[0]+desc.delta)%desc.states:desc.values[values[0]];
+      const move=desc.kind==="reset"?"Reset to "+desc.value:desc.kind==="cyclic_shift"?"Shift "+desc.delta+" modulo "+desc.states:"Read "+desc.values.join(", ");
+      out.push(next);
+      const row=element("tr",null,table);
+      for(const cell of [j+1, values.join(", "), move, next])element("td",cell,row);
+      const track=element("td",null,row);
+      for(let state=0;state<prog.states;state++){
+        const token=element("span",state,track);
+        token.style.cssText="display:inline-block;min-width:1.5em;text-align:center;margin:.08em;border-radius:100%;border:2px solid "+(state===values[0]?"#124662":"transparent");
+        if(state===next){token.style.backgroundColor="#124662";token.style.color="white";}
+        token.title="Position "+state+(state===values[0]?" (first operand)":"")+(state===next?" (result)":"");
+      }
+    });
+    const value=names.find(n=>codes[n].every((v,i)=>v===out[i]));
+    answer.textContent=operation.value+"("+operands.map(el=>el.value).join(", ")+") = "+value;
+    return value;
+  }
+  function setup(){
+    inputs.replaceChildren();
+    operands=Array.from({length:reader.operations[operation.value].arity}, (_,i)=>select("Operand "+(i+1)+" ",names,inputs));
+    for(const el of operands)el.onchange=render;
+    render();
+  }
+  operation.onchange=setup;
+  apply.textContent="Use result as first operand";
+  apply.onclick=()=>{operands[0].value=render();render();};
+  element("p","The ring marks the first operand. The filled position marks the result.",panel);
+  setup();
+  }
+}
+</script>

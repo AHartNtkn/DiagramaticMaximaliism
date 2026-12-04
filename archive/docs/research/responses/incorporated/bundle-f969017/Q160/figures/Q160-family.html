@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q160 · A mark through motion and renaming</title>
+<style>
+:root{color-scheme:light;--ink:#172b3a;--muted:#506779;--blue:#1472a2;--orange:#c25820;--purple:#7353a2;--line:#ccd8df;--paper:#f4f7f9;--red:#a32742}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:28px}h1{font-size:30px;line-height:1.15;margin:8px 0 12px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 8px}p{margin:9px 0}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--blue)}.intro{max-width:900px}.muted,small{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:22px 0}label{display:block;font-size:13px;font-weight:650}input,select,button{font:inherit;border:1px solid #a8bbc7;background:white;color:var(--ink);border-radius:6px;padding:8px 10px}input[type=number]{width:90px}button{cursor:pointer}button:hover{background:#e7f1f6}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#284a60}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #df9e43;outline-offset:2px}.metric-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.metric{border:1px solid var(--line);border-radius:9px;background:white;padding:13px 16px}.metric span{font-size:12px;color:var(--muted);display:block}.metric strong{font-size:25px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}.wide{grid-column:1/-1}.diagram{display:block;width:100%;max-height:440px}.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:13px}.legend b{font-size:18px}.blue{color:var(--blue)}.orange{color:var(--orange)}.purple{color:var(--purple)}.selected{color:var(--red)}.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;background:#f2f5f7;border-radius:6px;padding:11px 13px}.equation{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.operation-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input[type=range]{width:100%;padding:0;accent-color:var(--blue)}.readback{display:grid;grid-template-columns:145px 1fr;gap:8px 12px;font-size:14px;margin:14px 0}.readback dt{color:var(--muted)}.readback dd{margin:0;overflow-wrap:anywhere}.status{border-left:4px solid var(--purple);padding:10px 14px;background:#f4eff9}.history{list-style:none;padding:0;margin:8px 0;max-height:240px;overflow:auto}.history li{font-size:13px;padding:8px 0;border-bottom:1px solid #e5ebef}.history li:last-child{border:0}.tag{display:inline-block;padding:2px 7px;background:#eef3f6;border-radius:4px;font-size:12px;margin-right:6px}.error{color:#a32742;font-weight:600}.note{font-size:13px}.table{width:100%;border-collapse:collapse;font-size:14px}.table th,.table td{text-align:left;vertical-align:top;border-bottom:1px solid #e0e7eb;padding:9px 7px}.table th{color:var(--muted);font-size:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{font-size:13px;color:var(--muted);padding:24px 0 5px}code{font-size:.93em}#certificate.good{border-left-color:#2d7860;background:#edf7f2}#certificate.bad{border-left-color:var(--red);background:#fbf0f2}
+@media(max-width:800px){main{padding:16px}.grid{grid-template-columns:1fr}.metric-row{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.readback{grid-template-columns:112px 1fr}.panel{padding:16px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Q160 / EXACT FAMILY EXPLORER</div>
+<h1>A mark through motion and renaming</h1>
+<p class="intro">Every native point admits every mark on a fixed unit circle. A rule must be continuous along source paths and satisfy <span class="equation">s(gx) = exp(2πi/m) s(x)</span>. This family derives the conflict from its attached disks and constructs the smallest persistent plural answer.</p>
+<div class="controls">
+<div><label for="m">Deck order m</label><input id="m" type="number" min="2" max="24" step="1" value="6"></div>
+<div><label for="a">Shift a</label><input id="a" type="number" min="0" max="5" step="1" value="2"></div>
+<button id="apply" class="primary">Build this input</button>
+<button id="example">m = 6, a = 2</button>
+<button id="success">Set a = 0</button>
+<span class="note">Display range: 2 ≤ m ≤ 24, 0 ≤ a &lt; m.</span>
+</div>
+<p id="error" class="error" role="alert"></p>
+<div class="metric-row">
+<div class="metric"><span>Joint singleton</span><strong id="verdict"></strong></div>
+<div class="metric"><span>Minimum persistent marks</span><strong id="d-count"></strong></div>
+<div class="metric"><span>Minimum finite memory states</span><strong id="memory-count"></strong></div>
+<div class="metric"><span>Full deck frame states</span><strong id="frame-count"></strong></div>
+</div>
+<div class="grid">
+<section class="panel">
+<h2>Native source incidences</h2>
+<div class="legend"><span class="blue"><b>—</b> h<sub>j</sub>: v<sub>j</sub> → v<sub>j+1</sub></span><span class="orange"><b>╌</b> t<sub>j</sub>: v<sub>j</sub> → v<sub>j+a</sub></span></div>
+<svg id="source" class="diagram" viewBox="0 0 470 430" role="img" aria-label="Source vertices and directed edges"></svg>
+<p class="note">This is an incidence diagram, not an embedding of the two-dimensional CW complex. Crossings of drawn edges add no vertex. All subscripts are modulo m.</p>
+<p id="disk-summary" class="note"></p>
+<div id="disk-boundary" class="formula"></div>
+</section>
+<section class="panel">
+<h2>Native mark readback</h2>
+<svg id="target" class="diagram" viewBox="0 0 440 365" role="img" aria-label="Unit circle with the exact current marks and one retained mark"></svg>
+<p class="note">Labels give exact phases in turns: a fraction q denotes exp(2πiq). The outlined mark is the retained choice.</p>
+<dl class="readback">
+<dt>Stored source</dt><dd id="stored-source"></dd>
+<dt>Displayed source</dt><dd id="displayed-source"></dd>
+<dt>All legal marks</dt><dd>The entire unit circle</dd>
+<dt>Displayed answer</dt><dd id="displayed-set"></dd>
+<dt>Retained mark</dt><dd id="selected-mark"></dd>
+</dl>
+</section>
+<section class="panel">
+<h2>Operate the figure</h2>
+<label for="initial">Initial mark at v₀ (changing this resets the path)</label><select id="initial"></select>
+<div class="operation-row"><button id="move-t">Move along t</button><button id="rename">Apply g⁻ᵃ</button><button id="mixed" class="primary">Move t, then apply g⁻ᵃ</button><button id="move-h">Move along h</button><button id="reset">Reset at v₀</button></div>
+<p class="note">A move follows the same mark continuously. A rename multiplies its circle value by the stated rotation. The mixed button returns to the same native vertex.</p>
+<h3>Preview an intermediate native point</h3>
+<label for="edge-kind">Edge starting at the stored vertex</label><select id="edge-kind"><option value="t">t edge: constant marks</option><option value="h">h edge: rotating marks</option></select>
+<label for="position" id="position-label">Edge parameter s = 0</label><input id="position" type="range" min="0" max="100" step="1" value="0">
+<button id="finish">Finish the previewed edge</button>
+<p class="note">The slider previews a path. Operation buttons commit full moves or renamings and reset the slider to zero.</p>
+<h3>Committed operations</h3><ol id="history" class="history" aria-live="polite"></ol>
+</section>
+<section class="panel">
+<h2>What the combined use exposes</h2>
+<div id="certificate" class="status"></div>
+<h3>The mixed return acts on the retained choice</h3>
+<p id="mixed-description"></p>
+<div id="branch-cycle" class="formula"></div>
+<p class="note">The unordered answer is unchanged after this mixed return. One retained member can change. Recovering that member requires retaining the branch state; erasing it returns only the unordered answer.</p>
+<h3>Construction from the native cells</h3>
+<div id="construction" class="formula"></div>
+<p class="note">Each attached disk extends the phase map constantly because its boundary traverses only t edges. Taking d-th roots gives d distinct marks and continuous local tracks.</p>
+</section>
+<section class="panel wide">
+<h2>Precisely what is being optimized</h2>
+<table class="table"><thead><tr><th>Interface</th><th>Reader receives</th><th>Preserved requirements</th><th>Exact cost here</th></tr></thead><tbody>
+<tr><td>Persistent plural answer</td><td>A fixed number of distinct marks, without a chosen member</td><td>Continuity of local tracks; all deck renamings; the full native domain</td><td id="plural-cost"></td></tr>
+<tr><td>Finite memory</td><td>One mark plus a state chosen initially and transported</td><td>Continuous tracking and deck renaming on the augmented input</td><td id="memory-cost"></td></tr>
+<tr><td>Full frame</td><td>The complete deck frame, chosen initially and transported</td><td>The same augmented tracking task</td><td id="frame-cost"></td></tr>
+<tr><td>Delete all disk interiors</td><td>A singleton on the remaining graph</td><td>Continuity and all renamings on that restricted native domain</td><td>A changed domain; not priced as a full-domain repair</td></tr>
+</tbody></table>
+<p class="note">The lower bound counts persistent tracks, or finite reversible memory states. It does not claim a minimum among variable-cardinality set answers that permit births, collisions, or disappearing marks.</p>
+</section>
+</div>
+<footer>Standalone offline figure. No external libraries, network requests, or stored user data. Rebuild with <code>python3 build_figures.py</code>. Native formulas use exact rational phases; circle coordinates are numerical only for drawing.</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const gcd = (a,b) => { a=Math.abs(a); b=Math.abs(b); while(b){const r=a%b;a=b;b=r;} return a; };
+const mod = (a,b) => ((a%b)+b)%b;
+const rat = (n,d=1) => { if(d<0){n=-n;d=-d;} const g=gcd(n,d); return {n:n/g,d:d/g}; };
+const add = (x,y) => rat(x.n*y.d+y.n*x.d,x.d*y.d);
+const neg = x => ({n:-x.n,d:x.d});
+const unit = x => rat(mod(x.n,x.d),x.d);
+const frac = x => { x=unit(x); return x.d===1?String(x.n):`${x.n}/${x.d}`; };
+const value = x => x.n/x.d;
+const esc = text => String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let m=6,a=2,d=3,divisor=2,vertex=0,phase=rat(0),initialBranch=0,history=[];
+const historyLine = (op,from,to,before,after) => `${op}: v${from} → v${to}; mark ${frac(before)} → ${frac(after)} turns`;
+function reset(){ vertex=0; phase=rat(initialBranch,d); history=[`Initialize at v0 with mark ${frac(phase)} turns.`]; $("position").value=0; render(); }
+function build(){
+  const nextM=Number($("m").value),nextA=Number($("a").value);
+  if(!Number.isInteger(nextM)||nextM<2||nextM>24||!Number.isInteger(nextA)||nextA<0||nextA>=nextM){$("error").textContent="Use integers 2 ≤ m ≤ 24 and 0 ≤ a < m.";return;}
+  $("error").textContent="";m=nextM;a=nextA;divisor=gcd(m,a);d=m/divisor;$("a").max=m-1;
+  initialBranch=0;$("initial").innerHTML=Array.from({length:d},(_,j)=>`<option value="${j}">${frac(rat(j,d))} turns</option>`).join("");reset();
+}
+function commitMove(kind,redraw=true){
+  const from=vertex,before=phase;
+  if(kind==="t")vertex=mod(vertex+a,m);else{vertex=mod(vertex+1,m);phase=unit(add(phase,rat(1,m)));}
+  history.unshift(historyLine(`Follow ${kind}${from}`,from,vertex,before,phase));$("position").value=0;if(redraw)render();
+}
+function commitRename(redraw=true){
+  const from=vertex,before=phase;vertex=mod(vertex-a,m);phase=unit(add(phase,rat(-a,m)));
+  history.unshift(historyLine(`Rename g^(-${a})`,from,vertex,before,phase));$("position").value=0;if(redraw)render();
+}
+function mixed(){const start=vertex;commitMove("t",false);commitRename(false);history.unshift(`Mixed return: source is again v${start}; retained mark rotates by -${a}/${m} turn.`);render();}
+function sourceDrawing(){
+  const cx=235,cy=213,R=153;
+  const point=j=>({x:cx+R*Math.cos(-Math.PI/2+2*Math.PI*j/m),y:cy+R*Math.sin(-Math.PI/2+2*Math.PI*j/m)});
+  const endpoint=kind=>mod(vertex+(kind==="t"?a:1),m);
+  const active=$("edge-kind").value,s=Number($("position").value)/100;
+  let svg=`<defs><marker id="h-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#1472a2"/></marker><marker id="t-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#c25820"/></marker></defs>`;
+  for(let j=0;j<m;j++){
+    const p=point(j),q=point((j+1)%m),theta=-Math.PI/2+2*Math.PI*(j+.5)/m,cc={x:cx+(R+28)*Math.cos(theta),y:cy+(R+28)*Math.sin(theta)};
+    const dx=q.x-cc.x,dy=q.y-cc.y,n=Math.hypot(dx,dy),ex=q.x-11*dx/n,ey=q.y-11*dy/n;
+    const thick=active==="h"&&j===vertex?4:1.6;
+    svg+=`<path d="M${p.x} ${p.y}Q${cc.x} ${cc.y} ${ex} ${ey}" fill="none" stroke="#1472a2" stroke-width="${thick}" opacity="${thick===4?1:.6}" marker-end="url(#h-arrow)"><title>h${j}: v${j} → v${(j+1)%m}</title></path>`;
+  }
+  for(let j=0;j<m;j++){
+    const p=point(j),end=mod(j+a,m),q=point(end),thick=active==="t"&&j===vertex?4:1.6;
+    let path;
+    if(a===0){const dx=(p.x-cx)/R,dy=(p.y-cy)/R,nx=-dy,ny=dx;path=`M${p.x+6*nx} ${p.y+6*ny} C${p.x+36*dx+28*nx} ${p.y+36*dy+28*ny} ${p.x+36*dx-28*nx} ${p.y+36*dy-28*ny} ${p.x-8*nx} ${p.y-8*ny}`;}
+    else{const dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),bend=Math.min(28,len*.15),cc={x:(p.x+q.x)/2-dy/len*bend,y:(p.y+q.y)/2+dx/len*bend};const ex=q.x-(q.x-cc.x)/Math.hypot(q.x-cc.x,q.y-cc.y)*12,ey=q.y-(q.y-cc.y)/Math.hypot(q.x-cc.x,q.y-cc.y)*12;path=`M${p.x} ${p.y}Q${cc.x} ${cc.y} ${ex} ${ey}`;}
+    svg+=`<path d="${path}" fill="none" stroke="#c25820" stroke-width="${thick}" opacity="${thick===4?1:.58}" stroke-dasharray="6 4" marker-end="url(#t-arrow)"><title>t${j}: v${j} → v${end}</title></path>`;
+  }
+  for(let j=0;j<m;j++){
+    const p=point(j),selected=j===vertex;const tx=cx+(R+26)*(p.x-cx)/R,ty=cy+(R+26)*(p.y-cy)/R;
+    svg+=`<circle cx="${p.x}" cy="${p.y}" r="${selected?10:7}" fill="${selected?'#172b3a':'white'}" stroke="#172b3a" stroke-width="2"/><text x="${tx}" y="${ty+5}" text-anchor="middle" fill="#172b3a" font-family="system-ui,sans-serif" font-size="${m>15?11:14}">v${j}</text>`;
+  }
+  svg+=`<text x="235" y="208" text-anchor="middle" fill="#506779" font-family="system-ui,sans-serif" font-size="13">g: vⱼ ↦ vⱼ₊₁</text><text x="235" y="231" text-anchor="middle" fill="#172b3a" font-family="system-ui,sans-serif" font-size="13">${active}${vertex}: v${vertex} → v${endpoint(active)}</text>`;
+  $("source").innerHTML=svg;
+}
+function preview(){const kind=$("edge-kind").value,pos=Number($("position").value),delta=kind==="h"?rat(pos,100*m):rat(0);return {kind,pos,offset:unit(add(rat(vertex,m),delta)),selected:unit(add(phase,delta))};}
+function targetDrawing(p){
+  const cx=220,cy=177,R=117;
+  const marks=Array.from({length:d},(_,j)=>unit(add(p.offset,rat(j,d))));
+  let svg=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#fafcfd" stroke="#95acba" stroke-width="1.7"/><line x1="${cx-R-8}" y1="${cy}" x2="${cx+R+8}" y2="${cy}" stroke="#e4ebef"/><line x1="${cx}" y1="${cy-R-8}" x2="${cx}" y2="${cy+R+8}" stroke="#e4ebef"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#506779" font-family="system-ui,sans-serif" font-size="13">${d} persistent mark${d===1?'':'s'}</text><text x="${cx}" y="${cy+20}" text-anchor="middle" fill="#506779" font-family="system-ui,sans-serif" font-size="12">all S¹ marks are legal</text>`;
+  for(const mark of marks){const angle=2*Math.PI*value(mark),x=cx+R*Math.cos(angle),y=cy-R*Math.sin(angle),lx=cx+(R+29)*Math.cos(angle),ly=cy-(R+29)*Math.sin(angle);const chosen=unit(add(mark,neg(p.selected))).n===0;svg+=`<circle cx="${x}" cy="${y}" r="${chosen?9:6}" fill="${chosen?'#a32742':'#7353a2'}"/>`;if(chosen)svg+=`<circle cx="${x}" cy="${y}" r="14" fill="none" stroke="#a32742" stroke-width="2"/>`;svg+=`<text x="${lx}" y="${ly+4}" text-anchor="middle" fill="${chosen?'#a32742':'#172b3a'}" font-family="system-ui,sans-serif" font-size="${d>12?10:13}">${esc(frac(mark))}</text>`;}
+  svg+=`<text x="220" y="350" text-anchor="middle" fill="#506779" font-family="system-ui,sans-serif" font-size="12">Positive phase: counterclockwise. g adds 1/${m} turn.</text>`;$("target").innerHTML=svg;
+  $("displayed-set").textContent=`{ ${marks.map(frac).join(", ")} } turns`;
+}
+function render(){
+  const p=preview();$("verdict").textContent=d===1?"Exists":"Excluded";$("d-count").textContent=d;$("memory-count").textContent=d;$("frame-count").textContent=m;
+  $("stored-source").textContent=`v${vertex}`;
+  const end=mod(vertex+(p.kind==="t"?a:1),m);
+  $("displayed-source").textContent=p.pos===0?`v${vertex}`:p.pos===100?`v${end} (edge endpoint)`:`(${p.kind}${vertex}, s = ${p.pos}/100)`;
+  $("selected-mark").textContent=`${frac(p.selected)} turns`;
+  $("position-label").textContent=`Edge parameter s = ${p.pos}/100`;
+  $("disk-summary").textContent=`There are ${m} disks D_j. The boundary of D_j traverses m consecutive t edges, starting at v_j. For the stored vertex:`;
+  const edges=Array.from({length:m},(_,k)=>`t${mod(vertex+k*a,m)}`);$("disk-boundary").textContent=`∂D${vertex} = ${edges.join(" · ")} (returns to v${vertex})`;
+  $("rename").textContent=`Apply g^(-${a})`;
+  $("certificate").className=`status ${d===1?'good':'bad'}`;
+  $("certificate").innerHTML=d===1?`<strong>Joint singleton exists.</strong><p>a = 0. The t-edge increment can be 0, every disk boundary has winding 0, and the construction below has one root.</p>`:`<strong>No continuous equivariant singleton.</strong><p>Its t-edge argument increment would be ${a}/${m} + n turns, n ∈ ℤ. A disk boundary would have winding <strong>${a} + ${m}n ≠ 0</strong>, so it cannot extend over that disk.</p>`;
+  $("mixed-description").textContent=`Follow t from v_j to v_(j+${a}), then apply g^(-${a}). The source returns to v_j. The retained root rotates by -${a}/${m} turn. This permutation has order d = ${d}.`;
+  let orbit=[],q=phase;for(let j=0;j<=d;j++){orbit.push(frac(q));q=unit(add(q,rat(-a,m)));}$("branch-cycle").textContent=orbit.join(" → ")+" turns";
+  $("construction").textContent=`d = m / gcd(m,a) = ${d}\nF_d(v_j) = exp(2πi · ${d}j/${m})\nF_d(t_j,s) = exp(2πi · ${d}j/${m})\nF_d(h_j,s) = exp(2πi · ${d}(j+s)/${m})\nR(x) = { z ∈ S¹ : z^${d} = F_d(x) }\nLower bound: ${m} divides k·${a}; least k = ${d}.`;
+  $("construction").style.whiteSpace="pre-wrap";
+  $("plural-cost").textContent=`Exactly ${d} marks`;
+  $("memory-cost").textContent=`Exactly ${d} states per native point; initialization required`;
+  $("frame-cost").textContent=`${m} states; ${m===d?'optimal in this input':`more than the required ${d}`}`;
+  $("history").innerHTML=history.slice(0,12).map(line=>`<li>${esc(line)}</li>`).join("");sourceDrawing();targetDrawing(p);
+}
+$("apply").addEventListener("click",build);
+$("example").addEventListener("click",()=>{$("m").value=6;$("a").value=2;build();});
+$("success").addEventListener("click",()=>{$("a").value=0;build();});
+$("initial").addEventListener("change",()=>{initialBranch=Number($("initial").value);reset();});
+$("reset").addEventListener("click",reset);
+$("move-t").addEventListener("click",()=>commitMove("t"));
+$("move-h").addEventListener("click",()=>commitMove("h"));
+$("rename").addEventListener("click",()=>commitRename());
+$("mixed").addEventListener("click",mixed);
+$("edge-kind").addEventListener("change",render);
+$("position").addEventListener("input",render);
+$("finish").addEventListener("click",()=>commitMove($("edge-kind").value));
+build();
+</script>
+</body></html>

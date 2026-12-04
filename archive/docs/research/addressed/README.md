@@ -1,5 +1,7 @@
 # Addressed research
 
+[Reader operations](Q155.md) · [Inspections under redraw](Q156.md) · [Activities from entailment](Q157.md) · [Dictionaries between views](Q158.md) · [Auxiliary assertions](Q159.md) · [Persistent joint choices](Q160.md) · [Refinable readings](Q161.md)
+
 [Representative arguments](Q148.md) · [Compatible choices](Q149.md) · [Instance languages](Q150.md) · [Visible evidence](Q151.md) · [Clarifications](Q152.md) · [Open deductions](Q153.md) · [Selectable identities](Q154.md)
 
 [Natural correspondences](Q145.md) · [Tracking with partial observations](Q146.md) · [Source interventions](Q147.md)

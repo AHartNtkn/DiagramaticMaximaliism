@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Joint circle selection</title>
+<style>body{font:1.05rem system-ui,sans-serif;max-width:48rem;margin:auto;padding:1.2rem;color:#192e39}button,select{padding:.45rem;margin:.25rem}button{cursor:pointer}svg{display:block;max-width:11rem}section{padding:.6rem 0}li{margin:.3rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>Follow a selected circle mark</h1><p id="bound"></p>
+<section><label>Starting vertex <select id="start"></select></label><label>Starting phase <select id="mark"></select></label><button id="restart">Start here</button></section>
+<svg id="wheel" viewBox="-60 -60 120 120" aria-label="Circle phases with the retained mark highlighted"></svg>
+<p id="position" aria-live="polite"></p><div id="moves"></div><ol id="history"></ol>
+<details><summary>Inspect face windings and the lower bound</summary><div id="faces"></div></details>
+<script type="application/json" id="data">__MODEL__</script>
+<script>
+const model=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const opt=(s,value)=>s.add(new Option(value,value));
+for(const v of Object.keys(model.angles)) opt(el('start'),v);
+el('start').value=model.start;
+function phases(){el('mark').replaceChildren();for(const a of model.angles[el('start').value])opt(el('mark'),a)}
+el('start').onchange=phases;phases();
+el('bound').textContent='Least number of persistent marks: '+model.k+'. Both motion and renaming must preserve the same answer.';
+for(let i=0;i<model.faces.length;i++){
+ const p=document.createElement('p');
+ p.textContent=model.faces[i].id+' traverses '+model.faces[i].boundary.map(([e,s])=>s<0?'−'+e:e).join(', ')+'. Uncorrected winding: '+model.c[i]+'.';
+ el('faces').append(p);
+}
+for(const d of model.dual){
+ const p=document.createElement('p');
+ p.textContent='Combination of these face rows with coefficients '+d.coefficients.join(', ')+' pairs to '+d.evaluation+' turns. Its denominator '+d.order+' must divide the number of marks.';
+ el('faces').append(p);
+}
+let vertex, index, origin, initial;
+function circle(x,y,r,fill,stroke){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');for(const [a,v] of Object.entries({cx:x,cy:y,r,fill,stroke}))c.setAttribute(a,v);el('wheel').append(c)}
+function paint(label){
+ const phases=model.angles[vertex];
+ el('wheel').replaceChildren();circle(0,0,46,'none','#586d78');
+ for(const [i,s] of phases.entries()){const [p,q]=s.split('/').map(Number);const a=2*Math.PI*p/(q||1);circle(46*Math.cos(a),-46*Math.sin(a),i===index?6:4,i===index?'#b73616':'#71949a','none')}
+ const text=vertex+' · phase '+phases[index]+' turns';
+ el('position').textContent=text+(vertex===origin&&index!==initial?' · same native point, different selected mark':'');
+ const li=document.createElement('li');li.textContent=label+' → '+text;el('history').append(li);
+ el('moves').replaceChildren();
+ for(const m of model.moves[vertex]){const b=document.createElement('button');b.textContent=m.label;b.onclick=()=>{vertex=m.to;index=(index+m.offset)%model.k;paint(m.label)};el('moves').append(b)}
+}
+function reset(){vertex=origin=el('start').value;index=initial=el('mark').selectedIndex;el('history').replaceChildren();paint('Start')}
+el('restart').onclick=reset;reset();
+</script></html>
