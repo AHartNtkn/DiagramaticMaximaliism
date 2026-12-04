@@ -6,6 +6,8 @@ Run these commands from the repository root with Python 3.10 or newer. The finit
 
 Run `python3 tools/dm.py cad` to browse by design decision, `python3 tools/dm.py cad --search finite command` to find methods by input, or `python3 tools/dm.py cad action_views` for a method’s guide, native commands and scope. [Direct tools and worked programs](standalone-tools.md)
 
+To work on a subject over several revisions, use `dm.py subject open SOURCE DIRECTORY`. Reopen the checked claims with `subject show DIRECTORY`, or assess a changed input with `subject refresh DIRECTORY --source NEW_SOURCE`. [Subject inputs, examples and result meanings](subject-workspace.md)
+
 ## Start with the information you have
 
 To distinguish operations that ordinary points cannot see, [discover a faithful probe and trace a composition](engines/operation_probes/README.md). To find what selected readings of one specimen imply throughout a model class, [inspect the locked readings](engines/pinned_readings/README.md) and try releasing a pin.

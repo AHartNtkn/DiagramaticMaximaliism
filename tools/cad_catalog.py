@@ -129,6 +129,7 @@ ALSO = {
 }
 
 RESOURCES = {
+    "Reopening a subject and its design claims": "tools/subject-workspace.md",
     "Working with the method library": "tools/library.md",
     "Standalone tools by task": "tools/standalone-tools.md",
     "Subject workflow and stopping conditions": "docs/domain-problems/develop-a-subject.md",
@@ -176,6 +177,15 @@ def method_records(registry, tools_dir):
 # program can exercise several methods without defining a general conversion.
 DIRECT = {
     # role, decisions, designer supplies, result, public command, guide
+    "subject": ("subject workspace", "readings represent connect quality", "Native subject or checked design brief, optional tracked requirements and revised source",
+                "Open several views and see which design claims and witnesses survive a change",
+                "python3 tools/dm.py subject", "tools/subject-workspace.md"),
+    "grapheme_boundaries": ("reusable workflow", "readings reason", "ASCII letters and Unicode Regional Indicators",
+                            "Select a source cluster and explain its boundaries using a derived state diagram",
+                            "python3 tools/grapheme_trial/trial.py", "tools/grapheme_trial/README.md"),
+    "text_contrast": ("reusable workflow", "readings reason", "Background and selected foreground relative luminances",
+                      "Draw and check the passing foreground bands as the background changes",
+                      "python3 tools/dm.py subject", "docs/domain-problems/text-contrast.md"),
     "unary_wires": ("direct method", "represent laws", "Unary and scalar relation tables on finite alphabets",
                     "Find the smallest faithful wire alphabet or verify a proposed wire palette",
                     "python3 tools/unary_wires.py", "tools/README.md#minimize-a-wire-alphabet"),
@@ -245,6 +255,7 @@ WORKFLOW_MEMBERS = {
     "replacement_coverage": ("replacement_diagrams", "portfolio_requirements"),
     "response_witness": ("operation_probes", "pinned_readings"),
     "exchange_readings": ("proof_transfer",),
+    "text_contrast": ("root_coordinate_proofs",),
 }
 
 VOCABULARY = {
@@ -337,7 +348,7 @@ def run(args, registry, tools_dir):
     for name, entry in sorted(records.items()):
         if args.item and args.item not in entry["tasks"]:
             continue
-        text = " ".join([name.replace("_", " "), entry["given"], entry["decision"], VOCABULARY.get(name, "")]).casefold()
+        text = " ".join([name.replace("_", " "), entry["given"], entry["decision"], entry["role"], VOCABULARY.get(name, "")]).casefold()
         if all(word in text for word in words):
             results.append(entry)
     if args.json:

@@ -19,9 +19,10 @@ from pathlib import Path
 from typing import Any
 
 if __package__:
-    from . import cad_catalog
+    from . import cad_catalog, subject_workspace
 else:
     import cad_catalog
+    import subject_workspace
 
 TOOLS_DIR = Path(__file__).resolve().parent
 ENGINES_DIR = TOOLS_DIR / "engines"
@@ -1217,6 +1218,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
     cad_catalog.add_parser(sub)
+    subject_workspace.add_parser(sub)
 
     p_list = sub.add_parser("list", help="List all integrated engines and capabilities.")
     p_list.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
@@ -1226,6 +1228,7 @@ def main(argv: list[str] | None = None) -> int:
     p_design = sub.add_parser("design", help="Derive a checked diagram or readings from a mathematical subject and task.")
     p_design.add_argument("input", type=Path, help="dm.design/1 brief or a supported native subject and task")
     p_design.add_argument("--out", type=Path, help="New directory for the report, diagram and replayable evidence")
+    p_design.add_argument("--portable", action="store_true", help="Resolve the saved report’s output directory relative to that report.")
     p_design.add_argument("--json", action="store_true", help="Print the full design report")
     p_compare = sub.add_parser("compare", help="Compare the evidence visible in rendered SVG figures.")
     p_compare.add_argument("input", type=Path, help="A diagram comparison brief")
@@ -1271,6 +1274,8 @@ def main(argv: list[str] | None = None) -> int:
     p_test.add_argument("target", nargs="?", default="all", help="Engine name or `all`.")
 
     args = parser.parse_args(argv)
+    if args.cmd == "subject":
+        return subject_workspace.run(args)
     if args.cmd == "cad":
         return cad_catalog.run(args, REGISTRY, TOOLS_DIR)
     if args.cmd == "list":
@@ -1280,7 +1285,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "design":
         from design import format_design, run_design
         try:
-            result = run_design(args.input, args.out)
+            result = run_design(args.input, args.out, portable=args.portable)
         except (ValueError, KeyError, TypeError, OSError) as exc:
             print(f"design error: {exc}", file=sys.stderr)
             return 2

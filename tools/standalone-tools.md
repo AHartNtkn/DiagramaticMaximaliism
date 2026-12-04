@@ -2,6 +2,8 @@
 
 Choose an entry by the material you have and the decision you need to make. Run the commands below from the repository root. Use a fresh output directory for each design or comparison. The [CAD library](library.md) indexes the registered engines by design task.
 
+Use the [subject workspace](subject-workspace.md) to return to the same subject over several changes. Two external specifications have runnable workflows for [ordinary-text contrast](../docs/domain-problems/text-contrast.md) and [Unicode grapheme boundaries on a restricted alphabet](grapheme_trial/README.md).
+
 ## Build, check or compare a design
 
 | Start with | Public entry | What you can do next |

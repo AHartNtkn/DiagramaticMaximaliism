@@ -6,6 +6,8 @@ If you are developing diagrams for a whole subject, start by identifying what th
 
 Use the [diagram-design library](tools/library.md) to find which tool accepts your starting material, what it produces and where another tool can use the result.
 
+To keep several diagrams with one subject and see how a revised premise affects them, open a [subject workspace](tools/subject-workspace.md).
+
 ## Design a diagram
 
 Suppose a log records actions A and B. You want to show how often each action occurred and let someone undo the last action. Histories AB and BA have the same counts. Undoing AB leaves A, while undoing BA leaves B. A counts display alone cannot determine which result to show. A diagram can show the selected history alongside its counts, or show the set of possible outcomes when only counts are known.

@@ -262,7 +262,7 @@ def output_bundle(out_dir, prefix):
                 destination.parent.rmdir()
 
 
-def run_design(source, out_dir=None):
+def run_design(source, out_dir=None, *, portable=False):
     raw = load_exact_json(Path(source))
     spec, goal, status, reason = prepare(raw)
     with output_bundle(out_dir, "design") as (directory, destination):
@@ -300,7 +300,7 @@ def run_design(source, out_dir=None):
         else:
             artifacts = (p.name for p in directory.iterdir())
         result["artifacts"] = sorted(map(str, artifacts)) + ["report.json"]
-        write(directory / "report.json", result)
+        write(directory / "report.json", {**result, "output": "."} if portable else result)
     return result
 
 

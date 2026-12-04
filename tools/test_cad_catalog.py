@@ -63,6 +63,7 @@ class DesignCatalogTests(unittest.TestCase):
         for terms, expected in (
             ("wire alphabet", "unary_wires"), ("graphical language", "lattice_languages"),
             ("graphical calculus", "diagram_calculus"), ("diagram quality", "compare"),
+            ("subject workspace", "subject"), ("grapheme boundaries", "grapheme_boundaries"),
             ("proof theory", "proof_nets"), ("measurements", "finite_measurements"),
             ("pin conflict", "boolean_pin_conflicts"),
         ):

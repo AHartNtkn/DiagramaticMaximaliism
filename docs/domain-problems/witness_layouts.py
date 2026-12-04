@@ -102,7 +102,7 @@ def run(bundle, brief_path=None, resolution=2, against=None):
         if (subject.get("subject", {}).get("kind") != "symmetric_irreflexive_relation"
                 or subject.get("task", {}).get("kind") != "derive_auxiliary_objects"):
             raise ValueError("Supply a symmetric_irreflexive_relation and derive_auxiliary_objects task.")
-        dm("design", brief_path, "--out", design)
+        dm("design", brief_path, "--portable", "--out", design)
     dm("check", "auxiliary_objects", design / "brief.json", design)
     cert = read(design / "certificate.json")
     source = cert["source"]
@@ -134,6 +134,15 @@ def run(bundle, brief_path=None, resolution=2, against=None):
     return result
 
 
+def compare_existing(bundle, output, resolution=2, order_by_support=False):
+    """Render complete designs using an existing witness bundle and its checked native source."""
+    if __package__:
+        from .witness_design_comparison import compare
+    else:
+        from witness_design_comparison import compare
+    return compare(None, Path(output).resolve(), resolution, Path(bundle).resolve(), order_by_support)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -145,8 +154,25 @@ def main():
     check.add_argument("output", type=Path)
     check.add_argument("--against", metavar="BRIEF", type=Path,
                        help="Also check the current named relation and witness task against the saved design.")
+    comparison = commands.add_parser("compare", help="Compare direct, minimum and pair-witness drawings.")
+    comparison.add_argument("brief", type=Path)
+    comparison.add_argument("output", type=Path)
+    comparison.add_argument("--resolution", type=float, default=2)
+    comparison.add_argument("--order-by-support", action="store_true",
+                            help="Also order each right axis by the mean row position of its incident states.")
+    comparison.add_argument("--bundle", type=Path,
+                            help="Reuse the structural result of an existing witness-layout bundle.")
     args = parser.parse_args()
     out = args.output.resolve()
+    if args.command == "compare":
+        if __package__:
+            from .witness_design_comparison import compare, describe
+        else:
+            from witness_design_comparison import compare, describe
+        bundle = args.bundle.resolve() if args.bundle else None
+        report = compare(args.brief.resolve(), out, args.resolution, bundle, args.order_by_support)
+        describe(report, out)
+        return
     if args.command == "build":
         if out.exists():
             raise ValueError("Choose a new output directory.")
