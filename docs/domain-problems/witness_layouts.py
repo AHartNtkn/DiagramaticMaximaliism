@@ -10,6 +10,10 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 DM = ROOT / "tools" / "dm.py"
+sys.path.insert(0, str(ROOT))
+from tools.engines.auxiliary_objects.check import validate_spec
+from tools.engines.auxiliary_objects.contract import subject
+from tools.engines.auxiliary_objects.display_json import read as read_source
 
 
 def read(path):
@@ -64,7 +68,34 @@ def native_readings(view, brief, matrix):
             "status": view["status"]}
 
 
-def run(bundle, brief_path=None, resolution=2):
+def check_current_subject(saved, path):
+    raw = read_source(path)
+    if not isinstance(raw, dict) or raw.get("schema") != "dm.design/1" or "signature" in raw:
+        raise ValueError("The current source must be a dm.design/1 subject and task.")
+    current = subject(raw)
+    validate_spec(current)
+    if current["signature"] != saved["signature"]:
+        raise ValueError(f"Subject kind changed from {saved['signature']} to {current['signature']}.")
+    old_names = saved["states"]
+    new_indices = {name: i for i, name in enumerate(current["states"])}
+    if set(old_names) != new_indices.keys():
+        removed = sorted(set(old_names) - new_indices.keys())
+        added = sorted(new_indices.keys() - set(old_names))
+        raise ValueError(f"Named states changed: removed {removed}, added {added}.")
+    for i, j in combinations(range(len(old_names)), 2):
+        x, y = old_names[i], old_names[j]
+        old = bool(saved["matrix"][i][j])
+        new = bool(current["matrix"][new_indices[x]][new_indices[y]])
+        if old != new:
+            raise ValueError(f"Source relation changed for {x!r}, {y!r}: "
+                             f"saved {str(old).lower()}, current {str(new).lower()}.")
+    old_unique = saved.get("unique_evidence", False)
+    new_unique = current.get("unique_evidence", False)
+    if old_unique != new_unique:
+        raise ValueError(f"Task requirement unique_evidence changed from {old_unique} to {new_unique}.")
+
+
+def run(bundle, brief_path=None, resolution=2, against=None):
     design = bundle / "design"
     if brief_path is not None:
         subject = read(brief_path)
@@ -75,6 +106,8 @@ def run(bundle, brief_path=None, resolution=2):
     dm("check", "auxiliary_objects", design / "brief.json", design)
     cert = read(design / "certificate.json")
     source = cert["source"]
+    if against is not None:
+        check_current_subject(source, against)
     states = source["states"]
     result = {"state_legend": {f"s{i + 1}": name for i, name in enumerate(states)},
               "diagonal_rule": "A state is never related to itself.", "families": []}
@@ -110,6 +143,8 @@ def main():
     build.add_argument("--resolution", type=float, default=2)
     check = commands.add_parser("check")
     check.add_argument("output", type=Path)
+    check.add_argument("--against", metavar="BRIEF", type=Path,
+                       help="Also check the current named relation and witness task against the saved design.")
     args = parser.parse_args()
     out = args.output.resolve()
     if args.command == "build":
@@ -123,9 +158,11 @@ def main():
             write(bundle / "readings.json", result)
             bundle.rename(out)
     else:
-        result = run(out)
+        result = run(out, against=args.against)
         if result != read(out / "readings.json"):
             raise ValueError("Current figures do not support the saved source readings or quality measurements.")
+        if args.against is not None:
+            print("The saved witness results apply to the current named relation and task.")
     for family in result["families"]:
         print(family["gallery"])
         for name, design in family["designs"].items():

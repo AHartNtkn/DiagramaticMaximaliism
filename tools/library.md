@@ -2,7 +2,7 @@
 
 Keep the subject as the point of reference throughout a design. A calculation can give a new object to depict, a language for making a proof, an edit that preserves a quantity, a reason to choose a different drawing, or a counterexample that ends the search for a particular view. Each is a usable result. Which calculation should come next depends on what the reader still needs to do.
 
-Run `python3 tools/dm.py cad` from the repository root to find a method by design decision. A method's guide gives its native input, the construction or judgment it returns, and the hypotheses under which a designer can use it. Earlier design work can supply some of those inputs. Keep a record of any additional choices about meanings, media, legal moves, display or reader. [Registered methods](engines/README.md) · [Direct tools and worked programs](standalone-tools.md) · [Develop a subject over time](../docs/domain-problems/develop-a-subject.md)
+Run `python3 tools/dm.py cad` from the repository root to find a method by design decision. A method's guide gives its native input, the construction or judgment it returns, and the hypotheses under which a designer can use it. Earlier design work can supply some of those inputs. Keep a record of any additional choices about meanings, media, legal moves, display or reader. [Registered methods](engines/README.md) · [Direct tools and worked programs](standalone-tools.md) · [Develop a subject over time](../docs/domain-problems/develop-a-subject.md) · [Engineering milestones and acceptance cases](../docs/research/plan.md#internal-work-on-the-cad-library)
 
 ## Follow one subject across the library
 

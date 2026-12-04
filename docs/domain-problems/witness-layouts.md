@@ -9,6 +9,14 @@ python3 docs/domain-problems/witness_layouts.py build tools/examples/briefs/auxi
 python3 docs/domain-problems/witness_layouts.py check /tmp/witness-layouts
 ```
 
+Use `--against` to check a saved figure against the relation and witness requirement in a current brief.
+
+```sh
+python3 docs/domain-problems/witness_layouts.py check /tmp/witness-layouts --against tools/examples/briefs/auxiliary-witnesses.json
+```
+
+Reordering the state list and the corresponding rows and columns preserves the result. If a revised table relates `v00` and `v01`, the checker identifies that pair and reports that the saved subject had the opposite answer. A stronger requirement for a unique witness also requires a fresh check under that task. The command assesses the saved bundle as a whole. Individual results on a changed subject can still hold. Each figure is checked at its saved resolution.
+
 Open `family-1/gallery/index.html` to inspect one witness family in all three layouts. Selecting a reading identifies the marks used to establish it. The state legend and source-level answers are in `readings.json`. To answer a positive source query, locate a single witness incident to both states. To answer a negative query, rule out each candidate witness by inspecting an absent incidence for at least one state. An unreadable incidence leaves the source answer open whenever neither argument succeeds. The source defines its diagonal to be false even though a state's row may contain several witnesses.
 
 For the six-state input, both minimum families use four marks. In the first family, `s1` and `s3` (source states `v00` and `v02`) share `m1`. The rows for `s1` and `s2` share no mark. Following a wire through an incidental crossing onto another wire would give a spurious inference. The verified endpoint or matrix-cell readings decide these queries.
