@@ -1,0 +1,9 @@
+{
+  "sorts": {"Position": ["0", "1", "2", "3", "4", "5"], "Lamp": ["off", "on"]},
+  "observable": ["Lamp"],
+  "operations": [
+    {"name": "advance", "inputs": ["Position"], "output": "Position", "values": ["1", "2", "3", "4", "5", "0"]},
+    {"name": "observe", "inputs": ["Position"], "output": "Lamp", "values": ["on", "off", "off", "on", "off", "off"]}
+  ],
+  "compare": ["Position", "1", "2"]
+}

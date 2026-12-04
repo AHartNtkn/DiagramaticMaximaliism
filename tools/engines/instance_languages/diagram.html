@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read the derived rulers</title>
+<style>
+body{font:1rem/1.5 system-ui,sans-serif;color:#193349;background:#f5f7f5;max-width:56rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2{line-height:1.15} label{display:inline-flex;gap:.4rem;align-items:center;margin:0 1rem .7rem 0}
+select{padding:.35rem;max-width:16rem;font:inherit}section{background:white;padding:1rem;margin:1rem 0;border:1px solid #c5cfcf}
+.track{position:relative;background:#b0bcba;margin:1.5rem .5rem 2rem;height:.25rem}
+.dot{position:absolute;transform:translateX(-50%);font-weight:bold;text-align:center}
+.a{top:-1.6rem;color:#176b88}.b{top:.4rem;color:#9b4c20}.result{font-weight:bold}li{padding:.15rem}
+</style>
+<h1>Read the derived rulers</h1>
+<label>First state <select id="first"></select></label>
+<label>Second state <select id="second"></select></label>
+<label>Reading <select id="reading"></select></label>
+<p id="result" class="result" aria-live="polite"></p><p id="explanation"></p>
+<main id="rulers"></main>
+<script type="application/json" id="language">__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById("language").textContent);
+const byId = id => document.getElementById(id);
+function element(parent, tag, text, style) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (style) node.className = style;
+  parent.append(node);
+  return node;
+}
+for (const id of ["first", "second"]) {
+  data.labels.forEach((name, i) => byId(id).add(new Option(name, i)));
+}
+byId("second").selectedIndex = Math.min(1,data.labels.length - 1);
+for (const task of data.task === "distance" ? ["distance"] : [data.task, data.task === "join" ? "meet" : "join"]) {
+  byId("reading").add(new Option(task,task));
+}
+function meaning(role) {
+  if (role.nearer) return "Closer to " + data.labels[role.nearer[0]] + " than to " + data.labels[role.nearer[1]];
+  if ("above" in role) return "At or above " + data.labels[role.above];
+  return "Outside the elements at or below " + data.labels[role.not_below];
+}
+function draw() {
+  const a = byId("first").selectedIndex, b = byId("second").selectedIndex;
+  const left = data.coordinates[a], right = data.coordinates[b], op = byId("reading").value;
+  const raw = left.map((x,i) => op === "join" ? Math.max(x,right[i]) : Math.min(x,right[i]));
+  let extra = "", result = null;
+  if (op === "distance") {
+    const gaps = left.map((x,i) => Math.abs(x-right[i]));
+    byId("result").textContent = "Distance = " + gaps.reduce((sum,x) => sum+x,0);
+    extra = "Add the absolute displacements on the rulers. Unit gaps: " + (gaps.join(", ") || "none") + ".";
+  } else {
+    result = raw;
+    extra = "Take the " + (op === "join" ? "larger" : "smaller") + " marker on each ruler.";
+    if (op !== data.task) {
+      const join = op === "join";
+      const allowed = data.coordinates.filter(p => raw.every((x,i) => join ? p[i]>=x : p[i]<=x));
+      result = raw.map((x,i) => allowed.reduce((v,p) => join ? Math.min(v,p[i]) : Math.max(v,p[i]), allowed[0][i]));
+      extra += " Among legal positions take the " + (join ? "least above" : "greatest below") + " this combination.";
+    }
+    const state = data.coordinates.findIndex(p => result.every((x,i) => p[i] === x));
+    byId("result").textContent = op + " = " + data.labels[state];
+    extra += " Combined positions (" + raw.join(", ") + "); legal result (" + result.join(", ") + ").";
+  }
+  byId("explanation").textContent = extra;
+  const canvas = byId("rulers");
+  canvas.replaceChildren();
+  if (!data.rulers.length) element(canvas, "p", "A single native state needs no varying threshold.");
+  data.rulers.forEach((chain,r) => {
+    const group = element(canvas, "section", "");
+    element(group, "h2", "Ruler " + (r+1));
+    const track = element(group,"div","","track");
+    for (const [label,pos,css] of [["A",left[r],"a"],["B",right[r],"b"]]) {
+      const dot = element(track,"span",label+" "+pos,"dot "+css);
+      dot.style.left = (100*pos/chain.length)+"%";
+    }
+    const list = element(group,"ol","");
+    chain.forEach(i => element(list,"li",meaning(data.roles[i])));
+    if (result) element(group,"p","Result position: "+result[r]);
+  });
+}
+for (const id of ["first","second","reading"]) byId(id).addEventListener("change",draw);
+draw();
+</script>
+</html>

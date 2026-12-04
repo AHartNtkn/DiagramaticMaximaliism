@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q152 · Native questions and retained views</title>
+<style>
+:root{color-scheme:light;--ink:#172339;--muted:#536179;--line:#ccd5e2;--paper:#f4f6fa;--white:#fff;--blue:#234fad;--pale:#e9effc;--green:#176547;--green-bg:#edf8f1;--red:#9d3037;--red-bg:#fff1f1;--violet:#65429d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1280px;margin:auto;padding:32px 24px 60px}h1{font-size:2rem;line-height:1.2;margin:0 0 12px}h2{font-size:1.4rem;line-height:1.3;margin:0 0 16px}h3{font-size:1.08rem;margin:0 0 10px}p{margin:0 0 12px}p:last-child{margin-bottom:0}section{margin-top:24px}.kicker{font-size:.79rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750;color:var(--blue);margin-bottom:9px}.lede{font-size:1.08rem;max-width:980px;color:var(--muted)}.panel{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}.compact{padding:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:18px}.field{display:flex;flex-direction:column;gap:6px;min-width:200px;flex:1}.field label,label.check{font-size:.9rem;font-weight:650}select,button{font:inherit}select{width:100%;padding:9px 12px;border:1px solid #9caac0;border-radius:7px;background:var(--white);color:var(--ink)}button{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:7px;padding:8px 16px;cursor:pointer}button.secondary{background:#fff;color:var(--blue)}button:hover{filter:brightness(.95)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bd7f0d;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.check{display:flex;align-items:center;gap:9px;padding:10px 0;flex:1;min-width:260px}.check input{height:19px;width:19px}.muted{color:var(--muted)}.small{font-size:.88rem}.contract{border-left:4px solid var(--blue)}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#f0f3f8;border-radius:4px;padding:1px 4px}.native-formula{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.native-formula code{padding:5px 9px}.stage-label{font-size:.78rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}.stack-wrap{display:flex;flex-direction:column;align-items:center;gap:7px;margin:12px 0}.stack{display:inline-flex;border:2px solid #8190aa;border-radius:5px;overflow:hidden;background:#f9fbff}.letter{width:44px;height:44px;display:grid;place-items:center;font:700 1.1rem ui-monospace,SFMono-Regular,Consolas,monospace;border-right:1px solid #8190aa}.letter:last-child{border-right:0}.bag{border-radius:22px;padding:3px 9px;gap:7px}.bag .letter{border:0;width:33px;height:35px}.top-label{font-size:.77rem;line-height:1.2;color:var(--muted)}.retained{min-height:110px;display:grid;place-items:center;margin:14px 0;border:1px dashed #9aaac5;border-radius:9px;background:#fafcff}.bits{display:inline-flex;gap:9px}.bit{display:inline-grid;place-items:center;width:44px;height:44px;border:2px solid var(--blue);border-radius:6px;font:700 1.25rem ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue);background:#fff}.bit.one{color:#fff;background:var(--blue)}.result{padding:16px;border-radius:8px;margin-top:16px}.result.ok{background:var(--green-bg);border:1px solid #86bba0}.result.bad{background:var(--red-bg);border:1px solid #d4a0a4}.result h3{color:var(--green)}.result.bad h3{color:var(--red)}.trace{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;font-size:.87rem;margin:7px 0;line-height:1.7}.collision{display:flex;align-items:flex-start;justify-content:space-around;gap:15px;flex-wrap:wrap;margin:12px 0}.collision>div{flex:1;min-width:160px}.native-trace{border-top:1px solid var(--line);padding-top:13px;margin-top:15px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}thead th{background:#f2f5fb}th:first-child,td:first-child{text-align:left;min-width:220px}td .bit{width:29px;height:31px;font-size:1rem;border-width:1px}td .bits{gap:4px}th .stack-wrap{margin:0}th .letter{width:31px;height:31px}.selected-row{background:var(--pale)}.row-title{font-weight:650}.row-meta{font-size:.8rem;color:var(--muted);margin-top:3px}.tree{margin:12px 0 0;padding-left:22px}.tree>li{margin:12px 0;list-style:none;position:relative}.tree>li:before{position:absolute;content:"";left:-16px;top:12px;width:9px;border-top:1px solid #8998ae}.tree-node{border:1px solid var(--line);border-radius:7px;padding:10px 12px;max-width:900px;background:#fcfdff}.tree-leaf{background:var(--green-bg)}.answer-badge{display:inline-block;min-width:43px;padding:1px 7px;border-radius:4px;margin-right:7px;background:#e8edf6;font-weight:700;font-size:.8rem}.question-pair{display:flex;align-items:center;justify-content:center;gap:25px;margin:10px 0}.question-pair .stack-wrap{margin:0}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.history{margin:12px 0;padding-left:23px}.history li{margin:7px 0}.pill{display:inline-block;border-radius:100px;background:#eaf0fa;color:#25477f;padding:3px 9px;font-size:.82rem;margin:3px 4px 3px 0}.notice{border-left:4px solid var(--violet);background:#f7f3fc;padding:14px 16px;margin-top:15px}.policy-head{display:flex;align-items:center;justify-content:space-between;gap:15px}.tree details>summary,details>summary{cursor:pointer;font-weight:650;padding:4px 0}.foot{font-size:.83rem;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:18px}noscript{display:block;padding:20px;background:#ffe5e5}.status{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.formula-line{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;padding:7px 9px;background:#f1f4fa;border-radius:5px;display:inline-block;margin:5px 0}.model-description{min-height:62px}@media(max-width:800px){main{padding:22px 14px 40px}.two{grid-template-columns:1fr}.panel{padding:18px}h1{font-size:1.65rem}.tree{padding-left:13px}th,td{padding:10px 7px}.policy-head{align-items:flex-start;flex-direction:column}}@media print{body{background:white}main{padding:0;max-width:none}.panel{break-inside:avoid}.controls,.buttons{display:none}.two{grid-template-columns:1fr 1fr}details{display:block}.tree-node{break-inside:avoid}.foot{font-size:10pt}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">Q152 · Exact native example</div><h1>What must one retained bit preserve?</h1><p class="lede">Generate possible readings from pop operations. Test a concrete encoder, follow a complete clarification dialogue, and change the source law.</p></header>
+<section class="panel contract" aria-labelledby="contract-title"><h2 id="contract-title">Access and task contract</h2><p>Native operations act on words of length at most two. Every selected initial state has <strong>exactly two letters</strong>. The intended use asks whether one nonempty program of one or two pops succeeds. At use time the program is named; the decoder receives the retained message and the public encoder, with no access to the initial state.</p><p class="small muted">The state drawings and full behavior table below are construction examples and a public specification. Their labels and positions are not retained with an individual message.</p></section>
+<section class="panel compact"><div class="controls"><div class="field"><label for="law">Native removal law</label><select id="law"><option value="stack">Stack: remove the designated top</option><option value="bag">Bag: remove any matching letter</option></select></div><label class="check"><input id="reverse" type="checkbox">Reverse the display and move the top to the right</label></div><div id="model-description" class="model-description" style="margin-top:14px"></div></section>
+<section class="two" aria-label="Construction and use-time readback">
+<div class="panel"><div class="stage-label">Construction · initial state is available here</div><h2>Choose the input and encoder</h2><div class="field"><label for="source">Selected initial state</label><select id="source"></select></div><div id="source-drawing"></div><div class="field"><label for="encoder">Public encoder</label><select id="encoder"></select></div><div id="encoder-description" class="small muted" style="margin-top:12px"></div><div class="native-trace"><h3>Native execution for comparison</h3><div id="native-execution"></div><p class="small muted">This execution uses the construction input. The decoder in the next panel does not.</p></div></div>
+<div class="panel"><div class="stage-label">Use time · message, named program, public encoder</div><h2>Read from the retained message</h2><div class="field"><label for="program">Program named later</label><select id="program"></select></div><div class="retained" aria-label="The complete retained message"><div id="retained-message"></div></div><p id="message-size" class="small muted"></p><div id="readback" aria-live="polite"></div></div>
+</section>
+<section class="panel"><h2>Inspectable candidate views</h2><p>The possible program readings and each bit below are computed by native execution. Equivalent binary partitions are merged into one candidate encoder. The full-state encoder uses two retained bits.</p><div id="view-table" class="scroll"></div><p class="small muted" style="margin-top:14px">Filled and open cells both carry a digit. The highlighted row is the selected encoder. Each row describes a function on possible inputs; a deployed record stores only that row’s bit or bits for its input.</p></section>
+<section class="panel"><div class="policy-head"><h2>Complete clarification at a one-bit budget</h2><button type="button" id="reset-dialogue" class="secondary">Restart dialogue</button></div><p>The reply is about the required program: <strong>must it succeed on exactly one of the two shown states?</strong> Every question and branch below is derived from native execution. Stop as soon as one candidate encoder serves all surviving programs.</p><div id="dialogue-status" class="status"></div><div id="dialogue-live"></div><ol id="dialogue-history" class="history"></ol><details id="full-policy"><summary>Inspect every reply and terminal design</summary><div id="policy-tree"></div></details></section>
+<section class="two"><div class="panel"><h2>Meaning-changing alteration</h2><div id="semantic-change"></div></div><div class="panel"><h2>Harmless presentation change</h2><p>Reversal moves the stack’s designated top from left to right. The native state and sequence of pop actions stay the same. Input drawings change; every retained bit, decoder, dialogue answer, and adequacy result stays the same.</p><p class="small muted">With the bag law, order has no semantic role. Reversing the drawing changes only the order in which the two letters are printed.</p><div class="notice"><strong>The initial-length promise is semantic.</strong> If empty initial states were admitted, both one-pop programs would fail on empty. The two first-letter readings would then have three joint classes, so their common one-bit design would fail.</div></div></section>
+<footer class="foot">Self-contained demonstration. No libraries, remote requests, stored user answers, or input distinction matrix. Program words are generated from the two action symbols; native execution generates readings, decoder checks, collision witnesses, and the clarification policy. The program-name selector tests a hypothetical requirement and makes no claim about a person’s preference.</footer>
+</main>
+<noscript>This exact interactive demonstration requires JavaScript. The separate SVG provides the stack candidate figures.</noscript>
+<script>
+(() => {
+  "use strict";
+  const ALPHABET = ["A", "B"];
+  function words(length) {
+    if (length === 0) return [""];
+    return words(length - 1).flatMap(w => ALPHABET.map(a => w + a));
+  }
+  function canonical(s, law) { return law === "bag" ? [...s].sort().join("") : s; }
+  function nativePop(s, action, law) {
+    if (s === null) return null;
+    if (law === "stack") return s[0] === action ? s.slice(1) : null;
+    const i = s.indexOf(action);
+    return i < 0 ? null : canonical(s.slice(0, i) + s.slice(i + 1), law);
+  }
+  function execute(initial, program, law) {
+    let state = canonical(initial, law);
+    const trace = [{state, action: null}];
+    for (const action of program) {
+      state = nativePop(state, action, law);
+      trace.push({state, action});
+      if (state === null) break;
+    }
+    return {success: state !== null ? 1 : 0, trace};
+  }
+  function makeModel(law = "stack") {
+    if (law !== "stack" && law !== "bag") throw new Error("Unknown native law");
+    const states = [...new Set(words(2).map(s => canonical(s, law)))];
+    const programs = [1, 2].flatMap(words);
+    const read = (program, state) => execute(state, program, law).success;
+    return {law, states, programs, read};
+  }
+  function kernelKey(model, program) {
+    const vector = model.states.map(s => model.read(program, s));
+    const direct = vector.join("");
+    const complement = vector.map(b => 1 - b).join("");
+    return direct < complement ? direct : complement;
+  }
+  function analyze(model, encoder, program) {
+    const classes = new Map();
+    for (const state of model.states) {
+      const message = encoder.encode(state);
+      const value = model.read(program, state);
+      if (!classes.has(message)) classes.set(message, {value, state});
+      else if (classes.get(message).value !== value) {
+        return {adequate: false, collision: [classes.get(message).state, state], message};
+      }
+    }
+    return {adequate: true, decoder: new Map([...classes].map(([message, item]) => [message, item.value]))};
+  }
+  function makeEncoders(model) {
+    const seen = new Set();
+    const encoders = [];
+    for (const program of model.programs) {
+      const key = kernelKey(model, program);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      encoders.push({id: "read:" + program, program, bits: 1,
+        encode: state => String(model.read(program, state))});
+    }
+    encoders.push({id: "full", program: null, bits: 2,
+      encode: state => model.states.indexOf(canonical(state, model.law)).toString(2).padStart(2, "0")});
+    return encoders;
+  }
+  function questionAnswer(model, program, pair) {
+    return model.read(program, pair[0]) ^ model.read(program, pair[1]);
+  }
+  function jointPartitionCount(model, programs) {
+    return new Set(model.states.map(state => programs.map(p => model.read(p, state)).join(""))).size;
+  }
+  function planDialogue(model) {
+    const encoders = makeEncoders(model).filter(e => e.bits === 1);
+    const pairs = model.states.flatMap((s, i) => model.states.slice(i + 1).map(t => [s, t]));
+    const memo = new Map();
+    function plan(programs) {
+      const key = programs.join(",");
+      if (memo.has(key)) return memo.get(key);
+      const common = encoders.find(e => programs.every(p => analyze(model, e, p).adequate));
+      if (common) {
+        const leaf = {kind: "leaf", programs, encoder: common, depth: 0};
+        memo.set(key, leaf); return leaf;
+      }
+      let best = null;
+      for (const pair of pairs) {
+        const no = programs.filter(p => questionAnswer(model, p, pair) === 0);
+        const yes = programs.filter(p => questionAnswer(model, p, pair) === 1);
+        if (!no.length || !yes.length) continue;
+        const children = [plan(no), plan(yes)];
+        const depth = 1 + Math.max(...children.map(c => c.depth));
+        // Among equally shallow policies, retain ambiguity at a common-design leaf.
+        const preserved = children.reduce((n, c) => n + (c.kind === "leaf" ? Math.max(0, c.programs.length - 1) : 0), 0);
+        if (!best || depth < best.depth || (depth === best.depth && preserved > best.preserved))
+          best = {kind: "question", programs, pair, children, depth, preserved};
+      }
+      if (!best) throw new Error("Different program partitions have no distinguishing native pair");
+      memo.set(key, best); return best;
+    }
+    return plan(model.programs);
+  }
+  function decode(analysis, message) {
+    if (!analysis.adequate) throw new Error("Encoder fails the named program's universal contract");
+    if (!analysis.decoder.has(message)) throw new Error("Unattainable retained message");
+    return analysis.decoder.get(message);
+  }
+  const api = {words, canonical, nativePop, execute, makeModel, kernelKey, analyze,
+    makeEncoders, questionAnswer, jointPartitionCount, planDialogue, decode};
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (typeof document === "undefined") return;
+  window.Q152 = api;
+  const $ = id => document.getElementById(id);
+  let model = makeModel("stack"), encoders = makeEncoders(model), root = planDialogue(model);
+  let current = root, history = [];
+  const reverseDisplay = () => $("reverse").checked;
+  const showWord = state => state === "" ? "∅" : (reverseDisplay() ? [...state].reverse().join("") : state);
+  const programName = program => [...program].map(a => "pop " + a).join(" → ");
+  const encoderName = encoder => encoder.id === "full" ? "Full native state · 2 bits" : "Success of " + programName(encoder.program) + " · 1 bit";
+  function stateDrawing(state, law = model.law) {
+    const shown = showWord(state);
+    return '<div class="stack-wrap"><div class="stack ' + (law === "bag" ? "bag" : "") + '">' +
+      [...shown].map(a => '<span class="letter">' + a + '</span>').join("") + '</div><div class="top-label">' +
+      (law === "bag" ? 'unordered bag' : (reverseDisplay() ? 'top at right →' : '← top at left')) + '</div></div>';
+  }
+  function bits(message) { return '<span class="bits" aria-label="message ' + message + '">' + [...message].map(b => '<span class="bit ' + (b === "1" ? "one" : "") + '">' + b + '</span>').join("") + '</span>'; }
+  function traceHtml(initial, program, law = model.law) {
+    const result = execute(initial, program, law);
+    let text = showWord(result.trace[0].state);
+    for (const step of result.trace.slice(1)) text += " —pop " + step.action + "→ " + (step.state === null ? "undefined" : showWord(step.state));
+    return '<div class="trace">' + text + '</div><div class="small"><strong>' + (result.success ? 'Success · 1' : 'Failure · 0') + '</strong></div>';
+  }
+  function options(select, values, label, previous) {
+    select.innerHTML = values.map(value => '<option value="' + value + '">' + label(value) + '</option>').join("");
+    if (values.includes(previous)) select.value = previous;
+  }
+  function rebuild() {
+    const oldSource = $("source").value, oldEncoder = $("encoder").value, oldProgram = $("program").value;
+    model = makeModel($("law").value); encoders = makeEncoders(model); root = planDialogue(model);
+    current = root; history = [];
+    options($("source"), model.states, s => showWord(s) + (model.law === "stack" ? (reverseDisplay() ? " · top at right" : " · top at left") : " · bag"), canonical(oldSource || "AB", model.law));
+    options($("encoder"), encoders.map(e => e.id), id => encoderName(encoders.find(e => e.id === id)), oldEncoder || "read:A");
+    options($("program"), model.programs, programName, oldProgram || "B");
+    render(); renderDialogue();
+  }
+  function render() {
+    const source = $("source").value;
+    const encoder = encoders.find(e => e.id === $("encoder").value);
+    const program = $("program").value;
+    const analysis = analyze(model, encoder, program);
+    const message = encoder.encode(source);
+    $("model-description").innerHTML = model.law === "stack" ?
+      '<p><strong>Stack law:</strong> a pop succeeds only when its letter matches the designated top. Order affects success.</p><div class="native-formula"><code>pop_A(Au) = u</code><code>pop_B(Bu) = u</code><code>every other input: undefined</code></div>' :
+      '<p><strong>Bag law:</strong> a pop removes one matching letter wherever it is printed. Source words with the same letter counts denote the same state.</p><div class="native-formula"><code>pop_a(S) = S − one a, if available</code><code>otherwise: undefined</code></div>';
+    $("source-drawing").innerHTML = stateDrawing(source);
+    $("retained-message").innerHTML = bits(message);
+    $("message-size").textContent = "Complete per-state retained message: " + encoder.bits + (encoder.bits === 1 ? " bit." : " bits.") + " No initial-state label accompanies it.";
+    const serves = model.programs.filter(p => analyze(model, encoder, p).adequate);
+    $("encoder-description").innerHTML = '<strong>Serves:</strong> ' + serves.map(p => '<code>' + p + '</code>').join(", ") + '. Program letters denote the sequence of pop actions.';
+    $("native-execution").innerHTML = '<div class="small">Named program: <strong>' + programName(program) + '</strong></div>' + traceHtml(source, program);
+    if (analysis.adequate) {
+      const value = decode(analysis, message);
+      const mappings = [...analysis.decoder].sort().map(([m, v]) => '<code>' + m + ' ↦ ' + v + '</code>').join(" &nbsp; ");
+      $("readback").innerHTML = '<div class="result ok"><h3>Recovered answer: ' + (value ? 'success (1)' : 'failure (0)') + '</h3><p>This encoder serves the named program on every allowed initial state.</p><p class="small">Public decoder, retained message ↦ answer:</p><p>' + mappings + '</p></div>';
+    } else {
+      const [s, t] = analysis.collision;
+      $("readback").innerHTML = '<div class="result bad"><h3>This encoder cannot serve that program</h3><p>These two allowed inputs yield the same retained message <code>' + analysis.message + '</code>, but native execution gives different answers.</p><div class="collision"><div>' + stateDrawing(s) + traceHtml(s, program) + '</div><div>' + stateDrawing(t) + traceHtml(t, program) + '</div></div><p class="small">This is a counterexample to the guarantee for all inputs. It need not be the currently selected construction input.</p></div>';
+    }
+    renderTable(); renderSemanticChange();
+  }
+  function renderTable() {
+    const rows = encoders.map(encoder => {
+      const serves = model.programs.filter(p => analyze(model, encoder, p).adequate);
+      return '<tr class="' + (encoder.id === $("encoder").value ? "selected-row" : "") + '"><td><div class="row-title">' + (encoder.program ? programName(encoder.program) + ' succeeds' : 'Full native state') + '</div><div class="row-meta">' + encoder.bits + ' retained bit' + (encoder.bits > 1 ? 's' : '') + ' · serves ' + serves.join(", ") + '</div></td>' + model.states.map(s => '<td>' + bits(encoder.encode(s)) + '</td>').join("") + '</tr>';
+    }).join("");
+    $("view-table").innerHTML = '<table><thead><tr><th scope="col">Public encoder</th>' + model.states.map(s => '<th scope="col">' + stateDrawing(s) + '</th>').join("") + '</tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+  function renderSemanticChange() {
+    $("semantic-change").innerHTML = '<p>Apply <strong>pop A → pop B</strong> to the constructions <code>AB</code> and <code>BA</code>, with the stack top initially at the left.</p><table><thead><tr><th>Law</th><th>AB</th><th>BA</th></tr></thead><tbody>' + ["stack", "bag"].map(law => '<tr><td>' + (law === "stack" ? "Stack" : "Bag") + '</td>' + ["AB", "BA"].map(s => '<td>' + execute(s, "AB", law).success + '</td>').join("") + '</tr>').join("") + '</tbody></table><p class="small" style="margin-top:13px">Under the stack law, the two inputs are distinct and the program separates them. Under the bag law, both constructions denote the same state. The old comparison between two distinct states no longer exists; programs AB and BA also induce the same reading.</p>';
+  }
+  function questionHtml(node) {
+    return '<p>Must the intended program succeed on exactly one of these initial states?</p><div class="question-pair">' + stateDrawing(node.pair[0]) + '<span class="muted">versus</span>' + stateDrawing(node.pair[1]) + '</div>';
+  }
+  function leafHtml(node) {
+    const ambiguous = node.programs.length > 1;
+    const rules = node.programs.map(p => {
+      const a = analyze(model, node.encoder, p);
+      return '<div class="formula-line">' + p + ': ' + [...a.decoder].sort().map(([m,v]) => m + ' ↦ ' + v).join(', ') + '</div>';
+    }).join(" ");
+    return '<h3>Stop: one bit serves every surviving program</h3><p><strong>Retain:</strong> the success bit for ' + programName(node.encoder.program) + '.</p><p>Surviving programs: ' + node.programs.map(p => '<code>' + p + '</code>').join(", ") + '.</p><div>' + rules + '</div><p class="small" style="margin-top:10px">' + (ambiguous ? 'The intended program remains unresolved. Its later name selects the decoder, so this difference does not require another question.' : 'The intended program has been determined within the declared use grammar.') + '</p>';
+  }
+  function treeHtml(node, answer = null) {
+    const badge = answer === null ? "" : '<span class="answer-badge">' + (answer ? "Yes" : "No") + '</span>';
+    if (node.kind === "leaf") return '<li><div class="tree-node tree-leaf">' + badge + '<strong>Stop.</strong> Retain the success bit for <code>' + node.encoder.program + '</code>. Survive: <code>' + node.programs.join(", ") + '</code>.' + (node.programs.length > 1 ? ' The later program name selects its decoder.' : '') + '</div></li>';
+    const pair = node.pair.map(s => '<code>' + showWord(s) + '</code>').join(" versus ");
+    return '<li><div class="tree-node">' + badge + '<strong>Compare</strong> ' + pair + '. Must exactly one pass?<div class="small muted">Surviving programs: ' + node.programs.join(", ") + '</div></div><ul class="tree">' + treeHtml(node.children[0], 0) + treeHtml(node.children[1], 1) + '</ul></li>';
+  }
+  function renderDialogue() {
+    $("dialogue-status").innerHTML = '<span class="pill">' + current.programs.length + ' possible programs</span><span class="pill">' + new Set(current.programs.map(p => kernelKey(model, p))).size + ' one-bit design classes</span><span class="pill">' + jointPartitionCount(model, current.programs) + ' joint state classes</span><span class="pill">' + current.depth + ' further questions suffice</span>';
+    if (current.kind === "leaf") {
+      $("dialogue-live").innerHTML = '<div class="result ok">' + leafHtml(current) + '</div><div class="buttons"><button type="button" id="use-terminal">Inspect this encoder above</button></div>';
+      $("use-terminal").onclick = () => { $("encoder").value = current.encoder.id; $("program").value = current.programs[0]; render(); $("encoder").focus(); };
+    } else {
+      $("dialogue-live").innerHTML = questionHtml(current) + '<div class="buttons"><button type="button" id="reply-no" class="secondary">No · same answer required</button><button type="button" id="reply-yes">Yes · different answers required</button></div>';
+      for (const [id, answer] of [["reply-no", 0], ["reply-yes", 1]]) $(id).onclick = () => { history.push({pair: current.pair, answer}); current = current.children[answer]; renderDialogue(); };
+    }
+    $("dialogue-history").innerHTML = history.map(h => '<li>' + h.pair.map(s => '<code>' + showWord(s) + '</code>').join(" versus ") + ': <strong>' + (h.answer ? "Yes" : "No") + '</strong>.</li>').join("");
+    $("policy-tree").innerHTML = '<p class="small muted" style="margin-top:10px">Worst-case depth: ' + root.depth + '. Each leaf has a verified common one-bit encoder. With a two-bit budget, the full-state encoder is adequate immediately and the dialogue is unnecessary.</p><ul class="tree">' + treeHtml(root) + '</ul>';
+  }
+  $("law").onchange = rebuild;
+  $("reverse").onchange = () => {
+    const selected = $("source").value;
+    options($("source"), model.states, s => showWord(s) + (model.law === "stack" ? (reverseDisplay() ? " · top at right" : " · top at left") : " · bag"), selected);
+    render(); renderDialogue();
+  };
+  for (const id of ["source", "encoder", "program"]) $(id).onchange = render;
+  $("reset-dialogue").onclick = () => { current = root; history = []; renderDialogue(); };
+  rebuild();
+})();
+</script>
+</body>
+</html>

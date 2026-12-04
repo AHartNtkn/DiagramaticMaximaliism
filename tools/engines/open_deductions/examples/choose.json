@@ -1,0 +1,15 @@
+{
+  "kind": "binding",
+  "context": {
+    "externals": [["fallback", "choice", "Bool"]],
+    "term": ["lam", ["selector", "choice", "Bool"], ["if", "selector", ["hole", "yes", "Bool", ["selector"]], ["hole", "no", "Bool", []]]]
+  },
+  "fragments": {
+    "selected": {"parameters": [["item", "choice", "Bool"]], "term": "item"},
+    "retained": {"externals": [["fallback", "choice", "Bool"]], "term": "fallback"}
+  },
+  "fills": [
+    {"hole": "yes", "fragment": "selected", "routes": {"item": "selector"}},
+    {"hole": "no", "fragment": "retained", "routes": {}}
+  ]
+}

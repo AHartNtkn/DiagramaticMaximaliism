@@ -22,6 +22,8 @@ If you know the source operations and what the reader needs to observe, the tool
 
 | What should the reader be able to do? | Executable brief |
 | --- | --- |
+| Derive which tests can share a ruler and check what one ruler can tell you later | [Design an instance language](tools/engines/instance_languages/README.md) · [Use a ruler as a bookmark](tools/engines/selection_identities/README.md#can-one-ruler-stand-for-the-selected-element) |
+| Derive which combination of visible marks actually recovers a reading | [Inspect calibrated depictions](tools/engines/visual_relationships/README.md) |
 | Follow the partner of a selected object when categories merge | [Derive a correspondence or exhibit the lost choice](tools/engines/natural_correspondences/README.md) |
 | Decide what to observe before a moving selection becomes ambiguous | [Plan and replay observations](tools/engines/selection_tracking/README.md) |
 | Disable two parts of a network and explain the combined effect | [Change the source and inspect the evidence](tools/engines/source_interventions/README.md) |

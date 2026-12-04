@@ -1,0 +1,56 @@
+{
+  "states": [
+    "north",
+    "amber",
+    "green",
+    "south",
+    "violet",
+    "blue"
+  ],
+  "selected": [
+    "north",
+    "amber",
+    "green",
+    "south",
+    "violet",
+    "blue"
+  ],
+  "actions": {
+    "turn": {
+      "north": "amber",
+      "amber": "green",
+      "green": "south",
+      "south": "violet",
+      "violet": "blue",
+      "blue": "north"
+    },
+    "ring": {
+      "north": "north",
+      "amber": null,
+      "green": null,
+      "south": null,
+      "violet": null,
+      "blue": null
+    }
+  },
+  "grammar": {
+    "states": 3,
+    "initial": 0,
+    "accepting": [
+      1
+    ],
+    "transitions": {
+      "turn": [
+        0,
+        2,
+        2
+      ],
+      "ring": [
+        1,
+        2,
+        2
+      ]
+    }
+  },
+  "brief": "nonconstant_success"
+}

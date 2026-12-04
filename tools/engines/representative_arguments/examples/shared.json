@@ -1,0 +1,71 @@
+{
+  "kind": "network",
+  "title": "A common final edge",
+  "premise": {
+    "vertices": [
+      "x",
+      "u",
+      "y"
+    ],
+    "edges": [
+      {
+        "id": "ea",
+        "src": "x",
+        "label": "a",
+        "dst": "u"
+      },
+      {
+        "id": "eb",
+        "src": "x",
+        "label": "b",
+        "dst": "u"
+      },
+      {
+        "id": "ed",
+        "src": "u",
+        "label": "d",
+        "dst": "y"
+      }
+    ]
+  },
+  "public": [
+    "x",
+    "y"
+  ],
+  "goal": {
+    "walks": [
+      {
+        "id": "left",
+        "vertices": [
+          "x",
+          "p",
+          "y"
+        ],
+        "labels": [
+          "a",
+          "d"
+        ],
+        "edge_slots": [
+          "first_a",
+          "tail"
+        ]
+      },
+      {
+        "id": "right",
+        "vertices": [
+          "x",
+          "q",
+          "y"
+        ],
+        "labels": [
+          "b",
+          "d"
+        ],
+        "edge_slots": [
+          "first_b",
+          "tail"
+        ]
+      }
+    ]
+  }
+}

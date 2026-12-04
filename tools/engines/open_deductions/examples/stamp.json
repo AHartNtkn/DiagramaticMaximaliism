@@ -1,0 +1,12 @@
+{
+  "kind": "guarded", "capacity": 1,
+  "fragments": {
+    "issue": {"outputs": {"review": ["not", "approved"]}, "spends": [{"ticket": "stamp", "when": "approved"}]},
+    "review": {"outputs": {"opened": "needed"}, "spends": [{"ticket": "stamp", "when": "needed"}]}
+  },
+  "steps": [
+    {"name": "first", "fragment": "issue", "inputs": {"approved": "signed"}},
+    {"name": "second", "fragment": "review", "inputs": {"needed": ["first", "review"]}}
+  ],
+  "exports": {"reviewed": ["second", "opened"]}
+}

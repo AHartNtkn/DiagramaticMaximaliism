@@ -1,0 +1,53 @@
+{
+  "states": [
+    "empty",
+    "A",
+    "B",
+    "AA",
+    "AB",
+    "BA",
+    "BB"
+  ],
+  "selected": [
+    "AA",
+    "AB",
+    "BA",
+    "BB"
+  ],
+  "actions": {
+    "A": {
+      "empty": null,
+      "A": "empty",
+      "B": null,
+      "AA": "A",
+      "AB": "B",
+      "BA": null,
+      "BB": null
+    },
+    "B": {
+      "empty": null,
+      "A": null,
+      "B": "empty",
+      "AA": null,
+      "AB": null,
+      "BA": "A",
+      "BB": "B"
+    }
+  },
+  "grammar": {
+    "states": 1,
+    "initial": 0,
+    "accepting": [
+      0
+    ],
+    "transitions": {
+      "A": [
+        0
+      ],
+      "B": [
+        0
+      ]
+    }
+  },
+  "brief": "nonconstant_success"
+}

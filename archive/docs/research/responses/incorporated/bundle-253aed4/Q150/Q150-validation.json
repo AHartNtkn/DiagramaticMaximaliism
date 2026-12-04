@@ -1,0 +1,981 @@
+{
+  "seed": 15020261204,
+  "metric_models": 45,
+  "metric_ordered_pairs": 3880,
+  "lattice_models": 40,
+  "lattice_ordered_pairs": 9600,
+  "closure_and_interior_raw_masks": 3584,
+  "metric_rejections": [
+    {
+      "name": "odd_triangle",
+      "reason": "state 2 is equidistant from edge endpoints 0,1; the graph is not a partial cube"
+    },
+    {
+      "name": "odd_pentagon",
+      "reason": "state 3 is equidistant from edge endpoints 0,1; the graph is not a partial cube"
+    },
+    {
+      "name": "nonpartial_bipartite",
+      "reason": "edge-cut readback gives 6 at 0,1, but the input gives 2; the graph is not a partial cube"
+    },
+    {
+      "name": "asymmetric",
+      "reason": "distance is asymmetric at 0,1"
+    },
+    {
+      "name": "disconnected_unit_graph",
+      "reason": "the graph of distance-one pairs is disconnected"
+    },
+    {
+      "name": "connected_unit_detour",
+      "reason": "distance-one graph gives distance 4 at 0,4, but the input gives 2"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "path_1",
+      "states": 1,
+      "predicates": 0,
+      "root_rulers": 0,
+      "ordered_pairs": 1,
+      "all_orientation_rulers": 0,
+      "orientations_tested": 1
+    },
+    {
+      "name": "path_2",
+      "states": 2,
+      "predicates": 1,
+      "root_rulers": 1,
+      "ordered_pairs": 4,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 2
+    },
+    {
+      "name": "path_3",
+      "states": 3,
+      "predicates": 2,
+      "root_rulers": 1,
+      "ordered_pairs": 9,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 4
+    },
+    {
+      "name": "path_4",
+      "states": 4,
+      "predicates": 3,
+      "root_rulers": 1,
+      "ordered_pairs": 16,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 8
+    },
+    {
+      "name": "path_5",
+      "states": 5,
+      "predicates": 4,
+      "root_rulers": 1,
+      "ordered_pairs": 25,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 16
+    },
+    {
+      "name": "path_6",
+      "states": 6,
+      "predicates": 5,
+      "root_rulers": 1,
+      "ordered_pairs": 36,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 32
+    },
+    {
+      "name": "path_7",
+      "states": 7,
+      "predicates": 6,
+      "root_rulers": 1,
+      "ordered_pairs": 49,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 64
+    },
+    {
+      "name": "path_8",
+      "states": 8,
+      "predicates": 7,
+      "root_rulers": 1,
+      "ordered_pairs": 64,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 128
+    },
+    {
+      "name": "path_9",
+      "states": 9,
+      "predicates": 8,
+      "root_rulers": 1,
+      "ordered_pairs": 81
+    },
+    {
+      "name": "path_10",
+      "states": 10,
+      "predicates": 9,
+      "root_rulers": 1,
+      "ordered_pairs": 100
+    },
+    {
+      "name": "cycle_4",
+      "states": 4,
+      "predicates": 2,
+      "root_rulers": 2,
+      "ordered_pairs": 16,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 4
+    },
+    {
+      "name": "cycle_6",
+      "states": 6,
+      "predicates": 3,
+      "root_rulers": 3,
+      "ordered_pairs": 36,
+      "all_orientation_rulers": 3,
+      "orientations_tested": 8
+    },
+    {
+      "name": "cycle_8",
+      "states": 8,
+      "predicates": 4,
+      "root_rulers": 4,
+      "ordered_pairs": 64,
+      "all_orientation_rulers": 4,
+      "orientations_tested": 16
+    },
+    {
+      "name": "cycle_10",
+      "states": 10,
+      "predicates": 5,
+      "root_rulers": 5,
+      "ordered_pairs": 100
+    },
+    {
+      "name": "cycle_12",
+      "states": 12,
+      "predicates": 6,
+      "root_rulers": 6,
+      "ordered_pairs": 144
+    },
+    {
+      "name": "grid_2_3",
+      "states": 6,
+      "predicates": 3,
+      "root_rulers": 2,
+      "ordered_pairs": 36,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 8
+    },
+    {
+      "name": "grid_3_4",
+      "states": 12,
+      "predicates": 5,
+      "root_rulers": 2,
+      "ordered_pairs": 144
+    },
+    {
+      "name": "grid_4_5",
+      "states": 20,
+      "predicates": 7,
+      "root_rulers": 2,
+      "ordered_pairs": 400
+    },
+    {
+      "name": "cube_0",
+      "states": 1,
+      "predicates": 0,
+      "root_rulers": 0,
+      "ordered_pairs": 1,
+      "all_orientation_rulers": 0,
+      "orientations_tested": 1
+    },
+    {
+      "name": "cube_1",
+      "states": 2,
+      "predicates": 1,
+      "root_rulers": 1,
+      "ordered_pairs": 4,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 2
+    },
+    {
+      "name": "cube_2",
+      "states": 4,
+      "predicates": 2,
+      "root_rulers": 2,
+      "ordered_pairs": 16,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 4
+    },
+    {
+      "name": "cube_3",
+      "states": 8,
+      "predicates": 3,
+      "root_rulers": 3,
+      "ordered_pairs": 64,
+      "all_orientation_rulers": 3,
+      "orientations_tested": 8
+    },
+    {
+      "name": "cube_4",
+      "states": 16,
+      "predicates": 4,
+      "root_rulers": 4,
+      "ordered_pairs": 256
+    },
+    {
+      "name": "cube_5",
+      "states": 32,
+      "predicates": 5,
+      "root_rulers": 5,
+      "ordered_pairs": 1024
+    },
+    {
+      "name": "generated_tree_0",
+      "states": 12,
+      "predicates": 11,
+      "root_rulers": 6,
+      "ordered_pairs": 144
+    },
+    {
+      "name": "generated_tree_1",
+      "states": 10,
+      "predicates": 9,
+      "root_rulers": 2,
+      "ordered_pairs": 100
+    },
+    {
+      "name": "generated_tree_2",
+      "states": 5,
+      "predicates": 4,
+      "root_rulers": 2,
+      "ordered_pairs": 25,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 16
+    },
+    {
+      "name": "generated_tree_3",
+      "states": 10,
+      "predicates": 9,
+      "root_rulers": 6,
+      "ordered_pairs": 100
+    },
+    {
+      "name": "generated_tree_4",
+      "states": 12,
+      "predicates": 11,
+      "root_rulers": 5,
+      "ordered_pairs": 144
+    },
+    {
+      "name": "generated_tree_5",
+      "states": 10,
+      "predicates": 9,
+      "root_rulers": 2,
+      "ordered_pairs": 100
+    },
+    {
+      "name": "generated_tree_6",
+      "states": 9,
+      "predicates": 8,
+      "root_rulers": 3,
+      "ordered_pairs": 81
+    },
+    {
+      "name": "generated_tree_7",
+      "states": 10,
+      "predicates": 9,
+      "root_rulers": 4,
+      "ordered_pairs": 100
+    },
+    {
+      "name": "generated_tree_8",
+      "states": 9,
+      "predicates": 8,
+      "root_rulers": 5,
+      "ordered_pairs": 81
+    },
+    {
+      "name": "generated_tree_9",
+      "states": 6,
+      "predicates": 5,
+      "root_rulers": 2,
+      "ordered_pairs": 36,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 32
+    },
+    {
+      "name": "generated_tree_10",
+      "states": 5,
+      "predicates": 4,
+      "root_rulers": 2,
+      "ordered_pairs": 25,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 16
+    },
+    {
+      "name": "generated_tree_11",
+      "states": 5,
+      "predicates": 4,
+      "root_rulers": 2,
+      "ordered_pairs": 25,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 16
+    },
+    {
+      "name": "relabelled_metric_0",
+      "states": 1,
+      "predicates": 0,
+      "root_rulers": 0,
+      "ordered_pairs": 1,
+      "all_orientation_rulers": 0,
+      "orientations_tested": 1
+    },
+    {
+      "name": "relabelled_metric_1",
+      "states": 2,
+      "predicates": 1,
+      "root_rulers": 1,
+      "ordered_pairs": 4,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 2
+    },
+    {
+      "name": "relabelled_metric_2",
+      "states": 3,
+      "predicates": 2,
+      "root_rulers": 1,
+      "ordered_pairs": 9,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 4
+    },
+    {
+      "name": "relabelled_metric_3",
+      "states": 4,
+      "predicates": 3,
+      "root_rulers": 1,
+      "ordered_pairs": 16,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 8
+    },
+    {
+      "name": "relabelled_metric_4",
+      "states": 5,
+      "predicates": 4,
+      "root_rulers": 1,
+      "ordered_pairs": 25,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 16
+    },
+    {
+      "name": "relabelled_metric_5",
+      "states": 6,
+      "predicates": 5,
+      "root_rulers": 1,
+      "ordered_pairs": 36,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 32
+    },
+    {
+      "name": "relabelled_metric_6",
+      "states": 7,
+      "predicates": 6,
+      "root_rulers": 1,
+      "ordered_pairs": 49,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 64
+    },
+    {
+      "name": "relabelled_metric_7",
+      "states": 8,
+      "predicates": 7,
+      "root_rulers": 1,
+      "ordered_pairs": 64,
+      "all_orientation_rulers": 1,
+      "orientations_tested": 128
+    },
+    {
+      "name": "star_orientation_scope",
+      "states": 5,
+      "predicates": 4,
+      "root_rulers": 3,
+      "ordered_pairs": 25,
+      "all_orientation_rulers": 2,
+      "orientations_tested": 16
+    }
+  ],
+  "lattices": [
+    {
+      "name": "chain_1",
+      "states": 1,
+      "J": 0,
+      "M": 0,
+      "meet_rulers": 0,
+      "join_rulers": 0,
+      "distributive": true,
+      "ordered_pairs": 1,
+      "raw_masks": 2,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "chain_2",
+      "states": 2,
+      "J": 1,
+      "M": 1,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 4,
+      "raw_masks": 4,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "chain_3",
+      "states": 3,
+      "J": 2,
+      "M": 2,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 9,
+      "raw_masks": 8,
+      "J_closure_rules": 1,
+      "witness": null
+    },
+    {
+      "name": "chain_4",
+      "states": 4,
+      "J": 3,
+      "M": 3,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 16,
+      "raw_masks": 16,
+      "J_closure_rules": 2,
+      "witness": null
+    },
+    {
+      "name": "chain_5",
+      "states": 5,
+      "J": 4,
+      "M": 4,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 25,
+      "raw_masks": 32,
+      "J_closure_rules": 3,
+      "witness": null
+    },
+    {
+      "name": "chain_6",
+      "states": 6,
+      "J": 5,
+      "M": 5,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 36,
+      "raw_masks": 64,
+      "J_closure_rules": 4,
+      "witness": null
+    },
+    {
+      "name": "chain_7",
+      "states": 7,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 49,
+      "raw_masks": 128,
+      "J_closure_rules": 5,
+      "witness": null
+    },
+    {
+      "name": "chain_8",
+      "states": 8,
+      "J": 7,
+      "M": 7,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 64,
+      "raw_masks": 256,
+      "J_closure_rules": 6,
+      "witness": null
+    },
+    {
+      "name": "boolean_0",
+      "states": 1,
+      "J": 0,
+      "M": 0,
+      "meet_rulers": 0,
+      "join_rulers": 0,
+      "distributive": true,
+      "ordered_pairs": 1,
+      "raw_masks": 2,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "boolean_1",
+      "states": 2,
+      "J": 1,
+      "M": 1,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 4,
+      "raw_masks": 4,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "boolean_2",
+      "states": 4,
+      "J": 2,
+      "M": 2,
+      "meet_rulers": 2,
+      "join_rulers": 2,
+      "distributive": true,
+      "ordered_pairs": 16,
+      "raw_masks": 8,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "boolean_3",
+      "states": 8,
+      "J": 3,
+      "M": 3,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": true,
+      "ordered_pairs": 64,
+      "raw_masks": 16,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "boolean_4",
+      "states": 16,
+      "J": 4,
+      "M": 4,
+      "meet_rulers": 4,
+      "join_rulers": 4,
+      "distributive": true,
+      "ordered_pairs": 256,
+      "raw_masks": 32,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "M3",
+      "states": 5,
+      "J": 3,
+      "M": 3,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": false,
+      "ordered_pairs": 25,
+      "raw_masks": 16,
+      "J_closure_rules": 3,
+      "witness": {
+        "law": "meet_distributes_over_join",
+        "x": 1,
+        "y": 2,
+        "z": 3,
+        "left": 1,
+        "right": 0
+      }
+    },
+    {
+      "name": "divisors_36",
+      "states": 9,
+      "J": 4,
+      "M": 4,
+      "meet_rulers": 2,
+      "join_rulers": 2,
+      "distributive": true,
+      "ordered_pairs": 81,
+      "raw_masks": 32,
+      "J_closure_rules": 2,
+      "witness": null
+    },
+    {
+      "name": "divisors_72",
+      "states": 12,
+      "J": 5,
+      "M": 5,
+      "meet_rulers": 2,
+      "join_rulers": 2,
+      "distributive": true,
+      "ordered_pairs": 144,
+      "raw_masks": 64,
+      "J_closure_rules": 3,
+      "witness": null
+    },
+    {
+      "name": "divisors_360",
+      "states": 24,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": true,
+      "ordered_pairs": 576,
+      "raw_masks": 128,
+      "J_closure_rules": 3,
+      "witness": null
+    },
+    {
+      "name": "divisors_840",
+      "states": 32,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 4,
+      "join_rulers": 4,
+      "distributive": true,
+      "ordered_pairs": 1024,
+      "raw_masks": 128,
+      "J_closure_rules": 2,
+      "witness": null
+    },
+    {
+      "name": "partitions_0",
+      "states": 1,
+      "J": 0,
+      "M": 0,
+      "meet_rulers": 0,
+      "join_rulers": 0,
+      "distributive": true,
+      "ordered_pairs": 1,
+      "raw_masks": 2,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "partitions_1",
+      "states": 1,
+      "J": 0,
+      "M": 0,
+      "meet_rulers": 0,
+      "join_rulers": 0,
+      "distributive": true,
+      "ordered_pairs": 1,
+      "raw_masks": 2,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "partitions_2",
+      "states": 2,
+      "J": 1,
+      "M": 1,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 4,
+      "raw_masks": 4,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "partitions_3",
+      "states": 5,
+      "J": 3,
+      "M": 3,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": false,
+      "ordered_pairs": 25,
+      "raw_masks": 16,
+      "J_closure_rules": 3,
+      "witness": {
+        "law": "meet_distributes_over_join",
+        "x": 1,
+        "y": 2,
+        "z": 3,
+        "left": 1,
+        "right": 4
+      }
+    },
+    {
+      "name": "partitions_4",
+      "states": 15,
+      "J": 6,
+      "M": 7,
+      "meet_rulers": 6,
+      "join_rulers": 7,
+      "distributive": false,
+      "ordered_pairs": 225,
+      "raw_masks": 192,
+      "J_closure_rules": 12,
+      "witness": {
+        "law": "meet_distributes_over_join",
+        "x": 1,
+        "y": 2,
+        "z": 3,
+        "left": 1,
+        "right": 4
+      }
+    },
+    {
+      "name": "partitions_5",
+      "states": 52,
+      "J": 10,
+      "M": 15,
+      "meet_rulers": 10,
+      "join_rulers": 15,
+      "distributive": false,
+      "ordered_pairs": 2704,
+      "raw_masks": 1024,
+      "J_closure_rules": 30,
+      "witness": {
+        "law": "meet_distributes_over_join",
+        "x": 1,
+        "y": 2,
+        "z": 3,
+        "left": 1,
+        "right": 4
+      }
+    },
+    {
+      "name": "F2_subspaces_1",
+      "states": 2,
+      "J": 1,
+      "M": 1,
+      "meet_rulers": 1,
+      "join_rulers": 1,
+      "distributive": true,
+      "ordered_pairs": 4,
+      "raw_masks": 4,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "F2_subspaces_2",
+      "states": 5,
+      "J": 3,
+      "M": 3,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": false,
+      "ordered_pairs": 25,
+      "raw_masks": 16,
+      "J_closure_rules": 3,
+      "witness": {
+        "law": "meet_distributes_over_join",
+        "x": 1,
+        "y": 2,
+        "z": 3,
+        "left": 1,
+        "right": 0
+      }
+    },
+    {
+      "name": "F2_subspaces_3",
+      "states": 16,
+      "J": 7,
+      "M": 7,
+      "meet_rulers": 7,
+      "join_rulers": 7,
+      "distributive": false,
+      "ordered_pairs": 256,
+      "raw_masks": 256,
+      "J_closure_rules": 21,
+      "witness": {
+        "law": "meet_distributes_over_join",
+        "x": 1,
+        "y": 2,
+        "z": 3,
+        "left": 1,
+        "right": 0
+      }
+    },
+    {
+      "name": "generated_ideals_0",
+      "states": 14,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": true,
+      "ordered_pairs": 196,
+      "raw_masks": 128,
+      "J_closure_rules": 4,
+      "witness": null
+    },
+    {
+      "name": "generated_ideals_1",
+      "states": 22,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 4,
+      "join_rulers": 4,
+      "distributive": true,
+      "ordered_pairs": 484,
+      "raw_masks": 128,
+      "J_closure_rules": 2,
+      "witness": null
+    },
+    {
+      "name": "generated_ideals_2",
+      "states": 32,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 4,
+      "join_rulers": 4,
+      "distributive": true,
+      "ordered_pairs": 1024,
+      "raw_masks": 128,
+      "J_closure_rules": 2,
+      "witness": null
+    },
+    {
+      "name": "generated_ideals_3",
+      "states": 17,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": true,
+      "ordered_pairs": 289,
+      "raw_masks": 128,
+      "J_closure_rules": 3,
+      "witness": null
+    },
+    {
+      "name": "generated_ideals_4",
+      "states": 16,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": true,
+      "ordered_pairs": 256,
+      "raw_masks": 128,
+      "J_closure_rules": 4,
+      "witness": null
+    },
+    {
+      "name": "generated_ideals_5",
+      "states": 23,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 4,
+      "join_rulers": 4,
+      "distributive": true,
+      "ordered_pairs": 529,
+      "raw_masks": 128,
+      "J_closure_rules": 2,
+      "witness": null
+    },
+    {
+      "name": "generated_ideals_6",
+      "states": 16,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": true,
+      "ordered_pairs": 256,
+      "raw_masks": 128,
+      "J_closure_rules": 4,
+      "witness": null
+    },
+    {
+      "name": "generated_ideals_7",
+      "states": 22,
+      "J": 6,
+      "M": 6,
+      "meet_rulers": 4,
+      "join_rulers": 4,
+      "distributive": true,
+      "ordered_pairs": 484,
+      "raw_masks": 128,
+      "J_closure_rules": 3,
+      "witness": null
+    },
+    {
+      "name": "relabelled_lattice_0",
+      "states": 4,
+      "J": 2,
+      "M": 2,
+      "meet_rulers": 2,
+      "join_rulers": 2,
+      "distributive": true,
+      "ordered_pairs": 16,
+      "raw_masks": 8,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "relabelled_lattice_1",
+      "states": 8,
+      "J": 3,
+      "M": 3,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": true,
+      "ordered_pairs": 64,
+      "raw_masks": 16,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "relabelled_lattice_2",
+      "states": 16,
+      "J": 4,
+      "M": 4,
+      "meet_rulers": 4,
+      "join_rulers": 4,
+      "distributive": true,
+      "ordered_pairs": 256,
+      "raw_masks": 32,
+      "J_closure_rules": 0,
+      "witness": null
+    },
+    {
+      "name": "relabelled_lattice_3",
+      "states": 5,
+      "J": 3,
+      "M": 3,
+      "meet_rulers": 3,
+      "join_rulers": 3,
+      "distributive": false,
+      "ordered_pairs": 25,
+      "raw_masks": 16,
+      "J_closure_rules": 3,
+      "witness": {
+        "law": "meet_distributes_over_join",
+        "x": 2,
+        "y": 3,
+        "z": 4,
+        "left": 2,
+        "right": 0
+      }
+    },
+    {
+      "name": "relabelled_lattice_4",
+      "states": 9,
+      "J": 4,
+      "M": 4,
+      "meet_rulers": 2,
+      "join_rulers": 2,
+      "distributive": true,
+      "ordered_pairs": 81,
+      "raw_masks": 32,
+      "J_closure_rules": 2,
+      "witness": null
+    }
+  ],
+  "all_checks_passed": true
+}

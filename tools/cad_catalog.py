@@ -11,6 +11,8 @@ import sys
 # The current result and its evidence come from the mathematical engine index.
 TASKS = {
     "readings": ("Decide what objects, distinctions or questions to expose", {
+        "selection_identities": "Finite typed operations and native observations on selectable records",
+        "design_clarifications": "Partial commands, a language of possible uses and a capacity for the display",
         "portfolio_requirements": "Finite states, relations, observations, actions and a proposed purpose",
         "action_views": "Finite command tables on named states",
         "discovered_readings": "Finite algebra given by operation tables",
@@ -21,6 +23,7 @@ TASKS = {
         "pinned_readings": "Affine laws, affine or supported quadratic readings, a specimen and selected locks",
     }),
     "represent": ("Choose coordinates, marks or a display medium", {
+        "instance_languages": "Shortest-path distance matrix of a partial cube, or finite lattice operations",
         "substrate_synthesizer": "Finite sorts, relation tuples, operation rows and tasks",
         "compositional_synthesizer": "Finite sorts, partial or total operations, relations and typed tasks",
         "carrier_discovery": "Finite model with operations, relations and equations",
@@ -36,6 +39,7 @@ TASKS = {
         "spatial_primitives": "Finite operation table, lattice or incidence data and target primitive",
     }),
     "connect": ("Relate objects, translate readings or compose local views", {
+        "compatible_choices": "Finite affine witness constraints or compatible plane fields on a triangulated surface",
         "natural_correspondences": "Finite-support constructors, named labels, identification laws and a selected item",
         "shared_command_views": "Two finite state models acted on by shared commands",
         "linked_witness_views": "Finite source states, projection, observations, partial edits and trace",
@@ -66,6 +70,8 @@ TASKS = {
         "proof_dragging": "Calculus, constructors, guarded rules, legal handles and a goal predicate",
     }),
     "reason": ("Build or inspect a proof, calculus or counterexample", {
+        "open_deductions": "Typed lexical templates or guarded calculations with limited resources",
+        "representative_arguments": "Graph patterns or exact evaluation identities and a fresh instance",
         "auxiliary_proofs": "Real-algebraic, counting, tiling or linear-incidence claim with hypotheses",
         "construction_proofs": "Multiset production rules and optional initial and target inventories",
         "continuous_proofs": "Equations, inequalities, parameters, domain and proof tasks",
@@ -86,6 +92,7 @@ TASKS = {
         "visual_counterexamples": "Claim, domain and search bounds in a supported refutation family",
     }),
     "quality": ("Judge a proposed drawing and what a reader can distinguish", {
+        "visual_relationships": "Calibrated raw depictions and native readings in a finite affine model",
         "candidate_auditor": "Candidate with finite states, gestures, readings and visible cues",
         "chart_conditioning": "Rational planar points and lines, predicates, preserved laws and chart choices",
         "crossing_topology": "Graph and policy for wire crossings, or supported braid or incidence description",
@@ -224,6 +231,10 @@ DIRECT = {
                          "python3 tools/finite_task_view.py check", "tools/standalone-tools.md#build-check-or-compare-a-design"),
     "proof_viewer": ("bundle viewer and checker", "reason", "Supported moving-line and segment proof brief",
                      "Build the proof bundle or replay its displayed evidence", "python3 tools/proof_viewer.py", "tools/roadmap.md"),
+    "ruler_bookmarks": ("reusable workflow", "readings represent connect", "Finite lattice, a derived ruler and two selected elements",
+                        "Check which ruler readings remain adequate for future native operations",
+                        "python3 tools/engines/selection_identities/ruler_bookmarks.py",
+                        "tools/engines/selection_identities/README.md#can-one-ruler-stand-for-the-selected-element"),
     "action_raster_readings": ("reusable workflow", "readings connect quality", "Finite command tables, optional selected state and supplied renderer policies",
                               "Read a generated action from a raster for one state or the whole effect",
                               "python3 docs/domain-problems/action_raster_readings.py", "docs/domain-problems/action-raster-readings.md"),
@@ -250,6 +261,7 @@ DIRECT = {
 # Each key is a documented program, and only named participants consume or
 # produce data in that specific program. A listed pair is not an arbitrary API.
 WORKFLOW_MEMBERS = {
+    "ruler_bookmarks": ("instance_languages", "selection_identities"),
     "subject": ("action_views", "witness_layouts", "carrier_readings", "text_contrast",
                 "grapheme_boundaries", "source_interventions"),
     "pipeline": ("substrate_synthesizer", "compositional_synthesizer"),

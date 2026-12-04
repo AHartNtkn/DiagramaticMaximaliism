@@ -37,6 +37,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive threshold marks and group them into a minimum number of rulers | [Instance languages](instance_languages/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q150.md) |
 | Find alternative geometric carriers for finite sorts, operations and tasks under a declared grammar | [Uniform substrate synthesis](../substrate_synthesizer/README.md) | [Construction and scope](../../archive/docs/research/addressed/Q55.md) |
 | Derive coordinate views and exact read and toggle costs from affine binary structure | [affine_activity_views](affine_activity_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q132.md) |
 | Construct effects, profiles and joint witnesses from command tables | [action_views](action_views/README.md) | [Proof and review](../../archive/docs/research/addressed/Q128.md) |
@@ -56,6 +57,10 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive bookmark identities and native questions separating two records | [Selection identities](selection_identities/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q154.md) |
+| Derive questions about intended use and stop when one design supports the answers | [Design clarifications](design_clarifications/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q152.md) |
+| Discover combinations of measurements that warrant a reading and price the inspections | [Visual relationships](visual_relationships/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q151.md) |
+| Construct compatible selections or exhibit a relation obstructing them | [Compatible choices](compatible_choices/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q149.md) |
 | Carry out a source intervention and recover a path or arithmetic explanation | [Source interventions](source_interventions/README.md) | [Proof and tested scope](../../archive/docs/research/addressed/Q147.md) |
 | Plan observations that keep a selected item identifiable | [Selection tracking](selection_tracking/README.md) | [Observation deadlines and memory bounds](../../archive/docs/research/addressed/Q146.md) |
 | Find corresponding items through label mergers and inspect a policy for retaining a partner | [Natural correspondences](natural_correspondences/README.md) | [Proofs, histories and scope](../../archive/docs/research/addressed/Q145.md) |
@@ -87,6 +92,8 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive what a graphical fragment must expose for legal substitution | [Open deductions](open_deductions/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q153.md) |
+| Derive compatible witness panels or a positive evaluation argument | [Representative arguments](representative_arguments/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q148.md) |
 | Generate refinement diagrams with witnesses for finite implications, quadratic forms and projected edits | [Refinement diagrams](../refinement_diagrams/README.md) | [Construction and scope](../../archive/docs/research/addressed/Q54.md) |
 | Build proofs from multiset rules and recover positive construction histories | [construction_proofs](construction_proofs/README.md) | [Review](../../archive/docs/research/addressed/Q136.md) |
 | Build and read noise-tolerant evidence for order and threshold queries on rational data | [measurement_evidence](measurement_evidence/README.md) | [Proof and review](../../archive/docs/research/addressed/Q131.md) |
