@@ -56,7 +56,9 @@ The semicircle derivation raises a deeper general question: _when does a geometr
 2. *Runtime non-leakage undecidability:* Deciding whether an arbitrary total constructor program avoids calling an answer oracle at runtime reduces to halting.
 3. *Semantic-bridge collapse:* Allowing arbitrary sound bridge formulas $p(rho(theta)) arrow.r.double phi(theta)$ collapses "free proof" to a constant dot $c = c$.
 
-Fixing an explicit *construction and observation policy* (declaring allowed premise-only constructors, native observations, ambient axioms, and legal strata) restores a rigorous, auditable theory. A valid universal visual proof must synthesize its auxiliary marks strictly from the premises, close over _all-codimension strata_ (open cells plus every boundary wall and degenerate corner, since omitting even $t = 0$ on $t^2 >= 0$ leaves a cover incomplete; continuous non-semialgebraic families like $g(t) = (-1)^n (t - 1/(n+1))(1/n - t)$ admit no finite stratum partition at all), or certify complete predecessor coverage for parametric induction.
+A *construction and observation policy* specifies what can be built from the premises, what the reader can inspect, and which ambient laws justify an inference. Two ways to justify a conclusion on an entire family are available here. A case diagram covers the legal parameter space with regions on which the reading is valid, including boundary cases. An inductive diagram warrants its base cases and shows how each case at the next stage follows from a covered predecessor. Other arguments can carry a conclusion by instantiating a law on a generic object. Each method needs its own reason that the displayed inference reaches every claimed case.
+
+The allowed regions matter. Set $g(0)=0$ and $g(t) = (-1)^n (t - 1/(n+1))(1/n - t)$ on $[1/(n+1),1/n]$ for integers $n >= 1$. This continuous function vanishes at every $1/n$ and at zero. Each such zero needs its own region in a partition into connected regions of constant sign. Infinitely many pieces are then necessary. Allowing disconnected regions gives three sign classes.
 
 === 1. Multi-step planar constructor DAGs: depth and family hierarchies
 

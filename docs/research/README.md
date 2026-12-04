@@ -2,7 +2,7 @@
 
 | Priority | Assignment | What a resolution would change |
 | --- | --- | --- |
-| 1 | [Derive a graphical argument that works on every legal case](open/Q148-request-01.md) | A designer could draw a representative argument and show a reader how to use it to recover a witness on an unfamiliar instance. This would establish when independently correct pieces of a figure prove a claim about the same object. |
-| 2 | [Derive a coherent visual construction from pointwise choices](open/Q149-request-01.md) | A designer could determine whether a witness can be followed continuously across the subject, construct the rule when possible, and show where a reader must switch between local constructions when a global choice is impossible. |
+| 1 | [Derive a graphical proof that covers a specified family](open/Q148-request-02.md) | A designer could determine what has to be drawn and why the inference covers a fresh case. The test is whether a common construction makes a substantive decision both for compatible witnesses and for a different kind of claim, such as an inequality. |
+| 2 | [Derive witness choices that agree across a subject](open/Q149-request-02.md) | A designer could decide when marks can be chosen consistently and what to show when they cannot. The test is whether the same inference helps under different requirements for agreement, such as respect for renaming and continuous variation. |
 
 [Methods you can use](../methods.md) · [Capabilities and limits](coverage.md) · [Research plan](plan.md) · [Submit a response](responses/pending/README.md) · [Reviews and original reports](../../archive/README.md)

@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Where mandatory technical conditions narrowed broad design questions | [Scope audit and dispatch decisions](decisions/scope-of-a-research-headline.md) |
 | Correspondences under mergers, timely observations and edits in a constructed view | [Three responses, checks and frontier decisions](docs/research/responses/incorporated/bundle-8138b9c/README.md) |
 | What a pinned specimen establishes and what geometric probes can distinguish | [Both submissions, reviews and priority decisions](docs/research/responses/incorporated/bundle-bed66fc/README.md) |
 | Where a proof of exchange transfers between subjects and where a balance constraint breaks it | [Submission, review and frontier decision](docs/research/responses/incorporated/bundle-cd180cd/README.md) |

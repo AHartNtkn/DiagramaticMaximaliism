@@ -4,8 +4,8 @@
 
 | Design decision | Next action and discriminating checkpoint | Completion condition |
 | --- | --- | --- |
-| What gives a drawing the force of an argument about a whole family? | Derive a panel from path laws and shared variables. Split one shared endpoint and check whether the proposed reader now joins incompatible witnesses. | Give a coverage proof and recover a single native witness on a fresh instance across unbounded repetitions. Determine what information a reader must carry across a join. [Representative graphical arguments](open/Q148-request-01.md) |
-| When can a diagram display one continuously usable witness? | Compare pointwise-solvable relations on a sphere. Move the normal in the defining equation and determine whether a global arrow now exists, even though every input and every loop allowed a choice before the change. | Produce an evaluable global construction or explain its obstruction and give usable local choices on the supported class. [Coherent visual constructions](open/Q149-request-01.md) |
+| What gives a drawing the force of an argument about a whole family? | Compare two walks that must use the same edge with an inequality whose interior values are controlled by its corner values. Changing an endpoint or removing separate affinity can break the respective inference. | Derive a consequential choice of what to draw by the same principle in independently specified families with different kinds of inference. Establish coverage, native readback and the limits of the result. [Representative graphical arguments](open/Q148-request-02.md) |
+| Which choices of marks agree across the subject? | Try to select one of two interchangeable tokens, then add distinct scores. Compare that loss of symmetry with a family in which every loop permits a continuous choice and the whole surface does not. | Derive a compatible rule or a checkable obstruction and usable alternative. Establish which step transfers across different agreement requirements and what a new subject still needs to supply. [Coherent visual constructions](open/Q149-request-02.md) |
 
 ## Internal work on the CAD library
 
