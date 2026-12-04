@@ -4,6 +4,8 @@ A mathematical checker can confirm a construction, a counterexample or a claim s
 
 For a whole subject, there are exact coverage results for some languages of readings and bounded collections of designs. The designer still has to judge which activities are worth including and supply constructions outside those languages. Use the [subject workflow](../domain-problems/develop-a-subject.md) to distinguish an omitted capability from one already available through several views together.
 
+A designer starting with an object and a task can use [carrier searches](../../tools/engines/carrier_discovery/README.md) within declared profiles. Deriving which visible operations to offer is a separate [representation question](open/Q150-request-01.md). Given a finished rendering, the [raster evidence tool](../../tools/engines/raster_evidence/README.md) can locate relationships in its inspection language. Discovering which relationships warrant inspection when those predicates have yet to be specified is a [quality question](open/Q151-request-01.md).
+
 | Designer’s question | Available result | Boundary that matters |
 | --- | --- | --- |
 | Can a reader change the underlying subject from this drawing? | For ordered acyclic Boolean networks and linear recurrences over the three-element field, [source interventions](../../tools/engines/source_interventions/README.md) maintain endpoint answers when named gates are disabled or restored. A surviving route or signed recurrence explains the result. | The source order, allowed gates and maximum edge span are given. The logarithmic edit and query bound assumes fixed span and a loaded index. Recovering a long native explanation costs extra. |

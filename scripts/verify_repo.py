@@ -154,17 +154,23 @@ def check_research_invariants(strict_pending: bool) -> list[str]:
     open_dir = ROOT / "docs" / "research" / "open"
     index_path = ROOT / "docs" / "research" / "README.md"
     index_text = index_path.read_text(encoding="utf-8")
+    # The shortlist can omit ready work. The full index and the working plan each account for it.
+    full_index = index_text.partition("\n## All open requests\n")[2].split("\n## ", 1)[0]
+    plan = (index_path.parent / "plan.md").read_text(encoding="utf-8")
 
     open_files = sorted(p.name for p in open_dir.glob("*.md"))
     gh_pin_re = re.compile(
         r"https://github\.com/AHartNtkn/DiagramaticMaximaliism/(blob|tree)/([0-9a-f]+)/([^)#\s]+)"
     )
     link_re = re.compile(r"!?\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-    pinned_checked = 0
+    for location, document in [("README.md, All open requests", full_index), ("plan.md", plan)]:
+        targets = {match.group(2) for match in link_re.finditer(strip_fenced_code(document))}
+        for name in open_files:
+            if f"open/{name}" not in targets:
+                errors.append(f"docs/research/{location} lacks a link to open/{name}")
 
+    pinned_checked = 0
     for name in open_files:
-        if f"open/{name}" not in index_text:
-            errors.append(f"docs/research/README.md does not index open request open/{name}")
         req_text = strip_fenced_code((open_dir / name).read_text(encoding="utf-8"))
         for m in link_re.finditer(req_text):
             target = m.group(2)
