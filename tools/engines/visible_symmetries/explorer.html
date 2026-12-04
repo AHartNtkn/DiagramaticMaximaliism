@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registered symmetry atlas</title>
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#586a78;--paper:#f3f5f3;--card:#fff;--line:#d8e0df;--green:#076c57;--greenbg:#e9f6ee;--red:#a32727;--redbg:#fff0ed;--amber:#8b5700;--amberbg:#fff5df;--blue:#2a568f;--shadow:0 4px 18px #203e4510}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select,input{font:inherit}button,select{border:1px solid #b8c8c6;border-radius:7px;background:white;color:var(--ink);padding:.48rem .65rem}button{cursor:pointer}button:hover{background:#edf3f1;border-color:#809994}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #729ed4;outline-offset:2px}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover{background:#005443}button.small{font-size:.82rem;padding:.25rem .45rem}button:disabled{opacity:.4;cursor:default}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.15;letter-spacing:-.035em;margin-bottom:.65rem}h2{font-size:1.18rem;letter-spacing:-.015em;margin-bottom:.7rem}h3{font-size:1rem;margin-bottom:.45rem}p{margin-bottom:.8rem}.subtle{color:var(--muted)}.smalltext{font-size:.83rem}.mono,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{font-size:.9em;background:#edf1f0;border-radius:3px;padding:.1em .25em}header{background:#16362f;color:#fff;padding:1.6rem max(1.25rem,calc((100vw - 1500px)/2)) 1.45rem}header p{max-width:1080px;margin-bottom:0;color:#d9e9e2}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:750;margin-bottom:.5rem;color:#bdd9cd}.layout{max-width:1540px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:1.15rem;padding:1.2rem}.sidebar{min-width:0}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:1rem;margin-bottom:1rem}.sidebar .card{padding:.9rem}.sticky{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;scrollbar-width:thin}.full{width:100%}.controls{display:grid;gap:.45rem;margin:.8rem 0}.control-row{display:grid;grid-template-columns:minmax(0,1fr) 105px;align-items:center;gap:.4rem}.control-name{font-size:.89rem;font-weight:650}.control-name small{font-weight:400;color:var(--muted)}.control-row select{width:100%;font-size:.84rem;padding:.35rem}.actions{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.8rem 0}.actions .wide{grid-column:1/-1}.preset{width:100%;text-align:left;margin-bottom:.35rem;font-size:.83rem;padding:.45rem .55rem}.preset span{display:block;font-size:.75rem;color:var(--muted);font-weight:400}.separator{border:0;border-top:1px solid var(--line);margin:1rem 0}.status{border-radius:10px;padding:.9rem 1rem;border:1px solid var(--line);margin-bottom:1rem}.status.pass{background:var(--greenbg);border-color:#99cbb2}.status.fail{background:var(--redbg);border-color:#e2aaa0}.status.warn{background:var(--amberbg);border-color:#ddc17b}.status strong{display:block;font-size:1.02rem;margin-bottom:.25rem}.status p{margin:0}.pass-text{color:var(--green)}.fail-text{color:var(--red)}.warn-text{color:var(--amber)}.pill{display:inline-flex;align-items:center;border-radius:99px;background:#eff3f2;border:1px solid var(--line);padding:.15rem .5rem;font-size:.74rem;white-space:nowrap}.pill.pass{color:var(--green);background:var(--greenbg);border-color:#a7cebb}.pill.fail{color:var(--red);background:var(--redbg);border-color:#e1aaa3}.pill.free{color:var(--blue);background:#eff4fc;border-color:#bfd0e9}.toolbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem}.toolbar .spacer{flex:1}.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:.8rem}.panel-card{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fcfdfc;min-width:0}.panel-card.bad{border-color:#cc7368}.panel-top{padding:.65rem .75rem .2rem}.panel-top h3{margin:0;font-size:.88rem}.panel-equation{font:13px ui-monospace,monospace;margin:.35rem 0 .1rem}.panel-card svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible}.panel-note{padding:.1rem .75rem .6rem;font-size:.75rem;color:var(--muted);min-height:2.4rem}.panel-card.focus-role{outline:3px solid #d7a941;outline-offset:2px}.endpoint{cursor:pointer}.endpoint:hover circle{stroke-width:4}.cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.cycle-view{border:1px solid var(--line);border-radius:9px;padding:.75rem;min-width:0}.cycle-view h3{margin-bottom:0}.cycle-view svg{display:block;width:100%;height:auto;max-height:330px}.source-lines{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,monospace;background:#f4f7f5;border:1px solid var(--line);border-radius:7px;padding:.7rem;max-height:270px;overflow:auto}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #e1e7e5;padding:.48rem .45rem}th{font-size:.74rem;text-transform:uppercase;letter-spacing:.045em;color:var(--muted);font-weight:650}tr:last-child td{border-bottom:0}.role-name{font-weight:650}.master-dot{display:inline-flex;align-items:center;gap:.25rem;margin-right:.3rem;padding:.2rem .3rem;border-color:#d4dedb;background:white;font:12px ui-monospace,monospace}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:currentColor}.forced{font-weight:650}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.two-col>.card{min-width:0}details{border-top:1px solid var(--line);padding-top:.65rem;margin-top:.65rem}details[open]>summary{margin-bottom:.65rem}summary{cursor:pointer;font-weight:650;font-size:.86rem}.certificate-list{max-height:260px;overflow:auto;font-size:.78rem}.certificate-list td{font-family:ui-monospace,monospace}.source-reason{padding:.65rem .75rem;border-left:3px solid var(--blue);background:#f2f6fb;border-radius:0 5px 5px 0;margin:.65rem 0;font-size:.88rem}.cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.6rem}.cost{padding:.65rem;border:1px solid var(--line);border-radius:7px;background:#f7f9f8}.cost b{display:block;font-size:1.35rem;line-height:1.2}.cost span{font-size:.76rem;color:var(--muted)}.checklist{padding-left:1.2rem;margin:.4rem 0}.checklist li{margin:.35rem 0}.note{border-left:3px solid #b3c9bd;padding-left:.7rem;font-size:.83rem;color:var(--muted)}footer{max-width:1500px;margin:0 auto;padding:0 1.2rem 1.8rem;font-size:.78rem;color:var(--muted)}.hidden{display:none!important}.mapping-line{font:12px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}.selection-highlight{background:#fff3cf}.feedback{min-height:1.4rem;font-size:.78rem;color:var(--muted)}
+@media(max-width:980px){.layout{grid-template-columns:245px minmax(0,1fr)}.two-col{grid-template-columns:1fr;gap:0}.cycle-grid{grid-template-columns:1fr}.panel-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+@media(max-width:690px){.layout{display:block;padding:.7rem}.sticky{position:static;max-height:none}.sidebar .card{margin-bottom:.7rem}.controls{grid-template-columns:1fr 1fr;column-gap:.8rem}.control-row{grid-template-columns:minmax(0,1fr) 90px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.preset{margin:0}.panel-grid{grid-template-columns:1fr}.cycle-grid{grid-template-columns:1fr 1fr}.card{padding:.8rem}header{padding:1.2rem}.cost-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.controls,.presets,.cycle-grid{grid-template-columns:1fr}.cost-grid{grid-template-columns:1fr 1fr}}
+@media print{body{background:white}.layout{display:block}.sidebar{display:none}.card{box-shadow:none;break-inside:avoid}details{display:block}details>*{display:block!important}.toolbar button{display:none}.panel-grid{grid-template-columns:repeat(3,1fr)}header{background:white;color:black}header p,.eyebrow{color:black}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Exact finite examples</div>
+  <h1>Registered symmetry atlas</h1>
+  <p>Propose images, complete a simultaneous move, and inspect a refusal. The source checker reads the explicit relation table; the depiction checker reads the panels. Their accepted original permutations are compared independently.</p>
+</header>
+<div class="layout">
+  <aside class="sidebar"><div class="sticky">
+    <section class="card">
+      <h2>Source and placement</h2>
+      <label for="sourceSelect" class="smalltext subtle">Finite source</label>
+      <select id="sourceSelect" class="full" aria-label="Choose source">
+        <option value="directed">Directed renamed 5-cycle</option>
+        <option value="undirected">Undirected renamed 5-cycle</option>
+        <option value="even4">Even choices on 4 pairs</option>
+        <option value="all4">All choices on 4 pairs</option>
+        <option value="h3">H₃: all 3 independent rows</option>
+        <option value="h3drop">H₃: third row dropped</option>
+        <option value="ambiguity">Even 3: auxiliary ambiguity</option>
+      </select>
+      <p id="sourceDescription" class="smalltext subtle" style="margin:.6rem 0"></p>
+      <div id="constraintControls" class="controls"></div>
+      <div class="actions">
+        <button id="completeButton" class="primary">Complete</button>
+        <button id="nextButton">Next completion</button>
+        <button id="testButton" class="wide">Test complete move</button>
+        <button id="clearButton" class="wide">Clear all selections</button>
+      </div>
+      <p id="testNote" class="smalltext subtle"></p>
+      <hr class="separator">
+      <h3>Reader transcripts</h3>
+      <div id="presets" class="presets"></div>
+    </section>
+    <section class="card smalltext">
+      <h3>Matching rules</h3>
+      <p>All panels must use <strong>one permutation of registered roles</strong>. A repeated endpoint handle references the same element or auxiliary element in every view.</p>
+      <p>Role types are fixed; the two endpoint handles of a pair may exchange. Handle text is for selection and registration. It is not a fixed color that singles out an endpoint.</p>
+      <p>Each axis panel has a fixed centre and mutually orthogonal unit axes. Ordinary Euclidean matches include reflections. A visible <strong>orientation seal</strong> additionally requires determinant +1 on that panel’s own span.</p>
+      <p class="note">The SVGs are schematic projections, not measurements of their screen distances. The displayed orthogonal-axis model defines the exact geometry. A proposed endpoint permutation is a simultaneous match; no interpolation path is asserted.</p>
+    </section>
+  </div></aside>
+  <main>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <section class="card">
+      <div class="toolbar"><h2 style="margin:0">Finished depiction and trial</h2><span class="spacer"></span><span id="matchPosition" class="pill"></span><button id="localButton" class="small hidden">Show separate local fits</button></div>
+      <div id="trialMapping" class="mapping-line" style="margin-bottom:.65rem"></div>
+      <div id="figures"></div>
+      <div id="figureCaption" class="smalltext subtle" style="margin-top:.65rem"></div>
+    </section>
+    <section class="card" id="registrationSection">
+      <h2>Registration and possible movements</h2>
+      <p id="registrationIntro" class="smalltext subtle"></p>
+      <div class="table-wrap"><table><thead id="registrationHead"></thead><tbody id="registrationBody"></tbody></table></div>
+      <div id="roleFeedback" class="feedback"></div>
+    </section>
+    <div class="two-col">
+      <section class="card">
+        <h2>Independent source check</h2>
+        <div id="sourceResult"></div>
+        <details id="certificateDetails"><summary>Check every candidate extension</summary><div id="certificateBody"></div></details>
+        <details><summary>Inspect the explicit true-tuple table</summary><div id="sourceTable" class="source-lines"></div></details>
+      </section>
+      <section class="card">
+        <h2>Exhaustive finite audit</h2>
+        <div id="auditResult"></div>
+        <p class="smalltext subtle">This audit is recomputed from the selected source. It compares whole accepted sets, not just their cardinalities.</p>
+        <button id="exportButton" class="small">Export source, panels and audit as JSON</button>
+        <div id="exportFeedback" class="feedback"></div>
+        <details><summary>What the two checkers test</summary><div id="auditMethod" class="smalltext"></div></details>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Visible resource ledger</h2>
+      <div id="costLedger" class="cost-grid"></div>
+      <p id="costExplanation" class="smalltext subtle" style="margin:.8rem 0 0"></p>
+      <details><summary>Evidence and common-placement work</summary><div id="workLedger" class="smalltext"></div></details>
+    </section>
+    <section class="card">
+      <h2>How to read a refusal</h2>
+      <ol class="checklist smalltext">
+        <li>Read the original images in the selection controls. “Any” leaves an image unassigned.</li>
+        <li>Inspect a shared trial. A red orientation seal means that the proposed axis flips reverse its intrinsic orientation.</li>
+        <li>For an auxiliary conflict, switch to separate local fits. Green local seals do not give a common match when a repeated role is sent both ways.</li>
+        <li>Check the source witness. For a complete permutation, a true tuple maps to a tuple absent from the displayed table. For a refused partial placement, the expandable certificate lists every sort-preserving completion and a witness for each.</li>
+      </ol>
+      <p class="note">“Forced” is always relative to the current original selections. A full original permutation can still have several auxiliary completions. The “Even 3: auxiliary ambiguity” source displays this explicitly.</p>
+    </section>
+  </main>
+</div>
+<footer>This file is self-contained and works offline. No libraries, accounts, network requests, or hidden group oracle are used. All arithmetic in the binary examples is exact over F₂. Screen coordinates serve only to draw the declared Euclidean panels.</footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const htmlEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bit=(m,i)=>(m>>>i)&1;
+function parity(m){let p=0;while(m){p^=m&1;m>>>=1;}return p;}
+const bits=(m,n)=>Array.from({length:n},(_,i)=>bit(m,i)).join("");
+const permutations=a=>a.length===0?[[]]:a.flatMap((x,i)=>permutations(a.filter((_,j)=>j!==i)).map(p=>[x,...p]));
+const arrEq=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+const colors=['#187b74','#385f9f','#92589c','#a76024','#507d2d','#a44756','#5b659b','#b17b13','#7c5669','#4d778b'];
+const color=i=>colors[i%colors.length];
+const pairDefinitions={
+ even4:{name:'Even choices on 4 distinguished pairs',n:4,rowMasks:[15],aux:['y'],panels:[{vars:[0,1,4],name:'A',oriented:true},{vars:[4,2,3],name:'B',oriented:true}],description:'Eight explicit true tuples. Two 3-axis panels share the auxiliary pair y.'},
+ all4:{name:'All choices on 4 distinguished pairs',n:4,rowMasks:[],aux:[],panels:[0,1,2,3].map(i=>({vars:[i],name:'U'+(i+1),oriented:false})),description:'All sixteen tuples are true. Each pair has its own unoriented line panel.'},
+ h3:{name:'H₃: all nonzero 3-bit columns',n:7,rowMasks:[85,102,120],aux:['a₁','a₂','a₃'],panels:[],description:'Columns are 001, 010, 011, 100, 101, 110, 111; all three independent checks are present.'},
+ h3drop:{name:'H₃ after dropping its third independent row',n:7,rowMasks:[85,102],aux:['a₁','a₂'],panels:[],description:'Only the first two checks remain. Pair P4 has a separate unoriented line because it is now absent from every check.'},
+ ambiguity:{name:'Even 3 with two possible auxiliary completions',n:3,rowMasks:[7],aux:['a','y','z'],panels:[{vars:[0,1,3],name:'A',oriented:true},{vars:[3,4,5],name:'B',oriented:true},{vars:[2,4,5],name:'C',oriented:true}],description:'Panels impose x₁+x₂+a=0, a+y+z=0, x₃+y+z=0. The value a is forced; y and z can change together.'}
+};
+for(const key of ['h3','h3drop']){
+ const s=pairDefinitions[key];
+ s.rowMasks.forEach((r,j)=>{const v=Array.from({length:s.n},(_,i)=>i).filter(i=>bit(r,i));s.panels.push({vars:[v[0],v[1],s.n+j],name:`R${j+1}a`,oriented:true},{vars:[s.n+j,v[2],v[3]],name:`R${j+1}b`,oriented:true});});
+ const used=new Set(s.panels.flatMap(p=>p.vars));
+ for(let i=0;i<s.n;i++)if(!used.has(i))s.panels.push({vars:[i],name:`U${i+1}`,oriented:false});
+}
+const cycleDefinitions={
+ directed:{name:'Directed renamed 5-cycle',names:['r','u','p','s','q'],directed:true,description:'One sort with five elements; the true binary tuples are the five directed successor edges.'},
+ undirected:{name:'Undirected renamed 5-cycle',names:['v','z','w','y','x'],directed:false,description:'A separately renamed cycle; each adjacent pair contributes both ordered tuples.'}
+};
+let state={key:'directed',source:null,constraints:[],index:0,local:false,focus:null,action:'complete'};
+
+function makePairSource(key){
+ const d=pairDefinitions[key],s={...d,kind:'pair',panels:d.panels.map(p=>({...p,vars:[...p.vars]})),aux:[...d.aux]};
+ s.roles=Array.from({length:s.n},(_,i)=>'P'+(i+1)).concat(s.aux);
+ s.table=[];
+ for(let t=0;t<(1<<s.n);t++)if(s.rowMasks.every(h=>parity(h&t)===0))s.table.push(t);
+ s.tableSet=new Set(s.table);
+ // Source checker: enumerate translations and read only the explicit table.
+ s.periods=[];s.witnesses={};s.sourceTupleLookups=0;
+ for(let x=0;x<(1<<s.n);x++){
+  let bad=null;
+  for(const t of s.table){s.sourceTupleLookups++;if(!s.tableSet.has(t^x)){bad={trueTuple:t,falseTuple:t^x};break;}}
+  if(bad===null)s.periods.push(x);else s.witnesses[x]=bad;
+ }
+ s.periodSet=new Set(s.periods);
+ // Depiction checker: only registered axis flips and visible seals are read.
+ s.matches=[];
+ for(let m=0;m<(1<<s.roles.length);m++)if(s.panels.every(p=>!p.oriented||p.vars.reduce((a,i)=>a^bit(m,i),0)===0))s.matches.push(m);
+ s.induced=[...new Set(s.matches.map(m=>m&((1<<s.n)-1)))].sort((a,b)=>a-b);
+ s.auditEqual=arrEq(s.periods,s.induced);
+ s.checkedGeometricAssignments=1<<s.roles.length;
+ return s;
+}
+function makeCycleSource(key){
+ const d=cycleDefinitions[key],s={...d,kind:'cycle',n:5};
+ s.table=[];
+ for(let i=0;i<5;i++){s.table.push([i,(i+1)%5]);if(!s.directed)s.table.push([(i+1)%5,i]);}
+ s.tableSet=new Set(s.table.map(t=>t.join(',')));
+ s.all=permutations([0,1,2,3,4]);s.legal=[];s.witnesses={};s.sourceTupleLookups=0;
+ for(const p of s.all){let bad=null;for(const t of s.table){s.sourceTupleLookups++;const q=t.map(i=>p[i]);if(!s.tableSet.has(q.join(','))){bad={trueTuple:t,falseTuple:q};break;}}if(bad===null)s.legal.push(p);else s.witnesses[p.join(',')]=bad;}
+ const chord=(a,b)=>Math.min(Math.abs(a-b),5-Math.abs(a-b));
+ s.bareGeometry=[];s.matches=[];
+ for(const p of s.all){let distances=true;for(let i=0;i<5;i++)for(let j=0;j<5;j++)if(chord(i,j)!==chord(p[i],p[j]))distances=false;if(!distances)continue;s.bareGeometry.push(p);if(!s.directed||p.every((v,i)=>p[(i+1)%5]===(v+1)%5))s.matches.push(p);}
+ s.auditEqual=arrEq(s.legal.map(p=>p.join(',')).sort(),s.matches.map(p=>p.join(',')).sort());
+ return s;
+}
+function loadSource(key){state={key,source:pairDefinitions[key]?makePairSource(key):makeCycleSource(key),constraints:[],index:0,local:false,focus:null,action:'complete'};state.constraints=Array(state.source.n).fill(-1);el('sourceSelect').value=key;renderControls();renderPresets();render();}
+function pairConsistent(m){return state.constraints.every((v,i)=>v<0||bit(m,i)===v);}
+function cycleConsistent(p){return state.constraints.every((v,i)=>v<0||p[i]===v);}
+function currentData(){
+ const s=state.source;
+ if(s.kind==='pair'){
+  const matches=s.matches.filter(pairConsistent),sourceGood=s.periods.filter(pairConsistent),candidates=Array.from({length:1<<s.n},(_,i)=>i).filter(pairConsistent);
+  state.index=matches.length?((state.index%matches.length)+matches.length)%matches.length:0;
+  let trial=matches.length?matches[state.index]:state.constraints.reduce((m,v,i)=>m|((v===1?1:0)<<i),0);
+  if(!matches.length){const originalTrial=trial&((1<<s.n)-1);let best=Infinity;for(let y=0;y<(1<<s.aux.length);y++){const m=originalTrial|(y<<s.n),bad=s.panels.filter(p=>p.oriented&&p.vars.reduce((a,i)=>a^bit(m,i),0)).length;if(bad<best){best=bad;trial=m;}}}
+  const localMasks=s.panels.map(p=>{const x=trial&((1<<s.n)-1);for(let y=0;y<(1<<s.aux.length);y++){const m=x|(y<<s.n);if(!p.oriented||p.vars.reduce((a,i)=>a^bit(m,i),0)===0)return m;}return trial;});
+  return {matches,sourceGood,candidates,trial,localMasks};
+ }
+ const matches=s.matches.filter(cycleConsistent),sourceGood=s.legal.filter(cycleConsistent),candidates=s.all.filter(cycleConsistent);
+ state.index=matches.length?((state.index%matches.length)+matches.length)%matches.length:0;
+ const trial=matches.length?matches[state.index]:(s.bareGeometry.find(cycleConsistent)||candidates[0]||state.constraints.map((v,i)=>v<0?i:v));
+ return {matches,sourceGood,candidates,trial};
+}
+function renderControls(){
+ const s=state.source;
+ el('sourceDescription').textContent=s.description;
+ el('constraintControls').innerHTML=Array.from({length:s.n},(_,i)=>{
+  const label=s.kind==='pair'?`<span class="control-name">P${i+1} <small>α / β</small></span>`:`<span class="control-name">${s.names[i]} <small>maps to</small></span>`;
+  const choices=s.kind==='pair'?[[-1,'Any'],[0,'Hold'],[1,'Flip']]:[[-1,'Any'],...s.names.map((name,j)=>[j,name])];
+  return `<label class="control-row">${label}<select data-constraint="${i}" aria-label="${s.kind==='pair'?'Pair P'+(i+1):'Image of '+s.names[i]}">${choices.map(([v,t])=>`<option value="${v}"${state.constraints[i]===v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+ }).join('');
+ el('constraintControls').querySelectorAll('select').forEach(c=>c.addEventListener('change',()=>{state.constraints[+c.dataset.constraint]=+c.value;state.index=0;state.local=false;state.action='selection';render();}));
+ el('testNote').textContent=s.kind==='pair'?'“Test complete move” assigns Hold to every remaining Any.':'“Test complete move” fills remaining images bijectively, preferring fixed points when available.';
+}
+function presetsFor(){
+ switch(state.key){
+ case 'directed':return [
+  {id:'cycle_rotate',title:'r ↦ u; complete',note:'One requested image forces all five.',constraints:[1,-1,-1,-1,-1]},
+  {id:'cycle_refuse',title:'Hold r; send u ↦ q',note:'Inspect the arrow and source-tuple refusal.',constraints:[0,4,-1,-1,-1]}];
+ case 'undirected':return [
+  {id:'cycle_reflect',title:'Hold v; send z ↦ x',note:'A simultaneous reflection is allowed.',constraints:[0,4,-1,-1,-1]},
+  {id:'cycle_two',title:'v ↦ z; leave the rest open',note:'Next completion switches reflection / rotation.',constraints:[1,-1,-1,-1,-1]},
+  {id:'cycle_fix',title:'v ↦ z and z ↦ w',note:'The second image selects the rotation.',constraints:[1,2,-1,-1,-1]}];
+ case 'even4':return [
+  {id:'even_allowed',title:'Flip P1; hold P2 and P3',note:'P4 must flip. Both panels agree on y.',constraints:[1,0,0,-1]},
+  {id:'even_refuse',title:'Flip P1 only',note:'Local panels demand opposite images for y.',constraints:[1,0,0,0],local:true},
+  {id:'even_any3',title:'Flip P1, P2 and P3',note:'Any behavior on three pairs extends.',constraints:[1,1,1,-1]}];
+ case 'all4':return [
+  {id:'all_flip',title:'Flip P1 only',note:'The move refused by even parity is now legal.',constraints:[1,0,0,0]},
+  {id:'all_partial',title:'Flip P1; leave others open',note:'Eight complete source moves remain.',constraints:[1,-1,-1,-1]}];
+ case 'h3':case 'h3drop':return [
+  {id:'h_partial_a',title:'Flip P1; hold P2',note:'This partial placement extends in both sources.',constraints:[1,0,-1,-1,-1,-1,-1]},
+  {id:'h_partial_b',title:'Flip P4; hold P7',note:'A fresh partial placement extends in both.',constraints:[-1,-1,-1,1,-1,-1,0]},
+  {id:'h_changed',title:'Flip P4 only',note:state.key==='h3'?'Refused by the third row.':'Allowed after the third row is dropped.',constraints:[0,0,0,1,0,0,0],local:state.key==='h3'},
+  {id:'h_123',title:'Flip P1, P2 and P3 only',note:'Columns 001 + 010 + 011 sum to zero.',constraints:[1,1,1,0,0,0,0]}];
+ case 'ambiguity':return [
+  {id:'ambiguous_fixed',title:'Hold all original elements',note:'Two auxiliary completions; click Next.',constraints:[0,0,0]},
+  {id:'ambiguous_flip',title:'Flip P1 and P3',note:'a must flip; y and z have two choices.',constraints:[1,0,1]},
+  {id:'ambiguous_refuse',title:'Flip P1 only',note:'No common completion of the three panels.',constraints:[1,0,0]}];
+ }
+}
+function renderPresets(){el('presets').innerHTML=presetsFor().map(p=>`<button class="preset" data-preset="${p.id}">${p.title}<span>${p.note}</span></button>`).join('');el('presets').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));}
+function applyPreset(id){const p=presetsFor().find(p=>p.id===id);if(!p)throw Error('Unknown preset '+id);state.constraints=[...p.constraints];state.index=0;state.local=!!p.local;state.action='preset';renderControls();render();}
+function complete(){state.index=0;state.local=false;state.action='complete';render();}
+function next(){state.index++;state.local=false;state.action='next';render();}
+function testFull(){const s=state.source;if(s.kind==='pair')state.constraints=state.constraints.map(v=>v<0?0:v);else{const used=new Set(state.constraints.filter(v=>v>=0));state.constraints=state.constraints.map((v,i)=>{if(v>=0)return v;let target=used.has(i)?[0,1,2,3,4].find(j=>!used.has(j)):i;if(target===undefined)target=i;used.add(target);return target;});}state.index=0;state.local=false;state.action='test';renderControls();render();}
+function clear(){state.constraints=Array(state.source.n).fill(-1);state.index=0;state.local=false;state.focus=null;state.action='clear';renderControls();render();}
+function render(){
+ const s=state.source,d=currentData();
+ if(s.kind==='pair')renderPair(d);else renderCycle(d);
+ renderAudit();renderCosts(d);
+ el('nextButton').disabled=d.matches.length<2;
+ el('localButton').classList.toggle('hidden',s.kind!=='pair'||d.matches.length>0||s.aux.length===0);
+ el('localButton').textContent=state.local?'Show one shared trial':'Show separate local fits';
+ el('exportFeedback').textContent='';
+ attachRoleLinks();
+}
+function setStatus(kind,title,text){el('status').className='status '+kind;el('status').innerHTML=`<strong>${title}</strong><p>${text}</p>`;}
+function roleLabel(s,i){return htmlEscape(s.roles[i]);}
+function tupleNamesPair(s,t){return '('+Array.from({length:s.n},(_,i)=>`P${i+1}${bit(t,i)?'β':'α'}`).join(', ')+')';}
+function pairPanelSVG(s,p,m,pi){
+ const axes=p.vars.length===1?[[86,0]]:[[77,0],[-42,-58],[-42,58]];
+ const cx=150,cy=126,ok=!p.oriented||p.vars.reduce((a,i)=>a^bit(m,i),0)===0;
+ const marker=`arr${pi}`;
+ let out=`<svg viewBox="0 0 300 260" role="img" aria-label="Panel ${htmlEscape(p.name)}: ${p.vars.map(i=>s.roles[i]).join(', ')}; ${ok?'orientation accepted':'orientation reversed'}"><defs><marker id="${marker}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#385f9f"/></marker></defs>`;
+ for(let k=0;k<p.vars.length;k++){
+  const i=p.vars[k],[dx,dy]=axes[k],c=color(i),flip=bit(m,i),name=s.roles[i];
+  out+=`<line x1="${cx-dx}" y1="${cy-dy}" x2="${cx+dx}" y2="${cy+dy}" stroke="${c}" stroke-width="2.3" opacity=".75"/>`;
+  for(const sign of [1,-1]){
+   const px=cx+sign*dx,py=cy+sign*dy,handle=name+(sign===1?'α':'β'),target=name+((sign===1?0:1)^flip?'β':'α');
+   const tx=dy===0?px+sign*12:px+sign*dx*.20,ty=py+sign*dy*.20+4,anchor=dy===0?(sign===1?'start':'end'):'middle';
+   out+=`<g class="endpoint" data-role="${i}" tabindex="0" role="button" aria-label="Registered endpoint ${htmlEscape(handle)} maps to ${htmlEscape(target)}"><circle cx="${px}" cy="${py}" r="7" fill="white" stroke="${c}" stroke-width="2.6"/><text x="${tx}" y="${ty}" text-anchor="${anchor}" font-family="ui-monospace,monospace" font-size="11.5" font-weight="600" fill="${c}">${htmlEscape(handle)}</text><title>${htmlEscape(handle)} → ${htmlEscape(target)}. Same role in every panel.</title></g>`;
+  }
+  if(flip){
+   const len=Math.hypot(dx,dy),nx=-dy/len*14,ny=dx/len*14;
+   out+=`<path d="M ${cx+dx*.78} ${cy+dy*.78} Q ${cx+nx} ${cy+ny} ${cx-dx*.78} ${cy-dy*.78}" fill="none" stroke="#385f9f" stroke-width="1.4" opacity=".8"/>`;
+   for(const sign of [1,-1]){const tx=cx+sign*dx*.78,ty=cy+sign*dy*.78,vx=tx-cx-nx,vy=ty-cy-ny,vl=Math.hypot(vx,vy),ux=vx/vl,uy=vy/vl;out+=`<polygon points="${tx},${ty} ${tx-ux*5-uy*2.3},${ty-uy*5+ux*2.3} ${tx-ux*5+uy*2.3},${ty-uy*5-ux*2.3}" fill="#385f9f"/>`;}
+  }
+ }
+ out+=`<circle cx="${cx}" cy="${cy}" r="3.7" fill="#172a38"/><text x="${cx+7}" y="${cy-7}" font-size="10" fill="#586a78">c</text>`;
+ if(p.oriented){const c=ok?'#076c57':'#a32727',bg=ok?'#e9f6ee':'#fff0ed';out+=`<g aria-label="Visible intrinsic orientation seal"><rect x="45" y="218" width="210" height="29" rx="14" fill="${bg}" stroke="${c}"/><text x="150" y="237" text-anchor="middle" font-size="11.5" font-weight="650" fill="${c}">${ok?'✓':'×'} orientation seal · det ${ok?'+1':'−1'}</text></g>`;}else out+=`<text x="150" y="237" text-anchor="middle" font-size="11.5" fill="#586a78">No seal · both line isometries allowed</text>`;
+ return out+'</svg>';
+}
+function renderPair(d){
+ const s=state.source,full=state.constraints.every(v=>v>=0),x=d.trial&((1<<s.n)-1);
+ if(d.matches.length)setStatus('pass',`${d.matches.length} common ${d.matches.length===1?'completion':'completions'}; ${d.sourceGood.length} original ${d.sourceGood.length===1?'move':'moves'}.`,full?'The displayed endpoint images form one simultaneous match of every panel. Auxiliary alternatives are counted separately.':'The unassigned original images can be completed. Every repeated role has one image across all panels.');
+ else setStatus('fail','No common completion.',state.local?'Each panel below uses its own local auxiliary choice. Those local fits are not a common placement; the registration table exposes their inconsistent images.':'The original selections have no source extension. The shared trial below shows at least one failed orientation seal.');
+ el('matchPosition').textContent=d.matches.length?`Common match ${state.index+1} / ${d.matches.length}`:(state.local?'Separate local fits · not a match':'Refused shared trial');
+ el('trialMapping').innerHTML=`Original flip vector: <strong>${bits(x,s.n)}</strong> (P1 first). `+s.roles.slice(0,s.n).map((r,i)=>`${r}α → ${r}${bit(x,i)?'β':'α'}`).join(' · ');
+ el('figures').innerHTML='<div class="panel-grid">'+s.panels.map((p,j)=>{
+  const m=state.local&&!d.matches.length?d.localMasks[j]:d.trial,odd=p.vars.reduce((a,i)=>a^bit(m,i),0),ok=!p.oriented||odd===0;
+  return `<div class="panel-card${ok?'':' bad'}" data-panel="${j}"><div class="panel-top"><h3>Panel ${htmlEscape(p.name)} · ${p.vars.length}D ${p.oriented?'oriented':'unoriented'}</h3><div class="panel-equation">${p.oriented?p.vars.map(i=>roleLabel(s,i)).join(' ⊕ ')+' = 0':'Free flip of '+roleLabel(s,p.vars[0])}</div></div>${pairPanelSVG(s,p,m,j)}<div class="panel-note">${p.vars.map(i=>`${roleLabel(s,i)}: ${bit(m,i)?'flip':'hold'}`).join(' · ')}<br>${p.vars.length===3?'Schematic projection; three orthogonal unit axes.':'One unit axis; reflection is allowed.'}</div></div>`;
+ }).join('')+'</div>';
+ el('figureCaption').innerHTML='Each endpoint label is a selectable registration reference. Click one to highlight every view using that role. A double arrow records the proposed exchange of both endpoints. '+(state.local&&!d.matches.length?'<strong class="fail-text">Local choices are intentionally unsynchronized here.</strong>':'The proposed images are applied simultaneously; the arrows do not claim a continuous rigid motion.');
+ el('registrationIntro').textContent='The master endpoint glyphs below are counted separately from their repeated panel glyphs. “Forced” means the same image in every common completion of the current original selections.';
+ el('registrationHead').innerHTML='<tr><th>Registered role and master endpoints</th><th>Panel copies</th><th>Current image</th><th>Across all common completions</th></tr>';
+ el('registrationBody').innerHTML=s.roles.map((r,i)=>{
+  const occurrences=s.panels.filter(p=>p.vars.includes(i)).length;
+  let current=bit(d.trial,i)?'flip':'hold',poss;
+  if(state.local&&!d.matches.length){const vals=[...new Set(s.panels.map((p,j)=>p.vars.includes(i)?bit(d.localMasks[j],i):null).filter(v=>v!==null))];current=vals.length>1?'<span class="pill fail">CONFLICT: hold / flip</span>':vals.length?(vals[0]?'flip':'hold'):'not drawn';}
+  if(d.matches.length){const vals=[...new Set(d.matches.map(m=>bit(m,i)))];poss=vals.length===1?`<span class="pill pass">Forced ${vals[0]?'flip':'hold'}</span>`:'<span class="pill free">Both images possible</span>';}else poss='<span class="pill fail">No common completion</span>';
+  return `<tr data-master-role="${i}"><td><span class="role-name">${htmlEscape(r)}</span> <span class="smalltext subtle">${i<s.n?'original sort':'auxiliary pair'}</span><br>${[0,1].map(b=>`<button class="master-dot" data-role="${i}" aria-label="Select ${htmlEscape(r+(b?'β':'α'))}"><span class="dot" style="color:${color(i)}"></span>${htmlEscape(r+(b?'β':'α'))}</button>`).join('')}</td><td>${occurrences} views · ${2*occurrences} endpoint glyphs</td><td>${current}</td><td>${poss}</td></tr>`;
+ }).join('');
+ renderPairSource(d);
+}
+function renderPairSource(d){
+ const s=state.source,x=d.trial&((1<<s.n)-1),w=s.witnesses[x];
+ if(d.sourceGood.length){el('sourceResult').innerHTML=`<p class="pass-text"><strong>${d.sourceGood.length} original ${d.sourceGood.length===1?'permutation extends':'permutations extend'} the selections.</strong></p><p class="smalltext">For the displayed original move <code>${bits(x,s.n)}</code>, the independent checker tested all ${s.table.length} true tuples and found all images in the table.</p>`;}
+ else if(w){el('sourceResult').innerHTML=`<p class="fail-text"><strong>No source permutation extends the selections.</strong></p><div class="source-reason"><strong>Displayed trial witness</strong><br>True: <code>${bits(w.trueTuple,s.n)}</code><br>Image: <code>${bits(w.falseTuple,s.n)}</code> — absent from R.</div><p class="smalltext">${htmlEscape(tupleNamesPair(s,w.trueTuple))}<br>maps to<br>${htmlEscape(tupleNamesPair(s,w.falseTuple))}.</p>`;}
+ else el('sourceResult').textContent='No source extension.';
+ el('certificateDetails').open=!d.sourceGood.length;
+ el('certificateBody').innerHTML=`<p class="smalltext">There are exactly ${d.candidates.length} complete flip vectors respecting the selected original images. This list is obtained by binary enumeration, without using any panel equation.</p><div class="certificate-list"><table><thead><tr><th>Flip vector</th><th>Independent source result</th></tr></thead><tbody>${d.candidates.map(c=>{const q=s.witnesses[c];return `<tr><td>${bits(c,s.n)}</td><td>${q?`${bits(q.trueTuple,s.n)} ∈ R → ${bits(q.falseTuple,s.n)} ∉ R`:'Every true tuple maps to a true tuple'}</td></tr>`;}).join('')}</tbody></table></div>`;
+ el('sourceTable').textContent=`R has ${s.table.length} distinct true tuples.\nCoordinate order: ${s.roles.slice(0,s.n).join(', ')}.\n0/1 mean the arbitrary local handles α/β, not extra fixed decorations.\n\n`+s.table.map(t=>bits(t,s.n)+'  '+tupleNamesPair(s,t)).join('\n');
+}
+function cycleSVG(s,p,after){
+ const points=Array.from({length:5},(_,i)=>{const a=-Math.PI/2+2*Math.PI*i/5;return [150+92*Math.cos(a),142+92*Math.sin(a)];});
+ const marker=after?'cycleArrowAfter':'cycleArrowBefore';
+ let out=`<svg viewBox="0 0 300 300" role="img" aria-label="${after?'Proposed images':'Reference'} of ${htmlEscape(s.name)}"><defs><marker id="${marker}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker></defs>`;
+ // A reference polygon is a faint location guide, not a second constraint system.
+ out+=`<polygon points="${points.map(p=>p.join(',')).join(' ')}" fill="#f6faf7" stroke="#d0ddd5" stroke-width="1.5"/>`;
+ for(let i=0;i<5;i++){
+  const j=(i+1)%5,a=after?p[i]:i,b=after?p[j]:j,[ax,ay]=points[a],[bx,by]=points[b],dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;
+  const ok=!after||s.tableSet.has([a,b].join(',')),c=ok?'#187b74':'#b32e2b';
+  out+=`<line x1="${ax+dx/len*10}" y1="${ay+dy/len*10}" x2="${bx-dx/len*12}" y2="${by-dy/len*12}" stroke="${c}" stroke-width="${ok?2.5:3.7}"/>`;
+  if(s.directed){const tx=bx-dx/len*12,ty=by-dy/len*12,ux=dx/len,uy=dy/len;out+=`<polygon points="${tx},${ty} ${tx-ux*9-uy*4},${ty-uy*9+ux*4} ${tx-ux*9+uy*4},${ty-uy*9-ux*4}" fill="${c}"/>`;}
+ }
+ for(let i=0;i<5;i++){
+  const target=after?p[i]:i,[x,y]=points[target],dx=x-150,dy=y-142,len=Math.hypot(dx,dy),tx=x+dx/len*24,ty=y+dy/len*24+4;
+  out+=`<g class="endpoint" data-role="${i}" tabindex="0" role="button" aria-label="${s.names[i]}${after?' maps to '+s.names[target]:''}"><circle cx="${x}" cy="${y}" r="8" fill="white" stroke="#187b74" stroke-width="2.8"/><text x="${tx}" y="${ty}" text-anchor="middle" font-size="${after?12:15}" font-family="ui-monospace,monospace" font-weight="650" fill="#172a38">${after?`${s.names[i]}→${s.names[target]}`:s.names[i]}</text></g>`;
+ }
+ out+=`<text x="150" y="283" text-anchor="middle" font-size="10.5" fill="#586a78">${s.directed?'Arrowheads are visible matching constraints.':'Unoriented edges; reflections are ordinary matches.'}</text>`;
+ return out+'</svg>';
+}
+function renderCycle(d){
+ const s=state.source,p=d.trial,validBij=new Set(p).size===5;
+ if(d.matches.length)setStatus('pass',`${d.matches.length} common ${d.matches.length===1?'completion':'completions'}.`,d.matches.length===1?'The selected images determine the displayed simultaneous polygon match.':'Choose Next completion to inspect a different simultaneous match with the same selected images.');
+ else setStatus('fail','No source automorphism extends the selections.',validBij?'The displayed trial shows the incompatible transported edges. The source certificate below checks all complete bijections extending the selections.':'Two selected elements have the same image, so the partial map cannot extend to a permutation.');
+ el('matchPosition').textContent=d.matches.length?`Common match ${state.index+1} / ${d.matches.length}`:'Refused trial';
+ el('trialMapping').textContent=p.map((v,i)=>`${s.names[i]} → ${s.names[v]}`).join(' · ');
+ el('figures').innerHTML=`<div class="cycle-grid"><div class="cycle-view"><h3>Reference placement</h3>${cycleSVG(s,[0,1,2,3,4],false)}</div><div class="cycle-view"><h3>Simultaneous proposed images</h3>${cycleSVG(s,p,true)}</div></div>`;
+ el('figureCaption').textContent='The right drawing transports all five elements and edges together. Labels a→b are registration annotations describing which original element reaches which reference landmark; they are not extra fixed colors. Red transported edges have no matching source edge.';
+ el('registrationIntro').textContent='The master handles below identify the same five elements in both displayed placements. With a directed cycle one image forces the rotation; with an undirected cycle one image leaves two choices.';
+ el('registrationHead').innerHTML='<tr><th>Master handle</th><th>Displayed image</th><th>Images in all completions</th></tr>';
+ el('registrationBody').innerHTML=s.names.map((name,i)=>{const vals=[...new Set(d.matches.map(p=>p[i]))];return `<tr data-master-role="${i}"><td><button class="master-dot" data-role="${i}"><span class="dot" style="color:#187b74"></span>${name}</button></td><td>${s.names[p[i]]}</td><td>${vals.length?vals.map(j=>s.names[j]).join(', ')+(vals.length===1?' · forced':' · alternatives'):'No common completion'}</td></tr>`;}).join('');
+ const w=s.witnesses[p.join(',')];
+ if(d.sourceGood.length)el('sourceResult').innerHTML=`<p class="pass-text"><strong>${d.sourceGood.length} source ${d.sourceGood.length===1?'automorphism extends':'automorphisms extend'} the selections.</strong></p><p class="smalltext">The displayed move sends all ${s.table.length} true ordered tuples to true ordered tuples.</p>`;
+ else if(w)el('sourceResult').innerHTML=`<p class="fail-text"><strong>No source extension.</strong></p><div class="source-reason">True tuple <code>(${w.trueTuple.map(i=>s.names[i]).join(', ')})</code><br>maps to <code>(${w.falseTuple.map(i=>s.names[i]).join(', ')})</code>, which is absent.</div>`;
+ else el('sourceResult').innerHTML='<p class="fail-text"><strong>The selected images are not injective.</strong></p><p class="smalltext">Distinct source elements must have distinct images under a permutation.</p>';
+ el('certificateDetails').open=!d.sourceGood.length;
+ el('certificateBody').innerHTML=`<p class="smalltext">Exactly ${d.candidates.length} complete bijections respect the selections. These are enumerated directly over the five-element sort.</p><div class="certificate-list"><table><thead><tr><th>Images in source-name order</th><th>Independent source result</th></tr></thead><tbody>${d.candidates.map(p=>{const w=s.witnesses[p.join(',')];return `<tr><td>${p.map(i=>s.names[i]).join(' ')}</td><td>${w?`(${w.trueTuple.map(i=>s.names[i]).join(',')}) → (${w.falseTuple.map(i=>s.names[i]).join(',')}) ∉ R`:'Every true tuple maps to a true tuple'}</td></tr>`;}).join('')}</tbody></table></div>`;
+ el('sourceTable').textContent=`Source-name order: ${s.names.join(', ')}\n${s.table.length} distinct true ordered tuples:\n\n`+s.table.map(t=>'('+t.map(i=>s.names[i]).join(', ')+')').join('\n');
+}
+function renderAudit(){
+ const s=state.source;
+ let body=`<p class="${s.auditEqual?'pass-text':'fail-text'}"><strong>${s.auditEqual?'PASS: exact equality of accepted original permutation sets.':'FAIL: source and depiction disagree.'}</strong></p>`;
+ if(s.kind==='pair'){
+  body+=`<table><tbody><tr><td>Original translations tested against R</td><td>${1<<s.n}</td></tr><tr><td>True-tuple membership lookups</td><td>${s.sourceTupleLookups}</td></tr><tr><td>Registered original + auxiliary flip assignments tested</td><td>${s.checkedGeometricAssignments}</td></tr><tr><td>Source legal original moves</td><td>${s.periods.length}</td></tr><tr><td>Depiction-induced original moves</td><td>${s.induced.length}</td></tr><tr><td>Full depiction matches, including auxiliary alternatives</td><td>${s.matches.length}</td></tr></tbody></table>`;
+  el('auditMethod').innerHTML='<p><strong>Source:</strong> for each of the 2ⁿ flip vectors x, check that every explicit true tuple t has t⊕x in R. Finite bijectivity then gives preservation in both directions.</p><p><strong>Depiction:</strong> enumerate every flip assignment to all registered original and auxiliary pairs. Within each panel, role types force an axis to map to itself, the centre is fixed, and endpoints are ±eᵢ. Thus every distance-preserving candidate is a diagonal sign matrix. The orientation seal accepts it exactly when the participating flip parity is zero. Unoriented line panels impose no parity condition.</p><p>Project the accepted registered assignments to original pairs and compare the resulting set with the source set. Auxiliary completions are retained separately.</p>';
+ }else{
+  body+=`<table><tbody><tr><td>Sort-preserving permutations tested</td><td>120</td></tr><tr><td>Unoriented polygon distance matches</td><td>${s.bareGeometry.length}</td></tr><tr><td>Source legal permutations</td><td>${s.legal.length}</td></tr><tr><td>Depiction matches after visible edge decoration</td><td>${s.matches.length}</td></tr><tr><td>Source tuple membership lookups</td><td>${s.sourceTupleLookups}</td></tr></tbody></table>`;
+  el('auditMethod').innerHTML='<p><strong>Source:</strong> enumerate all 120 permutations and test every true ordered relation tuple by direct table membership.</p><p><strong>Depiction:</strong> independently enumerate the same candidate permutations, require preservation of every chord-length class of the regular pentagon, and, for the directed drawing, require transported arrowheads to match. The two accepted permutation sets are compared element by element.</p>';
+ }
+ el('auditResult').innerHTML=body;
+}
+function costs(){
+ const s=state.source;
+ if(s.kind==='pair'){
+  const occurrences=s.panels.reduce((a,p)=>a+p.vars.length,0),masters=2*s.roles.length,seals=s.panels.filter(p=>p.oriented).length;
+  return {originalElements:2*s.n,auxiliaryElements:2*s.aux.length,masterEndpointGlyphs:masters,panelEndpointGlyphs:2*occurrences,centreMarks:s.panels.length,orientationSeals:seals,registrationReferences:2*occurrences,maxPanelDimension:Math.max(...s.panels.map(p=>p.vars.length)),panels:s.panels.length,totalEndpointAndCentreGlyphs:masters+2*occurrences+s.panels.length};
+ }
+ return {originalElements:5,auxiliaryElements:0,masterEndpointGlyphs:5,panelEndpointGlyphs:10,centreMarks:0,orientationSeals:0,registrationReferences:10,maxPanelDimension:2,panels:1,displayedPlacementCopies:2,directedArrowheads:s.directed?10:0,totalEndpointAndCentreGlyphs:15};
+}
+function renderCosts(d){
+ const s=state.source,c=costs(),items=[['Original elements',c.originalElements],['Auxiliary elements',c.auxiliaryElements],['Master endpoint glyphs',c.masterEndpointGlyphs],['Panel endpoint glyphs',c.panelEndpointGlyphs],['Fixed centre marks',c.centreMarks],['Orientation seals',c.orientationSeals],['Registration references',c.registrationReferences],['Maximum panel dimension',c.maxPanelDimension],['Endpoint + centre glyphs',c.totalEndpointAndCentreGlyphs]];
+ if(s.kind==='cycle')items.push(['Directed arrowheads',c.directedArrowheads]);
+ el('costLedger').innerHTML=items.map(([label,val])=>`<div class="cost"><b>${val}</b><span>${label}</span></div>`).join('');
+ if(s.kind==='pair'){
+  el('costExplanation').textContent=`${c.panels} panels are displayed at once. Each endpoint occurrence has one printed/clickable reference to its master handle; the registration-reference count does not add further endpoint glyphs. Original and auxiliary counts are distinct semantic elements; master and panel counts are all their displayed copies. Orientation seals are equipment in addition to dot marks. Pair-type colors and names identify ${s.roles.length} roles without distinguishing the two ends of any pair.`;
+  const sourceCandidates=d.candidates.length,checks=s.panels.reduce((a,p)=>a+(p.oriented?p.vars.length:0),0);
+  el('workLedger').innerHTML=`<p><strong>Preprocessing:</strong> construct the explicit ${s.table.length}-row table; test ${1<<s.n} translations with ${s.sourceTupleLookups} source membership lookups; independently enumerate ${s.checkedGeometricAssignments} registered flip assignments. These small demonstrations use exhaustive enumeration, not an asymptotic claim for the general construction.</p><p><strong>Common-placement test:</strong> one flip value per registered role; one reference per endpoint appearance; ${checks} variable reads per complete parity check across the oriented panels. No panel may invent a separate image for a repeated auxiliary role.</p><p><strong>Evidence:</strong> for the current partial query, the source checker considers ${sourceCandidates} candidate original completions. For each refused candidate it exposes one true-to-false tuple witness. A complete original move is accepted only after all ${s.table.length} true tuples pass.</p><p><strong>Query overlays:</strong> arrows indicate proposed endpoint exchanges and text reports seal values; they are changing annotations, not added constraints. Their endpoint references use the same registered IDs.</p>`;
+ }else{
+  el('costExplanation').textContent='The same geometric polygon is displayed twice, once as reference and once with the proposed images. Both copies and the five master handle glyphs are counted. The directed drawing has five visible edge arrowheads in each copy. No endpoint is given a unique fixed color. The faint polygon under the trial is a location guide, not an additional set of element marks.';
+  el('workLedger').innerHTML=`<p><strong>Preprocessing:</strong> enumerate 120 source permutations and separately audit the polygon’s exact chord-distance classes and visible arrows. Source checking used ${s.sourceTupleLookups} tuple membership lookups.</p><p><strong>Common placement:</strong> one image per original element; both displayed placements refer to the same five handles. The current partial query leaves ${d.candidates.length} complete bijections for the independent source certificate.</p><p><strong>Evidence:</strong> each refused complete bijection has a displayed true tuple whose image is absent. Repeated target names are a direct injectivity failure.</p>`;
+ }
+}
+function attachRoleLinks(){document.querySelectorAll('[data-role]').forEach(e=>{const click=()=>focusRole(+e.dataset.role);e.addEventListener('click',click);e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();click();}});});if(state.focus!==null)focusRole(state.focus);else el('roleFeedback').textContent='';}
+function focusRole(i){
+ state.focus=i;const s=state.source;
+ document.querySelectorAll('[data-master-role]').forEach(e=>e.classList.toggle('selection-highlight',+e.dataset.masterRole===i));
+ document.querySelectorAll('[data-panel]').forEach(e=>e.classList.toggle('focus-role',s.kind==='pair'&&s.panels[+e.dataset.panel].vars.includes(i)));
+ const name=s.kind==='pair'?s.roles[i]:s.names[i];
+ el('roleFeedback').textContent=`Selected registered role ${name}. All references use this one role identity; the handle text imposes no fixed-endpoint restriction.`;
+}
+function getAudit(){const s=state.source,d=currentData();return {source:state.key,kind:s.kind,explicitTrueTuples:s.kind==='pair'?s.table.map(t=>bits(t,s.n)):s.table.map(t=>t.map(i=>s.names[i])),roleNames:s.kind==='pair'?s.roles:s.names,panels:s.kind==='pair'?s.panels:null,sourceAccepted:s.kind==='pair'?s.periods.map(x=>bits(x,s.n)):s.legal.map(p=>p.map(i=>s.names[i])),depictionInduced:s.kind==='pair'?s.induced.map(x=>bits(x,s.n)):s.matches.map(p=>p.map(i=>s.names[i])),exactSetEquality:s.auditEqual,totalDepictionMatches:s.matches.length,selectedConstraints:state.constraints,compatibleDepictionMatches:d.matches.length,compatibleSourceMoves:d.sourceGood.length,trial:s.kind==='pair'?bits(d.trial,s.roles.length):d.trial.map(i=>s.names[i]),separateLocalFits:state.local,displayedPanelFlips:s.kind==='pair'?s.panels.map((p,j)=>({panel:p.name,flips:p.vars.map(i=>({role:s.roles[i],flip:bit(state.local&&!d.matches.length?d.localMasks[j]:d.trial,i)}))})):null,costs:costs(),sourceCertificate:d.candidates.map(x=>s.kind==='pair'?{flip:bits(x,s.n),witness:s.witnesses[x]?{true:bits(s.witnesses[x].trueTuple,s.n),false:bits(s.witnesses[x].falseTuple,s.n)}:null}:{permutation:x.map(i=>s.names[i]),witness:s.witnesses[x.join(',')]||null})};}
+function exportAudit(){const a=getAudit(),blob=new Blob([JSON.stringify(a,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='placements-'+state.key+'-audit.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el('exportFeedback').textContent='Exported the explicit table, complete accepted sets, current query, witness list and counts.';}
+el('sourceSelect').addEventListener('change',e=>loadSource(e.target.value));el('completeButton').addEventListener('click',complete);el('nextButton').addEventListener('click',next);el('testButton').addEventListener('click',testFull);el('clearButton').addEventListener('click',clear);el('localButton').addEventListener('click',()=>{state.local=!state.local;render();});el('exportButton').addEventListener('click',exportAudit);
+window.placementAtlas={getAudit,loadSource,applyPreset,complete,next,testFull,clear,setConstraints(values){if(values.length!==state.source.n)throw Error('Wrong constraint length');state.constraints=[...values];state.index=0;state.local=false;renderControls();render();},snapshot(){const d=currentData();return {key:state.key,constraints:[...state.constraints],matches:d.matches.length,sourceMoves:d.sourceGood.length,trial:d.trial,local:state.local,status:el('status').textContent,costs:costs()};}};
+
+loadSource('directed');
+</script>
+</body>
+</html>

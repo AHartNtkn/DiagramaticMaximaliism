@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Which replacements, symmetries, continuous paths and subject-wide readings a diagram can justify | [Four responses and review decisions](docs/research/responses/incorporated/bundle-b5f85c1/README.md) |
 | How to decide which requirements remain for a whole subject | [Subject-level coverage and design decisions](decisions/subject-requirement-coverage.md) |
 | Which mathematical presentations the research portfolio assumes, and what transfers to outside sources | [Applicability review](decisions/applicability-from-native-specifications.md) |
 | Visual proofs for construction rules and shared views under uncertain alignment | [Submissions and reviews](docs/research/responses/incorporated/bundle-7b25227/README.md) |

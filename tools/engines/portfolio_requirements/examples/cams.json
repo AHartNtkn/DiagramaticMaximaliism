@@ -1,0 +1,104 @@
+{
+  "name": "Two tagged four-detent cam installations",
+  "states": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "observations": {
+    "L0": 0,
+    "L1": 0,
+    "L2": 1,
+    "L3": 1,
+    "R0": 0,
+    "R1": 0,
+    "R2": 1,
+    "R3": 1
+  },
+  "actions": {
+    "advance": {
+      "L0": [
+        "L1"
+      ],
+      "L1": [
+        "L2"
+      ],
+      "L2": [
+        "L3"
+      ],
+      "L3": [
+        "L0"
+      ],
+      "R0": [
+        "R1"
+      ],
+      "R1": [
+        "R2"
+      ],
+      "R2": [
+        "R3"
+      ],
+      "R3": [
+        "R0"
+      ]
+    },
+    "release": {
+      "L0": [
+        "L0",
+        "L1"
+      ],
+      "L1": [
+        "L0",
+        "L1"
+      ],
+      "L2": [
+        "L0",
+        "L1"
+      ],
+      "L3": [
+        "L0",
+        "L1"
+      ],
+      "R0": [
+        "R0",
+        "R1"
+      ],
+      "R1": [
+        "R0",
+        "R1"
+      ],
+      "R2": [
+        "R0",
+        "R1"
+      ],
+      "R3": [
+        "R0",
+        "R1"
+      ]
+    }
+  },
+  "named_predicates": {},
+  "metadata": {
+    "native_domain": "Tag={L,R}; Detent=Z/4Z; State=Tag x Detent",
+    "native_law": "advance(t,p)=(t,p+1 mod 4); release(t,p) relates to (t,0) and (t,1); lamp(t,p)=0 for p in {0,1}, else 1",
+    "partial_portfolio": "one exact binary lamp for the currently selected state; an opaque persistent handle binds reads to that selected installation; no detent or tag text is displayed; the source command laws are not a hidden query or simulation service in this portfolio",
+    "purpose": "follow one selected installation through arbitrary finite advance/release commands, prospectively predict lamp readings before actuating it, work backward to possible starting settings, reuse that selection, and distinguish a possible release outcome from a claim about every release outcome",
+    "admission_choices": [
+      "Use the eight finite settings, with discrete exact observations.",
+      "Treat advance as a deterministic action and release as the specified nondeterministic relation.",
+      "Keep one selected installation tag fixed through each command.",
+      "An actual execution chooses and retains one successor; a hypothetical query ranges over the relation.",
+      "No hidden probabilities, fairness assumptions, or actual past execution record are provided.",
+      "The initial scope asks about lamp outputs and commands, not tag names.",
+      "An independent selection gets a fresh handle; an alias preserves the previous selected state.",
+      "Prospective diagram queries do not actuate the selected installation or call a source simulator; actual actuation, if requested separately, changes the source and must be counted separately.",
+      "The initial scope does not test native equality of two independently selected settings or read tags; aliasing a handle declares common selection without decoding its tag."
+    ],
+    "alternative_purpose": "track which tagged installation is in custody, even when its lamp behavior agrees with another installation"
+  }
+}

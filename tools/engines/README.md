@@ -9,6 +9,10 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Determine which uses a collection of readings supports and find a distinguishing question | [Requirements and coverage](portfolio_requirements/README.md) | [Result and scope](../../archive/docs/research/addressed/Q141.md) |
+| Show a path or separating obstruction under two independent limits | [Budgeted motion](budgeted_motion/README.md) | [Result and scope](../../archive/docs/research/addressed/Q140.md) |
+| Draw the permitted joint symmetries of a finite object | [Visible symmetries](visible_symmetries/README.md) | [Result and scope](../../archive/docs/research/addressed/Q139.md) |
+| Derive and visually inspect replacement instructions from a function table | [Replacement diagrams](replacement_diagrams/README.md) | [Result and scope](../../archive/docs/research/addressed/Q138.md) |
 | Locate a compatible pair from two independently prepared binary drawings and compare read and update costs | [independent_layers](independent_layers/README.md) | [Proofs and review](../../archive/docs/research/addressed/Q135.md) |
 | Derive overlap marks, closure rules and their interpretation across finite bounded lattices | [lattice_languages](lattice_languages/README.md) | [Proof and review](../../archive/docs/research/addressed/Q130.md) |
 | Derive faithful proof orders and compose them for recognized typed path presentations | [proof_orders](proof_orders/README.md) | [Proof and review](../../archive/docs/research/addressed/Q127.md) |

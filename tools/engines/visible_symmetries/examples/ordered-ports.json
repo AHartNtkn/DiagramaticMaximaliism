@@ -1,0 +1,15 @@
+{
+  "sorts": [
+    {"name": "Person", "elements": ["Lark", "Moss"]},
+    {"name": "Gate", "elements": ["Reed", "Flint"]}
+  ],
+  "relations": [
+    {
+      "name": "paired",
+      "argument_sorts": ["Person", "Person", "Gate"],
+      "tuples": [["Lark", "Lark", "Reed"], ["Moss", "Moss", "Flint"]]
+    },
+    {"name": "present", "argument_sorts": [], "tuples": [[]]}
+  ],
+  "partial": {"Lark": "Moss", "Reed": "Reed"}
+}

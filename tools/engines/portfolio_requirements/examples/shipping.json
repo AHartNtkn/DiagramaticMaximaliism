@@ -1,0 +1,13 @@
+{
+  "name": "Dispatch on two service plans",
+  "states": ["separate", "flexible", "ship-only", "cancel-only", "both", "finished"],
+  "observations": {
+    "separate": "waiting", "flexible": "waiting",
+    "ship-only": "assigned", "cancel-only": "assigned", "both": "assigned", "finished": "closed"
+  },
+  "actions": {
+    "assign": {"separate": ["ship-only", "cancel-only"], "flexible": ["both"]},
+    "ship": {"ship-only": ["finished"], "both": ["finished"]},
+    "cancel": {"cancel-only": ["finished"], "both": ["finished"]}
+  }
+}

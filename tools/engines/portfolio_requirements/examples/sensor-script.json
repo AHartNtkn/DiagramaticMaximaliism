@@ -1,0 +1,90 @@
+{
+  "commands": [
+    {
+      "equalities": [
+        {
+          "sensor": "u",
+          "value": "1/4"
+        }
+      ],
+      "op": "inverse",
+      "target": "h"
+    },
+    {
+      "op": "save",
+      "source": "h",
+      "target": "saved"
+    },
+    {
+      "op": "read",
+      "sensor": "v",
+      "source": "h",
+      "target": "v_reading"
+    },
+    {
+      "op": "may",
+      "predicate": {
+        "eq": [
+          {
+            "reading": "v_reading"
+          },
+          "1/4"
+        ]
+      }
+    },
+    {
+      "op": "must",
+      "predicate": {
+        "eq": [
+          {
+            "reading": "v_reading"
+          },
+          "1/4"
+        ]
+      }
+    },
+    {
+      "op": "choose",
+      "source": "h",
+      "target": "picked",
+      "value": "1/2"
+    },
+    {
+      "c": "2",
+      "d": "-1/3",
+      "op": "affine",
+      "source": "picked",
+      "target": "next"
+    },
+    {
+      "op": "read",
+      "sensor": "u",
+      "source": "next",
+      "target": "next_u"
+    },
+    {
+      "op": "read",
+      "sensor": "v",
+      "source": "next",
+      "target": "next_v"
+    },
+    {
+      "op": "report",
+      "source": "saved"
+    },
+    {
+      "op": "recover",
+      "sensors": [
+        "u",
+        "v"
+      ],
+      "source": "next"
+    }
+  ],
+  "model": {
+    "a": "0",
+    "b": "1",
+    "lower": "-2",
+    "upper": "2"
+  }
+}

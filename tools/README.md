@@ -6,6 +6,8 @@ Run these commands from the repository root with Python 3.10 or newer. The finit
 
 ## Start with the information you have
 
+For a subject with several diagrams, [derive a missing question](engines/portfolio_requirements/README.md) or [test the same drawing under two possible edit policies](../docs/domain-problems/develop-a-subject.md#check-the-same-drawing-under-two-proposed-uses). For a finite calculation, [draw the parts of a replacement](engines/replacement_diagrams/README.md). For a sorted relation, [see which symmetries a placement licenses](engines/visible_symmetries/README.md). With two limits on a changing configuration, [draw the feasible moves and their obstructions](engines/budgeted_motion/README.md).
+
 From a list of multiset rules, [build a graphical proof convention](engines/construction_proofs/README.md) before choosing the starting inventory or target. For two models with shared commands and separate state names, [discover the possible alignments](engines/shared_command_views/README.md) and test what a selection implies for later pairings.
 
 For a tree of Boolean tables, [discover a cut diagram and inspect a refusal](engines/mixed_constraint_views/README.md). For independently arriving subsets, [prepare separate drawings and locate a compatible pair](engines/independent_layers/README.md).

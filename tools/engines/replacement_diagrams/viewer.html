@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replace a contribution</title>
+<style>
+:root{--ink:#172b3b;--muted:#62717f;--line:#d9e3e8;--paper:#f4f7f9;--teal:#007f77;--teal-light:#d6f2e9;--blue:#3564a5;--amber:#af680c;--radius:15px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#142c3b;color:white;padding:40px max(28px,calc((100vw - 1450px)/2)) 32px;border-bottom:5px solid #42b8a5}.topline{display:flex;gap:24px;justify-content:space-between;align-items:end}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:750;color:#597080}header .eyebrow{color:#82d8c7}h1{font-size:clamp(30px,4vw,47px);line-height:1.12;margin:8px 0 13px;letter-spacing:-.035em}header p{max-width:760px;color:#d1dfe7;margin:0}h2{font-size:20px;letter-spacing:-.025em;margin:0}h3{font-size:29px;letter-spacing:-.025em;margin:3px 0}h4{margin:22px 0 10px;font-size:15px}main{max-width:1506px;padding:26px 28px 60px;margin:auto}.toolbar{display:flex;gap:20px;align-items:end;justify-content:space-between;margin-bottom:16px}.toolbar label:first-child{flex:1;max-width:480px}label{display:block;font-size:12px;font-weight:700;color:var(--muted)}select{display:block;margin-top:5px;width:100%;padding:9px 10px;border:1px solid #c7d6df;border-radius:8px;background:white;color:var(--ink);font:inherit;font-size:13px;min-width:0}button{font:inherit;font-size:13px;font-weight:700;border:1px solid #b8cbd5;border-radius:8px;padding:10px 14px;color:var(--ink);background:white;cursor:pointer;transition:background .12s,transform .12s}button:hover:not(:disabled){background:#e7f5f0;transform:translateY(-1px)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #59bbaa;outline-offset:3px}button:disabled{opacity:.42;cursor:default}.primary{background:var(--teal);border-color:var(--teal);color:white}.primary:hover:not(:disabled){background:#00695f}.checkbox{display:flex;gap:8px;align-items:center;padding-bottom:8px;white-space:nowrap}.checkbox input{accent-color:var(--teal)}.status{padding:11px 15px;background:#e8f2f0;border:1px solid #cce4dc;color:#275a50;border-radius:9px;font-size:13px;margin-bottom:22px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:22px;align-items:start}.column{display:flex;flex-direction:column;gap:22px}.card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 16px #17314004;overflow:hidden}.card-head{padding:20px 23px 15px;border-bottom:1px solid #e9eef1;display:flex;justify-content:space-between;gap:12px;align-items:center}.card-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.number{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border:1px solid #a4c6bb;border-radius:50%;font-size:12px;color:var(--teal);margin-right:9px}.body{padding:20px 23px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 23px;border-top:1px solid #e8eef2;background:#fafcfd}.metric strong{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}.metric span{display:block;font-size:10px;line-height:1.4;color:var(--muted);margin-top:5px}.compact{padding:14px 0;margin:14px 0;border-top:1px solid #e8eef2;border-bottom:1px solid #e8eef2;background:none}.fine{font-size:11px;color:var(--muted);line-height:1.6}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);padding:0 23px 17px}.legend b{color:var(--teal)}#tree{overflow:auto;padding:10px 10px 0}#tree svg{display:block;width:100%;min-width:560px;max-height:670px}.tree-edge{fill:none;stroke:#bccbd4;stroke-width:1.5}.tree-node{cursor:pointer}.tree-node rect{fill:#fff;stroke:#cad8e1;stroke-width:1.3}.tree-node:hover rect,.tree-node:focus rect{stroke:var(--teal);stroke-width:2}.tree-node.chosen rect{fill:#effaf5;stroke:var(--teal);stroke-width:2}.node-title{font-size:13px;font-weight:750;fill:var(--ink)}.node-glyph{font-size:22px;font-weight:500;fill:var(--teal)}.node-scope{font-size:9px;fill:#6a7b86}.state-dot{fill:white;stroke:#b5c5ce}.state-dot.accepted{fill:#79d6b8;stroke:#138268}.state-number{font-size:8px;fill:#244653}.loaded-node{font-size:10px;fill:#527387}.instruction-copy{font-size:13px;color:#526773;margin-top:0}.instruction-svg{width:100%;display:block;max-height:365px}.rank-rail{fill:none;stroke:#708b98;stroke-width:2}.profile-line{fill:none;stroke:#b6c8cf;stroke-width:1.5}.profile-dot,.ring-dot{fill:#e9f6f0;stroke:#55a58c}.ring-track{fill:none;stroke:#9db6bf;stroke-width:1.7}.ring-title,.rail-heading{fill:#456170;font-size:13px;font-weight:650}.ring-mark{fill:#254c5b;font-size:12px;font-weight:650}.rotation{fill:#3b9d88;font-size:34px}.tiny{fill:#7a8b95;font-size:10px}.cycle-list{fill:#315363;font-size:12px}.profile-arrows{display:flex;gap:7px;flex-wrap:wrap;padding:13px 0;border-top:1px solid #e3ecef}.profile-arrows>span:first-child{font-size:11px;color:var(--muted);width:100%;font-weight:650}.arrow-chip{font-size:12px;background:#edf6f3;border:1px solid #d1e6dc;border-radius:7px;padding:3px 9px}.arrow-chip b{color:var(--teal);padding:0 5px}.permanent{margin-top:16px;padding-top:15px;border-top:1px solid #e6edf0;font-size:11px}.permanent>b{display:block;margin-bottom:6px}.permanent p{color:var(--muted);margin:10px 0 0}.class-pill{display:inline-block;border:1px solid #d6e2e7;border-radius:5px;padding:3px 6px;margin:3px 4px 0 0;color:#516a78}.input-row{display:grid;grid-template-columns:minmax(105px,.75fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin-bottom:11px}.input-row>div b{font-size:13px}.input-row small{display:block;font-size:9px;color:var(--muted);overflow-wrap:anywhere}.input-row select{font-size:11px;margin:0;padding:8px 5px}.input-head{display:grid;grid-template-columns:minmax(105px,.75fr) minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:#617884;margin-bottom:10px}.load-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}.load-row button{width:100%}.load-row small{display:block;margin-top:7px;text-align:center;color:var(--muted);font-size:10px}.donor-button{border-color:#9ab4d6;color:var(--blue)}.recipient-button{border-color:#d2b281;color:var(--amber)}#load-counts:has(>span){display:block;font-size:12px;color:var(--muted)}.query-row{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:15px}.button-row{display:flex;gap:10px;flex-wrap:wrap}.button-row button{flex:1}.empty{background:#f7fafb;border:1px dashed #cad8df;border-radius:9px;padding:20px;color:#7a8e99;font-size:13px;margin-top:20px}.family-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:24px}.result-chip{background:#e7f6ef;border:1px solid #bde1cd;border-radius:20px;padding:6px 10px;color:#147e5d;font-size:10px;white-space:nowrap}.actual-values{margin:8px 0 2px;font-size:14px}.actual-values strong{color:#007c5b}.trace-step{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #edf1f4}.step-number{display:flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;background:#e9f5ef;border-radius:50%;font-size:10px;font-weight:750;color:#14785d}.trace-step b{font-size:12px}.trace-step p{font-size:12px;margin:4px 0;color:#506875}.trace-step small{font-size:10px;color:#79909d}.output-buttons{margin-top:18px;display:flex;gap:9px;flex-wrap:wrap}.output-buttons button{font-size:11px;padding:8px 10px}.witness-row{display:flex;gap:15px;justify-content:space-between;border-bottom:1px solid #e6eef1;padding:8px 0;font-size:12px}.witness-row b{white-space:nowrap;color:#286f5f}.witness-row span{overflow-wrap:anywhere}.assignment-scroll{max-height:210px;overflow:auto;border:1px solid #dfe7ec;border-radius:7px;padding:10px 12px;font:11px/1.8 ui-monospace,monospace}.substitution-head{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#edf3fb;border-radius:8px;padding:11px 12px;margin-top:20px;font-size:13px}.substitution-head span{font-size:10px;color:#516f94}#substitution>p{font-size:12px}.key-line{display:grid;grid-template-columns:minmax(0,1fr) 24px 35px 60px;align-items:center;gap:7px;padding:8px 9px;border-bottom:1px solid #edf1f4;font-size:12px}.key-line small{display:block;font-size:9px;color:#768b98}.key-line.accepted-key{background:#e6f7ec;border-radius:6px}.mark{display:inline-flex;align-items:center;justify-content:center;border:1px solid #9cbdb0;border-radius:50%;height:25px;width:25px;background:#f4fcf8}.footer{margin-top:25px;padding:18px 4px;border-top:1px solid #dce5ea;font-size:11px;color:#718593}.footer p{margin:4px 0} @media(max-width:1050px){.layout{grid-template-columns:1fr}.column{gap:20px}.topline{display:block}.metrics{gap:10px}#tree svg{max-height:700px}.instruction-svg{max-height:340px}} @media(max-width:600px){header{padding:27px 20px}main{padding:20px 12px 40px}.toolbar{display:block}.checkbox{margin-top:13px}.card-head{padding:17px}.body{padding:17px}.metrics{padding:14px 17px;grid-template-columns:repeat(2,1fr)}.input-row,.input-head{grid-template-columns:65px minmax(0,1fr) minmax(0,1fr);gap:6px}.input-row select{font-size:10px}.query-row{grid-template-columns:1fr}.family-head{display:block}.result-chip{display:inline-block;margin-top:6px}.witness-row{display:block}.witness-row span{display:block;margin-top:4px}h1{font-size:34px}.button-row{display:block}.button-row button{width:100%;margin-bottom:8px}}
+.layout > .column,.column > .card,.card-head > div{min-width:0}
+.card-head,.key-line,.metric{overflow-wrap:anywhere}
+#tree,#instruction{overflow-x:auto}
+@media(max-width:600px){.layout{grid-template-columns:minmax(0,1fr)}.input-row select,.query-row select{min-width:0;max-width:100%}}
+</style></head><body>
+<header><div class="topline"><div><h1>Replace a contribution.</h1><p>Read a derived hierarchy, load two examples separately, and pull a desired result back to every contribution that can produce it.</p></div></div></header>
+<main><div class="toolbar"><label>Derived design<select id="case" aria-label="Derived design"></select></label><label class="checkbox"><input id="aliases" type="checkbox"> Show coordinate indices</label></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="layout"><div class="column">
+<section class="card"><div class="card-head"><div><h2>Read the fixed design</h2><p>Click a region. Its certificate is available before either example is loaded.</p></div></div><div id="tree"></div><div class="legend"><span><b>↻</b> coordinated cycle motion</span><span><b>⌟</b> aligned rank rails</span><span><b>●</b> accepted for this exterior</span><span>D / R: loaded states</span></div><div id="design-counts" class="metrics"></div></section>
+<section class="card"><div class="card-head"><div><h2 id="instruction-title">Selected instruction</h2><p>Only coordinate keys, one-dimensional profiles and permanent-class marks.</p></div></div><div id="instruction" class="body"></div></section>
+</div><div class="column">
+<section class="card"><div class="card-head"><div><h2>Load the examples</h2><p>Editing a source key invalidates that example’s marks.</p></div></div><div class="body"><div class="input-head"><span>Input key</span><span>Donor</span><span>Recipient</span></div><div id="input-rows"></div><div class="load-row"><div><button id="load-donor" class="donor-button">Load donor</button><small id="donor-loaded">Not loaded</small></div><div><button id="load-recipient" class="recipient-button">Load recipient</button><small id="recipient-loaded">Not loaded</small></div></div></div><div id="load-counts" class="metrics"></div></section>
+<section class="card"><div class="card-head"><div><h2>Locate replacements</h2><p>Green marks identify the complete family for the loaded exterior.</p></div></div><div class="body"><div class="query-row"><label>Region to replace<select id="region" aria-label="Region to replace"></select></label><label>Desired result<select id="desired" aria-label="Desired result"></select></label></div><div class="button-row"><button id="query-button" class="primary" disabled>Trace acceptable family</button><button id="substitute-button" disabled>Substitute donor region</button></div><div id="answer"></div><div class="output-buttons"><button id="witness-button" disabled>Realize each accepted class</button><button id="enumerate-button" disabled>List all original assignments</button></div><div id="witnesses"></div><div id="enumerated"></div><div id="substitution"></div></div></section>
+</div></div>
+<footer class="footer"><p>The drawing reads the retained profiles. A permanent class consists of states that agree in every exterior. Green marks answer the current query.</p><details><summary>Additional display construction since this design was selected</summary><p id="view-costs"></p><p>These counters charge registered node glyphs, edges, state circles, loaded-state labels, profile arrows and scope traversals. They exclude browser layout and text rasterization; no runtime advantage is asserted for this HTML interface.</p></details></footer></main>
+<script id="gallery-data" type="application/json">{"cases":{"example":{"title":"Six levels with a cyclic target set","design":{"version":1,"positions":[{"name":"x","alphabet":["0","1","2","3","4","5"]},{"name":"h","alphabet":["0","1","2","3","4","5"]},{"name":"u","alphabet":["0","1","2","3","4","5"]},{"name":"v","alphabet":["0","1","2","3","4","5"]}],"outputs":["outside","inside"],"nodes":[{"q":6,"leaf":0,"encoding":[0,1,2,3,4,5],"global_map":[0,1,2,3,4,5],"witness":[0,1,2,3,4,5],"id":0},{"q":6,"leaf":1,"encoding":[0,1,2,3,4,5],"global_map":[0,1,2,3,4,5],"witness":[0,1,2,3,4,5],"id":1},{"q":6,"certificate":{"kind":"fold","left_order":[0,1,2,3,4,5],"right_order":[0,1,2,3,4,5],"profile":[0,1,2,3,4,5],"left_rank":[0,1,2,3,4,5],"right_rank":[0,1,2,3,4,5]},"global_map":[0,1,2,3,4,5],"witness":[[0,0],[1,1],[2,2],[3,3],[4,4],[5,5]],"left":0,"right":1,"id":2},{"q":6,"leaf":3,"encoding":[0,1,2,3,4,5],"global_map":[0,1,2,3,4,5],"witness":[0,1,2,3,4,5],"id":3},{"q":6,"certificate":{"kind":"orbit","alpha":[0,1,2,3,4,5],"beta":[0,1,2,3,4,5],"gamma":[5,0,1,2,3,4],"profile":[0,1,2,3,4,5],"alpha_rank":[0,1,2,3,4,5],"beta_cycles":[[0],[1],[2],[3],[4],[5]],"beta_key":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0]],"gamma_cycles":[[0,5,4,3,2,1]],"gamma_key":[[0,0],[0,5],[0,4],[0,3],[0,2],[0,1]]},"global_map":[0,1,2,3,4,5],"witness":[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],"left":2,"right":3,"id":4},{"q":6,"leaf":2,"encoding":[0,1,2,3,4,5],"global_map":[0,1,2,3,4,5],"witness":[0,1,2,3,4,5],"id":5},{"q":2,"certificate":{"kind":"orbit","alpha":[0,1,2,3,4,5],"beta":[1,2,3,4,5,0],"gamma":[0,1],"profile":[0,1,1,0,1,0],"alpha_rank":[0,1,2,3,4,5],"beta_cycles":[[0,1,2,3,4,5]],"beta_key":[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],"gamma_cycles":[[0],[1]],"gamma_key":[[0,0],[1,0]]},"global_map":[0,1],"witness":[[0,0],[0,1]],"left":4,"right":5,"id":6}],"root":6,"status":"compact_quotient","width_bound":6,"search_complete":false,"root_output":[1,0],"parents":[[2,1],[2,0],[4,1],[4,0],[6,1],[6,0],null],"preprocessing":{"expanded_rows":1296,"row_signature_cells_examined":19440,"subsets_examined":15}},"aliases":{"semantic_names":["x","h","u","v"],"position_order":[0,1,2,3],"alphabet_orders":[[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5]],"output_order":[0,1]},"design_bytes":1959,"alias_bytes":160}},"default_aliases":false}</script>
+<script id="reader-core">
+'use strict';
+globalThis.ReplacementReader = (() => {
+  const mod=(x,n)=>((x%n)+n)%n;
+  function power(c,p,x,k){const [j,r]=c[p+'_key'][x], cy=c[p+'_cycles'][j];return cy[mod(r+k,cy.length)];}
+  function op(c,x,y){
+    if(c.kind==='fold')return c.profile[Math.min(c.left_rank[x],c.right_rank[y])];
+    if(c.kind==='orbit'){const i=c.alpha_rank[x];return power(c,'gamma',c.profile[power(c,'beta',y,-i)],i);}
+    throw Error('This gallery accepts certified instructions, not pair-answer matrices');
+  }
+  function load(d,input){
+    if(input.length!==d.positions.length)throw Error('Wrong input length');
+    const states=[];
+    for(const n of d.nodes){
+      if('leaf'in n){if(!Number.isInteger(input[n.leaf])||input[n.leaf]<0||input[n.leaf]>=d.positions[n.leaf].alphabet.length)throw Error('Bad source key');states.push(n.encoding[input[n.leaf]]);}
+      else states.push(op(n.certificate,states[n.left],states[n.right]));
+    }
+    return {inputs:input.slice(),states,output:d.root_output[states[d.root]],keysRead:input.length,marks:states.length,joins:input.length-1};
+  }
+  function scope(d,id){const stack=[id],out=[];while(stack.length){const n=d.nodes[stack.pop()];if('leaf'in n)out.push(n.leaf);else stack.push(n.right,n.left);}return out;}
+  function inverse(d,recipient,id,desired){
+    const path=[];let current=id;
+    while(current!==d.root){const [p,left]=d.parents[current];path.push([p,current,left]);current=p;}
+    let mask=d.root_output.map(x=>x===desired),candidates=0;
+    const steps=[];
+    for(const [parent,child,left] of path.reverse()){
+      const n=d.nodes[parent],sibling=left?n.right:n.left,fixed=recipient.states[sibling];
+      const before=mask.map((yes,i)=>yes?i:-1).filter(i=>i>=0);
+      mask=Array.from({length:d.nodes[child].q},(_,x)=>mask[left?op(n.certificate,x,fixed):op(n.certificate,fixed,x)]);
+      candidates+=mask.length;
+      steps.push({parent,child,sibling,fixed,before,after:mask.map((yes,i)=>yes?i:-1).filter(i=>i>=0),inspections:mask.length});
+    }
+    const states=mask.map((yes,i)=>yes?i:-1).filter(i=>i>=0),classMask=Array(d.nodes[id].q).fill(false);
+    for(const s of states)classMask[d.nodes[id].global_map[s]]=true;
+    return {states,classes:classMask.map((yes,i)=>yes?i:-1).filter(i=>i>=0),steps,candidates,membershipCells:d.nodes[d.root].q+candidates,pathJoins:path.length};
+  }
+  function substitute(d,donor,recipient,id){
+    let current=id,state=donor.states[id];const trace=[{node:id,state}];
+    while(current!==d.root){const [p,left]=d.parents[current],n=d.nodes[p],sibling=left?n.right:n.left,fixed=recipient.states[sibling];state=left?op(n.certificate,state,fixed):op(n.certificate,fixed,state);trace.push({node:p,state,sibling,fixed});current=p;}
+    return {output:d.root_output[state],trace,joins:trace.length-1,marks:trace.length};
+  }
+  function witness(d,id,state){const stack=[[id,state]],inputs={};let visits=0;while(stack.length){const [i,s]=stack.pop(),n=d.nodes[i];visits++;if('leaf'in n)inputs[n.leaf]=n.witness[s];else{const [a,b]=n.witness[s];stack.push([n.left,a],[n.right,b]);}}return {inputs,visits,leafEntries:Object.keys(inputs).length};}
+  function enumerate(d,id,states){
+    const count={pairInspections:0,leafInspections:0,recursiveCalls:0,outputAssignments:0,outputLeafEntries:0};
+    const assignment={};
+    function* walk(i,allowed){
+      const n=d.nodes[i],mask=Array(n.q).fill(false);for(const s of allowed)mask[s]=true;count.recursiveCalls++;
+      if('leaf'in n){for(let x=0;x<n.encoding.length;x++){count.leafInspections++;if(mask[n.encoding[x]]){assignment[n.leaf]=x;yield;delete assignment[n.leaf];}}return;}
+      for(let a=0;a<d.nodes[n.left].q;a++)for(let b=0;b<d.nodes[n.right].q;b++){
+        count.pairInspections++;if(!mask[op(n.certificate,a,b)])continue;
+        for(const ignoredLeft of walk(n.left,[a]))for(const ignoredRight of walk(n.right,[b]))yield;
+      }
+    }
+    const assignments=[];for(const ignored of walk(id,states))assignments.push({...assignment});count.outputAssignments=assignments.length;count.outputLeafEntries=assignments.reduce((sum,a)=>sum+Object.keys(a).length,0);
+    return {assignments,count};
+  }
+  return {op,load,scope,inverse,substitute,witness,enumerate};
+})();
+</script>
+<script id="reader-ui">
+const R=ReplacementReader, DATA=JSON.parse(document.getElementById('gallery-data').textContent);
+const $=id=>document.getElementById(id), escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let active,design,key,donor=null,recipient=null,result=null,selected=0,aliases=DATA.default_aliases,loadCosts={donor:0,recipient:0};
+let viewCosts={treeRedraws:0,nodeGlyphs:0,edges:0,stateCircles:0,loadedLabels:0,instructionRedraws:0,profileArrows:0,scopeNodeVisits:0};
+const posName=i=>aliases?key.semantic_names[key.position_order[i]]:design.positions[i].name;
+const valueName=(i,x)=>aliases?String(key.alphabet_orders[i][x]):design.positions[i].alphabet[x];
+const outputName=x=>aliases?String(key.output_order[x]):design.outputs[x];
+const nodeName=id=>('leaf'in design.nodes[id])?posName(design.nodes[id].leaf):'J'+id;
+const nodeSummary=id=>{const n=design.nodes[id];return 'leaf'in n?'input · '+n.q+' marks':nodeName(n.left)+' + '+nodeName(n.right)+' · '+n.q+' marks';};
+const scopeName=id=>{const leaves=R.scope(design,id);viewCosts.scopeNodeVisits+=2*leaves.length-1;return '{'+leaves.map(posName).join(', ')+'}';};
+const list=x=>x.length?'{'+x.join(', ')+'}':'∅';
+function badge(k,v,extra=''){return '<div class="metric '+extra+'"><strong>'+escape(v)+'</strong><span>'+escape(k)+'</span></div>';}
+function sourceTuple(a){return Object.keys(a).map(Number).map(i=>posName(i)+'='+valueName(i,a[i])).join(', ');}
+function setStatus(text){$('status').textContent=text;}
+function reportViewCosts(){$('view-costs').textContent=JSON.stringify(viewCosts);}
+function svgText(x,y,text,cls='',anchor='middle'){return '<text x="'+x+'" y="'+y+'" class="'+cls+'" text-anchor="'+anchor+'">'+escape(text)+'</text>';}
+function clearAnswer(){result=null;$('answer').innerHTML='<div class="empty">Load a recipient, select a region and desired result, then trace the acceptable family.</div>';$('witnesses').innerHTML='';$('enumerated').innerHTML='';$('substitution').innerHTML='';$('witness-button').disabled=true;$('enumerate-button').disabled=true;}
+function updateButtons(){$('query-button').disabled=!recipient;$('substitute-button').disabled=!(donor&&recipient);}
+function inputControls(){
+  let rows='';
+  for(let i=0;i<design.positions.length;i++){
+    const p=design.positions[i];
+    const options=p.alphabet.map((label,x)=>'<option value="'+x+'">'+escape(valueName(i,x))+(aliases?' · '+escape(label):'')+'</option>').join('');
+    rows+='<div class="input-row"><div><b>'+escape(posName(i))+'</b><small>'+escape(p.name)+'</small></div><select class="donor-input" aria-label="Donor '+escape(posName(i))+'" data-position="'+i+'">'+options+'</select><select class="recipient-input" aria-label="Recipient '+escape(posName(i))+'" data-position="'+i+'">'+options+'</select></div>';
+  }
+  $('input-rows').innerHTML=rows;
+  for(const role of ['donor','recipient'])document.querySelectorAll('.'+role+'-input').forEach(el=>el.addEventListener('change',()=>{if(role==='donor')donor=null;else recipient=null;$(role+'-loaded').textContent='Edited; load again';clearAnswer();updateButtons();drawTree();drawInstruction();setStatus('The '+role+' inputs changed. Loading their intermediate marks is a separate action.');}));
+}
+function currentInputs(role){return [...document.querySelectorAll('.'+role+'-input')].map(el=>Number(el.value));}
+function renderSelectors(){
+  $('region').innerHTML=design.nodes.map(n=>'<option value="'+n.id+'">'+escape(nodeName(n.id)+' · '+nodeSummary(n.id))+'</option>').join('');
+  selected=design.nodes.find(n=>n.leaf===0).id;$('region').value=selected;
+  $('desired').innerHTML=design.outputs.map((v,i)=>'<option value="'+i+'">'+escape(outputName(i))+(aliases?' · '+escape(v):'')+'</option>').join('');
+  const one=key.output_order.indexOf(1);$('desired').value=one>=0?one:0;
+}
+function chooseCase(name){
+  active=DATA.cases[name];design=active.design;key=active.aliases;donor=recipient=result=null;loadCosts={donor:0,recipient:0};
+  viewCosts={treeRedraws:0,nodeGlyphs:0,edges:0,stateCircles:0,loadedLabels:0,instructionRedraws:0,profileArrows:0,scopeNodeVisits:0};
+  inputControls();renderSelectors();clearAnswer();updateButtons();drawTree();drawInstruction();
+  $('donor-loaded').textContent='Not loaded';$('recipient-loaded').textContent='Not loaded';
+  $('design-counts').innerHTML=badge('input positions',design.positions.length)+badge('retained state marks',design.nodes.reduce((s,n)=>s+n.q,0))+badge('retained design JSON',active.design_bytes.toLocaleString()+' B')+badge('display alias JSON',active.alias_bytes.toLocaleString()+' B');
+  $('load-counts').innerHTML='<span>No example marks have been constructed.</span>';
+  setStatus('The hierarchy and source profiles are fixed. Neither example has been loaded.');
+}
+function drawTree(){
+  viewCosts.treeRedraws++;viewCosts.nodeGlyphs+=design.nodes.length;viewCosts.edges+=design.nodes.length-1;viewCosts.stateCircles+=design.nodes.reduce((s,n)=>s+n.q,0);viewCosts.loadedLabels+=design.nodes.length*((donor?1:0)+(recipient?1:0));
+  const largest=design.nodes.reduce((a,n)=>Math.max(a,n.q),1),columns=Math.min(8,largest),nodeWidth=Math.max(156,30+21*columns),nodeHeight=85+21*Math.ceil(largest/8),leafGap=nodeWidth+22,levelGap=nodeHeight+39;
+  const coords=[],depth=[];let nextLeaf=0,maxDepth=0;
+  function place(id,z){const n=design.nodes[id];depth[id]=z;maxDepth=Math.max(maxDepth,z);let x;if('leaf'in n)x=24+nodeWidth/2+(nextLeaf++)*leafGap;else{x=(place(n.left,z+1)+place(n.right,z+1))/2;}coords[id]={x,y:66+z*levelGap};return x;}
+  place(design.root,0);const width=Math.max(760,design.positions.length*leafGap+40),height=(maxDepth+1)*levelGap+30;
+  const masks={};
+  function markMask(id,states){const mask=Array(design.nodes[id].q).fill(false);for(const state of states)mask[state]=true;masks[id]=mask;}
+  if(result){markMask(selected,result.states);for(const s of result.steps)markMask(s.child,s.after);masks[design.root]=design.root_output.map(o=>o===Number($('desired').value));}
+  let art='<svg id="hierarchy" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Derived hierarchy with anonymous structural join marks"><defs><marker id="edge-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#b7c3ce"/></marker></defs>';
+  for(const n of design.nodes)if(!('leaf'in n))for(const child of [n.left,n.right]){const p=coords[n.id],q=coords[child];art+='<path d="M'+q.x+' '+(q.y-31)+' C'+q.x+' '+(p.y+nodeHeight-20)+','+p.x+' '+(p.y+nodeHeight-20)+','+p.x+' '+(p.y+nodeHeight-35)+'" class="tree-edge" marker-end="url(#edge-arrow)"/>';}
+  for(const n of design.nodes){const {x,y}=coords[n.id],selectedClass=n.id===selected?' chosen':'',glyph='leaf'in n?'•':n.certificate.kind==='fold'?'⌟':'↻';
+    art+='<g class="tree-node'+selectedClass+'" data-node="'+n.id+'" tabindex="0" role="button" aria-label="Select '+escape(nodeName(n.id)+' · '+nodeSummary(n.id))+'"><title>'+escape(nodeName(n.id)+' · '+nodeSummary(n.id))+'</title><rect x="'+(x-nodeWidth/2)+'" y="'+(y-35)+'" width="'+nodeWidth+'" height="'+nodeHeight+'" rx="12"/>'+svgText(x-nodeWidth/2+20,y-10,glyph,'node-glyph')+svgText(x+4,y-10,nodeName(n.id),'node-title')+svgText(x,y+8,nodeSummary(n.id),'node-scope');
+    const gap=21,start=x-(Math.min(8,n.q)-1)*gap/2;
+    for(let s=0;s<n.q;s++){const accepted=!!masks[n.id]?.[s],sx=start+(s%8)*gap,sy=y+29+21*Math.floor(s/8);art+='<circle cx="'+sx+'" cy="'+sy+'" r="8.3" class="state-dot'+(accepted?' accepted':'')+'"/>'+svgText(sx,sy+3,s,'state-number');}
+    const marks=[donor?'D '+donor.states[n.id]:'',recipient?'R '+recipient.states[n.id]:''].filter(Boolean).join('  ·  ');
+    art+=svgText(x,y+nodeHeight-49,marks||n.q+' available marks','loaded-node')+'</g>';
+  }
+  art+='</svg>';$('tree').innerHTML=art;
+  $('tree').querySelectorAll('[data-node]').forEach(el=>{const f=()=>selectRegion(Number(el.dataset.node));el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
+  reportViewCosts();
+}
+function ring(cycle,cx,cy,r,title){
+  let out=svgText(cx,cy-r-24,title,'ring-title');
+  if(cycle.length===1)return out+'<circle cx="'+cx+'" cy="'+cy+'" r="21" class="ring-track"/>'+svgText(cx,cy+4,cycle[0],'ring-mark')+svgText(cx,cy+40,'fixed','tiny');
+  out+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" class="ring-track"/>';
+  const dotRadius=Math.max(13,5+4*String(cycle.length-1).length);
+  for(let i=0;i<cycle.length;i++){const a=-Math.PI/2+2*Math.PI*i/cycle.length,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);out+='<circle cx="'+x+'" cy="'+y+'" r="'+dotRadius+'" class="ring-dot"/>'+svgText(x,y+4,cycle[i],'ring-mark');}
+  out+=svgText(cx,cy+6,'↻','rotation');return out;
+}
+function drawInstruction(){
+  const n=design.nodes[selected];$('instruction-title').textContent=nodeName(selected)+' · '+scopeName(selected);
+  viewCosts.instructionRedraws++;viewCosts.profileArrows+='leaf'in n?2*n.encoding.length:n.certificate.profile.length;
+  let html='';
+  const groups={};for(let s=0;s<n.q;s++)(groups[n.global_map[s]]??=[]).push(s);
+  const permanent='<div class="permanent"><b>Permanent classes</b> '+Object.entries(groups).map(([k,states])=>'<span class="class-pill">C'+k+': '+list(states)+'</span>').join('')+'<p>States in one class agree for every exterior. Green marks show only the current exterior’s requested result.</p></div>';
+  if('leaf'in n){
+    html='<p class="instruction-copy">Follow an original key to its contribution state. Repeated class labels mean permanent interchangeability.</p><div class="key-list">';
+    const acceptedMask=Array(n.q).fill(false);if(result)for(const s of result.states)acceptedMask[s]=true;
+    for(let x=0;x<n.encoding.length;x++){const s=n.encoding[x],accepted=acceptedMask[s];html+='<div class="key-line'+(accepted?' accepted-key':'')+'"><span><b>'+escape(valueName(n.leaf,x))+'</b><small>'+escape(design.positions[n.leaf].alphabet[x])+'</small></span><span>→</span><span class="mark">'+s+'</span><span>→ C'+n.global_map[s]+'</span></div>';}
+    html+='</div>'+permanent;
+  }else if(n.certificate.kind==='fold'){
+    const c=n.certificate,h=c.profile.length*36+65;
+    let art='<svg viewBox="0 0 440 '+h+'" class="instruction-svg" role="img" aria-label="Aligned rank rails with one source-profile arrow per rank">'+svgText(78,20,nodeName(n.left),'rail-heading')+svgText(195,20,nodeName(n.right),'rail-heading')+svgText(350,20,'output state','rail-heading');
+    art+='<path d="M78 36V'+(h-24)+' M195 36V'+(h-24)+'" class="rank-rail"/>';
+    for(let i=0;i<c.profile.length;i++){const y=49+i*36;art+=svgText(25,y+4,'r'+i,'tiny')+'<path d="M78 '+y+'H195L314 '+y+'" class="profile-line"/>'+svgText(284,y-5,'→','tiny');for(const [x,s] of [[78,c.left_order[i]],[195,c.right_order[i]],[350,c.profile[i]]])art+='<circle cx="'+x+'" cy="'+y+'" r="13" class="profile-dot"/>'+svgText(x,y+4,s,'ring-mark');}
+    art+='</svg>';html='<p class="instruction-copy">Align the two input marks by rank. Keep the smaller numbered rank and follow its profile arrow. A whole tail folds to the fixed marker.</p>'+art+permanent;
+  }else{
+    const c=n.certificate;
+    const dotRadius=Math.max(13,5+4*String(c.alpha.length-1).length),radius=Math.max(59,c.alpha.length*(2*dotRadius+9)/(2*Math.PI)),leftWidth=2*radius+82;
+    const rowLength=Math.max(1,Math.floor(150/(7*(3+String(Math.max(n.q,design.nodes[n.right].q)).length))));
+    function cycleLines(cycles){const rows=[];for(const cycle of cycles)for(let start=0;start<cycle.length;start+=rowLength)rows.push(cycle.slice(start,start+rowLength).join(' → ')+(start+rowLength>=cycle.length?' ↺':' →'));return rows;}
+    const betaLines=cycleLines(c.beta_cycles),gammaLines=cycleLines(c.gamma_cycles),cycleHeight=Math.max(206,2*radius+100,101+21*Math.max(betaLines.length,gammaLines.length));
+    let art='<svg viewBox="0 0 '+(leftWidth+360)+' '+cycleHeight+'" class="instruction-svg" role="img" aria-label="Left translation cycle">'+ring(c.alpha,radius+41,radius+51,radius,'left · '+nodeName(n.left));
+    art+=svgText(leftWidth+85,53,'right cycles','ring-title')+svgText(leftWidth+255,53,'output cycles','ring-title');
+    for(const [center,lines] of [[leftWidth+85,betaLines],[leftWidth+255,gammaLines]])for(let j=0;j<lines.length;j++)art+=svgText(center,80+j*21,lines[j],'cycle-list');
+    art+='</svg><div class="profile-arrows"><span>Source profile</span>'+c.profile.map((z,y)=>'<span class="arrow-chip">'+y+' <b>→</b> '+z+'</span>').join('')+'</div>';
+    html='<p class="instruction-copy">Read offset <i>i</i> on the left cycle. Rotate the right mark backward by <i>i</i>, follow one profile arrow, then rotate the output mark forward by <i>i</i>.</p>'+art+permanent;
+  }
+  $('instruction').innerHTML=html;
+  reportViewCosts();
+}
+function selectRegion(id){selected=id;$('region').value=id;clearAnswer();drawTree();drawInstruction();}
+function loaded(role){
+  const item=R.load(design,currentInputs(role));if(role==='donor')donor=item;else recipient=item;loadCosts[role]++;
+  $(role+'-loaded').textContent=item.marks+' marks built · result '+outputName(item.output);
+  $('load-counts').innerHTML=badge('keys read / load',item.keysRead)+badge('marks built / load',item.marks)+badge('joins / load',item.joins)+badge('loads so far','D '+loadCosts.donor+' · R '+loadCosts.recipient);
+  clearAnswer();updateButtons();drawTree();drawInstruction();setStatus('Loaded '+role+': '+item.keysRead+' input keys read, '+item.marks+' marks constructed, '+item.joins+' joins evaluated.');
+}
+function query(){
+  result=R.inverse(design,recipient,selected,Number($('desired').value));
+  let html='<div class="family-head"><div><span class="eyebrow">Acceptable family at '+escape(nodeName(selected))+'</span><h3>'+escape(list(result.states))+'</h3></div><span class="result-chip">'+result.classes.length+' permanent classes</span></div>';
+  const n=design.nodes[selected];
+  if('leaf'in n){const acceptedMask=Array(n.q).fill(false);for(const s of result.states)acceptedMask[s]=true;const originals=n.encoding.map((s,x)=>acceptedMask[s]?valueName(n.leaf,x):null).filter(x=>x!==null);html+='<p class="actual-values">Original '+escape(posName(n.leaf))+' values: <strong>'+escape(list(originals))+'</strong></p><p class="fine">Locating these keys inspects '+n.encoding.length+' leaf-key arrows and emits '+originals.length+' keys.</p>';}
+  html+='<div class="metrics compact">'+badge('path joins',result.pathJoins)+badge('candidate slots inspected',result.candidates)+badge('membership cells initialized',result.membershipCells)+badge('accepted marks emitted',result.states.length)+'</div>';
+  html+='<div class="trace-list">'+result.steps.map((s,i)=>'<div class="trace-step"><span class="step-number">'+(i+1)+'</span><div><b>'+escape(nodeName(s.parent))+' → '+escape(nodeName(s.child))+'</b><p>Fix '+escape(nodeName(s.sibling))+' at state '+s.fixed+'. '+escape(list(s.before))+' pulls back to <strong>'+escape(list(s.after))+'</strong>.</p><small>'+s.inspections+' candidate marks inspected</small></div></div>').join('')+'</div>';
+  if(!result.steps.length)html+='<p class="fine">The selected region is the root. No exterior path needs to be traversed.</p>';
+  $('answer').innerHTML=html;$('witnesses').innerHTML='';$('enumerated').innerHTML='';$('witness-button').disabled=false;$('enumerate-button').disabled=false;drawTree();drawInstruction();setStatus('The accepted family is marked in green. Other states may agree for a different exterior.');
+}
+function showWitnesses(){
+  const n=design.nodes[selected],seen=Array(n.q).fill(false),rows=[];let visits=0,entries=0;
+  for(const s of result.states){const c=n.global_map[s];if(seen[c])continue;seen[c]=true;const w=R.witness(design,selected,s);visits+=w.visits;entries+=w.leafEntries;rows.push('<div class="witness-row"><b>C'+c+' · state '+s+'</b><span>'+escape(sourceTuple(w.inputs))+'</span></div>');}
+  $('witnesses').innerHTML='<h4>One realization per accepted permanent class</h4>'+(rows.join('')||'<p>No accepted class has a realization.</p>')+'<p class="fine">Charged: '+result.states.length+' accepted-state entries scanned; '+visits+' witness records followed; '+entries+' original input keys emitted.</p>';
+}
+function showAll(){
+  const all=R.enumerate(design,selected,result.states),c=all.count;
+  $('enumerated').innerHTML='<h4>All matching original assignments · '+c.outputAssignments+'</h4><div class="assignment-scroll">'+(all.assignments.map(a=>'<div>'+escape(sourceTuple(a))+'</div>').join('')||'<p>∅</p>')+'</div><p class="fine">Charged: '+c.pairInspections+' local input pairs inspected; '+c.leafInspections+' leaf-key inspections; '+c.recursiveCalls+' recursive visits; '+c.outputAssignments+' tuples and '+c.outputLeafEntries+' original input keys emitted.</p>';
+}
+function showSubstitution(){
+  const answer=R.substitute(design,donor,recipient,selected);
+  $('substitution').innerHTML='<div class="substitution-head"><b>Substituted result '+escape(outputName(answer.output))+'</b><span>'+answer.joins+' joins · '+answer.marks+' marks written</span></div><p>'+answer.trace.map(t=>escape(nodeName(t.node))+': <b>'+t.state+'</b>').join(' → ')+'</p><p class="fine">Only the donor’s state at '+escape(nodeName(selected))+' replaces the recipient’s contribution. Each exterior sibling state comes from the separately loaded recipient.</p>';
+  setStatus('Substitution evaluated along '+answer.joins+' retained parent links.');
+}
+function changeAliases(){
+  const di=currentInputs('donor'),ri=currentInputs('recipient'),wasDonor=donor,wasRecipient=recipient,wasSelected=selected,desired=Number($('desired').value);aliases=$('aliases').checked;
+  inputControls();renderSelectors();selected=wasSelected;$('region').value=selected;$('desired').value=desired;
+  document.querySelectorAll('.donor-input').forEach((e,i)=>e.value=di[i]);document.querySelectorAll('.recipient-input').forEach((e,i)=>e.value=ri[i]);donor=wasDonor;recipient=wasRecipient;
+  for(const role of ['donor','recipient']){const loaded=role==='donor'?donor:recipient;$(role+'-loaded').textContent=loaded?loaded.marks+' marks built · result '+outputName(loaded.output):'Not loaded';}
+  clearAnswer();drawTree();drawInstruction();updateButtons();setStatus('Only display labels changed. The retained instructions and loaded marks are unchanged.');
+}
+$('case').innerHTML=Object.entries(DATA.cases).map(([name,c])=>'<option value="'+name+'">'+escape(c.title)+'</option>').join('');
+$('aliases').checked=aliases;
+$('case').addEventListener('change',e=>chooseCase(e.target.value));$('region').addEventListener('change',e=>selectRegion(Number(e.target.value)));$('desired').addEventListener('change',()=>{clearAnswer();drawTree();drawInstruction();});
+$('load-donor').addEventListener('click',()=>loaded('donor'));$('load-recipient').addEventListener('click',()=>loaded('recipient'));$('query-button').addEventListener('click',query);$('substitute-button').addEventListener('click',showSubstitution);$('witness-button').addEventListener('click',showWitnesses);$('enumerate-button').addEventListener('click',showAll);$('aliases').addEventListener('change',changeAliases);
+chooseCase(Object.keys(DATA.cases)[0]);
+globalThis.ReplacementGallery={getState:()=>({case:$('case').value,selected,donor,recipient,result,viewCosts}),data:DATA,selectRegion};
+</script>
+</body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visible symmetries of a finite object</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#f6f8fc;color:#172439;margin:0}main{max-width:1250px;margin:auto;padding:28px}h1{margin:.2em 0}h2{margin-top:0}section{background:white;border:1px solid #cbd5e1;border-radius:12px;padding:20px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.small{font-size:14px;color:#4b5870}table{border-collapse:collapse;font-size:14px}td,th{padding:5px 9px;border:1px solid #d5dce8;text-align:left;white-space:nowrap}.scroll{overflow:auto;max-height:580px}select,button{font:inherit;padding:7px;margin:4px;border-radius:6px;border:1px solid #aab6cb}button{cursor:pointer;background:#e4edf9}button:hover{background:#d0e1f8}.ok{color:#086c4b}.bad{color:#a3202c}.query{display:flex;gap:10px;flex-wrap:wrap}.selectrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.node{cursor:pointer}.node:hover circle{stroke:#111;stroke-width:3}figure{display:inline-grid;background:#f5f7fb;padding:10px;margin:5px;vertical-align:top}figcaption{font-weight:600}svg text{font:12px system-ui}.tag{background:#edf0f7;padding:3px 7px;border-radius:6px}pre{white-space:pre-wrap;font-size:13px}details{margin:12px 0}@media(max-width:800px){.grid{display:block}}
+</style><main>
+<h1>Exact symmetry atlas</h1><p id="summary"></p>
+<p class="small">The incidence sketch is an inspection drawing, not an isometric planar embedding. The exact squared-distance ledger defines the Euclidean metric in the stated affine dimension. IDs select movable landmarks; only declared type, sort, relation and argument-position colors restrict matching.</p>
+<div class="grid"><section><h2>Propose a partial placement</h2><p class="small">Leave a source element unspecified, or choose its image in the same sort. Every reference follows one common map.</p><div id="selectors"></div><div class="query"><button id="check">Check / find completion</button><button id="clear">Clear</button><button id="identity">Hold every element fixed</button></div><div id="queryResult"></div></section>
+<section><h2>Source table</h2><div id="source" class="scroll"></div></section></div>
+<section><h2>Typed incidence inspection drawing</h2><p class="small">Elements: teal; true-tuple records: amber; ordered argument ports: violet. A port has one edge to its tuple record and one edge to the selected source element. A repeated argument uses distinct position ports. Select a node to inspect its exact type and distances.</p><div class="scroll"><svg id="sketch" width="100%" role="img" aria-label="Typed ordered incidence inspection drawing"></svg></div><pre id="nodeInfo">Select any displayed landmark.</pre></section>
+<section id="panels" hidden><h2>Registered pair motions</h2><p>Each colored line represents an axis. Both ends can exchange in a reflection. An orientation badge permits an even number of reversals in that panel. Every occurrence of an endpoint takes the same image. The axes are orthogonal in the exact model and are projected here for inspection.</p><p id="panelReading"></p></section>
+<section><h2>Exact matching data</h2><p id="metricRule"></p><details id="ledgerDetails"><summary>Open complete squared-distance ledger</summary><div id="ledger" class="scroll"></div></details><details><summary>Source automorphisms and their geometric extensions</summary><p class="small">Each listed source map has one forced tuple-and-port extension. Source table membership determines that extension; the metric accepts exactly those color-preserving maps. Use a row to inspect a simultaneous move.</p><div id="automorphisms" class="scroll"></div></details><details><summary>Compiler result and accounting</summary><pre id="accounting"></pre></details></section>
+</main><script id="sourceData" type="application/json">__DATA__</script><script>
+'use strict';
+const D=JSON.parse(document.getElementById("sourceData").textContent), S=D.source, F=D.universal_incidence_metric;
+const $=id=>document.getElementById(id), el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x;};
+const elems=S.sorts.flatMap(s=>s.elements), selectMap=new Map(), relationMap=new Map(S.relations.map(r=>[r.name,r]));
+const label=x=>JSON.stringify(x), copyMap=p=>Object.assign(Object.create(null),p);
+$('summary').textContent=`${elems.length} source elements; ${F.landmarks.length} metric landmarks; affine dimension ${F.affine_dimension}; ${D.source_automorphisms.length} legal simultaneous moves.`;
+$('metricRule').textContent=F.distance_rule+'. Match rule: '+F.match_rule+'.';
+for(const sort of S.sorts){const h=el('h3',sort.name);$('selectors').append(h);for(const e of sort.elements){const row=el('label');row.className='selectrow';row.append(el('span',label(e)+' →'));const select=el('select');select.append(new Option('unspecified','unset'));for(const t of sort.elements)select.append(new Option(label(t),String(elems.indexOf(t))));if(Object.hasOwn(D.placement_query.partial,e)){const target=D.placement_query.partial[e];if(!sort.elements.includes(target))select.append(new Option(label(target)+' (different sort)',String(elems.indexOf(target))));select.value=String(elems.indexOf(target));}selectMap.set(e,select);row.append(select);$('selectors').append(row);}}
+function makeTable(head,rows){const t=el('table'),h=el('tr');for(const x of head)h.append(el('th',x));t.append(h);for(const row of rows){const tr=el('tr');for(const cell of row)tr.append(el('td',String(cell)));t.append(tr);}return t;}
+for(const r of S.relations){$('source').append(el('h3',r.name+' ('+r.argument_sorts.join(', ')+')'));$('source').append(makeTable(r.argument_sorts.length?r.argument_sorts.map((s,i)=>`${i}: ${s}`):['nullary value'],r.argument_sorts.length?r.tuples:r.tuples.map(()=>['true'])));if(!r.tuples.length)$('source').append(el('p','No true tuples.'));}
+function tupleKey(t){return JSON.stringify(t);}
+const tupleSets=new Map(S.relations.map(r=>[r.name,new Set(r.tuples.map(tupleKey))]));
+function witness(p){for(const r of S.relations)for(const t of r.tuples){const image=t.map(e=>p[e]);if(!tupleSets.get(r.name).has(tupleKey(image)))return {relation:r.name,true_tuple:t,image};}return null;}
+function *permutations(xs){if(!xs.length){yield [];return;}for(let i=0;i<xs.length;i++){const tail=xs.slice(0,i).concat(xs.slice(i+1));for(const p of permutations(tail))yield [xs[i],...p];}}
+function *extensions(partial,index=0,p=Object.create(null)){if(index===S.sorts.length){yield copyMap(p);return;}const sort=S.sorts[index];for(const images of permutations(sort.elements)){if(!sort.elements.every((e,j)=>!Object.hasOwn(partial,e)||partial[e]===images[j]))continue;const next=copyMap(p);sort.elements.forEach((e,j)=>next[e]=images[j]);yield*extensions(partial,index+1,next);}}
+function readPartial(){const p=Object.create(null);for(const [e,select]of selectMap)if(select.value!=='unset')p[e]=elems[Number(select.value)];return p;}
+function useMap(p){for(const [e,select]of selectMap)select.value=Object.hasOwn(p,e)?String(elems.indexOf(p[e])):'unset';check();}
+const metricFeatures = (() => {
+  const neighbors = F.landmarks.map(() => []);
+  for (const [i, j] of F.incidence_edges) {
+    neighbors[i].push(F.landmarks[j]);
+    neighbors[j].push(F.landmarks[i]);
+  }
+  const tuples = F.landmarks.filter(node => node.type === 'tuple').map(node => {
+    const ports = neighbors[node.index].slice().sort((a,b) => Number(a.color[2])-Number(b.color[2]));
+    return {relation:node.color[1], elements:ports.map(port =>
+      neighbors[port.index].find(end => end.type === 'element').element), node:node.index};
+  });
+  const key = (name,elements) => JSON.stringify([name,elements]);
+  const signatures = new Set(tuples.map(t => key(t.relation,t.elements)));
+  return p => {
+    for (const tuple of tuples) {
+      const image = tuple.elements.map(e => p[e]);
+      if (!signatures.has(key(tuple.relation,image))) return {...tuple,image};
+    }
+    return null;
+  };
+})();
+
+function orientationReading(p) {
+  const atlas = D.binary_alternatives?.direct_bounded_parity_atlas;
+  if (!atlas) return;
+  const equations = [], roles = [];
+  for (const panel of atlas.panels) {
+    if (panel.intrinsic_orientation_badge) {
+      equations.push({sites:panel.roles,value:0,reason:'orientation of panel '+(panel.panel+1)});
+    }
+  }
+  for (const role of atlas.original_roles) {
+    roles.push(role.role);
+    const members = role.members.map(m => m.selector);
+    for (let i=0; i<2; i++) if (Object.hasOwn(p,members[i])) {
+      const j=members.indexOf(p[members[i]]);
+      if (j<0) return {message:'The placement would exchange distinct sorts.'};
+      equations.push({sites:[role.role],value:i^j,reason:label(members[i])+' → '+label(members[j])});
+    }
+  }
+  roles.push(...atlas.helper_roles.map(h=>h.role));
+  const bit = i => 1n << BigInt(i), pivots = new Map();
+  for (const [i,eq] of equations.entries()) {
+    let row=eq.sites.reduce((a,r)=>a | bit(roles.indexOf(r)),0n), rhs=eq.value, evidence=bit(i);
+    for (let k=0; k<roles.length; k++) {
+      if (!(row & bit(k))) continue;
+      const prior=pivots.get(k);
+      if (!prior) {pivots.set(k,{row,rhs,evidence});break;}
+      row^=prior.row;rhs^=prior.rhs;evidence^=prior.evidence;
+    }
+    if (row===0n && rhs) {
+      const reasons=equations.filter((_,j)=>evidence & bit(j)).map(eq=>eq.reason);
+      return {message:'These requirements give odd parity after all registered roles cancel.',reasons};
+    }
+  }
+  let solution=0n;
+  for (let k=roles.length-1;k>=0;k--) {
+    const eq=pivots.get(k);
+    if (!eq) continue;
+    let value=eq.rhs, overlap=eq.row & solution;
+    while (overlap) {value^=1;overlap&=overlap-1n;}
+    if (value) solution|=bit(k);
+  }
+  return {message:'One common placement satisfies every panel.',flips:roles.filter((_,k)=>solution & bit(k))};
+}
+
+function drawPanels() {
+  const atlas=D.binary_alternatives?.direct_bounded_parity_atlas;
+  if (!atlas) return;
+  const section=$('panels');section.hidden=false;
+  const names=new Map(atlas.original_roles.map((r,i)=>[r.role,S.sorts[i].name]));
+  for (const helper of atlas.helper_roles) names.set(helper.role,'shared '+helper.role);
+  for (const panel of atlas.panels) {
+    const figure=el('figure'),caption=el('figcaption','Panel '+(panel.panel+1)+(panel.intrinsic_orientation_badge?' · orientation preserved':' · reflections allowed'));
+    figure.append(caption);
+    const graphic=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    graphic.setAttribute('viewBox','0 0 300 150');graphic.setAttribute('width','300');graphic.setAttribute('height','150');
+    const draw=(kind,attrs,content)=>{
+      const shape=document.createElementNS('http://www.w3.org/2000/svg',kind);
+      for(const [key,value] of Object.entries(attrs)) shape.setAttribute(key,value);
+      if(content!==undefined)shape.textContent=content;graphic.append(shape);
+    };
+    const directions=panel.roles.length<=3 ? [[82,0],[-40,-43],[-40,43]] :
+      panel.roles.map((_,i)=>[78*Math.cos(i*Math.PI/panel.roles.length),52*Math.sin(i*Math.PI/panel.roles.length)]);
+    panel.roles.forEach((role,i)=>{
+      const [dx,dy]=directions[i], color=['#176b83','#97551e','#6a4a91'][i%3];
+      draw('line',{x1:150-dx,y1:75-dy,x2:150+dx,y2:75+dy,stroke:color,'stroke-width':2});
+      for (const end of panel.endpoints.filter(e=>e.role===role)) {
+        const sign=end.member?-1:1,x=150+sign*dx,y=75+sign*dy;
+        draw('circle',{cx:x,cy:y,r:5,fill:color});
+        draw('text',{x:x+(x<150?-7:7),y:y+3,'text-anchor':x<150?'end':'start'},end.selector);
+      }
+    });
+    figure.append(graphic,el('small',panel.roles.map(r=>names.get(r)).join(' · ')));section.append(figure);
+  }
+}
+
+function check(){const p=readPartial(),out=$('queryResult');out.replaceChildren();
+const panelRead=orientationReading(p);
+if(panelRead) $('panelReading').textContent=panelRead.message+' '+(panelRead.reasons||panelRead.flips||[]).join(', ');
+const mismatched=S.sorts.find(s=>s.elements.some(e=>Object.hasOwn(p,e)&&!s.elements.includes(p[e])));
+if(mismatched){out.append(el('p','Refused: the proposed image belongs to a different sort.'));return;}
+const duplicate=Object.entries(p).find(([e,t],i,a)=>a.some(([f,u],j)=>j<i&&u===t));if(duplicate){const msg=el('p','Refused: two distinct source elements were assigned the same image. A placement must extend to a bijection.');msg.className='bad';out.append(msg);return;}const matches=[...extensions(p)].filter(q=>metricFeatures(q)===null);if(matches.length){const msg=el('p',`Allowed: ${matches.length} complete simultaneous move(s).`);msg.className='ok';out.append(msg);const first=matches[0];out.append(el('pre',JSON.stringify(first,null,2)));const button=el('button','Apply this full completion');button.onclick=()=>useMap(first);out.append(button);out.append(el('p','Tuple records move to the record of the image tuple; each argument port moves with its tuple and retains its position. This is a unique auxiliary extension.'));}else{const msg=el('p','Refused: no global self-match extends this placement.');msg.className='bad';out.append(msg);const leaves=[];for(const q of extensions(p)){const w=witness(q);if(w===null)throw Error('Compiler/source disagreement');leaves.push({permutation:q,witness:w});}out.append(el('p',`${leaves.length} sort-preserving complete candidate(s), each excluded by a source tuple:`));const table=makeTable(['Complete candidate','True tuple','Image absent from relation'],leaves.map(l=>[JSON.stringify(l.permutation),l.witness.relation+' '+JSON.stringify(l.witness.true_tuple)+' · metric tuple '+metricFeatures(l.permutation).node,JSON.stringify(l.witness.image)]));const scroll=el('div');scroll.className='scroll';scroll.append(table);out.append(scroll);out.append(el('p','Independent check: enumerate the sort-preserving extensions, verify this list exhausts them, then check each displayed true tuple and absent image against the source table.'));}}
+$('check').onclick=check;$('clear').onclick=()=>{for(const select of selectMap.values())select.value='unset';check();};$('identity').onclick=()=>useMap(Object.fromEntries(elems.map(e=>[e,e])));
+const groups={element:[],port:[],tuple:[]};for(const node of F.landmarks)groups[node.type].push(node);const height=Math.max(180,60+48*Math.max(...Object.values(groups).map(xs=>xs.length),1)), positions=new Map(),svg=$('sketch'),NS='http://www.w3.org/2000/svg';svg.setAttribute('viewBox',`0 0 1040 ${height}`);svg.setAttribute('height',String(height));
+for(const [type,x]of [['element',150],['port',520],['tuple',865]]){groups[type].forEach((node,j)=>positions.set(node.index,[x,40+j*(height-70)/Math.max(1,groups[type].length-1)]));}
+for(const [a,b]of F.incidence_edges){const line=document.createElementNS(NS,'line'),p=positions.get(a),q=positions.get(b);for(const[k,val]of Object.entries({x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'#bec8d8','stroke-width':1.5}))line.setAttribute(k,val);svg.append(line);}
+for(const node of F.landmarks){const g=document.createElementNS(NS,'g'),[x,y]=positions.get(node.index);g.setAttribute('class','node');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',node.selector);const circle=document.createElementNS(NS,'circle');for(const[k,val]of Object.entries({cx:x,cy:y,r:13,fill:{element:'#0a806f',port:'#7757b4',tuple:'#bb7920'}[node.type]}))circle.setAttribute(k,val);g.append(circle);const text=document.createElementNS(NS,'text');text.setAttribute('x',x+19);text.setAttribute('y',y+4);text.textContent=node.type==='element'?label(node.element):node.type==='port'?`port ${node.index} · argument ${node.argument_position}`:`tuple ${node.index} · ${node.relation}`;g.append(text);const inspect=()=>{$('nodeInfo').textContent=JSON.stringify({landmark:node,exact_squared_distances:F.squared_distances[node.index].map((distance,j)=>({to:F.landmarks[j].selector,squared_distance:distance}))},null,2);};g.onclick=inspect;g.onkeydown=e=>{if(e.key==='Enter')inspect();};svg.append(g);}
+let builtLedger=false;$('ledgerDetails').ontoggle=()=>{if($('ledgerDetails').open&&!builtLedger){$('ledger').append(makeTable(['from / to',...F.landmarks.map(n=>String(n.index))],F.squared_distances.map((row,i)=>[String(i),...row])));builtLedger=true;}};
+const autoTable=makeTable(['Move',...elems],D.source_automorphisms.map((p,i)=>[String(i),...elems.map(e=>p[e])]));for(let i=1;i<autoTable.rows.length;i++){autoTable.rows[i].style.cursor='pointer';autoTable.rows[i].onclick=()=>useMap(D.source_automorphisms[i-1]);}$('automorphisms').append(autoTable);
+$('accounting').textContent=JSON.stringify({conventions:D.conventions,preprocessing:D.preprocessing,metric_counts:F.resource_counts,binary_alternatives:D.binary_alternatives},null,2);drawPanels();check();
+</script></html>

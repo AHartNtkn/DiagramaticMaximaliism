@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Substitution, symmetry, movement and requirement discovery](bundle-b5f85c1/README.md) | Q138 through Q141 |
 | [Reusable graphical rules and model comparisons](bundle-7b25227/README.md) | Q136 and Q137 |
 | [Mixed constraints and independent drawings](bundle-8c1c796/README.md) | Both rounds of Q134 and Q135 |
 | [Four submissions and their dispositions](bundle-6ad225e/README.md) | Q130–Q133 |

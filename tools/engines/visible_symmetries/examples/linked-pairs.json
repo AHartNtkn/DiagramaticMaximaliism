@@ -1,0 +1,14 @@
+{
+  "sorts": [
+    {"name":"Gate","elements":["reed","flint"]},
+    {"name":"Latch","elements":["pine","oak"]},
+    {"name":"Lamp","elements":["amber","blue"]},
+    {"name":"Bell","elements":["high","low"]}
+  ],
+  "relations": [
+    {"name":"setting","argument_sorts":["Gate","Latch","Lamp","Bell"],
+     "tuples":[["reed","pine","amber","high"],["reed","pine","blue","low"],
+               ["flint","oak","amber","low"],["flint","oak","blue","high"]]}
+  ],
+  "partial":{"reed":"flint","amber":"amber","high":"high"}
+}
