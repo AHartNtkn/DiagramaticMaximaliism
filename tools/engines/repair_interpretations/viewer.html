@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE_TEXT</title><style>
+body{max-width:52rem;margin:2rem auto;padding:0 1rem;font:1rem/1.45 system-ui;color:#152539}button,select,input{font:inherit;margin:.25rem}
+article{border-top:1px solid #aab;padding:1em 0}label{display:inline-block}output{display:block}svg{width:10rem;height:10rem;vertical-align:middle}svg text{font:12px system-ui}figure{display:inline-block;margin:.5em} pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style><h1>TITLE_TEXT</h1>
+<p>Choose an initial order and a capacity. Apply an observed motion to see what each retained selection can still answer. Point numbers refer to positions at the reference configuration.</p>
+<label>Initial native order <select id="seed"></select></label> <label>Available states <input id="budget" type="number" min="1" step="1"></label>
+<div id="motions"></div><p id="status"></p><div id="choices"></div>
+<script id="data" type="application/json">RESULT_JSON</script><script>
+const result=JSON.parse(document.querySelector('#data').textContent), spec=result.source;
+const elem=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
+const seed=document.querySelector('#seed'), budget=document.querySelector('#budget'), choices=document.querySelector('#choices');
+const fmt=JSON.stringify;
+let states=[], steps=0;
+result.group.forEach((order,i)=>seed.add(new Option(order.join(' '),i)));
+budget.value=result.group.length;
+function reset(){
+  const start=fmt(result.group[seed.selectedIndex]);
+  states=result.frontier.map(row=>row.states.findIndex(c=>c.some(order=>fmt(order)===start)));
+  steps=0; draw();
+}
+function picture(reading){
+  const space='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(space,'svg');
+  svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('role','img');svg.setAttribute('aria-label',fmt(reading));
+  const xy=Array.from({length:spec.degree},(_,i)=>[60+43*Math.cos(i*2*Math.PI/spec.degree),60+43*Math.sin(i*2*Math.PI/spec.degree)]);
+  const point=reading?.point, cycle=reading?.directed_cycle, pairs=reading?.matching;
+  const make=(tag,attrs)=>{const node=document.createElementNS(space,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);svg.append(node);return node;};
+  const edges=Array.isArray(pairs)?pairs:Array.isArray(cycle)?cycle.map((v,i)=>[v,cycle[(i+1)%cycle.length]]):[];
+  edges.forEach(([a,b])=>{
+    const [x,y]=xy[a], [u,v]=xy[b];
+    make('line',{x1:x,y1:y,x2:u,y2:v,stroke:'#16847d','stroke-width':3});
+    if(Array.isArray(cycle) && a!==b){
+      const dx=u-x,dy=v-y,len=Math.hypot(dx,dy),mx=(x+u)/2,my=(y+v)/2;
+      const arrow=[[mx+5*dx/len,my+5*dy/len],[mx-3*dx/len-4*dy/len,my-3*dy/len+4*dx/len],[mx-3*dx/len+4*dy/len,my-3*dy/len-4*dx/len]];
+      make('polygon',{points:arrow.map(p=>p.join(',')).join(' '),fill:'#16847d'});
+    }
+  });
+  xy.forEach(([x,y],i)=>{make('circle',{cx:x,cy:y,r:9,fill:i===point?'#baf3dd':'white',stroke:'#18354b'});make('text',{x,y:y+4,'text-anchor':'middle'}).textContent=i;});
+  return svg;
+}
+function draw(){
+  choices.replaceChildren();document.querySelector('#status').textContent='Observed motions since opening: '+steps;
+  result.frontier.forEach((row,i)=>{
+    if(row.state_count>Number(budget.value))return;
+    const card=elem('article');card.append(elem('h2',row.state_count+' states · '+(row.supported_queries.join(' + ')||'public data only')));
+    row.supported_queries.forEach(name=>{
+      const val=row.native_readbacks[name][states[i]], kind=spec.queries.find(q=>q.name===name).kind;
+      const panel=elem('figure'); if(kind!=='table')panel.append(picture(val));
+      panel.append(elem('figcaption',name+' = '+fmt(val)));card.append(panel);
+    });
+    for(const q of spec.queries.filter(q=>!row.supported_queries.includes(q.name))){
+      const w=row.unsupported_query_witnesses[q.name];
+      const text=elem('details');text.append(elem('summary',q.name+' is unavailable in general'));
+      text.append(elem('p','Orders '+fmt(w.left_order)+' and '+fmt(w.right_order)+' share one retained state but give '+fmt(w.left_readback)+' and '+fmt(w.right_readback)+'.'));card.append(text);
+    }
+    choices.append(card);
+  });
+}
+spec.generator_names.forEach((name,i)=>{
+  const button=elem('button',name);button.onclick=()=>{states=states.map((s,j)=>result.frontier[j].primitive_actions[i][s]);steps++;draw();};document.querySelector('#motions').append(button);
+});
+seed.onchange=reset; budget.oninput=draw; reset();
+</script></html>

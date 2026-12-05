@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Follow a native continuation</title>
+<style>body{font:1rem/1.5 system-ui;color:#193749;background:#f5f6f1;max-width:58rem;margin:auto;padding:1.2rem}section{background:white;padding:1rem;margin:1rem 0;border-left:3px solid #247777}select,button{font:inherit;margin:.3rem;padding:.3rem}output{display:block;overflow-wrap:anywhere}.token{display:inline-block;margin:.18em;border:1px solid #527;padding:.12rem .5rem;border-radius:.25rem;color:#304865}ol{padding-left:1.6rem}</style>
+<h1>Follow a native continuation</h1><label>Starting specimen <select id="start"></select></label>
+<button id="reset">Start again</button>
+<section><label>Next native action <select id="action"></select></label><button id="step">Apply</button>
+<h2>Native path</h2><ol id="path"></ol></section>
+<section><h2>Which observations are warranted?</h2><p>From the old marks alone</p><output id="old"></output>
+<p>From the continuation class</p><output id="exact"></output><p>Native meanings of the current class</p><output id="meanings"></output></section>
+<script id="model" type="application/json">MODEL_DATA</script>
+<script>
+const {native,reading} = JSON.parse(document.getElementById('model').textContent);
+const element = id => document.getElementById(id);
+const show = value => typeof value === 'string' ? value || 'empty word' : JSON.stringify(value);
+const key = JSON.stringify;
+function options(id, values) { values.forEach((v,i)=>element(id).add(new Option(show(v),String(i)))); }
+function tokens(id, values) {const panel=element(id);panel.replaceChildren();for(const value of values){const s=document.createElement('span');s.className="token";s.textContent=show(value);panel.append(s);}}
+let chosen,block,possible;
+function render(label) {
+ const line=document.createElement('li');line.textContent=label+' → '+show(native.states[chosen]);element('path').append(line);
+ const olds=new Map(possible.map(i=>[key(native.observations[i]),native.observations[i]]));
+ tokens('old',olds.values());tokens('exact',[reading.observation[block]]);
+ tokens('meanings',reading.classes[block].map(i=>native.states[i]));
+}
+function reset() {chosen=Number(element('start').value);block=reading.class_of[chosen];possible=native.states.map((_,i)=>i).filter(i=>key(native.observations[i])===key(native.observations[chosen]));element('path').replaceChildren();render('Start');}
+options('start',native.states);options('action',native.actions);
+element('step').disabled=native.actions.length===0;element('start').onchange=reset;element('reset').onclick=reset;
+element('step').onclick=()=>{const a=Number(element('action').value);chosen=native.transitions[chosen][a];block=reading.quotient[block][a];possible=[...new Set(possible.map(i=>native.transitions[i][a]))];render(show(native.actions[a]));};reset();
+</script></html>

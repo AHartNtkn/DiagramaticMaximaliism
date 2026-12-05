@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q164 · Generated continuation assertions</title>
+<style>
+:root{color-scheme:light;--ink:#172d3f;--muted:#526579;--line:#ccd8e2;--paper:#fff;--bg:#edf3f7;--teal:#006e63;--teal-pale:#e4f5ef;--amber:#865400;--amber-pale:#fff3d8;--red:#a12a32;--red-pale:#ffecee;--blue:#245aa3;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1440px;margin:auto;padding:30px 24px 70px}h1{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.15;margin:4px 0 14px;letter-spacing:-.025em}h2{font-size:1.3rem;margin:0 0 15px}h3{font-size:1.05rem;margin:0 0 9px}p{margin:8px 0 13px}.eyebrow{color:var(--teal);font-size:.8rem;letter-spacing:.1em;font-weight:750;text-transform:uppercase}.lead{max-width:1000px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:21px;min-width:0}.wide{grid-column:1/-1}.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px}.field.small{flex:0 1 150px;min-width:120px}label,.label{font-size:.88rem;font-weight:650}input,select,button{font:inherit;border-radius:6px}input,select{background:#fff;border:1px solid #99adbf;padding:9px 11px;color:var(--ink);min-height:43px}input[type=number]{max-width:120px}button{border:1px solid #467e77;background:var(--teal);color:#fff;padding:10px 15px;font-weight:650;cursor:pointer;min-height:43px}button:hover{filter:brightness(.94)}button.secondary{background:#fff;color:var(--ink);border-color:#9bacbb}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e6aa35;outline-offset:3px}.presets{margin-top:12px}.presets button{padding:7px 10px;font-size:.85rem;min-height:35px}.note,.small{font-size:.88rem;color:var(--muted)}.note{margin-top:10px}.status{padding:12px 14px;border-radius:7px;border-left:4px solid var(--teal);background:var(--teal-pale);margin:12px 0}.status.warning{border-color:var(--amber);background:var(--amber-pale)}.status.error{border-color:var(--red);background:var(--red-pale)}.badge{display:inline-block;padding:2px 7px;border-radius:4px;background:#e7eef4;font-size:.82rem;font-weight:650;margin:1px 3px 1px 0;white-space:nowrap}.badge.good{background:var(--teal-pale);color:var(--teal)}.badge.bad{background:var(--red-pale);color:var(--red)}.badge.warn{background:var(--amber-pale);color:var(--amber)}.stats{display:flex;gap:18px;flex-wrap:wrap;padding:14px 0 0}.stat strong{display:block;font-size:1.5rem;line-height:1.2}.stat span{font-size:.79rem;color:var(--muted)}.mono,code{font-family:var(--mono)}code{font-size:.88em;background:#edf2f6;padding:1px 4px;border-radius:3px}.reading{display:flex;gap:15px;flex-wrap:wrap;align-items:start}.graph{width:100%;max-width:330px;height:auto;display:block;margin:auto;background:#f8fbfd;border-radius:8px}.graph text{font:600 17px system-ui;fill:var(--ink)}.graph .vertex{fill:#fff;stroke:#506e88;stroke-width:2}.graph .edge{stroke:#325877;stroke-width:3}.graph .proposed{stroke:#bd7913;stroke-width:3;stroke-dasharray:7 5}.graph-caption{max-width:360px;margin:7px auto;color:var(--muted);font-size:.8rem}.word{display:flex;gap:7px;flex-wrap:wrap;align-items:end;padding:13px 0}.letter{display:flex;flex-direction:column;align-items:center;min-width:48px;border:2px solid var(--teal);border-radius:7px;background:var(--teal-pale);padding:5px 10px}.letter b{font:700 1.45rem var(--mono)}.letter small{font-size:.72rem}.letter.consumed{border-color:#a3aeb6;background:#edf0f3;color:#637483}.letter.next{border-color:#b66b00;background:var(--amber-pale)}.word-empty{font-size:2rem}.table-scroll{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:7px;margin-top:12px}table{border-collapse:collapse;width:100%;font-size:.86rem;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #dce4eb;vertical-align:top}th{background:#eaf0f5;font-weight:700;position:sticky;top:0;z-index:1;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f3f8fb}tr.chosen{background:#e4f4ef}tr.alternative{background:#fff4df}.matrix{width:auto;margin:10px 0}.matrix th,.matrix td{min-width:42px;text-align:center;padding:7px 12px;border:1px solid var(--line)}.matrix td.one{background:var(--teal-pale);font-weight:700}.matrix td.zero{color:#687b8d}.trace{list-style:none;margin:12px 0;padding:0}.trace li{padding:9px 12px;border-left:3px solid #8eaaab;margin-bottom:8px;background:#f3f7fa;border-radius:0 6px 6px 0}.trace li.failed{border-color:var(--red);background:var(--red-pale)}details{margin:16px 0}summary{font-weight:650;cursor:pointer;padding:8px 0}pre{font:12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f9;border:1px solid var(--line);border-radius:6px;padding:13px;max-height:360px;overflow:auto}.hidden{display:none!important}.instructions{max-width:1150px}.instructions li{margin-bottom:8px}footer{margin-top:30px;font-size:.84rem;color:var(--muted)}.split{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.nowrap{white-space:nowrap}.screen-reader{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}a{color:var(--blue)}
+@media(max-width:900px){.grid,.grid.three{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:17px}main{padding:20px 14px 50px}.row{gap:10px}.field{min-width:160px}.stats{gap:14px}.stat strong{font-size:1.3rem}}
+@media print{body{background:#fff}main{max-width:none;padding:0}.panel{break-inside:avoid}.controls,button{display:none}.table-scroll{max-height:none;overflow:visible}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Q164 · Inspectable construction</div>
+<h1>Derive assertions from continuation tests</h1>
+<p class="lead">Choose native rules, construct their finite response quotient, then choose a fresh source and continuation. The same refinement procedure handles both families. Its inputs are state identities, action tables and the old observations; it has no graph or queue case.</p>
+</header>
+
+<section class="panel controls" aria-labelledby="construction-heading">
+<h2 id="construction-heading">1. Construct from the native rules</h2>
+<div class="row">
+<div class="field"><label for="family">Native family</label><select id="family"><option value="graph">Forests: adding a distinct edge</option><option value="queue">FIFO words: taking a named head</option></select></div>
+<div id="graph-options" class="field small"><label for="vertices">Named vertices</label><input id="vertices" type="number" min="2" max="5" step="1" value="4"></div>
+<div id="queue-options" class="row hidden"><div class="field small"><label for="alphabet">Alphabet</label><select id="alphabet"><option value="ab">a, b</option><option value="abc">a, b, c</option></select></div><div class="field small"><label for="max-length">Maximum source length</label><input id="max-length" type="number" min="0" max="5" step="1" value="3"></div></div>
+<button id="build">Construct quotient</button>
+</div>
+<p id="native-rules" class="note"></p>
+<div id="pending" class="status warning hidden">These parameters are not compiled yet. Select “Construct quotient” before evaluating a new source.</div>
+<div id="model-stats" class="stats" aria-live="polite"></div>
+<details><summary>What the construction is given and what it derives</summary>
+<p>The model builder supplies the full finite native state table, the exact action table, the target’s truth value and all the old marks. It supplies no candidate connectivity predicates, order predicates or replacement assertion templates. Enumeration is an explicit extra resource; its cost is not hidden.</p>
+<p>The generic procedure begins with equality of the old observations. It repeatedly separates two states when an action takes them to different current classes. At its fixed point, each class is closed under the interpretation of every future action word: states in one class have identical old observations after that word.</p>
+<p>The generated assertion operation is <code>[w] P(s) = P(run(s,w))</code>. The visual readings below are decoded from generated action responses. Native renderers draw vertices or letter positions; they do not decide the partition. State identities and native quantities remain visible in the tables and JSON certificate.</p>
+<p>The class index is relative to the chosen model. A certificate for one rule table does not license a changed rule table. This artifact uses finite enumeration; it does not claim an algorithm for arbitrary infinite subjects.</p>
+</details>
+</section>
+
+<div class="grid">
+<section class="panel controls">
+<h2>2. Choose a source after construction</h2>
+<div class="field"><label id="source-label" for="source">Initial edge list</label><input id="source" value="1-3, 2-4" autocomplete="off" spellcheck="false"></div>
+<div class="field" style="margin-top:12px"><label id="continuation-label" for="continuation">Continuation: edges to add, in order</label><input id="continuation" value="1-2" autocomplete="off" spellcheck="false"></div>
+<p id="input-help" class="note"></p>
+<div class="row"><button id="evaluate">Evaluate chosen continuation</button><button id="export" class="secondary">Export JSON certificate</button></div>
+<div id="presets" class="row presets"></div>
+<div id="input-error" class="status error hidden" role="alert"></div>
+</section>
+
+<section class="panel" aria-live="polite">
+<h2>3. Verdict and certificate</h2>
+<div id="verdict"></div>
+<div id="checker"></div>
+<p class="note"><strong>Scope:</strong> a success verdict licenses only the submitted continuation from the submitted native source. It does not assert that every future command is safe. Every table entry is checked against the supplied finite native semantics.</p>
+</section>
+
+<section class="panel">
+<h2>Native source and original identities</h2>
+<div id="native-view"></div>
+</section>
+
+<section class="panel">
+<h2>Reading recovered from generated responses</h2>
+<div id="new-reading"></div>
+</section>
+
+<section class="panel wide">
+<h2>The best old reading and its exact remaining ambiguity</h2>
+<div id="old-summary"></div>
+<div id="old-fibre"></div>
+<p class="note">The old assertion language here consists of every Boolean predicate of the displayed old observation. Its strongest assertion true at the submitted source selects exactly this fibre. Every state listed therefore satisfies every old assertion true at that source. The table evaluates the same submitted continuation on every such state.</p>
+</section>
+
+<section class="panel">
+<h2>Warranted quotient walk</h2>
+<div id="walk"></div>
+</section>
+
+<section class="panel">
+<h2>A shortest distinguishing continuation</h2>
+<p class="small">Choose two generated classes. The search uses only their quotient transitions and output labels. Empty continuation <code>ε</code> means the selected observation already differs.</p>
+<div class="row"><div class="field small"><label for="left-class">First class</label><select id="left-class"></select></div><div class="field small"><label for="right-class">Second class</label><select id="right-class"></select></div><div class="field small"><label for="separator-kind">Distinguish</label><select id="separator-kind"><option value="safe">Target: safe / failure</option><option value="old">Any old observation</option></select></div></div>
+<button id="find-separator" class="secondary" style="margin-top:12px">Find a separating continuation</button>
+<div id="separator"></div>
+</section>
+</div>
+
+<section class="panel">
+<div class="split"><h2>Generated response table</h2><span id="response-note" class="small"></span></div>
+<p class="small">Each row is an assertion “the source belongs to class C”. Each action column gives the exact successor assertion. “Safe” means the native target currently holds. “FAIL” is absorbing. The representative is a native state identity, not a new uninterpreted name.</p>
+<div id="response-table"></div>
+<details><summary>Full native state table and old observations</summary><div id="state-table"></div></details>
+<details><summary>Refinement and validation details</summary><div id="refinement-details"></div></details>
+</section>
+
+<section class="panel instructions" style="margin-top:18px">
+<h2>Reading and reproduction instructions</h2>
+<ol>
+<li>Construct a family before choosing a fresh source. In the graph family, type comma-separated edges such as <code>1-3, 2-4</code>. In the queue family, type a word such as <code>aba</code>. An empty source and an empty continuation are allowed.</li>
+<li>Compare the exact native verdict with all outcomes compatible with the best old reading. Both success and failure in the old fibre prove that no Boolean combination of old marks decides the submitted inference.</li>
+<li>Read the generated assertion. In a forest, two distinct labels have relation value 1 exactly when adding that edge would fail. In a queue, the sole successful take action reveals the next letter; following those actions recovers the word and its original positions.</li>
+<li>Follow the response-table row after each chosen action. The construction checks every native state and every action, so this rule remains valid for a continuation chosen after construction.</li>
+<li>Use a refuting preset to change the initial premise. A failed exact native trace is a counterexample to that proposed use. It is not an inability of the generated assertion language to express the result.</li>
+<li>Export a JSON certificate to inspect the complete finite model, class membership, quotient, checker results, the current source and continuation. This HTML runs without network access. Its script exposes <code>globalThis.Q164</code>, including <code>core.refine</code>, <code>core.checkCertificate</code>, <code>core.separator</code>, both native builders and <code>selfTest</code>. DOM initialization is guarded for execution in Node.</li>
+</ol>
+<p><strong>Changed edge semantics:</strong> treating a repeated edge as an idempotent insertion changes the native problem. For the two-vertex connected graph, another insertion would then succeed, while this artifact’s distinct-edge rule produces a two-edge cycle. The displayed rule “failed insertion iff the endpoints are connected” would no longer be valid under idempotent insertion. Recompile a corresponding new model and derive a new reading; do not reuse this certificate.</p>
+<p><strong>Comparison:</strong> an unrestricted predicate-refinement or symbolic method can generate exactly these continuation tests. No discovery-cost advantage over such a method is claimed. The inspectable gain here is an exact response table plus a native reading that supports a reader-selected continuation. A menu restricted to the old observation functions cannot separate the displayed old-fibre witnesses.</p>
+<p><strong>Limits:</strong> the finite graph model has 2–5 fixed named vertices and no deletion; distinct parallel edges create a cycle. Queue sources have bounded length and the only operations are head removal by a named letter. Unbounded native subjects, enqueue operations, new vertex creation and arbitrary premise edits are not silently covered.</p>
+</section>
+<footer>Q164 reproducible laboratory · Exact integer and finite-table operations · No external libraries, assets or network requests</footer>
+</main>
+<script>
+(function () {
+"use strict";
+
+// Generic core: only finite state indices, action tables and observations.
+const canonical = value => JSON.stringify(value);
+
+function groupsFromKeys(keys) {
+  const seen = new Map(), groups = [], classOf = [];
+  for (let s = 0; s < keys.length; s++) {
+    const key = keys[s];
+    if (!seen.has(key)) { seen.set(key, groups.length); groups.push([]); }
+    const c = seen.get(key);
+    classOf.push(c); groups[c].push(s);
+  }
+  return {groups, classOf};
+}
+
+function validateModel(model) {
+  const n = model.states.length, a = model.actions.length;
+  if (!n) throw new Error("The native model must have at least one state.");
+  if (model.transitions.length !== n || model.observations.length !== n || model.safe.length !== n)
+    throw new Error("Every native state needs a transition row, old observation and target value.");
+  for (let s = 0; s < n; s++) {
+    if (model.transitions[s].length !== a) throw new Error("Action row has the wrong length.");
+    for (const t of model.transitions[s]) if (!Number.isInteger(t) || t < 0 || t >= n)
+      throw new Error("A native action has an invalid successor index.");
+    if (typeof model.safe[s] !== "boolean") throw new Error("Target values must be Boolean.");
+  }
+  const byOld = new Map();
+  for (let s = 0; s < n; s++) {
+    const key = canonical(model.observations[s]);
+    if (byOld.has(key) && byOld.get(key) !== model.safe[s])
+      throw new Error("The old observations must determine the current target truth value.");
+    byOld.set(key, model.safe[s]);
+  }
+}
+
+function refine(model) {
+  validateModel(model);
+  const keys = model.observations.map(canonical);
+  let part = groupsFromKeys(keys);
+  const history = [{round:0, classes:part.groups.length, splitIncrease:0}];
+  let scans = 0;
+  while (true) {
+    const signatures = model.states.map((_, s) => canonical([keys[s], model.transitions[s].map(t => part.classOf[t])]));
+    const next = groupsFromKeys(signatures); scans++;
+    if (next.classOf.every((c, s) => c === part.classOf[s])) break;
+    history.push({round:history.length, classes:next.groups.length, splitIncrease:next.groups.length-part.groups.length});
+    part = next;
+  }
+  const representatives = part.groups.map(g => g[0]);
+  const quotient = representatives.map(s => model.transitions[s].map(t => part.classOf[t]));
+  return {classOf:part.classOf, classes:part.groups, representatives, quotient,
+    observations:representatives.map(s => model.observations[s]),
+    safe:representatives.map(s => model.safe[s]), history, scans};
+}
+
+function checkCertificate(model, compiled) {
+  validateModel(model);
+  const n = model.states.length, a = model.actions.length, m = compiled.classes.length;
+  const failures = [], counts = Array(n).fill(0);
+  if (compiled.classOf.length !== n) failures.push("classOf has the wrong length");
+  if (compiled.quotient.length !== m || compiled.representatives.length !== m)
+    failures.push("quotient or representative count does not equal class count");
+  let checkedTransitions = 0;
+  for (let c = 0; c < m; c++) {
+    const members = compiled.classes[c];
+    if (!Array.isArray(members) || !members.length) { failures.push("empty or invalid class " + c); continue; }
+    const r = compiled.representatives[c];
+    if (!members.includes(r)) failures.push("representative is not a member of class " + c);
+    if (!compiled.quotient[c] || compiled.quotient[c].length !== a) failures.push("invalid quotient row " + c);
+    for (const s of members) {
+      if (!Number.isInteger(s) || s < 0 || s >= n) { failures.push("invalid native state index"); continue; }
+      counts[s]++;
+      if (compiled.classOf[s] !== c) failures.push("membership disagreement for state " + s);
+      if (canonical(model.observations[s]) !== canonical(model.observations[r])) failures.push("old observation varies in class " + c);
+      if (model.safe[s] !== model.safe[r]) failures.push("target varies in class " + c);
+      if (canonical(compiled.observations[c]) !== canonical(model.observations[s])) failures.push("reported observation is wrong");
+      if (compiled.safe[c] !== model.safe[s]) failures.push("reported target is wrong");
+      for (let j = 0; j < a; j++) {
+        checkedTransitions++;
+        if (!compiled.quotient[c] || compiled.classOf[model.transitions[s][j]] !== compiled.quotient[c][j])
+          failures.push("transition stability fails at state " + s + ", action " + j);
+      }
+    }
+  }
+  if (!counts.every(x => x === 1)) failures.push("classes do not partition the native states exactly once");
+  return {ok:failures.length === 0, states:n, classes:m, checkedTransitions,
+    checks:["exact state partition", "representative membership", "old-observation constancy", "target constancy", "transition stability", "quotient agreement"],
+    failures:Array.from(new Set(failures))};
+}
+
+function run(model, source, continuation) {
+  const states = [source]; let s = source;
+  for (const a of continuation) {
+    if (!Number.isInteger(a) || a < 0 || a >= model.actions.length) throw new Error("Unknown continuation action.");
+    s = model.transitions[s][a]; states.push(s);
+  }
+  return {states, final:s, safe:model.safe[s]};
+}
+
+function runQuotient(compiled, sourceClass, continuation) {
+  const classes = [sourceClass]; let c = sourceClass;
+  for (const a of continuation) { c = compiled.quotient[c][a]; classes.push(c); }
+  return {classes, final:c, safe:compiled.safe[c]};
+}
+
+function oldFibre(model, source) {
+  const key = canonical(model.observations[source]);
+  return model.states.map((_, s) => s).filter(s => canonical(model.observations[s]) === key);
+}
+
+function possibleOutcomes(model, source, continuation) {
+  return Array.from(new Set(oldFibre(model, source).map(s => run(model,s,continuation).safe))).sort();
+}
+
+// Breadth-first search in the product quotient; returns a shortest word or null.
+function separator(compiled, first, second, kind = "old") {
+  if (!Number.isInteger(first) || !Number.isInteger(second) || first < 0 || second < 0 ||
+      first >= compiled.classes.length || second >= compiled.classes.length)
+    throw new Error("Unknown generated class.");
+  const outputs = kind === "safe" ? compiled.safe : compiled.observations;
+  const queue = [{p:first,q:second,parent:-1,action:-1}];
+  const seen = new Set([first + "," + second]);
+  for (let head = 0; head < queue.length; head++) {
+    const item = queue[head];
+    if (canonical(outputs[item.p]) !== canonical(outputs[item.q])) {
+      const word = []; let i = head;
+      while (queue[i].parent >= 0) { word.push(queue[i].action); i = queue[i].parent; }
+      word.reverse();
+      return {word, leftFinal:item.p, rightFinal:item.q, visited:head+1};
+    }
+    for (let a = 0; a < compiled.quotient[item.p].length; a++) {
+      const p = compiled.quotient[item.p][a], q = compiled.quotient[item.q][a], key = p+","+q;
+      if (!seen.has(key)) { seen.add(key); queue.push({p,q,parent:head,action:a}); }
+    }
+  }
+  return null;
+}
+
+// Native builders define only subjects, operations and the pre-existing observations.
+function graphModel(k) {
+  if (!Number.isInteger(k) || k < 2 || k > 5) throw new Error("Choose 2–5 named vertices.");
+  const actions = [];
+  for (let u = 1; u <= k; u++) for (let v = u+1; v <= k; v++)
+    actions.push({id:"add:"+u+":"+v,label:"add "+u+"–"+v,native:{u,v}});
+  const states = [], byMask = new Map();
+  for (let mask = 0; mask < (1 << actions.length); mask++) {
+    const parent = Array.from({length:k}, (_,i) => i);
+    const root = x => { while (parent[x] !== x) x = parent[x]; return x; };
+    const edges = [], degrees = Array(k).fill(0); let acyclic = true;
+    for (let a = 0; a < actions.length; a++) if (mask & (1 << a)) {
+      const {u,v} = actions[a].native, ru = root(u-1), rv = root(v-1);
+      if (ru === rv) { acyclic = false; break; }
+      parent[ru] = rv; edges.push([u,v]); degrees[u-1]++; degrees[v-1]++;
+    }
+    if (acyclic) {
+      byMask.set(mask,states.length);
+      states.push({id:"g:"+mask,label:edges.length ? edges.map(e=>e.join("–")).join(", ") : "∅",native:{mask,edges,degrees}});
+    }
+  }
+  const fail = states.length;
+  states.push({id:"FAIL",label:"FAIL",native:null});
+  const observations = states.map((s,i) => i === fail ? {safe:false,degrees:null} : {safe:true,degrees:s.native.degrees});
+  const transitions = states.map((s,i) => actions.map((_,a) => {
+    if (i === fail || (s.native.mask & (1 << a))) return fail;
+    const mask = s.native.mask | (1 << a);
+    return byMask.has(mask) ? byMask.get(mask) : fail;
+  }));
+  return {family:"graph",parameters:{vertices:k},
+    rule:"Add one distinct undirected edge. A repeated pair adds a parallel edge and creates a two-edge cycle. Cyclic states are summarized by absorbing FAIL.",
+    oldReading:"Every Boolean predicate of the complete ordered degree vector and the current safe flag.",
+    states,actions,transitions,observations,safe:states.map((_,i)=>i!==fail),fail};
+}
+
+function queueModel(alphabet,maxLength) {
+  if (alphabet !== "ab" && alphabet !== "abc") throw new Error("Choose alphabet ab or abc.");
+  if (!Number.isInteger(maxLength) || maxLength < 0 || maxLength > 5) throw new Error("Choose a maximum source length from 0 to 5.");
+  const words = [""]; let layer = [""];
+  for (let n = 1; n <= maxLength; n++) {
+    const next = [];
+    for (const prefix of layer) for (const letter of alphabet) next.push(prefix+letter);
+    words.push(...next); layer = next;
+  }
+  const byWord = new Map(words.map((w,i)=>[w,i]));
+  const states = words.map(w=>({id:"q:"+w,label:w||"ε",native:{word:w,positions:Array.from(w,(_,i)=>i+1)}}));
+  const fail = states.length;
+  states.push({id:"FAIL",label:"FAIL",native:null});
+  const actions = Array.from(alphabet,letter=>({id:"take:"+letter,label:"take "+letter,native:{letter}}));
+  const observations = states.map((s,i)=>i===fail ? {safe:false,histogram:null} :
+    {safe:true,histogram:Object.fromEntries(Array.from(alphabet,a=>[a,Array.from(s.native.word).filter(c=>c===a).length]))});
+  const transitions = states.map((s,i)=>actions.map(a=> i!==fail && s.native.word[0]===a.native.letter ? byWord.get(s.native.word.slice(1)) : fail));
+  return {family:"queue",parameters:{alphabet,maxLength},
+    rule:"take a removes the head exactly when that head is a; otherwise it enters absorbing FAIL. There is no enqueue operation.",
+    oldReading:"Every Boolean predicate of the complete letter histogram and the current safe flag.",
+    states,actions,transitions,observations,safe:states.map((_,i)=>i!==fail),fail};
+}
+
+function graphRelationFromQuotient(model,compiled,c) {
+  if (!compiled.safe[c]) return null;
+  const k = model.parameters.vertices, relation = Array.from({length:k},()=>Array(k).fill(false));
+  for (let i = 0; i < k; i++) relation[i][i] = true;
+  model.actions.forEach((action,a)=>{
+    const {u,v} = action.native;
+    const same = !compiled.safe[compiled.quotient[c][a]];
+    relation[u-1][v-1] = same; relation[v-1][u-1] = same;
+  });
+  const groups = [], seen = new Set();
+  for (let i = 0; i < k; i++) if (!seen.has(i)) {
+    const group=[];
+    for (let j=0;j<k;j++) if(relation[i][j]) {group.push(j+1);seen.add(j);}
+    groups.push(group);
+  }
+  return {relation,groups};
+}
+
+function queueWordFromQuotient(model,compiled,c) {
+  if (!compiled.safe[c]) return null;
+  const letters=[],classes=[c],seen=new Set();
+  while (true) {
+    if (seen.has(c)) throw new Error("Successful take cycle prevents finite word recovery.");
+    seen.add(c);
+    const enabled=model.actions.map((_,a)=>a).filter(a=>compiled.safe[compiled.quotient[c][a]]);
+    if (!enabled.length) break;
+    if (enabled.length!==1) throw new Error("The generated response row does not specify a unique FIFO head.");
+    const a=enabled[0];letters.push(model.actions[a].native.letter);c=compiled.quotient[c][a];classes.push(c);
+  }
+  return {word:letters.join(""),classes};
+}
+
+function parseGraphEdges(text,k,allowRepeated) {
+  if (!text.trim()) return [];
+  const edges=[], seen=new Set();
+  for (const token of text.split(/[,;\n]+/)) {
+    const match=token.trim().match(/^(\d+)\s*[-–:]\s*(\d+)$/);
+    if (!match) throw new Error("Use comma-separated edges, for example 1-3, 2-4.");
+    const ends=[Number(match[1]),Number(match[2])].sort((a,b)=>a-b),[u,v]=ends;
+    if(u<1 || v>k || u===v)throw new Error("Each edge needs two distinct named vertices from 1 to "+k+".");
+    const key=u+":"+v;
+    if(!allowRepeated && seen.has(key))throw new Error("The initial forest cannot have a repeated edge.");
+    seen.add(key);edges.push(ends);
+  }
+  return edges;
+}
+
+function parseChoice(model,sourceText,continuationText) {
+  if(model.family==="graph") {
+    const k=model.parameters.vertices;
+    const sourceEdges=parseGraphEdges(sourceText,k,false), extraEdges=parseGraphEdges(continuationText,k,true);
+    const actionIndex=new Map(model.actions.map((a,i)=>[a.native.u+":"+a.native.v,i]));
+    let mask=0;for(const [u,v] of sourceEdges)mask|=1<<actionIndex.get(u+":"+v);
+    const source=model.states.findIndex(s=>s.native && s.native.mask===mask);
+    if(source<0)throw new Error("The submitted initial edge set is cyclic; choose a native initial forest.");
+    return {source,continuation:extraEdges.map(([u,v])=>actionIndex.get(u+":"+v))};
+  }
+  const sourceWord=sourceText.replace(/\s/g,""), word=continuationText.replace(/[\s,;]/g,"");
+  const alphabet=model.parameters.alphabet;
+  if([...sourceWord,...word].some(c=>!alphabet.includes(c)))throw new Error("Use only letters from "+alphabet+".");
+  if(sourceWord.length>model.parameters.maxLength)throw new Error("The source exceeds this compiled maximum length. Reconstruct with a larger limit.");
+  const source=model.states.findIndex(s=>s.native && s.native.word===sourceWord);
+  if(source<0)throw new Error("The source is not a native state of this compiled model.");
+  return {source,continuation:Array.from(word,c=>model.actions.findIndex(a=>a.native.letter===c))};
+}
+
+function makeCertificate(model,compiled,choice) {
+  return {schema:"q164-continuation-certificate-v1", model,
+    generated:{classOf:compiled.classOf,classes:compiled.classes,representatives:compiled.representatives,
+      quotient:compiled.quotient,observations:compiled.observations,safe:compiled.safe,history:compiled.history,scans:compiled.scans},
+    validation:checkCertificate(model,compiled),
+    currentTest:{source:choice.source,sourceIdentity:model.states[choice.source].id,
+      actions:choice.continuation,actionIdentities:choice.continuation.map(a=>model.actions[a].id),
+      nativeRun:run(model,choice.source,choice.continuation),
+      quotientRun:runQuotient(compiled,compiled.classOf[choice.source],choice.continuation),
+      oldFibre:oldFibre(model,choice.source),oldPossibleSafetyOutcomes:possibleOutcomes(model,choice.source,choice.continuation)}};
+}
+
+function selfTest() {
+  const failures=[],models=[];
+  const assert=(condition,message)=>{if(!condition)failures.push(message);};
+  for(let k=2;k<=5;k++)models.push(graphModel(k));
+  for(const alphabet of ["ab","abc"])for(let n=0;n<=5;n++)models.push(queueModel(alphabet,n));
+  let states=0,transitions=0,classes=0;
+  for(const model of models){
+    const compiled=refine(model),check=checkCertificate(model,compiled);
+    assert(check.ok,"certificate failed for "+canonical(model.parameters));
+    states+=model.states.length;transitions+=check.checkedTransitions;classes+=compiled.classes.length;
+    for(let s=0;s<model.states.length;s++)if(model.safe[s]) {
+      const c=compiled.classOf[s];
+      if(model.family==="queue") assert(queueWordFromQuotient(model,compiled,c).word===model.states[s].native.word,"FIFO word recovery failed");
+      else {
+        const derived=graphRelationFromQuotient(model,compiled,c).relation,k=model.parameters.vertices;
+        const adjacent=Array.from({length:k},()=>[]);
+        for(const[u,v]of model.states[s].native.edges){adjacent[u-1].push(v-1);adjacent[v-1].push(u-1);}
+        for(let u=0;u<k;u++){
+          const seen=new Set([u]),todo=[u];
+          for(let i=0;i<todo.length;i++)for(const v of adjacent[todo[i]])if(!seen.has(v)){seen.add(v);todo.push(v);}
+          for(let v=0;v<k;v++)assert(derived[u][v]===seen.has(v),"graph relation recovery failed");
+        }
+      }
+    }
+  }
+  const graph=graphModel(4),gc=refine(graph),g=parseChoice(graph,"1-3, 2-4","1-2");
+  assert(run(graph,g.source,g.continuation).safe,"default graph should succeed");
+  assert(possibleOutcomes(graph,g.source,g.continuation).length===2,"default old graph reading should be ambiguous");
+  const gb=parseChoice(graph,"1-2, 3-4","1-2");
+  assert(!run(graph,gb.source,gb.continuation).safe,"changed graph source must refute");
+  const gs=separator(gc,gc.classOf[g.source],gc.classOf[gb.source],"safe");
+  assert(gs && gs.word.length===1,"graph witness should separate at length 1");
+  const queue=queueModel("ab",3),qc=refine(queue),q=parseChoice(queue,"aba","ab"),qb=parseChoice(queue,"aab","ab");
+  assert(run(queue,q.source,q.continuation).safe,"aba/take ab should succeed");
+  assert(!run(queue,qb.source,qb.continuation).safe,"aab/take ab should fail");
+  assert(canonical(queue.observations[q.source])===canonical(queue.observations[qb.source]),"queue comparison needs equal old marks");
+  const qs=separator(qc,qc.classOf[q.source],qc.classOf[qb.source],"safe");
+  assert(qs && qs.word.length===2,"queue witness should require length 2");
+  const damaged={...gc,quotient:gc.quotient.map(row=>row.slice())};
+  damaged.quotient[gc.classOf[g.source]][g.continuation[0]]=gc.classOf[graph.fail];
+  assert(!checkCertificate(graph,damaged).ok,"checker must reject a corrupted quotient entry");
+  return {ok:failures.length===0,models:models.length,states,classes,checkedTransitions:transitions,failures};
+}
+
+globalThis.Q164=Object.freeze({
+  core:Object.freeze({refine,checkCertificate,separator,run,runQuotient,oldFibre,possibleOutcomes,validateModel}),
+  builders:Object.freeze({graph:graphModel,queue:queueModel}),
+  readings:Object.freeze({graph:graphRelationFromQuotient,queue:queueWordFromQuotient}),
+  parseChoice,makeCertificate,selfTest
+});
+
+if(typeof document==="undefined")return;
+
+// DOM adapter and native renderers; no assertion candidate is passed to refine.
+const $=id=>document.getElementById(id);
+const escape=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeBadge=ok=>'<span class="badge '+(ok?'good':'bad')+'">'+(ok?'SAFE':'FAIL')+'</span>';
+let model=null,compiled=null,choice=null,pending=false;
+
+function table(headers,rows,classes) {
+  return '<div class="table-scroll"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr'+(classes&&classes[i]?' class="'+classes[i]+'"':'')+'>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function stateLabel(s){return model.family==="graph" ? (model.safe[s]?'{'+model.states[s].label+'}':'FAIL') : model.states[s].label;}
+function actionWord(word){return word.length?word.map(a=>model.actions[a].label).join(' → '):'ε';}
+function observationLabel(obs){return obs.safe ? (obs.degrees ? 'degrees = ('+obs.degrees.join(', ')+')' : 'histogram = '+Object.entries(obs.histogram).map(([a,n])=>a+':'+n).join(', '))+'; safe = true' : 'safe = false';}
+function nativeStateInput(s){return model.family==='graph'?model.states[s].native.edges.map(e=>e.join('-')).join(', '):model.states[s].native.word;}
+function showError(error){$('input-error').textContent=error.message||String(error);$('input-error').classList.remove('hidden');}
+
+function updateOptions(){
+  const graph=$('family').value==='graph';
+  $('graph-options').classList.toggle('hidden',!graph);$('queue-options').classList.toggle('hidden',graph);
+  $('native-rules').textContent=graph?
+    'Native subjects are all acyclic simple edge subsets on the named vertices, plus FAIL. Each command adds a distinct edge; repeating an existing pair produces a parallel two-edge cycle. Old marks show the full labelled degree vector and current safety.':
+    'Native subjects are all words of length at most the limit, plus FAIL. take a removes a matching head; taking from an empty word or taking a different letter fails. Old marks show the complete histogram and current safety.';
+}
+function markPending(){pending=true;$('pending').classList.remove('hidden');updateOptions();}
+
+function build(){
+  try{
+    const next=$('family').value==='graph'?graphModel(Number($('vertices').value)):queueModel($('alphabet').value,Number($('max-length').value));
+    const start=performance.now(),nextCompiled=refine(next),elapsed=performance.now()-start;
+    const check=checkCertificate(next,nextCompiled);if(!check.ok)throw new Error(check.failures.join('; '));
+    model=next;compiled=nextCompiled;pending=false;$('pending').classList.add('hidden');$('input-error').classList.add('hidden');
+    const oldCount=groupsFromKeys(model.observations.map(canonical)).groups.length;
+    const stats=[['Native states',model.states.length],['Actions',model.actions.length],['Old fibres',oldCount],['Generated classes',compiled.classes.length],['Splitting rounds',compiled.history.length-1],['Measured refinement',elapsed.toFixed(2)+' ms']];
+    $('model-stats').innerHTML=stats.map(([label,value])=>'<div class="stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join('');
+    $('source-label').textContent=model.family==='graph'?'Initial edge list':'Initial FIFO word';
+    $('continuation-label').textContent=model.family==='graph'?'Continuation: edges to add, in order':'Continuation: letters to take, in order';
+    $('input-help').textContent=model.family==='graph'?'Use commas between edges, for example 1-2, 2-3. The initial list must be a forest. A continuation may repeat a pair.':
+      'Use the actual letters, for example source aba and continuation ab. Spaces, commas and semicolons are ignored in the continuation.';
+    if(model.family==='graph'){
+      if(model.parameters.vertices>=4){$('source').value='1-3, 2-4';$('continuation').value='1-2';}
+      else{$('source').value='';$('continuation').value='1-2';}
+    }else{
+      const n=model.parameters.maxLength;$('source').value=n>=2?'ab':n===1?'a':'';$('continuation').value=n?'a':'';
+    }
+    buildPresets();renderTables();evaluate();
+  }catch(error){showError(error);}
+}
+
+function buildPresets(){
+  const defs=model.family==='graph'?
+    [{text:'Original premise: separated endpoints',run:()=>{if(model.parameters.vertices<4){$('vertices').value=4;build();}$('source').value='1-3, 2-4';$('continuation').value='1-2';evaluate();}},
+     {text:'Changed premise: actual cycle',run:()=>{if(model.parameters.vertices<4){$('vertices').value=4;build();}$('source').value='1-2, 3-4';$('continuation').value='1-2';evaluate();}},
+     {text:'Fresh two-step continuation',run:()=>{if(model.parameters.vertices<4){$('vertices').value=4;build();}$('source').value='1-3, 2-4';$('continuation').value='1-2, 3-4';evaluate();}}]:
+    [{text:'ab / take a',run:()=>{if(model.parameters.maxLength<2){$('max-length').value=2;build();}$('source').value='ab';$('continuation').value='a';evaluate();}},
+     {text:'Changed premise: ba / take a',run:()=>{if(model.parameters.maxLength<2){$('max-length').value=2;build();}$('source').value='ba';$('continuation').value='a';evaluate();}},
+     {text:'aba vs aab / take ab',run:()=>{if(model.parameters.maxLength<3){$('max-length').value=3;build();}$('source').value='aba';$('continuation').value='ab';evaluate();}},
+     {text:'Changed premise: aab / take ab',run:()=>{if(model.parameters.maxLength<3){$('max-length').value=3;build();}$('source').value='aab';$('continuation').value='ab';evaluate();}}];
+  $('presets').replaceChildren();
+  for(const def of defs){const button=document.createElement('button');button.className='secondary';button.textContent=def.text;button.addEventListener('click',def.run);$('presets').append(button);}
+}
+
+function graphSVG(s,continuation){
+  const k=model.parameters.vertices,points=Array.from({length:k},(_,i)=>({x:160+108*Math.cos(-Math.PI/2+2*Math.PI*i/k),y:145+108*Math.sin(-Math.PI/2+2*Math.PI*i/k)}));
+  const line=(u,v,cls)=>'<line class="'+cls+'" x1="'+points[u-1].x+'" y1="'+points[u-1].y+'" x2="'+points[v-1].x+'" y2="'+points[v-1].y+'"/>';
+  let result='<svg class="graph" viewBox="0 0 320 290" role="img" aria-label="Native forest; solid edges are present; dashed edges are submitted additions">';
+  for(const[u,v]of model.states[s].native.edges)result+=line(u,v,'edge');
+  for(const a of continuation){const{u,v}=model.actions[a].native;result+=line(u,v,'proposed');}
+  points.forEach((p,i)=>{result+='<circle class="vertex" cx="'+p.x+'" cy="'+p.y+'" r="19"/><text x="'+p.x+'" y="'+(p.y+6)+'" text-anchor="middle">'+(i+1)+'</text>';});
+  return result+'</svg><p class="graph-caption">Solid edges are the initial native edges. Dashed edges are submitted additions; repeated additions may coincide geometrically. The ordered command list remains authoritative.</p>';
+}
+
+function failureExplanation(from,a){
+  if(!model.safe[from])return 'FAIL is absorbing; the earlier failed action is already a native refutation.';
+  if(model.family==='queue'){
+    const word=model.states[from].native.word,letter=model.actions[a].native.letter;
+    return word?'The next native head is '+word[0]+', but the submitted action requests '+letter+'.':'The native queue is empty; no head can be removed.';
+  }
+  const{u,v}=model.actions[a].native,adj=Array.from({length:model.parameters.vertices+1},()=>[]);
+  for(const[x,y]of model.states[from].native.edges){adj[x].push(y);adj[y].push(x);}
+  const todo=[u],parents=new Map([[u,null]]);
+  for(let i=0;i<todo.length && !parents.has(v);i++)for(const w of adj[todo[i]])if(!parents.has(w)){parents.set(w,todo[i]);todo.push(w);}
+  if(!parents.has(v))return 'The action table reports failure; no native path was recovered.';
+  const path=[];let x=v;while(x!==null){path.push(x);x=parents.get(x);}path.reverse();
+  return 'The native edges already give path '+path.join('–')+'. The new distinct edge '+u+'–'+v+' closes a '+(path.length===2?'two-edge parallel cycle':'cycle')+'.';
+}
+
+function renderNative(source,continuation){
+  const s=model.states[source];
+  let body='<p><span class="badge">Native identity '+escape(s.id)+'</span><span class="badge">Generated class C'+compiled.classOf[source]+'</span></p>';
+  if(model.family==='graph'){
+    body+=graphSVG(source,continuation)+'<p><strong>Exact initial edge set:</strong> <span class="mono">{'+escape(s.label)+'}</span></p>';
+    body+='<p><strong>Labelled degree vector:</strong> '+s.native.degrees.map((d,i)=>'deg('+ (i+1)+') = '+d).join('; ')+'</p>';
+  }else{
+    body+='<p><strong>Exact initial word:</strong> <span class="mono">'+escape(s.label)+'</span></p>';
+    body+='<p>Original positions are numbered from 1 at the head. The source has '+s.native.word.length+' letter'+(s.native.word.length===1?'':'s')+'.</p>';
+    body+='<p><strong>Old histogram:</strong> '+escape(observationLabel(model.observations[source]))+'</p>';
+  }
+  body+='<p><strong>Chosen continuation:</strong> '+escape(actionWord(continuation))+'</p>';
+  $('native-view').innerHTML=body;
+}
+
+function renderNewReading(source,continuation,nativeRun){
+  const c=compiled.classOf[source];
+  if(model.family==='graph'){
+    const derived=graphRelationFromQuotient(model,compiled,c),k=model.parameters.vertices;
+    let html='<p><strong>Connectivity is decoded from generated tests.</strong> For distinct labels u,v, set R(u,v) = 1 exactly when the generated <code>add u–v</code> successor is FAIL. Set R(u,u) = 1.</p>';
+    html+='<table class="matrix"><thead><tr><th>R</th>'+Array.from({length:k},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'</tr></thead><tbody>';
+    for(let u=0;u<k;u++)html+='<tr><th>'+(u+1)+'</th>'+derived.relation[u].map(value=>'<td class="'+(value?'one':'zero')+'">'+(value?'1':'0')+'</td>').join('')+'</tr>';
+    html+='</tbody></table><p><strong>Classes of named vertices:</strong> '+derived.groups.map(g=>'<span class="badge">{'+g.join(', ')+'}</span>').join(' ')+'</p>';
+    html+='<p class="small">The matrix was computed from quotient-row destinations. The native reading is “joined by an existing path”. A successful new edge joins two different classes; update by following the quotient table. The full quotient also preserves the old degree vector.</p>';
+    $('new-reading').innerHTML=html;
+  }else{
+    const decoded=queueWordFromQuotient(model,compiled,c),word=decoded.word;
+    let consumed=0;
+    for(let i=1;i<nativeRun.states.length;i++){if(!model.safe[nativeRun.states[i]])break;consumed++;}
+    let html='<p><strong>Recovered word:</strong> <span class="mono">'+escape(word||'ε')+'</span>. Starting at C'+c+', follow the sole successful take action until no take action succeeds.</p>';
+    html+='<div class="word">'+(word?Array.from(word,(letter,i)=>'<div class="letter '+(i<consumed?'consumed':i===consumed?'next':'')+'"><small>index '+(i+1)+'</small><b>'+letter+'</b><small>'+(i<consumed?'consumed':i===consumed?(nativeRun.safe?'next head':'last safe head'):'pending')+'</small></div>').join(''):'<span class="word-empty">ε</span>')+'</div>';
+    const remainingNote=nativeRun.safe?(consumed===word.length?'The queue is empty.':'The next head retains original index '+(consumed+1)+'.'):(consumed===word.length?'The last safe queue was empty. The current native result is FAIL.':'The last safe queue had its head at original index '+(consumed+1)+'. The current native result is FAIL.');
+    html+='<p><strong>Consumed successfully:</strong> '+consumed+' original position'+(consumed===1?'':'s')+'. '+remainingNote+'</p>';
+    const oldOrderNote=oldFibre(model,source).length>1?'The histogram alone did not fix these positions.':'For this source the histogram already fixes the word; no additional position information is needed.';
+    html+='<p class="small">Recovery reads generated action responses, then checks the recovered word against all native members of the generated class. '+(compiled.classes[c].every(s=>model.states[s].native.word===word)?'All members agree.':'Member disagreement: invalid reading.')+' '+oldOrderNote+'</p>';
+    $('new-reading').innerHTML=html;
+  }
+}
+
+function renderOld(source,continuation){
+  const fibre=oldFibre(model,source),outcomes=possibleOutcomes(model,source,continuation),actual=run(model,source,continuation);
+  let text='<p><strong>Complete old observation:</strong> '+escape(observationLabel(model.observations[source]))+'</p>';
+  text+='<p><strong>Old fibre:</strong> '+fibre.length+' native state'+(fibre.length===1?'':'s')+'. <strong>Possible outcomes for the submitted continuation:</strong> '+outcomes.map(safeBadge).join(' ')+'</p>';
+  text+=outcomes.length===2?'<div class="status warning">Both outcomes remain possible after every true old assertion is recorded. The generated class gives one exact outcome.</div>':
+    '<div class="status">For this chosen continuation the old fibre already determines the target outcome. No target-decision gain is claimed for this particular query; the generated table still licenses exact future updates.</div>';
+  $('old-summary').innerHTML=text;
+  const rows=fibre.map(s=>{const result=run(model,s,continuation);return [escape(model.states[s].id),escape(stateLabel(s)),s===source?'<span class="badge good">submitted premise</span>':'same old marks',safeBadge(result.safe),'C'+compiled.classOf[s],escape(stateLabel(result.final))];});
+  const classes=fibre.map(s=>s===source?'chosen':run(model,s,continuation).safe!==actual.safe?'alternative':'');
+  $('old-fibre').innerHTML=table(['Native ID','Native source','Role','Continuation result','Generated class','Final native state'],rows,classes);
+  return fibre;
+}
+
+function renderWalk(source,continuation,nativeRun,quotientRun){
+  let html='<p>Start: submitted native source '+escape(stateLabel(source))+' belongs to C'+compiled.classOf[source]+'.</p><ol class="trace">';
+  for(let i=0;i<continuation.length;i++){
+    const a=continuation[i],from=nativeRun.states[i],to=nativeRun.states[i+1],ok=model.safe[to];
+    html+='<li class="'+(ok?'':'failed')+'"><strong>'+(i+1)+'. '+escape(model.actions[a].label)+'</strong><br>C'+quotientRun.classes[i]+' → C'+quotientRun.classes[i+1]+' '+safeBadge(ok)+'<br><span class="small">Native: '+escape(stateLabel(from))+' → '+escape(stateLabel(to))+'</span>';
+    if(!ok)html+='<p class="small">'+escape(failureExplanation(from,a))+'</p>';
+    html+='</li>';
+  }
+  if(!continuation.length)html+='<li>No command is executed. The empty continuation preserves the initial state and its assertion.</li>';
+  html+='</ol><p class="small">Every quotient step agrees with every native member of its source class. The native trace is shown so the original identities remain recoverable.</p>';
+  $('walk').innerHTML=html;
+}
+
+function renderTables(){
+  const headers=['Class','Representative','Native members','Old observation','Target',...model.actions.map(a=>escape(a.label))];
+  const rows=compiled.classes.map((members,c)=>['C'+c,escape(stateLabel(compiled.representatives[c])),String(members.length),escape(observationLabel(compiled.observations[c])),safeBadge(compiled.safe[c]),...compiled.quotient[c].map(t=>'C'+t)]);
+  $('response-table').innerHTML=table(headers,rows);
+  $('response-note').textContent=compiled.classes.length+' rows × '+model.actions.length+' action columns';
+  $('state-table').innerHTML=table(['Index','Native ID','Exact native state','Old observation','Generated class'],model.states.map((s,i)=>[String(i),escape(s.id),escape(stateLabel(i)),escape(observationLabel(model.observations[i])),'C'+compiled.classOf[i]]));
+  const options=compiled.classes.map((_,c)=>'<option value="'+c+'">C'+c+' · '+escape(stateLabel(compiled.representatives[c]))+'</option>').join('');
+  $('left-class').innerHTML=options;$('right-class').innerHTML=options;
+  const candidateCount=model.family==='graph'?Math.pow(2,model.actions.length):model.states.length-1;
+  $('refinement-details').innerHTML='<p>The builder examined '+candidateCount+' '+(model.family==='graph'?'simple edge subsets':'words')+' and added an absorbing FAIL state. The generic refinement performed '+compiled.scans+' full signature scans, including its final stability check. Each scan reads every native successor for every action.</p>'+
+    table(['Round','Classes','Increase'],compiled.history.map(r=>[String(r.round),String(r.classes),String(r.splitIncrease)]))+
+    '<p>The validation independently checks the explicit class partition and every concrete transition against the quotient table. Minimality follows from the refinement argument: each split is forced by an old observation after a finite native continuation.</p>'+
+    '<pre>'+escape(JSON.stringify(checkCertificate(model,compiled),null,2))+'</pre>';
+}
+
+function renderSeparator(){
+  try{
+    const left=Number($('left-class').value),right=Number($('right-class').value),kind=$('separator-kind').value;
+    const found=separator(compiled,left,right,kind),ls=compiled.representatives[left],rs=compiled.representatives[right];
+    let html='<p><strong>Native exemplars:</strong> '+escape(stateLabel(ls))+' in C'+left+'; '+escape(stateLabel(rs))+' in C'+right+'.</p>';
+    if(!found){html+='<div class="status">No continuation distinguishes these classes by '+(kind==='safe'?'target truth':'old observations')+'. The finite product search exhausted all reachable class pairs.</div>';}
+    else{
+      const lrun=run(model,ls,found.word),rrun=run(model,rs,found.word);
+      html+='<div class="status"><strong>Shortest continuation:</strong> '+escape(actionWord(found.word))+' ('+found.word.length+' action'+(found.word.length===1?'':'s')+').</div>';
+      html+=table(['Exemplar','Final native state','Final old observation','Target'],[[escape(stateLabel(ls)),escape(stateLabel(lrun.final)),escape(observationLabel(model.observations[lrun.final])),safeBadge(lrun.safe)],[escape(stateLabel(rs)),escape(stateLabel(rrun.final)),escape(observationLabel(model.observations[rrun.final])),safeBadge(rrun.safe)]]);
+      html+='<p class="small">Breadth-first product search inspected '+found.visited+' class pair'+(found.visited===1?'':'s')+' before finding this witness.</p>';
+    }
+    $('separator').innerHTML=html;
+  }catch(error){$('separator').innerHTML='<div class="status error">'+escape(error.message)+'</div>';}
+}
+
+function evaluate(){
+  try{
+    if(pending)throw new Error('Construct the changed model before using these parameters.');
+    choice=parseChoice(model,$('source').value,$('continuation').value);$('input-error').classList.add('hidden');
+    const{source,continuation}=choice,nativeRun=run(model,source,continuation),qrun=runQuotient(compiled,compiled.classOf[source],continuation);
+    if(nativeRun.safe!==qrun.safe)throw new Error('The quotient and native result disagree.');
+    const firstFailure=nativeRun.states.findIndex(s=>!model.safe[s]);
+    $('verdict').innerHTML=nativeRun.safe?
+      '<div class="status"><strong>Licensed for this continuation.</strong> Every submitted action succeeds. Final native state: '+escape(stateLabel(nativeRun.final))+', generated class C'+qrun.final+'.</div>':
+      '<div class="status error"><strong>Actual native refutation at action '+firstFailure+'.</strong> '+escape(failureExplanation(nativeRun.states[firstFailure-1],continuation[firstFailure-1]))+'</div>';
+    const check=checkCertificate(model,compiled);
+    $('checker').innerHTML='<p>'+safeBadge(check.ok)+' <strong>Certificate checked:</strong> '+check.states+' native states and '+check.checkedTransitions+' state/action transitions.</p><p class="small">Validated: '+check.checks.join('; ')+'.</p>';
+    renderNative(source,continuation);renderNewReading(source,continuation,nativeRun);
+    const fibre=renderOld(source,continuation);renderWalk(source,continuation,nativeRun,qrun);
+    $('left-class').value=compiled.classOf[source];
+    let alternative=fibre.find(s=>run(model,s,continuation).safe!==nativeRun.safe);
+    if(alternative===undefined)alternative=fibre.find(s=>compiled.classOf[s]!==compiled.classOf[source]);
+    if(alternative===undefined)alternative=model.states.findIndex((_,s)=>compiled.classOf[s]!==compiled.classOf[source]);
+    $('right-class').value=alternative<0?compiled.classOf[source]:compiled.classOf[alternative];
+    $('separator-kind').value='safe';renderSeparator();
+  }catch(error){showError(error);}
+}
+
+function exportCertificate(){
+  try{
+    if(pending)throw new Error('Construct the changed model before exporting.');
+    const current=parseChoice(model,$('source').value,$('continuation').value);
+    const certificate=makeCertificate(model,compiled,current),blob=new Blob([JSON.stringify(certificate,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
+    const anchor=document.createElement('a');anchor.href=url;anchor.download='q164_'+model.family+'_'+(model.family==='graph'?'k'+model.parameters.vertices:model.parameters.alphabet+'_n'+model.parameters.maxLength)+'_certificate.json';
+    document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(error){showError(error);}
+}
+
+$('build').addEventListener('click',build);$('evaluate').addEventListener('click',evaluate);$('export').addEventListener('click',exportCertificate);
+$('find-separator').addEventListener('click',renderSeparator);
+for(const id of ['family','vertices','alphabet','max-length'])$(id).addEventListener('change',markPending);
+for(const id of ['source','continuation'])$(id).addEventListener('keydown',event=>{if(event.key==='Enter')evaluate();});
+updateOptions();build();
+})();
+</script>
+</body>
+</html>

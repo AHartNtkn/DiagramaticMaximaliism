@@ -1,0 +1,161 @@
+{
+  "name": "Three disjoint nonzero named values: C2",
+  "generators": [
+    {
+      "name": "C2",
+      "size": 2,
+      "operations": {
+        "zero": {
+          "arity": 0,
+          "table": [
+            0
+          ]
+        },
+        "one": {
+          "arity": 0,
+          "table": [
+            1
+          ]
+        },
+        "meet": {
+          "arity": 2,
+          "table": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "join": {
+          "arity": 2,
+          "table": [
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "variables": [
+    "a",
+    "b",
+    "c"
+  ],
+  "observations": {
+    "eq": [
+      [
+        [
+          "meet",
+          "a",
+          "b"
+        ],
+        "zero"
+      ],
+      [
+        [
+          "meet",
+          "a",
+          "c"
+        ],
+        "zero"
+      ],
+      [
+        [
+          "meet",
+          "b",
+          "c"
+        ],
+        "zero"
+      ]
+    ],
+    "neq": [
+      [
+        "a",
+        "zero"
+      ],
+      [
+        "b",
+        "zero"
+      ],
+      [
+        "c",
+        "zero"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ]
+  },
+  "display": {
+    "0": "zero",
+    "1": "one",
+    "a": "a",
+    "b": "b",
+    "c": "c",
+    "d": [
+      "join",
+      "b",
+      "c"
+    ],
+    "q": [
+      "meet",
+      "a",
+      [
+        "join",
+        "b",
+        "c"
+      ]
+    ],
+    "r": [
+      "join",
+      "b",
+      [
+        "meet",
+        "a",
+        [
+          "join",
+          "b",
+          "c"
+        ]
+      ]
+    ]
+  },
+  "probes": [
+    {
+      "id": "d_top",
+      "relation": "eq",
+      "left": [
+        "join",
+        "b",
+        "c"
+      ],
+      "right": "one"
+    },
+    {
+      "id": "a_below_d",
+      "relation": "leq",
+      "left": "a",
+      "right": [
+        "join",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "candidate_relations": [
+    "eq",
+    "neq",
+    "leq"
+  ]
+}

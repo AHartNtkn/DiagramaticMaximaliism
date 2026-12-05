@@ -2,22 +2,25 @@
 
 ## Decisions that still need research
 
-| Design decision | Experiment and completion condition |
+| Design decision | Discriminating test and completion condition |
 | --- | --- |
-| [Choose what a subject makes worth asking](open/Q167-request-01.md) | Compare a history, its effect and dependencies between its stages. Give a reader a consequential choice of purpose, and show which native use each attainable design enables. |
-| [Design a graphical rule for a class of models](open/Q166-request-01.md) | Transfer a proposed visual inference to a lawful model where its apparent premise changes. Recover the common inference, the needed condition, or a countermodel in native terms. |
-| [Derive a space for native paths](open/Q169-request-01.md) | Preserve the readings at marked objects and test a proposed intermediate position. A successful construction recovers a native witness where the reader may traverse and marks or rules out the unsupported moves. |
-| [Derive how parts of a drawing must cooperate](open/Q162-request-01.md) | Expose a genuinely joint dependency. Price its realization against recoding the object and using a lookup, while retaining the other promised readings. |
-| [Discover the kind of assertion a graphical proof needs](open/Q164-request-01.md) | Separate failure of one search from failure of its language. Derive a different visible assertion and have a reader use it on a fresh instance. |
-| [Identify the calibration needed to judge competing diagrams](open/Q168-request-01.md) | Hold isolated readings fixed and change which nearby marks can be distinguished together. Compare designs on the same task and retain an unresolved ranking where evidence cannot distinguish them. |
-| [Inspect a single object without losing necessary evidence](open/Q163-request-01.md) | Distinguish individual access from joint access. Execute a protocol or show two incompatible remaining uses, then test a feasible record or intervention. |
-| [Choose a repair by the native work it preserves](open/Q165-request-01.md) | Compare opening an unmarked view with resuming a previous selection. Give source-level witnesses for lost or recovered uses and charge any added resources. |
+| [Discover which purposes to offer](open/Q167-request-02.md) | Change a native law that leaves the preferred summary intact but changes another useful question. Derive evidence for the offered alternatives or the specific clarification needed. |
+| [Discover how to reuse a diagram method on a native subject](open/Q170-request-01.md) | A projected route can close even though its native lift ends elsewhere. Derive the translation and inspect the returned witness, including where another apparent reduction gives a wrong answer. |
+| [Decide what the space between marks means](open/Q169-request-02.md) | Hold native endpoints and legal steps fixed but change whether two paths are interchangeable. Derive what the drawing should permit and how the reader recovers the reason. |
+| [Discover observations that license an inference throughout a theory](open/Q166-request-02.md) | Extend a Boolean algebra while preserving all comparisons of the named terms and changing whether a named element is an atom. Derive sufficient observations or demonstrate exactly what native access is missing. |
+| [Design notation independent authors can compose and read back](open/Q171-request-01.md) | Two groupings of a subtraction can agree now and diverge after one replacement. Find which markings or composition rules are needed and validate the result for a reader without the originating editor records. |
+| [Derive the representation and cooperation between its parts](open/Q162-request-02.md) | Hold the result fixed while changing an allowed continuing use or the cost of a physical contact. Compare interpreted cooperations with recodings on that same task. |
+| [Discover the proof evidence a drawing must carry](open/Q164-request-02.md) | Use two forests with identical future verdicts but different native paths needed to explain the same cycle-closing step. Derive a sufficient proof resource and its visible use. |
+| [Design the stored record and the next inspection together](open/Q163-request-02.md) | A selector is erased before the reader chooses which of two payloads to open. Prove what bounded record enables that choice, or why the available timing rules defeat every policy. |
+| [Decide which calibration evidence travels between media](open/Q168-request-02.md) | Keep all observations on one depiction fixed. Exhibit a decision-changing uncertainty in another and derive a warranted transfer or the specific experiment there that resolves it. |
 
 ## Work on formulating gaps
 
 When a consequential missing capability still needs formulation, keep its working entry here. Give the design decision, the unresolved fact and the next test the research manager can perform. At the next intake or portfolio review, run any available test and update the entry from the result. If it becomes ready, publish the request and move the entry to the table above. A genuine external dependency carries the event that would resolve it. The [full index](README.md#all-open-requests) lists every dispatch available to researchers.
 
 ## Internal work on the CAD library
+
+**Implement bounded repairs.** The complete finite-controller decision procedure requires explicit access timing, a native monitor, admissible channels and bounds on controller states. The [repair compiler](../../tools/engines/repair_interpretations/README.md) handles reversible quotient interpretations and one-shot save-and-return. For a multi-action extension, synthesize the bounded controller and replay two native histories that need different returns after an irreversible observation. Check every admitted use against exhaustive execution at the same bounds. Register the result when a designer can change the permitted timing and recover the changed native verdict.
 
 The [subject workspace](../../tools/subject-workspace.md) keeps a native source, the questions being assessed, views, checked evidence and unassessed requirements. It can replay specific dependencies on a revised subject. For other combinations the designer must still supply the interpretation connecting the mathematics. For an ordered network, the [intervention workspace](../../tools/subject-workspace.md) can replay the same disabled gates on a revised source and show the actual route or signed calculation explaining a changed answer.
 

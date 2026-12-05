@@ -1,0 +1,87 @@
+{
+  "gates": [
+    {
+      "id": "x0",
+      "index": 0,
+      "op": "input"
+    },
+    {
+      "id": "x1",
+      "index": 1,
+      "op": "input"
+    },
+    {
+      "id": "x2",
+      "index": 2,
+      "op": "input"
+    },
+    {
+      "id": "x3",
+      "index": 3,
+      "op": "input"
+    },
+    {
+      "args": [
+        "x0",
+        "x1"
+      ],
+      "id": "ab",
+      "op": "xor"
+    },
+    {
+      "args": [
+        "x1",
+        "x2"
+      ],
+      "id": "bc",
+      "op": "xor"
+    },
+    {
+      "args": [
+        "ab",
+        "bc"
+      ],
+      "id": "ac",
+      "op": "xor"
+    },
+    {
+      "args": [
+        "ac",
+        "x3"
+      ],
+      "id": "acd",
+      "op": "xor"
+    },
+    {
+      "args": [
+        "acd",
+        "acd"
+      ],
+      "id": "cancel",
+      "op": "xor"
+    },
+    {
+      "args": [
+        "acd"
+      ],
+      "id": "copy_acd",
+      "op": "copy"
+    }
+  ],
+  "n": 4,
+  "probes": [
+    "ab",
+    "bc",
+    "copy_acd"
+  ],
+  "release_rows": [
+    1
+  ],
+  "target_rows": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "title": "Four inputs with three independently specified XOR probes"
+}

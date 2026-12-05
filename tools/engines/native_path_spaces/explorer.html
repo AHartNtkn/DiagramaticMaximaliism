@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Native states and admissible routes</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172538;background:#f3f6fa;font-size:15px;line-height:1.5}*{box-sizing:border-box}body{margin:0}header{background:#122a43;color:white;padding:22px 28px}header h1{font-size:25px;margin:0 0 5px}header p{max-width:1050px;margin:0;color:#d8e7f3}main{max-width:1600px;margin:auto;padding:22px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px}.panel{background:white;border:1px solid #d2dce6;border-radius:10px;padding:18px;min-width:0}.stack{display:grid;gap:18px;align-content:start}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:14px 0 7px}p{margin:8px 0}label{display:block;font-weight:600;margin:10px 0 4px}input,textarea,select,button{font:inherit}input,textarea,select{width:100%;padding:8px;border:1px solid #899daf;border-radius:5px;background:white;color:#172538}textarea{font:12px/1.5 ui-monospace,monospace;resize:vertical}input.code{font-family:ui-monospace,monospace}button{min-height:38px;border:1px solid #62809b;border-radius:5px;background:#f5f9fc;color:#153f65;padding:6px 11px;cursor:pointer}button:hover{background:#e6f0f9}button:disabled{opacity:.45;cursor:default}button.primary{background:#145f96;color:white;border-color:#145f96}button.selected{background:#d5eafa;outline:2px solid #3379ab}.buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.hint{color:#50677b;font-size:13px}.status{padding:10px;border-left:4px solid #427a9f;background:#eff6fb;overflow-wrap:anywhere}.status.bad{border-color:#b03731;background:#fff0ef}.status.good{border-color:#287855;background:#edf8f1}.chart-scroll{overflow:auto;border:1px solid #ccd8e4;border-radius:6px;background:#fcfdff;max-height:680px;min-height:200px}.chart-scroll svg{display:block;max-width:none}.legend{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:13px;margin:10px 0}.swatch{display:inline-block;vertical-align:middle;width:13px;height:13px;margin-right:5px;border:1px solid #a9b7c6}.swatch.dot{border-radius:50%;background:#193e5d}.swatch.cell{background:#e8f0f8}.swatch.edge{background:#2f865f}.key{font:12px ui-monospace,monospace;background:#eaf0f6;padding:2px 4px;border-radius:3px}.memory{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;border-bottom:1px solid #dce4ec;padding:6px;vertical-align:top}th{background:#f3f6fa}.scroll-table{overflow:auto;max-height:300px}.route{font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}details{margin:12px 0}summary{cursor:pointer;font-weight:600}.badge{display:inline-block;border-radius:4px;background:#e6edf3;padding:2px 6px;font-size:12px}footer{max-width:1556px;margin:0 auto 25px;padding:0 22px;color:#4e6477;font-size:13px}.sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}@media(max-width:1000px){main{grid-template-columns:1fr}.columns{grid-template-columns:1fr}}@media print{header{color:black;background:white}main{display:block}.panel{margin-bottom:15px}.chart-scroll{overflow:visible;max-height:none}button,textarea,select{display:none}}
+</style>
+</head>
+<body>
+<header><h1>Native states and admissible routes</h1><p>Edit prerequisites and forbidden histories, derive a coordinate chart, then ask a new route question. A native state is a completed-event set. Each move adds or removes one event while preserving its prerequisites.</p></header>
+<main>
+<aside class="stack">
+<section class="panel"><h2>1. Native specification</h2>
+<label for="preset">Examples</label><select id="preset"><option value="free">Two independent events</option><option value="history">Same distances, forbidden histories</option><option value="blocked">Blocked target · absence certificate</option><option value="dag">Two prerequisite chains</option><option value="changed">Changed prerequisite: b2 before a2</option></select>
+<div class="buttons"><button id="loadPreset">Load example</button></div>
+<label for="source">Compact source JSON</label><textarea id="source" rows="17" spellcheck="false"></textarea>
+<p class="hint">A pair [p, q] in “requires” means p must be completed before q. Bit positions follow the event array. “forbidden” lists consecutive state sequences that may never be traced.</p>
+<button id="derive" class="primary">Derive from source</button>
+<div id="sourceStatus" class="status" aria-live="polite" style="margin-top:12px"></div>
+<details><summary>Derived coordinates</summary><div id="chains" class="hint"></div></details>
+</section>
+<section class="panel"><h2>2. Ask a route question</h2>
+<label for="start">Start state · fresh history</label><input id="start" class="code" autocomplete="off">
+<label for="goal">Target state</label><input id="goal" class="code" autocomplete="off">
+<label for="via">Required intermediate state · optional</label><input id="via" class="code" autocomplete="off" placeholder="No waypoint requirement">
+<p class="hint">The waypoint is visited with the current memory. It never starts a fresh history.</p>
+<div class="buttons"><button id="solve" class="primary">Find shortest route</button><button id="download" disabled>Download certificate</button></div>
+<h3>Choose a dot by clicking</h3><div class="buttons" id="modes"><button data-mode="start" class="selected">Set start</button><button data-mode="goal">Set target</button><button data-mode="via">Set waypoint</button><button data-mode="step">Take a step</button></div>
+<p class="hint">Native dots have a 32-pixel-diameter click target. The chart scrolls at a fixed 64-pixel pitch; it is never shrunk to fit.</p>
+</section>
+<section class="panel"><h2>3. Check a proposed history</h2><label for="trace">State sequence, separated by spaces</label><textarea id="trace" rows="3" spellcheck="false">00 01 11</textarea><button id="checkTrace">Check and display history</button><div id="traceStatus" class="status" aria-live="polite" style="margin-top:10px">Enter a state sequence to inspect each native move and every history restriction.</div></section>
+</aside>
+<div class="stack">
+<section class="panel"><h2>Derived chart</h2>
+<div class="legend"><span><i class="swatch dot"></i>Native state</span><span><i class="swatch cell"></i>Concurrent interpolation aid</span><span><i class="swatch edge"></i>Currently enabled directed step</span></div>
+<p class="hint"><strong>Route convention:</strong> only a routed edge, taken with the displayed memory, authorizes a move. Pale square interiors and line interiors are not additional native states. Crossings, diagonals, and a reset of memory at a waypoint do not authorize moves.</p>
+<div id="chart" class="chart-scroll"></div><div id="selection" class="hint" style="margin-top:9px">Select a native dot or enter its bitstring.</div>
+</section>
+<section class="panel"><h2>Active reading context</h2><div class="buttons"><button id="begin">Begin at start · reset</button><button id="restart" disabled>Restart witness</button><button id="next" disabled>Next witness step</button></div><div id="memory" class="memory status">No history has been started.</div><div id="stepStatus" class="hint" aria-live="polite"></div><p class="hint">The monitor remembers the longest suffix that is a proper prefix of a forbidden word. A dot labels the native state; the visible monitor value supplies the remaining context. This chart is a guide to the directed state expansion.</p></section>
+<section class="panel"><h2>Answer and native witness</h2><div id="answer" class="status" aria-live="polite">Load a source and choose endpoints.</div><div id="witness" class="route"></div><div id="replay" class="scroll-table"></div></section>
+</div>
+</main>
+<footer>Offline, exact discrete calculation. Demo limits: at most 40 events, a complete chart only when the minimum chain cover uses at most two chains and at most 2,000 native dots, and at most 20,000 reached state–memory–waypoint records per query. Exceeding a limit is reported as a display or search limit, never as an impossibility proof. Certificates record the source, all reached records, predecessor witnesses, and distance inequalities. No external libraries or network access are used.</footer>
+<script id="initial-query" type="application/json">SOURCE_AND_QUERY</script>
+<script id="native-path-app">
+(() => {
+"use strict";
+const MAX_EVENTS=40,MAX_DOTS=2000,MAX_SEARCH=20000,PITCH=64;
+const PRESETS={
+free:{events:["x","y"],requires:[],forbidden:[]},
+history:{events:["x","y"],requires:[],forbidden:[["00","01","11"],["11","01","00"]]},
+blocked:{events:["x","y"],requires:[],forbidden:[["01","11"],["10","11"]]},
+dag:{events:["a1","a2","a3","b1","b2","b3"],requires:[["a1","a2"],["a2","a3"],["b1","b2"],["b2","b3"],["b1","a2"],["a2","b3"]],forbidden:[]},
+changed:{events:["a1","a2","a3","b1","b2","b3"],requires:[["a1","a2"],["a2","a3"],["b1","b2"],["b2","b3"],["b1","a2"],["a2","b3"],["b2","a2"]],forbidden:[]}
+};
+const invariant=(condition,message)=>{if(!condition)throw Error(message);};
+const isSuffix=(word,suffix)=>suffix.length<=word.length&&suffix.every((x,i)=>x===word[word.length-suffix.length+i]);
+function monitorFor(forbidden){
+ const unique=new Map([["",[]]]);
+ for(const word of forbidden)for(let i=1;i<word.length;i++){const p=word.slice(0,i);unique.set(p.join("|"),p);}
+ const prefixes=[...unique.values()].sort((a,b)=>a.length-b.length||a.join("|").localeCompare(b.join("|")));
+ function advance(q,symbol){
+  invariant(Number.isInteger(q)&&q>=0&&q<prefixes.length,"Invalid monitor value.");
+  const candidate=prefixes[q].concat(symbol);
+  const bad=forbidden.find(f=>isSuffix(candidate,f));
+  if(bad)return {ok:false,bad:bad.slice()};
+  for(let j=prefixes.length-1;j>=0;j--)if(isSuffix(candidate,prefixes[j]))return {ok:true,q:j};
+  throw Error("The empty suffix must exist.");
+ }
+ return {prefixes,advance};
+}
+function compileSource(raw){
+ invariant(raw&&typeof raw==="object"&&!Array.isArray(raw),"The source must be a JSON object.");
+ const events=raw.events;
+ invariant(Array.isArray(events)&&events.length>=1&&events.length<=MAX_EVENTS,"Supply 1–40 event names.");
+ invariant(events.every(x=>typeof x==="string"&&x.trim().length>0),"Each event name must be a nonempty string.");
+ invariant(new Set(events).size===events.length,"Event names must be distinct.");
+ const n=events.length,index=new Map(events.map((x,i)=>[x,i]));
+ const requires=raw.requires??[],forbidden=raw.forbidden??[];
+ invariant(Array.isArray(requires)&&Array.isArray(forbidden),"requires and forbidden must be arrays.");
+ const direct=[];const directKeys=new Set();
+ for(const edge of requires){invariant(Array.isArray(edge)&&edge.length===2&&index.has(edge[0])&&index.has(edge[1]),"Each prerequisite must name two declared events.");const a=index.get(edge[0]),b=index.get(edge[1]),key=a+","+b;if(!directKeys.has(key)){direct.push([a,b]);directKeys.add(key);}}
+ const less=Array.from({length:n},()=>Array(n).fill(false));
+ for(const [a,b]of direct)less[a][b]=true;
+ for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(less[i][k])for(let j=0;j<n;j++)if(less[k][j])less[i][j]=true;
+ invariant(!less.some((row,i)=>row[i]),"The prerequisites have a directed cycle; this source does not define a prerequisite partial order.");
+ const isNative=v=>typeof v==="string"&&v.length===n&&/^[01]+$/.test(v)&&direct.every(([a,b])=>v[b]!=="1"||v[a]==="1");
+ for(const f of forbidden){invariant(Array.isArray(f)&&f.length>=2,"Every forbidden word must list at least two native states.");for(const v of f)invariant(isNative(v),"Forbidden word uses a nonnative bitstring: "+String(v));}
+ // A maximum matching of strict comparabilities gives a minimum chain cover.
+ const matchRight=Array(n).fill(-1);
+ function augment(i,seen){for(let j=0;j<n;j++)if(less[i][j]&&!seen[j]){seen[j]=true;if(matchRight[j]===-1||augment(matchRight[j],seen)){matchRight[j]=i;return true;}}return false;}
+ for(let i=0;i<n;i++)augment(i,Array(n).fill(false));
+ const next=Array(n).fill(-1);for(let j=0;j<n;j++)if(matchRight[j]!==-1)next[matchRight[j]]=j;
+ const chains=[];for(let s=0;s<n;s++)if(matchRight[s]===-1){const chain=[];for(let x=s;x!==-1;x=next[x])chain.push(x);chains.push(chain);}
+ invariant(chains.flat().length===n,"Chain derivation failed.");
+ const points=[],pointMap=new Map();
+ let chartLimit=null;
+ if(chains.length>2)chartLimit="The minimum chain cover has "+chains.length+" chains. This two-axis viewer cannot display the complete native state set. Bitstring queries still use the exact native rules, subject to the search limit.";
+ else{
+  const c0=chains[0],c1=chains[1]??[];
+  for(let i=0;i<=c0.length;i++)for(let j=0;j<=c1.length;j++){const bits=Array(n).fill("0");for(const x of c0.slice(0,i))bits[x]="1";for(const x of c1.slice(0,j))bits[x]="1";const v=bits.join("");if(isNative(v)){const p={v,i,j};points.push(p);pointMap.set(v,p);}}
+  if(points.length>MAX_DOTS)chartLimit="The complete chart would have "+points.length+" native dots, exceeding this viewer's limit of "+MAX_DOTS+".";
+ }
+ function neighbours(v){invariant(isNative(v),"Cannot move from a nonnative state.");const out=[];for(let i=0;i<n;i++){const w=v.slice(0,i)+(v[i]==="0"?"1":"0")+v.slice(i+1);if(isNative(w))out.push(w);}return out;}
+ const source={events:events.slice(),requires:direct.map(([a,b])=>[events[a],events[b]]),forbidden:forbidden.map(f=>f.slice())};
+ return {source,events,n,direct,less,chains,points,pointMap,chartLimit,isNative,neighbours,monitor:monitorFor(forbidden)};
+}
+const stateKey=s=>s.v+"|"+s.q+"|"+(s.seen?"1":"0");
+function firstState(model,v,via){
+ invariant(model.isNative(v),"Start is not a native state: "+v);
+ const first=model.monitor.advance(0,v);invariant(first.ok,"The initial state itself is forbidden: "+v);
+ return {v,q:first.q,seen:via===null||v===via};
+}
+function successors(model,s,via){
+ const out=[];for(const v of model.neighbours(s.v)){const update=model.monitor.advance(s.q,v);if(update.ok)out.push({v,q:update.q,seen:s.seen||v===via});}return out;
+}
+function routeFrom(records,key){const route=[];for(let at=key;at!==null;at=records.get(at).parent)route.push(records.get(at).state);return route.reverse();}
+function verifySearch(model,initial,via,records){
+ const startKey=stateKey(initial);invariant(records.has(startKey),"Certificate omits its start.");
+ for(const [key,rec]of records){invariant(key===stateKey(rec.state),"Certificate key mismatch.");invariant(Number.isInteger(rec.distance)&&rec.distance>=0,"Invalid distance.");
+  if(key===startKey)invariant(rec.distance===0&&rec.parent===null,"Invalid initial certificate record.");
+  else{invariant(records.has(rec.parent),"Missing predecessor.");const p=records.get(rec.parent);invariant(p.distance+1===rec.distance,"Incorrect predecessor distance.");invariant(successors(model,p.state,via).some(t=>stateKey(t)===key),"Predecessor is not an enabled edge.");}
+  for(const t of successors(model,rec.state,via)){const target=records.get(stateKey(t));invariant(target!==undefined,"Reachable-set certificate is not closed.");invariant(target.distance<=rec.distance+1,"Distance inequality fails.");}
+ }
+ return true;
+}
+function query(model,start,goal,via=null,limit=MAX_SEARCH){
+ invariant(model.isNative(goal),"Target is not a native state: "+goal);
+ invariant(via===null||model.isNative(via),"Waypoint is not a native state: "+via);
+ const initial=firstState(model,start,via),key=stateKey(initial);
+ const records=new Map([[key,{state:initial,distance:0,parent:null}]]),queue=[key];
+ for(let front=0;front<queue.length;front++){const from=queue[front],rec=records.get(from);for(const t of successors(model,rec.state,via)){const k=stateKey(t);if(!records.has(k)){invariant(records.size<limit,"Search limit reached ("+limit+" records). No absence or optimality conclusion has been issued.");records.set(k,{state:t,distance:rec.distance+1,parent:from});queue.push(k);}}}
+ verifySearch(model,initial,via,records);
+ let globalKey=null,viaKey=null;
+ for(const [k,r]of records)if(r.state.v===goal){if(globalKey===null||r.distance<records.get(globalKey).distance)globalKey=k;if(r.state.seen&&(viaKey===null||r.distance<records.get(viaKey).distance))viaKey=k;}
+ const globalDistance=globalKey===null?null:records.get(globalKey).distance,viaDistance=viaKey===null?null:records.get(viaKey).distance;
+ const route=viaKey===null?[]:routeFrom(records,viaKey);
+ const ids=new Map([...records.keys()].map((k,i)=>[k,i]));
+ const certificate={schema:"path-search.v1",source:model.source,start,goal,via,prefix:[start],records:[...records].map(([k,r])=>({state:r.state.v,memory:model.monitor.prefixes[r.state.q].slice(),visited:r.state.seen,distance:r.distance,parent:r.parent===null?null:ids.get(r.parent)})),route:route.map(s=>ids.get(stateKey(s))),answer:viaDistance,display_summary:{global_distance:globalDistance,via_distance:viaDistance,globally_shortest_via:globalDistance!==null&&viaDistance===globalDistance},semantics:{moves:"toggle one event while preserving prerequisites",history:"never reset at intermediate states",memory:"longest proper forbidden-prefix suffix",closure:"all enabled successors of every recorded state are recorded",distance_check:"start is 0; predecessor adds 1; every enabled edge u->v satisfies d(v)<=d(u)+1"},verified:true};
+ return {globalDistance,viaDistance,route,records,certificate};
+}
+function checkHistory(model,word){
+ invariant(Array.isArray(word)&&word.length>0,"Enter at least one native state.");
+ const replay=[];let q=0;
+ for(let i=0;i<word.length;i++){
+  const v=word[i];if(!model.isNative(v))return {ok:false,index:i,message:"State "+(i+1)+" is not native: "+v,replay};
+  if(i>0&&!model.neighbours(word[i-1]).includes(v))return {ok:false,index:i,message:"Step "+i+" does not change exactly one permitted event: "+word[i-1]+" → "+v,replay};
+  const u=model.monitor.advance(q,v);if(!u.ok)return {ok:false,index:i,message:"Forbidden consecutive word ends at state "+(i+1)+": "+u.bad.join(" → "),bad:u.bad,replay};
+  q=u.q;replay.push({v,q});
+ }
+ return {ok:true,replay,message:"Legal history: "+(word.length-1)+" moves. Every transition and forbidden-word check passed."};
+}
+function eventStep(model,a,b){const i=[...a].findIndex((x,j)=>x!==b[j]);invariant(i>=0,"A move must change an event.");return (b[i]==="1"?"add ":"remove ")+model.events[i];}
+globalThis.NativePaths={compileSource,monitorFor,firstState,successors,stateKey,query,checkHistory,verifySearch,eventStep,PRESETS,MAX_SEARCH};
+if(typeof document==="undefined")return;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let model=null,mode="start",active=null,solution=null,replayIndex=0,blocked=null;
+function status(id,text,kind=""){const el=$(id);el.textContent=text;el.className="status"+(kind?" "+kind:"");}
+function memoryText(q){const p=model.monitor.prefixes[q];return "q"+q+": "+(p.length?p.join(" → "):"ε");}
+function stateDescription(v){const done=model.events.filter((_,i)=>v[i]==="1");return v+" · completed {"+done.join(", ")+"}";}
+function fields(){return {start:$("start").value.trim(),goal:$("goal").value.trim(),via:$("via").value.trim()||null};}
+function invalidateQuery(){if(!solution)return;solution=null;$("download").disabled=true;$("restart").disabled=true;$("next").disabled=true;$("witness").textContent="";$("replay").innerHTML="";status("answer","Query changed. Find a shortest route for these endpoints. The active reading history has not been reset.");}
+function loadPreset(){const name=$("preset").value;$("source").value=JSON.stringify(PRESETS[name],null,2);derive(name);}
+function derive(presetName=null){
+ try{model=compileSource(JSON.parse($("source").value));active=null;solution=null;blocked=null;$("solve").disabled=false;$("download").disabled=true;$("restart").disabled=true;$("next").disabled=true;
+  $("start").value="0".repeat(model.n);$("goal").value="1".repeat(model.n);$("via").value=presetName==="history"?"01":presetName==="dag"?"110100":"";
+  $("trace").value=model.n===2?"00 01 11":"0".repeat(model.n);
+  const chartSummary=model.chartLimit?model.chartLimit:model.points.length+" native states derived; all are shown.";
+  status("sourceStatus",model.n+" events; "+model.direct.length+" prerequisite rules; "+model.chains.length+" chains; "+model.monitor.prefixes.length+" monitor suffixes. "+chartSummary);
+  $("chains").innerHTML=model.chains.map((chain,i)=>"<p><strong>Chain "+(i+1)+":</strong> "+chain.map(x=>esc(model.events[x])).join(" &lt; ")+"</p>").join("")+"<p>Derived from transitive comparabilities by maximum bipartite matching. Coordinates are completed-prefix lengths, not arbitrary placements.</p>";
+  status("answer","Source loaded. Choose endpoints, then find a route.");$("witness").textContent="";$("replay").innerHTML="";$("memory").textContent="No history has been started.";$("stepStatus").textContent="";status("traceStatus","Enter a state sequence to inspect every native step and history restriction.");renderChart();
+ }catch(e){model=null;active=null;solution=null;$("chart").textContent="The source has not been derived.";$("chains").textContent="";$("solve").disabled=true;$("download").disabled=true;$("restart").disabled=true;$("next").disabled=true;$("witness").textContent="";$("replay").innerHTML="";$("memory").textContent="No valid source is loaded.";status("answer","Derive a valid native source before asking a query.","bad");status("sourceStatus",e.message,"bad");}
+}
+function renderChart(){
+ if(!model)return;
+ if(model.chartLimit){$("chart").innerHTML="<p style='padding:20px'>"+esc(model.chartLimit)+"</p>";return;}
+ const c0=model.chains[0],c1=model.chains[1]??[],left=90,top=48,bottom=100,width=left+c0.length*PITCH+90,height=top+c1.length*PITCH+bottom;
+ const xy=p=>[left+p.i*PITCH,top+(c1.length-p.j)*PITCH];const at=new Map(model.points.map(p=>[p.i+","+p.j,p]));
+ const line=(a,b,extra="")=>{const [x1,y1]=xy(a),[x2,y2]=xy(b);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra}/>`;};
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Exact native-state chart; coordinates count completed events in two prerequisite chains"><defs><marker id="stepArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2c8059"/></marker></defs>`;
+ for(const p of model.points)if(at.has((p.i+1)+","+p.j)&&at.has(p.i+","+(p.j+1))&&at.has((p.i+1)+","+(p.j+1))){const [x,y]=xy(p);s+=`<rect x="${x}" y="${y-PITCH}" width="${PITCH}" height="${PITCH}" fill="#e8f0f8"><title>Concurrent interpolation aid. No native state at its center. Only context-checked edge steps authorize moves.</title></rect>`;}
+ for(const p of model.points)for(const [i,j]of[[p.i+1,p.j],[p.i,p.j+1]]){const q=at.get(i+","+j);if(q)s+=line(p,q,'stroke="#9caebe" stroke-width="2"');}
+ if(active){for(let i=1;i<active.path.length;i++){const a=model.pointMap.get(active.path[i-1]),b=model.pointMap.get(active.path[i]);if(a&&b)s+=line(a,b,'stroke="#1c65ae" stroke-width="4" opacity=".6"');}
+  for(const t of successors(model,{v:active.v,q:active.q,seen:true},null)){const a=model.pointMap.get(active.v),b=model.pointMap.get(t.v);if(a&&b){const [ax,ay]=xy(a),[bx,by]=xy(b),dx=(bx-ax)/PITCH,dy=(by-ay)/PITCH;s+=`<line x1="${ax+dx*10}" y1="${ay+dy*10}" x2="${bx-dx*11}" y2="${by-dy*11}" stroke="#2c8059" stroke-width="3" marker-end="url(#stepArrow)"/>`;}}
+ }
+ if(blocked){const a=model.pointMap.get(blocked.from),b=model.pointMap.get(blocked.to);if(a&&b)s+=line(a,b,'stroke="#b03731" stroke-width="4" stroke-dasharray="6 4"');}
+ const f=fields();
+ for(const p of model.points){const [x,y]=xy(p),tags=[];if(p.v===f.start)tags.push("S");if(p.v===f.goal)tags.push("T");if(p.v===f.via)tags.push("W");const fill=active&&p.v===active.v?"#218456":"#193e5d";const dotLabel=model.n<=8?p.v:p.i+","+p.j;s+=`<g class="native-dot" data-state="${p.v}" tabindex="0" role="button" aria-label="${esc(stateDescription(p.v))}"><title>${esc(stateDescription(p.v))}</title><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="${active&&p.v===active.v?7:5}" fill="${fill}"/>${tags.length?`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#b06b13" stroke-width="2"/><text x="${x+14}" y="${y+5}" font-size="11" fill="#865512">${tags.join("/")}</text>`:""}<text x="${x+12}" y="${y-12}" text-anchor="start" font-family="ui-monospace,monospace" font-size="11" fill="#20384d" paint-order="stroke" stroke="#fcfdff" stroke-width="3" stroke-linejoin="round">${esc(dotLabel)}</text></g>`;}
+ const baseY=top+c1.length*PITCH;
+ for(let i=0;i<=c0.length;i++)s+=`<text x="${left+i*PITCH}" y="${baseY+32}" text-anchor="middle" font-size="12" fill="#4d6478">${i}</text>`;
+ for(let j=0;j<=c1.length;j++)s+=`<text x="${left-30}" y="${top+(c1.length-j)*PITCH+4}" text-anchor="end" font-size="12" fill="#4d6478">${j}</text>`;
+ s+=`<text x="${left}" y="${baseY+66}" font-size="12" fill="#304e69">Chain 1 prefix length</text><text x="16" y="16" font-size="12" fill="#304e69">Chain 2 prefix length</text></svg>`;
+ $("chart").innerHTML=s;
+ for(const node of $("chart").querySelectorAll(".native-dot")){node.addEventListener("click",()=>pick(node.dataset.state));node.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(node.dataset.state);}});}
+}
+function showActive(){if(!active)return;$("memory").textContent=stateDescription(active.v)+"\nMemory "+memoryText(active.q)+"\nHistory: "+active.path.join(" → ");renderChart();}
+function begin(){try{invariant(model,"Derive a source first.");const start=fields().start,s=firstState(model,start,null);active={v:s.v,q:s.q,path:[s.v],memories:[s.q]};blocked=null;$("stepStatus").textContent="Fresh history explicitly started. Use Take a step and click an adjacent dot.";showActive();}catch(e){$("stepStatus").textContent=e.message;}}
+function pick(v){$("selection").textContent=stateDescription(v);if(mode!=="step"){if($(mode).value!==v)invalidateQuery();$(mode).value=v;renderChart();return;}try{invariant(active,"Click Begin at start before taking a step.");invariant(model.neighbours(active.v).includes(v),"Choose a native dot joined to the current dot by one edge.");const next=model.monitor.advance(active.q,v);if(!next.ok){blocked={from:active.v,to:v};$("stepStatus").textContent="Blocked: "+next.bad.join(" → ")+" is forbidden. The active context has not changed.";renderChart();return;}const description=eventStep(model,active.v,v);active={v,q:next.q,path:active.path.concat(v),memories:active.memories.concat(next.q)};blocked=null;$("stepStatus").textContent="Accepted: "+description+". Memory advanced without reset.";showActive();}catch(e){$("stepStatus").textContent=e.message;}}
+function solve(){try{invariant(model,"Derive a source first.");const f=fields();solution=query(model,f.start,f.goal,f.via);$("download").disabled=false;$("restart").disabled=solution.route.length===0;$("next").disabled=solution.route.length<=1;blocked=null;
+ let text="";if(solution.globalDistance===null)text="No legal route reaches the target from this starting history.";else if(solution.viaDistance===null)text="Shortest unrestricted route: "+solution.globalDistance+" moves. No legal route visits the required intermediate state and then reaches the target.";else{text="Shortest unrestricted route: "+solution.globalDistance+" moves. "+(f.via?"Shortest route visiting "+f.via+": "+solution.viaDistance+" moves. ":"");if(f.via)text+=solution.viaDistance===solution.globalDistance?"A globally shortest route through that state exists.":"No globally shortest route goes through that state; the constrained route is longer.";}
+ text+=" Closed reachable set: "+solution.records.size+" state–memory–waypoint records. Predecessors, closure, and every edge distance inequality were verified.";status("answer",text,solution.viaDistance===null?"bad":"good");
+ $("witness").textContent=solution.route.length?"Native witness: "+solution.route.map(s=>s.v).join(" → "):"The downloadable certificate proves the requested target is absent from the closed reachable set.";
+ $("replay").innerHTML=solution.route.length?"<table><thead><tr><th>Step</th><th>Native state</th><th>Event</th><th>Memory after step</th><th>Waypoint visited</th></tr></thead><tbody>"+solution.route.map((s,i)=>"<tr><td>"+i+"</td><td>"+s.v+"</td><td>"+esc(i?eventStep(model,solution.route[i-1].v,s.v):"start")+"</td><td>"+esc(memoryText(s.q))+"</td><td>"+(f.via?(s.seen?"yes":"no"):"not required")+"</td></tr>").join("")+"</tbody></table>":"";
+ if(solution.route.length)restartWitness();else renderChart();
+ }catch(e){solution=null;$("download").disabled=true;$("restart").disabled=true;$("next").disabled=true;$("witness").textContent="";$("replay").innerHTML="";status("answer",e.message,"bad");}}
+function restartWitness(){if(!solution||!solution.route.length)return;replayIndex=0;const s=solution.route[0];active={v:s.v,q:s.q,path:[s.v],memories:[s.q]};blocked=null;$("next").disabled=solution.route.length<=1;$("stepStatus").textContent="Witness started in its stated initial context. No waypoint will reset memory.";showActive();}
+function nextWitness(){try{invariant(solution&&solution.route.length,"First solve a query with a witness.");invariant(replayIndex+1<solution.route.length,"The witness is complete.");invariant(active&&active.path.length===replayIndex+1&&active.path.every((v,i)=>v===solution.route[i].v)&&active.q===solution.route[replayIndex].q,"The active history differs from the witness. Use Restart witness to begin that witness explicitly.");const target=solution.route[++replayIndex];const u=model.monitor.advance(active.q,target.v);invariant(u.ok&&u.q===target.q&&model.neighbours(active.v).includes(target.v),"Witness step failed validation.");active={v:target.v,q:target.q,path:active.path.concat(target.v),memories:active.memories.concat(target.q)};$("stepStatus").textContent="Accepted witness step "+replayIndex+". Memory advanced without reset.";$("next").disabled=replayIndex+1===solution.route.length;showActive();}catch(e){$("stepStatus").textContent=e.message;}}
+function checkTraceUI(){try{invariant(model,"Derive a source first.");const word=$("trace").value.trim().split(/\s+/).filter(Boolean),result=checkHistory(model,word);status("traceStatus",result.message,result.ok?"good":"bad");if(result.replay.length){const last=result.replay.at(-1);active={v:last.v,q:last.q,path:result.replay.map(s=>s.v),memories:result.replay.map(s=>s.q)};blocked=result.ok?null:{from:last.v,to:word[result.index]};showActive();$("stepStatus").textContent=result.ok?"Complete proposed history accepted.":"Only the legal prefix is active. The rejected step was not taken.";}else{active=null;blocked=null;$("memory").textContent="The proposed history has no legal initial state.";$("stepStatus").textContent="No move has been taken.";renderChart();}}catch(e){status("traceStatus",e.message,"bad");}}
+$("loadPreset").addEventListener("click",loadPreset);$("derive").addEventListener("click",()=>derive());$("solve").addEventListener("click",solve);$("begin").addEventListener("click",begin);$("restart").addEventListener("click",restartWitness);$("next").addEventListener("click",nextWitness);$("checkTrace").addEventListener("click",checkTraceUI);
+for(const button of $("modes").querySelectorAll("button"))button.addEventListener("click",()=>{mode=button.dataset.mode;for(const b of $("modes").querySelectorAll("button"))b.classList.toggle("selected",b===button);});
+for(const id of["start","goal","via"])$(id).addEventListener("input",()=>{invalidateQuery();renderChart();});
+$("source").addEventListener("input",()=>{model=null;active=null;solution=null;$("solve").disabled=true;$("download").disabled=true;$("restart").disabled=true;$("next").disabled=true;$("chart").textContent="Source edits are pending. Select Derive from source to construct the chart.";$("chains").textContent="";$("witness").textContent="";$("replay").innerHTML="";$("memory").textContent="No history is active for the edited source.";status("sourceStatus","Source edits have not been derived.");status("answer","Derive the edited native rules before asking a new query.");});
+$("download").addEventListener("click",()=>{if(!solution)return;const blob=new Blob([JSON.stringify(solution.certificate,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="native-route.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+const initial = JSON.parse(document.getElementById("initial-query").textContent);
+$("source").value = JSON.stringify(initial.source, null, 2);
+derive();
+if (model) {
+  $("start").value = initial.start;
+  $("goal").value = initial.goal;
+  $("via").value = initial.via ?? "";
+  renderChart();
+  solve();
+}
+})();
+</script>
+</body>
+</html>

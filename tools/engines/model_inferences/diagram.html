@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inference across models</title>
+<style>
+body{font:1rem/1.5 system-ui;color:#1a313d;max-width:62rem;margin:2rem auto;padding:0 1rem}
+label{display:block;margin:.6rem 0}select{font:inherit;max-width:100%}#marks{display:flex;gap:1rem;flex-wrap:wrap}
+.group{border:2px solid #16715a;border-radius:1rem;padding:.6rem 1rem;display:grid;gap:.3rem}
+</style>
+<h1>Inference across models</h1>
+<form id="probes"></form>
+<label>Reading <select id="rule"></select></label>
+<p id="verdict" aria-live="polite"></p>
+<label>Possible assignment <select id="world"></select></label>
+<p>Labels in the same enclosure have the same native value in this assignment.</p>
+<div id="marks"></div>
+<script>
+const data = /* REPORT */;
+const element = id => document.getElementById(id);
+const symbol = {eq:"=", neq:"≠", leq:"≤", nleq:"≰"};
+const filters = [];
+const rules = element("rule"), worlds = element("world");
+for (const probe of data.probes) {
+    const label = document.createElement("label"), select = document.createElement("select");
+    label.textContent = probe.id + " ";
+    for (const [value,text] of [["","unobserved"],["1","true"],["0","false"]]) select.add(new Option(text,value));
+    label.append(select); element("probes").append(label);
+    filters.push([probe.id,select]); select.addEventListener("change", update);
+}
+for (const [index,rule] of data.candidates.entries())
+    rules.add(new Option(rule.display_left+" "+symbol[rule.relation]+" "+rule.display_right,index));
+function showAssignment() {
+    const marks = element("marks");
+    marks.replaceChildren();
+    if (worlds.selectedIndex < 0) return;
+    const assignment = data.worlds.find(w => w.id === Number(worlds.value));
+    const blocks = new Map();
+    for (const [name,value] of Object.entries(assignment.display_values)) {
+        if (!blocks.has(value)) {
+            const group = document.createElement("div");
+            group.className = "group"; group.textContent = "Value "+value; blocks.set(value,group); marks.append(group);
+        }
+        const label = document.createElement("span"); label.textContent=name; blocks.get(value).append(label);
+    }
+}
+function update() {
+    const survivors = data.worlds.filter(w => filters.every(([id,input]) =>
+        input.value === "" || w.probe_values[id] === (input.value === "1")));
+    const rule = data.candidates[rules.selectedIndex];
+    const supported = new Set(rule ? rule.positive_worlds : []);
+    const count = survivors.filter(w => supported.has(w.id)).length;
+    const message = !survivors.length ? "No lawful assignment realizes these observations." :
+        !rule ? "No comparison was requested." :
+        count === survivors.length ? "Every surviving assignment licenses this reading." :
+        count === 0 ? "Every surviving assignment refutes this reading." :
+        "The surviving assignments disagree. Inspect a supporting and a refuting assignment.";
+    element("verdict").textContent = message+" ("+survivors.length+" possible assignments)";
+    worlds.replaceChildren();
+    for (const w of survivors) {
+        const status = !rule ? "" : supported.has(w.id) ? " · supports" : " · refutes";
+        worlds.add(new Option("Quotient "+w.id+status,w.id));
+    }
+    showAssignment();
+}
+rules.addEventListener("change",update); worlds.addEventListener("change",showAssignment); update();
+</script>

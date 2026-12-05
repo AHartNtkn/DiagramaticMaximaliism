@@ -1,0 +1,58 @@
+{
+  "generators": [
+    {
+      "name": "four positions",
+      "size": 4,
+      "operations": {
+        "step": {
+          "arity": 1,
+          "table": [
+            1,
+            2,
+            3,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "variables": [
+    "x"
+  ],
+  "observations": {},
+  "display": {
+    "x": "x",
+    "once": [
+      "step",
+      "x"
+    ],
+    "twice": [
+      "step",
+      [
+        "step",
+        "x"
+      ]
+    ],
+    "thrice": [
+      "step",
+      [
+        "step",
+        [
+          "step",
+          "x"
+        ]
+      ]
+    ]
+  },
+  "candidate_relations": [
+    "eq"
+  ],
+  "probes": [
+    {
+      "id": "two-step return",
+      "relation": "eq",
+      "left": "x",
+      "right": "twice"
+    }
+  ]
+}

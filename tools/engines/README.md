@@ -37,6 +37,8 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive positions and return native witnesses for legal routes | [Native path spaces](native_path_spaces/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q169.md) |
+| Derive messages that implement a coupled operation and decode them at the native registers | [Cooperating marks](cooperating_marks/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q162.md) |
 | Derive register meanings and independent local operations on marks | [Reader operations](reader_operations/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q155.md) |
 | Derive threshold marks and group them into a minimum number of rulers | [Instance languages](instance_languages/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q150.md) |
 | Find alternative geometric carriers for finite sorts, operations and tasks under a declared grammar | [Uniform substrate synthesis](../substrate_synthesizer/README.md) | [Construction and scope](../../archive/docs/research/addressed/Q55.md) |
@@ -58,6 +60,10 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive a calibration trial and compare the repairs its outcomes warrant | [Inspection calibration](inspection_calibration/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q168.md) |
+| Find small executable summaries and the least native state needed to realize them | [Operation summaries](operation_summaries/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q167.md) |
+| Derive alternative quotient meanings and compare their native uses | [Repair interpretations](repair_interpretations/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q165.md) |
+| Derive what must be observed and retained before a destructive reading | [Destructive inspections](destructive_inspections/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q163.md) |
 | Choose and replay refinements that warrant a native answer | [Refinement readings](refinement_readings/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q161.md) |
 | Find compatible plural selections and retain a chosen branch through motion | [Joint choices](joint_choices/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q160.md) |
 | Reconstruct joint interpretations across independently named views | [View dictionaries](view_dictionaries/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q158.md) |
@@ -98,6 +104,8 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive uniform comparison marks with guards and pointed countermodels | [Model inferences](model_inferences/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q166.md) |
+| Derive continuation tests and read their distinguishing native actions | [Continuation assertions](continuation_assertions/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q164.md) |
 | Derive reusable equations or congruences from native premises and operations | [Auxiliary assertions](auxiliary_assertions/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q159.md) |
 | Derive what a graphical fragment must expose for legal substitution | [Open deductions](open_deductions/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q153.md) |
 | Derive compatible witness panels or a positive evaluation argument | [Representative arguments](representative_arguments/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q148.md) |

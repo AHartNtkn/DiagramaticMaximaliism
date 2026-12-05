@@ -11,6 +11,8 @@ import sys
 # The current result and its evidence come from the mathematical engine index.
 TASKS = {
     "readings": ("Decide what objects, distinctions or questions to expose", {
+        "operation_summaries": "Finite native operation tables with a summary and exact realization objective",
+        "destructive_inspections": "One changing binary specimen, linear inspections and a terminal destructive opening",
         "refinement_readings": "Fixed affine specimen, priced nested interval probes and a sign or witness task",
         "subject_activities": "A finite graph, indexed vectors or a truth table, with an interval-selection budget",
         "selection_identities": "Finite typed operations and native observations on selectable records",
@@ -25,6 +27,8 @@ TASKS = {
         "pinned_readings": "Affine laws, affine or supported quadratic readings, a specimen and selected locks",
     }),
     "represent": ("Choose coordinates, marks or a display medium", {
+        "native_path_spaces": "Finite prerequisite order, reversible single moves and optional forbidden state histories",
+        "cooperating_marks": "Affine operations over binary registers and permitted communication channels",
         "reader_operations": "Finite carriers with native operation tables or a factored divisor domain",
         "instance_languages": "Shortest-path distance matrix of a partial cube, or finite lattice operations",
         "substrate_synthesizer": "Finite sorts, relation tuples, operation rows and tasks",
@@ -42,6 +46,7 @@ TASKS = {
         "spatial_primitives": "Finite operation table, lattice or incidence data and target primitive",
     }),
     "connect": ("Relate objects, translate readings or compose local views", {
+        "repair_interpretations": "Finite motion permutations or finite save-and-return observations, with downstream uses and storage budgets",
         "joint_choices": "Oriented polygonal cells, a free cyclic relabelling and circle-valued answers",
         "view_dictionaries": "Prerequisite relations and lattice operations, or vertex incidence and edge overlap",
         "compatible_choices": "Finite affine witness constraints or compatible plane fields on a triangulated surface",
@@ -75,6 +80,8 @@ TASKS = {
         "proof_dragging": "Calculus, constructors, guarded rules, legal handles and a goal predicate",
     }),
     "reason": ("Build or inspect a proof, calculus or counterexample", {
+        "model_inferences": "Finite algebras generating a variety, named terms, observations and permitted probes",
+        "continuation_assertions": "Forest insertions or word removals and a reading that can fail to survive the next action",
         "auxiliary_assertions": "Cyclic translations, affine static constructions, or total affine updates with a polynomial feature degree",
         "open_deductions": "Typed lexical templates or guarded calculations with limited resources",
         "representative_arguments": "Graph patterns or exact evaluation identities and a fresh instance",
@@ -98,6 +105,7 @@ TASKS = {
         "visual_counterexamples": "Claim, domain and search bounds in a supported refutation family",
     }),
     "quality": ("Judge a proposed drawing and what a reader can distinguish", {
+        "inspection_calibration": "Task, physical layouts and readings of a registered threshold instrument",
         "redraw_inspections": "Native emissions, permitted redraws and grounded material measurements",
         "visual_relationships": "Calibrated raw depictions and native readings in a finite affine model",
         "candidate_auditor": "Candidate with finite states, gestures, readings and visible cues",
@@ -193,6 +201,16 @@ def method_records(registry, tools_dir):
 # Entries outside the engine registry use their own public commands. A worked
 # program can exercise several methods without defining a general conversion.
 DIRECT = {
+    "summary_inferences": ("reusable workflow", "represent laws readings",
+                           "A finite algebra, a derived summary and a proposed native comparison",
+                           "Test a law from summary marks on the original operations and the intended model classes",
+                           "python3 tools/engines/operation_summaries/summary_inferences.py",
+                           "tools/engines/operation_summaries/README.md#does-an-equation-on-the-marks-hold-on-native-objects"),
+    "lattice_routes": ("reusable workflow", "represent connect readings",
+                       "Finite lattice tables and desired waypoints in its reversible cover moves",
+                       "Translate cover moves into prerequisite events or exhibit a missing intermediate position",
+                       "python3 tools/engines/native_path_spaces/lattice_routes.py",
+                       "tools/engines/native_path_spaces/README.md#derive-a-route-directly-from-lattice-tables"),
     "displayed_graph": ("reusable workflow", "readings connect quality",
                         "Selected edge overlap data and a disk-and-port drawing of the same connected graph",
                         "Resolve a joint reading by measuring the drawing and comparing candidate dictionaries",
@@ -273,6 +291,8 @@ DIRECT = {
 # Each key is a documented program, and only named participants consume or
 # produce data in that specific program. A listed pair is not an arbitrary API.
 WORKFLOW_MEMBERS = {
+    "summary_inferences": ("operation_summaries", "model_inferences"),
+    "lattice_routes": ("view_dictionaries", "native_path_spaces"),
     "displayed_graph": ("redraw_inspections", "view_dictionaries"),
     "ruler_bookmarks": ("instance_languages", "selection_identities"),
     "subject": ("action_views", "witness_layouts", "carrier_readings", "text_contrast",

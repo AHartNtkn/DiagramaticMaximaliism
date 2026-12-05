@@ -1,5 +1,7 @@
 # Addressed research
 
+[Cooperating marks](Q162.md) · [Inspections of one changing object](Q163.md) · [Assertions for future actions](Q164.md) · [Repairs compared by later use](Q165.md) · [Graphical inferences across models](Q166.md) · [Native summaries and exact implementations](Q167.md) · [Calibrating a diagram choice](Q168.md) · [Placement and native route semantics](Q169.md)
+
 [Reader operations](Q155.md) · [Inspections under redraw](Q156.md) · [Activities from entailment](Q157.md) · [Dictionaries between views](Q158.md) · [Auxiliary assertions](Q159.md) · [Persistent joint choices](Q160.md) · [Refinable readings](Q161.md)
 
 [Representative arguments](Q148.md) · [Compatible choices](Q149.md) · [Instance languages](Q150.md) · [Visible evidence](Q151.md) · [Clarifications](Q152.md) · [Open deductions](Q153.md) · [Selectable identities](Q154.md)
