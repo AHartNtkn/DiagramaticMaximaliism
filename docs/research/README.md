@@ -2,13 +2,13 @@
 
 ## Highest priorities
 
-New research is devoted to **deriving a novel visual language from a specified mathematical subject**. The desired output is a convention somebody can use to construct and read fresh drawings. The central commission asks how to derive such conventions, including how views of the same object or of related objects fit together. [Discover a family of graphical conventions](open/Q128-request-02.md)
+New research focuses exclusively on **creating novel diagrams from a specified mathematical subject**. The central question is how the mathematics guides the choice of what to depict and how to arrange it. The result may be a single diagram tailored to one object or insight. Linked views and reusable visual languages are also valuable outcomes. [Research plan](plan.md)
 
-Two running investigations can contribute directly when their constructions yield a reusable language: deriving spatial relations and reference marks for depicting objects, and deriving the visible pieces and rules of a graphical argument. [Spatial conventions](open/Q174-request-01.md) · [Graphical reasoning](open/Q173-request-01.md)
+Among the issued briefs, one asks how to derive a family of depictions. The work on spatial relations and graphical reasoning can also explain how to construct a figure for a particular object or argument. [Related depictions](open/Q128-request-02.md) · [Spatial references](open/Q174-request-01.md) · [Graphical arguments](open/Q173-request-01.md)
 
 ## All open requests
 
-This is the intake list for issued briefs. Research already under way continues under the published terms. Only language creation is a priority for new commissions or followups.
+This is the intake list for issued briefs. Research already under way continues under the published terms. Only diagram creation is a priority for new commissions or followups.
 
 | Design decision | What a resolution would make possible |
 | --- | --- |

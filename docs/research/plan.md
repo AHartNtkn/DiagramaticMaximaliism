@@ -1,26 +1,22 @@
 # Research plan
 
-## From a specified subject to a novel visual language
+## From a specified subject to a novel diagram
 
-Start with what defines the subject and what, if anything, a designer already wants to understand. Leave the subject-specific visual vocabulary, interpretation of space, and rules for making or reading an expression to the construction. General drawing materials or physical operations can be supplied. The language is novel in the relevant design sense when its consequential conventions are outputs of the method; independent rediscovery of a familiar notation can meet that test.
-
-The immediate research question is how a native structural fact can determine such a convention. Record the choice it resolves, use the rule to generate a fresh inscription, and recover a native object, relation, operation or reason through that inscription. Where a subject admits several useful conventions, show which distinctions each exposes and how information can travel between them.
+Begin with the mathematical subject and, when one is given, the aspect someone wants to understand. Ask what to draw, how to arrange it, and what the reader can see or infer through that arrangement. A single drawing that exposes a consequential relationship in one fixed object can fully serve its purpose. A method may also produce a figure that explains one proof, several related views, or conventions for a visual language.
 
 ## Evidence of a robust theory
 
-- **Generativity.** Starting with an independently specified subject, derive reusable formation and interpretation rules. Show how someone can use them on an unfamiliar instance without an author preparing a new renderer or supplying the answer.
-- **Sensitivity and transfer.** Hold the discovery method fixed. Under an equivalent description, explain which conventions remain valid. Change consequential native structure and show how the method derives a different convention or a precise limit. Exercise the principle on subjects that demand materially different graphical choices.
-- **Applicability.** State what the method requires of a new subject, which design decisions remain open, and how the designer can recognize a missing premise. Compare its output with ordinary symbolic reasoning and the strongest available construction under comparable resources.
-
-Use these as evidence for a program-level review. Keep new work on language creation while the central conventions still have to be invented by the example author.
+- **Creation.** Give the method an independently specified subject while withholding the intended diagram. Identify a feature of the mathematics that led to a particular graphical choice. Show what insight a reader can recover from the resulting figure.
+- **Sensitivity and transfer.** Hold the discovery method fixed and vary the subject or the aspect of interest. Explain why the arrangement should change or why it remains appropriate. The method can generalize even when each resulting figure is specific to its instance.
+- **Applicability.** State which assumptions make the construction possible, which choices the designer supplies and how a missing premise can be recognized. Compare the result with ordinary symbolic reasoning and the strongest available construction for the same use.
 
 ## Internal work on the CAD library
 
-Use a fresh mathematical brief to test an actual proposal for creating a language. The [action-to-drawing example](../domain-problems/action-raster-readings.md) provides a control: it derives the effects of commands and compares three supplied renderers. Withhold those renderers from the proposed discovery method, retain the native laws, and identify the step that produces the visible vocabulary. Inspect the resulting figures under the original use. Internal implementation belongs here when it enables or tests that generative step.
+Test a proposal on an object whose intended depiction has been withheld. For example, given a particular permutation and a question about its iterates, see whether the method derives an arrangement that exposes the answer. Record which structural fact led to that arrangement and check the visible reading against the permutation. The [action-to-drawing comparison](../domain-problems/action-raster-readings.md) supplies a baseline in which the mathematical effects are derived and the renderers are given. Internal implementation belongs here when it enables or tests diagram creation.
 
 ## Issued research awaiting responses
 
-The table records the questions on which researchers can report. Assess each response against its issued brief. Use any result that helps derive a language; archive other findings for later use. A completed supporting request creates no commitment to another round.
+The table records the questions on which researchers can report. Assess each response against its issued brief. Carry results that help create diagrams into the active research program and archive the assessed findings. A completed supporting request creates no commitment to another round.
 
 | Design decision | Discriminating test and completion condition |
 | --- | --- |
