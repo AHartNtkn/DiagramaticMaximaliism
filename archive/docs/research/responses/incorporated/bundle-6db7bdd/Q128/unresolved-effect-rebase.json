@@ -1,0 +1,1678 @@
+{
+  "verified": true,
+  "original_query": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "assignment_version": 0,
+      "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+      "assignment": {
+        "position0": "A",
+        "position1": "B",
+        "position2": "A",
+        "position3": "B"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "W1",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "W2",
+            "values": [
+              "AA",
+              "AB",
+              "BA",
+              "BB"
+            ]
+          },
+          {
+            "id": "W3",
+            "values": [
+              "AAA",
+              "AAB",
+              "ABA",
+              "ABB",
+              "BAA",
+              "BAB",
+              "BBA",
+              "BBB"
+            ]
+          },
+          {
+            "id": "W4",
+            "values": [
+              "AAAA",
+              "AAAB",
+              "AABA",
+              "AABB",
+              "ABAA",
+              "ABAB",
+              "ABBA",
+              "ABBB",
+              "BAAA",
+              "BAAB",
+              "BABA",
+              "BABB",
+              "BBAA",
+              "BBAB",
+              "BBBA",
+              "BBBB"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "position0",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position1",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position2",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position3",
+            "sort": "W1",
+            "editable": true
+          }
+        ],
+        "output_sort": "W4"
+      },
+      "selected_input": "position0",
+      "sort": "W1",
+      "current_value": "A",
+      "scope_mode": "discover",
+      "scopes": [
+        [
+          "position0"
+        ],
+        [
+          "position0",
+          "position2"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "position0"
+          ],
+          "sort": "W1",
+          "current_value": "A",
+          "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                ],
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+              }
+            ],
+            "output": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+          }
+        },
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "sort": "W1",
+          "current_value": "A",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                ],
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            ],
+            "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        }
+      ],
+      "intent": "substitution",
+      "requested_value": "B",
+      "target_values": null,
+      "require_change": false,
+      "available_realizations": [
+        {
+          "scope": [
+            "position0"
+          ],
+          "value": "B",
+          "whole": "BBAB",
+          "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+        },
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "value": "B",
+          "whole": "BBBB",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+        }
+      ],
+      "choice": null,
+      "record_sha256": "7a234e13fde6f1cbdb2b40eca8a7402852948616b86d8bd0ff61ae92aa21f2d2"
+    },
+    "realizations": [
+      {
+        "id": "R0000",
+        "scope": [
+          "position0"
+        ],
+        "value": "B",
+        "whole": "BBAB",
+        "assignment": {
+          "position0": "B",
+          "position1": "B",
+          "position2": "A",
+          "position3": "B"
+        },
+        "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+      },
+      {
+        "id": "R0001",
+        "scope": [
+          "position0",
+          "position2"
+        ],
+        "value": "B",
+        "whole": "BBBB",
+        "assignment": {
+          "position0": "B",
+          "position1": "B",
+          "position2": "B",
+          "position3": "B"
+        },
+        "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+      }
+    ],
+    "minimal_successful_scopes": [
+      [
+        "position0"
+      ]
+    ],
+    "status": "choice_required",
+    "unresolved_choice": true,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 64,
+      "map_row_lookups": 4,
+      "native_id_reads": 9,
+      "native_value_reads": 23,
+      "comparisons": 8,
+      "native_value_writes": 0,
+      "answer_value_writes": 13,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 7,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 2,
+      "function_reference_reads": 4,
+      "cache_hits": 4
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 64,
+        "map_row_lookups": 4,
+        "native_id_reads": 7,
+        "native_value_reads": 13,
+        "comparisons": 6,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 7,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 2,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 2,
+        "native_value_reads": 10,
+        "comparisons": 2,
+        "native_value_writes": 0,
+        "answer_value_writes": 13,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      }
+    },
+    "scalar_use_cost": 59,
+    "receipt_sha256": "1f1c3cfbc9a9bdeef7363dc2c02fd42a78bc2bd7e7b138f4fe2caf8f06d00fd0",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "qualified_rebases": {
+    "retain": {
+      "status": "rebased",
+      "from_model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "from_version": 0,
+      "to_model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "to_version": 0,
+      "preserve": "effect",
+      "scope_policy": "retain",
+      "queries": [
+        {
+          "record": {
+            "schema": "q128-04.operation-record/1",
+            "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+            "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+            "assignment_version": 0,
+            "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+            "assignment": {
+              "position0": "A",
+              "position1": "B",
+              "position2": "A",
+              "position3": "B"
+            },
+            "binding_schema": {
+              "sorts": [
+                {
+                  "id": "W1",
+                  "values": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "W2",
+                  "values": [
+                    "AA",
+                    "AB",
+                    "BA",
+                    "BB"
+                  ]
+                },
+                {
+                  "id": "W3",
+                  "values": [
+                    "AAA",
+                    "AAB",
+                    "ABA",
+                    "ABB",
+                    "BAA",
+                    "BAB",
+                    "BBA",
+                    "BBB"
+                  ]
+                },
+                {
+                  "id": "W4",
+                  "values": [
+                    "AAAA",
+                    "AAAB",
+                    "AABA",
+                    "AABB",
+                    "ABAA",
+                    "ABAB",
+                    "ABBA",
+                    "ABBB",
+                    "BAAA",
+                    "BAAB",
+                    "BABA",
+                    "BABB",
+                    "BBAA",
+                    "BBAB",
+                    "BBBA",
+                    "BBBB"
+                  ]
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "position0",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position1",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position2",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position3",
+                  "sort": "W1",
+                  "editable": true
+                }
+              ],
+              "output_sort": "W4"
+            },
+            "selected_input": "position0",
+            "sort": "W1",
+            "current_value": "A",
+            "scope_mode": "chosen",
+            "scopes": [
+              [
+                "position0"
+              ]
+            ],
+            "profiles": [
+              {
+                "scope": [
+                  "position0"
+                ],
+                "sort": "W1",
+                "current_value": "A",
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b",
+                "derivation": {
+                  "inputs": [
+                    {
+                      "input": "position0",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position1",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    },
+                    {
+                      "input": "position2",
+                      "function_id": "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e"
+                    },
+                    {
+                      "input": "position3",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    }
+                  ],
+                  "constants": [],
+                  "nodes": [
+                    {
+                      "node": "left",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "right",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                    },
+                    {
+                      "node": "whole",
+                      "operation": "concat_2_2",
+                      "arguments": [
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                        "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                      ],
+                      "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+                    }
+                  ],
+                  "output": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+                }
+              }
+            ],
+            "intent": "achievement",
+            "requested_value": null,
+            "target_values": [
+              "BBAB"
+            ],
+            "require_change": false,
+            "available_realizations": [
+              {
+                "scope": [
+                  "position0"
+                ],
+                "value": "B",
+                "whole": "BBAB",
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+              }
+            ],
+            "choice": null,
+            "record_sha256": "2286787d808e5fc7f47be7ec030becb5c5b14c14e862b16dafc46c251e5f6561"
+          },
+          "realizations": [
+            {
+              "id": "R0000",
+              "scope": [
+                "position0"
+              ],
+              "value": "B",
+              "whole": "BBAB",
+              "assignment": {
+                "position0": "B",
+                "position1": "B",
+                "position2": "A",
+                "position3": "B"
+              },
+              "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+            }
+          ],
+          "minimal_successful_scopes": [
+            [
+              "position0"
+            ]
+          ],
+          "status": "unique_realization",
+          "unresolved_choice": false,
+          "work": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 32,
+            "map_row_lookups": 2,
+            "native_id_reads": 7,
+            "native_value_reads": 15,
+            "comparisons": 7,
+            "native_value_writes": 0,
+            "answer_value_writes": 6,
+            "entry_actions": 1,
+            "return_actions": 0,
+            "orientation_actions": 1,
+            "retained_records": 5,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 1,
+            "function_reference_reads": 2,
+            "cache_hits": 2
+          },
+          "phase_work": {
+            "entry": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 32,
+              "map_row_lookups": 2,
+              "native_id_reads": 6,
+              "native_value_reads": 9,
+              "comparisons": 3,
+              "native_value_writes": 0,
+              "answer_value_writes": 0,
+              "entry_actions": 1,
+              "return_actions": 0,
+              "orientation_actions": 1,
+              "retained_records": 5,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 1,
+              "function_reference_reads": 1,
+              "cache_hits": 1
+            },
+            "action": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 0,
+              "map_row_lookups": 0,
+              "native_id_reads": 1,
+              "native_value_reads": 6,
+              "comparisons": 4,
+              "native_value_writes": 0,
+              "answer_value_writes": 6,
+              "entry_actions": 0,
+              "return_actions": 0,
+              "orientation_actions": 0,
+              "retained_records": 0,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 0,
+              "function_reference_reads": 1,
+              "cache_hits": 1
+            }
+          },
+          "scalar_use_cost": 39,
+          "receipt_sha256": "0b5bcf5e2641d20da8d2e2d1e3e2718dc450f655c9ce85a7d454f2abae7c57a9",
+          "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses.",
+          "rebase_origin_realization": {
+            "scope": [
+              "position0"
+            ],
+            "value": "B",
+            "whole": "BBAB",
+            "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+          }
+        },
+        {
+          "record": {
+            "schema": "q128-04.operation-record/1",
+            "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+            "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+            "assignment_version": 0,
+            "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+            "assignment": {
+              "position0": "A",
+              "position1": "B",
+              "position2": "A",
+              "position3": "B"
+            },
+            "binding_schema": {
+              "sorts": [
+                {
+                  "id": "W1",
+                  "values": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "W2",
+                  "values": [
+                    "AA",
+                    "AB",
+                    "BA",
+                    "BB"
+                  ]
+                },
+                {
+                  "id": "W3",
+                  "values": [
+                    "AAA",
+                    "AAB",
+                    "ABA",
+                    "ABB",
+                    "BAA",
+                    "BAB",
+                    "BBA",
+                    "BBB"
+                  ]
+                },
+                {
+                  "id": "W4",
+                  "values": [
+                    "AAAA",
+                    "AAAB",
+                    "AABA",
+                    "AABB",
+                    "ABAA",
+                    "ABAB",
+                    "ABBA",
+                    "ABBB",
+                    "BAAA",
+                    "BAAB",
+                    "BABA",
+                    "BABB",
+                    "BBAA",
+                    "BBAB",
+                    "BBBA",
+                    "BBBB"
+                  ]
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "position0",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position1",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position2",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position3",
+                  "sort": "W1",
+                  "editable": true
+                }
+              ],
+              "output_sort": "W4"
+            },
+            "selected_input": "position0",
+            "sort": "W1",
+            "current_value": "A",
+            "scope_mode": "chosen",
+            "scopes": [
+              [
+                "position0",
+                "position2"
+              ]
+            ],
+            "profiles": [
+              {
+                "scope": [
+                  "position0",
+                  "position2"
+                ],
+                "sort": "W1",
+                "current_value": "A",
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+                "derivation": {
+                  "inputs": [
+                    {
+                      "input": "position0",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position1",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    },
+                    {
+                      "input": "position2",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position3",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    }
+                  ],
+                  "constants": [],
+                  "nodes": [
+                    {
+                      "node": "left",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "right",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "whole",
+                      "operation": "concat_2_2",
+                      "arguments": [
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                      ],
+                      "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                    }
+                  ],
+                  "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                }
+              }
+            ],
+            "intent": "achievement",
+            "requested_value": null,
+            "target_values": [
+              "BBBB"
+            ],
+            "require_change": false,
+            "available_realizations": [
+              {
+                "scope": [
+                  "position0",
+                  "position2"
+                ],
+                "value": "B",
+                "whole": "BBBB",
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            ],
+            "choice": null,
+            "record_sha256": "ca38789369ac13d1ea0308fd2ef22a6bfc1ee773803ae5ccfff1682855e2b77d"
+          },
+          "realizations": [
+            {
+              "id": "R0000",
+              "scope": [
+                "position0",
+                "position2"
+              ],
+              "value": "B",
+              "whole": "BBBB",
+              "assignment": {
+                "position0": "B",
+                "position1": "B",
+                "position2": "B",
+                "position3": "B"
+              },
+              "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+            }
+          ],
+          "minimal_successful_scopes": [
+            [
+              "position0",
+              "position2"
+            ]
+          ],
+          "status": "unique_realization",
+          "unresolved_choice": false,
+          "work": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 32,
+            "map_row_lookups": 2,
+            "native_id_reads": 7,
+            "native_value_reads": 15,
+            "comparisons": 7,
+            "native_value_writes": 0,
+            "answer_value_writes": 7,
+            "entry_actions": 1,
+            "return_actions": 0,
+            "orientation_actions": 1,
+            "retained_records": 6,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 1,
+            "function_reference_reads": 2,
+            "cache_hits": 2
+          },
+          "phase_work": {
+            "entry": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 32,
+              "map_row_lookups": 2,
+              "native_id_reads": 6,
+              "native_value_reads": 9,
+              "comparisons": 3,
+              "native_value_writes": 0,
+              "answer_value_writes": 0,
+              "entry_actions": 1,
+              "return_actions": 0,
+              "orientation_actions": 1,
+              "retained_records": 6,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 1,
+              "function_reference_reads": 1,
+              "cache_hits": 1
+            },
+            "action": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 0,
+              "map_row_lookups": 0,
+              "native_id_reads": 1,
+              "native_value_reads": 6,
+              "comparisons": 4,
+              "native_value_writes": 0,
+              "answer_value_writes": 7,
+              "entry_actions": 0,
+              "return_actions": 0,
+              "orientation_actions": 0,
+              "retained_records": 0,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 0,
+              "function_reference_reads": 1,
+              "cache_hits": 1
+            }
+          },
+          "scalar_use_cost": 40,
+          "receipt_sha256": "111ae49ab21ff9a8477a8409a66ed1d6d4640e206c658ecad413ad3b80a8289c",
+          "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses.",
+          "rebase_origin_realization": {
+            "scope": [
+              "position0",
+              "position2"
+            ],
+            "value": "B",
+            "whole": "BBBB",
+            "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        }
+      ],
+      "query": null,
+      "rejected_scopes": [],
+      "old_context_reused": false,
+      "work": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 64,
+        "map_row_lookups": 4,
+        "native_id_reads": 18,
+        "native_value_reads": 30,
+        "comparisons": 22,
+        "native_value_writes": 0,
+        "answer_value_writes": 13,
+        "entry_actions": 2,
+        "return_actions": 0,
+        "orientation_actions": 2,
+        "retained_records": 11,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 2,
+        "function_reference_reads": 4,
+        "cache_hits": 4
+      },
+      "scalar_use_cost": 91
+    },
+    "rediscover": {
+      "status": "rebased",
+      "from_model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "from_version": 0,
+      "to_model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "to_version": 0,
+      "preserve": "effect",
+      "scope_policy": "rediscover",
+      "queries": [
+        {
+          "record": {
+            "schema": "q128-04.operation-record/1",
+            "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+            "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+            "assignment_version": 0,
+            "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+            "assignment": {
+              "position0": "A",
+              "position1": "B",
+              "position2": "A",
+              "position3": "B"
+            },
+            "binding_schema": {
+              "sorts": [
+                {
+                  "id": "W1",
+                  "values": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "W2",
+                  "values": [
+                    "AA",
+                    "AB",
+                    "BA",
+                    "BB"
+                  ]
+                },
+                {
+                  "id": "W3",
+                  "values": [
+                    "AAA",
+                    "AAB",
+                    "ABA",
+                    "ABB",
+                    "BAA",
+                    "BAB",
+                    "BBA",
+                    "BBB"
+                  ]
+                },
+                {
+                  "id": "W4",
+                  "values": [
+                    "AAAA",
+                    "AAAB",
+                    "AABA",
+                    "AABB",
+                    "ABAA",
+                    "ABAB",
+                    "ABBA",
+                    "ABBB",
+                    "BAAA",
+                    "BAAB",
+                    "BABA",
+                    "BABB",
+                    "BBAA",
+                    "BBAB",
+                    "BBBA",
+                    "BBBB"
+                  ]
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "position0",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position1",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position2",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position3",
+                  "sort": "W1",
+                  "editable": true
+                }
+              ],
+              "output_sort": "W4"
+            },
+            "selected_input": "position0",
+            "sort": "W1",
+            "current_value": "A",
+            "scope_mode": "discover",
+            "scopes": [
+              [
+                "position0"
+              ],
+              [
+                "position0",
+                "position2"
+              ]
+            ],
+            "profiles": [
+              {
+                "scope": [
+                  "position0"
+                ],
+                "sort": "W1",
+                "current_value": "A",
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b",
+                "derivation": {
+                  "inputs": [
+                    {
+                      "input": "position0",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position1",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    },
+                    {
+                      "input": "position2",
+                      "function_id": "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e"
+                    },
+                    {
+                      "input": "position3",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    }
+                  ],
+                  "constants": [],
+                  "nodes": [
+                    {
+                      "node": "left",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "right",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                    },
+                    {
+                      "node": "whole",
+                      "operation": "concat_2_2",
+                      "arguments": [
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                        "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                      ],
+                      "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+                    }
+                  ],
+                  "output": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+                }
+              },
+              {
+                "scope": [
+                  "position0",
+                  "position2"
+                ],
+                "sort": "W1",
+                "current_value": "A",
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+                "derivation": {
+                  "inputs": [
+                    {
+                      "input": "position0",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position1",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    },
+                    {
+                      "input": "position2",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position3",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    }
+                  ],
+                  "constants": [],
+                  "nodes": [
+                    {
+                      "node": "left",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "right",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "whole",
+                      "operation": "concat_2_2",
+                      "arguments": [
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                      ],
+                      "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                    }
+                  ],
+                  "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                }
+              }
+            ],
+            "intent": "achievement",
+            "requested_value": null,
+            "target_values": [
+              "BBAB"
+            ],
+            "require_change": false,
+            "available_realizations": [
+              {
+                "scope": [
+                  "position0"
+                ],
+                "value": "B",
+                "whole": "BBAB",
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+              }
+            ],
+            "choice": null,
+            "record_sha256": "7e657451b58b2a0d41204945d132ce4bdc60a488eff62aaf842d940d3cbc8dff"
+          },
+          "realizations": [
+            {
+              "id": "R0000",
+              "scope": [
+                "position0"
+              ],
+              "value": "B",
+              "whole": "BBAB",
+              "assignment": {
+                "position0": "B",
+                "position1": "B",
+                "position2": "A",
+                "position3": "B"
+              },
+              "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+            }
+          ],
+          "minimal_successful_scopes": [
+            [
+              "position0"
+            ]
+          ],
+          "status": "unique_realization",
+          "unresolved_choice": false,
+          "work": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 64,
+            "map_row_lookups": 4,
+            "native_id_reads": 9,
+            "native_value_reads": 21,
+            "comparisons": 14,
+            "native_value_writes": 0,
+            "answer_value_writes": 6,
+            "entry_actions": 1,
+            "return_actions": 0,
+            "orientation_actions": 1,
+            "retained_records": 7,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 2,
+            "function_reference_reads": 4,
+            "cache_hits": 4
+          },
+          "phase_work": {
+            "entry": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 64,
+              "map_row_lookups": 4,
+              "native_id_reads": 7,
+              "native_value_reads": 13,
+              "comparisons": 6,
+              "native_value_writes": 0,
+              "answer_value_writes": 0,
+              "entry_actions": 1,
+              "return_actions": 0,
+              "orientation_actions": 1,
+              "retained_records": 7,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 2,
+              "function_reference_reads": 2,
+              "cache_hits": 2
+            },
+            "action": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 0,
+              "map_row_lookups": 0,
+              "native_id_reads": 2,
+              "native_value_reads": 8,
+              "comparisons": 8,
+              "native_value_writes": 0,
+              "answer_value_writes": 6,
+              "entry_actions": 0,
+              "return_actions": 0,
+              "orientation_actions": 0,
+              "retained_records": 0,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 0,
+              "function_reference_reads": 2,
+              "cache_hits": 2
+            }
+          },
+          "scalar_use_cost": 56,
+          "receipt_sha256": "ae2cd8dba2759a63bcf5914d77976ed29cb4a7ecd6fceca34523c7ceb89bee2b",
+          "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses.",
+          "rebase_origin_realization": {
+            "scope": [
+              "position0"
+            ],
+            "value": "B",
+            "whole": "BBAB",
+            "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+          }
+        },
+        {
+          "record": {
+            "schema": "q128-04.operation-record/1",
+            "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+            "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+            "assignment_version": 0,
+            "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+            "assignment": {
+              "position0": "A",
+              "position1": "B",
+              "position2": "A",
+              "position3": "B"
+            },
+            "binding_schema": {
+              "sorts": [
+                {
+                  "id": "W1",
+                  "values": [
+                    "A",
+                    "B"
+                  ]
+                },
+                {
+                  "id": "W2",
+                  "values": [
+                    "AA",
+                    "AB",
+                    "BA",
+                    "BB"
+                  ]
+                },
+                {
+                  "id": "W3",
+                  "values": [
+                    "AAA",
+                    "AAB",
+                    "ABA",
+                    "ABB",
+                    "BAA",
+                    "BAB",
+                    "BBA",
+                    "BBB"
+                  ]
+                },
+                {
+                  "id": "W4",
+                  "values": [
+                    "AAAA",
+                    "AAAB",
+                    "AABA",
+                    "AABB",
+                    "ABAA",
+                    "ABAB",
+                    "ABBA",
+                    "ABBB",
+                    "BAAA",
+                    "BAAB",
+                    "BABA",
+                    "BABB",
+                    "BBAA",
+                    "BBAB",
+                    "BBBA",
+                    "BBBB"
+                  ]
+                }
+              ],
+              "inputs": [
+                {
+                  "id": "position0",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position1",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position2",
+                  "sort": "W1",
+                  "editable": true
+                },
+                {
+                  "id": "position3",
+                  "sort": "W1",
+                  "editable": true
+                }
+              ],
+              "output_sort": "W4"
+            },
+            "selected_input": "position0",
+            "sort": "W1",
+            "current_value": "A",
+            "scope_mode": "discover",
+            "scopes": [
+              [
+                "position0"
+              ],
+              [
+                "position0",
+                "position2"
+              ]
+            ],
+            "profiles": [
+              {
+                "scope": [
+                  "position0"
+                ],
+                "sort": "W1",
+                "current_value": "A",
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b",
+                "derivation": {
+                  "inputs": [
+                    {
+                      "input": "position0",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position1",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    },
+                    {
+                      "input": "position2",
+                      "function_id": "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e"
+                    },
+                    {
+                      "input": "position3",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    }
+                  ],
+                  "constants": [],
+                  "nodes": [
+                    {
+                      "node": "left",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "right",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                    },
+                    {
+                      "node": "whole",
+                      "operation": "concat_2_2",
+                      "arguments": [
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                        "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                      ],
+                      "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+                    }
+                  ],
+                  "output": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+                }
+              },
+              {
+                "scope": [
+                  "position0",
+                  "position2"
+                ],
+                "sort": "W1",
+                "current_value": "A",
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+                "derivation": {
+                  "inputs": [
+                    {
+                      "input": "position0",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position1",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    },
+                    {
+                      "input": "position2",
+                      "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                    },
+                    {
+                      "input": "position3",
+                      "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    }
+                  ],
+                  "constants": [],
+                  "nodes": [
+                    {
+                      "node": "left",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "right",
+                      "operation": "concat_1_1",
+                      "arguments": [
+                        "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                        "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                      ],
+                      "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    },
+                    {
+                      "node": "whole",
+                      "operation": "concat_2_2",
+                      "arguments": [
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                        "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                      ],
+                      "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                    }
+                  ],
+                  "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                }
+              }
+            ],
+            "intent": "achievement",
+            "requested_value": null,
+            "target_values": [
+              "BBBB"
+            ],
+            "require_change": false,
+            "available_realizations": [
+              {
+                "scope": [
+                  "position0",
+                  "position2"
+                ],
+                "value": "B",
+                "whole": "BBBB",
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            ],
+            "choice": null,
+            "record_sha256": "9a30440ce84ef3f6e194799e92212737380564b3d922e2ea873f9f077516a869"
+          },
+          "realizations": [
+            {
+              "id": "R0000",
+              "scope": [
+                "position0",
+                "position2"
+              ],
+              "value": "B",
+              "whole": "BBBB",
+              "assignment": {
+                "position0": "B",
+                "position1": "B",
+                "position2": "B",
+                "position3": "B"
+              },
+              "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+            }
+          ],
+          "minimal_successful_scopes": [
+            [
+              "position0",
+              "position2"
+            ]
+          ],
+          "status": "unique_realization",
+          "unresolved_choice": false,
+          "work": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 64,
+            "map_row_lookups": 4,
+            "native_id_reads": 9,
+            "native_value_reads": 21,
+            "comparisons": 14,
+            "native_value_writes": 0,
+            "answer_value_writes": 7,
+            "entry_actions": 1,
+            "return_actions": 0,
+            "orientation_actions": 1,
+            "retained_records": 7,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 2,
+            "function_reference_reads": 4,
+            "cache_hits": 4
+          },
+          "phase_work": {
+            "entry": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 64,
+              "map_row_lookups": 4,
+              "native_id_reads": 7,
+              "native_value_reads": 13,
+              "comparisons": 6,
+              "native_value_writes": 0,
+              "answer_value_writes": 0,
+              "entry_actions": 1,
+              "return_actions": 0,
+              "orientation_actions": 1,
+              "retained_records": 7,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 2,
+              "function_reference_reads": 2,
+              "cache_hits": 2
+            },
+            "action": {
+              "primitive_site_reads": 0,
+              "function_site_reads": 0,
+              "map_row_lookups": 0,
+              "native_id_reads": 2,
+              "native_value_reads": 8,
+              "comparisons": 8,
+              "native_value_writes": 0,
+              "answer_value_writes": 7,
+              "entry_actions": 0,
+              "return_actions": 0,
+              "orientation_actions": 0,
+              "retained_records": 0,
+              "context_rebuilds": 0,
+              "scope_candidates": 0,
+              "pointwise_compositions": 0,
+              "function_table_decodes": 0,
+              "function_reference_reads": 2,
+              "cache_hits": 2
+            }
+          },
+          "scalar_use_cost": 57,
+          "receipt_sha256": "8b3ebb1f51e3687701820c0e52c0e6def47238620719f3f201fbb991dab2cfde",
+          "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses.",
+          "rebase_origin_realization": {
+            "scope": [
+              "position0",
+              "position2"
+            ],
+            "value": "B",
+            "whole": "BBBB",
+            "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        }
+      ],
+      "query": null,
+      "rejected_scopes": [],
+      "old_context_reused": false,
+      "work": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 128,
+        "map_row_lookups": 8,
+        "native_id_reads": 22,
+        "native_value_reads": 42,
+        "comparisons": 36,
+        "native_value_writes": 0,
+        "answer_value_writes": 13,
+        "entry_actions": 2,
+        "return_actions": 0,
+        "orientation_actions": 2,
+        "retained_records": 14,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 4,
+        "function_reference_reads": 8,
+        "cache_hits": 8
+      },
+      "scalar_use_cost": 125
+    }
+  },
+  "rule": "Distinct old effects remain separate origin-labelled branches; no target union and no selected convenience query."
+}

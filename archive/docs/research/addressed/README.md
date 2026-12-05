@@ -1,5 +1,7 @@
 # Addressed research
 
+[From a selected input to the possible effects of editing it in context](Q128-round-04.md)
+
 [Which question arose while drawing and which facts the initial sheet already implied](Q184-round-03.md)
 
 [Which structure makes a witness necessary](Q182-round-03.md) · [What distinctions should a figure retain](Q187-round-02.md) · [What can a locally drawable part express](Q189-round-02.md) · [Where can a reader find a violated global law](Q193.md) · [How can a response to a sketch change the design](Q194.md) · [Which true geometric reading should give way](Q195.md) · [What two accounts of an operation can share](Q196.md) · [How can a reader recover a drawing’s convention](Q197.md)

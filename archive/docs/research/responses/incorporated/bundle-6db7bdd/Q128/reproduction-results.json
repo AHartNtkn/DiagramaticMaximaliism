@@ -1,0 +1,315 @@
+{
+  "schema": "q128-04.reproduction/1",
+  "started_utc": "2026-12-05T17:22:37.754134+00:00",
+  "original_evidence_directory": "/workspace/scratch/7e42170bb808/q128-04-evidence",
+  "replay_directory": "/tmp/q128-04-replay-zpontl2g/evidence",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+  "options": {
+    "browser": true,
+    "render": true,
+    "prior": true,
+    "skip_exhaustive": false,
+    "report": "/workspace/scratch/7e42170bb808/q128-04-evidence/reproduction-results.json"
+  },
+  "checks": [
+    {
+      "name": "provenance_and_chronology",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_provenance.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0855,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"pinned_git_blobs\": 6,\n  \"unchanged_native_selection_files\": 7,\n  \"unchanged_fresh_models\": 3,\n  \"strictly_ordered_original_stages\": [\n    \"2026-12-05T16:43:54.721451+00:00\",\n    \"2026-12-05T16:55:50.791726+00:00\",\n    \"2026-12-05T16:56:26.144493+00:00\",\n    \"2026-12-05T16:59:43.362081+00:00\",\n    \"2026-12-05T17:02:18.698349+00:00\",\n    \"2026-12-05T17:03:53.009064+00:00\"\n  ],\n  \"compiler_unchanged\": true,\n  \"original_query_and_reading_bytes_unchanged\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent_unit_and_mutation_checks",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.4517,
+      "stdout": "",
+      "stderr": "test_ABAB_old_scope_is_not_a_new_shortest_role (test_reference.NativeReferenceTests.test_ABAB_old_scope_is_not_a_new_shortest_role) ... ok\ntest_achievement_preserves_all_realizations_and_reports_minima (test_reference.NativeReferenceTests.test_achievement_preserves_all_realizations_and_reports_minima) ... ok\ntest_actual_scope_lift_is_stricter_than_polynomial_bank (test_reference.NativeReferenceTests.test_actual_scope_lift_is_stricter_than_polynomial_bank) ... ok\ntest_boolean_polynomial_closure (test_reference.NativeReferenceTests.test_boolean_polynomial_closure) ... ok\ntest_duplicate_map_rows_are_semantic_duplicates (test_reference.NativeReferenceTests.test_duplicate_map_rows_are_semantic_duplicates) ... ok\ntest_equal_response_does_not_determine_native_update (test_reference.NativeReferenceTests.test_equal_response_does_not_determine_native_update) ... ok\ntest_nullary_and_empty_native_input_set (test_reference.NativeReferenceTests.test_nullary_and_empty_native_input_set) ... ok\ntest_scope_permission_and_locked_native_records (test_reference.NativeReferenceTests.test_scope_permission_and_locked_native_records) ... ok\ntest_stale_scope_can_cease_to_be_homogeneous (test_reference.NativeReferenceTests.test_stale_scope_can_cease_to_be_homogeneous) ... ok\ntest_total_native_tables_and_order_independent_dag (test_reference.NativeReferenceTests.test_total_native_tables_and_order_independent_dag) ... ok\ntest_validation_cycles_partial_operations_and_distinct_sorts (test_reference.NativeReferenceTests.test_validation_cycles_partial_operations_and_distinct_sorts) ... ok\ntest_actual_scope_profiles_are_complete (test_verifier.CertificateMutationTests.test_actual_scope_profiles_are_complete) ... ok\ntest_assignment_and_physical_accounting (test_verifier.CertificateMutationTests.test_assignment_and_physical_accounting) ... ok\ntest_bank_map_is_not_automatically_a_whole_intervention (test_verifier.CertificateMutationTests.test_bank_map_is_not_automatically_a_whole_intervention) ... ok\ntest_bank_marks_types_bounds_and_witnesses (test_verifier.CertificateMutationTests.test_bank_marks_types_bounds_and_witnesses) ... ok\ntest_complete_pointwise_closure_is_required (test_verifier.CertificateMutationTests.test_complete_pointwise_closure_is_required) ... ok\ntest_cyclic_function_certificate_is_not_a_construction (test_verifier.CertificateMutationTests.test_cyclic_function_certificate_is_not_a_construction) ... ok\ntest_every_control_certificate (test_verifier.CertificateMutationTests.test_every_control_certificate) ... ok\ntest_function_classes_and_refinement_are_exact (test_verifier.CertificateMutationTests.test_function_classes_and_refinement_are_exact) ... ok\ntest_identity_contracts (test_verifier.CertificateMutationTests.test_identity_contracts) ... ok\ntest_independent_display_reader_obeys_actual_marks (test_verifier.CertificateMutationTests.test_independent_display_reader_obeys_actual_marks) ... ok\ntest_native_record_identity_and_ordered_ports (test_verifier.CertificateMutationTests.test_native_record_identity_and_ordered_ports) ... ok\ntest_primitive_marks_and_keys (test_verifier.CertificateMutationTests.test_primitive_marks_and_keys) ... ok\ntest_scope_binding_cannot_be_erased_even_when_outputs_agree (test_verifier.CertificateMutationTests.test_scope_binding_cannot_be_erased_even_when_outputs_agree) ... ok\ntest_ABAB_original_role_survives_BBBB (test_verifier.DynamicCommitmentTests.test_ABAB_original_role_survives_BBBB) ... ok\ntest_changed_law_separates_command_and_effect (test_verifier.DynamicCommitmentTests.test_changed_law_separates_command_and_effect) ... ok\ntest_external_commitment_detects_a_coherent_different_query (test_verifier.DynamicCommitmentTests.test_external_commitment_detects_a_coherent_different_query) ... ok\ntest_false_bank_function_and_lost_choice_are_not_returned (test_verifier.DynamicCommitmentTests.test_false_bank_function_and_lost_choice_are_not_returned) ... ok\ntest_native_queries_are_chosen_after_model_construction (test_verifier.DynamicCommitmentTests.test_native_queries_are_chosen_after_model_construction) ... ok\ntest_native_return_reentry_and_stale_context (test_verifier.DynamicCommitmentTests.test_native_return_reentry_and_stale_context) ... ok\ntest_rebase_rejects_old_scope_that_ceases_to_be_homogeneous (test_verifier.DynamicCommitmentTests.test_rebase_rejects_old_scope_that_ceases_to_be_homogeneous) ... ok\ntest_reference_copy_is_not_an_independently_editable_record (test_verifier.DynamicCommitmentTests.test_reference_copy_is_not_an_independently_editable_record) ... ok\ntest_resealed_operation_record_mutations_are_rejected (test_verifier.DynamicCommitmentTests.test_resealed_operation_record_mutations_are_rejected) ... ok\ntest_unresolved_effect_rebase_preserves_origin_branches (test_verifier.DynamicCommitmentTests.test_unresolved_effect_rebase_preserves_origin_branches) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 0.375s\n\nOK\n"
+    },
+    {
+      "name": "disclosed_compiler_controls",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "check_compiler_controls.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0968,
+      "stdout": "{\n  \"status\": \"all_pre_fresh_controls_passed\",\n  \"control_sources\": 6,\n  \"checks\": [\n    \"same selection supports distinct explicit one-position and collective commitments\",\n    \"collective scope is discovered from an empty singleton fibre and complete response marks\",\n    \"stale assignment version is rejected\",\n    \"old repeated-position role survives BBBB and differs from selecting its new primitive role\",\n    \"continued queries use new contexts and stale atlases are rejected\",\n    \"native patch and scope-derivation tampering are rejected\",\n    \"permission change rejects a collective command without silently shrinking it\",\n    \"equal response maps retain distinct native scope patches and require a choice\",\n    \"unrealizable constant bank map is never offered as a whole edit\",\n    \"law change separates command preservation from effect preservation and rejects direct old-model commit\",\n    \"multisort DAG references remain one binding, including tagged ID collisions and locked inputs\",\n    \"nullary operations, empty IDs/values, duplicate identical rows and zero editable inputs\",\n    \"explicit overview and response protocols return the same native realizations\"\n  ],\n  \"compiler_sha256\": \"f5b429e49c13c7cf3526d1e228f715d3e58a77016215bcaec0527334179aa319\",\n  \"models\": {\n    \"word\": {\n      \"scope_profiles\": 6,\n      \"polynomial_maps\": 120\n    },\n    \"word-single\": {\n      \"scope_profiles\": 4,\n      \"polynomial_maps\": 120\n    },\n    \"mask\": {\n      \"scope_profiles\": 3,\n      \"polynomial_maps\": 3\n    },\n    \"mask-law\": {\n      \"scope_profiles\": 3,\n      \"polynomial_maps\": 3\n    },\n    \"multisort-dag\": {\n      \"scope_profiles\": 2,\n      \"polynomial_maps\": 15\n    },\n    \"nullary\": {\n      \"scope_profiles\": 0,\n      \"polynomial_maps\": 0\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "unchanged_compile_capped-paths-base",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "context_synthesis.py",
+        "fresh/capped-paths-base.json",
+        "models/capped-paths-base.json"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0816,
+      "stdout": "{\"written\": \"models/capped-paths-base.json\", \"model_id\": \"2bb606a659339200d96ceef0ec65769d7f91fcd6cb3ee21a35b5f92070aff799\", \"polynomial_maps\": 7, \"eligible_scopes\": 31}\n",
+      "stderr": ""
+    },
+    {
+      "name": "unchanged_compile_capped-paths-expanded",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "context_synthesis.py",
+        "fresh/capped-paths-expanded.json",
+        "models/capped-paths-expanded.json"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0454,
+      "stdout": "{\"written\": \"models/capped-paths-expanded.json\", \"model_id\": \"87c181338b1e36903860df89e0332b9fe031932c022f007ff5926a6876cdfdf9\", \"polynomial_maps\": 7, \"eligible_scopes\": 31}\n",
+      "stderr": ""
+    },
+    {
+      "name": "unchanged_compile_capped-paths-minimax",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "context_synthesis.py",
+        "fresh/capped-paths-minimax.json",
+        "models/capped-paths-minimax.json"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0848,
+      "stdout": "{\"written\": \"models/capped-paths-minimax.json\", \"model_id\": \"39429730612123b2f33f17f6f304c278b4fd875b976b9242af40a196a82db631\", \"polynomial_maps\": 6, \"eligible_scopes\": 31}\n",
+      "stderr": ""
+    },
+    {
+      "name": "all_compiled_models",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_all_models.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.2009,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"models\": [\n    {\n      \"model\": \"models/capped-paths-base.json\",\n      \"source\": \"fresh/capped-paths-base.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"2+\",\n      \"polynomial_functions\": 7,\n      \"closure_entries\": 98,\n      \"scope_profiles\": 31,\n      \"native_substitution_values\": 93,\n      \"response_classes\": 3,\n      \"refinement_pools\": 1,\n      \"separating_pairs\": 255\n    },\n    {\n      \"model\": \"models/capped-paths-expanded.json\",\n      \"source\": \"fresh/capped-paths-expanded.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"2+\",\n      \"polynomial_functions\": 7,\n      \"closure_entries\": 98,\n      \"scope_profiles\": 31,\n      \"native_substitution_values\": 93,\n      \"response_classes\": 3,\n      \"refinement_pools\": 1,\n      \"separating_pairs\": 255\n    },\n    {\n      \"model\": \"models/capped-paths-minimax.json\",\n      \"source\": \"fresh/capped-paths-minimax.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"1\",\n      \"polynomial_functions\": 6,\n      \"closure_entries\": 72,\n      \"scope_profiles\": 31,\n      \"native_substitution_values\": 93,\n      \"response_classes\": 4,\n      \"refinement_pools\": 1,\n      \"separating_pairs\": 344\n    },\n    {\n      \"model\": \"models/mask-law.json\",\n      \"source\": \"controls/mask-law.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"0\",\n      \"polynomial_functions\": 3,\n      \"closure_entries\": 3,\n      \"scope_profiles\": 3,\n      \"native_substitution_values\": 6,\n      \"response_classes\": 2,\n      \"refinement_pools\": 1,\n      \"separating_pairs\": 2\n    },\n    {\n      \"model\": \"models/mask.json\",\n      \"source\": \"controls/mask.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"0\",\n      \"polynomial_functions\": 3,\n      \"closure_entries\": 3,\n      \"scope_profiles\": 3,\n      \"native_substitution_values\": 6,\n      \"response_classes\": 1,\n      \"refinement_pools\": 1,\n      \"separating_pairs\": 0\n    },\n    {\n      \"model\": \"models/multisort-dag.json\",\n      \"source\": \"controls/multisort-dag.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"0\",\n      \"polynomial_functions\": 15,\n      \"closure_entries\": 41,\n      \"scope_profiles\": 2,\n      \"native_substitution_values\": 5,\n      \"response_classes\": 2,\n      \"refinement_pools\": 2,\n      \"separating_pairs\": 0\n    },\n    {\n      \"model\": \"models/nullary.json\",\n      \"source\": \"controls/nullary.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"\",\n      \"polynomial_functions\": 0,\n      \"closure_entries\": 0,\n      \"scope_profiles\": 0,\n      \"native_substitution_values\": 0,\n      \"response_classes\": 0,\n      \"refinement_pools\": 0,\n      \"separating_pairs\": 0\n    },\n    {\n      \"model\": \"models/word-single.json\",\n      \"source\": \"controls/word-single.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"ABAB\",\n      \"polynomial_functions\": 120,\n      \"closure_entries\": 306,\n      \"scope_profiles\": 4,\n      \"native_substitution_values\": 8,\n      \"response_classes\": 4,\n      \"refinement_pools\": 2,\n      \"separating_pairs\": 2\n    },\n    {\n      \"model\": \"models/word.json\",\n      \"source\": \"controls/word.json\",\n      \"status\": \"model_verified\",\n      \"whole\": \"ABAB\",\n      \"polynomial_functions\": 120,\n      \"closure_entries\": 306,\n      \"scope_profiles\": 6,\n      \"native_substitution_values\": 12,\n      \"response_classes\": 6,\n      \"refinement_pools\": 2,\n      \"separating_pairs\": 6\n    }\n  ],\n  \"model_count\": 9\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "original_native_path_definitions",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "fresh/verify_native.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.2232,
+      "stdout": "{\n  \"schema\": \"q128-04.independent-native-verification/1\",\n  \"status\": \"passed\",\n  \"selection_manifest_sha256\": \"8244f2bc819ccd4d3ac2bdda7f88ad73401e84cb23bbfc06aabbc7c0b7134c15\",\n  \"selection_files_unchanged\": true,\n  \"verifier_sha256\": \"3fce8db5dc479b4f3cd4e5b0d970a1f49794be79087a29dad380a3be85cc9fcd\",\n  \"compiler_or_reader_imported\": false,\n  \"query_instances_selected\": false,\n  \"native_routes\": [\n    [\n      \"su\",\n      \"ut\"\n    ],\n    [\n      \"su\",\n      \"uv\",\n      \"vt\"\n    ],\n    [\n      \"sv\",\n      \"vt\"\n    ]\n  ],\n  \"native_route_count\": 3,\n  \"cases\": {\n    \"capped-paths-base.json\": {\n      \"law\": \"sum\",\n      \"source_file_sha256\": \"bf97536a5b5b1ce554008a39d3ec98ee79f164a874c04c508cd6f7ff83d1e6c6\",\n      \"native_assignments_checked\": 243,\n      \"primitive_rows_checked\": 18,\n      \"native_truth_stream_sha256\": \"856892c1432e992973ea7c41ef536a10c8faa4417c748f9e2f3cb2b422cf090d\",\n      \"whole_category_counts\": {\n        \"0\": 55,\n        \"1\": 86,\n        \"2+\": 102\n      },\n      \"computation_nodes\": 5,\n      \"typed_argument_references\": 10\n    },\n    \"capped-paths-expanded.json\": {\n      \"law\": \"sum\",\n      \"source_file_sha256\": \"401d6d1dfcadd645ea9877c6b391b6ae120a24f0b1cfda47bb9b8501d306defc\",\n      \"native_assignments_checked\": 243,\n      \"primitive_rows_checked\": 18,\n      \"native_truth_stream_sha256\": \"856892c1432e992973ea7c41ef536a10c8faa4417c748f9e2f3cb2b422cf090d\",\n      \"whole_category_counts\": {\n        \"0\": 55,\n        \"1\": 86,\n        \"2+\": 102\n      },\n      \"computation_nodes\": 6,\n      \"typed_argument_references\": 12\n    },\n    \"capped-paths-minimax.json\": {\n      \"law\": \"maximum\",\n      \"source_file_sha256\": \"5086bd1af8810fb31b45f2169172224ddfd126f8d9a00a05bc2ba074a4c0e114\",\n      \"native_assignments_checked\": 243,\n      \"primitive_rows_checked\": 18,\n      \"native_truth_stream_sha256\": \"3178a71a1e7417f68f403042929731317bd9ba51edeb4627430d3729e39fb25d\",\n      \"whole_category_counts\": {\n        \"0\": 55,\n        \"1\": 121,\n        \"2+\": 67\n      },\n      \"computation_nodes\": 5,\n      \"typed_argument_references\": 10\n    }\n  },\n  \"presentation_assignments_checked\": 243,\n  \"assignments_where_laws_differ\": 35,\n  \"semiring_identity_assertions\": {\n    \"sum\": 147,\n    \"maximum\": 147\n  },\n  \"integer_realization_checks\": 15552,\n  \"integer_realization_edge_range\": [\n    0,\n    5\n  ],\n  \"quotient_proof\": \"NATIVE-SPEC.md: capping commutes with minimum, sum and maximum on nonnegative integers\",\n  \"single_primitive_row_mutations_rejected\": 108,\n  \"serialized_primitive_rows_across_three_inputs\": 54,\n  \"source_location_clarification\": \"The explicit minimax formula is Section 2.4.1, equation (5), PDF page 4; sources.json additionally cites Section 3.1, which explains the sum-to-maximum change as the two endpoints of its interpolation.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native_response_role_interpretation",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "fresh/audit_interpretation.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0374,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"scope_count\": 31,\n  \"comparisons\": 279,\n  \"minimax_counts\": {\n    \"neither\": 10,\n    \"route_only\": 4,\n    \"cut_only\": 6,\n    \"route_and_cut\": 11\n  },\n  \"sum_counts\": [\n    15,\n    15,\n    1\n  ],\n  \"partition_cross_table\": [\n    {\n      \"minimax_role\": \"neither\",\n      \"counts\": [\n        0,\n        9,\n        1\n      ]\n    },\n    {\n      \"minimax_role\": \"route_only\",\n      \"counts\": [\n        4,\n        0,\n        0\n      ]\n    },\n    {\n      \"minimax_role\": \"cut_only\",\n      \"counts\": [\n        0,\n        6,\n        0\n      ]\n    },\n    {\n      \"minimax_role\": \"route_and_cut\",\n      \"counts\": [\n        11,\n        0,\n        0\n      ]\n    }\n  ],\n  \"results_sha256\": \"3d1bd393b9de0ffd2995494c1f264f0c3c0de80518e5ab9f21bf65922aee2437\",\n  \"markdown_sha256\": \"a83e49b5ed24d61b33d815d4a6d1509dd6434d9836b59a56133da88c8c6ce797\",\n  \"audit_sha256\": \"f60a757e993a7f87f96ef4b1f1b7d6fc97b292add996fc057fee4e330ca6fc68\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "original_late_mark_readings_replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "run_late_queries.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.1424,
+      "stdout": "{\n  \"queries\": [\n    {\n      \"id\": \"q01_singleton_zero\",\n      \"minimal_scopes\": [],\n      \"model\": \"base\",\n      \"realizations\": 0,\n      \"status\": \"no_realization\"\n    },\n    {\n      \"id\": \"q01_singleton_zero\",\n      \"minimal_scopes\": [],\n      \"model\": \"expanded\",\n      \"realizations\": 0,\n      \"status\": \"no_realization\"\n    },\n    {\n      \"id\": \"q02_discover_zero\",\n      \"minimal_scopes\": [\n        [\n          \"su\",\n          \"ut\",\n          \"uv\"\n        ],\n        [\n          \"su\",\n          \"vt\",\n          \"uv\"\n        ],\n        [\n          \"sv\",\n          \"vt\",\n          \"uv\"\n        ]\n      ],\n      \"model\": \"base\",\n      \"realizations\": 8,\n      \"status\": \"choice_required\"\n    },\n    {\n      \"id\": \"q02_discover_zero\",\n      \"minimal_scopes\": [\n        [\n          \"su\",\n          \"ut\",\n          \"uv\"\n        ],\n        [\n          \"su\",\n          \"vt\",\n          \"uv\"\n        ],\n        [\n          \"sv\",\n          \"vt\",\n          \"uv\"\n        ]\n      ],\n      \"model\": \"expanded\",\n      \"realizations\": 8,\n      \"status\": \"choice_required\"\n    },\n    {\n      \"id\": \"q03_retained_scope_one\",\n      \"minimal_scopes\": [],\n      \"model\": \"base\",\n      \"realizations\": 0,\n      \"status\": \"no_realization\"\n    },\n    {\n      \"id\": \"q03_retained_scope_one\",\n      \"minimal_scopes\": [],\n      \"model\": \"expanded\",\n      \"realizations\": 0,\n      \"status\": \"no_realization\"\n    },\n    {\n      \"id\": \"q04_discover_one\",\n      \"minimal_scopes\": [\n        [\n          \"uv\"\n        ]\n      ],\n      \"model\": \"base\",\n      \"realizations\": 6,\n      \"status\": \"choice_required\"\n    },\n    {\n      \"id\": \"q04_discover_one\",\n      \"minimal_scopes\": [\n        [\n          \"uv\"\n        ]\n      ],\n      \"model\": \"expanded\",\n      \"realizations\": 6,\n      \"status\": \"choice_required\"\n    },\n    {\n      \"id\": \"q05_law_origin_command\",\n      \"minimal_scopes\": [\n        [\n          \"su\",\n          \"ut\"\n        ]\n      ],\n      \"model\": \"base\",\n      \"realizations\": 1,\n      \"status\": \"unique_realization\"\n    },\n    {\n      \"id\": \"q06_changed_law_command\",\n      \"minimal_scopes\": [\n        [\n          \"su\",\n          \"ut\"\n        ]\n      ],\n      \"model\": \"minimax\",\n      \"realizations\": 1,\n      \"status\": \"unique_realization\"\n    },\n    {\n      \"id\": \"q07_changed_law_retained_effect\",\n      \"minimal_scopes\": [],\n      \"model\": \"minimax\",\n      \"realizations\": 0,\n      \"status\": \"no_realization\"\n    },\n    {\n      \"id\": \"q08_changed_law_discover_effect\",\n      \"minimal_scopes\": [\n        [\n          \"su\",\n          \"sv\"\n        ],\n        [\n          \"su\",\n          \"vt\"\n        ]\n      ],\n      \"model\": \"minimax\",\n      \"realizations\": 12,\n      \"status\": \"choice_required\"\n    }\n  ],\n  \"reading_sha256\": \"257413eb3abe4966521ed28f754f4874c52bad2dd4e91f7e9419c43179cbb431\",\n  \"rebases\": [\n    {\n      \"branch_count\": 0,\n      \"id\": \"original_collective_role_after_second_return\",\n      \"status\": \"not_permitted\"\n    },\n    {\n      \"branch_count\": 0,\n      \"id\": \"original_collective_role_after_second_return\",\n      \"status\": \"not_permitted\"\n    },\n    {\n      \"branch_count\": 1,\n      \"id\": \"law_command_retain\",\n      \"status\": \"rebased\"\n    },\n    {\n      \"branch_count\": 1,\n      \"id\": \"law_effect_retain\",\n      \"status\": \"rebased\"\n    },\n    {\n      \"branch_count\": 1,\n      \"id\": \"law_effect_rediscover\",\n      \"status\": \"rebased\"\n    }\n  ],\n  \"returns\": [\n    {\n      \"assignment\": {\n        \"su\": \"0\",\n        \"sv\": \"1\",\n        \"ut\": \"1\",\n        \"uv\": \"0\",\n        \"vt\": \"0\"\n      },\n      \"model\": \"base\",\n      \"state\": \"after_collective_zero\",\n      \"whole\": \"0\"\n    },\n    {\n      \"assignment\": {\n        \"su\": \"0\",\n        \"sv\": \"1\",\n        \"ut\": \"1\",\n        \"uv\": \"0\",\n        \"vt\": \"0\"\n      },\n      \"model\": \"expanded\",\n      \"state\": \"after_collective_zero\",\n      \"whole\": \"0\"\n    },\n    {\n      \"assignment\": {\n        \"su\": \"0\",\n        \"sv\": \"1\",\n        \"ut\": \"1\",\n        \"uv\": \"1\",\n        \"vt\": \"0\"\n      },\n      \"model\": \"base\",\n      \"state\": \"after_singleton_one\",\n      \"whole\": \"1\"\n    },\n    {\n      \"assignment\": {\n        \"su\": \"0\",\n        \"sv\": \"1\",\n        \"ut\": \"1\",\n        \"uv\": \"1\",\n        \"vt\": \"0\"\n      },\n      \"model\": \"expanded\",\n      \"state\": \"after_singleton_one\",\n      \"whole\": \"1\"\n    }\n  ],\n  \"status\": \"all_precommitted_mark_readings_completed\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent_late_native_audit",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "audit_late_queries.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.2876,
+      "stdout": "{\n  \"compiler_imported\": false,\n  \"complete_native_assignment_law_checks\": 729,\n  \"high_category_representative_checks\": 486,\n  \"interpretation_limits\": [\n    \"Minimal scopes are minimal among successful scopes containing the selected record; a mandatory selected record can be outside the route whose score is zero.\",\n    \"The native output is a capped score, not an assertion of a unique best route or an exact unbounded cost.\",\n    \"Keeping category 2+ under the changed law means requesting that category of the newly named minimax score; it does not equate the underlying sum-cost and maximum-cost predicates.\"\n  ],\n  \"native_returns_checked\": 4,\n  \"original_native_paths\": [\n    [\n      \"su\",\n      \"ut\"\n    ],\n    [\n      \"su\",\n      \"uv\",\n      \"vt\"\n    ],\n    [\n      \"sv\",\n      \"vt\"\n    ]\n  ],\n  \"presentation_query_pairs_checked\": 4,\n  \"qualified_rebases_checked\": 5,\n  \"query_commit_sha256\": \"50c0208e25fa7b7bda89069899d6e04a6c0cd58ea76eafe3de0daa6ddb61e44a\",\n  \"query_executions_checked\": 12,\n  \"reading_sha256\": \"257413eb3abe4966521ed28f754f4874c52bad2dd4e91f7e9419c43179cbb431\",\n  \"schema\": \"q128-04.late-native-audit/1\",\n  \"status\": \"all_late_native_checks_passed\",\n  \"strict_model_choice_reading_audit_chronology\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "javascript_control_expectations",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "build_reader_cases.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.2501,
+      "stdout": "{\"models\": 6, \"queries\": 3062}\n",
+      "stderr": ""
+    },
+    {
+      "name": "javascript_late_native_expectations",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "build_late_reader_cases.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0814,
+      "stdout": "{\"models\": 3, \"queries\": 12, \"native_route_readback_checks\": 42}\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent_javascript_reader",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "verify_reader.js"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.3673,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"models\": 9,\n  \"states\": 15,\n  \"response_profiles\": 168,\n  \"queries\": 3074,\n  \"native_commits\": 1248,\n  \"stale_rejections\": 1248,\n  \"choice_checks\": 2435,\n  \"continuation_controls\": 11,\n  \"reader_sha256\": \"9afb055a0babf5f5e93bc8048844a5186a089cb680e9eb83d5959bd0cb1d62bb\",\n  \"basis\": \"Independent native expectations; compiled incidence marks; exact scope, intention, assignment and output checks. No human usability claim.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "strong_baseline_protocols",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "baseline_costs.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.2161,
+      "stdout": "{\n  \"status\": \"all_baseline_answers_agree\",\n  \"summary\": {\n    \"cases\": 15,\n    \"plans_per_case\": 6,\n    \"strict_restricted_warm_switches\": [\n      \"base:q01_singleton_zero\",\n      \"expanded:q01_singleton_zero\",\n      \"base:q02_discover_zero\",\n      \"expanded:q02_discover_zero\",\n      \"base:q03_retained_scope_one\",\n      \"expanded:q03_retained_scope_one\",\n      \"base:q04_discover_one\",\n      \"expanded:q04_discover_one\",\n      \"base:q05_law_origin_command\",\n      \"minimax:q06_changed_law_command\",\n      \"minimax:q07_changed_law_retained_effect\",\n      \"minimax:q08_changed_law_discover_effect\",\n      \"control:word_discover_BBBB\"\n    ],\n    \"strongest_stays\": [\n      \"base:q01_singleton_zero\",\n      \"expanded:q01_singleton_zero\",\n      \"base:q02_discover_zero\",\n      \"expanded:q02_discover_zero\",\n      \"base:q03_retained_scope_one\",\n      \"expanded:q03_retained_scope_one\",\n      \"base:q04_discover_one\",\n      \"expanded:q04_discover_one\",\n      \"base:q05_law_origin_command\",\n      \"minimax:q06_changed_law_command\",\n      \"minimax:q07_changed_law_retained_effect\",\n      \"minimax:q08_changed_law_discover_effect\",\n      \"control:word_discover_BBBB\",\n      \"control:mask_target_0\",\n      \"control:mask_target_1\"\n    ],\n    \"failed_query_cases_preserved\": [\n      \"base:q01_singleton_zero\",\n      \"expanded:q01_singleton_zero\",\n      \"base:q03_retained_scope_one\",\n      \"expanded:q03_retained_scope_one\",\n      \"minimax:q07_changed_law_retained_effect\",\n      \"control:mask_target_1\"\n    ]\n  },\n  \"formula_audit\": {\n    \"base\": {\n      \"all_native_assignments_checked\": 243,\n      \"agreement\": true\n    },\n    \"expanded\": {\n      \"all_native_assignments_checked\": 243,\n      \"agreement\": true\n    },\n    \"minimax\": {\n      \"all_native_assignments_checked\": 243,\n      \"agreement\": true\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "exhaustive_native_and_dynamic_matrix",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "exhaustive_controls.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 97.735,
+      "stdout": "{\"progress_models\": 256, \"queries\": 6144, \"commits\": 2432}\n{\"progress_models\": 512, \"queries\": 12288, \"commits\": 4864}\n{\"progress_models\": 768, \"queries\": 18432, \"commits\": 7296}\n{\"progress_models\": 1024, \"queries\": 24576, \"commits\": 9728}\n{\"progress_models\": 1280, \"queries\": 30720, \"commits\": 12160}\n{\"progress_models\": 1536, \"queries\": 36864, \"commits\": 14592}\n{\"progress_models\": 1792, \"queries\": 43008, \"commits\": 17024}\n{\"progress_models\": 2048, \"queries\": 49152, \"commits\": 19456}\n{\n  \"achievement_queries\": 50176,\n  \"achievement_realizations\": 84096,\n  \"composed_models\": 2048,\n  \"dynamic_atlas_checks\": 19776,\n  \"dynamic_scope_profiles\": 100160,\n  \"elapsed_seconds\": 97.666146,\n  \"initial_scope_profiles\": 9888,\n  \"models\": 2112,\n  \"native_commits\": 19776,\n  \"native_profile_values\": 19776,\n  \"polynomial_function_certificates\": 8136,\n  \"repeated_reference_models\": 64,\n  \"schema\": \"q128-04.exhaustive-verification/1\",\n  \"scope\": \"All Boolean binary laws in the stated circuit forms, every typed native assignment, every eligible scope/value generator, all output target sets and change flags for every selected native input. Dynamic profiles and stale-version rejection are checked after every generator return. General finite-domain and all-finite-interaction claims rely on THEORY.md.\",\n  \"stale_atlas_rejections\": 19776,\n  \"status\": \"all_exhaustive_checks_passed\",\n  \"substitution_queries\": 19776\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "rebuild_figures",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "render_figures.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.0095,
+      "stdout": "{\n  \"figures\": 7,\n  \"binary_sites\": 226\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "exported_geometry_and_keys",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_geometry.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0575,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"figures\": 7,\n  \"binary_sites\": 226,\n  \"key_roundtrips\": 40,\n  \"xml_text_roundtrips\": 40,\n  \"scope\": \"Native string values and ordered argument tuples; exact XML text and actual membership circles. This is not an OCR or human reading-speed test.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent_original_law_figure_readback",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "fresh/verify_figure_marks.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0522,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"binary_sites_checked\": 226,\n  \"native_row_outputs_checked\": 42\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "rebuild_standalone_workbench",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "build_viewer.py",
+        "models/capped-paths-base.json",
+        "models/capped-paths-expanded.json",
+        "models/capped-paths-minimax.json",
+        "models/word.json",
+        "models/word-single.json",
+        "models/mask.json",
+        "models/mask-law.json",
+        "models/multisort-dag.json",
+        "models/nullary.json"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.1834,
+      "stdout": "{\n  \"schema\": \"q128-04.workbench-geometry/1\",\n  \"inspectable_library_binary_sites\": 8526,\n  \"html_bytes\": 4033696,\n  \"model_json_bytes\": 724545,\n  \"illustrative_figure_count\": 7,\n  \"illustrative_figure_binary_sites\": 226,\n  \"scope\": \"All library incidences are inspectable. The active response and native calculation are redrawn from the same compiled model; their repeated sites and retained dynamic state are additional.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "actual_browser_geometry_and_interactions",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_workbench.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 5.9361,
+      "stdout": "Sandboxing disabled by user.\nUI_CHECK {\"status\": \"passed\", \"library_binary_sites\": 8526, \"displayed_key_checks\": 4176, \"native_reference_checks\": 53, \"native_record_overlap_checks\": 229, \"ui_queries\": 47, \"ui_native_returns\": 22, \"ui_overview_returns\": 7, \"setup_native_returns\": 4, \"response_sites\": 394, \"button_actions\": 183, \"continuation_checks\": 3, \"basis\": \"Actual SVG dots, geometric row/column positions, printed keys, DOM controls, selected scope, and native patch readback. Browser events are scripted; no human usability claim.\", \"html_sha256\": \"594778500882f9b90081e4d03c2ef0095635d6d0e99428b05d6925efce1a7dad\"}\n",
+      "stderr": "Could not create AF_NETLINK socket (Operation not permitted)\nCould not create AF_NETLINK socket (Operation not permitted)\nCould not create AF_NETLINK socket (Operation not permitted)\nCould not create AF_NETLINK socket (Operation not permitted)\nCould not create AF_NETLINK socket (Operation not permitted)\nWebEngineContext used before QtWebEngine::initialize() or OpenGL context creation failed.\n[83:116:1205/122422.970706:ERROR:address_tracker_linux.cc(182)] Could not create NETLINK socket: Operation not permitted (1)\n[83:114:1205/122422.972996:ERROR:udev_watcher.cc(50)] Failed to initialize a udev monitor.\n[125:145:1205/122423.013126:ERROR:address_tracker_linux.cc(182)] Could not create NETLINK socket: Operation not permitted (1)\n"
+    },
+    {
+      "name": "preserved_Q191_replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "prior/replay_baselines.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 25.1473,
+      "stdout": "RUN unit_tests\nPASSED unit_tests\nRUN independent_group_audit\nPASSED independent_group_audit\nRUN holdout_group_certificate\nPASSED holdout_group_certificate\nRUN holdout_map_certificate\nPASSED holdout_map_certificate\nRUN extended_refinement_certificate\nPASSED extended_refinement_certificate\nRUN native_truth_audit\nPASSED native_truth_audit\nRUN compact_javascript_reader\nPASSED compact_javascript_reader\nRUN extended_javascript_reader\nPASSED extended_javascript_reader\n{\n  \"status\": \"all_requested_checks_passed\",\n  \"checks\": 8,\n  \"pinned_manifest_files\": 68,\n  \"report\": \"/tmp/q128-04-replay-zpontl2g/evidence/prior/baseline-replay-results.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "seals_preserved_after_replay",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "verify_provenance.py"
+      ],
+      "returncode": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.0388,
+      "stdout": "{\n  \"status\": \"passed\",\n  \"pinned_git_blobs\": 6,\n  \"unchanged_native_selection_files\": 7,\n  \"unchanged_fresh_models\": 3,\n  \"strictly_ordered_original_stages\": [\n    \"2026-12-05T16:43:54.721451+00:00\",\n    \"2026-12-05T16:55:50.791726+00:00\",\n    \"2026-12-05T16:56:26.144493+00:00\",\n    \"2026-12-05T16:59:43.362081+00:00\",\n    \"2026-12-05T17:02:18.698349+00:00\",\n    \"2026-12-05T17:03:53.009064+00:00\"\n  ],\n  \"compiler_unchanged\": true,\n  \"original_query_and_reading_bytes_unchanged\": true\n}\n",
+      "stderr": ""
+    }
+  ],
+  "status": "all_requested_gates_passed",
+  "finished_utc": "2026-12-05T17:24:51.578687+00:00"
+}

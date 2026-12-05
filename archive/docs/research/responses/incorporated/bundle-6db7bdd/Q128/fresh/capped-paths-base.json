@@ -1,0 +1,262 @@
+{
+  "schema": "q128-04.native-circuit/1",
+  "name": "Capped path score: sum, vertex recurrence",
+  "sorts": [
+    {
+      "id": "score",
+      "values": [
+        "0",
+        "1",
+        "2+"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "choose",
+      "arguments": [
+        "score",
+        "score"
+      ],
+      "result": "score",
+      "table": [
+        {
+          "arguments": [
+            "0",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "0",
+            "1"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "0",
+            "2+"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "1",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "1",
+            "1"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "1",
+            "2+"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "2+",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "2+",
+            "1"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "2+",
+            "2+"
+          ],
+          "value": "2+"
+        }
+      ]
+    },
+    {
+      "id": "along",
+      "arguments": [
+        "score",
+        "score"
+      ],
+      "result": "score",
+      "table": [
+        {
+          "arguments": [
+            "0",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "0",
+            "1"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "0",
+            "2+"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "1",
+            "0"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "1",
+            "1"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "1",
+            "2+"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "2+",
+            "0"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "2+",
+            "1"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "2+",
+            "2+"
+          ],
+          "value": "2+"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "su",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "ut",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "sv",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "vt",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "uv",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "via_u_to_v",
+      "operation": "along",
+      "arguments": [
+        {
+          "input": "su"
+        },
+        {
+          "input": "uv"
+        }
+      ]
+    },
+    {
+      "id": "best_to_v",
+      "operation": "choose",
+      "arguments": [
+        {
+          "input": "sv"
+        },
+        {
+          "node": "via_u_to_v"
+        }
+      ]
+    },
+    {
+      "id": "via_u_to_t",
+      "operation": "along",
+      "arguments": [
+        {
+          "input": "su"
+        },
+        {
+          "input": "ut"
+        }
+      ]
+    },
+    {
+      "id": "via_v_to_t",
+      "operation": "along",
+      "arguments": [
+        {
+          "node": "best_to_v"
+        },
+        {
+          "input": "vt"
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "operation": "choose",
+      "arguments": [
+        {
+          "node": "via_u_to_t"
+        },
+        {
+          "node": "via_v_to_t"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "best"
+  },
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  }
+}

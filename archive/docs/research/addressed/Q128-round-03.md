@@ -9,3 +9,5 @@ The source specifies whether a complete alternative is any legal replacement or 
 On an independent three-person colour assignment, direct enumeration of all permutations predicts that allowing six bijections requires all three unequal-pair charts. Restricting to the cyclic bijections reduces the necessary number to two, with three tied choices. The compiler agreed on the whole families. A separate enumerator matched native readback for all 64 pin contexts in each case. In Chromium the six-permutation HTML had three grids and 18 marked cells. [Reproduce the independent input](../../../../docs/toolkit/models-and-linked-views.md)
 
 The exact minimum and stop apply to a specified purpose and device. The user has to identify the fields and choose whether actual paths, common bindings or endpoints matter. One could encode an arbitrary external mathematical insight as an input table after solving it; that would move the diagram invention upstream. The general outcome still needs a method a second designer can use to discover the decisive graphical interpretations.
+
+[Fourth dispatch: derived views of effects and preservation of the chosen native edit](Q128-round-04.md)

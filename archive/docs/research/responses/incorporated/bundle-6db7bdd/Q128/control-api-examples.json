@@ -1,0 +1,3665 @@
+{
+  "word_single": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "assignment_version": 0,
+      "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+      "assignment": {
+        "position0": "A",
+        "position1": "B",
+        "position2": "A",
+        "position3": "B"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "W1",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "W2",
+            "values": [
+              "AA",
+              "AB",
+              "BA",
+              "BB"
+            ]
+          },
+          {
+            "id": "W3",
+            "values": [
+              "AAA",
+              "AAB",
+              "ABA",
+              "ABB",
+              "BAA",
+              "BAB",
+              "BBA",
+              "BBB"
+            ]
+          },
+          {
+            "id": "W4",
+            "values": [
+              "AAAA",
+              "AAAB",
+              "AABA",
+              "AABB",
+              "ABAA",
+              "ABAB",
+              "ABBA",
+              "ABBB",
+              "BAAA",
+              "BAAB",
+              "BABA",
+              "BABB",
+              "BBAA",
+              "BBAB",
+              "BBBA",
+              "BBBB"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "position0",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position1",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position2",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position3",
+            "sort": "W1",
+            "editable": true
+          }
+        ],
+        "output_sort": "W4"
+      },
+      "selected_input": "position0",
+      "sort": "W1",
+      "current_value": "A",
+      "scope_mode": "one",
+      "scopes": [
+        [
+          "position0"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "position0"
+          ],
+          "sort": "W1",
+          "current_value": "A",
+          "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                ],
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+              }
+            ],
+            "output": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+          }
+        }
+      ],
+      "intent": "substitution",
+      "requested_value": "B",
+      "target_values": null,
+      "require_change": false,
+      "available_realizations": [
+        {
+          "scope": [
+            "position0"
+          ],
+          "value": "B",
+          "whole": "BBAB",
+          "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+        }
+      ],
+      "choice": null,
+      "record_sha256": "67786d43752a17244b751a95c7156816028381f1be889a69d1be1a2d8c21179c"
+    },
+    "realizations": [
+      {
+        "id": "R0000",
+        "scope": [
+          "position0"
+        ],
+        "value": "B",
+        "whole": "BBAB",
+        "assignment": {
+          "position0": "B",
+          "position1": "B",
+          "position2": "A",
+          "position3": "B"
+        },
+        "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+      }
+    ],
+    "minimal_successful_scopes": [
+      [
+        "position0"
+      ]
+    ],
+    "status": "unique_realization",
+    "unresolved_choice": false,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 32,
+      "map_row_lookups": 2,
+      "native_id_reads": 7,
+      "native_value_reads": 14,
+      "comparisons": 4,
+      "native_value_writes": 0,
+      "answer_value_writes": 6,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 5,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 1,
+      "function_reference_reads": 2,
+      "cache_hits": 2
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 32,
+        "map_row_lookups": 2,
+        "native_id_reads": 6,
+        "native_value_reads": 9,
+        "comparisons": 3,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 5,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 1,
+        "function_reference_reads": 1,
+        "cache_hits": 1
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 1,
+        "native_value_reads": 5,
+        "comparisons": 1,
+        "native_value_writes": 0,
+        "answer_value_writes": 6,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 1,
+        "cache_hits": 1
+      }
+    },
+    "scalar_use_cost": 35,
+    "receipt_sha256": "7fbbe3556170a54b07792a83b58095e7f7cd33de5c619a9a4c130272ab73755e",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "word_collective": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "assignment_version": 0,
+      "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+      "assignment": {
+        "position0": "A",
+        "position1": "B",
+        "position2": "A",
+        "position3": "B"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "W1",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "W2",
+            "values": [
+              "AA",
+              "AB",
+              "BA",
+              "BB"
+            ]
+          },
+          {
+            "id": "W3",
+            "values": [
+              "AAA",
+              "AAB",
+              "ABA",
+              "ABB",
+              "BAA",
+              "BAB",
+              "BBA",
+              "BBB"
+            ]
+          },
+          {
+            "id": "W4",
+            "values": [
+              "AAAA",
+              "AAAB",
+              "AABA",
+              "AABB",
+              "ABAA",
+              "ABAB",
+              "ABBA",
+              "ABBB",
+              "BAAA",
+              "BAAB",
+              "BABA",
+              "BABB",
+              "BBAA",
+              "BBAB",
+              "BBBA",
+              "BBBB"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "position0",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position1",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position2",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position3",
+            "sort": "W1",
+            "editable": true
+          }
+        ],
+        "output_sort": "W4"
+      },
+      "selected_input": "position0",
+      "sort": "W1",
+      "current_value": "A",
+      "scope_mode": "chosen",
+      "scopes": [
+        [
+          "position0",
+          "position2"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "sort": "W1",
+          "current_value": "A",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                ],
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            ],
+            "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        }
+      ],
+      "intent": "substitution",
+      "requested_value": "B",
+      "target_values": null,
+      "require_change": false,
+      "available_realizations": [
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "value": "B",
+          "whole": "BBBB",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+        }
+      ],
+      "choice": null,
+      "record_sha256": "8c9e7078843ce6892560ace3147676c797e6166697ec8c954b175f6ac5f9825b"
+    },
+    "realizations": [
+      {
+        "id": "R0000",
+        "scope": [
+          "position0",
+          "position2"
+        ],
+        "value": "B",
+        "whole": "BBBB",
+        "assignment": {
+          "position0": "B",
+          "position1": "B",
+          "position2": "B",
+          "position3": "B"
+        },
+        "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+      }
+    ],
+    "minimal_successful_scopes": [
+      [
+        "position0",
+        "position2"
+      ]
+    ],
+    "status": "unique_realization",
+    "unresolved_choice": false,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 32,
+      "map_row_lookups": 2,
+      "native_id_reads": 7,
+      "native_value_reads": 14,
+      "comparisons": 4,
+      "native_value_writes": 0,
+      "answer_value_writes": 7,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 6,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 1,
+      "function_reference_reads": 2,
+      "cache_hits": 2
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 32,
+        "map_row_lookups": 2,
+        "native_id_reads": 6,
+        "native_value_reads": 9,
+        "comparisons": 3,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 6,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 1,
+        "function_reference_reads": 1,
+        "cache_hits": 1
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 1,
+        "native_value_reads": 5,
+        "comparisons": 1,
+        "native_value_writes": 0,
+        "answer_value_writes": 7,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 1,
+        "cache_hits": 1
+      }
+    },
+    "scalar_use_cost": 36,
+    "receipt_sha256": "4ddaf356619391344fded6aa95959aaeac76fff653643534cacf3340357ae47a",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "word_discovery": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "assignment_version": 0,
+      "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+      "assignment": {
+        "position0": "A",
+        "position1": "B",
+        "position2": "A",
+        "position3": "B"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "W1",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "W2",
+            "values": [
+              "AA",
+              "AB",
+              "BA",
+              "BB"
+            ]
+          },
+          {
+            "id": "W3",
+            "values": [
+              "AAA",
+              "AAB",
+              "ABA",
+              "ABB",
+              "BAA",
+              "BAB",
+              "BBA",
+              "BBB"
+            ]
+          },
+          {
+            "id": "W4",
+            "values": [
+              "AAAA",
+              "AAAB",
+              "AABA",
+              "AABB",
+              "ABAA",
+              "ABAB",
+              "ABBA",
+              "ABBB",
+              "BAAA",
+              "BAAB",
+              "BABA",
+              "BABB",
+              "BBAA",
+              "BBAB",
+              "BBBA",
+              "BBBB"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "position0",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position1",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position2",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position3",
+            "sort": "W1",
+            "editable": true
+          }
+        ],
+        "output_sort": "W4"
+      },
+      "selected_input": "position0",
+      "sort": "W1",
+      "current_value": "A",
+      "scope_mode": "discover",
+      "scopes": [
+        [
+          "position0"
+        ],
+        [
+          "position0",
+          "position2"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "position0"
+          ],
+          "sort": "W1",
+          "current_value": "A",
+          "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "F5b90a675d49ca2b4550570552221562663456bd4968f98c69e53ec69c476db3e",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "F4d49639c75e26b4d374e40595513ca67386426b09a944294f58d614db24fab9b"
+                ],
+                "function_id": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+              }
+            ],
+            "output": "F29cb27f2de845a07c35fa57984607f3999227081e666111a791332da29c9233b"
+          }
+        },
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "sort": "W1",
+          "current_value": "A",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                ],
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            ],
+            "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        }
+      ],
+      "intent": "achievement",
+      "requested_value": null,
+      "target_values": [
+        "BBBB"
+      ],
+      "require_change": true,
+      "available_realizations": [
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "value": "B",
+          "whole": "BBBB",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+        }
+      ],
+      "choice": null,
+      "record_sha256": "85943702f246b14f807aa8f58433954b71007821694624587bab59846d0fb4fc"
+    },
+    "realizations": [
+      {
+        "id": "R0000",
+        "scope": [
+          "position0",
+          "position2"
+        ],
+        "value": "B",
+        "whole": "BBBB",
+        "assignment": {
+          "position0": "B",
+          "position1": "B",
+          "position2": "B",
+          "position3": "B"
+        },
+        "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+      }
+    ],
+    "minimal_successful_scopes": [
+      [
+        "position0",
+        "position2"
+      ]
+    ],
+    "status": "unique_realization",
+    "unresolved_choice": false,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 64,
+      "map_row_lookups": 4,
+      "native_id_reads": 9,
+      "native_value_reads": 19,
+      "comparisons": 12,
+      "native_value_writes": 0,
+      "answer_value_writes": 7,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 7,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 2,
+      "function_reference_reads": 4,
+      "cache_hits": 4
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 64,
+        "map_row_lookups": 4,
+        "native_id_reads": 7,
+        "native_value_reads": 13,
+        "comparisons": 6,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 7,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 2,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 2,
+        "native_value_reads": 6,
+        "comparisons": 6,
+        "native_value_writes": 0,
+        "answer_value_writes": 7,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      }
+    },
+    "scalar_use_cost": 53,
+    "receipt_sha256": "eb0880f09545bca7f21e9eac6d0f9440c9e0c7f0f7d9e443175dc38198b89aca",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "word_commit": {
+    "state": {
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "version": 1,
+      "assignment": {
+        "position0": "B",
+        "position1": "B",
+        "position2": "B",
+        "position3": "B"
+      },
+      "assignment_sha256": "30bcb51ffc7217a51ea4943d7319b7519580a29060775c53dbad8a188a226413"
+    },
+    "whole": "BBBB",
+    "choice": {
+      "id": "R0000",
+      "scope": [
+        "position0",
+        "position2"
+      ],
+      "value": "B",
+      "whole": "BBBB",
+      "assignment": {
+        "position0": "B",
+        "position1": "B",
+        "position2": "B",
+        "position3": "B"
+      },
+      "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+    },
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "assignment_version": 0,
+      "assignment_sha256": "513927e9485217b240726551ad0b13185b86a9b5549923dd5bb4c597a6322a03",
+      "assignment": {
+        "position0": "A",
+        "position1": "B",
+        "position2": "A",
+        "position3": "B"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "W1",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "W2",
+            "values": [
+              "AA",
+              "AB",
+              "BA",
+              "BB"
+            ]
+          },
+          {
+            "id": "W3",
+            "values": [
+              "AAA",
+              "AAB",
+              "ABA",
+              "ABB",
+              "BAA",
+              "BAB",
+              "BBA",
+              "BBB"
+            ]
+          },
+          {
+            "id": "W4",
+            "values": [
+              "AAAA",
+              "AAAB",
+              "AABA",
+              "AABB",
+              "ABAA",
+              "ABAB",
+              "ABBA",
+              "ABBB",
+              "BAAA",
+              "BAAB",
+              "BABA",
+              "BABB",
+              "BBAA",
+              "BBAB",
+              "BBBA",
+              "BBBB"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "position0",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position1",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position2",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position3",
+            "sort": "W1",
+            "editable": true
+          }
+        ],
+        "output_sort": "W4"
+      },
+      "selected_input": "position0",
+      "sort": "W1",
+      "current_value": "A",
+      "scope_mode": "chosen",
+      "scopes": [
+        [
+          "position0",
+          "position2"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "sort": "W1",
+          "current_value": "A",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                ],
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            ],
+            "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        }
+      ],
+      "intent": "substitution",
+      "requested_value": "B",
+      "target_values": null,
+      "require_change": false,
+      "available_realizations": [
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "value": "B",
+          "whole": "BBBB",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+        }
+      ],
+      "choice": {
+        "scope": [
+          "position0",
+          "position2"
+        ],
+        "value": "B",
+        "whole": "BBBB",
+        "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+      },
+      "record_sha256": "068db50768d666bab6b1e03b2d520f1b7cbc149db05b7a8954b9ea96d4ab2848"
+    },
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 32,
+      "map_row_lookups": 2,
+      "native_id_reads": 9,
+      "native_value_reads": 19,
+      "comparisons": 4,
+      "native_value_writes": 2,
+      "answer_value_writes": 7,
+      "entry_actions": 1,
+      "return_actions": 1,
+      "orientation_actions": 2,
+      "retained_records": 12,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 1,
+      "function_reference_reads": 2,
+      "cache_hits": 2
+    },
+    "phase_work": {
+      "receipt_validation": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 32,
+        "map_row_lookups": 2,
+        "native_id_reads": 7,
+        "native_value_reads": 14,
+        "comparisons": 4,
+        "native_value_writes": 0,
+        "answer_value_writes": 7,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 6,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 1,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      },
+      "return": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 2,
+        "native_value_reads": 5,
+        "comparisons": 0,
+        "native_value_writes": 2,
+        "answer_value_writes": 0,
+        "entry_actions": 0,
+        "return_actions": 1,
+        "orientation_actions": 1,
+        "retained_records": 6,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 0,
+        "cache_hits": 0
+      }
+    },
+    "scalar_use_cost": 47,
+    "validation_note": "Receipt validation repeats the actual query from marks and is explicitly charged; no hidden source evaluator is used."
+  },
+  "word_rebase": {
+    "status": "rebased",
+    "from_model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+    "from_version": 0,
+    "to_model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+    "to_version": 1,
+    "preserve": "command",
+    "scope_policy": "retain",
+    "queries": [
+      {
+        "record": {
+          "schema": "q128-04.operation-record/1",
+          "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+          "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+          "assignment_version": 1,
+          "assignment_sha256": "30bcb51ffc7217a51ea4943d7319b7519580a29060775c53dbad8a188a226413",
+          "assignment": {
+            "position0": "B",
+            "position1": "B",
+            "position2": "B",
+            "position3": "B"
+          },
+          "binding_schema": {
+            "sorts": [
+              {
+                "id": "W1",
+                "values": [
+                  "A",
+                  "B"
+                ]
+              },
+              {
+                "id": "W2",
+                "values": [
+                  "AA",
+                  "AB",
+                  "BA",
+                  "BB"
+                ]
+              },
+              {
+                "id": "W3",
+                "values": [
+                  "AAA",
+                  "AAB",
+                  "ABA",
+                  "ABB",
+                  "BAA",
+                  "BAB",
+                  "BBA",
+                  "BBB"
+                ]
+              },
+              {
+                "id": "W4",
+                "values": [
+                  "AAAA",
+                  "AAAB",
+                  "AABA",
+                  "AABB",
+                  "ABAA",
+                  "ABAB",
+                  "ABBA",
+                  "ABBB",
+                  "BAAA",
+                  "BAAB",
+                  "BABA",
+                  "BABB",
+                  "BBAA",
+                  "BBAB",
+                  "BBBA",
+                  "BBBB"
+                ]
+              }
+            ],
+            "inputs": [
+              {
+                "id": "position0",
+                "sort": "W1",
+                "editable": true
+              },
+              {
+                "id": "position1",
+                "sort": "W1",
+                "editable": true
+              },
+              {
+                "id": "position2",
+                "sort": "W1",
+                "editable": true
+              },
+              {
+                "id": "position3",
+                "sort": "W1",
+                "editable": true
+              }
+            ],
+            "output_sort": "W4"
+          },
+          "selected_input": "position0",
+          "sort": "W1",
+          "current_value": "B",
+          "scope_mode": "chosen",
+          "scopes": [
+            [
+              "position0",
+              "position2"
+            ]
+          ],
+          "profiles": [
+            {
+              "scope": [
+                "position0",
+                "position2"
+              ],
+              "sort": "W1",
+              "current_value": "B",
+              "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+              "derivation": {
+                "inputs": [
+                  {
+                    "input": "position0",
+                    "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                  },
+                  {
+                    "input": "position1",
+                    "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                  },
+                  {
+                    "input": "position2",
+                    "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                  },
+                  {
+                    "input": "position3",
+                    "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                  }
+                ],
+                "constants": [],
+                "nodes": [
+                  {
+                    "node": "left",
+                    "operation": "concat_1_1",
+                    "arguments": [
+                      "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                      "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    ],
+                    "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                  },
+                  {
+                    "node": "right",
+                    "operation": "concat_1_1",
+                    "arguments": [
+                      "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                      "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                    ],
+                    "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                  },
+                  {
+                    "node": "whole",
+                    "operation": "concat_2_2",
+                    "arguments": [
+                      "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                      "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                    ],
+                    "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                  }
+                ],
+                "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            }
+          ],
+          "intent": "substitution",
+          "requested_value": "B",
+          "target_values": null,
+          "require_change": false,
+          "available_realizations": [
+            {
+              "scope": [
+                "position0",
+                "position2"
+              ],
+              "value": "B",
+              "whole": "BBBB",
+              "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+            }
+          ],
+          "choice": null,
+          "record_sha256": "1194b6438def8cbd8d45932d8b1af0e6bbcf3507e9f5cdc8c083d5f3165864da"
+        },
+        "realizations": [
+          {
+            "id": "R0000",
+            "scope": [
+              "position0",
+              "position2"
+            ],
+            "value": "B",
+            "whole": "BBBB",
+            "assignment": {
+              "position0": "B",
+              "position1": "B",
+              "position2": "B",
+              "position3": "B"
+            },
+            "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        ],
+        "minimal_successful_scopes": [
+          [
+            "position0",
+            "position2"
+          ]
+        ],
+        "status": "unique_realization",
+        "unresolved_choice": false,
+        "work": {
+          "primitive_site_reads": 48,
+          "function_site_reads": 48,
+          "map_row_lookups": 14,
+          "native_id_reads": 30,
+          "native_value_reads": 48,
+          "comparisons": 47,
+          "native_value_writes": 0,
+          "answer_value_writes": 7,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 6,
+          "context_rebuilds": 1,
+          "scope_candidates": 1,
+          "pointwise_compositions": 3,
+          "function_table_decodes": 4,
+          "function_reference_reads": 8,
+          "cache_hits": 4
+        },
+        "phase_work": {
+          "entry": {
+            "primitive_site_reads": 48,
+            "function_site_reads": 48,
+            "map_row_lookups": 14,
+            "native_id_reads": 29,
+            "native_value_reads": 43,
+            "comparisons": 46,
+            "native_value_writes": 0,
+            "answer_value_writes": 0,
+            "entry_actions": 1,
+            "return_actions": 0,
+            "orientation_actions": 1,
+            "retained_records": 6,
+            "context_rebuilds": 1,
+            "scope_candidates": 1,
+            "pointwise_compositions": 3,
+            "function_table_decodes": 4,
+            "function_reference_reads": 7,
+            "cache_hits": 3
+          },
+          "action": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 0,
+            "map_row_lookups": 0,
+            "native_id_reads": 1,
+            "native_value_reads": 5,
+            "comparisons": 1,
+            "native_value_writes": 0,
+            "answer_value_writes": 7,
+            "entry_actions": 0,
+            "return_actions": 0,
+            "orientation_actions": 0,
+            "retained_records": 0,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 0,
+            "function_reference_reads": 1,
+            "cache_hits": 1
+          }
+        },
+        "scalar_use_cost": 148,
+        "receipt_sha256": "e59850f51dcc8c7f355b04d153f70e32a5aeae6e7ae431df84977e722d0c5bab",
+        "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+      }
+    ],
+    "query": {
+      "record": {
+        "schema": "q128-04.operation-record/1",
+        "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+        "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+        "assignment_version": 1,
+        "assignment_sha256": "30bcb51ffc7217a51ea4943d7319b7519580a29060775c53dbad8a188a226413",
+        "assignment": {
+          "position0": "B",
+          "position1": "B",
+          "position2": "B",
+          "position3": "B"
+        },
+        "binding_schema": {
+          "sorts": [
+            {
+              "id": "W1",
+              "values": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "id": "W2",
+              "values": [
+                "AA",
+                "AB",
+                "BA",
+                "BB"
+              ]
+            },
+            {
+              "id": "W3",
+              "values": [
+                "AAA",
+                "AAB",
+                "ABA",
+                "ABB",
+                "BAA",
+                "BAB",
+                "BBA",
+                "BBB"
+              ]
+            },
+            {
+              "id": "W4",
+              "values": [
+                "AAAA",
+                "AAAB",
+                "AABA",
+                "AABB",
+                "ABAA",
+                "ABAB",
+                "ABBA",
+                "ABBB",
+                "BAAA",
+                "BAAB",
+                "BABA",
+                "BABB",
+                "BBAA",
+                "BBAB",
+                "BBBA",
+                "BBBB"
+              ]
+            }
+          ],
+          "inputs": [
+            {
+              "id": "position0",
+              "sort": "W1",
+              "editable": true
+            },
+            {
+              "id": "position1",
+              "sort": "W1",
+              "editable": true
+            },
+            {
+              "id": "position2",
+              "sort": "W1",
+              "editable": true
+            },
+            {
+              "id": "position3",
+              "sort": "W1",
+              "editable": true
+            }
+          ],
+          "output_sort": "W4"
+        },
+        "selected_input": "position0",
+        "sort": "W1",
+        "current_value": "B",
+        "scope_mode": "chosen",
+        "scopes": [
+          [
+            "position0",
+            "position2"
+          ]
+        ],
+        "profiles": [
+          {
+            "scope": [
+              "position0",
+              "position2"
+            ],
+            "sort": "W1",
+            "current_value": "B",
+            "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+            "derivation": {
+              "inputs": [
+                {
+                  "input": "position0",
+                  "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                },
+                {
+                  "input": "position1",
+                  "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                },
+                {
+                  "input": "position2",
+                  "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                },
+                {
+                  "input": "position3",
+                  "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                }
+              ],
+              "constants": [],
+              "nodes": [
+                {
+                  "node": "left",
+                  "operation": "concat_1_1",
+                  "arguments": [
+                    "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                    "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                  ],
+                  "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                },
+                {
+                  "node": "right",
+                  "operation": "concat_1_1",
+                  "arguments": [
+                    "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                    "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                  ],
+                  "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                },
+                {
+                  "node": "whole",
+                  "operation": "concat_2_2",
+                  "arguments": [
+                    "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                    "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                  ],
+                  "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+                }
+              ],
+              "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+            }
+          }
+        ],
+        "intent": "substitution",
+        "requested_value": "B",
+        "target_values": null,
+        "require_change": false,
+        "available_realizations": [
+          {
+            "scope": [
+              "position0",
+              "position2"
+            ],
+            "value": "B",
+            "whole": "BBBB",
+            "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        ],
+        "choice": null,
+        "record_sha256": "1194b6438def8cbd8d45932d8b1af0e6bbcf3507e9f5cdc8c083d5f3165864da"
+      },
+      "realizations": [
+        {
+          "id": "R0000",
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "value": "B",
+          "whole": "BBBB",
+          "assignment": {
+            "position0": "B",
+            "position1": "B",
+            "position2": "B",
+            "position3": "B"
+          },
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+        }
+      ],
+      "minimal_successful_scopes": [
+        [
+          "position0",
+          "position2"
+        ]
+      ],
+      "status": "unique_realization",
+      "unresolved_choice": false,
+      "work": {
+        "primitive_site_reads": 48,
+        "function_site_reads": 48,
+        "map_row_lookups": 14,
+        "native_id_reads": 30,
+        "native_value_reads": 48,
+        "comparisons": 47,
+        "native_value_writes": 0,
+        "answer_value_writes": 7,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 6,
+        "context_rebuilds": 1,
+        "scope_candidates": 1,
+        "pointwise_compositions": 3,
+        "function_table_decodes": 4,
+        "function_reference_reads": 8,
+        "cache_hits": 4
+      },
+      "phase_work": {
+        "entry": {
+          "primitive_site_reads": 48,
+          "function_site_reads": 48,
+          "map_row_lookups": 14,
+          "native_id_reads": 29,
+          "native_value_reads": 43,
+          "comparisons": 46,
+          "native_value_writes": 0,
+          "answer_value_writes": 0,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 6,
+          "context_rebuilds": 1,
+          "scope_candidates": 1,
+          "pointwise_compositions": 3,
+          "function_table_decodes": 4,
+          "function_reference_reads": 7,
+          "cache_hits": 3
+        },
+        "action": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 0,
+          "map_row_lookups": 0,
+          "native_id_reads": 1,
+          "native_value_reads": 5,
+          "comparisons": 1,
+          "native_value_writes": 0,
+          "answer_value_writes": 7,
+          "entry_actions": 0,
+          "return_actions": 0,
+          "orientation_actions": 0,
+          "retained_records": 0,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 0,
+          "function_reference_reads": 1,
+          "cache_hits": 1
+        }
+      },
+      "scalar_use_cost": 148,
+      "receipt_sha256": "e59850f51dcc8c7f355b04d153f70e32a5aeae6e7ae431df84977e722d0c5bab",
+      "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+    },
+    "rejected_scopes": [],
+    "old_context_reused": false,
+    "work": {
+      "primitive_site_reads": 48,
+      "function_site_reads": 48,
+      "map_row_lookups": 14,
+      "native_id_reads": 34,
+      "native_value_reads": 48,
+      "comparisons": 55,
+      "native_value_writes": 0,
+      "answer_value_writes": 7,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 6,
+      "context_rebuilds": 1,
+      "scope_candidates": 1,
+      "pointwise_compositions": 3,
+      "function_table_decodes": 4,
+      "function_reference_reads": 8,
+      "cache_hits": 4
+    },
+    "scalar_use_cost": 160
+  },
+  "word_old_role_A": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "assignment_version": 1,
+      "assignment_sha256": "30bcb51ffc7217a51ea4943d7319b7519580a29060775c53dbad8a188a226413",
+      "assignment": {
+        "position0": "B",
+        "position1": "B",
+        "position2": "B",
+        "position3": "B"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "W1",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "W2",
+            "values": [
+              "AA",
+              "AB",
+              "BA",
+              "BB"
+            ]
+          },
+          {
+            "id": "W3",
+            "values": [
+              "AAA",
+              "AAB",
+              "ABA",
+              "ABB",
+              "BAA",
+              "BAB",
+              "BBA",
+              "BBB"
+            ]
+          },
+          {
+            "id": "W4",
+            "values": [
+              "AAAA",
+              "AAAB",
+              "AABA",
+              "AABB",
+              "ABAA",
+              "ABAB",
+              "ABBA",
+              "ABBB",
+              "BAAA",
+              "BAAB",
+              "BABA",
+              "BABB",
+              "BBAA",
+              "BBAB",
+              "BBBA",
+              "BBBB"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "position0",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position1",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position2",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position3",
+            "sort": "W1",
+            "editable": true
+          }
+        ],
+        "output_sort": "W4"
+      },
+      "selected_input": "position0",
+      "sort": "W1",
+      "current_value": "B",
+      "scope_mode": "chosen",
+      "scopes": [
+        [
+          "position0",
+          "position2"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "sort": "W1",
+          "current_value": "B",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              },
+              {
+                "input": "position2",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fc6861f0b112aedbbf950e44b5b2c475c4dfd609b8571b6dfd75eb76c11e17230"
+                ],
+                "function_id": "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48",
+                  "Fbadf8c858fd12b4f62c09feaeefadad1bbb602462c8012c2ab810526ed314d48"
+                ],
+                "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+              }
+            ],
+            "output": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+          }
+        }
+      ],
+      "intent": "substitution",
+      "requested_value": "A",
+      "target_values": null,
+      "require_change": false,
+      "available_realizations": [
+        {
+          "scope": [
+            "position0",
+            "position2"
+          ],
+          "value": "A",
+          "whole": "ABAB",
+          "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+        }
+      ],
+      "choice": null,
+      "record_sha256": "1cb8bb8ba3721cdcd5a928bcd267acf76c44a719215107447f0ef2a11d265d5a"
+    },
+    "realizations": [
+      {
+        "id": "R0000",
+        "scope": [
+          "position0",
+          "position2"
+        ],
+        "value": "A",
+        "whole": "ABAB",
+        "assignment": {
+          "position0": "A",
+          "position1": "B",
+          "position2": "A",
+          "position3": "B"
+        },
+        "function_id": "F3ad594a81af2221fb58ec37305ed4d15267627aa39195ad58f8a0eab644cb266"
+      }
+    ],
+    "minimal_successful_scopes": [
+      [
+        "position0",
+        "position2"
+      ]
+    ],
+    "status": "unique_realization",
+    "unresolved_choice": false,
+    "work": {
+      "primitive_site_reads": 48,
+      "function_site_reads": 48,
+      "map_row_lookups": 14,
+      "native_id_reads": 30,
+      "native_value_reads": 48,
+      "comparisons": 47,
+      "native_value_writes": 0,
+      "answer_value_writes": 7,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 6,
+      "context_rebuilds": 1,
+      "scope_candidates": 1,
+      "pointwise_compositions": 3,
+      "function_table_decodes": 4,
+      "function_reference_reads": 8,
+      "cache_hits": 4
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 48,
+        "function_site_reads": 48,
+        "map_row_lookups": 14,
+        "native_id_reads": 29,
+        "native_value_reads": 43,
+        "comparisons": 46,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 6,
+        "context_rebuilds": 1,
+        "scope_candidates": 1,
+        "pointwise_compositions": 3,
+        "function_table_decodes": 4,
+        "function_reference_reads": 7,
+        "cache_hits": 3
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 1,
+        "native_value_reads": 5,
+        "comparisons": 1,
+        "native_value_writes": 0,
+        "answer_value_writes": 7,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 1,
+        "cache_hits": 1
+      }
+    },
+    "scalar_use_cost": 148,
+    "receipt_sha256": "621edef0bb04c383d5143cc54d41b8981762555806a9ae49a30cc08d976c61ea",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "word_new_role_A": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "759fb690047eab01169358f69fc4e8e5368ee8426aaa3ec42e6dc0c8c9a960f6",
+      "model_id": "32f14173fa24536e2039c20e605e0447dfec2575ad8dda8d66aea15e11ce1bbe",
+      "assignment_version": 1,
+      "assignment_sha256": "30bcb51ffc7217a51ea4943d7319b7519580a29060775c53dbad8a188a226413",
+      "assignment": {
+        "position0": "B",
+        "position1": "B",
+        "position2": "B",
+        "position3": "B"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "W1",
+            "values": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "W2",
+            "values": [
+              "AA",
+              "AB",
+              "BA",
+              "BB"
+            ]
+          },
+          {
+            "id": "W3",
+            "values": [
+              "AAA",
+              "AAB",
+              "ABA",
+              "ABB",
+              "BAA",
+              "BAB",
+              "BBA",
+              "BBB"
+            ]
+          },
+          {
+            "id": "W4",
+            "values": [
+              "AAAA",
+              "AAAB",
+              "AABA",
+              "AABB",
+              "ABAA",
+              "ABAB",
+              "ABBA",
+              "ABBB",
+              "BAAA",
+              "BAAB",
+              "BABA",
+              "BABB",
+              "BBAA",
+              "BBAB",
+              "BBBA",
+              "BBBB"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "position0",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position1",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position2",
+            "sort": "W1",
+            "editable": true
+          },
+          {
+            "id": "position3",
+            "sort": "W1",
+            "editable": true
+          }
+        ],
+        "output_sort": "W4"
+      },
+      "selected_input": "position0",
+      "sort": "W1",
+      "current_value": "B",
+      "scope_mode": "chosen",
+      "scopes": [
+        [
+          "position0",
+          "position1",
+          "position2",
+          "position3"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "position0",
+            "position1",
+            "position2",
+            "position3"
+          ],
+          "sort": "W1",
+          "current_value": "B",
+          "function_id": "F6550e6458386231e3b9c6e3ece815ff7d585771d92be1bec836593fa1c7c5467",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "position0",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position1",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position2",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              },
+              {
+                "input": "position3",
+                "function_id": "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "left",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                ],
+                "function_id": "F526493273180bb644a9bba847ae80d828044a6eff0777f27c9729a1d32ce0f86"
+              },
+              {
+                "node": "right",
+                "operation": "concat_1_1",
+                "arguments": [
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395",
+                  "Fcb29b1617335d73ac689d81023c5c0a52daa85686c4f71fd4c5a1258c54d3395"
+                ],
+                "function_id": "F526493273180bb644a9bba847ae80d828044a6eff0777f27c9729a1d32ce0f86"
+              },
+              {
+                "node": "whole",
+                "operation": "concat_2_2",
+                "arguments": [
+                  "F526493273180bb644a9bba847ae80d828044a6eff0777f27c9729a1d32ce0f86",
+                  "F526493273180bb644a9bba847ae80d828044a6eff0777f27c9729a1d32ce0f86"
+                ],
+                "function_id": "F6550e6458386231e3b9c6e3ece815ff7d585771d92be1bec836593fa1c7c5467"
+              }
+            ],
+            "output": "F6550e6458386231e3b9c6e3ece815ff7d585771d92be1bec836593fa1c7c5467"
+          }
+        }
+      ],
+      "intent": "substitution",
+      "requested_value": "A",
+      "target_values": null,
+      "require_change": false,
+      "available_realizations": [
+        {
+          "scope": [
+            "position0",
+            "position1",
+            "position2",
+            "position3"
+          ],
+          "value": "A",
+          "whole": "AAAA",
+          "function_id": "F6550e6458386231e3b9c6e3ece815ff7d585771d92be1bec836593fa1c7c5467"
+        }
+      ],
+      "choice": null,
+      "record_sha256": "3f5d4f73e06fc9e208574de6b50b94d5e23d93275daee3856c7d75782efd66cf"
+    },
+    "realizations": [
+      {
+        "id": "R0000",
+        "scope": [
+          "position0",
+          "position1",
+          "position2",
+          "position3"
+        ],
+        "value": "A",
+        "whole": "AAAA",
+        "assignment": {
+          "position0": "A",
+          "position1": "A",
+          "position2": "A",
+          "position3": "A"
+        },
+        "function_id": "F6550e6458386231e3b9c6e3ece815ff7d585771d92be1bec836593fa1c7c5467"
+      }
+    ],
+    "minimal_successful_scopes": [
+      [
+        "position0",
+        "position1",
+        "position2",
+        "position3"
+      ]
+    ],
+    "status": "unique_realization",
+    "unresolved_choice": false,
+    "work": {
+      "primitive_site_reads": 48,
+      "function_site_reads": 44,
+      "map_row_lookups": 12,
+      "native_id_reads": 30,
+      "native_value_reads": 44,
+      "comparisons": 37,
+      "native_value_writes": 0,
+      "answer_value_writes": 9,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 8,
+      "context_rebuilds": 1,
+      "scope_candidates": 1,
+      "pointwise_compositions": 3,
+      "function_table_decodes": 3,
+      "function_reference_reads": 8,
+      "cache_hits": 5
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 48,
+        "function_site_reads": 44,
+        "map_row_lookups": 12,
+        "native_id_reads": 29,
+        "native_value_reads": 39,
+        "comparisons": 36,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 8,
+        "context_rebuilds": 1,
+        "scope_candidates": 1,
+        "pointwise_compositions": 3,
+        "function_table_decodes": 3,
+        "function_reference_reads": 7,
+        "cache_hits": 4
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 1,
+        "native_value_reads": 5,
+        "comparisons": 1,
+        "native_value_writes": 0,
+        "answer_value_writes": 9,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 1,
+        "cache_hits": 1
+      }
+    },
+    "scalar_use_cost": 134,
+    "receipt_sha256": "b39122af21c4a39da4573240c8e5b6bd8a8a3e39418d422b4611cf1654a3bd64",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "mask_query": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "301c1a07bd92dffa72c1a3389c7ab2c8f598875ad7e3c9a858cde41d070351a8",
+      "model_id": "f2a2f205b801414e29e67a0814a92761c42086bc528ff9300e8e755508a0d218",
+      "assignment_version": 0,
+      "assignment_sha256": "abfc119d50034b04f08dfa6d2469fbc0edaa71cb7c8e3e7804a5baf47283b27c",
+      "assignment": {
+        "x": "0",
+        "y": "0"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "Bit",
+            "values": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "x",
+            "sort": "Bit",
+            "editable": true
+          },
+          {
+            "id": "y",
+            "sort": "Bit",
+            "editable": true
+          }
+        ],
+        "output_sort": "Bit"
+      },
+      "selected_input": "x",
+      "sort": "Bit",
+      "current_value": "0",
+      "scope_mode": "discover",
+      "scopes": [
+        [
+          "x"
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "x"
+          ],
+          "sort": "Bit",
+          "current_value": "0",
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "x",
+                "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              },
+              {
+                "input": "y",
+                "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "whole",
+                "operation": "mask",
+                "arguments": [
+                  "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                ],
+                "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+              }
+            ],
+            "output": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        },
+        {
+          "scope": [
+            "x",
+            "y"
+          ],
+          "sort": "Bit",
+          "current_value": "0",
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "x",
+                "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              },
+              {
+                "input": "y",
+                "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "whole",
+                "operation": "mask",
+                "arguments": [
+                  "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                ],
+                "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+              }
+            ],
+            "output": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        }
+      ],
+      "intent": "substitution",
+      "requested_value": "1",
+      "target_values": null,
+      "require_change": true,
+      "available_realizations": [
+        {
+          "scope": [
+            "x"
+          ],
+          "value": "1",
+          "whole": "0",
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "scope": [
+            "x",
+            "y"
+          ],
+          "value": "1",
+          "whole": "0",
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        }
+      ],
+      "choice": null,
+      "record_sha256": "c4567a39d566cc6655c6a2d5e69f2c23901eb7c4104129f1c61f1755b6502ce5"
+    },
+    "realizations": [
+      {
+        "id": "R0000",
+        "scope": [
+          "x"
+        ],
+        "value": "1",
+        "whole": "0",
+        "assignment": {
+          "x": "1",
+          "y": "0"
+        },
+        "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+      },
+      {
+        "id": "R0001",
+        "scope": [
+          "x",
+          "y"
+        ],
+        "value": "1",
+        "whole": "0",
+        "assignment": {
+          "x": "1",
+          "y": "1"
+        },
+        "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+      }
+    ],
+    "minimal_successful_scopes": [
+      [
+        "x"
+      ]
+    ],
+    "status": "choice_required",
+    "unresolved_choice": true,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 4,
+      "map_row_lookups": 2,
+      "native_id_reads": 7,
+      "native_value_reads": 13,
+      "comparisons": 5,
+      "native_value_writes": 0,
+      "answer_value_writes": 9,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 5,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 1,
+      "function_reference_reads": 4,
+      "cache_hits": 5
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 4,
+        "map_row_lookups": 2,
+        "native_id_reads": 5,
+        "native_value_reads": 7,
+        "comparisons": 3,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 5,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 1,
+        "function_reference_reads": 2,
+        "cache_hits": 3
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 2,
+        "native_value_reads": 6,
+        "comparisons": 2,
+        "native_value_writes": 0,
+        "answer_value_writes": 9,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      }
+    },
+    "scalar_use_cost": 38,
+    "receipt_sha256": "8ee308ea1b7b72492ecb32d914573499a66495aac1f17d73ffbeb42ac24b2655",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "mask_no_lift": {
+    "record": {
+      "schema": "q128-04.operation-record/1",
+      "algebra_id": "301c1a07bd92dffa72c1a3389c7ab2c8f598875ad7e3c9a858cde41d070351a8",
+      "model_id": "f2a2f205b801414e29e67a0814a92761c42086bc528ff9300e8e755508a0d218",
+      "assignment_version": 0,
+      "assignment_sha256": "abfc119d50034b04f08dfa6d2469fbc0edaa71cb7c8e3e7804a5baf47283b27c",
+      "assignment": {
+        "x": "0",
+        "y": "0"
+      },
+      "binding_schema": {
+        "sorts": [
+          {
+            "id": "Bit",
+            "values": [
+              "0",
+              "1"
+            ]
+          }
+        ],
+        "inputs": [
+          {
+            "id": "x",
+            "sort": "Bit",
+            "editable": true
+          },
+          {
+            "id": "y",
+            "sort": "Bit",
+            "editable": true
+          }
+        ],
+        "output_sort": "Bit"
+      },
+      "selected_input": "x",
+      "sort": "Bit",
+      "current_value": "0",
+      "scope_mode": "discover",
+      "scopes": [
+        [
+          "x"
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "profiles": [
+        {
+          "scope": [
+            "x"
+          ],
+          "sort": "Bit",
+          "current_value": "0",
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "x",
+                "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              },
+              {
+                "input": "y",
+                "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "whole",
+                "operation": "mask",
+                "arguments": [
+                  "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                ],
+                "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+              }
+            ],
+            "output": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        },
+        {
+          "scope": [
+            "x",
+            "y"
+          ],
+          "sort": "Bit",
+          "current_value": "0",
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+          "derivation": {
+            "inputs": [
+              {
+                "input": "x",
+                "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              },
+              {
+                "input": "y",
+                "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              }
+            ],
+            "constants": [],
+            "nodes": [
+              {
+                "node": "whole",
+                "operation": "mask",
+                "arguments": [
+                  "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                ],
+                "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+              }
+            ],
+            "output": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        }
+      ],
+      "intent": "achievement",
+      "requested_value": null,
+      "target_values": [
+        "1"
+      ],
+      "require_change": false,
+      "available_realizations": [],
+      "choice": null,
+      "record_sha256": "4998e5974172f1fd9d9e8377b87fa609c95f95cc6fd6364bed5adaf385de01ec"
+    },
+    "realizations": [],
+    "minimal_successful_scopes": [],
+    "status": "no_realization",
+    "unresolved_choice": false,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 4,
+      "map_row_lookups": 2,
+      "native_id_reads": 7,
+      "native_value_reads": 11,
+      "comparisons": 11,
+      "native_value_writes": 0,
+      "answer_value_writes": 0,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 5,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 1,
+      "function_reference_reads": 4,
+      "cache_hits": 5
+    },
+    "phase_work": {
+      "entry": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 4,
+        "map_row_lookups": 2,
+        "native_id_reads": 5,
+        "native_value_reads": 7,
+        "comparisons": 3,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 5,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 1,
+        "function_reference_reads": 2,
+        "cache_hits": 3
+      },
+      "action": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 0,
+        "map_row_lookups": 0,
+        "native_id_reads": 2,
+        "native_value_reads": 4,
+        "comparisons": 8,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      }
+    },
+    "scalar_use_cost": 33,
+    "receipt_sha256": "28a926a6b50f01cfdf66ad6236cdef123a87177dde5c45913702627e9b85ae07",
+    "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+  },
+  "law_command": {
+    "status": "rebased",
+    "from_model_id": "f2a2f205b801414e29e67a0814a92761c42086bc528ff9300e8e755508a0d218",
+    "from_version": 0,
+    "to_model_id": "5ec733cd40c6aa73da2606d474ba0316a61ac57d240aa552391277b3f90cf07a",
+    "to_version": 0,
+    "preserve": "command",
+    "scope_policy": "retain",
+    "queries": [
+      {
+        "record": {
+          "schema": "q128-04.operation-record/1",
+          "algebra_id": "03061713d850b12972ea5f4e04fbccf425c098e761e5050487252b0a501829ba",
+          "model_id": "5ec733cd40c6aa73da2606d474ba0316a61ac57d240aa552391277b3f90cf07a",
+          "assignment_version": 0,
+          "assignment_sha256": "abfc119d50034b04f08dfa6d2469fbc0edaa71cb7c8e3e7804a5baf47283b27c",
+          "assignment": {
+            "x": "0",
+            "y": "0"
+          },
+          "binding_schema": {
+            "sorts": [
+              {
+                "id": "Bit",
+                "values": [
+                  "0",
+                  "1"
+                ]
+              }
+            ],
+            "inputs": [
+              {
+                "id": "x",
+                "sort": "Bit",
+                "editable": true
+              },
+              {
+                "id": "y",
+                "sort": "Bit",
+                "editable": true
+              }
+            ],
+            "output_sort": "Bit"
+          },
+          "selected_input": "x",
+          "sort": "Bit",
+          "current_value": "0",
+          "scope_mode": "chosen",
+          "scopes": [
+            [
+              "x"
+            ]
+          ],
+          "profiles": [
+            {
+              "scope": [
+                "x"
+              ],
+              "sort": "Bit",
+              "current_value": "0",
+              "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+              "derivation": {
+                "inputs": [
+                  {
+                    "input": "x",
+                    "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                  },
+                  {
+                    "input": "y",
+                    "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+                  }
+                ],
+                "constants": [],
+                "nodes": [
+                  {
+                    "node": "whole",
+                    "operation": "mask",
+                    "arguments": [
+                      "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                    ],
+                    "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                  }
+                ],
+                "output": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              }
+            }
+          ],
+          "intent": "substitution",
+          "requested_value": "1",
+          "target_values": null,
+          "require_change": true,
+          "available_realizations": [
+            {
+              "scope": [
+                "x"
+              ],
+              "value": "1",
+              "whole": "1",
+              "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+            }
+          ],
+          "choice": null,
+          "record_sha256": "10f6d20a863e4d0a07c87058a8580df3e0ee1b72c447c19ec1fb900f605d8473"
+        },
+        "realizations": [
+          {
+            "id": "R0000",
+            "scope": [
+              "x"
+            ],
+            "value": "1",
+            "whole": "1",
+            "assignment": {
+              "x": "1",
+              "y": "0"
+            },
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          }
+        ],
+        "minimal_successful_scopes": [
+          [
+            "x"
+          ]
+        ],
+        "status": "unique_realization",
+        "unresolved_choice": false,
+        "work": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 4,
+          "map_row_lookups": 2,
+          "native_id_reads": 5,
+          "native_value_reads": 10,
+          "comparisons": 4,
+          "native_value_writes": 0,
+          "answer_value_writes": 4,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 3,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 1,
+          "function_reference_reads": 2,
+          "cache_hits": 2
+        },
+        "phase_work": {
+          "entry": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 4,
+            "map_row_lookups": 2,
+            "native_id_reads": 4,
+            "native_value_reads": 7,
+            "comparisons": 3,
+            "native_value_writes": 0,
+            "answer_value_writes": 0,
+            "entry_actions": 1,
+            "return_actions": 0,
+            "orientation_actions": 1,
+            "retained_records": 3,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 1,
+            "function_reference_reads": 1,
+            "cache_hits": 1
+          },
+          "action": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 0,
+            "map_row_lookups": 0,
+            "native_id_reads": 1,
+            "native_value_reads": 3,
+            "comparisons": 1,
+            "native_value_writes": 0,
+            "answer_value_writes": 4,
+            "entry_actions": 0,
+            "return_actions": 0,
+            "orientation_actions": 0,
+            "retained_records": 0,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 0,
+            "function_reference_reads": 1,
+            "cache_hits": 1
+          }
+        },
+        "scalar_use_cost": 27,
+        "receipt_sha256": "cb8b6e93d6ffd7f15b72611a917eee9f3227772c7bd39f4219193391212415d3",
+        "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+      }
+    ],
+    "query": {
+      "record": {
+        "schema": "q128-04.operation-record/1",
+        "algebra_id": "03061713d850b12972ea5f4e04fbccf425c098e761e5050487252b0a501829ba",
+        "model_id": "5ec733cd40c6aa73da2606d474ba0316a61ac57d240aa552391277b3f90cf07a",
+        "assignment_version": 0,
+        "assignment_sha256": "abfc119d50034b04f08dfa6d2469fbc0edaa71cb7c8e3e7804a5baf47283b27c",
+        "assignment": {
+          "x": "0",
+          "y": "0"
+        },
+        "binding_schema": {
+          "sorts": [
+            {
+              "id": "Bit",
+              "values": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "inputs": [
+            {
+              "id": "x",
+              "sort": "Bit",
+              "editable": true
+            },
+            {
+              "id": "y",
+              "sort": "Bit",
+              "editable": true
+            }
+          ],
+          "output_sort": "Bit"
+        },
+        "selected_input": "x",
+        "sort": "Bit",
+        "current_value": "0",
+        "scope_mode": "chosen",
+        "scopes": [
+          [
+            "x"
+          ]
+        ],
+        "profiles": [
+          {
+            "scope": [
+              "x"
+            ],
+            "sort": "Bit",
+            "current_value": "0",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+            "derivation": {
+              "inputs": [
+                {
+                  "input": "x",
+                  "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                },
+                {
+                  "input": "y",
+                  "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+                }
+              ],
+              "constants": [],
+              "nodes": [
+                {
+                  "node": "whole",
+                  "operation": "mask",
+                  "arguments": [
+                    "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                  ],
+                  "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                }
+              ],
+              "output": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+            }
+          }
+        ],
+        "intent": "substitution",
+        "requested_value": "1",
+        "target_values": null,
+        "require_change": true,
+        "available_realizations": [
+          {
+            "scope": [
+              "x"
+            ],
+            "value": "1",
+            "whole": "1",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          }
+        ],
+        "choice": null,
+        "record_sha256": "10f6d20a863e4d0a07c87058a8580df3e0ee1b72c447c19ec1fb900f605d8473"
+      },
+      "realizations": [
+        {
+          "id": "R0000",
+          "scope": [
+            "x"
+          ],
+          "value": "1",
+          "whole": "1",
+          "assignment": {
+            "x": "1",
+            "y": "0"
+          },
+          "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+        }
+      ],
+      "minimal_successful_scopes": [
+        [
+          "x"
+        ]
+      ],
+      "status": "unique_realization",
+      "unresolved_choice": false,
+      "work": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 4,
+        "map_row_lookups": 2,
+        "native_id_reads": 5,
+        "native_value_reads": 10,
+        "comparisons": 4,
+        "native_value_writes": 0,
+        "answer_value_writes": 4,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 3,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 1,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      },
+      "phase_work": {
+        "entry": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 4,
+          "map_row_lookups": 2,
+          "native_id_reads": 4,
+          "native_value_reads": 7,
+          "comparisons": 3,
+          "native_value_writes": 0,
+          "answer_value_writes": 0,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 3,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 1,
+          "function_reference_reads": 1,
+          "cache_hits": 1
+        },
+        "action": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 0,
+          "map_row_lookups": 0,
+          "native_id_reads": 1,
+          "native_value_reads": 3,
+          "comparisons": 1,
+          "native_value_writes": 0,
+          "answer_value_writes": 4,
+          "entry_actions": 0,
+          "return_actions": 0,
+          "orientation_actions": 0,
+          "retained_records": 0,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 0,
+          "function_reference_reads": 1,
+          "cache_hits": 1
+        }
+      },
+      "scalar_use_cost": 27,
+      "receipt_sha256": "cb8b6e93d6ffd7f15b72611a917eee9f3227772c7bd39f4219193391212415d3",
+      "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses."
+    },
+    "rejected_scopes": [],
+    "old_context_reused": false,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 4,
+      "map_row_lookups": 2,
+      "native_id_reads": 7,
+      "native_value_reads": 10,
+      "comparisons": 7,
+      "native_value_writes": 0,
+      "answer_value_writes": 4,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 3,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 1,
+      "function_reference_reads": 2,
+      "cache_hits": 2
+    },
+    "scalar_use_cost": 32
+  },
+  "law_effect": {
+    "status": "rebased",
+    "from_model_id": "f2a2f205b801414e29e67a0814a92761c42086bc528ff9300e8e755508a0d218",
+    "from_version": 0,
+    "to_model_id": "5ec733cd40c6aa73da2606d474ba0316a61ac57d240aa552391277b3f90cf07a",
+    "to_version": 0,
+    "preserve": "effect",
+    "scope_policy": "retain",
+    "queries": [
+      {
+        "record": {
+          "schema": "q128-04.operation-record/1",
+          "algebra_id": "03061713d850b12972ea5f4e04fbccf425c098e761e5050487252b0a501829ba",
+          "model_id": "5ec733cd40c6aa73da2606d474ba0316a61ac57d240aa552391277b3f90cf07a",
+          "assignment_version": 0,
+          "assignment_sha256": "abfc119d50034b04f08dfa6d2469fbc0edaa71cb7c8e3e7804a5baf47283b27c",
+          "assignment": {
+            "x": "0",
+            "y": "0"
+          },
+          "binding_schema": {
+            "sorts": [
+              {
+                "id": "Bit",
+                "values": [
+                  "0",
+                  "1"
+                ]
+              }
+            ],
+            "inputs": [
+              {
+                "id": "x",
+                "sort": "Bit",
+                "editable": true
+              },
+              {
+                "id": "y",
+                "sort": "Bit",
+                "editable": true
+              }
+            ],
+            "output_sort": "Bit"
+          },
+          "selected_input": "x",
+          "sort": "Bit",
+          "current_value": "0",
+          "scope_mode": "chosen",
+          "scopes": [
+            [
+              "x"
+            ]
+          ],
+          "profiles": [
+            {
+              "scope": [
+                "x"
+              ],
+              "sort": "Bit",
+              "current_value": "0",
+              "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+              "derivation": {
+                "inputs": [
+                  {
+                    "input": "x",
+                    "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                  },
+                  {
+                    "input": "y",
+                    "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+                  }
+                ],
+                "constants": [],
+                "nodes": [
+                  {
+                    "node": "whole",
+                    "operation": "mask",
+                    "arguments": [
+                      "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                    ],
+                    "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                  }
+                ],
+                "output": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+              }
+            }
+          ],
+          "intent": "achievement",
+          "requested_value": null,
+          "target_values": [
+            "0"
+          ],
+          "require_change": true,
+          "available_realizations": [],
+          "choice": null,
+          "record_sha256": "da4396c1c667cf8e141d11d27d58eaecaf073f602c4bf2d408355d2f94defd3f"
+        },
+        "realizations": [],
+        "minimal_successful_scopes": [],
+        "status": "no_realization",
+        "unresolved_choice": false,
+        "work": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 4,
+          "map_row_lookups": 2,
+          "native_id_reads": 5,
+          "native_value_reads": 8,
+          "comparisons": 6,
+          "native_value_writes": 0,
+          "answer_value_writes": 0,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 3,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 1,
+          "function_reference_reads": 2,
+          "cache_hits": 2
+        },
+        "phase_work": {
+          "entry": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 4,
+            "map_row_lookups": 2,
+            "native_id_reads": 4,
+            "native_value_reads": 7,
+            "comparisons": 3,
+            "native_value_writes": 0,
+            "answer_value_writes": 0,
+            "entry_actions": 1,
+            "return_actions": 0,
+            "orientation_actions": 1,
+            "retained_records": 3,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 1,
+            "function_reference_reads": 1,
+            "cache_hits": 1
+          },
+          "action": {
+            "primitive_site_reads": 0,
+            "function_site_reads": 0,
+            "map_row_lookups": 0,
+            "native_id_reads": 1,
+            "native_value_reads": 1,
+            "comparisons": 3,
+            "native_value_writes": 0,
+            "answer_value_writes": 0,
+            "entry_actions": 0,
+            "return_actions": 0,
+            "orientation_actions": 0,
+            "retained_records": 0,
+            "context_rebuilds": 0,
+            "scope_candidates": 0,
+            "pointwise_compositions": 0,
+            "function_table_decodes": 0,
+            "function_reference_reads": 1,
+            "cache_hits": 1
+          }
+        },
+        "scalar_use_cost": 23,
+        "receipt_sha256": "96762c14fbc0641cda75d326789415d1497e1d20767e2ba03c78fb9c01593709",
+        "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses.",
+        "rebase_origin_realization": {
+          "scope": [
+            "x"
+          ],
+          "value": "1",
+          "whole": "0",
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        }
+      }
+    ],
+    "query": {
+      "record": {
+        "schema": "q128-04.operation-record/1",
+        "algebra_id": "03061713d850b12972ea5f4e04fbccf425c098e761e5050487252b0a501829ba",
+        "model_id": "5ec733cd40c6aa73da2606d474ba0316a61ac57d240aa552391277b3f90cf07a",
+        "assignment_version": 0,
+        "assignment_sha256": "abfc119d50034b04f08dfa6d2469fbc0edaa71cb7c8e3e7804a5baf47283b27c",
+        "assignment": {
+          "x": "0",
+          "y": "0"
+        },
+        "binding_schema": {
+          "sorts": [
+            {
+              "id": "Bit",
+              "values": [
+                "0",
+                "1"
+              ]
+            }
+          ],
+          "inputs": [
+            {
+              "id": "x",
+              "sort": "Bit",
+              "editable": true
+            },
+            {
+              "id": "y",
+              "sort": "Bit",
+              "editable": true
+            }
+          ],
+          "output_sort": "Bit"
+        },
+        "selected_input": "x",
+        "sort": "Bit",
+        "current_value": "0",
+        "scope_mode": "chosen",
+        "scopes": [
+          [
+            "x"
+          ]
+        ],
+        "profiles": [
+          {
+            "scope": [
+              "x"
+            ],
+            "sort": "Bit",
+            "current_value": "0",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+            "derivation": {
+              "inputs": [
+                {
+                  "input": "x",
+                  "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                },
+                {
+                  "input": "y",
+                  "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+                }
+              ],
+              "constants": [],
+              "nodes": [
+                {
+                  "node": "whole",
+                  "operation": "mask",
+                  "arguments": [
+                    "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                  ],
+                  "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+                }
+              ],
+              "output": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+            }
+          }
+        ],
+        "intent": "achievement",
+        "requested_value": null,
+        "target_values": [
+          "0"
+        ],
+        "require_change": true,
+        "available_realizations": [],
+        "choice": null,
+        "record_sha256": "da4396c1c667cf8e141d11d27d58eaecaf073f602c4bf2d408355d2f94defd3f"
+      },
+      "realizations": [],
+      "minimal_successful_scopes": [],
+      "status": "no_realization",
+      "unresolved_choice": false,
+      "work": {
+        "primitive_site_reads": 0,
+        "function_site_reads": 4,
+        "map_row_lookups": 2,
+        "native_id_reads": 5,
+        "native_value_reads": 8,
+        "comparisons": 6,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 1,
+        "return_actions": 0,
+        "orientation_actions": 1,
+        "retained_records": 3,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 1,
+        "function_reference_reads": 2,
+        "cache_hits": 2
+      },
+      "phase_work": {
+        "entry": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 4,
+          "map_row_lookups": 2,
+          "native_id_reads": 4,
+          "native_value_reads": 7,
+          "comparisons": 3,
+          "native_value_writes": 0,
+          "answer_value_writes": 0,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 3,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 1,
+          "function_reference_reads": 1,
+          "cache_hits": 1
+        },
+        "action": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 0,
+          "map_row_lookups": 0,
+          "native_id_reads": 1,
+          "native_value_reads": 1,
+          "comparisons": 3,
+          "native_value_writes": 0,
+          "answer_value_writes": 0,
+          "entry_actions": 0,
+          "return_actions": 0,
+          "orientation_actions": 0,
+          "retained_records": 0,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 0,
+          "function_reference_reads": 1,
+          "cache_hits": 1
+        }
+      },
+      "scalar_use_cost": 23,
+      "receipt_sha256": "96762c14fbc0641cda75d326789415d1497e1d20767e2ba03c78fb9c01593709",
+      "data_used": "Public primitive/function incidence marks, typed DAG references, retained assignment and actual scope witnesses.",
+      "rebase_origin_realization": {
+        "scope": [
+          "x"
+        ],
+        "value": "1",
+        "whole": "0",
+        "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+      }
+    },
+    "rejected_scopes": [],
+    "old_context_reused": false,
+    "work": {
+      "primitive_site_reads": 0,
+      "function_site_reads": 4,
+      "map_row_lookups": 2,
+      "native_id_reads": 7,
+      "native_value_reads": 8,
+      "comparisons": 9,
+      "native_value_writes": 0,
+      "answer_value_writes": 0,
+      "entry_actions": 1,
+      "return_actions": 0,
+      "orientation_actions": 1,
+      "retained_records": 3,
+      "context_rebuilds": 0,
+      "scope_candidates": 0,
+      "pointwise_compositions": 0,
+      "function_table_decodes": 1,
+      "function_reference_reads": 2,
+      "cache_hits": 2
+    },
+    "scalar_use_cost": 28
+  },
+  "comparison": {
+    "query_receipt_sha256": "eb0880f09545bca7f21e9eac6d0f9440c9e0c7f0f7d9e443175dc38198b89aca",
+    "native_answers_agree": true,
+    "plans": {
+      "native_overview_with_unaffected_cache": {
+        "work": {
+          "primitive_site_reads": 44,
+          "function_site_reads": 0,
+          "map_row_lookups": 5,
+          "native_id_reads": 20,
+          "native_value_reads": 29,
+          "comparisons": 48,
+          "native_value_writes": 0,
+          "answer_value_writes": 7,
+          "entry_actions": 0,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 0,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 0,
+          "function_reference_reads": 0,
+          "cache_hits": 1
+        },
+        "scalar_use_cost": 110
+      },
+      "contextual_response": {
+        "work": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 64,
+          "map_row_lookups": 4,
+          "native_id_reads": 9,
+          "native_value_reads": 19,
+          "comparisons": 12,
+          "native_value_writes": 0,
+          "answer_value_writes": 7,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 7,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 2,
+          "function_reference_reads": 4,
+          "cache_hits": 4
+        },
+        "scalar_use_cost": 53
+      },
+      "hand_authored_identical_linked_views": {
+        "work": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 64,
+          "map_row_lookups": 4,
+          "native_id_reads": 9,
+          "native_value_reads": 19,
+          "comparisons": 12,
+          "native_value_writes": 0,
+          "answer_value_writes": 7,
+          "entry_actions": 1,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 7,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 2,
+          "function_reference_reads": 4,
+          "cache_hits": 4
+        },
+        "scalar_use_cost": 53
+      },
+      "rich_overview_all_responses": {
+        "work": {
+          "primitive_site_reads": 0,
+          "function_site_reads": 64,
+          "map_row_lookups": 4,
+          "native_id_reads": 9,
+          "native_value_reads": 19,
+          "comparisons": 12,
+          "native_value_writes": 0,
+          "answer_value_writes": 7,
+          "entry_actions": 0,
+          "return_actions": 0,
+          "orientation_actions": 6,
+          "retained_records": 7,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 2,
+          "function_reference_reads": 4,
+          "cache_hits": 4
+        },
+        "scalar_use_cost": 57
+      },
+      "symbolic_native_calculation": {
+        "work": {
+          "primitive_site_reads": 44,
+          "function_site_reads": 0,
+          "map_row_lookups": 5,
+          "native_id_reads": 20,
+          "native_value_reads": 29,
+          "comparisons": 48,
+          "native_value_writes": 0,
+          "answer_value_writes": 7,
+          "entry_actions": 0,
+          "return_actions": 0,
+          "orientation_actions": 1,
+          "retained_records": 0,
+          "context_rebuilds": 0,
+          "scope_candidates": 0,
+          "pointwise_compositions": 0,
+          "function_table_decodes": 0,
+          "function_reference_reads": 0,
+          "cache_hits": 1
+        },
+        "scalar_use_cost": 110
+      }
+    },
+    "construction": {
+      "native_cache_build": {
+        "primitive_site_reads": 24,
+        "function_site_reads": 0,
+        "map_row_lookups": 3,
+        "native_id_reads": 10,
+        "native_value_reads": 13,
+        "comparisons": 10,
+        "native_value_writes": 0,
+        "answer_value_writes": 0,
+        "entry_actions": 0,
+        "return_actions": 0,
+        "orientation_actions": 0,
+        "retained_records": 0,
+        "context_rebuilds": 0,
+        "scope_candidates": 0,
+        "pointwise_compositions": 0,
+        "function_table_decodes": 0,
+        "function_reference_reads": 0,
+        "cache_hits": 0
+      },
+      "model_physical_cost": {
+        "primitive_binary_sites": 912,
+        "polynomial_binary_sites": 3108,
+        "table_row_keys": 308,
+        "table_column_keys": 1622,
+        "native_input_records": 4,
+        "calculation_vertices": 3,
+        "ordered_argument_references": 6,
+        "scope_witness_records": 6,
+        "scope_member_references": 8,
+        "retained_assignment_values": 4,
+        "taught_conventions": [
+          "typed native keys",
+          "one marked result per table row",
+          "ordered calculation ports",
+          "distinct input identity versus repeated reference",
+          "scope witness versus function identity",
+          "assignment version",
+          "explicit realization choice",
+          "native patch return"
+        ]
+      },
+      "one_time_teaching_actions": 8,
+      "scope": "Compiled bank and initial scope construction are separately reported by compile_source; no human discovery time is assigned."
+    },
+    "decision": "switch",
+    "strict_saving_per_query": 4,
+    "teaching_only_crossover_queries": 3,
+    "limits": "Explicit query protocols, not globally optimal readers. Return/commit validation is separately measured by commit. A supplied simplified symbolic formula is a stronger additional baseline; this native calculation does not claim to exhaust it."
+  }
+}

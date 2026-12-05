@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| When one edit should involve several inputs, and which native choice a view must carry | [Contextual responses, exact witnesses and viewpoint review](docs/research/responses/incorporated/bundle-6db7bdd/README.md) |
 | What a diagram actually helped its designer discover and what the independent reader saw | [Exploratory algebra figures, chronology and review](docs/research/responses/incorporated/bundle-a8a4411/README.md) |
 | Which design decisions were derived in the proof, perception, notation and comparison results | [Eight original submissions, assessments and frontier decisions](docs/research/responses/incorporated/bundle-28d9e1b/README.md) |
 | What a designer still had to invent and how to research those decisions | [Portfolio review and worked control](decisions/where-the-designer-had-to-invent.md) · [Eleven original submissions and assessments](docs/research/responses/incorporated/bundle-24f22dd/README.md) |

@@ -1,0 +1,442 @@
+{
+  "schema": "q128-04.context-model/1",
+  "method_sha256": "1773eff4d327df03c50c4e2b54c686b2942a8592dc6ae65aea097944cdefced0",
+  "compiler_sha256": "f5b429e49c13c7cf3526d1e228f715d3e58a77016215bcaec0527334179aa319",
+  "source_sha256": "ffeff5f6040e8002eae512b523a6d79b13468b482ea23d0340d9d327ce220c41",
+  "algebra_id": "301c1a07bd92dffa72c1a3389c7ab2c8f598875ad7e3c9a858cde41d070351a8",
+  "model_id": "f2a2f205b801414e29e67a0814a92761c42086bc528ff9300e8e755508a0d218",
+  "name": "Constant whole masks distinct native updates",
+  "sorts": [
+    {
+      "id": "Bit",
+      "values": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "x",
+      "sort": "Bit",
+      "editable": true
+    },
+    {
+      "id": "y",
+      "sort": "Bit",
+      "editable": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "whole",
+      "operation": "mask",
+      "arguments": [
+        {
+          "input": "x"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "whole"
+  },
+  "output_sort": "Bit",
+  "topological_order": [
+    "whole"
+  ],
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  },
+  "primitive_tables": [
+    {
+      "id": "mask",
+      "arguments": [
+        "Bit"
+      ],
+      "result": "Bit",
+      "rows": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "columns": [
+        "0",
+        "1"
+      ],
+      "marks": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "polynomial_banks": [
+    {
+      "input_sort": "Bit",
+      "functions": [
+        {
+          "id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "0"
+          }
+        },
+        {
+          "id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "1"
+          }
+        },
+        {
+          "id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "identity"
+          }
+        }
+      ],
+      "closure": [
+        {
+          "operation": "mask",
+          "arguments": [
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "mask",
+          "arguments": [
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "mask",
+          "arguments": [
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        }
+      ],
+      "finite_map_bound": 4
+    }
+  ],
+  "initial_state": {
+    "model_id": "f2a2f205b801414e29e67a0814a92761c42086bc528ff9300e8e755508a0d218",
+    "version": 0,
+    "assignment": {
+      "x": "0",
+      "y": "0"
+    },
+    "assignment_sha256": "abfc119d50034b04f08dfa6d2469fbc0edaa71cb7c8e3e7804a5baf47283b27c"
+  },
+  "scope_profiles": [
+    {
+      "scope": [
+        "x"
+      ],
+      "sort": "Bit",
+      "current_value": "0",
+      "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+      "derivation": {
+        "inputs": [
+          {
+            "input": "x",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          },
+          {
+            "input": "y",
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        ],
+        "constants": [],
+        "nodes": [
+          {
+            "node": "whole",
+            "operation": "mask",
+            "arguments": [
+              "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+            ],
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        ],
+        "output": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+      }
+    },
+    {
+      "scope": [
+        "y"
+      ],
+      "sort": "Bit",
+      "current_value": "0",
+      "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+      "derivation": {
+        "inputs": [
+          {
+            "input": "x",
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          },
+          {
+            "input": "y",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          }
+        ],
+        "constants": [],
+        "nodes": [
+          {
+            "node": "whole",
+            "operation": "mask",
+            "arguments": [
+              "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+            ],
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        ],
+        "output": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+      }
+    },
+    {
+      "scope": [
+        "x",
+        "y"
+      ],
+      "sort": "Bit",
+      "current_value": "0",
+      "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+      "derivation": {
+        "inputs": [
+          {
+            "input": "x",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          },
+          {
+            "input": "y",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          }
+        ],
+        "constants": [],
+        "nodes": [
+          {
+            "node": "whole",
+            "operation": "mask",
+            "arguments": [
+              "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+            ],
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          }
+        ],
+        "output": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+      }
+    }
+  ],
+  "profile_groups": [
+    {
+      "sort": "Bit",
+      "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+      "scopes": [
+        [
+          "x"
+        ],
+        [
+          "y"
+        ],
+        [
+          "x",
+          "y"
+        ]
+      ]
+    }
+  ],
+  "refinement_trace": [
+    {
+      "sort": "Bit",
+      "current_value": "0",
+      "stages": [
+        {
+          "probe": "0",
+          "tested_values": [
+            "0"
+          ],
+          "classes": [
+            {
+              "observed_outputs": [
+                "0"
+              ],
+              "scopes": [
+                [
+                  "x"
+                ],
+                [
+                  "y"
+                ],
+                [
+                  "x",
+                  "y"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "probe": "1",
+          "tested_values": [
+            "0",
+            "1"
+          ],
+          "classes": [
+            {
+              "observed_outputs": [
+                "0",
+                "0"
+              ],
+              "scopes": [
+                [
+                  "x"
+                ],
+                [
+                  "y"
+                ],
+                [
+                  "x",
+                  "y"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "separating_values": []
+    }
+  ],
+  "work": {
+    "discovery": {
+      "source_operation_records": 1,
+      "source_operation_rows": 2,
+      "source_operation_native_values": 4,
+      "closure_candidates": 3,
+      "closure_native_table_evaluations": 6,
+      "closure_rounds": 1,
+      "polynomial_maps_created": 3
+    },
+    "initial_contexts": {
+      "primitive_site_reads": 14,
+      "function_site_reads": 8,
+      "map_row_lookups": 11,
+      "native_id_reads": 36,
+      "native_value_reads": 29,
+      "comparisons": 15,
+      "native_value_writes": 0,
+      "answer_value_writes": 0,
+      "entry_actions": 0,
+      "return_actions": 0,
+      "orientation_actions": 0,
+      "retained_records": 0,
+      "context_rebuilds": 3,
+      "scope_candidates": 3,
+      "pointwise_compositions": 3,
+      "function_table_decodes": 2,
+      "function_reference_reads": 15,
+      "cache_hits": 13
+    }
+  },
+  "physical_cost": {
+    "primitive_binary_sites": 4,
+    "polynomial_binary_sites": 12,
+    "table_row_keys": 8,
+    "table_column_keys": 8,
+    "native_input_records": 2,
+    "calculation_vertices": 1,
+    "ordered_argument_references": 1,
+    "scope_witness_records": 3,
+    "scope_member_references": 4,
+    "retained_assignment_values": 2,
+    "taught_conventions": [
+      "typed native keys",
+      "one marked result per table row",
+      "ordered calculation ports",
+      "distinct input identity versus repeated reference",
+      "scope witness versus function identity",
+      "assignment version",
+      "explicit realization choice",
+      "native patch return"
+    ]
+  }
+}

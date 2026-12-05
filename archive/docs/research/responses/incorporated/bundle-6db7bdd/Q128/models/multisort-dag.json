@@ -1,0 +1,1464 @@
+{
+  "schema": "q128-04.context-model/1",
+  "method_sha256": "1773eff4d327df03c50c4e2b54c686b2942a8592dc6ae65aea097944cdefced0",
+  "compiler_sha256": "f5b429e49c13c7cf3526d1e228f715d3e58a77016215bcaec0527334179aa319",
+  "source_sha256": "2d290212205c35a1661ab7283dde63c491f4fa31ef6006f9b5e8f391d36ba78b",
+  "algebra_id": "5e3d8d34fcb231a0640089eb63b3127e2adb2122e7e7d602a9135162234b9134",
+  "model_id": "cd8d5f470ad711f3019729407897ee45281beb450dc449e1def5d96d3fb7e10e",
+  "name": "Typed DAG, repeated reference and tagged identity collision",
+  "sorts": [
+    {
+      "id": "Bit",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "Color",
+      "values": [
+        "red",
+        "green",
+        "blue"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "a",
+      "sort": "Bit",
+      "editable": true
+    },
+    {
+      "id": "b",
+      "sort": "Color",
+      "editable": true
+    },
+    {
+      "id": "locked",
+      "sort": "Color",
+      "editable": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "whole",
+      "operation": "xor",
+      "arguments": [
+        {
+          "node": "a"
+        },
+        {
+          "node": "doubled"
+        }
+      ]
+    },
+    {
+      "id": "doubled",
+      "operation": "xor",
+      "arguments": [
+        {
+          "node": "converted"
+        },
+        {
+          "node": "converted"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "operation": "xor",
+      "arguments": [
+        {
+          "input": "a"
+        },
+        {
+          "node": "z"
+        }
+      ]
+    },
+    {
+      "id": "converted",
+      "operation": "test",
+      "arguments": [
+        {
+          "input": "b"
+        }
+      ]
+    },
+    {
+      "id": "z",
+      "operation": "zero",
+      "arguments": []
+    },
+    {
+      "id": "unused",
+      "operation": "test",
+      "arguments": [
+        {
+          "constant": {
+            "sort": "Color",
+            "value": "green"
+          }
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "whole"
+  },
+  "output_sort": "Bit",
+  "topological_order": [
+    "z",
+    "a",
+    "converted",
+    "doubled",
+    "whole",
+    "unused"
+  ],
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  },
+  "primitive_tables": [
+    {
+      "id": "xor",
+      "arguments": [
+        "Bit",
+        "Bit"
+      ],
+      "result": "Bit",
+      "rows": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "columns": [
+        "0",
+        "1"
+      ],
+      "marks": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "test",
+      "arguments": [
+        "Color"
+      ],
+      "result": "Bit",
+      "rows": [
+        [
+          "red"
+        ],
+        [
+          "green"
+        ],
+        [
+          "blue"
+        ]
+      ],
+      "columns": [
+        "0",
+        "1"
+      ],
+      "marks": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "zero",
+      "arguments": [],
+      "result": "Bit",
+      "rows": [
+        []
+      ],
+      "columns": [
+        "0",
+        "1"
+      ],
+      "marks": [
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "polynomial_banks": [
+    {
+      "input_sort": "Bit",
+      "functions": [
+        {
+          "id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "0"
+          }
+        },
+        {
+          "id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "1"
+          }
+        },
+        {
+          "id": "F8765a8a0c1897146b2b0cfe41c4d59aea89f16d988bbc7a8cb33089711f41939",
+          "output_sort": "Color",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "marks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "red"
+          }
+        },
+        {
+          "id": "F38c89e1a3fceaacf66cbb68998658b3eefd11bedc9a4f697176644255c3364d6",
+          "output_sort": "Color",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "marks": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "green"
+          }
+        },
+        {
+          "id": "Fae77b9cdc3602183a8b02adf9ea8bea87281d767fe90ed97992c67fdbc46a2b8",
+          "output_sort": "Color",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "marks": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "blue"
+          }
+        },
+        {
+          "id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "identity"
+          }
+        },
+        {
+          "id": "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "apply",
+            "operation": "xor",
+            "arguments": [
+              "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6",
+              "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+            ]
+          }
+        }
+      ],
+      "closure": [
+        {
+          "operation": "xor",
+          "arguments": [
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+          ],
+          "function_id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          ],
+          "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6",
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          ],
+          "function_id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6",
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6",
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          ],
+          "function_id": "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          ],
+          "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+          ],
+          "function_id": "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "test",
+          "arguments": [
+            "F8765a8a0c1897146b2b0cfe41c4d59aea89f16d988bbc7a8cb33089711f41939"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "test",
+          "arguments": [
+            "F38c89e1a3fceaacf66cbb68998658b3eefd11bedc9a4f697176644255c3364d6"
+          ],
+          "function_id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+        },
+        {
+          "operation": "test",
+          "arguments": [
+            "Fae77b9cdc3602183a8b02adf9ea8bea87281d767fe90ed97992c67fdbc46a2b8"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "zero",
+          "arguments": [],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+          ],
+          "function_id": "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6",
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+          ],
+          "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+          ],
+          "function_id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32",
+            "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          ],
+          "function_id": "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32",
+            "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+          ],
+          "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32",
+            "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          ],
+          "function_id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32",
+            "F3d9234debbc88b7f188cd1749ba46b7f3a33799de5243d40f5b6c5f17080ad32"
+          ],
+          "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+        }
+      ],
+      "finite_map_bound": 13
+    },
+    {
+      "input_sort": "Color",
+      "functions": [
+        {
+          "id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "0"
+          }
+        },
+        {
+          "id": "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "1"
+          }
+        },
+        {
+          "id": "Fc2996e3cb06443c7d98816e0005397d307a8707520ed9595b7af9e4cb1a46070",
+          "output_sort": "Color",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "marks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "red"
+          }
+        },
+        {
+          "id": "Fb3b542d802ef65c38edcd7491148b53c12830c7c4f0ee9421a56decdc162af9a",
+          "output_sort": "Color",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "marks": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "green"
+          }
+        },
+        {
+          "id": "Fe84d71362aac1c38fe064e7c75c7084280f598b74304cc3ea1c3015647579cd1",
+          "output_sort": "Color",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "marks": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "constant",
+            "value": "blue"
+          }
+        },
+        {
+          "id": "F9406d4ffa63ebde2ff34cde64de14e969479b5cf80785c9e77bf62e88379002d",
+          "output_sort": "Color",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "marks": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "identity"
+          }
+        },
+        {
+          "id": "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "derivation": {
+            "kind": "apply",
+            "operation": "test",
+            "arguments": [
+              "F9406d4ffa63ebde2ff34cde64de14e969479b5cf80785c9e77bf62e88379002d"
+            ]
+          }
+        },
+        {
+          "id": "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710",
+          "output_sort": "Bit",
+          "rows": [
+            [
+              "red"
+            ],
+            [
+              "green"
+            ],
+            [
+              "blue"
+            ]
+          ],
+          "columns": [
+            "0",
+            "1"
+          ],
+          "marks": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "derivation": {
+            "kind": "apply",
+            "operation": "xor",
+            "arguments": [
+              "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa",
+              "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+            ]
+          }
+        }
+      ],
+      "closure": [
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          ],
+          "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+          ],
+          "function_id": "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa",
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          ],
+          "function_id": "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa",
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+          ],
+          "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+        },
+        {
+          "operation": "test",
+          "arguments": [
+            "Fc2996e3cb06443c7d98816e0005397d307a8707520ed9595b7af9e4cb1a46070"
+          ],
+          "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+        },
+        {
+          "operation": "test",
+          "arguments": [
+            "Fb3b542d802ef65c38edcd7491148b53c12830c7c4f0ee9421a56decdc162af9a"
+          ],
+          "function_id": "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+        },
+        {
+          "operation": "test",
+          "arguments": [
+            "Fe84d71362aac1c38fe064e7c75c7084280f598b74304cc3ea1c3015647579cd1"
+          ],
+          "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+        },
+        {
+          "operation": "test",
+          "arguments": [
+            "F9406d4ffa63ebde2ff34cde64de14e969479b5cf80785c9e77bf62e88379002d"
+          ],
+          "function_id": "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+        },
+        {
+          "operation": "zero",
+          "arguments": [],
+          "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+          ],
+          "function_id": "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa",
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+          ],
+          "function_id": "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a",
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          ],
+          "function_id": "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a",
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+          ],
+          "function_id": "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a",
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+          ],
+          "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+          ],
+          "function_id": "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa",
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+          ],
+          "function_id": "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a",
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+          ],
+          "function_id": "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710",
+            "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          ],
+          "function_id": "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710",
+            "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+          ],
+          "function_id": "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710",
+            "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+          ],
+          "function_id": "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+        },
+        {
+          "operation": "xor",
+          "arguments": [
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710",
+            "F5f3467d80d2e975101e80ee927ee09c9be2a40f0f3e0d0d31bfe74fb2378f710"
+          ],
+          "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+        }
+      ],
+      "finite_map_bound": 35
+    }
+  ],
+  "initial_state": {
+    "model_id": "cd8d5f470ad711f3019729407897ee45281beb450dc449e1def5d96d3fb7e10e",
+    "version": 0,
+    "assignment": {
+      "a": "0",
+      "b": "red",
+      "locked": "blue"
+    },
+    "assignment_sha256": "771b175d22c0d7205b76b3bf55aca308161b77ebfa90de387b88da7f09ee1c9f"
+  },
+  "scope_profiles": [
+    {
+      "scope": [
+        "a"
+      ],
+      "sort": "Bit",
+      "current_value": "0",
+      "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+      "derivation": {
+        "inputs": [
+          {
+            "input": "a",
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          },
+          {
+            "input": "b",
+            "function_id": "F8765a8a0c1897146b2b0cfe41c4d59aea89f16d988bbc7a8cb33089711f41939"
+          },
+          {
+            "input": "locked",
+            "function_id": "Fae77b9cdc3602183a8b02adf9ea8bea87281d767fe90ed97992c67fdbc46a2b8"
+          }
+        ],
+        "constants": [
+          {
+            "sort": "Color",
+            "value": "green",
+            "function_id": "F38c89e1a3fceaacf66cbb68998658b3eefd11bedc9a4f697176644255c3364d6"
+          }
+        ],
+        "nodes": [
+          {
+            "node": "z",
+            "operation": "zero",
+            "arguments": [],
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          },
+          {
+            "node": "a",
+            "operation": "xor",
+            "arguments": [
+              "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+              "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+            ],
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          },
+          {
+            "node": "converted",
+            "operation": "test",
+            "arguments": [
+              "F8765a8a0c1897146b2b0cfe41c4d59aea89f16d988bbc7a8cb33089711f41939"
+            ],
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          },
+          {
+            "node": "doubled",
+            "operation": "xor",
+            "arguments": [
+              "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825",
+              "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+            ],
+            "function_id": "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+          },
+          {
+            "node": "whole",
+            "operation": "xor",
+            "arguments": [
+              "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+              "F719306ad4b9d71ade3112bb6f45f6330354f803e4e0affb2c0dac1cbc2dd2825"
+            ],
+            "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+          },
+          {
+            "node": "unused",
+            "operation": "test",
+            "arguments": [
+              "F38c89e1a3fceaacf66cbb68998658b3eefd11bedc9a4f697176644255c3364d6"
+            ],
+            "function_id": "F1d40b8e82e0737ba5b3c956d5a8e340087f9056d25b94d420727bd7862c547a6"
+          }
+        ],
+        "output": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032"
+      }
+    },
+    {
+      "scope": [
+        "b"
+      ],
+      "sort": "Color",
+      "current_value": "red",
+      "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+      "derivation": {
+        "inputs": [
+          {
+            "input": "a",
+            "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          },
+          {
+            "input": "b",
+            "function_id": "F9406d4ffa63ebde2ff34cde64de14e969479b5cf80785c9e77bf62e88379002d"
+          },
+          {
+            "input": "locked",
+            "function_id": "Fe84d71362aac1c38fe064e7c75c7084280f598b74304cc3ea1c3015647579cd1"
+          }
+        ],
+        "constants": [
+          {
+            "sort": "Color",
+            "value": "green",
+            "function_id": "Fb3b542d802ef65c38edcd7491148b53c12830c7c4f0ee9421a56decdc162af9a"
+          }
+        ],
+        "nodes": [
+          {
+            "node": "z",
+            "operation": "zero",
+            "arguments": [],
+            "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          },
+          {
+            "node": "a",
+            "operation": "xor",
+            "arguments": [
+              "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+              "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+            ],
+            "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          },
+          {
+            "node": "converted",
+            "operation": "test",
+            "arguments": [
+              "F9406d4ffa63ebde2ff34cde64de14e969479b5cf80785c9e77bf62e88379002d"
+            ],
+            "function_id": "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+          },
+          {
+            "node": "doubled",
+            "operation": "xor",
+            "arguments": [
+              "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a",
+              "Fb3cda4f49ee872ad0b7efbec76cfc529826a840eed5baacdaff329c3fff2447a"
+            ],
+            "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          },
+          {
+            "node": "whole",
+            "operation": "xor",
+            "arguments": [
+              "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+              "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+            ],
+            "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+          },
+          {
+            "node": "unused",
+            "operation": "test",
+            "arguments": [
+              "Fb3b542d802ef65c38edcd7491148b53c12830c7c4f0ee9421a56decdc162af9a"
+            ],
+            "function_id": "F3b27dcecbf60032f273c898481446f5e0222d3ded010e024ef4272bc7e7ad8fa"
+          }
+        ],
+        "output": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe"
+      }
+    }
+  ],
+  "profile_groups": [
+    {
+      "sort": "Bit",
+      "function_id": "Fc33dcf4a558cc9adce6ad014f54e7a8f88fa42f4a60fe582ad3530dc444ed032",
+      "scopes": [
+        [
+          "a"
+        ]
+      ]
+    },
+    {
+      "sort": "Color",
+      "function_id": "Fb9b540f817b9c1102d4e1ade30a105c362689bc9fad7caa542d8cfb5c96bcebe",
+      "scopes": [
+        [
+          "b"
+        ]
+      ]
+    }
+  ],
+  "refinement_trace": [
+    {
+      "sort": "Bit",
+      "current_value": "0",
+      "stages": [
+        {
+          "probe": "0",
+          "tested_values": [
+            "0"
+          ],
+          "classes": [
+            {
+              "observed_outputs": [
+                "0"
+              ],
+              "scopes": [
+                [
+                  "a"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "probe": "1",
+          "tested_values": [
+            "0",
+            "1"
+          ],
+          "classes": [
+            {
+              "observed_outputs": [
+                "0",
+                "1"
+              ],
+              "scopes": [
+                [
+                  "a"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "separating_values": []
+    },
+    {
+      "sort": "Color",
+      "current_value": "red",
+      "stages": [
+        {
+          "probe": "red",
+          "tested_values": [
+            "red"
+          ],
+          "classes": [
+            {
+              "observed_outputs": [
+                "0"
+              ],
+              "scopes": [
+                [
+                  "b"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "probe": "green",
+          "tested_values": [
+            "red",
+            "green"
+          ],
+          "classes": [
+            {
+              "observed_outputs": [
+                "0",
+                "0"
+              ],
+              "scopes": [
+                [
+                  "b"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "probe": "blue",
+          "tested_values": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "classes": [
+            {
+              "observed_outputs": [
+                "0",
+                "0",
+                "0"
+              ],
+              "scopes": [
+                [
+                  "b"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "separating_values": []
+    }
+  ],
+  "work": {
+    "discovery": {
+      "source_operation_records": 3,
+      "source_operation_rows": 8,
+      "source_operation_native_values": 19,
+      "closure_candidates": 41,
+      "closure_native_table_evaluations": 103,
+      "closure_rounds": 5,
+      "polynomial_maps_created": 15
+    },
+    "initial_contexts": {
+      "primitive_site_reads": 72,
+      "function_site_reads": 75,
+      "map_row_lookups": 66,
+      "native_id_reads": 94,
+      "native_value_reads": 153,
+      "comparisons": 106,
+      "native_value_writes": 0,
+      "answer_value_writes": 0,
+      "entry_actions": 0,
+      "return_actions": 0,
+      "orientation_actions": 0,
+      "retained_records": 0,
+      "context_rebuilds": 2,
+      "scope_candidates": 2,
+      "pointwise_compositions": 12,
+      "function_table_decodes": 12,
+      "function_reference_reads": 25,
+      "cache_hits": 13
+    }
+  },
+  "physical_cost": {
+    "primitive_binary_sites": 16,
+    "polynomial_binary_sites": 94,
+    "table_row_keys": 46,
+    "table_column_keys": 43,
+    "native_input_records": 3,
+    "calculation_vertices": 6,
+    "ordered_argument_references": 8,
+    "scope_witness_records": 2,
+    "scope_member_references": 2,
+    "retained_assignment_values": 3,
+    "taught_conventions": [
+      "typed native keys",
+      "one marked result per table row",
+      "ordered calculation ports",
+      "distinct input identity versus repeated reference",
+      "scope witness versus function identity",
+      "assignment version",
+      "explicit realization choice",
+      "native patch return"
+    ]
+  }
+}

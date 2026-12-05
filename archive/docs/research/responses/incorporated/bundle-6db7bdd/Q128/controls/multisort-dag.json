@@ -1,0 +1,189 @@
+{
+  "schema": "q128-04.native-circuit/1",
+  "name": "Typed DAG, repeated reference and tagged identity collision",
+  "sorts": [
+    {
+      "id": "Bit",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "Color",
+      "values": [
+        "red",
+        "green",
+        "blue"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "xor",
+      "arguments": [
+        "Bit",
+        "Bit"
+      ],
+      "result": "Bit",
+      "table": [
+        {
+          "arguments": [
+            "0",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "0",
+            "1"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "1",
+            "0"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "1",
+            "1"
+          ],
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "arguments": [
+        "Color"
+      ],
+      "result": "Bit",
+      "table": [
+        {
+          "arguments": [
+            "red"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "green"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "blue"
+          ],
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "zero",
+      "arguments": [],
+      "result": "Bit",
+      "table": [
+        {
+          "arguments": [],
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "a",
+      "sort": "Bit",
+      "value": "0",
+      "editable": true
+    },
+    {
+      "id": "b",
+      "sort": "Color",
+      "value": "red",
+      "editable": true
+    },
+    {
+      "id": "locked",
+      "sort": "Color",
+      "value": "blue",
+      "editable": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "whole",
+      "operation": "xor",
+      "arguments": [
+        {
+          "node": "a"
+        },
+        {
+          "node": "doubled"
+        }
+      ]
+    },
+    {
+      "id": "doubled",
+      "operation": "xor",
+      "arguments": [
+        {
+          "node": "converted"
+        },
+        {
+          "node": "converted"
+        }
+      ]
+    },
+    {
+      "id": "a",
+      "operation": "xor",
+      "arguments": [
+        {
+          "input": "a"
+        },
+        {
+          "node": "z"
+        }
+      ]
+    },
+    {
+      "id": "converted",
+      "operation": "test",
+      "arguments": [
+        {
+          "input": "b"
+        }
+      ]
+    },
+    {
+      "id": "z",
+      "operation": "zero",
+      "arguments": []
+    },
+    {
+      "id": "unused",
+      "operation": "test",
+      "arguments": [
+        {
+          "constant": {
+            "sort": "Color",
+            "value": "green"
+          }
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "whole"
+  },
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  }
+}

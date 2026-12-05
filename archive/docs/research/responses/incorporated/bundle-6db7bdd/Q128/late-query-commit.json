@@ -1,0 +1,211 @@
+{
+  "changed_or_discarded_queries": [],
+  "committed_utc": "2026-12-05T16:59:43.362081+00:00",
+  "compiler_algorithm_inspected": false,
+  "compiler_sha256": "f5b429e49c13c7cf3526d1e228f715d3e58a77016215bcaec0527334179aa319",
+  "fresh_native_source_or_spec_inspected": false,
+  "method_sha256": "1773eff4d327df03c50c4e2b54c686b2942a8592dc6ae65aea097944cdefced0",
+  "model_freeze_sha256": "2cd9fa4d51bb234a79ec332099fd084526bbd141917952efdca09dcff9cd693f",
+  "models": [
+    {
+      "model_id": "2bb606a659339200d96ceef0ec65769d7f91fcd6cb3ee21a35b5f92070aff799",
+      "path": "models/capped-paths-base.json",
+      "sha256": "4cf6276d67b96afebd7192b3368d02d2b81179208fdb7f95b621fce48998a8b3"
+    },
+    {
+      "model_id": "87c181338b1e36903860df89e0332b9fe031932c022f007ff5926a6876cdfdf9",
+      "path": "models/capped-paths-expanded.json",
+      "sha256": "9158922d4d47bcf88e87f9c5496a9c6ba2ec5eacc3914e20a160843737a2b8ea"
+    },
+    {
+      "model_id": "39429730612123b2f33f17f6f304c278b4fd875b976b9242af40a196a82db631",
+      "path": "models/capped-paths-minimax.json",
+      "sha256": "edddbcc88e4790328fb5adaa9c58710009e89079dd73a88e7e30341d56548e04"
+    }
+  ],
+  "planned_choices": [
+    {
+      "after_query": "q02_discover_zero",
+      "models": [
+        "base",
+        "expanded"
+      ],
+      "scope": [
+        "su",
+        "vt",
+        "uv"
+      ],
+      "state_name": "after_collective_zero",
+      "value": "0"
+    },
+    {
+      "after_query": "q04_discover_one",
+      "models": [
+        "base",
+        "expanded"
+      ],
+      "scope": [
+        "uv"
+      ],
+      "state_name": "after_singleton_one",
+      "value": "1"
+    }
+  ],
+  "planned_continuation_checks": [
+    "Reject the initial atlas after the first native return.",
+    "After the second native return, rebase the first committed record while retaining its original scope; report whether it is still eligible.",
+    "Transport q05 to the changed-law model with command/retain, effect/retain, and effect/rediscover policies.",
+    "Compare every preserved main query and native return under the expanded presentation."
+  ],
+  "preserve_failures": true,
+  "queries": [
+    {
+      "id": "q01_singleton_zero",
+      "models": [
+        "base",
+        "expanded"
+      ],
+      "specification": {
+        "kind": "achievement",
+        "p": "uv",
+        "require_change": true,
+        "scope_mode": "one",
+        "targets": [
+          "0"
+        ]
+      },
+      "state": "initial"
+    },
+    {
+      "id": "q02_discover_zero",
+      "models": [
+        "base",
+        "expanded"
+      ],
+      "specification": {
+        "kind": "achievement",
+        "p": "uv",
+        "require_change": true,
+        "scope_mode": "discover",
+        "targets": [
+          "0"
+        ]
+      },
+      "state": "initial"
+    },
+    {
+      "id": "q03_retained_scope_one",
+      "models": [
+        "base",
+        "expanded"
+      ],
+      "specification": {
+        "kind": "achievement",
+        "p": "uv",
+        "require_change": true,
+        "scope": [
+          "su",
+          "vt",
+          "uv"
+        ],
+        "scope_mode": "chosen",
+        "targets": [
+          "1"
+        ]
+      },
+      "state": "after_collective_zero"
+    },
+    {
+      "id": "q04_discover_one",
+      "models": [
+        "base",
+        "expanded"
+      ],
+      "specification": {
+        "kind": "achievement",
+        "p": "uv",
+        "require_change": true,
+        "scope_mode": "discover",
+        "targets": [
+          "1"
+        ]
+      },
+      "state": "after_collective_zero"
+    },
+    {
+      "id": "q05_law_origin_command",
+      "models": [
+        "base"
+      ],
+      "specification": {
+        "kind": "substitution",
+        "p": "su",
+        "require_change": true,
+        "scope": [
+          "su",
+          "ut"
+        ],
+        "scope_mode": "chosen",
+        "value": "2+"
+      },
+      "state": "initial"
+    },
+    {
+      "id": "q06_changed_law_command",
+      "models": [
+        "minimax"
+      ],
+      "specification": {
+        "kind": "substitution",
+        "p": "su",
+        "require_change": true,
+        "scope": [
+          "su",
+          "ut"
+        ],
+        "scope_mode": "chosen",
+        "value": "2+"
+      },
+      "state": "initial"
+    },
+    {
+      "id": "q07_changed_law_retained_effect",
+      "models": [
+        "minimax"
+      ],
+      "specification": {
+        "kind": "achievement",
+        "p": "su",
+        "require_change": true,
+        "scope": [
+          "su",
+          "ut"
+        ],
+        "scope_mode": "chosen",
+        "targets": [
+          "2+"
+        ]
+      },
+      "state": "initial"
+    },
+    {
+      "id": "q08_changed_law_discover_effect",
+      "models": [
+        "minimax"
+      ],
+      "specification": {
+        "kind": "achievement",
+        "p": "su",
+        "require_change": true,
+        "scope_mode": "discover",
+        "targets": [
+          "2+"
+        ]
+      },
+      "state": "initial"
+    }
+  ],
+  "query_execution_before_this_commit": false,
+  "schema": "q128-04.late-query-commit/1",
+  "selection_basis": "Only the frozen model keys, calculation references and displayed response-map marks were inspected. uv was selected because its singleton response is constant while collectively bound scopes have a zero fiber. The continuation tests whether retaining that collective role differs from rediscovering a scope after return. The separate su/ut command was chosen to distinguish command preservation from effect preservation under the changed compiled law. No native grouping or query instance was received from the source author or parent."
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "q128-04.independent-native-verification/1",
+  "status": "passed",
+  "selection_manifest_sha256": "8244f2bc819ccd4d3ac2bdda7f88ad73401e84cb23bbfc06aabbc7c0b7134c15",
+  "selection_files_unchanged": true,
+  "verifier_sha256": "3fce8db5dc479b4f3cd4e5b0d970a1f49794be79087a29dad380a3be85cc9fcd",
+  "compiler_or_reader_imported": false,
+  "query_instances_selected": false,
+  "native_routes": [
+    [
+      "su",
+      "ut"
+    ],
+    [
+      "su",
+      "uv",
+      "vt"
+    ],
+    [
+      "sv",
+      "vt"
+    ]
+  ],
+  "native_route_count": 3,
+  "cases": {
+    "capped-paths-base.json": {
+      "law": "sum",
+      "source_file_sha256": "bf97536a5b5b1ce554008a39d3ec98ee79f164a874c04c508cd6f7ff83d1e6c6",
+      "native_assignments_checked": 243,
+      "primitive_rows_checked": 18,
+      "native_truth_stream_sha256": "856892c1432e992973ea7c41ef536a10c8faa4417c748f9e2f3cb2b422cf090d",
+      "whole_category_counts": {
+        "0": 55,
+        "1": 86,
+        "2+": 102
+      },
+      "computation_nodes": 5,
+      "typed_argument_references": 10
+    },
+    "capped-paths-expanded.json": {
+      "law": "sum",
+      "source_file_sha256": "401d6d1dfcadd645ea9877c6b391b6ae120a24f0b1cfda47bb9b8501d306defc",
+      "native_assignments_checked": 243,
+      "primitive_rows_checked": 18,
+      "native_truth_stream_sha256": "856892c1432e992973ea7c41ef536a10c8faa4417c748f9e2f3cb2b422cf090d",
+      "whole_category_counts": {
+        "0": 55,
+        "1": 86,
+        "2+": 102
+      },
+      "computation_nodes": 6,
+      "typed_argument_references": 12
+    },
+    "capped-paths-minimax.json": {
+      "law": "maximum",
+      "source_file_sha256": "5086bd1af8810fb31b45f2169172224ddfd126f8d9a00a05bc2ba074a4c0e114",
+      "native_assignments_checked": 243,
+      "primitive_rows_checked": 18,
+      "native_truth_stream_sha256": "3178a71a1e7417f68f403042929731317bd9ba51edeb4627430d3729e39fb25d",
+      "whole_category_counts": {
+        "0": 55,
+        "1": 121,
+        "2+": 67
+      },
+      "computation_nodes": 5,
+      "typed_argument_references": 10
+    }
+  },
+  "presentation_assignments_checked": 243,
+  "assignments_where_laws_differ": 35,
+  "semiring_identity_assertions": {
+    "sum": 147,
+    "maximum": 147
+  },
+  "integer_realization_checks": 15552,
+  "integer_realization_edge_range": [
+    0,
+    5
+  ],
+  "quotient_proof": "NATIVE-SPEC.md: capping commutes with minimum, sum and maximum on nonnegative integers",
+  "single_primitive_row_mutations_rejected": 108,
+  "serialized_primitive_rows_across_three_inputs": 54,
+  "source_location_clarification": "The explicit minimax formula is Section 2.4.1, equation (5), PDF page 4; sources.json additionally cites Section 3.1, which explains the sum-to-maximum change as the two endpoints of its interpolation."
+}

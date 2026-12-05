@@ -1,0 +1,664 @@
+{
+  "schema": "q128-04.native-circuit/1",
+  "name": "Disclosed four-letter word control",
+  "sorts": [
+    {
+      "id": "W1",
+      "values": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "W2",
+      "values": [
+        "AA",
+        "AB",
+        "BA",
+        "BB"
+      ]
+    },
+    {
+      "id": "W3",
+      "values": [
+        "AAA",
+        "AAB",
+        "ABA",
+        "ABB",
+        "BAA",
+        "BAB",
+        "BBA",
+        "BBB"
+      ]
+    },
+    {
+      "id": "W4",
+      "values": [
+        "AAAA",
+        "AAAB",
+        "AABA",
+        "AABB",
+        "ABAA",
+        "ABAB",
+        "ABBA",
+        "ABBB",
+        "BAAA",
+        "BAAB",
+        "BABA",
+        "BABB",
+        "BBAA",
+        "BBAB",
+        "BBBA",
+        "BBBB"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "concat_1_1",
+      "arguments": [
+        "W1",
+        "W1"
+      ],
+      "result": "W2",
+      "table": [
+        {
+          "arguments": [
+            "A",
+            "A"
+          ],
+          "value": "AA"
+        },
+        {
+          "arguments": [
+            "A",
+            "B"
+          ],
+          "value": "AB"
+        },
+        {
+          "arguments": [
+            "B",
+            "A"
+          ],
+          "value": "BA"
+        },
+        {
+          "arguments": [
+            "B",
+            "B"
+          ],
+          "value": "BB"
+        }
+      ]
+    },
+    {
+      "id": "concat_1_2",
+      "arguments": [
+        "W1",
+        "W2"
+      ],
+      "result": "W3",
+      "table": [
+        {
+          "arguments": [
+            "A",
+            "AA"
+          ],
+          "value": "AAA"
+        },
+        {
+          "arguments": [
+            "A",
+            "AB"
+          ],
+          "value": "AAB"
+        },
+        {
+          "arguments": [
+            "A",
+            "BA"
+          ],
+          "value": "ABA"
+        },
+        {
+          "arguments": [
+            "A",
+            "BB"
+          ],
+          "value": "ABB"
+        },
+        {
+          "arguments": [
+            "B",
+            "AA"
+          ],
+          "value": "BAA"
+        },
+        {
+          "arguments": [
+            "B",
+            "AB"
+          ],
+          "value": "BAB"
+        },
+        {
+          "arguments": [
+            "B",
+            "BA"
+          ],
+          "value": "BBA"
+        },
+        {
+          "arguments": [
+            "B",
+            "BB"
+          ],
+          "value": "BBB"
+        }
+      ]
+    },
+    {
+      "id": "concat_1_3",
+      "arguments": [
+        "W1",
+        "W3"
+      ],
+      "result": "W4",
+      "table": [
+        {
+          "arguments": [
+            "A",
+            "AAA"
+          ],
+          "value": "AAAA"
+        },
+        {
+          "arguments": [
+            "A",
+            "AAB"
+          ],
+          "value": "AAAB"
+        },
+        {
+          "arguments": [
+            "A",
+            "ABA"
+          ],
+          "value": "AABA"
+        },
+        {
+          "arguments": [
+            "A",
+            "ABB"
+          ],
+          "value": "AABB"
+        },
+        {
+          "arguments": [
+            "A",
+            "BAA"
+          ],
+          "value": "ABAA"
+        },
+        {
+          "arguments": [
+            "A",
+            "BAB"
+          ],
+          "value": "ABAB"
+        },
+        {
+          "arguments": [
+            "A",
+            "BBA"
+          ],
+          "value": "ABBA"
+        },
+        {
+          "arguments": [
+            "A",
+            "BBB"
+          ],
+          "value": "ABBB"
+        },
+        {
+          "arguments": [
+            "B",
+            "AAA"
+          ],
+          "value": "BAAA"
+        },
+        {
+          "arguments": [
+            "B",
+            "AAB"
+          ],
+          "value": "BAAB"
+        },
+        {
+          "arguments": [
+            "B",
+            "ABA"
+          ],
+          "value": "BABA"
+        },
+        {
+          "arguments": [
+            "B",
+            "ABB"
+          ],
+          "value": "BABB"
+        },
+        {
+          "arguments": [
+            "B",
+            "BAA"
+          ],
+          "value": "BBAA"
+        },
+        {
+          "arguments": [
+            "B",
+            "BAB"
+          ],
+          "value": "BBAB"
+        },
+        {
+          "arguments": [
+            "B",
+            "BBA"
+          ],
+          "value": "BBBA"
+        },
+        {
+          "arguments": [
+            "B",
+            "BBB"
+          ],
+          "value": "BBBB"
+        }
+      ]
+    },
+    {
+      "id": "concat_2_1",
+      "arguments": [
+        "W2",
+        "W1"
+      ],
+      "result": "W3",
+      "table": [
+        {
+          "arguments": [
+            "AA",
+            "A"
+          ],
+          "value": "AAA"
+        },
+        {
+          "arguments": [
+            "AA",
+            "B"
+          ],
+          "value": "AAB"
+        },
+        {
+          "arguments": [
+            "AB",
+            "A"
+          ],
+          "value": "ABA"
+        },
+        {
+          "arguments": [
+            "AB",
+            "B"
+          ],
+          "value": "ABB"
+        },
+        {
+          "arguments": [
+            "BA",
+            "A"
+          ],
+          "value": "BAA"
+        },
+        {
+          "arguments": [
+            "BA",
+            "B"
+          ],
+          "value": "BAB"
+        },
+        {
+          "arguments": [
+            "BB",
+            "A"
+          ],
+          "value": "BBA"
+        },
+        {
+          "arguments": [
+            "BB",
+            "B"
+          ],
+          "value": "BBB"
+        }
+      ]
+    },
+    {
+      "id": "concat_2_2",
+      "arguments": [
+        "W2",
+        "W2"
+      ],
+      "result": "W4",
+      "table": [
+        {
+          "arguments": [
+            "AA",
+            "AA"
+          ],
+          "value": "AAAA"
+        },
+        {
+          "arguments": [
+            "AA",
+            "AB"
+          ],
+          "value": "AAAB"
+        },
+        {
+          "arguments": [
+            "AA",
+            "BA"
+          ],
+          "value": "AABA"
+        },
+        {
+          "arguments": [
+            "AA",
+            "BB"
+          ],
+          "value": "AABB"
+        },
+        {
+          "arguments": [
+            "AB",
+            "AA"
+          ],
+          "value": "ABAA"
+        },
+        {
+          "arguments": [
+            "AB",
+            "AB"
+          ],
+          "value": "ABAB"
+        },
+        {
+          "arguments": [
+            "AB",
+            "BA"
+          ],
+          "value": "ABBA"
+        },
+        {
+          "arguments": [
+            "AB",
+            "BB"
+          ],
+          "value": "ABBB"
+        },
+        {
+          "arguments": [
+            "BA",
+            "AA"
+          ],
+          "value": "BAAA"
+        },
+        {
+          "arguments": [
+            "BA",
+            "AB"
+          ],
+          "value": "BAAB"
+        },
+        {
+          "arguments": [
+            "BA",
+            "BA"
+          ],
+          "value": "BABA"
+        },
+        {
+          "arguments": [
+            "BA",
+            "BB"
+          ],
+          "value": "BABB"
+        },
+        {
+          "arguments": [
+            "BB",
+            "AA"
+          ],
+          "value": "BBAA"
+        },
+        {
+          "arguments": [
+            "BB",
+            "AB"
+          ],
+          "value": "BBAB"
+        },
+        {
+          "arguments": [
+            "BB",
+            "BA"
+          ],
+          "value": "BBBA"
+        },
+        {
+          "arguments": [
+            "BB",
+            "BB"
+          ],
+          "value": "BBBB"
+        }
+      ]
+    },
+    {
+      "id": "concat_3_1",
+      "arguments": [
+        "W3",
+        "W1"
+      ],
+      "result": "W4",
+      "table": [
+        {
+          "arguments": [
+            "AAA",
+            "A"
+          ],
+          "value": "AAAA"
+        },
+        {
+          "arguments": [
+            "AAA",
+            "B"
+          ],
+          "value": "AAAB"
+        },
+        {
+          "arguments": [
+            "AAB",
+            "A"
+          ],
+          "value": "AABA"
+        },
+        {
+          "arguments": [
+            "AAB",
+            "B"
+          ],
+          "value": "AABB"
+        },
+        {
+          "arguments": [
+            "ABA",
+            "A"
+          ],
+          "value": "ABAA"
+        },
+        {
+          "arguments": [
+            "ABA",
+            "B"
+          ],
+          "value": "ABAB"
+        },
+        {
+          "arguments": [
+            "ABB",
+            "A"
+          ],
+          "value": "ABBA"
+        },
+        {
+          "arguments": [
+            "ABB",
+            "B"
+          ],
+          "value": "ABBB"
+        },
+        {
+          "arguments": [
+            "BAA",
+            "A"
+          ],
+          "value": "BAAA"
+        },
+        {
+          "arguments": [
+            "BAA",
+            "B"
+          ],
+          "value": "BAAB"
+        },
+        {
+          "arguments": [
+            "BAB",
+            "A"
+          ],
+          "value": "BABA"
+        },
+        {
+          "arguments": [
+            "BAB",
+            "B"
+          ],
+          "value": "BABB"
+        },
+        {
+          "arguments": [
+            "BBA",
+            "A"
+          ],
+          "value": "BBAA"
+        },
+        {
+          "arguments": [
+            "BBA",
+            "B"
+          ],
+          "value": "BBAB"
+        },
+        {
+          "arguments": [
+            "BBB",
+            "A"
+          ],
+          "value": "BBBA"
+        },
+        {
+          "arguments": [
+            "BBB",
+            "B"
+          ],
+          "value": "BBBB"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "position0",
+      "sort": "W1",
+      "value": "A",
+      "editable": true
+    },
+    {
+      "id": "position1",
+      "sort": "W1",
+      "value": "B",
+      "editable": true
+    },
+    {
+      "id": "position2",
+      "sort": "W1",
+      "value": "A",
+      "editable": true
+    },
+    {
+      "id": "position3",
+      "sort": "W1",
+      "value": "B",
+      "editable": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "whole",
+      "operation": "concat_2_2",
+      "arguments": [
+        {
+          "node": "left"
+        },
+        {
+          "node": "right"
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "operation": "concat_1_1",
+      "arguments": [
+        {
+          "input": "position2"
+        },
+        {
+          "input": "position3"
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "operation": "concat_1_1",
+      "arguments": [
+        {
+          "input": "position0"
+        },
+        {
+          "input": "position1"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "whole"
+  },
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  }
+}

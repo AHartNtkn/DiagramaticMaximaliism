@@ -1,0 +1,67 @@
+{
+  "schema": "q128-04.native-circuit/1",
+  "name": "Changed law retains the command but changes the effect",
+  "sorts": [
+    {
+      "id": "Bit",
+      "values": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "mask",
+      "arguments": [
+        "Bit"
+      ],
+      "result": "Bit",
+      "table": [
+        {
+          "arguments": [
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "1"
+          ],
+          "value": "1"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "x",
+      "sort": "Bit",
+      "value": "0",
+      "editable": true
+    },
+    {
+      "id": "y",
+      "sort": "Bit",
+      "value": "0",
+      "editable": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "whole",
+      "operation": "mask",
+      "arguments": [
+        {
+          "input": "x"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "whole"
+  },
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  }
+}

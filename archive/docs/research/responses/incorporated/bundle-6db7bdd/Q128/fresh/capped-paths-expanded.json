@@ -1,0 +1,274 @@
+{
+  "schema": "q128-04.native-circuit/1",
+  "name": "Capped path score: sum, route expansion",
+  "sorts": [
+    {
+      "id": "score",
+      "values": [
+        "0",
+        "1",
+        "2+"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "choose",
+      "arguments": [
+        "score",
+        "score"
+      ],
+      "result": "score",
+      "table": [
+        {
+          "arguments": [
+            "0",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "0",
+            "1"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "0",
+            "2+"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "1",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "1",
+            "1"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "1",
+            "2+"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "2+",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "2+",
+            "1"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "2+",
+            "2+"
+          ],
+          "value": "2+"
+        }
+      ]
+    },
+    {
+      "id": "along",
+      "arguments": [
+        "score",
+        "score"
+      ],
+      "result": "score",
+      "table": [
+        {
+          "arguments": [
+            "0",
+            "0"
+          ],
+          "value": "0"
+        },
+        {
+          "arguments": [
+            "0",
+            "1"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "0",
+            "2+"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "1",
+            "0"
+          ],
+          "value": "1"
+        },
+        {
+          "arguments": [
+            "1",
+            "1"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "1",
+            "2+"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "2+",
+            "0"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "2+",
+            "1"
+          ],
+          "value": "2+"
+        },
+        {
+          "arguments": [
+            "2+",
+            "2+"
+          ],
+          "value": "2+"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "su",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "ut",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "sv",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "vt",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    },
+    {
+      "id": "uv",
+      "sort": "score",
+      "value": "1",
+      "editable": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "route_sut",
+      "operation": "along",
+      "arguments": [
+        {
+          "input": "su"
+        },
+        {
+          "input": "ut"
+        }
+      ]
+    },
+    {
+      "id": "route_svt",
+      "operation": "along",
+      "arguments": [
+        {
+          "input": "sv"
+        },
+        {
+          "input": "vt"
+        }
+      ]
+    },
+    {
+      "id": "prefix_suv",
+      "operation": "along",
+      "arguments": [
+        {
+          "input": "su"
+        },
+        {
+          "input": "uv"
+        }
+      ]
+    },
+    {
+      "id": "route_suvt",
+      "operation": "along",
+      "arguments": [
+        {
+          "node": "prefix_suv"
+        },
+        {
+          "input": "vt"
+        }
+      ]
+    },
+    {
+      "id": "best_two",
+      "operation": "choose",
+      "arguments": [
+        {
+          "node": "route_sut"
+        },
+        {
+          "node": "route_svt"
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "operation": "choose",
+      "arguments": [
+        {
+          "node": "best_two"
+        },
+        {
+          "node": "route_suvt"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "best"
+  },
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  }
+}

@@ -1,0 +1,1091 @@
+{
+  "schema": "q128-04.post-construction-native-interpretation/1",
+  "status": "passed",
+  "temporal_status": "post-construction interpretation, not a source input or independently selected late query",
+  "selection_manifest_sha256": "8244f2bc819ccd4d3ac2bdda7f88ad73401e84cb23bbfc06aabbc7c0b7134c15",
+  "model_freeze_sha256": "2cd9fa4d51bb234a79ec332099fd084526bbd141917952efdca09dcff9cd693f",
+  "model_freeze_utc": "2026-12-05T16:56:26.144493+00:00",
+  "model_sha256": {
+    "capped-paths-base": "4cf6276d67b96afebd7192b3368d02d2b81179208fdb7f95b621fce48998a8b3",
+    "capped-paths-expanded": "9158922d4d47bcf88e87f9c5496a9c6ba2ec5eacc3914e20a160843737a2b8ea",
+    "capped-paths-minimax": "edddbcc88e4790328fb5adaa9c58710009e89079dd73a88e7e30341d56548e04"
+  },
+  "audit_script_sha256": "f60a757e993a7f87f96ef4b1f1b7d6fc97b292add996fc057fee4e330ca6fc68",
+  "selection_sources_unchanged": true,
+  "models_and_compiler_unchanged": true,
+  "compiler_or_reader_imported": false,
+  "query_instance_selected": false,
+  "initial_assignment": {
+    "su": "1",
+    "ut": "1",
+    "sv": "1",
+    "vt": "1",
+    "uv": "1"
+  },
+  "replacement_order": [
+    "0",
+    "1",
+    "2+"
+  ],
+  "native_routes": [
+    [
+      "su",
+      "ut"
+    ],
+    [
+      "su",
+      "uv",
+      "vt"
+    ],
+    [
+      "sv",
+      "vt"
+    ]
+  ],
+  "edge_cut_meaning": "A scope intersects every directed s-to-t route; no minimality or exact vertex-boundary claim.",
+  "minimal_cuts": [
+    [
+      "su",
+      "sv"
+    ],
+    [
+      "su",
+      "vt"
+    ],
+    [
+      "ut",
+      "vt"
+    ],
+    [
+      "ut",
+      "sv",
+      "uv"
+    ]
+  ],
+  "scope_count": 31,
+  "scope_replacement_comparisons_per_model": 93,
+  "total_scope_replacement_comparisons": 279,
+  "minimax_classes": [
+    {
+      "role": "neither",
+      "response": [
+        "1",
+        "1",
+        "1"
+      ],
+      "count": 10,
+      "scopes": [
+        [
+          "su"
+        ],
+        [
+          "ut"
+        ],
+        [
+          "sv"
+        ],
+        [
+          "vt"
+        ],
+        [
+          "uv"
+        ],
+        [
+          "su",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv"
+        ],
+        [
+          "ut",
+          "uv"
+        ],
+        [
+          "sv",
+          "uv"
+        ],
+        [
+          "vt",
+          "uv"
+        ]
+      ]
+    },
+    {
+      "role": "route_only",
+      "response": [
+        "0",
+        "1",
+        "1"
+      ],
+      "count": 4,
+      "scopes": [
+        [
+          "su",
+          "ut"
+        ],
+        [
+          "sv",
+          "vt"
+        ],
+        [
+          "su",
+          "ut",
+          "uv"
+        ],
+        [
+          "sv",
+          "vt",
+          "uv"
+        ]
+      ]
+    },
+    {
+      "role": "cut_only",
+      "response": [
+        "1",
+        "1",
+        "2+"
+      ],
+      "count": 6,
+      "scopes": [
+        [
+          "su",
+          "sv"
+        ],
+        [
+          "su",
+          "vt"
+        ],
+        [
+          "ut",
+          "vt"
+        ],
+        [
+          "su",
+          "sv",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv",
+          "uv"
+        ],
+        [
+          "ut",
+          "vt",
+          "uv"
+        ]
+      ]
+    },
+    {
+      "role": "route_and_cut",
+      "response": [
+        "0",
+        "1",
+        "2+"
+      ],
+      "count": 11,
+      "scopes": [
+        [
+          "su",
+          "ut",
+          "sv"
+        ],
+        [
+          "su",
+          "ut",
+          "vt"
+        ],
+        [
+          "su",
+          "sv",
+          "vt"
+        ],
+        [
+          "su",
+          "vt",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv",
+          "vt"
+        ],
+        [
+          "su",
+          "ut",
+          "sv",
+          "vt"
+        ],
+        [
+          "su",
+          "ut",
+          "sv",
+          "uv"
+        ],
+        [
+          "su",
+          "ut",
+          "vt",
+          "uv"
+        ],
+        [
+          "su",
+          "sv",
+          "vt",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv",
+          "vt",
+          "uv"
+        ],
+        [
+          "su",
+          "ut",
+          "sv",
+          "vt",
+          "uv"
+        ]
+      ]
+    }
+  ],
+  "sum_classes": [
+    {
+      "response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "count": 15,
+      "scopes": [
+        [
+          "su",
+          "ut"
+        ],
+        [
+          "sv",
+          "vt"
+        ],
+        [
+          "su",
+          "ut",
+          "sv"
+        ],
+        [
+          "su",
+          "ut",
+          "vt"
+        ],
+        [
+          "su",
+          "ut",
+          "uv"
+        ],
+        [
+          "su",
+          "sv",
+          "vt"
+        ],
+        [
+          "su",
+          "vt",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv",
+          "vt"
+        ],
+        [
+          "sv",
+          "vt",
+          "uv"
+        ],
+        [
+          "su",
+          "ut",
+          "sv",
+          "vt"
+        ],
+        [
+          "su",
+          "ut",
+          "sv",
+          "uv"
+        ],
+        [
+          "su",
+          "ut",
+          "vt",
+          "uv"
+        ],
+        [
+          "su",
+          "sv",
+          "vt",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv",
+          "vt",
+          "uv"
+        ],
+        [
+          "su",
+          "ut",
+          "sv",
+          "vt",
+          "uv"
+        ]
+      ]
+    },
+    {
+      "response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "count": 15,
+      "scopes": [
+        [
+          "su"
+        ],
+        [
+          "ut"
+        ],
+        [
+          "sv"
+        ],
+        [
+          "vt"
+        ],
+        [
+          "su",
+          "sv"
+        ],
+        [
+          "su",
+          "vt"
+        ],
+        [
+          "su",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv"
+        ],
+        [
+          "ut",
+          "vt"
+        ],
+        [
+          "ut",
+          "uv"
+        ],
+        [
+          "sv",
+          "uv"
+        ],
+        [
+          "vt",
+          "uv"
+        ],
+        [
+          "su",
+          "sv",
+          "uv"
+        ],
+        [
+          "ut",
+          "sv",
+          "uv"
+        ],
+        [
+          "ut",
+          "vt",
+          "uv"
+        ]
+      ]
+    },
+    {
+      "response": [
+        "2+",
+        "2+",
+        "2+"
+      ],
+      "count": 1,
+      "scopes": [
+        [
+          "uv"
+        ]
+      ]
+    }
+  ],
+  "partition_cross_table_column_order": [
+    [
+      "0",
+      "2+",
+      "2+"
+    ],
+    [
+      "1",
+      "2+",
+      "2+"
+    ],
+    [
+      "2+",
+      "2+",
+      "2+"
+    ]
+  ],
+  "partition_cross_table": [
+    {
+      "minimax_role": "neither",
+      "counts": [
+        0,
+        9,
+        1
+      ]
+    },
+    {
+      "minimax_role": "route_only",
+      "counts": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "minimax_role": "cut_only",
+      "counts": [
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "minimax_role": "route_and_cut",
+      "counts": [
+        11,
+        0,
+        0
+      ]
+    }
+  ],
+  "partitions_comparable_by_refinement": false,
+  "scopes": [
+    {
+      "scope": [
+        "su"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "ut"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "sv"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "vt"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "2+",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut"
+      ],
+      "includes_route": true,
+      "hits_every_route": false,
+      "minimax_role": "route_only",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "sv"
+      ],
+      "includes_route": false,
+      "hits_every_route": true,
+      "minimax_role": "cut_only",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "vt"
+      ],
+      "includes_route": false,
+      "hits_every_route": true,
+      "minimax_role": "cut_only",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "ut",
+        "sv"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "ut",
+        "vt"
+      ],
+      "includes_route": false,
+      "hits_every_route": true,
+      "minimax_role": "cut_only",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "ut",
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "sv",
+        "vt"
+      ],
+      "includes_route": true,
+      "hits_every_route": false,
+      "minimax_role": "route_only",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "sv",
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "vt",
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": false,
+      "minimax_role": "neither",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut",
+        "sv"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut",
+        "vt"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": false,
+      "minimax_role": "route_only",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "sv",
+        "vt"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "sv",
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": true,
+      "minimax_role": "cut_only",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "vt",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "ut",
+        "sv",
+        "vt"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "ut",
+        "sv",
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": true,
+      "minimax_role": "cut_only",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "ut",
+        "vt",
+        "uv"
+      ],
+      "includes_route": false,
+      "hits_every_route": true,
+      "minimax_role": "cut_only",
+      "sum_response": [
+        "1",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "1",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "sv",
+        "vt",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": false,
+      "minimax_role": "route_only",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut",
+        "sv",
+        "vt"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut",
+        "sv",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut",
+        "vt",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "sv",
+        "vt",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "ut",
+        "sv",
+        "vt",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    },
+    {
+      "scope": [
+        "su",
+        "ut",
+        "sv",
+        "vt",
+        "uv"
+      ],
+      "includes_route": true,
+      "hits_every_route": true,
+      "minimax_role": "route_and_cut",
+      "sum_response": [
+        "0",
+        "2+",
+        "2+"
+      ],
+      "minimax_response": [
+        "0",
+        "1",
+        "2+"
+      ]
+    }
+  ]
+}

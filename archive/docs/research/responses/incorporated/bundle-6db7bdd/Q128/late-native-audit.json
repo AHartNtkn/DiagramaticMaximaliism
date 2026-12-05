@@ -1,0 +1,2837 @@
+{
+  "compiler_imported": false,
+  "complete_native_assignment_law_checks": 729,
+  "high_category_representative_checks": 486,
+  "interpretation_limits": [
+    "Minimal scopes are minimal among successful scopes containing the selected record; a mandatory selected record can be outside the route whose score is zero.",
+    "The native output is a capped score, not an assertion of a unique best route or an exact unbounded cost.",
+    "Keeping category 2+ under the changed law means requesting that category of the newly named minimax score; it does not equate the underlying sum-cost and maximum-cost predicates."
+  ],
+  "model_checks": {
+    "base": {
+      "closure_entries": 98,
+      "native_substitution_values": 93,
+      "polynomial_functions": 7,
+      "refinement_pools": 1,
+      "response_classes": 3,
+      "scope_profiles": 31,
+      "separating_pairs": 255,
+      "status": "model_verified",
+      "whole": "2+"
+    },
+    "expanded": {
+      "closure_entries": 98,
+      "native_substitution_values": 93,
+      "polynomial_functions": 7,
+      "refinement_pools": 1,
+      "response_classes": 3,
+      "scope_profiles": 31,
+      "separating_pairs": 255,
+      "status": "model_verified",
+      "whole": "2+"
+    },
+    "minimax": {
+      "closure_entries": 72,
+      "native_substitution_values": 93,
+      "polynomial_functions": 6,
+      "refinement_pools": 1,
+      "response_classes": 4,
+      "scope_profiles": 31,
+      "separating_pairs": 344,
+      "status": "model_verified",
+      "whole": "1"
+    }
+  },
+  "native_returns_checked": 4,
+  "original_native_paths": [
+    [
+      "su",
+      "ut"
+    ],
+    [
+      "su",
+      "uv",
+      "vt"
+    ],
+    [
+      "sv",
+      "vt"
+    ]
+  ],
+  "presentation_query_pairs_checked": 4,
+  "qualified_rebases_checked": 5,
+  "queries": [
+    {
+      "id": "q01_singleton_zero",
+      "minimal_scopes": 0,
+      "minimal_successful_scopes": [],
+      "model": "base",
+      "native_answers": [],
+      "realizations": 0,
+      "status": "query_verified"
+    },
+    {
+      "id": "q01_singleton_zero",
+      "minimal_scopes": 0,
+      "minimal_successful_scopes": [],
+      "model": "expanded",
+      "native_answers": [],
+      "realizations": 0,
+      "status": "query_verified"
+    },
+    {
+      "id": "q02_discover_zero",
+      "minimal_scopes": 3,
+      "minimal_successful_scopes": [
+        [
+          "su",
+          "ut",
+          "uv"
+        ],
+        [
+          "su",
+          "vt",
+          "uv"
+        ],
+        [
+          "sv",
+          "vt",
+          "uv"
+        ]
+      ],
+      "model": "base",
+      "native_answers": [
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "0",
+            "uv": "0",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "uv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "1",
+            "sv": "0",
+            "ut": "1",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "0",
+            "ut": "0",
+            "uv": "0",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "0",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "0",
+            "ut": "1",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "1",
+            "sv": "0",
+            "ut": "0",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "ut",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "0",
+            "ut": "0",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        }
+      ],
+      "realizations": 8,
+      "status": "query_verified"
+    },
+    {
+      "id": "q02_discover_zero",
+      "minimal_scopes": 3,
+      "minimal_successful_scopes": [
+        [
+          "su",
+          "ut",
+          "uv"
+        ],
+        [
+          "su",
+          "vt",
+          "uv"
+        ],
+        [
+          "sv",
+          "vt",
+          "uv"
+        ]
+      ],
+      "model": "expanded",
+      "native_answers": [
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "0",
+            "uv": "0",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "uv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "1",
+            "sv": "0",
+            "ut": "1",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "0",
+            "ut": "0",
+            "uv": "0",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "0",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "0",
+            "ut": "1",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "1",
+            "sv": "0",
+            "ut": "0",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "ut",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "0",
+            "ut": "0",
+            "uv": "0",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "0",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 0
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 0
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "0",
+          "whole": "0"
+        }
+      ],
+      "realizations": 8,
+      "status": "query_verified"
+    },
+    {
+      "id": "q03_retained_scope_one",
+      "minimal_scopes": 0,
+      "minimal_successful_scopes": [],
+      "model": "base",
+      "native_answers": [],
+      "realizations": 0,
+      "status": "query_verified"
+    },
+    {
+      "id": "q03_retained_scope_one",
+      "minimal_scopes": 0,
+      "minimal_successful_scopes": [],
+      "model": "expanded",
+      "native_answers": [],
+      "realizations": 0,
+      "status": "query_verified"
+    },
+    {
+      "id": "q04_discover_one",
+      "minimal_scopes": 1,
+      "minimal_successful_scopes": [
+        [
+          "uv"
+        ]
+      ],
+      "model": "base",
+      "native_answers": [
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "1",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "uv"
+          ],
+          "value": "1",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "1",
+            "sv": "1",
+            "ut": "1",
+            "uv": "1",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "uv"
+          ],
+          "value": "1",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 3
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 4
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "1",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "vt",
+            "uv"
+          ],
+          "value": "1",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 4
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 3
+              }
+            ]
+          },
+          "scope": [
+            "vt",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "1"
+        }
+      ],
+      "realizations": 6,
+      "status": "query_verified"
+    },
+    {
+      "id": "q04_discover_one",
+      "minimal_scopes": 1,
+      "minimal_successful_scopes": [
+        [
+          "uv"
+        ]
+      ],
+      "model": "expanded",
+      "native_answers": [
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "1",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "uv"
+          ],
+          "value": "1",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "1",
+            "sv": "1",
+            "ut": "1",
+            "uv": "1",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "uv"
+          ],
+          "value": "1",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "0"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 3
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 4
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "1",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "vt",
+            "uv"
+          ],
+          "value": "1",
+          "whole": "1"
+        },
+        {
+          "assignment": {
+            "su": "0",
+            "sv": "1",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ]
+            ],
+            "category": "1",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 1
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 4
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 3
+              }
+            ]
+          },
+          "scope": [
+            "vt",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "1"
+        }
+      ],
+      "realizations": 6,
+      "status": "query_verified"
+    },
+    {
+      "id": "q05_law_origin_command",
+      "minimal_scopes": 1,
+      "minimal_successful_scopes": [
+        [
+          "su",
+          "ut"
+        ]
+      ],
+      "model": "base",
+      "native_answers": [
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "2+",
+            "uv": "1",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "sum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 4
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 4
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        }
+      ],
+      "realizations": 1,
+      "status": "query_verified"
+    },
+    {
+      "id": "q06_changed_law_command",
+      "minimal_scopes": 1,
+      "minimal_successful_scopes": [
+        [
+          "su",
+          "ut"
+        ]
+      ],
+      "model": "minimax",
+      "native_answers": [
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "2+",
+            "uv": "1",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "1",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 1
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut"
+          ],
+          "value": "2+",
+          "whole": "1"
+        }
+      ],
+      "realizations": 1,
+      "status": "query_verified"
+    },
+    {
+      "id": "q07_changed_law_retained_effect",
+      "minimal_scopes": 0,
+      "minimal_successful_scopes": [],
+      "model": "minimax",
+      "native_answers": [],
+      "realizations": 0,
+      "status": "query_verified"
+    },
+    {
+      "id": "q08_changed_law_discover_effect",
+      "minimal_scopes": 2,
+      "minimal_successful_scopes": [
+        [
+          "su",
+          "sv"
+        ],
+        [
+          "su",
+          "vt"
+        ]
+      ],
+      "model": "minimax",
+      "native_answers": [
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "1",
+            "uv": "1",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "sv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "1",
+            "uv": "1",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "vt"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "2+",
+            "uv": "1",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "2+",
+            "uv": "1",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "vt"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "1",
+            "uv": "1",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "sv",
+            "vt"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "sv",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "vt",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "2+",
+            "uv": "1",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv",
+            "vt"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "2+",
+            "uv": "2+",
+            "vt": "1"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "1",
+            "ut": "2+",
+            "uv": "2+",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "vt",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "1",
+            "uv": "2+",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        },
+        {
+          "assignment": {
+            "su": "2+",
+            "sv": "2+",
+            "ut": "2+",
+            "uv": "2+",
+            "vt": "2+"
+          },
+          "native_route_evidence": {
+            "best_representative_routes": [
+              [
+                "su",
+                "ut"
+              ],
+              [
+                "su",
+                "uv",
+                "vt"
+              ],
+              [
+                "sv",
+                "vt"
+              ]
+            ],
+            "category": "2+",
+            "law": "maximum",
+            "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+            "representative_for_2_plus": 2,
+            "route_scores": [
+              {
+                "records": [
+                  "su",
+                  "ut"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "su",
+                  "uv",
+                  "vt"
+                ],
+                "representative_score": 2
+              },
+              {
+                "records": [
+                  "sv",
+                  "vt"
+                ],
+                "representative_score": 2
+              }
+            ]
+          },
+          "scope": [
+            "su",
+            "ut",
+            "sv",
+            "vt",
+            "uv"
+          ],
+          "value": "2+",
+          "whole": "2+"
+        }
+      ],
+      "realizations": 12,
+      "status": "query_verified"
+    }
+  ],
+  "query_commit_sha256": "50c0208e25fa7b7bda89069899d6e04a6c0cd58ea76eafe3de0daa6ddb61e44a",
+  "query_executions_checked": 12,
+  "reading_sha256": "257413eb3abe4966521ed28f754f4874c52bad2dd4e91f7e9419c43179cbb431",
+  "rebases": [
+    {
+      "branches": 0,
+      "from_model": "base",
+      "id": "original_collective_role_after_second_return",
+      "rejected_scopes": 1,
+      "status": "rebase_verified",
+      "to_model": "base"
+    },
+    {
+      "branches": 0,
+      "from_model": "expanded",
+      "id": "original_collective_role_after_second_return",
+      "rejected_scopes": 1,
+      "status": "rebase_verified",
+      "to_model": "expanded"
+    },
+    {
+      "branches": 1,
+      "from_model": "base",
+      "id": "law_command_retain",
+      "rejected_scopes": 0,
+      "status": "rebase_verified",
+      "to_model": "minimax"
+    },
+    {
+      "branches": 1,
+      "from_model": "base",
+      "id": "law_effect_retain",
+      "rejected_scopes": 0,
+      "status": "rebase_verified",
+      "to_model": "minimax"
+    },
+    {
+      "branches": 1,
+      "from_model": "base",
+      "id": "law_effect_rediscover",
+      "rejected_scopes": 0,
+      "status": "rebase_verified",
+      "to_model": "minimax"
+    }
+  ],
+  "returns": [
+    {
+      "model": "base",
+      "native_records_updated": 3,
+      "native_route_evidence": {
+        "best_representative_routes": [
+          [
+            "su",
+            "uv",
+            "vt"
+          ]
+        ],
+        "category": "0",
+        "law": "sum",
+        "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+        "representative_for_2_plus": 2,
+        "route_scores": [
+          {
+            "records": [
+              "su",
+              "ut"
+            ],
+            "representative_score": 1
+          },
+          {
+            "records": [
+              "su",
+              "uv",
+              "vt"
+            ],
+            "representative_score": 0
+          },
+          {
+            "records": [
+              "sv",
+              "vt"
+            ],
+            "representative_score": 1
+          }
+        ]
+      },
+      "state_name": "after_collective_zero",
+      "status": "commit_verified",
+      "whole": "0"
+    },
+    {
+      "model": "expanded",
+      "native_records_updated": 3,
+      "native_route_evidence": {
+        "best_representative_routes": [
+          [
+            "su",
+            "uv",
+            "vt"
+          ]
+        ],
+        "category": "0",
+        "law": "sum",
+        "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+        "representative_for_2_plus": 2,
+        "route_scores": [
+          {
+            "records": [
+              "su",
+              "ut"
+            ],
+            "representative_score": 1
+          },
+          {
+            "records": [
+              "su",
+              "uv",
+              "vt"
+            ],
+            "representative_score": 0
+          },
+          {
+            "records": [
+              "sv",
+              "vt"
+            ],
+            "representative_score": 1
+          }
+        ]
+      },
+      "state_name": "after_collective_zero",
+      "status": "commit_verified",
+      "whole": "0"
+    },
+    {
+      "model": "base",
+      "native_records_updated": 1,
+      "native_route_evidence": {
+        "best_representative_routes": [
+          [
+            "su",
+            "ut"
+          ],
+          [
+            "su",
+            "uv",
+            "vt"
+          ],
+          [
+            "sv",
+            "vt"
+          ]
+        ],
+        "category": "1",
+        "law": "sum",
+        "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+        "representative_for_2_plus": 2,
+        "route_scores": [
+          {
+            "records": [
+              "su",
+              "ut"
+            ],
+            "representative_score": 1
+          },
+          {
+            "records": [
+              "su",
+              "uv",
+              "vt"
+            ],
+            "representative_score": 1
+          },
+          {
+            "records": [
+              "sv",
+              "vt"
+            ],
+            "representative_score": 1
+          }
+        ]
+      },
+      "state_name": "after_singleton_one",
+      "status": "commit_verified",
+      "whole": "1"
+    },
+    {
+      "model": "expanded",
+      "native_records_updated": 1,
+      "native_route_evidence": {
+        "best_representative_routes": [
+          [
+            "su",
+            "ut"
+          ],
+          [
+            "su",
+            "uv",
+            "vt"
+          ],
+          [
+            "sv",
+            "vt"
+          ]
+        ],
+        "category": "1",
+        "law": "sum",
+        "qualification": "The score category is native and exact. Scores above one shown here use an explicit integer representative; the 2+ category does not reveal an uncapped exact cost.",
+        "representative_for_2_plus": 2,
+        "route_scores": [
+          {
+            "records": [
+              "su",
+              "ut"
+            ],
+            "representative_score": 1
+          },
+          {
+            "records": [
+              "su",
+              "uv",
+              "vt"
+            ],
+            "representative_score": 1
+          },
+          {
+            "records": [
+              "sv",
+              "vt"
+            ],
+            "representative_score": 1
+          }
+        ]
+      },
+      "state_name": "after_singleton_one",
+      "status": "commit_verified",
+      "whole": "1"
+    }
+  ],
+  "schema": "q128-04.late-native-audit/1",
+  "status": "all_late_native_checks_passed",
+  "strict_model_choice_reading_audit_chronology": true
+}

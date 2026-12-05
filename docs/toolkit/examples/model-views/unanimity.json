@@ -1,0 +1,140 @@
+{
+  "schema": "q128-04.native-circuit/1",
+  "name": "Unanimity vote",
+  "sorts": [
+    {
+      "id": "vote",
+      "values": [
+        "no",
+        "yes"
+      ]
+    },
+    {
+      "id": "decision",
+      "values": [
+        "return",
+        "accept"
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "decide",
+      "arguments": [
+        "vote",
+        "vote",
+        "vote"
+      ],
+      "result": "decision",
+      "table": [
+        {
+          "arguments": [
+            "no",
+            "no",
+            "no"
+          ],
+          "value": "return"
+        },
+        {
+          "arguments": [
+            "no",
+            "no",
+            "yes"
+          ],
+          "value": "return"
+        },
+        {
+          "arguments": [
+            "no",
+            "yes",
+            "no"
+          ],
+          "value": "return"
+        },
+        {
+          "arguments": [
+            "no",
+            "yes",
+            "yes"
+          ],
+          "value": "return"
+        },
+        {
+          "arguments": [
+            "yes",
+            "no",
+            "no"
+          ],
+          "value": "return"
+        },
+        {
+          "arguments": [
+            "yes",
+            "no",
+            "yes"
+          ],
+          "value": "return"
+        },
+        {
+          "arguments": [
+            "yes",
+            "yes",
+            "no"
+          ],
+          "value": "return"
+        },
+        {
+          "arguments": [
+            "yes",
+            "yes",
+            "yes"
+          ],
+          "value": "accept"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "A",
+      "sort": "vote",
+      "value": "no",
+      "editable": true
+    },
+    {
+      "id": "B",
+      "sort": "vote",
+      "value": "no",
+      "editable": true
+    },
+    {
+      "id": "C",
+      "sort": "vote",
+      "value": "no",
+      "editable": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "outcome",
+      "operation": "decide",
+      "arguments": [
+        {
+          "input": "A"
+        },
+        {
+          "input": "B"
+        },
+        {
+          "input": "C"
+        }
+      ]
+    }
+  ],
+  "output": {
+    "node": "outcome"
+  },
+  "use": {
+    "scope_permission": "uniform_equal_inputs"
+  }
+}
