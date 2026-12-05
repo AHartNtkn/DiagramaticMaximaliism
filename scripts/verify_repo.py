@@ -218,6 +218,7 @@ def check_tools(fast: bool) -> list[str]:
     py = sys.executable
 
     tool_tests: list[tuple[str, list[str]]] = [
+        ("site_conventions", [py, "tools/site_conventions/test_draw.py"]),
         ("finite_measurements", [py, "tools/finite_measurements.py", "--self-test"]),
         ("boolean_pin_conflicts", [py, "tools/boolean_pin_conflicts.py", "--self-test"]),
         ("singleton_wires", [py, "tools/singleton_wires.py", "--self-test"]),

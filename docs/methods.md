@@ -4,6 +4,8 @@ Start with the object or relation that is specified and the judgment someone nee
 
 ## Discover what to draw
 
+Starting from native operation tables, [derive what each physical mark means and how the reader combines it](toolkit/subject-to-conventions.md). Starting from a proof checker or a finite order with area data, [derive the join test for a proof figure or generate regions whose containment expresses the order](toolkit/constructing-proof-and-reference-figures.md).
+
 | Given | Designer’s decision | Method and guarantee |
 | --- | --- | --- |
 | Finite operations, captured call trees and a fixed record budget | Can a drawing preserve both a shorter way to reproduce the effect and a lost field of the actual construction? | [Discover purposes from native records](../tools/engines/purpose_encounters/README.md) derives the affordable guarantees, a joint design or a consequential clarification. The call-tree access and general interest in savings and lost evidence are supplied. |

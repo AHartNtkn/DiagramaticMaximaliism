@@ -1,0 +1,3092 @@
+{
+  "schema": "q128-02.uniform-binary-conventions/1",
+  "source": {
+    "elements": [
+      "m",
+      "p",
+      "q",
+      "r",
+      "s"
+    ],
+    "operations": [
+      {
+        "name": "f",
+        "table": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          1,
+          1,
+          4,
+          4,
+          4,
+          2,
+          4,
+          2,
+          4,
+          4,
+          3,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "name": "g",
+        "table": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "use": [
+    "f"
+  ],
+  "physical": {
+    "alphabet": [
+      "blank",
+      "marked"
+    ],
+    "primitive_gate": "NAND",
+    "gate_semantics": "At every registered site, output is NOT(left AND right).",
+    "truth_table_index": "bit (2*left+right); X=12, Y=10",
+    "program_references": "0=left board; 1=right board; 2+i=gate i; fanout is allowed",
+    "bit_order": "site 0 is leftmost; source_rows print site 0 first",
+    "extent": "last occupied site index plus one, or zero for an empty board; fixed left origin",
+    "layout_objective": "sum of occupied extents over every native element",
+    "shortcuts": "Post-search shortcut only: return the longer or shorter input board; equal extents select the first input.",
+    "operation_price": "one unit per whole-board NAND gate or one per verified extent choice",
+    "cost_vector_order": [
+      "f"
+    ]
+  },
+  "nand_library": {
+    "0": {
+      "truth_table": 0,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "1": {
+      "truth_table": 1,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "output": 5,
+      "gate_count": 4
+    },
+    "2": {
+      "truth_table": 2,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "3": {
+      "truth_table": 3,
+      "gates": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output": 2,
+      "gate_count": 1
+    },
+    "4": {
+      "truth_table": 4,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "5": {
+      "truth_table": 5,
+      "gates": [
+        [
+          1,
+          1
+        ]
+      ],
+      "output": 2,
+      "gate_count": 1
+    },
+    "6": {
+      "truth_table": 6,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "output": 5,
+      "gate_count": 4
+    },
+    "7": {
+      "truth_table": 7,
+      "gates": [
+        [
+          1,
+          0
+        ]
+      ],
+      "output": 2,
+      "gate_count": 1
+    },
+    "8": {
+      "truth_table": 8,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    },
+    "9": {
+      "truth_table": 9,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "output": 6,
+      "gate_count": 5
+    },
+    "10": {
+      "truth_table": 10,
+      "gates": [],
+      "output": 1,
+      "gate_count": 0
+    },
+    "11": {
+      "truth_table": 11,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    },
+    "12": {
+      "truth_table": 12,
+      "gates": [],
+      "output": 0,
+      "gate_count": 0
+    },
+    "13": {
+      "truth_table": 13,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    },
+    "14": {
+      "truth_table": 14,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "15": {
+      "truth_table": 15,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    }
+  },
+  "predicate_audit": [
+    {
+      "mask": 1,
+      "true_indices": [
+        0
+      ],
+      "true_elements": [
+        "m"
+      ],
+      "truth_tables": [
+        8
+      ]
+    },
+    {
+      "mask": 2,
+      "true_indices": [
+        1
+      ],
+      "true_elements": [
+        "p"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 3,
+      "true_indices": [
+        0,
+        1
+      ],
+      "true_elements": [
+        "m",
+        "p"
+      ],
+      "truth_tables": [
+        8
+      ]
+    },
+    {
+      "mask": 4,
+      "true_indices": [
+        2
+      ],
+      "true_elements": [
+        "q"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 5,
+      "true_indices": [
+        0,
+        2
+      ],
+      "true_elements": [
+        "m",
+        "q"
+      ],
+      "truth_tables": [
+        8
+      ]
+    },
+    {
+      "mask": 6,
+      "true_indices": [
+        1,
+        2
+      ],
+      "true_elements": [
+        "p",
+        "q"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 7,
+      "true_indices": [
+        0,
+        1,
+        2
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "q"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 8,
+      "true_indices": [
+        3
+      ],
+      "true_elements": [
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 9,
+      "true_indices": [
+        0,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "r"
+      ],
+      "truth_tables": [
+        8
+      ]
+    },
+    {
+      "mask": 10,
+      "true_indices": [
+        1,
+        3
+      ],
+      "true_elements": [
+        "p",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 11,
+      "true_indices": [
+        0,
+        1,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 12,
+      "true_indices": [
+        2,
+        3
+      ],
+      "true_elements": [
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 13,
+      "true_indices": [
+        0,
+        2,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 14,
+      "true_indices": [
+        1,
+        2,
+        3
+      ],
+      "true_elements": [
+        "p",
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 15,
+      "true_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 16,
+      "true_indices": [
+        4
+      ],
+      "true_elements": [
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 17,
+      "true_indices": [
+        0,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 18,
+      "true_indices": [
+        1,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 19,
+      "true_indices": [
+        0,
+        1,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 20,
+      "true_indices": [
+        2,
+        4
+      ],
+      "true_elements": [
+        "q",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 21,
+      "true_indices": [
+        0,
+        2,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "q",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 22,
+      "true_indices": [
+        1,
+        2,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "q",
+        "s"
+      ],
+      "truth_tables": [
+        14
+      ]
+    },
+    {
+      "mask": 23,
+      "true_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "q",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 24,
+      "true_indices": [
+        3,
+        4
+      ],
+      "true_elements": [
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 25,
+      "true_indices": [
+        0,
+        3,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 26,
+      "true_indices": [
+        1,
+        3,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "r",
+        "s"
+      ],
+      "truth_tables": [
+        14
+      ]
+    },
+    {
+      "mask": 27,
+      "true_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 28,
+      "true_indices": [
+        2,
+        3,
+        4
+      ],
+      "true_elements": [
+        "q",
+        "r",
+        "s"
+      ],
+      "truth_tables": [
+        14
+      ]
+    },
+    {
+      "mask": 29,
+      "true_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "q",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 30,
+      "true_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "q",
+        "r",
+        "s"
+      ],
+      "truth_tables": [
+        14
+      ]
+    }
+  ],
+  "signatures": [
+    {
+      "id": "g0",
+      "truth_tables": [
+        8
+      ],
+      "predicate_masks": [
+        1,
+        3,
+        5,
+        9
+      ],
+      "operations": {
+        "f": {
+          "truth_table": 8,
+          "nand_program": {
+            "truth_table": 8,
+            "gates": [
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "output": 3,
+            "gate_count": 2
+          },
+          "nand_gates": 2
+        }
+      },
+      "minimum_sites": 3,
+      "minimum_bases": [
+        [
+          3,
+          5,
+          9
+        ]
+      ],
+      "inseparable_pairs": [],
+      "cover_states_explored": 4,
+      "family_ids": [
+        "f0"
+      ]
+    },
+    {
+      "id": "g1",
+      "truth_tables": [
+        14
+      ],
+      "predicate_masks": [
+        22,
+        26,
+        28,
+        30
+      ],
+      "operations": {
+        "f": {
+          "truth_table": 14,
+          "nand_program": {
+            "truth_table": 14,
+            "gates": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "output": 4,
+            "gate_count": 3
+          },
+          "nand_gates": 3
+        }
+      },
+      "minimum_sites": 3,
+      "minimum_bases": [
+        [
+          22,
+          26,
+          28
+        ]
+      ],
+      "inseparable_pairs": [],
+      "cover_states_explored": 4,
+      "family_ids": [
+        "f1"
+      ]
+    }
+  ],
+  "families": [
+    {
+      "id": "f0",
+      "signature": "g0",
+      "predicate_masks": [
+        3,
+        5,
+        9
+      ],
+      "width": 3,
+      "minimum_total_extent": 9,
+      "layouts": [
+        {
+          "id": "f0/l0",
+          "site_order": [
+            3,
+            5,
+            9
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 3,
+              "true_indices": [
+                0,
+                1
+              ],
+              "true_elements": [
+                "m",
+                "p"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 5,
+              "true_indices": [
+                0,
+                2
+              ],
+              "true_elements": [
+                "m",
+                "q"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 9,
+              "true_indices": [
+                0,
+                3
+              ],
+              "true_elements": [
+                "m",
+                "r"
+              ]
+            }
+          ],
+          "source_masks": [
+            7,
+            1,
+            2,
+            4,
+            0
+          ],
+          "source_rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "occupied_extents": [
+            3,
+            1,
+            2,
+            3,
+            0
+          ],
+          "total_extent": 9,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 1,
+                  "left_extent": 3,
+                  "right_extent": 1,
+                  "actual_board": 7,
+                  "expected_board": 1
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    3
+                  ],
+                  "expected_native": 3,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 2,
+              "longer": null,
+              "shorter": null,
+              "minimum": 2,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            2
+          ]
+        },
+        {
+          "id": "f0/l1",
+          "site_order": [
+            3,
+            9,
+            5
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 3,
+              "true_indices": [
+                0,
+                1
+              ],
+              "true_elements": [
+                "m",
+                "p"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 9,
+              "true_indices": [
+                0,
+                3
+              ],
+              "true_elements": [
+                "m",
+                "r"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 5,
+              "true_indices": [
+                0,
+                2
+              ],
+              "true_elements": [
+                "m",
+                "q"
+              ]
+            }
+          ],
+          "source_masks": [
+            7,
+            1,
+            4,
+            2,
+            0
+          ],
+          "source_rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "occupied_extents": [
+            3,
+            1,
+            3,
+            2,
+            0
+          ],
+          "total_extent": 9,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 1,
+                  "left_extent": 3,
+                  "right_extent": 1,
+                  "actual_board": 7,
+                  "expected_board": 1
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    2
+                  ],
+                  "expected_native": 2,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 2,
+              "longer": null,
+              "shorter": null,
+              "minimum": 2,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            2
+          ]
+        },
+        {
+          "id": "f0/l2",
+          "site_order": [
+            5,
+            3,
+            9
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 5,
+              "true_indices": [
+                0,
+                2
+              ],
+              "true_elements": [
+                "m",
+                "q"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 3,
+              "true_indices": [
+                0,
+                1
+              ],
+              "true_elements": [
+                "m",
+                "p"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 9,
+              "true_indices": [
+                0,
+                3
+              ],
+              "true_elements": [
+                "m",
+                "r"
+              ]
+            }
+          ],
+          "source_masks": [
+            7,
+            2,
+            1,
+            4,
+            0
+          ],
+          "source_rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "occupied_extents": [
+            3,
+            2,
+            1,
+            3,
+            0
+          ],
+          "total_extent": 9,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 2,
+                  "left_extent": 3,
+                  "right_extent": 2,
+                  "actual_board": 7,
+                  "expected_board": 2
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    3
+                  ],
+                  "expected_native": 3,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 2,
+              "longer": null,
+              "shorter": null,
+              "minimum": 2,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            2
+          ]
+        },
+        {
+          "id": "f0/l3",
+          "site_order": [
+            5,
+            9,
+            3
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 5,
+              "true_indices": [
+                0,
+                2
+              ],
+              "true_elements": [
+                "m",
+                "q"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 9,
+              "true_indices": [
+                0,
+                3
+              ],
+              "true_elements": [
+                "m",
+                "r"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 3,
+              "true_indices": [
+                0,
+                1
+              ],
+              "true_elements": [
+                "m",
+                "p"
+              ]
+            }
+          ],
+          "source_masks": [
+            7,
+            4,
+            1,
+            2,
+            0
+          ],
+          "source_rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "occupied_extents": [
+            3,
+            3,
+            1,
+            2,
+            0
+          ],
+          "total_extent": 9,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 2,
+              "longer": null,
+              "shorter": null,
+              "minimum": 2,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            2
+          ]
+        },
+        {
+          "id": "f0/l4",
+          "site_order": [
+            9,
+            3,
+            5
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 9,
+              "true_indices": [
+                0,
+                3
+              ],
+              "true_elements": [
+                "m",
+                "r"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 3,
+              "true_indices": [
+                0,
+                1
+              ],
+              "true_elements": [
+                "m",
+                "p"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 5,
+              "true_indices": [
+                0,
+                2
+              ],
+              "true_elements": [
+                "m",
+                "q"
+              ]
+            }
+          ],
+          "source_masks": [
+            7,
+            2,
+            4,
+            1,
+            0
+          ],
+          "source_rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "occupied_extents": [
+            3,
+            2,
+            3,
+            1,
+            0
+          ],
+          "total_extent": 9,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 2,
+                  "left_extent": 3,
+                  "right_extent": 2,
+                  "actual_board": 7,
+                  "expected_board": 2
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    2
+                  ],
+                  "expected_native": 2,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 2,
+              "longer": null,
+              "shorter": null,
+              "minimum": 2,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            2
+          ]
+        },
+        {
+          "id": "f0/l5",
+          "site_order": [
+            9,
+            5,
+            3
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 9,
+              "true_indices": [
+                0,
+                3
+              ],
+              "true_elements": [
+                "m",
+                "r"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 5,
+              "true_indices": [
+                0,
+                2
+              ],
+              "true_elements": [
+                "m",
+                "q"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 3,
+              "true_indices": [
+                0,
+                1
+              ],
+              "true_elements": [
+                "m",
+                "p"
+              ]
+            }
+          ],
+          "source_masks": [
+            7,
+            4,
+            2,
+            1,
+            0
+          ],
+          "source_rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "occupied_extents": [
+            3,
+            3,
+            2,
+            1,
+            0
+          ],
+          "total_extent": 9,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 7,
+                  "right_board": 4,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 7,
+                  "expected_board": 4
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 2,
+              "longer": null,
+              "shorter": null,
+              "minimum": 2,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "signature": "g1",
+      "predicate_masks": [
+        22,
+        26,
+        28
+      ],
+      "width": 3,
+      "minimum_total_extent": 11,
+      "layouts": [
+        {
+          "id": "f1/l0",
+          "site_order": [
+            22,
+            26,
+            28
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 22,
+              "true_indices": [
+                1,
+                2,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "q",
+                "s"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 26,
+              "true_indices": [
+                1,
+                3,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 28,
+              "true_indices": [
+                2,
+                3,
+                4
+              ],
+              "true_elements": [
+                "q",
+                "r",
+                "s"
+              ]
+            }
+          ],
+          "source_masks": [
+            0,
+            3,
+            5,
+            6,
+            7
+          ],
+          "source_rows": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "occupied_extents": [
+            0,
+            2,
+            3,
+            3,
+            3
+          ],
+          "total_extent": 11,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    1,
+                    2
+                  ],
+                  "expected_native": 4,
+                  "left_board": 3,
+                  "right_board": 5,
+                  "left_extent": 2,
+                  "right_extent": 3,
+                  "actual_board": 5,
+                  "expected_board": 7
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 0,
+                  "right_board": 3,
+                  "left_extent": 0,
+                  "right_extent": 2,
+                  "actual_board": 0,
+                  "expected_board": 3
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 3,
+              "longer": null,
+              "shorter": null,
+              "minimum": 3,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            3
+          ]
+        },
+        {
+          "id": "f1/l1",
+          "site_order": [
+            22,
+            28,
+            26
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 22,
+              "true_indices": [
+                1,
+                2,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "q",
+                "s"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 28,
+              "true_indices": [
+                2,
+                3,
+                4
+              ],
+              "true_elements": [
+                "q",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 26,
+              "true_indices": [
+                1,
+                3,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "r",
+                "s"
+              ]
+            }
+          ],
+          "source_masks": [
+            0,
+            5,
+            3,
+            6,
+            7
+          ],
+          "source_rows": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "occupied_extents": [
+            0,
+            3,
+            2,
+            3,
+            3
+          ],
+          "total_extent": 11,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    1,
+                    2
+                  ],
+                  "expected_native": 4,
+                  "left_board": 5,
+                  "right_board": 3,
+                  "left_extent": 3,
+                  "right_extent": 2,
+                  "actual_board": 5,
+                  "expected_board": 7
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 0,
+                  "right_board": 5,
+                  "left_extent": 0,
+                  "right_extent": 3,
+                  "actual_board": 0,
+                  "expected_board": 5
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 3,
+              "longer": null,
+              "shorter": null,
+              "minimum": 3,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            3
+          ]
+        },
+        {
+          "id": "f1/l2",
+          "site_order": [
+            26,
+            22,
+            28
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 26,
+              "true_indices": [
+                1,
+                3,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 22,
+              "true_indices": [
+                1,
+                2,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "q",
+                "s"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 28,
+              "true_indices": [
+                2,
+                3,
+                4
+              ],
+              "true_elements": [
+                "q",
+                "r",
+                "s"
+              ]
+            }
+          ],
+          "source_masks": [
+            0,
+            3,
+            6,
+            5,
+            7
+          ],
+          "source_rows": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "occupied_extents": [
+            0,
+            2,
+            3,
+            3,
+            3
+          ],
+          "total_extent": 11,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    1,
+                    2
+                  ],
+                  "expected_native": 4,
+                  "left_board": 3,
+                  "right_board": 6,
+                  "left_extent": 2,
+                  "right_extent": 3,
+                  "actual_board": 6,
+                  "expected_board": 7
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 0,
+                  "right_board": 3,
+                  "left_extent": 0,
+                  "right_extent": 2,
+                  "actual_board": 0,
+                  "expected_board": 3
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 3,
+              "longer": null,
+              "shorter": null,
+              "minimum": 3,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            3
+          ]
+        },
+        {
+          "id": "f1/l3",
+          "site_order": [
+            26,
+            28,
+            22
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 26,
+              "true_indices": [
+                1,
+                3,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 28,
+              "true_indices": [
+                2,
+                3,
+                4
+              ],
+              "true_elements": [
+                "q",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 22,
+              "true_indices": [
+                1,
+                2,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "q",
+                "s"
+              ]
+            }
+          ],
+          "source_masks": [
+            0,
+            5,
+            6,
+            3,
+            7
+          ],
+          "source_rows": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "occupied_extents": [
+            0,
+            3,
+            3,
+            2,
+            3
+          ],
+          "total_extent": 11,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    1,
+                    2
+                  ],
+                  "expected_native": 4,
+                  "left_board": 5,
+                  "right_board": 6,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 5,
+                  "expected_board": 7
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 0,
+                  "right_board": 5,
+                  "left_extent": 0,
+                  "right_extent": 3,
+                  "actual_board": 0,
+                  "expected_board": 5
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 3,
+              "longer": null,
+              "shorter": null,
+              "minimum": 3,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            3
+          ]
+        },
+        {
+          "id": "f1/l4",
+          "site_order": [
+            28,
+            22,
+            26
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 28,
+              "true_indices": [
+                2,
+                3,
+                4
+              ],
+              "true_elements": [
+                "q",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 22,
+              "true_indices": [
+                1,
+                2,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "q",
+                "s"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 26,
+              "true_indices": [
+                1,
+                3,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "r",
+                "s"
+              ]
+            }
+          ],
+          "source_masks": [
+            0,
+            6,
+            3,
+            5,
+            7
+          ],
+          "source_rows": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "occupied_extents": [
+            0,
+            3,
+            2,
+            3,
+            3
+          ],
+          "total_extent": 11,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    1,
+                    2
+                  ],
+                  "expected_native": 4,
+                  "left_board": 6,
+                  "right_board": 3,
+                  "left_extent": 3,
+                  "right_extent": 2,
+                  "actual_board": 6,
+                  "expected_board": 7
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 0,
+                  "right_board": 6,
+                  "left_extent": 0,
+                  "right_extent": 3,
+                  "actual_board": 0,
+                  "expected_board": 6
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 3,
+              "longer": null,
+              "shorter": null,
+              "minimum": 3,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            3
+          ]
+        },
+        {
+          "id": "f1/l5",
+          "site_order": [
+            28,
+            26,
+            22
+          ],
+          "sites": [
+            {
+              "site": 0,
+              "predicate_mask": 28,
+              "true_indices": [
+                2,
+                3,
+                4
+              ],
+              "true_elements": [
+                "q",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 1,
+              "predicate_mask": 26,
+              "true_indices": [
+                1,
+                3,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "r",
+                "s"
+              ]
+            },
+            {
+              "site": 2,
+              "predicate_mask": 22,
+              "true_indices": [
+                1,
+                2,
+                4
+              ],
+              "true_elements": [
+                "p",
+                "q",
+                "s"
+              ]
+            }
+          ],
+          "source_masks": [
+            0,
+            6,
+            5,
+            3,
+            7
+          ],
+          "source_rows": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "occupied_extents": [
+            0,
+            3,
+            3,
+            2,
+            3
+          ],
+          "total_extent": 11,
+          "shortcuts": {
+            "f": {
+              "longer": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    1,
+                    2
+                  ],
+                  "expected_native": 4,
+                  "left_board": 6,
+                  "right_board": 5,
+                  "left_extent": 3,
+                  "right_extent": 3,
+                  "actual_board": 6,
+                  "expected_board": 7
+                }
+              },
+              "shorter": {
+                "valid": false,
+                "pairs_checked": 25,
+                "tie_rule": "choose_first_input",
+                "failure": {
+                  "native_inputs": [
+                    0,
+                    1
+                  ],
+                  "expected_native": 1,
+                  "left_board": 0,
+                  "right_board": 6,
+                  "left_extent": 0,
+                  "right_extent": 3,
+                  "actual_board": 0,
+                  "expected_board": 6
+                }
+              }
+            }
+          },
+          "operation_costs": {
+            "f": {
+              "nand": 3,
+              "longer": null,
+              "shorter": null,
+              "minimum": 3,
+              "minimizers": [
+                "nand"
+              ]
+            }
+          },
+          "cost_vector": [
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "statistics": {
+    "native_elements": 5,
+    "native_pairs_per_operation": 25,
+    "nonconstant_predicates_considered": 30,
+    "admitted_predicates": 8,
+    "rejected_predicates": 22,
+    "induced_signatures": 2,
+    "separating_signatures": 2,
+    "minimum_bases": 2,
+    "site_orders_tested": 12,
+    "minimum_layouts": 12
+  },
+  "finding_work": {
+    "predicate_candidates": 30,
+    "full_native_compatibility_pair_test_bound": 750,
+    "cover_subproblems_explored": 8,
+    "site_orders_tested": 12,
+    "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+  },
+  "coverage": {
+    "scope": "All nonconstant scalar predicates; all induced uniform binary signatures; all minimum separating bases per signature; all minimum-extent site permutations.",
+    "no_faithful_family": false,
+    "program_scope": "Shortest fanout-allowed two-input NAND DAGs; all 16 functions occur within five gates.",
+    "omissions": "Constant predicates cannot help separate native values and are unnecessary in minimum bases. Larger bases, nonuniform per-site operation rules, mixed NAND/extent programs and arbitrary geometries are outside this comparison.",
+    "term_warrant": "Verified preservation extends to every finite term over the promised operations by structural induction; injective code equality is native element equality.",
+    "selection": "No scalar pruning of faithful signatures, polarity alternatives, bases or tied minimum layouts."
+  }
+}

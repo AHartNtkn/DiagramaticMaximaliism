@@ -2,25 +2,19 @@
 
 ## Highest priorities
 
-New research focuses exclusively on **creating novel diagrams from a specified mathematical subject**. The central question is how the mathematics guides the choice of what to depict and how to arrange it. The result may be a single diagram tailored to one object or insight. Linked views and reusable visual languages are also valuable outcomes. [Research plan](plan.md)
-
-Among the issued briefs, one asks how to derive a family of depictions. The work on spatial relations and graphical reasoning can also explain how to construct a figure for a particular object or argument. [Related depictions](open/Q128-request-02.md) · [Spatial references](open/Q174-request-01.md) · [Graphical arguments](open/Q173-request-01.md)
+1. **[Invent the figure for one object and one question](open/Q181-request-01.md).** The designer knows what they want to understand. Success would let them hand over the mathematical object and get a figure whose arrangement reveals the reason in *this case*. Even a figure used only once could earn its construction cost.
+2. **[Derive the physical capability a representation needs](open/Q186-request-01.md).** We can discover what marks mean on certain devices. When a device loses an essential distinction, the designer still has to invent another way to draw. A constructive answer would use the mathematical reason for the failure to design the replacement.
+3. **[Discover an insight together with its figure](open/Q184-request-01.md).** Sometimes the designer brings only a subject. Success would let them see a warranted and consequential observation that becomes accessible through a depiction, with an explicit reason to offer that particular combination. This is the most speculative of the three.
 
 ## All open requests
 
-This is the intake list for issued briefs. Research already under way continues under the published terms. Only diagram creation is a priority for new commissions or followups.
-
-| Design decision | What a resolution would make possible |
+| What the designer brings | What a resolution would enable |
 | --- | --- |
-| [Derive a family of graphical conventions](open/Q128-request-02.md) | Start before the renderers and their correspondences are chosen. Obtain usable views and evidence of what each contributes to the subject. |
-| [Choose and compose methods for a native question](open/Q175-request-01.md) | Choose procedures for a native question and recover a joint witness when their individual outputs can disagree. |
-| [Discover which spatial relations and references to draw](open/Q174-request-01.md) | Give positions, distances or intermediate points a meaning warranted by the subject and available reference information. |
-| [Discover incidental visual relations and decide which matter](open/Q180-request-01.md) | Identify which apparent relation warrants a repair, even when the designer supplied no list of distracting cues. |
-| [Distinguish native purposes from presentation-dependent opportunities](open/Q172-request-01.md) | Offer activities whose value can be justified when two formal descriptions give the same underlying subject but expose different actions. |
-| [Derive the proof operations behind a visible argument](open/Q173-request-01.md) | Discover how native evidence may be assembled, retained or reused before a designer has supplied those proof constructors. |
-| [Turn a derived feature into a selectable, actionable object](open/Q178-request-01.md) | Distinguish a feature that explains a picture from an object whose identity and edits have a native meaning. |
-| [Discover which joint observations a model class permits](open/Q179-request-01.md) | Construct model-wide observations when individual local facts give too little information to realize a joint configuration. |
-| [Recover shared origin across separately authored drawings](open/Q176-request-01.md) | Determine what authors must retain at production time so future native acts can tell shared and independent originals apart. |
-| [Recover a common lawful object from approximate readings](open/Q177-request-01.md) | Give linked diagrams a single usable native witness, with a bound on which subsequent readings and edits remain justified. |
+| [An object and a particular question](open/Q181-request-01.md) | Derive which evidence deserves space and how its arrangement explains the answer. |
+| [A representation principle that loses a native capability](open/Q186-request-01.md) | Use the obstruction to invent another physical organization and show what a reader can now do. |
+| [A specified subject with no proposed question](open/Q184-request-01.md) | Discover something worth investigating and the figure that makes its consequences visible. |
+| [Native equations or an intended identity](open/Q182-request-01.md) | Invent a picture in which a permitted rearrangement enacts the native reasoning and a tempting invalid move is distinguishable. |
+| [An object whose significance depends on the alternatives around it](open/Q183-request-01.md) | Discover which alternatives, distinctions and relationships to depict so the reader can place the object among them. |
+| [A useful figure in a different subject](open/Q185-request-01.md) | Discover why it works and use the transferable part to invent a target figure even when copying the original would give a false inference. |
 
-[Formulation work and research plan](plan.md) · [Methods you can use](../methods.md) · [Capabilities and limits](coverage.md) · [Submit a response](responses/pending/README.md) · [Reviews and original reports](../../archive/README.md)
+[Research plan](plan.md) · [Methods you can use](../methods.md) · [Capabilities and limits](coverage.md) · [Submit a response](responses/pending/README.md) · [Reviews and original reports](../../archive/README.md)

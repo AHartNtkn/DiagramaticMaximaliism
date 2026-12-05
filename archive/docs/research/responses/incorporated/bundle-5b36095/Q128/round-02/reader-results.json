@@ -1,0 +1,3223 @@
+{
+  "boolean": {
+    "positive_layout": "f1/l0",
+    "negative_layout": "f0/l5",
+    "atom_meanings": [
+      "e",
+      "g",
+      "h"
+    ],
+    "positive_rows": {
+      "a": "110",
+      "b": "000",
+      "c": "111",
+      "d": "101",
+      "e": "100",
+      "f": "011",
+      "g": "010",
+      "h": "001"
+    },
+    "negative_rows": {
+      "a": "001",
+      "b": "111",
+      "c": "000",
+      "d": "010",
+      "e": "011",
+      "f": "100",
+      "g": "101",
+      "h": "110"
+    },
+    "meet_figure": {
+      "input_ids": [
+        "a",
+        "f"
+      ],
+      "gate_trace": [
+        {
+          "wire": 2,
+          "inputs": [
+            1,
+            0
+          ],
+          "input_rows": [
+            "011",
+            "110"
+          ],
+          "output_row": "101"
+        },
+        {
+          "wire": 3,
+          "inputs": [
+            2,
+            2
+          ],
+          "input_rows": [
+            "101",
+            "101"
+          ],
+          "output_row": "010"
+        }
+      ],
+      "result_row": "010",
+      "marked_atom": "g"
+    },
+    "same_value_translation": "One NAND with both inputs equal to the selected board; same native binding retained.",
+    "quotient_one_preimage": [
+      "a",
+      "c",
+      "d",
+      "e"
+    ],
+    "quotient_to_negative_rows": {
+      "a": "001",
+      "c": "000",
+      "d": "010",
+      "e": "011"
+    },
+    "retained_a_binding_to_negative_row": "001",
+    "identical_bitmap_different_native_values": {
+      "row": "110",
+      "positive": "a",
+      "negative": "h"
+    },
+    "lost_information_changes_native_answer": {
+      "a_meet_f": "g",
+      "e_meet_f": "b"
+    },
+    "join_input_relation": {
+      "selected_output_predicate": "e <= join(x,y)",
+      "joint_triples": [
+        [
+          "a",
+          "a",
+          "a"
+        ],
+        [
+          "a",
+          "b",
+          "a"
+        ],
+        [
+          "a",
+          "c",
+          "c"
+        ],
+        [
+          "a",
+          "d",
+          "c"
+        ],
+        [
+          "a",
+          "e",
+          "a"
+        ],
+        [
+          "a",
+          "f",
+          "c"
+        ],
+        [
+          "a",
+          "g",
+          "a"
+        ],
+        [
+          "a",
+          "h",
+          "c"
+        ],
+        [
+          "b",
+          "a",
+          "a"
+        ],
+        [
+          "b",
+          "c",
+          "c"
+        ],
+        [
+          "b",
+          "d",
+          "d"
+        ],
+        [
+          "b",
+          "e",
+          "e"
+        ],
+        [
+          "c",
+          "a",
+          "c"
+        ],
+        [
+          "c",
+          "b",
+          "c"
+        ],
+        [
+          "c",
+          "c",
+          "c"
+        ],
+        [
+          "c",
+          "d",
+          "c"
+        ],
+        [
+          "c",
+          "e",
+          "c"
+        ],
+        [
+          "c",
+          "f",
+          "c"
+        ],
+        [
+          "c",
+          "g",
+          "c"
+        ],
+        [
+          "c",
+          "h",
+          "c"
+        ],
+        [
+          "d",
+          "a",
+          "c"
+        ],
+        [
+          "d",
+          "b",
+          "d"
+        ],
+        [
+          "d",
+          "c",
+          "c"
+        ],
+        [
+          "d",
+          "d",
+          "d"
+        ],
+        [
+          "d",
+          "e",
+          "d"
+        ],
+        [
+          "d",
+          "f",
+          "c"
+        ],
+        [
+          "d",
+          "g",
+          "c"
+        ],
+        [
+          "d",
+          "h",
+          "d"
+        ],
+        [
+          "e",
+          "a",
+          "a"
+        ],
+        [
+          "e",
+          "b",
+          "e"
+        ],
+        [
+          "e",
+          "c",
+          "c"
+        ],
+        [
+          "e",
+          "d",
+          "d"
+        ],
+        [
+          "e",
+          "e",
+          "e"
+        ],
+        [
+          "e",
+          "f",
+          "c"
+        ],
+        [
+          "e",
+          "g",
+          "a"
+        ],
+        [
+          "e",
+          "h",
+          "d"
+        ],
+        [
+          "f",
+          "a",
+          "c"
+        ],
+        [
+          "f",
+          "c",
+          "c"
+        ],
+        [
+          "f",
+          "d",
+          "c"
+        ],
+        [
+          "f",
+          "e",
+          "c"
+        ],
+        [
+          "g",
+          "a",
+          "a"
+        ],
+        [
+          "g",
+          "c",
+          "c"
+        ],
+        [
+          "g",
+          "d",
+          "c"
+        ],
+        [
+          "g",
+          "e",
+          "a"
+        ],
+        [
+          "h",
+          "a",
+          "c"
+        ],
+        [
+          "h",
+          "c",
+          "c"
+        ],
+        [
+          "h",
+          "d",
+          "d"
+        ],
+        [
+          "h",
+          "e",
+          "d"
+        ]
+      ],
+      "native_pairs": 48,
+      "marginal_product_pairs": 64,
+      "spurious_pairs_if_marginals_reset": [
+        [
+          "b",
+          "b"
+        ],
+        [
+          "b",
+          "f"
+        ],
+        [
+          "b",
+          "g"
+        ],
+        [
+          "b",
+          "h"
+        ],
+        [
+          "f",
+          "b"
+        ],
+        [
+          "f",
+          "f"
+        ],
+        [
+          "f",
+          "g"
+        ],
+        [
+          "f",
+          "h"
+        ],
+        [
+          "g",
+          "b"
+        ],
+        [
+          "g",
+          "f"
+        ],
+        [
+          "g",
+          "g"
+        ],
+        [
+          "g",
+          "h"
+        ],
+        [
+          "h",
+          "b"
+        ],
+        [
+          "h",
+          "f"
+        ],
+        [
+          "h",
+          "g"
+        ],
+        [
+          "h",
+          "h"
+        ]
+      ]
+    },
+    "fresh_terms": {
+      "layout": "f1/l0",
+      "terms_checked": 1160,
+      "term": [
+        "f",
+        [
+          "g",
+          "a",
+          "h"
+        ],
+        "b"
+      ],
+      "physical_trace": [
+        {
+          "operation": "g",
+          "input_rows": [
+            "110",
+            "001"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                0
+              ],
+              "input_rows": [
+                "001",
+                "110"
+              ],
+              "output_row": "111"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                2
+              ],
+              "input_rows": [
+                "111",
+                "111"
+              ],
+              "output_row": "000"
+            }
+          ],
+          "output_row": "000"
+        },
+        {
+          "operation": "f",
+          "input_rows": [
+            "000",
+            "000"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                1
+              ],
+              "input_rows": [
+                "000",
+                "000"
+              ],
+              "output_row": "111"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                0
+              ],
+              "input_rows": [
+                "111",
+                "000"
+              ],
+              "output_row": "111"
+            },
+            {
+              "wire": 4,
+              "inputs": [
+                2,
+                3
+              ],
+              "input_rows": [
+                "111",
+                "111"
+              ],
+              "output_row": "000"
+            }
+          ],
+          "output_row": "000"
+        }
+      ],
+      "read_native_result": "b",
+      "construction_method": "Compose emitted physical NAND programs first; evaluate native tables separately only for checking."
+    }
+  },
+  "klein": {
+    "native_actions": {
+      "e": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "u": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "v": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "w": [
+        1,
+        0,
+        3,
+        2
+      ]
+    },
+    "query_tables": {
+      "image_of_position_0": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "image_of_position_2": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "permutation_parity": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "query_order": [
+      "image_of_position_0",
+      "image_of_position_2",
+      "permutation_parity"
+    ],
+    "action_law_pairs_checked": 16,
+    "views": [
+      {
+        "view": "I",
+        "layout": "f2/l0",
+        "rows": {
+          "e": "00",
+          "u": "10",
+          "v": "01",
+          "w": "11"
+        },
+        "track_position_zero_minimum_inspections": 1,
+        "track_position_two_minimum_inspections": 1,
+        "permutation_parity_minimum_inspections": 2,
+        "cost_vector": [
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "view": "II",
+        "layout": "f1/l0",
+        "rows": {
+          "e": "00",
+          "u": "10",
+          "v": "11",
+          "w": "01"
+        },
+        "track_position_zero_minimum_inspections": 2,
+        "track_position_two_minimum_inspections": 1,
+        "permutation_parity_minimum_inspections": 1,
+        "cost_vector": [
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "view": "III",
+        "layout": "f0/l1",
+        "rows": {
+          "e": "00",
+          "u": "11",
+          "v": "01",
+          "w": "10"
+        },
+        "track_position_zero_minimum_inspections": 1,
+        "track_position_two_minimum_inspections": 2,
+        "permutation_parity_minimum_inspections": 1,
+        "cost_vector": [
+          1,
+          2,
+          1
+        ]
+      }
+    ],
+    "faithful_translation": [
+      {
+        "native": "e",
+        "I": [
+          0,
+          0
+        ],
+        "II": [
+          0,
+          0
+        ],
+        "III": [
+          0,
+          0
+        ]
+      },
+      {
+        "native": "u",
+        "I": [
+          1,
+          0
+        ],
+        "II": [
+          1,
+          0
+        ],
+        "III": [
+          1,
+          1
+        ]
+      },
+      {
+        "native": "v",
+        "I": [
+          0,
+          1
+        ],
+        "II": [
+          1,
+          1
+        ],
+        "III": [
+          0,
+          1
+        ]
+      },
+      {
+        "native": "w",
+        "I": [
+          1,
+          1
+        ],
+        "II": [
+          0,
+          1
+        ],
+        "III": [
+          1,
+          0
+        ]
+      }
+    ],
+    "all_layout_inspection_costs": [
+      {
+        "layout": "f0/l0",
+        "signature": "g0",
+        "site_order": [
+          6,
+          10
+        ],
+        "cost_vector": [
+          1,
+          2,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f0/l1",
+        "signature": "g0",
+        "site_order": [
+          10,
+          6
+        ],
+        "cost_vector": [
+          1,
+          2,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f1/l0",
+        "signature": "g0",
+        "site_order": [
+          6,
+          12
+        ],
+        "cost_vector": [
+          2,
+          1,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f1/l1",
+        "signature": "g0",
+        "site_order": [
+          12,
+          6
+        ],
+        "cost_vector": [
+          2,
+          1,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f2/l0",
+        "signature": "g0",
+        "site_order": [
+          10,
+          12
+        ],
+        "cost_vector": [
+          1,
+          1,
+          2
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f2/l1",
+        "signature": "g0",
+        "site_order": [
+          12,
+          10
+        ],
+        "cost_vector": [
+          1,
+          1,
+          2
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f3/l0",
+        "signature": "g1",
+        "site_order": [
+          3,
+          5
+        ],
+        "cost_vector": [
+          1,
+          1,
+          2
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f3/l1",
+        "signature": "g1",
+        "site_order": [
+          5,
+          3
+        ],
+        "cost_vector": [
+          1,
+          1,
+          2
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f4/l0",
+        "signature": "g1",
+        "site_order": [
+          3,
+          9
+        ],
+        "cost_vector": [
+          2,
+          1,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f4/l1",
+        "signature": "g1",
+        "site_order": [
+          9,
+          3
+        ],
+        "cost_vector": [
+          2,
+          1,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 1,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 0,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 3,
+                    "native_indices": [
+                      2,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 2,
+                    "native_indices": [
+                      0,
+                      1
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f5/l0",
+        "signature": "g1",
+        "site_order": [
+          5,
+          9
+        ],
+        "cost_vector": [
+          1,
+          2,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "layout": "f5/l1",
+        "signature": "g1",
+        "site_order": [
+          9,
+          5
+        ],
+        "cost_vector": [
+          1,
+          2,
+          1
+        ],
+        "inspection_analyses": {
+          "image_of_position_0": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 1,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          },
+          "image_of_position_2": {
+            "minimum_worst_case_inspections": 2,
+            "policy": {
+              "site": 0,
+              "cost": 2,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            1
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            2
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "site": 1,
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "observed_bit": 0,
+                        "then": {
+                          "answer": 3,
+                          "native_indices": [
+                            3
+                          ],
+                          "cost": 0
+                        }
+                      },
+                      {
+                        "observed_bit": 1,
+                        "then": {
+                          "answer": 2,
+                          "native_indices": [
+                            0
+                          ],
+                          "cost": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "permutation_parity": {
+            "minimum_worst_case_inspections": 1,
+            "policy": {
+              "site": 0,
+              "cost": 1,
+              "branches": [
+                {
+                  "observed_bit": 0,
+                  "then": {
+                    "answer": 1,
+                    "native_indices": [
+                      1,
+                      2
+                    ],
+                    "cost": 0
+                  }
+                },
+                {
+                  "observed_bit": 1,
+                  "then": {
+                    "answer": 0,
+                    "native_indices": [
+                      0,
+                      3
+                    ],
+                    "cost": 0
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "three_query_frontier": {
+      "vectors": [
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "layouts": [
+        "f0/l0",
+        "f0/l1",
+        "f1/l0",
+        "f1/l1",
+        "f2/l0",
+        "f2/l1",
+        "f3/l0",
+        "f3/l1",
+        "f4/l0",
+        "f4/l1",
+        "f5/l0",
+        "f5/l1"
+      ]
+    },
+    "original_two_query_frontier": {
+      "vectors": [
+        [
+          1,
+          1
+        ]
+      ],
+      "layouts": [
+        "f0/l0",
+        "f0/l1",
+        "f5/l0",
+        "f5/l1"
+      ],
+      "queries": [
+        "image_of_position_0",
+        "permutation_parity"
+      ],
+      "named_views": [
+        "III"
+      ]
+    },
+    "workload_examples": [
+      {
+        "queries": [
+          "image_of_position_0",
+          "image_of_position_2"
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "minimum_total_inspections": 2,
+        "layouts": [
+          "f2/l0",
+          "f2/l1",
+          "f3/l0",
+          "f3/l1"
+        ],
+        "named_views": [
+          "I"
+        ]
+      },
+      {
+        "queries": [
+          "image_of_position_2",
+          "permutation_parity"
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "minimum_total_inspections": 2,
+        "layouts": [
+          "f1/l0",
+          "f1/l1",
+          "f4/l0",
+          "f4/l1"
+        ],
+        "named_views": [
+          "II"
+        ]
+      },
+      {
+        "queries": [
+          "image_of_position_0",
+          "permutation_parity"
+        ],
+        "weights": [
+          1,
+          1
+        ],
+        "minimum_total_inspections": 2,
+        "layouts": [
+          "f0/l0",
+          "f0/l1",
+          "f5/l0",
+          "f5/l1"
+        ],
+        "named_views": [
+          "III"
+        ]
+      }
+    ],
+    "inspection_comparison_scope": "All twelve emitted minimum-site, minimum-extent layouts; the coordinates are independent paid-site inspection minima. Native operation gate costs are separate.",
+    "larger_basis_candidate": {
+      "scope": "An independently checked redundant three-site candidate; excluded from the compiler's minimum-basis family.",
+      "site_order": [
+        10,
+        12,
+        6
+      ],
+      "site_meanings": [
+        {
+          "predicate_mask": 10,
+          "true_elements": [
+            "u",
+            "w"
+          ]
+        },
+        {
+          "predicate_mask": 12,
+          "true_elements": [
+            "v",
+            "w"
+          ]
+        },
+        {
+          "predicate_mask": 6,
+          "true_elements": [
+            "u",
+            "v"
+          ]
+        }
+      ],
+      "rows": {
+        "e": "000",
+        "u": "101",
+        "v": "011",
+        "w": "110"
+      },
+      "sites": 3,
+      "total_extent": 8,
+      "nand_gates": 4,
+      "operation_pairs_checked": 16,
+      "cost_vector": [
+        1,
+        1,
+        1
+      ],
+      "inspection_analyses": {
+        "image_of_position_0": {
+          "minimum_worst_case_inspections": 1,
+          "policy": {
+            "site": 0,
+            "cost": 1,
+            "branches": [
+              {
+                "observed_bit": 0,
+                "then": {
+                  "answer": 0,
+                  "native_indices": [
+                    0,
+                    2
+                  ],
+                  "cost": 0
+                }
+              },
+              {
+                "observed_bit": 1,
+                "then": {
+                  "answer": 1,
+                  "native_indices": [
+                    1,
+                    3
+                  ],
+                  "cost": 0
+                }
+              }
+            ]
+          }
+        },
+        "image_of_position_2": {
+          "minimum_worst_case_inspections": 1,
+          "policy": {
+            "site": 1,
+            "cost": 1,
+            "branches": [
+              {
+                "observed_bit": 0,
+                "then": {
+                  "answer": 2,
+                  "native_indices": [
+                    0,
+                    1
+                  ],
+                  "cost": 0
+                }
+              },
+              {
+                "observed_bit": 1,
+                "then": {
+                  "answer": 3,
+                  "native_indices": [
+                    2,
+                    3
+                  ],
+                  "cost": 0
+                }
+              }
+            ]
+          }
+        },
+        "permutation_parity": {
+          "minimum_worst_case_inspections": 1,
+          "policy": {
+            "site": 2,
+            "cost": 1,
+            "branches": [
+              {
+                "observed_bit": 0,
+                "then": {
+                  "answer": 0,
+                  "native_indices": [
+                    0,
+                    3
+                  ],
+                  "cost": 0
+                }
+              },
+              {
+                "observed_bit": 1,
+                "then": {
+                  "answer": 1,
+                  "native_indices": [
+                    1,
+                    2
+                  ],
+                  "cost": 0
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "history_effect_witness": {
+      "histories": [
+        [],
+        [
+          "u",
+          "u"
+        ]
+      ],
+      "effects": [
+        "e",
+        "e"
+      ],
+      "last_actual_action": [
+        null,
+        "u"
+      ],
+      "effects_after_actual_undo": [
+        null,
+        "u"
+      ]
+    },
+    "position_quotient_witness": {
+      "native_effects": [
+        "e",
+        "v"
+      ],
+      "same_image_of_0": 0,
+      "different_images_of_2": [
+        2,
+        3
+      ]
+    },
+    "fresh_terms": {
+      "layout": "f2/l0",
+      "terms_checked": 84,
+      "term": [
+        "f",
+        [
+          "f",
+          "e",
+          "w"
+        ],
+        "u"
+      ],
+      "physical_trace": [
+        {
+          "operation": "f",
+          "input_rows": [
+            "00",
+            "11"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                0
+              ],
+              "input_rows": [
+                "11",
+                "00"
+              ],
+              "output_row": "11"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                1
+              ],
+              "input_rows": [
+                "11",
+                "11"
+              ],
+              "output_row": "00"
+            },
+            {
+              "wire": 4,
+              "inputs": [
+                2,
+                0
+              ],
+              "input_rows": [
+                "11",
+                "00"
+              ],
+              "output_row": "11"
+            },
+            {
+              "wire": 5,
+              "inputs": [
+                4,
+                3
+              ],
+              "input_rows": [
+                "11",
+                "00"
+              ],
+              "output_row": "11"
+            }
+          ],
+          "output_row": "11"
+        },
+        {
+          "operation": "f",
+          "input_rows": [
+            "11",
+            "10"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                0
+              ],
+              "input_rows": [
+                "10",
+                "11"
+              ],
+              "output_row": "01"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                1
+              ],
+              "input_rows": [
+                "01",
+                "10"
+              ],
+              "output_row": "11"
+            },
+            {
+              "wire": 4,
+              "inputs": [
+                2,
+                0
+              ],
+              "input_rows": [
+                "01",
+                "11"
+              ],
+              "output_row": "10"
+            },
+            {
+              "wire": 5,
+              "inputs": [
+                4,
+                3
+              ],
+              "input_rows": [
+                "10",
+                "11"
+              ],
+              "output_row": "01"
+            }
+          ],
+          "output_row": "01"
+        }
+      ],
+      "read_native_result": "v",
+      "construction_method": "Compose emitted physical NAND programs first; evaluate native tables separately only for checking."
+    }
+  },
+  "costs": {
+    "tariff": {
+      "native_input_binding_each": 1,
+      "encoding_per_input": "1 code-row lookup + d predicate-bit reads + d site writes",
+      "nand_per_gate": "1 operand registration + 2d site reads + d site writes = 3d+1",
+      "native_output_decode": "d output-site reads + 1 inverse-code lookup + 1 answer emission = d+2",
+      "fresh_gate_realization_total": "2 + 2(1+2d) + g(3d+1) + (d+2) = 5d+6+g(3d+1)",
+      "direct_indexed_native_table": "2 input bindings + 1 pair-entry lookup + 1 value read + 1 answer emission = 5",
+      "chain_extent_choice_total": "2 bindings + 2(1+2d) encoding + 1 extent comparison + 1 board selection + 1 retained-ID emission = 4d+7",
+      "legend_scope": "Legend/program learning, codebook storage, and discovery are additional one-time costs, not silently zero."
+    },
+    "per_operation_rows": [
+      {
+        "case": "chain4",
+        "signature": [
+          8,
+          14
+        ],
+        "native_operation": "f",
+        "sites": 3,
+        "nand_gates": 2,
+        "fresh_synthesized_diagram": 41,
+        "fresh_supplied_identical_diagram": 41,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "chain4",
+        "signature": [
+          8,
+          14
+        ],
+        "native_operation": "g",
+        "sites": 3,
+        "nand_gates": 3,
+        "fresh_synthesized_diagram": 51,
+        "fresh_supplied_identical_diagram": 51,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "chain4",
+        "signature": [
+          14,
+          8
+        ],
+        "native_operation": "f",
+        "sites": 3,
+        "nand_gates": 3,
+        "fresh_synthesized_diagram": 51,
+        "fresh_supplied_identical_diagram": 51,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "chain4",
+        "signature": [
+          14,
+          8
+        ],
+        "native_operation": "g",
+        "sites": 3,
+        "nand_gates": 2,
+        "fresh_synthesized_diagram": 41,
+        "fresh_supplied_identical_diagram": 41,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "boolean3",
+        "signature": [
+          8,
+          14
+        ],
+        "native_operation": "f",
+        "sites": 3,
+        "nand_gates": 2,
+        "fresh_synthesized_diagram": 41,
+        "fresh_supplied_identical_diagram": 41,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "boolean3",
+        "signature": [
+          8,
+          14
+        ],
+        "native_operation": "g",
+        "sites": 3,
+        "nand_gates": 3,
+        "fresh_synthesized_diagram": 51,
+        "fresh_supplied_identical_diagram": 51,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "boolean3",
+        "signature": [
+          14,
+          8
+        ],
+        "native_operation": "f",
+        "sites": 3,
+        "nand_gates": 3,
+        "fresh_synthesized_diagram": 51,
+        "fresh_supplied_identical_diagram": 51,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "boolean3",
+        "signature": [
+          14,
+          8
+        ],
+        "native_operation": "g",
+        "sites": 3,
+        "nand_gates": 2,
+        "fresh_synthesized_diagram": 41,
+        "fresh_supplied_identical_diagram": 41,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "klein4",
+        "signature": [
+          6
+        ],
+        "native_operation": "f",
+        "sites": 2,
+        "nand_gates": 4,
+        "fresh_synthesized_diagram": 44,
+        "fresh_supplied_identical_diagram": 44,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "klein4",
+        "signature": [
+          9
+        ],
+        "native_operation": "f",
+        "sites": 2,
+        "nand_gates": 5,
+        "fresh_synthesized_diagram": 51,
+        "fresh_supplied_identical_diagram": 51,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "m3-f",
+        "signature": [
+          8
+        ],
+        "native_operation": "f",
+        "sites": 3,
+        "nand_gates": 2,
+        "fresh_synthesized_diagram": 41,
+        "fresh_supplied_identical_diagram": 41,
+        "direct_indexed_native_table": 5
+      },
+      {
+        "case": "m3-f",
+        "signature": [
+          14
+        ],
+        "native_operation": "f",
+        "sites": 3,
+        "nand_gates": 3,
+        "fresh_synthesized_diagram": 51,
+        "fresh_supplied_identical_diagram": 51,
+        "direct_indexed_native_table": 5
+      }
+    ],
+    "finding_work_by_case": {
+      "chain4": {
+        "predicate_candidates": 14,
+        "full_native_compatibility_pair_test_bound": 448,
+        "cover_subproblems_explored": 8,
+        "site_orders_tested": 12,
+        "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+      },
+      "boolean3": {
+        "predicate_candidates": 254,
+        "full_native_compatibility_pair_test_bound": 32512,
+        "cover_subproblems_explored": 8,
+        "site_orders_tested": 12,
+        "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+      },
+      "klein4": {
+        "predicate_candidates": 14,
+        "full_native_compatibility_pair_test_bound": 224,
+        "cover_subproblems_explored": 8,
+        "site_orders_tested": 12,
+        "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+      },
+      "m3": {
+        "predicate_candidates": 30,
+        "full_native_compatibility_pair_test_bound": 1500,
+        "cover_subproblems_explored": 0,
+        "site_orders_tested": 0,
+        "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+      },
+      "m3-f": {
+        "predicate_candidates": 30,
+        "full_native_compatibility_pair_test_bound": 750,
+        "cover_subproblems_explored": 8,
+        "site_orders_tested": 12,
+        "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+      },
+      "s3": {
+        "predicate_candidates": 62,
+        "full_native_compatibility_pair_test_bound": 2232,
+        "cover_subproblems_explored": 0,
+        "site_orders_tested": 0,
+        "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+      }
+    },
+    "chain_valid_extent_choice_fresh_cost": 19,
+    "lifecycle": "D_find + D_learn + D_store + sum(D_encode + D_use + D_decode + D_update)",
+    "supplied_recipe_baseline": "A supplied identical verified recipe ties every use cost here. Its finding cost is a recipe lookup plus any required validation; it need not repeat predicate discovery.",
+    "conclusion": "No execution-time or end-to-end cost advantage over the strongest supplied recipe or direct indexed tables is claimed. Synthesis supplies the missing recipe and its exact domain of validity."
+  },
+  "chain4": {
+    "fresh_terms": {
+      "layout": "f0/l0",
+      "terms_checked": 164,
+      "term": [
+        "f",
+        [
+          "g",
+          "A",
+          "D"
+        ],
+        "B"
+      ],
+      "physical_trace": [
+        {
+          "operation": "g",
+          "input_rows": [
+            "100",
+            "110"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                1
+              ],
+              "input_rows": [
+                "110",
+                "110"
+              ],
+              "output_row": "001"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                0
+              ],
+              "input_rows": [
+                "001",
+                "100"
+              ],
+              "output_row": "111"
+            },
+            {
+              "wire": 4,
+              "inputs": [
+                2,
+                3
+              ],
+              "input_rows": [
+                "001",
+                "111"
+              ],
+              "output_row": "110"
+            }
+          ],
+          "output_row": "110"
+        },
+        {
+          "operation": "f",
+          "input_rows": [
+            "110",
+            "111"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                0
+              ],
+              "input_rows": [
+                "111",
+                "110"
+              ],
+              "output_row": "001"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                2
+              ],
+              "input_rows": [
+                "001",
+                "001"
+              ],
+              "output_row": "110"
+            }
+          ],
+          "output_row": "110"
+        }
+      ],
+      "read_native_result": "D",
+      "construction_method": "Compose emitted physical NAND programs first; evaluate native tables separately only for checking."
+    }
+  },
+  "m3-f": {
+    "fresh_terms": {
+      "layout": "f0/l0",
+      "terms_checked": 155,
+      "term": [
+        "f",
+        [
+          "f",
+          "m",
+          "s"
+        ],
+        "p"
+      ],
+      "physical_trace": [
+        {
+          "operation": "f",
+          "input_rows": [
+            "111",
+            "000"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                0
+              ],
+              "input_rows": [
+                "000",
+                "111"
+              ],
+              "output_row": "111"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                2
+              ],
+              "input_rows": [
+                "111",
+                "111"
+              ],
+              "output_row": "000"
+            }
+          ],
+          "output_row": "000"
+        },
+        {
+          "operation": "f",
+          "input_rows": [
+            "000",
+            "100"
+          ],
+          "gate_trace": [
+            {
+              "wire": 2,
+              "inputs": [
+                1,
+                0
+              ],
+              "input_rows": [
+                "100",
+                "000"
+              ],
+              "output_row": "111"
+            },
+            {
+              "wire": 3,
+              "inputs": [
+                2,
+                2
+              ],
+              "input_rows": [
+                "111",
+                "111"
+              ],
+              "output_row": "000"
+            }
+          ],
+          "output_row": "000"
+        }
+      ],
+      "read_native_result": "s",
+      "construction_method": "Compose emitted physical NAND programs first; evaluate native tables separately only for checking."
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 What should someone be able to tell, establish or change by using the diagram? Write down the mathematical objects involved and what would count as a correct answer. A model, a collection of models or a presentation can supply the subject. If the question concerns an individual object, keep track of which individual the reader has selected. [Fill out a design brief](brief.md)
 
+From a subject with finite operations, [construct marks that implement a calculation](../toolkit/subject-to-conventions.md). From proof evidence, reference information, or quantities on an order, [build a figure with a checkable native reading](../toolkit/constructing-proof-and-reference-figures.md).
+
 For a subject that will need several connected diagrams, keep a working account of what those diagrams cover in combination and where a new construction or a choice by the designer is needed. [Develop a subject from its current state](develop-a-subject.md)
 
 ## Identify what each view is a view of

@@ -6,9 +6,12 @@ Two independently prepared pictures can contribute different evidence about the 
 
 Keep the subject as the point of reference throughout a design. A calculation can give a new object to depict, a language for making a proof, an edit that preserves a quantity, a reason to choose a different drawing, or a counterexample that ends the search for a particular view. Each is a usable result. Which calculation should come next depends on what the reader still needs to do.
 
-Run `python3 tools/dm.py cad` from the repository root to find a method by design decision. A method's guide gives its native input, the construction or judgment it returns, and the hypotheses under which a designer can use it. Earlier design work can supply some of those inputs. Keep a record of any additional choices about meanings, media, legal moves, display or reader. [Registered methods](engines/README.md) · [Direct tools and worked programs](standalone-tools.md) · [Develop a subject over time](../docs/domain-problems/develop-a-subject.md) · [Engineering milestones and acceptance cases](../docs/research/plan.md#internal-work-on-the-cad-library)
+Run `python3 tools/dm.py cad` from the repository root to find a method by design decision. A method's guide gives its native input, the construction or judgment it returns, and the hypotheses under which a designer can use it. Earlier design work can supply some of those inputs. Keep a record of any additional choices about meanings, media, legal moves, display or reader. [Registered methods](engines/README.md) · [Direct tools and worked programs](standalone-tools.md) · [Develop a subject over time](../docs/domain-problems/develop-a-subject.md) · [Evidence for diagram discovery](../docs/research/plan.md#evidence-to-collect-at-intake)
 
 For finite command tables, symmetric relations, polynomial reading comparisons, text contrast, a restricted Unicode text input and ordered intervention networks, keep the source and its checked views in a [subject workspace](subject-workspace.md). It records the claims a method can currently settle, their witnesses and the decisions still open to the designer.
+
+
+From native binary operation tables, the designer can [derive the meaning, order, and actions of marks on an aligned strip](../docs/toolkit/subject-to-conventions.md). From a finite partial order and rational quantities, the [region construction](../docs/toolkit/constructing-proof-and-reference-figures.md#draw-containment-and-quantity-on-the-same-figure) derives areas and containment on one common scale. In the former case the device is an input. In the latter case the intended spatial reading is an input.
 
 ## Can the same marks carry two different uses?
 

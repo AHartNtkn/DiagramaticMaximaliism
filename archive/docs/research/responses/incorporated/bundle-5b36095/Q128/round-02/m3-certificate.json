@@ -1,0 +1,1374 @@
+{
+  "schema": "q128-02.uniform-binary-conventions/1",
+  "source": {
+    "elements": [
+      "m",
+      "p",
+      "q",
+      "r",
+      "s"
+    ],
+    "operations": [
+      {
+        "name": "f",
+        "table": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          1,
+          1,
+          4,
+          4,
+          4,
+          2,
+          4,
+          2,
+          4,
+          4,
+          3,
+          4,
+          4,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "name": "g",
+        "table": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "use": [
+    "f",
+    "g"
+  ],
+  "physical": {
+    "alphabet": [
+      "blank",
+      "marked"
+    ],
+    "primitive_gate": "NAND",
+    "gate_semantics": "At every registered site, output is NOT(left AND right).",
+    "truth_table_index": "bit (2*left+right); X=12, Y=10",
+    "program_references": "0=left board; 1=right board; 2+i=gate i; fanout is allowed",
+    "bit_order": "site 0 is leftmost; source_rows print site 0 first",
+    "extent": "last occupied site index plus one, or zero for an empty board; fixed left origin",
+    "layout_objective": "sum of occupied extents over every native element",
+    "shortcuts": "Post-search shortcut only: return the longer or shorter input board; equal extents select the first input.",
+    "operation_price": "one unit per whole-board NAND gate or one per verified extent choice",
+    "cost_vector_order": [
+      "f",
+      "g"
+    ]
+  },
+  "nand_library": {
+    "0": {
+      "truth_table": 0,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "1": {
+      "truth_table": 1,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "output": 5,
+      "gate_count": 4
+    },
+    "2": {
+      "truth_table": 2,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "3": {
+      "truth_table": 3,
+      "gates": [
+        [
+          0,
+          0
+        ]
+      ],
+      "output": 2,
+      "gate_count": 1
+    },
+    "4": {
+      "truth_table": 4,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "5": {
+      "truth_table": 5,
+      "gates": [
+        [
+          1,
+          1
+        ]
+      ],
+      "output": 2,
+      "gate_count": 1
+    },
+    "6": {
+      "truth_table": 6,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "output": 5,
+      "gate_count": 4
+    },
+    "7": {
+      "truth_table": 7,
+      "gates": [
+        [
+          1,
+          0
+        ]
+      ],
+      "output": 2,
+      "gate_count": 1
+    },
+    "8": {
+      "truth_table": 8,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    },
+    "9": {
+      "truth_table": 9,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "output": 6,
+      "gate_count": 5
+    },
+    "10": {
+      "truth_table": 10,
+      "gates": [],
+      "output": 1,
+      "gate_count": 0
+    },
+    "11": {
+      "truth_table": 11,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    },
+    "12": {
+      "truth_table": 12,
+      "gates": [],
+      "output": 0,
+      "gate_count": 0
+    },
+    "13": {
+      "truth_table": 13,
+      "gates": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    },
+    "14": {
+      "truth_table": 14,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "output": 4,
+      "gate_count": 3
+    },
+    "15": {
+      "truth_table": 15,
+      "gates": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "output": 3,
+      "gate_count": 2
+    }
+  },
+  "predicate_audit": [
+    {
+      "mask": 1,
+      "true_indices": [
+        0
+      ],
+      "true_elements": [
+        "m"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 2,
+      "true_indices": [
+        1
+      ],
+      "true_elements": [
+        "p"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 3,
+      "true_indices": [
+        0,
+        1
+      ],
+      "true_elements": [
+        "m",
+        "p"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 4,
+      "true_indices": [
+        2
+      ],
+      "true_elements": [
+        "q"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 5,
+      "true_indices": [
+        0,
+        2
+      ],
+      "true_elements": [
+        "m",
+        "q"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 6,
+      "true_indices": [
+        1,
+        2
+      ],
+      "true_elements": [
+        "p",
+        "q"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 7,
+      "true_indices": [
+        0,
+        1,
+        2
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "q"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 8,
+      "true_indices": [
+        3
+      ],
+      "true_elements": [
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 9,
+      "true_indices": [
+        0,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "r"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 10,
+      "true_indices": [
+        1,
+        3
+      ],
+      "true_elements": [
+        "p",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 11,
+      "true_indices": [
+        0,
+        1,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 12,
+      "true_indices": [
+        2,
+        3
+      ],
+      "true_elements": [
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 13,
+      "true_indices": [
+        0,
+        2,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 14,
+      "true_indices": [
+        1,
+        2,
+        3
+      ],
+      "true_elements": [
+        "p",
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 15,
+      "true_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "q",
+        "r"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 16,
+      "true_indices": [
+        4
+      ],
+      "true_elements": [
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 17,
+      "true_indices": [
+        0,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 18,
+      "true_indices": [
+        1,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 19,
+      "true_indices": [
+        0,
+        1,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 20,
+      "true_indices": [
+        2,
+        4
+      ],
+      "true_elements": [
+        "q",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 21,
+      "true_indices": [
+        0,
+        2,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "q",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 22,
+      "true_indices": [
+        1,
+        2,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "q",
+        "s"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 23,
+      "true_indices": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "q",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 24,
+      "true_indices": [
+        3,
+        4
+      ],
+      "true_elements": [
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 25,
+      "true_indices": [
+        0,
+        3,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          0
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 26,
+      "true_indices": [
+        1,
+        3,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 27,
+      "true_indices": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "p",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          1,
+          0
+        ],
+        "pairs": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 28,
+      "true_indices": [
+        2,
+        3,
+        4
+      ],
+      "true_elements": [
+        "q",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 29,
+      "true_indices": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "true_elements": [
+        "m",
+        "q",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "f",
+        "input_bits": [
+          0,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 30,
+      "true_indices": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "true_elements": [
+        "p",
+        "q",
+        "r",
+        "s"
+      ],
+      "rejection": {
+        "operation": "g",
+        "input_bits": [
+          1,
+          1
+        ],
+        "pairs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "output_bits": [
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "signatures": [],
+  "families": [],
+  "statistics": {
+    "native_elements": 5,
+    "native_pairs_per_operation": 25,
+    "nonconstant_predicates_considered": 30,
+    "admitted_predicates": 0,
+    "rejected_predicates": 30,
+    "induced_signatures": 0,
+    "separating_signatures": 0,
+    "minimum_bases": 0,
+    "site_orders_tested": 0,
+    "minimum_layouts": 0
+  },
+  "finding_work": {
+    "predicate_candidates": 30,
+    "full_native_compatibility_pair_test_bound": 1500,
+    "cover_subproblems_explored": 0,
+    "site_orders_tested": 0,
+    "accounting_scope": "Discrete stage counts; the native pair-test count is a conservative full-scan bound. These are not wall times or counts of every CPU operation. The reusable physical NAND compilation is reported separately by the independent checker."
+  },
+  "coverage": {
+    "scope": "All nonconstant scalar predicates; all induced uniform binary signatures; all minimum separating bases per signature; all minimum-extent site permutations.",
+    "no_faithful_family": true,
+    "program_scope": "Shortest fanout-allowed two-input NAND DAGs; all 16 functions occur within five gates.",
+    "omissions": "Constant predicates cannot help separate native values and are unnecessary in minimum bases. Larger bases, nonuniform per-site operation rules, mixed NAND/extent programs and arbitrary geometries are outside this comparison.",
+    "term_warrant": "Verified preservation extends to every finite term over the promised operations by structural induction; injective code equality is native element equality.",
+    "selection": "No scalar pruning of faithful signatures, polarity alternatives, bases or tied minimum layouts."
+  }
+}

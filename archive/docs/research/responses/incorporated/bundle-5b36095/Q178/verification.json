@@ -1,0 +1,2045 @@
+{
+  "status": "passed",
+  "scope": "Finite executable checks; general claims require the report's proofs.",
+  "verification_counts": {
+    "graphs_through_four_vertices": 76,
+    "graph_subset_readings": 1099,
+    "graph_renamings": 1590,
+    "graph_edge_deletion_continuations": 2470,
+    "two_variable_equation_systems_through_three_rows": 585,
+    "equation_subset_model_checks": 4369,
+    "hitting_set_cases": 4369,
+    "authority_budget_plan_queries": 17185,
+    "checked_primitive_scripts": 34089,
+    "two_state_safety_games": 2500,
+    "two_state_bisimulation_tables": 2500,
+    "malformed_inputs_rejected": 9
+  },
+  "examples": {
+    "graph_control": {
+      "before": {
+        "vertices": [
+          "u",
+          "v",
+          "w",
+          "z"
+        ],
+        "edges": [
+          [
+            "u",
+            "v"
+          ],
+          [
+            "u",
+            "w"
+          ],
+          [
+            "u",
+            "z"
+          ],
+          [
+            "v",
+            "w"
+          ],
+          [
+            "v",
+            "z"
+          ],
+          [
+            "w",
+            "z"
+          ]
+        ],
+        "features": [
+          [
+            "u",
+            "v",
+            "w",
+            "z"
+          ]
+        ]
+      },
+      "after_delete_uv": {
+        "vertices": [
+          "u",
+          "v",
+          "w",
+          "z"
+        ],
+        "edges": [
+          [
+            "u",
+            "w"
+          ],
+          [
+            "u",
+            "z"
+          ],
+          [
+            "v",
+            "w"
+          ],
+          [
+            "v",
+            "z"
+          ],
+          [
+            "w",
+            "z"
+          ]
+        ],
+        "features": [
+          [
+            "u",
+            "w",
+            "z"
+          ],
+          [
+            "v",
+            "w",
+            "z"
+          ]
+        ]
+      },
+      "selected": [
+        "u",
+        "v",
+        "w",
+        "z"
+      ],
+      "anchor_cases": {
+        "none": {
+          "alternatives": [
+            [
+              "u",
+              "w",
+              "z"
+            ],
+            [
+              "v",
+              "w",
+              "z"
+            ]
+          ],
+          "stabilizer_size": 4,
+          "fixed_alternatives": []
+        },
+        "u": {
+          "alternatives": [
+            [
+              "u",
+              "w",
+              "z"
+            ]
+          ],
+          "stabilizer_size": 2,
+          "fixed_alternatives": [
+            [
+              "u",
+              "w",
+              "z"
+            ]
+          ]
+        },
+        "w": {
+          "alternatives": [
+            [
+              "u",
+              "w",
+              "z"
+            ],
+            [
+              "v",
+              "w",
+              "z"
+            ]
+          ],
+          "stabilizer_size": 2,
+          "fixed_alternatives": []
+        }
+      },
+      "selected_after_choice_u": [
+        "u",
+        "w",
+        "z"
+      ],
+      "delete_internal_edges": [
+        {
+          "actions": [
+            [
+              "u",
+              "w"
+            ],
+            [
+              "u",
+              "z"
+            ],
+            [
+              "w",
+              "z"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "u",
+              "w"
+            ],
+            [
+              "w",
+              "z"
+            ],
+            [
+              "u",
+              "z"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "u",
+              "z"
+            ],
+            [
+              "u",
+              "w"
+            ],
+            [
+              "w",
+              "z"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "u",
+              "z"
+            ],
+            [
+              "w",
+              "z"
+            ],
+            [
+              "u",
+              "w"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "w",
+              "z"
+            ],
+            [
+              "u",
+              "w"
+            ],
+            [
+              "u",
+              "z"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "w",
+              "z"
+            ],
+            [
+              "u",
+              "z"
+            ],
+            [
+              "u",
+              "w"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ],
+            [
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ]
+          ]
+        }
+      ],
+      "break_selected_feature_one_step": [
+        {
+          "actions": [
+            [
+              "u",
+              "w"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "u",
+              "z"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "w",
+              "z"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ]
+            ]
+          ]
+        }
+      ],
+      "break_selected_preserve_vwz": [
+        {
+          "actions": [
+            [
+              "u",
+              "w"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ]
+          ]
+        },
+        {
+          "actions": [
+            [
+              "u",
+              "z"
+            ]
+          ],
+          "states": [
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "u",
+                "z"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ],
+            [
+              [
+                "u",
+                "w"
+              ],
+              [
+                "v",
+                "w"
+              ],
+              [
+                "v",
+                "z"
+              ],
+              [
+                "w",
+                "z"
+              ]
+            ]
+          ]
+        }
+      ],
+      "delete_internal_preserve_vwz": [],
+      "required_delete_and_protected_conflict": [
+        [
+          "w",
+          "z"
+        ]
+      ],
+      "delete_vertices_by_edge_deletion": [],
+      "native_vertex_invariant": [
+        "u",
+        "v",
+        "w",
+        "z"
+      ],
+      "whole_K4_delete_six_edges": {
+        "minimum_primitive_steps": 6,
+        "legal_orders": 720,
+        "budget_five_orders": 0,
+        "scripts_checked_without_dumping": 720
+      },
+      "after_further_delete_uw": {
+        "vertices": [
+          "u",
+          "v",
+          "w",
+          "z"
+        ],
+        "edges": [
+          [
+            "u",
+            "z"
+          ],
+          [
+            "v",
+            "w"
+          ],
+          [
+            "v",
+            "z"
+          ],
+          [
+            "w",
+            "z"
+          ]
+        ],
+        "features": [
+          [
+            "u",
+            "z"
+          ],
+          [
+            "v",
+            "w",
+            "z"
+          ]
+        ]
+      },
+      "complete_histories": [
+        [
+          [
+            "u",
+            "v",
+            "w",
+            "z"
+          ],
+          [
+            "u",
+            "w",
+            "z"
+          ],
+          [
+            "u",
+            "z"
+          ]
+        ],
+        [
+          [
+            "u",
+            "v",
+            "w",
+            "z"
+          ],
+          [
+            "v",
+            "w",
+            "z"
+          ],
+          [
+            "v",
+            "w",
+            "z"
+          ]
+        ]
+      ],
+      "retain_u_histories": [
+        [
+          [
+            "u",
+            "v",
+            "w",
+            "z"
+          ],
+          [
+            "u",
+            "w",
+            "z"
+          ],
+          [
+            "u",
+            "z"
+          ]
+        ]
+      ]
+    },
+    "unfamiliar_graph": {
+      "before": {
+        "vertices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "edges": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        "features": [
+          [
+            "4",
+            "5"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "3",
+            "4"
+          ]
+        ]
+      },
+      "selected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "after_delete_23": {
+        "vertices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "edges": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        "features": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ]
+      },
+      "alternatives": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "retain_1": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "retain_2": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "after_delete_12_instead": {
+        "vertices": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "edges": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "4"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ],
+        "features": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "4",
+            "5"
+          ],
+          [
+            "2",
+            "3",
+            "4"
+          ]
+        ]
+      },
+      "after_delete_12_alternatives": [
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "after_delete_12_retain_2": [],
+      "why_23_is_rejected": "It extends to the native clique 234 and is not globally maximal."
+    },
+    "global_maximality_noncomposition": {
+      "states": [
+        {
+          "vertices": [
+            "u",
+            "v",
+            "w",
+            "x",
+            "y"
+          ],
+          "edges": [
+            [
+              "u",
+              "v"
+            ],
+            [
+              "u",
+              "w"
+            ],
+            [
+              "u",
+              "x"
+            ],
+            [
+              "v",
+              "w"
+            ],
+            [
+              "v",
+              "y"
+            ],
+            [
+              "w",
+              "x"
+            ],
+            [
+              "w",
+              "y"
+            ]
+          ],
+          "features": [
+            [
+              "u",
+              "v",
+              "w"
+            ],
+            [
+              "u",
+              "w",
+              "x"
+            ],
+            [
+              "v",
+              "w",
+              "y"
+            ]
+          ]
+        },
+        {
+          "vertices": [
+            "u",
+            "v",
+            "w",
+            "x",
+            "y"
+          ],
+          "edges": [
+            [
+              "u",
+              "w"
+            ],
+            [
+              "u",
+              "x"
+            ],
+            [
+              "v",
+              "w"
+            ],
+            [
+              "v",
+              "y"
+            ],
+            [
+              "w",
+              "x"
+            ],
+            [
+              "w",
+              "y"
+            ]
+          ],
+          "features": [
+            [
+              "u",
+              "w",
+              "x"
+            ],
+            [
+              "v",
+              "w",
+              "y"
+            ]
+          ]
+        },
+        {
+          "vertices": [
+            "u",
+            "v",
+            "w",
+            "x",
+            "y"
+          ],
+          "edges": [
+            [
+              "u",
+              "w"
+            ],
+            [
+              "v",
+              "w"
+            ],
+            [
+              "v",
+              "y"
+            ],
+            [
+              "w",
+              "x"
+            ],
+            [
+              "w",
+              "y"
+            ]
+          ],
+          "features": [
+            [
+              "u",
+              "w"
+            ],
+            [
+              "w",
+              "x"
+            ],
+            [
+              "v",
+              "w",
+              "y"
+            ]
+          ]
+        },
+        {
+          "vertices": [
+            "u",
+            "v",
+            "w",
+            "x",
+            "y"
+          ],
+          "edges": [
+            [
+              "u",
+              "w"
+            ],
+            [
+              "v",
+              "w"
+            ],
+            [
+              "w",
+              "x"
+            ],
+            [
+              "w",
+              "y"
+            ]
+          ],
+          "features": [
+            [
+              "u",
+              "w"
+            ],
+            [
+              "v",
+              "w"
+            ],
+            [
+              "w",
+              "x"
+            ],
+            [
+              "w",
+              "y"
+            ]
+          ]
+        }
+      ],
+      "selected": [
+        "u",
+        "v",
+        "w"
+      ],
+      "complete_histories": [],
+      "endpoint_recomputation": [
+        [
+          "u",
+          "w"
+        ],
+        [
+          "v",
+          "w"
+        ]
+      ]
+    },
+    "equations": {
+      "variables": [
+        "x",
+        "y",
+        "z"
+      ],
+      "before_rows": [
+        {
+          "id": "a",
+          "coefficients": [
+            1,
+            0,
+            0
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "b",
+          "coefficients": [
+            1,
+            0,
+            0
+          ],
+          "rhs": 1
+        },
+        {
+          "id": "c",
+          "coefficients": [
+            0,
+            1,
+            0
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "d",
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "e",
+          "coefficients": [
+            0,
+            1,
+            1
+          ],
+          "rhs": 0
+        }
+      ],
+      "after_rows": [
+        {
+          "id": "a",
+          "coefficients": [
+            1,
+            0,
+            0
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "b",
+          "coefficients": [
+            1,
+            1,
+            0
+          ],
+          "rhs": 1
+        },
+        {
+          "id": "c",
+          "coefficients": [
+            0,
+            1,
+            0
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "d",
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "e",
+          "coefficients": [
+            0,
+            1,
+            1
+          ],
+          "rhs": 0
+        }
+      ],
+      "before_features": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "after_features": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "d",
+          "e"
+        ]
+      ],
+      "retain_a_b": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "d",
+          "e"
+        ]
+      ],
+      "retain_a_b_c": [
+        [
+          "a",
+          "b",
+          "c"
+        ]
+      ],
+      "certificates": [
+        {
+          "support": [
+            "a",
+            "b",
+            "c"
+          ],
+          "xor_coefficients": [
+            0,
+            0,
+            0
+          ],
+          "xor_rhs": 1,
+          "models_after_omitting": {
+            "a": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "b": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "c": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "support": [
+            "a",
+            "b",
+            "d",
+            "e"
+          ],
+          "xor_coefficients": [
+            0,
+            0,
+            0
+          ],
+          "xor_rhs": 1,
+          "models_after_omitting": {
+            "a": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "b": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "d": [
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "e": [
+              [
+                0,
+                1,
+                0
+              ]
+            ]
+          }
+        }
+      ],
+      "delete_c_remaining_features": [
+        [
+          "a",
+          "b",
+          "d",
+          "e"
+        ]
+      ],
+      "protected_a_budget_one": [
+        {
+          "actions": [
+            "b"
+          ],
+          "states": [
+            [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "c",
+              "d",
+              "e"
+            ]
+          ],
+          "final_models": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "protected_a_b_budget_one": [],
+      "protected_a_b_budget_two": [
+        {
+          "actions": [
+            "c",
+            "d"
+          ],
+          "states": [
+            [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "e"
+            ]
+          ],
+          "final_models": [
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "actions": [
+            "c",
+            "e"
+          ],
+          "states": [
+            [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "d"
+            ]
+          ],
+          "final_models": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "actions": [
+            "d",
+            "c"
+          ],
+          "states": [
+            [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "c",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "e"
+            ]
+          ],
+          "final_models": [
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "actions": [
+            "e",
+            "c"
+          ],
+          "states": [
+            [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            [
+              "a",
+              "b",
+              "d"
+            ]
+          ],
+          "final_models": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "also_preserve_d": [
+        {
+          "actions": [
+            "c",
+            "e"
+          ],
+          "states": [
+            [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "d"
+            ]
+          ],
+          "final_models": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "actions": [
+            "e",
+            "c"
+          ],
+          "states": [
+            [
+              "a",
+              "b",
+              "c",
+              "d",
+              "e"
+            ],
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            [
+              "a",
+              "b",
+              "d"
+            ]
+          ],
+          "final_models": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "equal_equations_distinct_native_rows": {
+      "rows": [
+        {
+          "id": "p",
+          "coefficients": [
+            1
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "q",
+          "coefficients": [
+            1
+          ],
+          "rhs": 0
+        },
+        {
+          "id": "r",
+          "coefficients": [
+            1
+          ],
+          "rhs": 1
+        }
+      ],
+      "features": [
+        [
+          "p",
+          "r"
+        ],
+        [
+          "q",
+          "r"
+        ]
+      ],
+      "after_delete_p_remaining_feature": [
+        "q",
+        "r"
+      ],
+      "after_delete_p_models": []
+    },
+    "generic_finite_tables": {
+      "doomed_selection": {
+        "responses": {
+          "q0": {
+            "change": [
+              "q1"
+            ]
+          },
+          "q1": {
+            "change": []
+          }
+        },
+        "winning_states": [],
+        "loss_certificates": [
+          {
+            "state": "q1",
+            "rank": 1,
+            "request": "change",
+            "all_response_states": []
+          },
+          {
+            "state": "q0",
+            "rank": 2,
+            "request": "change",
+            "all_response_states": [
+              "q1"
+            ]
+          }
+        ]
+      },
+      "safe_cycle": {
+        "responses": {
+          "q0": {
+            "change": [
+              "q1"
+            ]
+          },
+          "q1": {
+            "change": [
+              "q0"
+            ]
+          }
+        },
+        "winning_states": [
+          "q0",
+          "q1"
+        ]
+      },
+      "same_current_reading_different_future": {
+        "observations": {
+          "a": 0,
+          "b": 0,
+          "c": 1
+        },
+        "responses": {
+          "a": {
+            "change": [
+              "c"
+            ]
+          },
+          "b": {
+            "change": [
+              "b"
+            ]
+          },
+          "c": {}
+        },
+        "bisimulation_classes": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      },
+      "typed_observations": {
+        "observations": {
+          "a": true,
+          "b": 1
+        },
+        "bisimulation_classes": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ]
+        ]
+      }
+    }
+  }
+}

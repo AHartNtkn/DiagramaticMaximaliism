@@ -26,6 +26,8 @@ Focus strictly on advancing the **general theory of diagrammatic maximalism**, a
 
 Rank by the consequence for the general theory and for a designer working from an arbitrary specified subject. Ask for ends. Commission principles that turn mathematical structure into a diagram, whether the result serves a single insight or a family of uses. A proposed improvement to an auxiliary method must identify the diagram or graphical choice that success would enable. Distinguish generating a useful object on success from recognizing every instance where generation fails. Neither a natural sequel, an unclassified larger example, a new narrow subject domain, nor a celebrated open decision problem establishes priority.
 
+Include speculative, high-reward questions when success would remove a consequential act of diagram invention from the designer. Rank the payoff separately from confidence in a solution. State the conjectural leap, a test that could defeat it, and what a constructive answer or informative obstruction would let someone draw. A familiar tractable subproblem may supply a control.
+
 When a result is offered as method discovery, name exactly who supplied the medium, the visible primitives and the rule of inference. Ask what a designer would still need to invent if given only the subject and the task. A proof inside a supplied medium can be valuable while leaving that earlier decision entirely open. For the discovery goal, seek a domain-agnostic mechanism whose constructed figures and reasons follow from the subject's structural invariants rather than domain labels, and verify it across contrasting mathematical worlds.
 
 ### Maintaining the frontier

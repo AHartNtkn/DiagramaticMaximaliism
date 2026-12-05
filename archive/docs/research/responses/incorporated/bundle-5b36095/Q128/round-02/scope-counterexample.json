@@ -1,0 +1,420 @@
+{
+  "verified": true,
+  "source": {
+    "elements": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "operations": [
+      {
+        "name": "combine",
+        "table": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          0,
+          3,
+          2,
+          2,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "select",
+        "table": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          1,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "native_selection_ranks": {
+    "a": 0,
+    "b": 1,
+    "c": 2,
+    "d": 2
+  },
+  "native_selection_ties": "retain the first argument",
+  "faithful_mixed_code": {
+    "a": "00",
+    "b": "10",
+    "c": "01",
+    "d": "11"
+  },
+  "mixed_realization": {
+    "combine": {
+      "primitive": "NAND",
+      "program": {
+        "truth_table": 6,
+        "gates": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "output": 5,
+        "gate_count": 4
+      }
+    },
+    "select": {
+      "primitive": "longer extent",
+      "tie_rule": "first input"
+    }
+  },
+  "mixed_native_operand_pairs_checked": 16,
+  "mixed_operation_equalities_checked": 32,
+  "mixed_pair_checks": [
+    {
+      "native_inputs": [
+        "a",
+        "a"
+      ],
+      "input_rows": [
+        "00",
+        "00"
+      ],
+      "xor_result": "a",
+      "extent_result": "a"
+    },
+    {
+      "native_inputs": [
+        "a",
+        "b"
+      ],
+      "input_rows": [
+        "00",
+        "10"
+      ],
+      "xor_result": "b",
+      "extent_result": "b"
+    },
+    {
+      "native_inputs": [
+        "a",
+        "c"
+      ],
+      "input_rows": [
+        "00",
+        "01"
+      ],
+      "xor_result": "c",
+      "extent_result": "c"
+    },
+    {
+      "native_inputs": [
+        "a",
+        "d"
+      ],
+      "input_rows": [
+        "00",
+        "11"
+      ],
+      "xor_result": "d",
+      "extent_result": "d"
+    },
+    {
+      "native_inputs": [
+        "b",
+        "a"
+      ],
+      "input_rows": [
+        "10",
+        "00"
+      ],
+      "xor_result": "b",
+      "extent_result": "b"
+    },
+    {
+      "native_inputs": [
+        "b",
+        "b"
+      ],
+      "input_rows": [
+        "10",
+        "10"
+      ],
+      "xor_result": "a",
+      "extent_result": "b"
+    },
+    {
+      "native_inputs": [
+        "b",
+        "c"
+      ],
+      "input_rows": [
+        "10",
+        "01"
+      ],
+      "xor_result": "d",
+      "extent_result": "c"
+    },
+    {
+      "native_inputs": [
+        "b",
+        "d"
+      ],
+      "input_rows": [
+        "10",
+        "11"
+      ],
+      "xor_result": "c",
+      "extent_result": "d"
+    },
+    {
+      "native_inputs": [
+        "c",
+        "a"
+      ],
+      "input_rows": [
+        "01",
+        "00"
+      ],
+      "xor_result": "c",
+      "extent_result": "c"
+    },
+    {
+      "native_inputs": [
+        "c",
+        "b"
+      ],
+      "input_rows": [
+        "01",
+        "10"
+      ],
+      "xor_result": "d",
+      "extent_result": "c"
+    },
+    {
+      "native_inputs": [
+        "c",
+        "c"
+      ],
+      "input_rows": [
+        "01",
+        "01"
+      ],
+      "xor_result": "a",
+      "extent_result": "c"
+    },
+    {
+      "native_inputs": [
+        "c",
+        "d"
+      ],
+      "input_rows": [
+        "01",
+        "11"
+      ],
+      "xor_result": "b",
+      "extent_result": "c"
+    },
+    {
+      "native_inputs": [
+        "d",
+        "a"
+      ],
+      "input_rows": [
+        "11",
+        "00"
+      ],
+      "xor_result": "d",
+      "extent_result": "d"
+    },
+    {
+      "native_inputs": [
+        "d",
+        "b"
+      ],
+      "input_rows": [
+        "11",
+        "10"
+      ],
+      "xor_result": "c",
+      "extent_result": "d"
+    },
+    {
+      "native_inputs": [
+        "d",
+        "c"
+      ],
+      "input_rows": [
+        "11",
+        "01"
+      ],
+      "xor_result": "b",
+      "extent_result": "d"
+    },
+    {
+      "native_inputs": [
+        "d",
+        "d"
+      ],
+      "input_rows": [
+        "11",
+        "11"
+      ],
+      "xor_result": "a",
+      "extent_result": "d"
+    }
+  ],
+  "uniform_local_verification": {
+    "verified": true,
+    "native_elements": 4,
+    "promised_operations": [
+      "combine",
+      "select"
+    ],
+    "predicates_checked": 14,
+    "signatures": 2,
+    "separating_signatures": 0,
+    "families": 0,
+    "minimum_layouts": 0,
+    "no_faithful_family": true,
+    "finding_work": {
+      "predicate_candidates": 14,
+      "full_native_compatibility_pair_test_bound": 448,
+      "cover_subproblems_explored": 0,
+      "site_orders_tested": 0
+    },
+    "independent_nand_search": {
+      "distinct_available_function_sets_visited": 130,
+      "visited_sets_by_depth": {
+        "0": 1,
+        "1": 3,
+        "2": 10,
+        "3": 27,
+        "4": 56,
+        "5": 33
+      },
+      "truth_functions_reached": 16,
+      "minimal_gate_counts": {
+        "false": 3,
+        "NOR": 4,
+        "not-left-and-right": 3,
+        "not-left": 1,
+        "left-and-not-right": 3,
+        "not-right": 1,
+        "XOR": 4,
+        "NAND": 1,
+        "AND": 2,
+        "XNOR": 5,
+        "right": 0,
+        "left-implies-right": 2,
+        "left": 0,
+        "right-implies-left": 2,
+        "OR": 3,
+        "true": 2
+      }
+    },
+    "scope": "Complete native predicate, minimum-basis and minimum-layout verification; stage counts are not wall times or every CPU operation."
+  },
+  "uniform_local_admitted_predicates": [
+    {
+      "mask": 3,
+      "true_indices": [
+        0,
+        1
+      ],
+      "true_elements": [
+        "a",
+        "b"
+      ],
+      "truth_tables": [
+        9,
+        8
+      ]
+    },
+    {
+      "mask": 12,
+      "true_indices": [
+        2,
+        3
+      ],
+      "true_elements": [
+        "c",
+        "d"
+      ],
+      "truth_tables": [
+        6,
+        14
+      ]
+    }
+  ],
+  "uniform_local_inseparable_pairs": [
+    {
+      "truth_tables": [
+        6,
+        14
+      ],
+      "predicate_masks": [
+        12
+      ],
+      "native_pairs": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ]
+    },
+    {
+      "truth_tables": [
+        9,
+        8
+      ],
+      "predicate_masks": [
+        3
+      ],
+      "native_pairs": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c",
+          "d"
+        ]
+      ]
+    }
+  ],
+  "conclusion": "This faithful mixed NAND/extent realization has no faithful uniform-local realization. Extent choices are only post-search shortcuts in the compiler; its existence and refusal theorem excludes mixed programs."
+}

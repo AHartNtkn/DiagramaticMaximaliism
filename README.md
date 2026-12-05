@@ -4,6 +4,8 @@ Given a precise mathematical subject, what could a diagram help someone see, pro
 
 The current research objective is to **develop a robust theory for creating novel diagrams from a precisely specified mathematical subject**. A single figure can reveal a relationship in one object or explain a particular proof. When the resulting conventions support further figures, they form a visual language. [Research objective and evidence of progress](docs/research/plan.md)
 
+To create a diagram from a specified subject, try [deriving a graphical convention from its operation tables](docs/toolkit/subject-to-conventions.md) or [constructing a figure for a particular proof or order](docs/toolkit/constructing-proof-and-reference-figures.md).
+
 If you are developing diagrams for a whole subject, start by identifying what the starting description licenses, what the existing figures let someone do together, and which missing distinction would change the next design decision. [Develop a family of diagrams for one subject](docs/domain-problems/develop-a-subject.md)
 
 Use the [diagram-design library](tools/library.md) to find which tool accepts your starting material, what it produces and where another tool can use the result.

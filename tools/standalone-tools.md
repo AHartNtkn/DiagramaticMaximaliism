@@ -6,6 +6,8 @@ Use the [subject workspace](subject-workspace.md) to return to the same subject 
 
 ## Build, check or compare a design
 
+From finite binary operations, [derive a graphic convention for an aligned strip](../docs/toolkit/subject-to-conventions.md). From an order with rational quantities, [generate an exact region diagram](../docs/toolkit/constructing-proof-and-reference-figures.md#draw-containment-and-quantity-on-the-same-figure). The same guide provides an editable proof figure for composing paths or linear inequalities.
+
 | Start with | Public entry | What you can do next |
 | --- | --- | --- |
 | A native lattice with a proposed way to score selections | [Use operation marks in a graph cut](engines/witness_adapters/README.md#can-the-operation-marks-serve-as-graph-cut-vertices) | Compare the actual marks and cut coordinates, decode the returned native selection, or identify the operation or score that prevents their reuse. |

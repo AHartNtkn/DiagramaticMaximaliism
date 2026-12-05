@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Offline Q173 proof-composition laboratory: guarded graph joins and exact Farkas certificate substitution.">
+<title>Q173 · Build and check native evidence</title>
+<style>
+:root{color-scheme:light;--ink:#142d3b;--muted:#526875;--paper:#f4f7f8;--line:#cbd7dc;--blue:#1659a5;--teal:#007a6f;--red:#a73735;--amber:#805500;--good:#145e48;--bad:#8c2d2d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:32px 24px 64px}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.03em;margin:10px 0 14px}h2{font-size:1.3rem;margin:0 0 16px}h3{font-size:1rem;margin:0 0 10px}.kicker{font-size:.78rem;letter-spacing:.15em;font-weight:750;color:var(--teal)}p{margin:8px 0 16px}header p{max-width:880px;color:var(--muted)}.note{font-size:.9rem;color:var(--muted)}nav{display:flex;gap:8px;margin:24px 0}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:9px 13px;background:white;color:var(--ink);font:600 .88rem/1.25 system-ui}button:hover{border-color:var(--blue)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8cc6e3;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.45}nav button{padding:12px 18px;font-size:.95rem}nav button[aria-selected=true],button.primary{background:var(--ink);color:white;border-color:var(--ink)}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:21px;margin:16px 0;box-shadow:0 1px 1px #142d3b05}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.wide{grid-column:1/-1}.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.controls{margin:12px 0}.field{display:flex;flex-direction:column;gap:5px}label,.field-title{font-weight:650;font-size:.85rem}input,textarea,select{min-width:0;width:100%;padding:9px;border:1px solid #b7c6cd;border-radius:6px;background:#fff;color:var(--ink);font:1rem/1.3 var(--mono)}textarea{resize:vertical;min-height:106px}.compact{max-width:145px}.small{max-width:95px}.formula,.mono{font-family:var(--mono)}.formula{padding:12px 14px;background:#eef3f6;border-radius:7px;overflow-wrap:anywhere;font-size:.91rem}.detail{font-size:.9rem;color:var(--muted)}.status{border:1px solid var(--line);border-left-width:5px;border-radius:8px;padding:14px 16px;margin:14px 0;overflow-wrap:anywhere}.status.good{border-left-color:var(--good);background:#f0f8f4}.status.bad{border-left-color:var(--bad);background:#fcf3f1}.status.pending{border-left-color:var(--amber);background:#fcf8ed}.status strong{display:block;margin-bottom:4px}.result-list{margin:6px 0;padding-left:20px}.result-list li{margin:3px 0}.route{padding:10px 13px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:7px;margin:8px 0;overflow-wrap:anywhere}.route.q{border-left-color:var(--teal)}.pill{display:inline-block;border-radius:20px;padding:2px 9px;background:#edf3f5;font:600 .75rem system-ui}.viz{overflow:auto;background:#fbfcfd;border:1px solid #e1e8eb;border-radius:8px;margin:12px 0}.viz svg{display:block;width:100%;min-width:580px;height:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:7px;border-bottom:1px solid #e4e9ec}th{font-size:.8rem;color:var(--muted)}td input{max-width:160px}pre{white-space:pre-wrap;word-break:break-word;background:#f0f4f5;padding:15px;border-radius:8px;font: .88rem/1.55 var(--mono);margin:12px 0}.subtle{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.result-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:26px}summary{cursor:pointer;font-weight:650}details p{font-size:.92rem}code{font-family:var(--mono)}@media(max-width:780px){main{padding:22px 14px 42px}.grid{grid-template-columns:1fr}.panel{padding:16px}.triple{gap:7px}.result-heading{align-items:flex-start;flex-direction:column}nav button{padding:11px;font-size:.86rem}td,th{padding:5px}input{padding:8px 6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Q173 · NATIVE PROOF COMPOSITION</div>
+<h1>Build a visible inference.<br>Check its native evidence.</h1>
+<p>These two interfaces evaluate rules derived in the accompanying resolution. Every premise, coefficient and route used in readback is visible. The checks use the original graph or original ordered inequalities.</p>
+<p class="note">This is an offline rule evaluator, not a rule synthesizer or a general theorem prover. It makes no network requests. Graph labels are single tokens; numerical entries are exact integers or fractions such as <code>3/7</code>.</p>
+</header>
+<nav role="tablist" aria-label="Evidence domain">
+<button id="tab-graph" role="tab" aria-controls="graph-page" aria-selected="true">1 · Walks and simple paths</button>
+<button id="tab-farkas" role="tab" aria-controls="farkas-page" aria-selected="false">2 · Linear-inequality certificates</button>
+</nav>
+
+<section id="graph-page" role="tabpanel" aria-labelledby="tab-graph">
+<div class="panel">
+<h2>The graph and the requested evidence</h2>
+<div class="grid">
+<div class="field"><label for="vertices">Vertices, in display order</label><input id="vertices" value="s a b t" spellcheck="false"><label for="edges">Undirected edges, one pair per line</label><textarea id="edges" spellcheck="false">s a
+a b
+a t</textarea></div>
+<div>
+<div class="field"><label for="path-mode">Required path evidence</label><select id="path-mode"><option value="simple" selected>Simple path: no repeated vertex</option><option value="walk">Walk: repeated vertices allowed</option></select></div>
+<div class="field controls"><label for="waypoint">Protected waypoint in the final result (blank = none)</label><input id="waypoint" value="b" spellcheck="false"></div>
+<p class="detail">A native certificate is the complete ordered vertex list. The target starts at the first vertex of P and ends at the last vertex of Q. The waypoint requirement applies to that final target.</p>
+<div class="actions"><button id="graph-original">Original failing example</button><button id="graph-repaired">Add bt and use Q = b,t</button></div>
+</div>
+<div class="field"><label for="route-p">P · ordered vertices</label><input id="route-p" value="s a b" spellcheck="false"></div>
+<div class="field"><label for="route-q">Q · ordered vertices</label><input id="route-q" value="b a t" spellcheck="false"></div>
+</div>
+<div id="graph-input-error" role="alert" hidden></div>
+<div id="graph-viz" class="viz" aria-label="Graph with the two ordered routes"></div>
+<div id="route-p-view" class="route"></div>
+<div id="route-q-view" class="route q"></div>
+<details class="subtle">
+<summary>Draw with derived units and edge atoms</summary>
+<p>A unit is the one-vertex list [v]. An edge atom is [v,w] for an edge vw. Append checks the same join rule used below; it does not search for a route.</p>
+<div class="flex controls"><div class="field compact"><label for="atom-route">Edit route</label><select id="atom-route"><option value="p">P</option><option value="q">Q</option></select></div><div class="field" style="flex:1"><label for="atom-select">Unit or oriented edge atom</label><select id="atom-select"></select></div></div>
+<div class="actions"><button id="atom-replace">Replace route with atom</button><button id="atom-append">Append atom</button></div>
+<p id="atom-message" role="status" class="detail"></p>
+</details>
+</div>
+<div class="panel">
+<h2>The derived join rule</h2>
+<div class="formula">J(P,Q) = P ++ tail(Q)<br>Walk guard: last(P) = first(Q).<br>Simple-path guard: last(P) = first(Q) = a and V(P) ∩ V(Q) = {a}.<br>Final condition for a protected waypoint h: h ∈ V(P) ∪ V(Q).</div>
+<p class="detail">The two input lists must first pass their native walk or simple-path checks. Expanding the no-repeat requirement for J leaves only cross-list equalities after the checks within P and Q have been discharged. That residual condition is the intersection test.</p>
+<div id="graph-guards"></div>
+<div id="graph-status" aria-live="polite"></div>
+<div class="result-heading"><h3>Full readback and independent native check</h3><button id="graph-export" disabled>Download accepted evidence</button></div>
+<pre id="graph-readback"></pre>
+<p class="detail">No loop erasure is performed. In the original graph, erasing the loop in s,a,b,a,t gives s,a,t and loses b. The added edge bt permits the simple certificate s,a,b,t.</p>
+</div>
+</section>
+
+<section id="farkas-page" role="tabpanel" aria-labelledby="tab-farkas" hidden>
+<div class="panel">
+<h2>Original ordered premises Γ</h2>
+<p class="detail">Row i asserts aᵢₓx + aᵢᵧy ≤ bᵢ. A native certificate (λ,s) for c·(x,y) ≤ d must satisfy λ ≥ 0, s ≥ 0, c = Σᵢ λᵢaᵢ and d = Σᵢ λᵢbᵢ + s.</p>
+<table><thead><tr><th>Premise index</th><th>x coefficient</th><th>y coefficient</th><th>Upper bound</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td><input id="a1x" aria-label="Premise 1 x coefficient" value="1"></td><td><input id="a1y" aria-label="Premise 1 y coefficient" value="0"></td><td><input id="b1" aria-label="Premise 1 upper bound" value="4"></td></tr>
+<tr><th scope="row">2</th><td><input id="a2x" aria-label="Premise 2 x coefficient" value="0"></td><td><input id="a2y" aria-label="Premise 2 y coefficient" value="1"></td><td><input id="b2" aria-label="Premise 2 upper bound" value="3"></td></tr>
+<tr><th scope="row">3</th><td><input id="a3x" aria-label="Premise 3 x coefficient" value="-1"></td><td><input id="a3y" aria-label="Premise 3 y coefficient" value="0"></td><td><input id="b3" aria-label="Premise 3 upper bound" value="1"></td></tr>
+</tbody></table>
+</div>
+<div class="grid">
+<div class="panel" style="margin-top:0">
+<h2>First certificate: Γ ⇒ u</h2>
+<div class="triple"><div class="field"><label for="l1">λ₁</label><input id="l1" value="1"></div><div class="field"><label for="l2">λ₂</label><input id="l2" value="2"></div><div class="field"><label for="l3">λ₃</label><input id="l3" value="0"></div></div>
+<div class="field compact controls"><label for="source-slack">Slack s ≥ 0</label><input id="source-slack" value="1"></div>
+<h3>Claimed intermediate inequality u</h3>
+<div class="triple"><div class="field"><label for="ux">x coefficient</label><input id="ux" value="1"></div><div class="field"><label for="uy">y coefficient</label><input id="uy" value="2"></div><div class="field"><label for="ub">Upper bound</label><input id="ub" value="11"></div></div>
+<div class="actions"><button id="farkas-set-u">Set u from λ and s</button></div>
+<div id="source-status" aria-live="polite"></div>
+</div>
+<div class="panel" style="margin-top:0">
+<h2>Fresh inference: Γ,u ⇒ v</h2>
+<div class="triple"><div class="field"><label for="m1">μ₁</label><input id="m1" value="0"></div><div class="field"><label for="m2">μ₂</label><input id="m2" value="0"></div><div class="field"><label for="m3">μ₃</label><input id="m3" value="1"></div></div>
+<div class="flex controls"><div class="field compact"><label for="beta">Coefficient β on u</label><input id="beta" value="2"></div><div class="field compact"><label for="downstream-slack">Extra slack r ≥ 0</label><input id="downstream-slack" value="1"></div></div>
+<h3>Requested final inequality v</h3>
+<div class="triple"><div class="field"><label for="vx">x coefficient</label><input id="vx" value="1"></div><div class="field"><label for="vy">y coefficient</label><input id="vy" value="4"></div><div class="field"><label for="vb">Upper bound</label><input id="vb" value="24"></div></div>
+<div class="actions"><button id="farkas-set-v">Set v from μ, β and r</button></div>
+<div id="downstream-status" aria-live="polite"></div>
+</div>
+</div>
+<div class="panel">
+<h2>The derived substitution rule</h2>
+<div class="formula">c = Σ λᵢaᵢ, d = Σ λᵢbᵢ + s<br>e = Σ μᵢaᵢ + βc, f = Σ μᵢbᵢ + βd + r<br>Eliminate c,d: λ′ᵢ = μᵢ + βλᵢ; s′ = r + βs.</div>
+<p class="detail">The native downstream certificate requires μ ≥ 0, β ≥ 0 and r ≥ 0. Together with λ ≥ 0 and s ≥ 0, these conditions imply λ′ ≥ 0 and s′ ≥ 0. Original premise indices remain distinct, even if two rows assert the same inequality.</p>
+<div id="farkas-error" role="alert" hidden></div>
+<div id="farkas-viz" class="viz" aria-label="Weighted visible inference between original premises, intermediate inequality, and requested conclusion"></div>
+<div id="farkas-status" aria-live="polite"></div>
+<div class="result-heading"><h3>Full readback and independent native check</h3><button id="farkas-export" disabled>Download accepted evidence</button></div>
+<pre id="farkas-readback"></pre>
+<div class="actions"><button id="farkas-reset">Restore worked example</button></div>
+<details class="subtle"><summary>What this interface does and does not establish</summary><p>The native checker below recomputes both coefficients and the bound using Γ and the flattened certificate. It does not accept the conclusion just because a diagram label states it. The source and downstream certificates are also checked separately before this substitution is admitted.</p><p>The displayed numbers are rational and every operation is exact. The derivation is algebraic and valid for real coefficients, but this interface does not accept arbitrary real-number oracles. It produces precisely the stated certificate kind; it does not implement an inconsistency certificate or an ex-falso rule.</p><p>This weighted diagram has no inherent size advantage over the same certificate written as a vector or arithmetic expression. Its contribution here is an editable view of the inference and the exact native readback.</p></details>
+</div>
+</section>
+<footer>Q173 companion · No hidden derivations, target search, external libraries or server calls. Downloaded evidence is JSON containing the original premises and the complete native certificate. The written resolution supplies the general criterion, derivation, scope and cost analysis.</footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tokens=s=>s.trim()?s.trim().split(/[\s,]+/):[];
+const joinRoute=p=>p.join(' → ');
+const setText=(id,s)=>byId(id).textContent=s;
+const asSetText=s=>'{'+Array.from(s).join(', ')+'}';
+function statusHTML(ok,title,lines=[]){return '<div class="status '+(ok?'good':'bad')+'"><strong>'+esc(title)+'</strong>'+lines.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>';}
+function download(name,data){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+for(const name of ['graph','farkas'])byId('tab-'+name).addEventListener('click',()=>{for(const other of ['graph','farkas']){byId('tab-'+other).setAttribute('aria-selected',String(name===other));byId(other+'-page').hidden=name!==other;}});
+
+/* These are raw graph data, not proof-search data. */
+function readGraph(){
+  const vs=tokens(byId('vertices').value);if(!vs.length)throw Error('Enter at least one vertex.');if(new Set(vs).size!==vs.length)throw Error('Vertex labels must be distinct.');
+  const vertexSet=new Set(vs),edges=[],seen=new Set();
+  for(const line of byId('edges').value.split('\n')){if(!line.trim())continue;const pair=tokens(line);if(pair.length!==2)throw Error('Each edge line must have exactly two vertex labels: '+line);if(!vertexSet.has(pair[0])||!vertexSet.has(pair[1]))throw Error('Every edge endpoint must be listed in Vertices: '+line);if(pair[0]===pair[1])throw Error('This example uses graphs without self-loop edges.');const key=JSON.stringify([...pair].sort());if(!seen.has(key)){seen.add(key);edges.push(pair);}}
+  const p=tokens(byId('route-p').value),q=tokens(byId('route-q').value),mode=byId('path-mode').value,wps=tokens(byId('waypoint').value);
+  if(wps.length>1)throw Error('Enter one protected waypoint or leave the field blank.');
+  return {vs,edges,p,q,mode,waypoint:wps[0]||null};
+}
+function nativePathCheck(graph,path,mode,target=null){
+  const errors=[];if(path.length===0)errors.push('The native vertex list is empty.');
+  for(let i=0;i<path.length;i++)if(!graph.vs.includes(path[i]))errors.push('Vertex '+path[i]+' at index '+i+' is not in the original graph.');
+  for(let i=0;i+1<path.length;i++)if(!graph.edges.some(([a,b])=>(a===path[i]&&b===path[i+1])||(b===path[i]&&a===path[i+1])))errors.push('No original edge joins positions '+i+' and '+(i+1)+': '+path[i]+', '+path[i+1]+'.');
+  if(mode==='simple')for(let i=0;i<path.length;i++)for(let j=i+1;j<path.length;j++)if(path[i]===path[j])errors.push('Repeated vertex '+path[i]+' at positions '+i+' and '+j+'.');
+  if(target){if(path[0]!==target.start)errors.push('Wrong start vertex.');if(path[path.length-1]!==target.end)errors.push('Wrong end vertex.');if(target.waypoint!==null&&!path.includes(target.waypoint))errors.push('Protected waypoint '+target.waypoint+' is absent.');}
+  return {ok:errors.length===0,errors};
+}
+function derivedPathJoin(graph,p,q,mode,waypoint){
+  const pCheck=nativePathCheck(graph,p,mode),qCheck=nativePathCheck(graph,q,mode),sp=new Set(p),sq=new Set(q),intersection=new Set([...sp].filter(x=>sq.has(x))),seam=p.length&&q.length?p[p.length-1]:null;
+  const endpointOK=!!(p.length&&q.length&&seam===q[0]);
+  const overlapOK=mode==='walk'||(endpointOK&&intersection.size===1&&intersection.has(seam));
+  const waypointOK=waypoint===null||sp.has(waypoint)||sq.has(waypoint);
+  const candidate=endpointOK?p.concat(q.slice(1)):null;
+  return {pCheck,qCheck,sp,sq,intersection,seam,endpointOK,overlapOK,waypointOK,candidate,ok:pCheck.ok&&qCheck.ok&&endpointOK&&overlapOK&&waypointOK};
+}
+function graphSVG(g){
+  const n=g.vs.length,positions=new Map();for(let i=0;i<n;i++){const angle=2*Math.PI*i/n-Math.PI/2;positions.set(g.vs[i],[420+300*Math.cos(angle),178+132*Math.sin(angle)]);}
+  const line=(a,b,color,width,dash='',marker='')=>{if(!positions.has(a)||!positions.has(b))return '';const [x1,y1]=positions.get(a),[x2,y2]=positions.get(b),len=Math.hypot(x2-x1,y2-y1);if(len===0)return '';const dx=(x2-x1)/len,dy=(y2-y1)/len;return '<line x1="'+(x1+25*dx)+'" y1="'+(y1+25*dy)+'" x2="'+(x2-26*dx)+'" y2="'+(y2-26*dy)+'" stroke="'+color+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'" ':'')+(marker?'marker-end="url(#'+marker+')"':'')+'/>';};
+  let svg='<svg viewBox="0 0 840 370" role="img" aria-label="Original graph, P in blue, Q in teal"><defs><marker id="p-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1659a5"/></marker><marker id="q-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#007a6f"/></marker></defs>';
+  for(const [a,b]of g.edges)svg+=line(a,b,'#c6d2d8',2);
+  for(let i=0;i+1<g.p.length;i++)svg+=line(g.p[i],g.p[i+1],'#1659a5',5,'','p-arrow');
+  for(let i=0;i+1<g.q.length;i++)svg+=line(g.q[i],g.q[i+1],'#007a6f',3,'8 5','q-arrow');
+  for(const v of g.vs){const[x,y]=positions.get(v);svg+='<circle cx="'+x+'" cy="'+y+'" r="23" fill="'+(v===g.waypoint?'#fff4d6':'white')+'" stroke="#244d60" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-family="system-ui" font-size="17" font-weight="650" fill="#142d3b">'+esc(v)+'</text>';}
+  return svg+'<text x="18" y="350" fill="#1659a5" font-family="system-ui" font-size="13">P: solid blue arrows</text><text x="195" y="350" fill="#007a6f" font-family="system-ui" font-size="13">Q: dashed teal arrows</text><text x="420" y="350" fill="#526875" font-family="system-ui" font-size="13">Exact order is printed in full below.</text></svg>';
+}
+let graphEvidence=null;
+function populateAtoms(g){const select=byId('atom-select'),old=select.value;select.textContent='';const atoms=[...g.vs.map(v=>({title:'Unit ['+v+']',path:[v]})),...g.edges.flatMap(([a,b])=>[{title:'Edge ['+a+', '+b+']',path:[a,b]},{title:'Edge ['+b+', '+a+']',path:[b,a]}])];for(const a of atoms){const option=document.createElement('option');option.value=JSON.stringify(a.path);option.textContent=a.title;select.append(option);}if(atoms.some(a=>JSON.stringify(a.path)===old))select.value=old;}
+function updateGraph(){
+  graphEvidence=null;byId('graph-export').disabled=true;byId('graph-input-error').hidden=true;
+  try{const g=readGraph(),r=derivedPathJoin(g,g.p,g.q,g.mode,g.waypoint);populateAtoms(g);byId('graph-viz').innerHTML=graphSVG(g);setText('route-p-view','P = ['+g.p.join(', ')+']');setText('route-q-view','Q = ['+g.q.join(', ')+']');
+    const rows=[['P native input',r.pCheck.ok?'accepted':r.pCheck.errors.join(' ')],['Q native input',r.qCheck.ok?'accepted':r.qCheck.errors.join(' ')],['V(P)',asSetText(r.sp)],['V(Q)',asSetText(r.sq)],['Intersection',asSetText(r.intersection)],['Endpoint match',r.endpointOK?'yes; seam = '+r.seam:'no'],['Cross-list no-repeat condition',g.mode==='walk'?'not required for walks':(r.overlapOK?'satisfied':'fails')],['Protected waypoint',g.waypoint===null?'not requested':g.waypoint+' is '+(r.waypointOK?'present':'absent')]];
+    byId('graph-guards').innerHTML='<table><tbody>'+rows.map(([a,b])=>'<tr><th scope="row">'+esc(a)+'</th><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table>';
+    const target={start:g.p[0]||null,end:g.q[g.q.length-1]||null,waypoint:g.waypoint};
+    if(r.candidate===null){byId('graph-status').innerHTML=statusHTML(false,'Join rejected',['The two visible routes do not have a matching endpoint.']);setText('graph-readback','No candidate is constructed: last(P) must equal first(Q).');return;}
+    const checked=nativePathCheck(g,r.candidate,g.mode,target);
+    const admitted=r.ok&&checked.ok;
+    byId('graph-status').innerHTML=statusHTML(admitted,admitted?'Join accepted; native readback accepted':'Join rejected',admitted?['The derived guard holds, and a separate pass over the full returned list accepts the native evidence.']:['The candidate is displayed for diagnosis. It is not issued as accepted evidence.']);
+    setText('graph-readback','Target: '+target.start+' → '+target.end+(g.waypoint?' through '+g.waypoint:'')+'; '+g.mode+' evidence\n\nCandidate ordered list:\n['+r.candidate.join(', ')+']\n\nIndependent native check: '+(checked.ok?'ACCEPT':'REJECT')+(checked.errors.length?'\n'+checked.errors.map(x=>'• '+x).join('\n'):'\nEvery adjacent pair is an original edge; endpoint, repetition and waypoint requirements hold.')+'\n\nDerived rule admission: '+(r.ok?'ACCEPT':'REJECT'));
+    if(admitted){graphEvidence={kind:'Q173-native-path',graph:{vertices:g.vs,undirectedEdges:g.edges},contract:{mode:g.mode,target},inputs:{p:g.p,q:g.q},nativeEvidence:r.candidate,nativeAccepted:true};byId('graph-export').disabled=false;}
+  }catch(error){byId('graph-input-error').hidden=false;byId('graph-input-error').innerHTML=statusHTML(false,'Input error',[error.message]);byId('graph-status').innerHTML='';byId('graph-guards').innerHTML='';byId('graph-viz').innerHTML='';setText('graph-readback','No evidence constructed.');}
+}
+for(const id of ['vertices','edges','route-p','route-q','waypoint','path-mode'])byId(id).addEventListener('input',updateGraph);
+function resetGraph(repair){byId('vertices').value='s a b t';byId('edges').value='s a\na b\na t'+(repair?'\nb t':'');byId('route-p').value='s a b';byId('route-q').value=repair?'b t':'b a t';byId('path-mode').value='simple';byId('waypoint').value='b';setText('atom-message','');updateGraph();}
+byId('graph-original').addEventListener('click',()=>resetGraph(false));byId('graph-repaired').addEventListener('click',()=>resetGraph(true));
+byId('graph-export').addEventListener('click',()=>{if(graphEvidence)download('q173-path-evidence.json',graphEvidence);});
+function useAtom(append){try{const g=readGraph(),atom=JSON.parse(byId('atom-select').value),which=byId('atom-route').value,old=which==='p'?g.p:g.q;let path=atom;if(append){const joined=derivedPathJoin(g,old,atom,g.mode,null);if(!joined.ok)throw Error('Atom rejected by the '+g.mode+' join guard. Check the endpoint and, for simple paths, the intersection.');path=joined.candidate;}const checked=nativePathCheck(g,path,g.mode);if(!checked.ok)throw Error(checked.errors.join(' '));byId('route-'+which).value=path.join(' ');updateGraph();setText('atom-message',(append?'Appended atom to ':'Replaced ')+which.toUpperCase()+': ['+path.join(', ')+'].');}catch(e){setText('atom-message',e.message);}}
+byId('atom-replace').addEventListener('click',()=>useAtom(false));byId('atom-append').addEventListener('click',()=>useAtom(true));
+
+/* Canonical exact rational arithmetic. No floating point is used by the certificate checker. */
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b!==0n){const r=a%b;a=b;b=r;}return a;}
+class Fraction{
+  constructor(n,d=1n){n=BigInt(n);d=BigInt(d);if(d===0n)throw Error('A rational denominator must not be zero.');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);this.n=n/g;this.d=d/g;}
+  static parse(value){const s=String(value).trim();if(!/^[+-]?\d+(?:\s*\/\s*[+-]?\d+)?$/.test(s))throw Error('Use an integer or exact fraction; invalid entry: '+s);const parts=s.split('/');return new Fraction(BigInt(parts[0].trim()),parts.length===2?BigInt(parts[1].trim()):1n);}
+  add(x){return new Fraction(this.n*x.d+x.n*this.d,this.d*x.d);}
+  mul(x){return new Fraction(this.n*x.n,this.d*x.d);}
+  neg(){return new Fraction(-this.n,this.d);}
+  sub(x){return this.add(x.neg());}
+  eq(x){return this.n===x.n&&this.d===x.d;}
+  nonnegative(){return this.n>=0n;}
+  toString(){return this.d===1n?String(this.n):String(this.n)+'/'+String(this.d);}
+  toJSON(){return this.toString();}
+}
+const zero=()=>new Fraction(0n),one=()=>new Fraction(1n);
+const readF=id=>{try{return Fraction.parse(byId(id).value);}catch(e){throw Error(id+': '+e.message);}};
+const vectorString=v=>'['+v.map(String).join(', ')+']';
+function readFarkas(){return{rows:[1,2,3].map(i=>({a:[readF('a'+i+'x'),readF('a'+i+'y')],b:readF('b'+i)})),lambda:[1,2,3].map(i=>readF('l'+i)),mu:[1,2,3].map(i=>readF('m'+i)),s:readF('source-slack'),beta:readF('beta'),r:readF('downstream-slack'),u:{a:[readF('ux'),readF('uy')],b:readF('ub')},v:{a:[readF('vx'),readF('vy')],b:readF('vb')}};}
+function weightedClaim(rows,weights,slack){let a=[zero(),zero()],b=slack;for(let i=0;i<rows.length;i++){for(let j=0;j<2;j++)a[j]=a[j].add(weights[i].mul(rows[i].a[j]));b=b.add(weights[i].mul(rows[i].b));}return{a,b};}
+/* Independent checker: recompute from original rows and claimed target, not from diagram labels. */
+function nativeFarkasCheck(rows,target,weights,slack){
+  const errors=[];if(weights.length!==rows.length)errors.push('Wrong certificate dimension.');if(!slack.nonnegative())errors.push('Negative slack '+slack+'.');
+  weights.forEach((w,i)=>{if(!w.nonnegative())errors.push('Negative coefficient at premise '+(i+1)+': '+w+'.');});
+  let coeff=[zero(),zero()],bound=zero();for(let i=0;i<Math.min(rows.length,weights.length);i++){coeff=[coeff[0].add(rows[i].a[0].mul(weights[i])),coeff[1].add(rows[i].a[1].mul(weights[i]))];bound=bound.add(rows[i].b.mul(weights[i]));}
+  for(let j=0;j<2;j++)if(!coeff[j].eq(target.a[j]))errors.push('Coefficient '+(j===0?'x':'y')+' recomputes to '+coeff[j]+', but the claimed coefficient is '+target.a[j]+'.');
+  const residual=target.b.sub(bound);if(!residual.eq(slack))errors.push('The native residual is '+residual+', but the claimed slack is '+slack+'.');
+  return{ok:errors.length===0,errors,coeff,bound,residual};
+}
+function inequality(row){const parts=[];for(let j=0;j<2;j++){const a=row.a[j];if(a.n===0n)continue;const abs=a.n<0n?a.neg():a,term=(abs.eq(one())?'':abs.toString()+'·')+(j===0?'x':'y');if(parts.length===0)parts.push((a.n<0n?'−':'')+term);else parts.push((a.n<0n?' − ':' + ')+term);}return(parts.join('')||'0')+' ≤ '+row.b;}
+function farkasSVG(f){
+  let svg='<svg viewBox="0 0 840 405" role="img" aria-label="Visible weighted inference"><defs><marker id="cert-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1659a5"/></marker><marker id="direct-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#007a6f"/></marker></defs>';
+  const py=[82,202,322];
+  for(let i=0;i<3;i++){const ly=153+i*24;svg+='<path d="M228,'+py[i]+' C266,'+py[i]+' 280,'+ly+' 314,'+ly+'" fill="none" stroke="#1659a5" stroke-width="2" marker-end="url(#cert-arrow)"/><text x="265" y="'+(py[i]+(i===0?-11:19))+'" text-anchor="middle" fill="#1659a5" font-family="system-ui" font-size="13">λ'+(i+1)+'='+esc(f.lambda[i])+'</text>';}
+  for(let i=0;i<3;i++){if(f.mu[i].n===0n)continue;const y=i===0?24:i===1?50:374,endY=i===2?228:150;svg+='<path d="M228,'+py[i]+' C310,'+y+' 555,'+y+' 610,'+endY+'" fill="none" stroke="#007a6f" stroke-width="2" marker-end="url(#direct-arrow)"/><text x="448" y="'+(i===2?382:y+5)+'" text-anchor="middle" fill="#007a6f" font-family="system-ui" font-size="13">μ'+(i+1)+'='+esc(f.mu[i])+'</text>';}
+  svg+='<path d="M525,190 L606,190" stroke="#1659a5" stroke-width="3" marker-end="url(#cert-arrow)"/><text x="565" y="173" text-anchor="middle" fill="#1659a5" font-family="system-ui" font-size="14">β='+esc(f.beta)+'</text>';
+  for(let i=0;i<3;i++)svg+='<rect x="18" y="'+(py[i]-28)+'" width="210" height="56" rx="8" fill="white" stroke="#b7c8d0"/><text x="30" y="'+(py[i]-7)+'" fill="#526875" font-family="system-ui" font-size="12">PREMISE '+(i+1)+'</text><text x="30" y="'+(py[i]+15)+'" fill="#142d3b" font-family="system-ui" font-size="16">'+esc(inequality(f.rows[i]))+'</text>';
+  svg+='<rect x="315" y="130" width="210" height="120" rx="9" fill="#f0f5fb" stroke="#1659a5"/><text x="330" y="155" fill="#1659a5" font-family="system-ui" font-size="12">INTERMEDIATE u</text><text x="330" y="186" fill="#142d3b" font-family="system-ui" font-size="17">'+esc(inequality(f.u))+'</text><text x="330" y="224" fill="#526875" font-family="system-ui" font-size="13">source slack s='+esc(f.s)+'</text>';
+  svg+='<rect x="610" y="130" width="212" height="120" rx="9" fill="#eff8f5" stroke="#007a6f"/><text x="625" y="155" fill="#007a6f" font-family="system-ui" font-size="12">REQUESTED v</text><text x="625" y="186" fill="#142d3b" font-family="system-ui" font-size="17">'+esc(inequality(f.v))+'</text><text x="625" y="224" fill="#526875" font-family="system-ui" font-size="13">extra slack r='+esc(f.r)+'</text>';
+  return svg+'<text x="315" y="300" fill="#526875" font-family="system-ui" font-size="13">Zero direct weights are omitted from the arrows.</text><text x="315" y="321" fill="#526875" font-family="system-ui" font-size="13">All three μ entries remain visible in the form.</text></svg>';
+}
+let farkasEvidence=null;
+function updateFarkas(){
+  farkasEvidence=null;byId('farkas-export').disabled=true;byId('farkas-error').hidden=true;
+  try{const f=readFarkas(),source=nativeFarkasCheck(f.rows,f.u,f.lambda,f.s),downstream=nativeFarkasCheck(f.rows.concat([f.u]),f.v,f.mu.concat([f.beta]),f.r);
+    byId('source-status').innerHTML=statusHTML(source.ok,source.ok?'Source certificate accepted':'Source certificate rejected',source.errors);
+    byId('downstream-status').innerHTML=statusHTML(downstream.ok,downstream.ok?'Downstream certificate accepted':'Downstream certificate rejected',downstream.errors);
+    const outputWeights=f.lambda.map((x,i)=>f.mu[i].add(f.beta.mul(x))),outputSlack=f.r.add(f.beta.mul(f.s));
+    const output=nativeFarkasCheck(f.rows,f.v,outputWeights,outputSlack),admitted=source.ok&&downstream.ok&&output.ok;
+    byId('farkas-viz').innerHTML=farkasSVG(f);
+    byId('farkas-status').innerHTML=statusHTML(admitted,admitted?'Substitution accepted; native readback accepted':'Substitution rejected',admitted?['The two visible native certificates pass, and the flattened certificate passes a new check against the original ordered Γ.']:['Both source certificates must satisfy their native contracts before this rule can be used.',...output.errors]);
+    const equations=outputWeights.map((x,i)=>'λ′'+(i+1)+' = '+f.mu[i]+' + ('+f.beta+')·('+f.lambda[i]+') = '+x);
+    const weightedBounds=f.rows.map((row,i)=>'('+outputWeights[i]+')·('+row.b+')').join(' + ');
+    setText('farkas-readback','Original ordered premises:\n'+f.rows.map((row,i)=>(i+1)+': '+inequality(row)).join('\n')+'\n\nFlattened native coefficient vector:\n'+vectorString(outputWeights)+'\n'+equations.join('\n')+'\ns′ = '+f.r+' + ('+f.beta+')·('+f.s+') = '+outputSlack+'\n\nIndependent native recomputation:\nΣ λ′ᵢ aᵢ = '+vectorString(output.coeff)+'\nRequested coefficient = '+vectorString(f.v.a)+'\nΣ λ′ᵢ bᵢ = '+weightedBounds+' = '+output.bound+'\nNative residual = '+f.v.b+' − ('+output.bound+') = '+output.residual+'\nClaimed slack s′ = '+outputSlack+'\nAll output weights and slack nonnegative: '+(outputWeights.every(x=>x.nonnegative())&&outputSlack.nonnegative()?'yes':'no')+'\n\nNative output check: '+(output.ok?'ACCEPT':'REJECT')+'\nRule admission (including both input certificates): '+(admitted?'ACCEPT':'REJECT'));
+    if(admitted){farkasEvidence={kind:'Q173-native-farkas',numberEncoding:'reduced rational strings',originalOrderedPremises:f.rows,source:{target:f.u,weights:f.lambda,slack:f.s},downstream:{target:f.v,originalWeights:f.mu,intermediateWeight:f.beta,slack:f.r},nativeEvidence:{target:f.v,weights:outputWeights,slack:outputSlack},nativeAccepted:true};byId('farkas-export').disabled=false;}
+  }catch(error){byId('farkas-error').hidden=false;byId('farkas-error').innerHTML=statusHTML(false,'Input error',[error.message]);for(const id of ['source-status','downstream-status','farkas-status','farkas-viz'])byId(id).innerHTML='';setText('farkas-readback','No evidence constructed.');}
+}
+const farkasIDs=['a1x','a1y','b1','a2x','a2y','b2','a3x','a3y','b3','l1','l2','l3','m1','m2','m3','source-slack','beta','downstream-slack','ux','uy','ub','vx','vy','vb'];
+for(const id of farkasIDs)byId(id).addEventListener('input',updateFarkas);
+function setClaim(prefix,claim){byId(prefix+'x').value=String(claim.a[0]);byId(prefix+'y').value=String(claim.a[1]);byId(prefix+'b').value=String(claim.b);}
+byId('farkas-set-u').addEventListener('click',()=>{try{const f=readFarkas();setClaim('u',weightedClaim(f.rows,f.lambda,f.s));updateFarkas();}catch(e){byId('farkas-error').hidden=false;byId('farkas-error').innerHTML=statusHTML(false,'Input error',[e.message]);}});
+byId('farkas-set-v').addEventListener('click',()=>{try{const f=readFarkas();setClaim('v',weightedClaim(f.rows.concat([f.u]),f.mu.concat([f.beta]),f.r));updateFarkas();}catch(e){byId('farkas-error').hidden=false;byId('farkas-error').innerHTML=statusHTML(false,'Input error',[e.message]);}});
+byId('farkas-export').addEventListener('click',()=>{if(farkasEvidence)download('q173-farkas-evidence.json',farkasEvidence);});
+byId('farkas-reset').addEventListener('click',()=>{const vals=['1','0','4','0','1','3','-1','0','1','1','2','0','0','0','1','1','2','1','1','2','11','1','4','24'];farkasIDs.forEach((id,i)=>byId(id).value=vals[i]);updateFarkas();});
+window.Q173Lab={Fraction,nativePathCheck,derivedPathJoin,nativeFarkasCheck,weightedClaim};
+updateGraph();updateFarkas();
+</script>
+</body>
+</html>
