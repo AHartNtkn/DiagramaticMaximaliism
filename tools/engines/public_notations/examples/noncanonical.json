@@ -1,0 +1,116 @@
+{
+  "native": {
+    "states": [
+      "false",
+      "true"
+    ],
+    "reads": {
+      "truth": [
+        false,
+        true
+      ]
+    },
+    "operations": [
+      {
+        "name": "toggle",
+        "arity": 1,
+        "table": [
+          1,
+          0
+        ]
+      }
+    ],
+    "witness_costs": [
+      1,
+      1
+    ],
+    "read_costs": {
+      "truth": 1
+    }
+  },
+  "medium": {
+    "pages": [
+      "0",
+      "1",
+      "00"
+    ],
+    "scan_costs": [
+      1,
+      1,
+      2
+    ],
+    "handoff_costs": [
+      0,
+      0,
+      0
+    ],
+    "refusal_cost": 0,
+    "creates": [
+      {
+        "name": "write-0",
+        "output": 0,
+        "cost": 1
+      },
+      {
+        "name": "write-1",
+        "output": 1,
+        "cost": 1
+      },
+      {
+        "name": "write-2",
+        "output": 2,
+        "cost": 2
+      }
+    ],
+    "plans": [
+      {
+        "name": "fresh-0",
+        "arity": 1,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "costs": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "fresh-1",
+        "arity": 1,
+        "table": [
+          1,
+          1,
+          1
+        ],
+        "costs": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "name": "fresh-2",
+        "arity": 1,
+        "table": [
+          2,
+          2,
+          2
+        ],
+        "costs": [
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "required_legal": [
+    0,
+    1,
+    2
+  ],
+  "budget": 4
+}

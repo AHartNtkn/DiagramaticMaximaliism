@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inspect one changing source · Q163</title>
+<style>
+:root{color-scheme:light;--ink:#17324a;--muted:#526779;--line:#d9e2eb;--teal:#087f83;--purple:#7153a3;--paper:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1100px;margin:0 auto;padding:34px 24px 45px}h1{font-size:34px;line-height:1.15;letter-spacing:-.7px;margin:0 0 12px}h2{font-size:22px;line-height:1.3;margin:0 0 12px}p{margin:0 0 16px}.sub{color:var(--muted);max-width:870px}.badge{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);padding:6px 11px;border-radius:7px;background:#e0f2ef;margin:0 10px 12px 0}.stages{display:flex;gap:9px;margin:20px 0}.stage{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 14px;font-size:14px;color:var(--muted)}.stage.active{border:2px solid var(--teal);color:var(--ink);padding:10px 13px;font-weight:700}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.marker{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:16px 0 18px}.position{border:1px solid var(--line);border-radius:8px;text-align:center;padding:10px 0;font-size:22px;font-weight:650;background:#f8fafc}.position.inactive{opacity:.32}.position.selected{background:var(--teal);color:white;border-color:var(--teal);box-shadow:0 0 0 3px #dcefeb}.meaning{font-size:17px;min-height:82px}.flash{height:116px;border:1px dashed #c6b8dc;border-radius:10px;background:#f5f1fa;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:16px 0}.flash .bit{font-size:48px;line-height:1.1;color:var(--purple);font-weight:750}.flash .empty{font-size:17px;color:var(--muted)}.flash .label{font-size:13px;color:var(--muted)}.panels{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin:20px 0}.panel{width:92px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;text-align:center;padding:13px 6px 10px}.panel .number{display:block;font-size:25px;font-weight:700}.panel .sealed{display:block;font-size:12px;color:var(--muted)}.panel.certified{border:2px solid var(--teal);background:#e0f2ef;padding:12px 5px 9px}.operation{display:flex;align-items:center;justify-content:space-between;gap:20px}.operation p{margin:0;max-width:600px}.button{appearance:none;border:0;border-radius:9px;background:var(--ink);color:#fff;padding:14px 20px;font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;cursor:pointer;min-width:245px;box-shadow:0 3px 8px #17324a14}.button:hover{background:#24536b}.button:focus-visible{outline:3px solid #b09ad0;outline-offset:4px}.status{color:var(--teal);font-weight:700}.answer{font-size:92px;line-height:1.15;color:var(--teal);font-weight:750;text-align:center;margin:28px 0}.fine{font-size:13px;color:var(--muted)}details{font-size:14px;color:var(--muted);margin-top:20px}summary{cursor:pointer;font-weight:700;color:var(--ink);margin-bottom:12px}.contract{padding:14px 18px;border-left:3px solid var(--line);background:#fff}.contract p:last-child{margin-bottom:0}.leaf{width:120px;margin:20px auto;border:1px solid var(--line);border-radius:12px;padding:25px;text-align:center;font-weight:700;background:#f8fafc}.error{color:#a33a42;background:#fff1f0;padding:20px;border-radius:12px} @media(max-width:760px){main{padding:22px 15px}h1{font-size:28px}.grid{grid-template-columns:1fr;gap:0}.stages{flex-direction:column}.operation{flex-direction:column;align-items:stretch}.button{width:100%}.card{padding:19px}.marker{gap:4px}.position{font-size:18px}.meaning{min-height:0}}
+</style></head><body><main>
+<h1>Inspect one changing source</h1>
+<p class="sub">Each reading can disappear before another reader chooses an action. Follow the compiled record, complete the handoff, and preserve the question about the original source.</p>
+<span class="badge">8 marker positions · 3 data bits</span><span class="badge">Payload stays sealed until the Leaf</span>
+<div id="stages" class="stages" aria-label="Public stage"></div>
+<section id="current" aria-live="polite"></section>
+<details><summary>Native access and memory contract</summary><div class="contract">
+<p>Every membership flag or stream bit is consumed by its reading. The compiled update acts while that flash is visible. At handoff, the selecting reader receives only the current marker and the public stage. The highlighted continuation is computed from those same data.</p>
+<p>Entering a certified port deletes its siblings and presents the selected child at a canonical interface. No earlier port label, path, transcript, or expected answer is retained by the controller. Public scan positions are fixed independently of the source values. There is no undo, copy, replay, or reset operation.</p>
+<p>The native schedule has 18 public macro positions. Flash open/close and handoff are explicit native control phases; they do not encode an earlier bit value.</p>
+<p>The current explanation is a rendering of the current marker and public phase, not an additional history. A fresh reader can continue without having seen earlier flashes. The separate SVG figures are external audit drawings and retain more information than this interface.</p>
+<p>This is a simulation of the stated information boundary. Its HTML supplies one native fixture; inspecting program source or reloading the original file falls outside that boundary. The model does not claim to conceal data from developer tools or to erase a human observer’s memory.</p>
+</div></details></main>
+<script id="compiled-program" type="application/json">{"title":"Inspect one changing source","recordStates":8,"recordBits":3,"layers":[{"kind":"replica","title":"Copy relation: 3 of 5 ports are certified","ports":5,"minimumStates":3,"observations":["flag 0","flag 1","flag 2","flag 3","flag 4"],"meanings":[["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends."],["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends."],["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends.","The erased native copy relation certifies port 1. Entering it preserves the requested original value."],["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends.","The erased native copy relation certifies port 1. Entering it preserves the requested original value.","The erased native copy relation certifies port 2. Entering it preserves the requested original value."],["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends.","The erased native copy relation certifies port 1. Entering it preserves the requested original value.","The erased native copy relation certifies port 2. Entering it preserves the requested original value."],["The erased native copy relation certifies port 0. Entering it preserves the requested original value. The compiled fresh-reader action is port 0.","The erased native copy relation certifies port 1. Entering it preserves the requested original value. The compiled fresh-reader action is port 1.","The erased native copy relation certifies port 2. Entering it preserves the requested original value. The compiled fresh-reader action is port 2."]],"updates":[[[0,0]],[[0,1]],[[0,2],[1,1]],[[0,0],[1,1],[2,2]],[[0,0],[1,1],[2,2]]],"finalActions":[0,1,2]},{"kind":"stream","title":"Consumed equality data: the original comparison selects the next sealed child","ports":2,"minimumStates":8,"observations":["a0","a1","a2","b0","b1","b2"],"meanings":[["No original pair has yet been completed and no endpoint value is retained."],["Retained original values: a0=0.","Retained original values: a0=1."],["Retained original values: a0=0, a1=0.","Retained original values: a0=1, a1=0.","Retained original values: a0=0, a1=1.","Retained original values: a0=1, a1=1."],["Retained original values: a0=0, a1=0, a2=0.","Retained original values: a0=1, a1=0, a2=0.","Retained original values: a0=0, a1=1, a2=0.","Retained original values: a0=1, a1=1, a2=0.","Retained original values: a0=0, a1=0, a2=1.","Retained original values: a0=1, a1=0, a2=1.","Retained original values: a0=0, a1=1, a2=1.","Retained original values: a0=1, a1=1, a2=1."],["All completed original pairs are equal. Retained original values: a1=0, a2=0.","All completed original pairs are equal. Retained original values: a1=1, a2=0.","All completed original pairs are equal. Retained original values: a1=0, a2=1.","All completed original pairs are equal. Retained original values: a1=1, a2=1.","At least one completed original pair is unequal. Complete the compulsory scan; this mismatch is retained."],["All completed original pairs are equal. Retained original values: a2=0.","All completed original pairs are equal. Retained original values: a2=1.","At least one completed original pair is unequal. Complete the compulsory scan; this mismatch is retained."],["All completed original pairs are equal. The compiled fresh-reader action is port 1.","At least one completed original pair is unequal. Complete the compulsory scan; this mismatch is retained. The compiled fresh-reader action is port 0."]],"updates":[[[0,1]],[[0,2],[1,3]],[[0,4],[1,5],[2,6],[3,7]],[[0,4],[4,0],[1,4],[4,1],[2,4],[4,2],[3,4],[4,3]],[[0,2],[2,0],[1,2],[2,1],[2,2]],[[0,1],[1,0],[1,1]]],"finalActions":[1,0]},{"kind":"replica","title":"Copy relation: 2 of 3 ports are certified","ports":3,"minimumStates":2,"observations":["flag 0","flag 1","flag 2"],"meanings":[["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends."],["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends."],["No marked alternative has been recorded. Port 0 remains the fallback; it is certified when the compulsory scan ends.","The erased native copy relation certifies port 1. Entering it preserves the requested original value."],["The erased native copy relation certifies port 0. Entering it preserves the requested original value. The compiled fresh-reader action is port 0.","The erased native copy relation certifies port 1. Entering it preserves the requested original value. The compiled fresh-reader action is port 1."]],"updates":[[[0,0]],[[0,1]],[[0,0],[1,1]]],"finalActions":[0,1]}],"publicPhasePositions":18,"nativeObservations":14,"nativeEntries":3}</script>
+<script id="native-fixture" type="application/json">{"support":[2,3,4],"children":[{"word":{"a0":0,"a1":0,"a2":0,"b0":1,"b1":0,"b2":1},"children":[{"support":[1,2],"children":[{"leaf":0},{"leaf":1},{"leaf":1}]},{"support":[1,2],"children":[{"leaf":0},{"leaf":1},{"leaf":1}]}]},{"word":{"a0":1,"a1":0,"a2":1,"b0":0,"b1":1,"b2":0},"children":[{"support":[1,2],"children":[{"leaf":1},{"leaf":1},{"leaf":1}]},{"support":[0,2],"children":[{"leaf":1},{"leaf":1},{"leaf":1}]}]},{"word":{"a0":1,"a1":1,"a2":0,"b0":1,"b1":1,"b2":1},"children":[{"support":[1,2],"children":[{"leaf":1},{"leaf":1},{"leaf":1}]},{"support":[0,1],"children":[{"leaf":0},{"leaf":0},{"leaf":0}]}]},{"word":{"a0":0,"a1":1,"a2":0,"b0":0,"b1":0,"b2":0},"children":[{"support":[0,1],"children":[{"leaf":1},{"leaf":1},{"leaf":0}]},{"support":[0,2],"children":[{"leaf":1},{"leaf":1},{"leaf":1}]}]},{"word":{"a0":0,"a1":0,"a2":0,"b0":1,"b1":1,"b2":0},"children":[{"support":[1,2],"children":[{"leaf":0},{"leaf":1},{"leaf":1}]},{"support":[0,2],"children":[{"leaf":1},{"leaf":1},{"leaf":1}]}]}]}</script>
+<script>/* Current-state-only simulation of the compiled mixed native source.
+ * This is an information-flow model, not a security boundary against
+ * inspecting the program or its original HTML fixture bytes.
+ */
+(function (root) {
+  "use strict";
+
+  function createInspection(program, suppliedSource) {
+    if (!program || !Array.isArray(program.layers) || !suppliedSource) {
+      throw new Error("A compiled public program and one native source are required.");
+    }
+    let current = suppliedSource;
+    suppliedSource = null;
+    let layer = 0;
+    let position = 0;
+    let record = 0;
+    let flash = null;
+    let phase = program.layers.length ? "ready" : "leaf";
+
+    function bit(value) {
+      if (value !== 0 && value !== 1) throw new Error("Native observations must be bits.");
+      return value;
+    }
+
+    function requirePhase(expected) {
+      if (phase !== expected) throw new Error("This native operation is unavailable at the current phase.");
+    }
+
+    function currentInstruction() {
+      if (layer >= program.layers.length) throw new Error("No internal stage remains.");
+      return program.layers[layer];
+    }
+
+    function markerMeaning() {
+      if (layer >= program.layers.length) return "No earlier selection record is retained.";
+      const local = currentInstruction();
+      if (!Number.isInteger(record) || record < 0 || record >= local.meanings[position].length) {
+        throw new Error("Marker has no compiled meaning at this public phase.");
+      }
+      return local.meanings[position][record];
+    }
+
+    function view() {
+      if (phase === "done") {
+        return {phase, publicLayer: layer, record: null, currentFlash: {label: "Leaf", value: bit(current.leaf)},
+          meaning: "The terminal native Leaf is the requested initial value.", action: null,
+          answer: bit(current.leaf), visiblePorts: []};
+      }
+      if (phase === "leaf") {
+        return {phase, publicLayer: layer, record: null, currentFlash: null,
+          meaning: "The chosen source is still sealed. No payload bit has been observed.",
+          action: {kind: "readLeaf", label: "Read the terminal Leaf"}, visiblePorts: []};
+      }
+      const local = currentInstruction();
+      let action;
+      if (phase === "ready") {
+        action = {kind: "flash", label: "Flash " + local.observations[position] + " and capture"};
+      } else if (phase === "flash") {
+        action = {kind: "clear", label: position === local.observations.length
+          ? "Erase the flash and hand off" : "Erase the flash; continue the scan"};
+      } else if (phase === "handoff") {
+        const port = local.finalActions[record];
+        if (!Number.isInteger(port) || port < 0 || port >= local.ports) throw new Error("Invalid certified action.");
+        action = {kind: "enter", port, label: "Enter certified port " + port};
+      } else {
+        throw new Error("Unknown public phase.");
+      }
+      return {phase, publicLayer: layer, publicPosition: position,
+        observationCount: local.observations.length, title: local.title,
+        record, activeRecordStates: local.meanings[position].length,
+        currentFlash: flash === null ? null : {label: local.observations[position - 1], value: flash},
+        meaning: markerMeaning(), action,
+        visiblePorts: Array.from({length: local.ports}, (_, i) => i)};
+    }
+
+    function flashNext() {
+      requirePhase("ready");
+      const local = currentInstruction();
+      if (position >= local.observations.length) throw new Error("The compulsory scan is complete.");
+      if (local.kind === "replica") {
+        if (!Array.isArray(current.support)) throw new Error("The native relation is unavailable.");
+        const index = current.support.indexOf(position);
+        flash = index < 0 ? 0 : 1;
+        if (index >= 0) current.support.splice(index, 1);
+      } else {
+        const variable = local.observations[position];
+        if (!current.word || !Object.prototype.hasOwnProperty.call(current.word, variable)) {
+          throw new Error("The requested native cell was already consumed.");
+        }
+        flash = bit(current.word[variable]);
+        delete current.word[variable];
+      }
+      const rule = local.updates[position][record];
+      if (!rule || !Number.isInteger(rule[flash])) throw new Error("No compiled native update.");
+      record = rule[flash];
+      position += 1;
+      phase = "flash";
+      return view();
+    }
+
+    function clearFlash() {
+      requirePhase("flash");
+      flash = null;
+      const local = currentInstruction();
+      if (position === local.observations.length) {
+        if (local.kind === "replica") delete current.support;
+        else delete current.word;
+        phase = "handoff";
+      } else {
+        phase = "ready";
+      }
+      return view();
+    }
+
+    function enterCertified() {
+      requirePhase("handoff");
+      const local = currentInstruction();
+      const port = local.finalActions[record];
+      if (!Array.isArray(current.children) || current.children.length !== local.ports) {
+        throw new Error("Native child arity differs from the public source type.");
+      }
+      const next = current.children[port];
+      current.children.fill(null);
+      delete current.children;
+      current = next;
+      // No old port, path, record, or action log is retained after this call.
+      layer += 1;
+      position = 0;
+      record = 0;
+      flash = null;
+      phase = layer === program.layers.length ? "leaf" : "ready";
+      return view();
+    }
+
+    function readLeaf() {
+      requirePhase("leaf");
+      bit(current.leaf);
+      phase = "done";
+      // The actual current native Leaf display is the final output.  No
+      // expected-answer value or surviving copy of the original tree exists.
+      return view();
+    }
+
+    function step() {
+      if (phase === "ready") return flashNext();
+      if (phase === "flash") return clearFlash();
+      if (phase === "handoff") return enterCertified();
+      if (phase === "leaf") return readLeaf();
+      throw new Error("This execution has ended; the native contract has no reset.");
+    }
+
+    return Object.freeze({view, step, flashNext, clearFlash, enterCertified, readLeaf});
+  }
+
+  const api = Object.freeze({createInspection});
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Q163Inspection = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>
+(function(){"use strict";
+function consumeJSON(id){const element=document.getElementById(id);const value=JSON.parse(element.textContent);element.textContent="";element.remove();return value;}
+const program=consumeJSON("compiled-program");
+const model=Q163Inspection.createInspection(program,consumeJSON("native-fixture"));
+const current=document.getElementById("current"),stages=document.getElementById("stages");
+const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){const view=model.view();
+stages.innerHTML=["1 · Copy relation","2 · Consumed comparison","3 · Copy relation","4 · Terminal Leaf"].map((name,i)=>'<div class="stage '+(view.publicLayer===i?'active':'')+'">'+name+'</div>').join("");
+if(view.phase==="done"){current.innerHTML='<div class="card"><div class="eyebrow">Current native Leaf display</div><h2>The initial task answer</h2><div class="answer">'+view.answer+'</div><p class="sub">Each certified entry preserved the original denotation. Only the terminal Leaf revealed its value.</p><p class="status">This execution is complete.</p></div>';return;}
+if(view.phase==="leaf"){current.innerHTML='<div class="card"><div class="eyebrow">Public terminal phase</div><h2>The final payload is still sealed</h2><div class="leaf">Leaf<br><span class="fine">unread</span></div><p>No earlier payload bit has been observed. This is the first permitted value reading.</p></div><div class="card operation"><p>Read the current native Leaf to return the original task value.</p><button id="next" class="button">'+escapeText(view.action.label)+'</button></div>';bind();return;}
+const label=view.phase==="handoff"?'Fresh reader · all flashes erased':view.phase==="flash"?'Capture completed while the flash is visible':'Before the next native reading';
+const marker=Array.from({length:program.recordStates},(_,i)=>'<div class="position '+(i>=view.activeRecordStates?'inactive ':'')+(i===view.record?'selected':'')+'" '+(i===view.record?'aria-current="true"':'')+'>'+i+'</div>').join("");
+const flash=view.currentFlash?'<div class="label">'+escapeText(view.currentFlash.label)+' · current native reading</div><div class="bit">'+view.currentFlash.value+'</div>':'<div class="empty">'+(view.phase==="handoff"?'Erased before handoff':'No flash currently visible')+'</div>';
+const panels=view.visiblePorts.map(port=>'<div class="panel '+(view.action.kind==='enter'&&view.action.port===port?'certified':'')+'"><span class="number">'+port+'</span><span class="sealed">sealed child</span></div>').join("");
+const operation=view.phase==='handoff'?'The new reader uses the marker and the compiled phase rule. Entering the certified port returns no payload and erases the other children.':view.phase==='flash'?(view.publicPosition===view.observationCount?'The compulsory scan is complete. Erase this last flash before handing control to the selecting reader.':'Erase the current flash before exposing the next one. Its necessary information is already in the marker.'):'The next flash automatically executes its preinstalled update. It cannot be reread after erasure.';
+current.innerHTML='<div class="card"><div class="eyebrow">'+escapeText(label)+'</div><h2>'+escapeText(view.title)+'</h2><p class="fine">Public scan position '+view.publicPosition+' of '+view.observationCount+' · current location is canonical</p></div><div class="grid"><div class="card"><div class="eyebrow">Surviving marker · position '+view.record+'</div><div class="marker">'+marker+'</div><p class="meaning">'+escapeText(view.meaning)+'</p></div><div class="card"><div class="eyebrow">Current native observation</div><div class="flash">'+flash+'</div><p class="fine">Earlier flashes are unavailable. No transcript is displayed.</p></div></div><div class="card"><div class="eyebrow">Current native children</div><div class="panels">'+panels+'</div><p class="fine">The child values remain sealed. A highlighted port is derived from the current marker; it does not survive the next rebase.</p></div><div class="card operation"><p>'+escapeText(operation)+'</p><button id="next" class="button">'+escapeText(view.action.label)+'</button></div>';bind();}
+function bind(){document.getElementById("next").addEventListener("click",()=>{try{model.step();render();}catch(error){current.innerHTML='<div class="error">'+escapeText(error.message)+'</div>';}});}
+render();
+})();
+</script></body></html>

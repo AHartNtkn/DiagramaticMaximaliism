@@ -11,6 +11,9 @@ import sys
 # The current result and its evidence come from the mathematical engine index.
 TASKS = {
     "readings": ("Decide what objects, distinctions or questions to expose", {
+        "purpose_encounters": "Finite operation tables with a call-tree access convention, call limit and memory budget",
+        "observable_formulas": "First-order question, prior and native access on finite powersets or prime-field vector spaces",
+        "staged_records": "Destructive replica or binary stream and mixed stages, permitted actions and record capacity",
         "operation_summaries": "Finite native operation tables with a summary and exact realization objective",
         "destructive_inspections": "One changing binary specimen, linear inspections and a terminal destructive opening",
         "refinement_readings": "Fixed affine specimen, priced nested interval probes and a sign or witness task",
@@ -27,6 +30,9 @@ TASKS = {
         "pinned_readings": "Affine laws, affine or supported quadratic readings, a specimen and selected locks",
     }),
     "represent": ("Choose coordinates, marks or a display medium", {
+        "public_notations": "Native operations and readings, physical authoring actions and raw scans of an inscription",
+        "path_permissions": "Finite Boolean programs or supported typed equational presentations with declared path uses",
+        "lattice_mark_design": "Opaque native meet and join tables, an independent update and available physical contacts",
         "native_path_spaces": "Finite prerequisite order, reversible single moves and optional forbidden state histories",
         "cooperating_marks": "Affine operations over binary registers and permitted communication channels",
         "reader_operations": "Finite carriers with native operation tables or a factored divisor domain",
@@ -46,6 +52,7 @@ TASKS = {
         "spatial_primitives": "Finite operation table, lattice or incidence data and target primitive",
     }),
     "connect": ("Relate objects, translate readings or compose local views", {
+        "witness_adapters": "Finite meet and join tables with rational scores or finite labelled deterministic transitions",
         "repair_interpretations": "Finite motion permutations or finite save-and-return observations, with downstream uses and storage budgets",
         "joint_choices": "Oriented polygonal cells, a free cyclic relabelling and circle-valued answers",
         "view_dictionaries": "Prerequisite relations and lattice operations, or vertex incidence and edge overlap",
@@ -80,6 +87,7 @@ TASKS = {
         "proof_dragging": "Calculus, constructors, guarded rules, legal handles and a goal predicate",
     }),
     "reason": ("Build or inspect a proof, calculus or counterexample", {
+        "proof_interfaces": "Native path premises, rational equations or Lipschitz constructors and a required kind of evidence",
         "model_inferences": "Finite algebras generating a variety, named terms, observations and permitted probes",
         "continuation_assertions": "Forest insertions or word removals and a reading that can fail to survive the next action",
         "auxiliary_assertions": "Cyclic translations, affine static constructions, or total affine updates with a polynomial feature degree",
@@ -105,6 +113,7 @@ TASKS = {
         "visual_counterexamples": "Claim, domain and search bounds in a supported refutation family",
     }),
     "quality": ("Judge a proposed drawing and what a reader can distinguish", {
+        "calibration_transport": "Registered pixels, physical taps and calibration evidence, or a native two-stage swap history",
         "inspection_calibration": "Task, physical layouts and readings of a registered threshold instrument",
         "redraw_inspections": "Native emissions, permitted redraws and grounded material measurements",
         "visual_relationships": "Calibrated raw depictions and native readings in a finite affine model",
@@ -201,6 +210,11 @@ def method_records(registry, tools_dir):
 # Entries outside the engine registry use their own public commands. A worked
 # program can exercise several methods without defining a general conversion.
 DIRECT = {
+    "mark_cut": ("reusable workflow", "represent connect readings",
+                 "Finite native meet and join tables, an independent operation and a rational score",
+                 "Test whether operation marks also encode a minimum cut and decode its native selection",
+                 "python3 tools/engines/witness_adapters/mark_cut.py",
+                 "tools/engines/witness_adapters/README.md#can-the-operation-marks-serve-as-graph-cut-vertices"),
     "summary_inferences": ("reusable workflow", "represent laws readings",
                            "A finite algebra, a derived summary and a proposed native comparison",
                            "Test a law from summary marks on the original operations and the intended model classes",
@@ -291,6 +305,7 @@ DIRECT = {
 # Each key is a documented program, and only named participants consume or
 # produce data in that specific program. A listed pair is not an arbitrary API.
 WORKFLOW_MEMBERS = {
+    "mark_cut": ("lattice_mark_design", "witness_adapters"),
     "summary_inferences": ("operation_summaries", "model_inferences"),
     "lattice_routes": ("view_dictionaries", "native_path_spaces"),
     "displayed_graph": ("redraw_inspections", "view_dictionaries"),

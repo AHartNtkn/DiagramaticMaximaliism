@@ -1,5 +1,7 @@
 # Request history
 
+[Nine issued dispatches and assessments on graphical choices and native witnesses](../responses/incorporated/bundle-1595e0a/README.md)
+
 [Eight first dispatches on graphical decisions and their scope audit](../responses/incorporated/bundle-e466b5a/README.md)
 
 [Seven issued requests on graphical operations, uses, evidence and selections](../responses/incorporated/bundle-f969017/README.md)

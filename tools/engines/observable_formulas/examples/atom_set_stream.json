@@ -1,0 +1,139 @@
+{
+  "title": "Ambient atomhood of the first named block",
+  "source": {
+    "kind": "powerset"
+  },
+  "variables": [
+    "a",
+    "b",
+    "c"
+  ],
+  "prior": {
+    "and": [
+      {
+        "neq": [
+          "a",
+          "zero"
+        ]
+      },
+      {
+        "neq": [
+          "b",
+          "zero"
+        ]
+      },
+      {
+        "neq": [
+          "c",
+          "zero"
+        ]
+      },
+      {
+        "neq": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "neq": [
+          "a",
+          "c"
+        ]
+      },
+      {
+        "neq": [
+          "b",
+          "c"
+        ]
+      },
+      {
+        "eq": [
+          [
+            "meet",
+            "a",
+            "b"
+          ],
+          "zero"
+        ]
+      },
+      {
+        "eq": [
+          [
+            "meet",
+            "a",
+            "c"
+          ],
+          "zero"
+        ]
+      },
+      {
+        "eq": [
+          [
+            "meet",
+            "b",
+            "c"
+          ],
+          "zero"
+        ]
+      },
+      {
+        "eq": [
+          [
+            "join",
+            "a",
+            [
+              "join",
+              "b",
+              "c"
+            ]
+          ],
+          "one"
+        ]
+      }
+    ]
+  },
+  "question": {
+    "and": [
+      {
+        "neq": [
+          "a",
+          "zero"
+        ]
+      },
+      {
+        "forall": [
+          "z",
+          {
+            "implies": [
+              {
+                "leq": [
+                  "z",
+                  "a"
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "eq": [
+                      "z",
+                      "zero"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "z",
+                      "a"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "access": {
+    "kind": "set_stream"
+  }
+}

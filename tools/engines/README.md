@@ -37,6 +37,9 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive a notation that independent authors can compose and read from the page | [Public notations](public_notations/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q171.md) |
+| Derive which moves, reversals and comparisons a path drawing may license | [Path permissions](path_permissions/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q169-round-02.md) |
+| Derive necessary mark meanings and an organization for cooperating lattice operations | [Lattice mark design](lattice_mark_design/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q162.md) |
 | Derive positions and return native witnesses for legal routes | [Native path spaces](native_path_spaces/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q169.md) |
 | Derive messages that implement a coupled operation and decode them at the native registers | [Cooperating marks](cooperating_marks/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q162.md) |
 | Derive register meanings and independent local operations on marks | [Reader operations](reader_operations/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q155.md) |
@@ -60,6 +63,11 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive a cut or route representation and decode actual returned witnesses | [Witness adapters](witness_adapters/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q170.md) |
+| Derive what a calibration in one graphical medium warrants in another | [Calibration transport](calibration_transport/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q168-round-02.md) |
+| Find useful constructions and lost native readings, then decide whether to combine them or ask | [Purpose encounters](purpose_encounters/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q167-round-02.md) |
+| Compile quantified observations and recover a sufficient native witness or an access obstruction | [Observable formulas](observable_formulas/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q166-round-02.md) |
+| Derive the bounded record and the later action it permits on one changing specimen | [Staged records](staged_records/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q163.md) |
 | Derive a calibration trial and compare the repairs its outcomes warrant | [Inspection calibration](inspection_calibration/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q168.md) |
 | Find small executable summaries and the least native state needed to realize them | [Operation summaries](operation_summaries/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q167.md) |
 | Derive alternative quotient meanings and compare their native uses | [Repair interpretations](repair_interpretations/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q165.md) |
@@ -104,6 +112,7 @@ For a subject and an intended reading or action, start with the [design brief](.
 
 | What do you need to do? | Engine | Mathematical evidence |
 | --- | --- | --- |
+| Derive which evidence to expose and return a native proof for the requested use | [Proof interfaces](proof_interfaces/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q164-round-02.md) |
 | Derive uniform comparison marks with guards and pointed countermodels | [Model inferences](model_inferences/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q166.md) |
 | Derive continuation tests and read their distinguishing native actions | [Continuation assertions](continuation_assertions/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q164.md) |
 | Derive reusable equations or congruences from native premises and operations | [Auxiliary assertions](auxiliary_assertions/README.md) | [Mathematical scope and checks](../../archive/docs/research/addressed/Q159.md) |

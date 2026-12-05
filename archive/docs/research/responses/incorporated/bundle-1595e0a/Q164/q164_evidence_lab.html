@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q164 · Constructing evidence interfaces</title>
+<style>
+:root{--ink:#172f40;--muted:#536879;--line:#cedbe4;--bg:#edf3f7;--paper:#fff;--green:#096956;--green-bg:#e3f5ee;--amber:#805300;--amber-bg:#fff2d5;--red:#9b2937;--red-bg:#ffedf0;--blue:#235c99;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}main{max-width:1450px;margin:auto;padding:28px 24px 64px}h1{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.14;letter-spacing:-.025em;margin:8px 0 14px}h2{font-size:1.28rem;margin:0 0 13px}h3{font-size:1.04rem;margin:14px 0 8px}p{margin:8px 0 12px}.eyebrow{font-size:.79rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750;color:var(--green)}.lead{max-width:1060px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}.panel{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:11px;min-width:0}.wide{grid-column:1/-1}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px}label{font-size:.88rem;font-weight:650}select,textarea,button{font:inherit;border-radius:6px}select,textarea{background:#fff;border:1px solid #9db1c1;color:var(--ink);padding:9px 11px;max-width:100%}select{min-height:43px}textarea{resize:vertical;width:100%;font:13px/1.45 var(--mono);tab-size:2;min-height:90px}button{padding:10px 14px;border:1px solid #3f8274;background:var(--green);color:#fff;cursor:pointer;font-weight:650;min-height:43px}button.secondary{background:#fff;color:var(--ink);border-color:#9aafbe}button:hover{filter:brightness(.95)}button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #dba331;outline-offset:3px}.small,.note{font-size:.87rem;color:var(--muted)}.status{padding:12px 14px;margin:12px 0;border-left:4px solid var(--green);border-radius:6px;background:var(--green-bg)}.status.warning{border-color:var(--amber);background:var(--amber-bg)}.status.error{border-color:var(--red);background:var(--red-bg)}.badge{display:inline-block;padding:2px 7px;border-radius:4px;background:#e8eef4;font-size:.8rem;font-weight:650;margin-right:4px}.badge.good{background:var(--green-bg);color:var(--green)}.badge.bad{background:var(--red-bg);color:var(--red)}.badge.warn{background:var(--amber-bg);color:var(--amber)}.stats{display:flex;flex-wrap:wrap;gap:19px;margin:15px 0}.stat strong{font-size:1.4rem;display:block;line-height:1.2}.stat span{font-size:.78rem;color:var(--muted)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:7px;margin:11px 0;max-height:520px}table{border-collapse:collapse;text-align:left;width:100%;font-size:.85rem}th,td{padding:8px 10px;border-bottom:1px solid #dce6ed;vertical-align:top}th{background:#edf3f7;font-weight:700;position:sticky;top:0;z-index:1}tbody tr:last-child td{border-bottom:0}.record{font-size:.82rem}.record th{position:static;min-width:105px;max-width:180px;overflow-wrap:anywhere}.record td{overflow-wrap:anywhere}.record .record{border:1px solid #dce6ed}.mono,code{font-family:var(--mono)}code{font-size:.88em;padding:1px 4px;border-radius:3px;background:#edf2f6}pre{font:12px/1.45 var(--mono);background:#f2f6fa;border:1px solid var(--line);border-radius:6px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto}.rule-list{padding-left:23px}.rule-list li{margin-bottom:9px}.hidden{display:none!important}details{margin:12px 0}summary{cursor:pointer;font-weight:650;padding:6px 0}.split{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}.dag-wrap{overflow:auto;background:#f7fafc;border:1px solid var(--line);border-radius:8px;margin-top:12px}.dag text{font:12px var(--mono);fill:var(--ink)}.dag .node{fill:#fff;stroke:#659286;stroke-width:1.8}.dag .leaf{fill:#e9f5ef}.dag .edge{stroke:#7c94a5;stroke-width:1.5;fill:none}.instructions{max-width:1180px}.instructions li{margin-bottom:9px}footer{font-size:.82rem;color:var(--muted);margin-top:25px}.empty{font-style:italic;color:var(--muted)}a{color:var(--blue)}
+@media(max-width:900px){main{padding:19px 14px 45px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:16px}.stats{gap:14px}.stat strong{font-size:1.25rem}}
+@media print{body{background:#fff}main{padding:0;max-width:none}.controls,button{display:none}.panel{break-inside:avoid}.table-wrap{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Q164 · A verdict does not supply its evidence</div>
+<h1>Construct an interface for producing native reasons</h1>
+<p class="lead">First close the declared, already-visible evidence under the permitted constructors. Request sufficient evidence for any remaining claim generators. Only then extract native values for those requests. A fresh query is answered by composing those values, and an independent native check verifies the result.</p></header>
+
+<section class="panel controls">
+<h2>1. Choose native premises and a proof policy</h2>
+<div class="row"><div class="field"><label for="preset">Source preset</label><select id="preset"></select></div><button id="load">Load preset</button></div>
+<p class="small">The same renderer displays every policy as records, typed requests and operation dependencies. It does not select a graph, matrix or geometric layout.</p>
+<div class="grid" style="margin-bottom:0"><div><label for="source">Native source JSON</label><textarea id="source" rows="15" spellcheck="false"></textarea></div><div><h3>Permitted constructors and accepted evidence</h3><div id="policy-description"></div></div></div>
+<div class="row" style="margin-top:12px"><button id="construct">Construct sufficient evidence interface</button><button id="change" class="secondary">Load changed source; keep old interface</button><button id="check" class="secondary">Check old interface on current source</button></div>
+<div id="error" class="status error hidden" role="alert"></div>
+<div id="construction-status" aria-live="polite"></div>
+</section>
+
+<div class="grid">
+<section class="panel"><h2>2. What the old reading settles</h2><div id="old-data"></div><p class="note">These are the old observations. Truth of a claim does not by itself supply the original references, coefficients or positive radius demanded by the native proof policy.</p></section>
+<section class="panel"><h2>3. Constructor coverage before extraction</h2><div id="coverage"></div><div id="selection-trace"></div><p class="note">An uncovered goal requests a producer; it is not a counterexample. This procedure constructs sufficient slots. It does not decide whether a different unrestricted reading could avoid them, and it does not claim a globally minimal information encoding.</p></section>
+
+<section class="panel wide"><h2>Generated requests and their filled native evidence</h2><div id="slots"></div><details><summary>Generated dependent record type and scope status</summary><div id="interface-type"></div></details><details><summary>Already-visible evidence and its exact native values</summary><div id="seeds"></div></details><p class="note">Every request has the dependent type <code>Evidence_source(goal)</code>. Its goal is chosen during constructor coverage. Native extraction happens afterward. The coverage and decomposition services receive only each producer's ID, origin and goal; evidence values are passed separately to the term interpreter. The evidence family and its checker belong to the declared proof policy; no specialized missing lemma or native evidence value is supplied to the generator-selection loop.</p><details><summary>Source-free public reader JSON: inspect or replace</summary><p class="small">This is the complete input used by “Produce from marks only”. The native source and extraction traces are absent. A <code>public_reader</code> exported by the accompanying Python implementation can also be pasted here.</p><textarea id="public-reader" rows="12" spellcheck="false"></textarea></details></section>
+
+<section class="panel controls"><h2>4. Choose a fresh query after construction</h2><label for="query">Query JSON</label><textarea id="query" rows="5" spellcheck="false"></textarea><div class="row" style="margin-top:12px"><button id="produce">Produce from marks only</button><button id="audit" class="secondary">Audit on current native source</button><button id="read" class="secondary">Produce and audit</button><button id="export" class="secondary">Export certificate and reading</button></div><p class="note">“Produce from marks only” receives a public reader with the original source deleted. The term decoder and constructors use only its displayed goals, values and index names. The separate audit then reads the original records or coefficients. All rational values use integer arithmetic; no floating-point rounding is used.</p></section>
+<section class="panel"><h2>Conclusion and evidence are separate</h2><div id="reader-status" aria-live="polite"></div><div id="old-verdict"></div><div id="source-check"></div><div id="native-result"></div></section>
+
+<section class="panel wide"><h2>The reader’s generated operation DAG</h2><p class="small">An arrow references the exact output record of another node. Node labels come from the proof policy. The table gives every native value and every independently checked obligation. There is no family-specific picture interpretation.</p><div id="dag"></div><div id="evaluation-trace"></div><details><summary>Exact construction term</summary><pre id="term"></pre></details></section>
+</div>
+
+<section class="panel instructions"><h2>Interpretation, costs and limits</h2>
+<ol>
+<li>The selection loop is generic. Each backend supplies native semantics, the permitted evidence constructors, a constructor-coverage procedure and a solver for a requested native obligation. Finite height bounds the number of successful new requests. It does not solve arbitrary proof search or unrestricted uniformization.</li>
+<li>The zero-new-slot presets make the scope explicit: identity-only uses, original premises already offered as evidence, or an already-visible continuity bound. “No new slot” is relative to those visible producers and permitted constructors.</li>
+<li>Source edits do not automatically relift old evidence. “Check old interface” tests the stored native records and constructor coverage against the changed premises. Rejected stale evidence can coexist with a true claim. Reconstructing obtains new values when necessary.</li>
+<li>A disconnected-path certificate or a nullspace assignment is reported as a native refutation only after checking it. An unsupported use, an uncovered goal, an invalid source and an invalid old certificate are reported separately.</li>
+<li>The graph policy accepts reduced simple paths in finite forests. Its primitive operations are identity, reversal and composition with adjacent inverse-edge cancellation. The row policy accepts exact rational coefficients proving a row identity, under zero, addition and rational scaling. The continuity policy covers <code>f(x)=a x</code> with a strictly positive rational <code>a</code>; a positive radius is accepted when <code>a δ ≤ ε</code>. Its constructor scales both positive quantities together.</li>
+<li>Changing the function law requires a different proof policy. For <code>f(x)=x²</code>, the unit request has the valid radius <code>δ=1</code>, but applying the linear scaling rule with factor <code>4</code> would assert radius <code>4</code> at tolerance <code>4</code>. The input <code>x=3</code> satisfies <code>|x|&lt;4</code> and gives <code>|x²|=9&gt;4</code>. This is a concrete refutation of that changed rule. The quadratic case is a mathematical scope check here; the executable continuity backend is the positive linear policy.</li>
+<li>Source extraction and checking are costs, not free resources. The cost record reports native reads, emitted evidence size and constructor evaluation. A native solver can supply the same values directly. This demonstration claims a reusable evidence-producing action and a stated construction rule, not measured improvement in human reading speed.</li>
+<li>The full native source can be inspected in its input field. That permits direct native reasoning. The old-reading comparison concerns only the declared observations and existing evidence producers, not every inference an unrestricted reader could make from the entire source.</li>
+<li>This file runs offline. It exposes <code>globalThis.Q164Evidence</code> with exact rational arithmetic, native policies, generic construction, <code>exportReader</code>, source-free <code>readFromMarks</code>, separate <code>auditEvidence</code>, interface checking and self-tests. Snake-case API aliases match the Python API. Its script can run in Node without a DOM. The Python implementation in the accompanying deliverable provides a separate reproducible construction.</li>
+</ol>
+<details><summary>Full certificate, resource record and current reading</summary><pre id="full-certificate"></pre></details>
+</section>
+<footer>Exact rational arithmetic · Native evidence checked separately from claims · One generic record and operation-DAG renderer · No network requests or external assets</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const clone=x=>JSON.parse(JSON.stringify(x)), key=x=>JSON.stringify(x);
+function ensure(test,message){if(!test)throw new Error(message);}
+
+// Exact rationals; all public values are serialized as canonical strings.
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const r=a%b;a=b;b=r;}return a;}
+function fraction(n,d=1n){ensure(d!==0n,'A rational denominator cannot be zero.');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return{n:n/g,d:d/g};}
+function rational(value){
+  if(value&&typeof value==='object'&&typeof value.n==='bigint'&&typeof value.d==='bigint')return value;
+  if(typeof value==='number'){ensure(Number.isSafeInteger(value),'Use exact fraction strings instead of noninteger JSON numbers.');value=String(value);}
+  ensure(typeof value==='string'&&/^[+-]?\d+(?:\/[+-]?\d+)?$/.test(value),'Expected an integer or exact fraction string, got '+String(value)+'.');
+  const p=value.split('/');return fraction(BigInt(p[0]),p.length===2?BigInt(p[1]):1n);
+}
+const Q={parse:rational,zero:()=>fraction(0n),one:()=>fraction(1n),
+  add:(a,b)=>{a=rational(a);b=rational(b);return fraction(a.n*b.d+b.n*a.d,a.d*b.d);},
+  neg:a=>{a=rational(a);return fraction(-a.n,a.d);},
+  mul:(a,b)=>{a=rational(a);b=rational(b);return fraction(a.n*b.n,a.d*b.d);},
+  div:(a,b)=>{a=rational(a);b=rational(b);ensure(b.n!==0n,'Division by zero.');return fraction(a.n*b.d,a.d*b.n);},
+  cmp:(a,b)=>{a=rational(a);b=rational(b);const d=a.n*b.d-b.n*a.d;return d<0n?-1:d>0n?1:0;},
+  eq:(a,b)=>Q.cmp(a,b)===0,
+  text:a=>{a=rational(a);return a.d===1n?String(a.n):String(a.n)+'/'+String(a.d);}};
+Q.sub=(a,b)=>Q.add(a,Q.neg(b));
+const vec=xs=>xs.map(rational),strvec=xs=>xs.map(Q.text),zeroVec=n=>Array.from({length:n},Q.zero);
+const dot=(a,b)=>{ensure(a.length===b.length,'Vector dimensions disagree.');return a.reduce((s,x,i)=>Q.add(s,Q.mul(x,b[i])),Q.zero());};
+function rref(input,n){
+  const a=input.map(row=>{ensure(row.length===n,'A matrix row has the wrong dimension.');return vec(row);});
+  const pivots=[];let r=0;
+  for(let c=0;c<n&&r<a.length;c++){
+    let j=r;while(j<a.length&&Q.eq(a[j][c],'0'))j++;
+    if(j===a.length)continue;
+    [a[r],a[j]]=[a[j],a[r]];const p=a[r][c];a[r]=a[r].map(x=>Q.div(x,p));
+    for(let i=0;i<a.length;i++)if(i!==r&&!Q.eq(a[i][c],'0')){const f=a[i][c];a[i]=a[i].map((x,k)=>Q.sub(x,Q.mul(f,a[r][k])));}
+    pivots.push(c);r++;
+  }
+  return{rows:a,pivots,rank:r};
+}
+function solve(equations,rhs,unknowns){
+  ensure(equations.length===rhs.length,'Linear-system dimensions disagree.');
+  const a=equations.map((row,i)=>{ensure(row.length===unknowns,'Linear-system row has the wrong dimension.');return [...vec(row),rational(rhs[i])];});
+  const z=rref(a,unknowns+1);
+  for(const row of z.rows)if(row.slice(0,unknowns).every(x=>Q.eq(x,'0'))&&!Q.eq(row[unknowns],'0'))return null;
+  const x=zeroVec(unknowns);z.pivots.forEach((p,i)=>{if(p<unknowns)x[p]=z.rows[i][unknowns];});return x;
+}
+function coordinates(generators,target){
+  const d=target.length;for(const row of generators)ensure(row.length===d,'Generator dimensions disagree.');
+  return solve(Array.from({length:d},(_,j)=>generators.map(row=>row[j])),target,generators.length);
+}
+function canonicalRows(rows,d){const rr=rref(rows,d);return rr.rows.slice(0,rr.rank).map(strvec);}
+function producers(certificate){return [...certificate.seeds.map(p=>({...p,origin:'seed'})),...certificate.slots.map(p=>({...p,origin:'slot'}))];}
+const claimProducers=ps=>ps.map(p=>({id:p.id,origin:p.origin,goal:clone(p.goal)}));
+const dependentProduct=slots=>({kind:'DependentEvidenceProduct',fields:slots.map(p=>({id:p.id,type:clone(p.evidence_type)}))});
+const reference=p=>p.origin==='seed'?{seed:p.id}:{slot:p.id};
+function evidenceType(policy,goal){return{family:'Evidence_source',goal:clone(goal),accepted_by:policy.evidenceLabel};}
+function typed(policy,goal,value){return{goal:clone(goal),value:clone(value),evidence_type:evidenceType(policy,goal)};}
+
+// Native graph semantics and constructors. The coverage procedure uses goals,
+// not original edges or the native values later extracted for those goals.
+function prepareForest(source){
+  ensure(source&&Array.isArray(source.vertices)&&Array.isArray(source.edges),'A forest source needs vertices and edges arrays.');
+  const vertices=clone(source.vertices),index=new Map(vertices.map((v,i)=>[key(v),i]));
+  ensure(index.size===vertices.length,'Named vertices must be distinct.');
+  const parent=vertices.map((_,i)=>i),root=i=>{while(parent[i]!==i)i=parent[i];return i;};
+  const degree=Array(vertices.length).fill(0),ids=new Set();
+  for(const e of source.edges){
+    ensure(typeof e.id==='string'&&e.id.length&&!ids.has(e.id),'Original edge IDs must be nonempty distinct strings.');ids.add(e.id);
+    ensure(index.has(key(e.from))&&index.has(key(e.to)),'An edge names an unknown vertex.');
+    const u=index.get(key(e.from)),v=index.get(key(e.to)),ru=root(u),rv=root(v);
+    ensure(ru!==rv,'The native source must be a forest; this edge creates a cycle.');parent[ru]=rv;degree[u]++;degree[v]++;
+  }
+  const byRoot=new Map();vertices.forEach((v,i)=>{const r=root(i);if(!byRoot.has(r))byRoot.set(r,[]);byRoot.get(r).push(v);});
+  const scope=source.scope||'all';ensure(scope==='all'||scope==='identities','Forest scope is all or identities.');
+  return{vertices,scope,degrees:vertices.map((v,i)=>({vertex:v,degree:degree[i]})),components:[...byRoot.values()],
+    visible_premises:source.expose_premises?clone(source.edges):[]};
+}
+function forestGoal(old,goal){ensure(goal&&Object.prototype.hasOwnProperty.call(goal,'from')&&Object.prototype.hasOwnProperty.call(goal,'to'),'A path query needs from and to.');const ks=new Set(old.vertices.map(key));ensure(ks.has(key(goal.from))&&ks.has(key(goal.to)),'A path endpoint is not a named vertex.');return{from:clone(goal.from),to:clone(goal.to)};}
+function sameComponent(old,u,v){return old.components.some(c=>c.some(x=>key(x)===key(u))&&c.some(x=>key(x)===key(v)));}
+function forestClosure(old,ps){
+  const adjacency=new Map(old.vertices.map(v=>[key(v),[]]));
+  for(const p of ps){const q=forestGoal(old,p.goal),t=reference(p);adjacency.get(key(q.from)).push({to:q.to,term:t});adjacency.get(key(q.to)).push({to:q.from,term:{op:'reverse',params:{},args:[t]}});}
+  const byStart=new Map();
+  for(const start of old.vertices){
+    const found=new Map([[key(start),{op:'identity',params:{vertex:start},args:[]}]]),todo=[start];
+    for(let i=0;i<todo.length;i++)for(const arc of adjacency.get(key(todo[i])))if(!found.has(key(arc.to))){const prefix=found.get(key(todo[i]));found.set(key(arc.to),key(todo[i])===key(start)?clone(arc.term):{op:'compose',params:{},args:[prefix,clone(arc.term)]});todo.push(arc.to);}
+    byStart.set(key(start),found);
+  }
+  let uncovered=null,covered=0,required=0;
+  for(const u of old.vertices)for(const v of old.vertices){const needed=old.scope==='identities'?key(u)===key(v):sameComponent(old,u,v);if(needed){required++;if(byStart.get(key(u)).has(key(v)))covered++;else if(!uncovered)uncovered={from:u,to:v};}}
+  const seen=new Set(),partition=[];for(const u of old.vertices)if(!seen.has(key(u))){const group=old.vertices.filter(v=>byStart.get(key(u)).has(key(v)));group.forEach(v=>seen.add(key(v)));partition.push(group);}
+  const gap=uncovered?{kind:'constructor_endpoint_cut',goal:uncovered,reachable_from_first_endpoint:old.vertices.filter(v=>byStart.get(key(uncovered.from)).has(key(v))),selected_endpoint_claims:ps.map(p=>p.goal),meaning:'Every selected endpoint claim stays within one generated class. Identity, reversal and composition cannot reach the uncovered endpoint.'}:null;
+  return{summary:{kind:'path_constructor_closure',generated_partition:partition,required_partition:old.scope==='identities'?old.vertices.map(v=>[v]):clone(old.components),covered_goals:covered,required_goals:required,verified:!uncovered},uncovered,gap_certificate:gap,terms:byStart};
+}
+function pathFromSource(source,goal){
+  const adjacency=new Map(source.vertices.map(v=>[key(v),[]]));
+  source.edges.forEach(e=>{adjacency.get(key(e.from)).push({to:e.to,edge:{id:e.id,direction:1}});adjacency.get(key(e.to)).push({to:e.from,edge:{id:e.id,direction:-1}});});
+  const start=key(goal.from),end=key(goal.to),parents=new Map([[start,null]]),names=new Map([[start,goal.from]]),todo=[goal.from];let visits=0;
+  for(let i=0;i<todo.length&&!parents.has(end);i++)for(const arc of adjacency.get(key(todo[i]))){visits++;const k=key(arc.to);if(!parents.has(k)){parents.set(k,{parent:key(todo[i]),edge:arc.edge});names.set(k,arc.to);todo.push(arc.to);}}
+  if(!parents.has(end))return{value:null,reachable:[...parents.keys()].map(k=>names.get(k)),costs:{source_edge_reads:source.edges.length,adjacency_visits:visits}};
+  const edges=[],vertices=[goal.to];let cursor=end;while(cursor!==start){const p=parents.get(cursor);edges.push(p.edge);cursor=p.parent;vertices.push(names.get(cursor));}edges.reverse();vertices.reverse();
+  return{value:{from:goal.from,to:goal.to,edges,vertices},costs:{source_edge_reads:source.edges.length,adjacency_visits:visits,emitted_edge_references:edges.length}};
+}
+function checkPath(source,goal,value){
+  try{
+    const old=prepareForest(source);forestGoal(old,goal);
+    ensure(value&&Array.isArray(value.edges)&&Array.isArray(value.vertices),'A path needs edge references and vertex identities.');
+    ensure(key(value.from)===key(goal.from)&&key(value.to)===key(goal.to),'Path endpoints do not prove the requested goal.');
+    ensure(value.vertices.length===value.edges.length+1,'Path vertex and edge counts disagree.');
+    ensure(key(value.vertices[0])===key(goal.from)&&key(value.vertices[value.vertices.length-1])===key(goal.to),'The vertex sequence has the wrong endpoints.');
+    ensure(new Set(value.vertices.map(key)).size===value.vertices.length,'Accepted forest paths must be simple; reduce inverse edges first.');
+    const records=new Map(source.edges.map(e=>[e.id,e])),steps=[];
+    value.edges.forEach((ref,i)=>{ensure(records.has(ref.id),'Referenced original edge '+ref.id+' is absent.');ensure(ref.direction===1||ref.direction===-1,'Edge direction must be 1 or -1.');const e=records.get(ref.id),from=ref.direction===1?e.from:e.to,to=ref.direction===1?e.to:e.from;ensure(key(from)===key(value.vertices[i])&&key(to)===key(value.vertices[i+1]),'Original-edge incidence fails at reference '+ref.id+'.');steps.push({record_id:e.id,from,to});});
+    return{accepted:true,checks:['original edge identity','native incidence','requested endpoints','simple path'],checked_steps:steps};
+  }catch(error){return{accepted:false,reason:error.message};}
+}
+function composePaths(a,b){
+  ensure(key(a.to)===key(b.from),'Path composition needs identical middle vertices.');
+  const refs=[...a.edges,...b.edges],allVertices=[...a.vertices,...b.vertices.slice(1)],edges=[],vertices=[a.from];
+  refs.forEach((ref,i)=>{const last=edges[edges.length-1];if(last&&last.id===ref.id&&last.direction===-ref.direction){edges.pop();vertices.pop();}else{edges.push(clone(ref));vertices.push(clone(allVertices[i+1]));}});
+  return{from:clone(a.from),to:clone(b.to),edges,vertices};
+}
+
+// Native exact rational row semantics.
+function prepareRows(source){
+  ensure(source&&Number.isInteger(source.dimension)&&source.dimension>0&&Array.isArray(source.rows),'A row source needs a positive dimension and a rows array.');
+  const ids=new Set();for(const row of source.rows){ensure(typeof row.id==='string'&&row.id.length&&!ids.has(row.id),'Original row IDs must be nonempty distinct strings.');ids.add(row.id);ensure(Array.isArray(row.values)&&row.values.length===source.dimension,'A native row has the wrong dimension.');vec(row.values);}
+  return{dimension:source.dimension,row_ids:source.rows.map(r=>r.id),rref:canonicalRows(source.rows.map(r=>r.values),source.dimension),visible_premises:source.expose_premises?clone(source.rows):[]};
+}
+function rowGoal(old,goal){ensure(goal&&Array.isArray(goal.vector)&&goal.vector.length===old.dimension,'A row query needs a vector of the declared dimension.');return{vector:strvec(vec(goal.vector))};}
+function rowClosure(old,ps){
+  const goals=ps.map(p=>rowGoal(old,p.goal).vector),missing=old.rref.find(row=>coordinates(goals,row)===null);
+  let gap=null;
+  if(missing){const annihilator=rowCounterexample({dimension:old.dimension,rows:goals.map((values,i)=>({id:'selected_goal_'+i,values}))},{vector:missing});ensure(annihilator&&annihilator.accepted,'Constructor-span separation failed.');gap={kind:'constructor_annihilating_functional',functional:annihilator.assignment,selected_goal_values:annihilator.premise_values,uncovered_goal_value:annihilator.target_value,meaning:'Zero, addition and rational scaling preserve zero under this functional; the uncovered goal has a nonzero value. This is a constructor-coverage gap, not a refutation of the native claim.'};}
+  return{summary:{kind:'rational_constructor_span',generated_basis:canonicalRows(goals,old.dimension),required_basis:clone(old.rref),verified:!missing},uncovered:missing?{vector:clone(missing)}:null,gap_certificate:gap};
+}
+function rowValue(old,coefficients){return{row_ids:clone(old.row_ids),coefficients:strvec(coefficients)};}
+function checkRows(source,goal,value){
+  try{
+    const old=prepareRows(source),q=rowGoal(old,goal);ensure(value&&Array.isArray(value.row_ids)&&Array.isArray(value.coefficients),'Row evidence needs original IDs and rational coefficients.');
+    ensure(value.row_ids.length===value.coefficients.length,'Row ID and coefficient counts disagree.');ensure(new Set(value.row_ids).size===value.row_ids.length,'A row certificate must not repeat an ID.');
+    const rows=new Map(source.rows.map(r=>[r.id,vec(r.values)])),sum=zeroVec(source.dimension),terms=[];
+    value.row_ids.forEach((id,i)=>{ensure(rows.has(id),'Referenced original row '+id+' is absent.');const c=rational(value.coefficients[i]),contribution=rows.get(id).map(x=>Q.mul(c,x));for(let j=0;j<sum.length;j++)sum[j]=Q.add(sum[j],contribution[j]);terms.push({record_id:id,coefficient:Q.text(c),contribution:strvec(contribution)});});
+    ensure(sum.every((x,i)=>Q.eq(x,q.vector[i])),'The exact weighted original rows do not equal the requested vector.');
+    return{accepted:true,checks:['original row identity','exact rational multiplication','coordinate cancellation'],weighted_original_rows:terms,sum:strvec(sum)};
+  }catch(error){return{accepted:false,reason:error.message};}
+}
+function combineRowValues(a,b){
+  const ids=[...a.row_ids];for(const id of b.row_ids)if(!ids.includes(id))ids.push(id);
+  const coefficients=ids.map(id=>Q.add(a.row_ids.includes(id)?a.coefficients[a.row_ids.indexOf(id)]:'0',b.row_ids.includes(id)?b.coefficients[b.row_ids.indexOf(id)]:'0'));
+  return{row_ids:ids,coefficients:strvec(coefficients)};
+}
+function rowCounterexample(source,goal){
+  const old=prepareRows(source),q=rowGoal(old,goal),rr=rref(source.rows.map(r=>r.values),source.dimension);
+  for(let f=0;f<source.dimension;f++)if(!rr.pivots.includes(f)){
+    const x=zeroVec(source.dimension);x[f]=Q.one();rr.pivots.forEach((p,i)=>{x[p]=Q.neg(rr.rows[i][f]);});
+    const value=dot(q.vector,x);if(!Q.eq(value,'0')){
+      const premiseValues=source.rows.map(r=>({record_id:r.id,value:Q.text(dot(r.values,x))}));
+      ensure(premiseValues.every(v=>v.value==='0'),'Nullspace witness failed independent premise checking.');
+      return{accepted:true,kind:'native_nullspace_assignment',assignment:strvec(x),premise_values:premiseValues,target_value:Q.text(value),reason:'Every native premise row evaluates to zero; the target row does not.'};
+    }
+  }
+  return null;
+}
+
+// Positive linear continuity: the certificate is evidence for all |x| < delta.
+function prepareContinuity(source){
+  ensure(source&&Q.cmp(source.slope,'0')>0,'This policy requires a strictly positive rational slope.');
+  const m=source.visible_bound===undefined||source.visible_bound===null?null:Q.text(source.visible_bound);
+  if(m!==null){ensure(Q.cmp(m,'0')>0,'A visible bound must be strictly positive.');ensure(Q.cmp(m,source.slope)>=0,'The declared visible bound is smaller than the native slope.');}
+  return{positive_linear_continuity:true,epsilon_domain:'strictly positive rational values',visible_bound:m};
+}
+function continuityGoal(old,goal){ensure(goal&&Object.prototype.hasOwnProperty.call(goal,'epsilon'),'A continuity query needs epsilon.');ensure(Q.cmp(goal.epsilon,'0')>0,'epsilon must be strictly positive.');return{epsilon:Q.text(goal.epsilon)};}
+function continuityClosure(old,ps){const usable=ps.find(p=>Q.cmp(p.goal.epsilon,'0')>0);return{summary:{kind:'positive_scaling_constructor_orbit',covered:usable?'all strictly positive rational epsilon':'no positive epsilon',verified:Boolean(usable)},uncovered:usable?null:{epsilon:'1'},gap_certificate:usable?null:{kind:'constructor_has_no_leaf',available_producers:0,zero_arity_evidence_constructors:0,meaning:'Positive scaling requires an existing evidence value. A term cannot start without a producer.'}};}
+function checkContinuity(source,goal,value){
+  try{const old=prepareContinuity(source),q=continuityGoal(old,goal);ensure(value&&Q.cmp(value.delta,'0')>0,'A continuity witness needs a strictly positive delta.');const product=Q.mul(source.slope,value.delta);ensure(Q.cmp(product,q.epsilon)<=0,'The stored radius is too large: slope × delta exceeds epsilon.');return{accepted:true,checks:['delta > 0','exact slope × delta ≤ epsilon'],slope:Q.text(source.slope),delta:Q.text(value.delta),product:Q.text(product),epsilon:q.epsilon,native_implication:'|x| < delta implies |a x| < epsilon'};}catch(error){return{accepted:false,reason:error.message};}
+}
+
+// The policy registry is the native proof kernel, not a menu of display styles.
+const policies={};
+policies.forest_paths={
+  label:'Original-edge path evidence',evidenceLabel:'A simple path using exact original edge IDs and incidences',prepare:prepareForest,goal:forestGoal,closure:forestClosure,check:checkPath,
+  constructors:[{name:'identity',label:'Empty path',arity:0,law:'Evidence(u,u)'},{name:'reverse',label:'Reverse a path',arity:1,law:'Evidence(u,v) → Evidence(v,u)'},{name:'compose',label:'Compose and cancel inverse edges',arity:2,law:'Evidence(u,v) × Evidence(v,w) → Evidence(u,w)'}],
+  rank:old=>old.scope==='identities'?0:old.vertices.length-old.components.length,
+  indexSorts:(source,old)=>({vertices:clone(old.vertices),original_edge_ids:source.edges.map(e=>e.id)}),
+  readerData:(old,index)=>({...clone(old),vertices:clone(old.vertices||index.vertices||old.degrees.map(d=>d.vertex)),components:clone(old.components||old.partition)}),
+  seeds:(source,old)=>source.expose_premises?source.edges.map(e=>({id:'premise:'+e.id,goal:{from:e.from,to:e.to},value:{from:e.from,to:e.to,edges:[{id:e.id,direction:1}],vertices:[e.from,e.to]},native_proof:{kind:'visible_original_edge',record_id:e.id}})):[],
+  lift:(source,old,goal)=>{const result=pathFromSource(source,goal);ensure(result.value,'The requested path has no native witness.');return{value:result.value,native_proof:{kind:'native_edge_lookup_and_path_search'},costs:result.costs};},
+  verdict:(old,goal)=>sameComponent(old,goal.from,goal.to),
+  decode:(old,ps,goal)=>{if(old.scope==='identities'&&key(goal.from)!==key(goal.to))return{kind:'outside_scope',reason:'Only identity uses were declared; this new use needs a new coverage check.'};const c=forestClosure(old,claimProducers(ps)),term=c.terms.get(key(goal.from)).get(key(goal.to));return term?{term}: {kind:'no_derivation',reason:'The generated producers do not connect these endpoints.'};},
+  counterexample:(source,goal)=>{const result=pathFromSource(source,goal);if(result.value)return null;const side=new Set(result.reachable.map(key));ensure(side.has(key(goal.from))&&!side.has(key(goal.to)),'Cut endpoints are wrong.');ensure(source.edges.every(e=>side.has(key(e.from))===side.has(key(e.to))),'A native edge crosses the proposed cut.');return{accepted:true,kind:'native_disconnected_cut',side:result.reachable,other_side:source.vertices.filter(v=>!side.has(key(v))),checked_original_edges:source.edges.map(e=>e.id),reason:'No original edge crosses this cut; its endpoints lie on opposite sides.'};},
+  rules:{
+    identity:(args,p,old)=>{const goal=forestGoal(old,{from:p.vertex,to:p.vertex});return{goal,value:{from:p.vertex,to:p.vertex,edges:[],vertices:[p.vertex]}};},
+    reverse:args=>{const a=args[0].value;return{goal:{from:a.to,to:a.from},value:{from:a.to,to:a.from,edges:a.edges.slice().reverse().map(e=>({id:e.id,direction:-e.direction})),vertices:a.vertices.slice().reverse()}};},
+    compose:args=>{const value=composePaths(args[0].value,args[1].value);return{goal:{from:value.from,to:value.to},value};}
+  }
+};
+policies.linear_rows={
+  label:'Exact rational row-cancellation evidence',evidenceLabel:'Original row IDs with coefficients whose weighted sum is the target vector',prepare:prepareRows,goal:rowGoal,closure:rowClosure,check:checkRows,
+  constructors:[{name:'zero',label:'Zero row identity',arity:0,law:'Evidence(0)'},{name:'add',label:'Add row identities',arity:2,law:'Evidence(u) × Evidence(v) → Evidence(u+v)'},{name:'scale',label:'Scale a row identity',arity:1,law:'c ∈ Q; Evidence(u) → Evidence(cu)'}],
+  rank:old=>old.rref.length,
+  indexSorts:(source,old)=>({dimension:old.dimension,original_row_ids:clone(old.row_ids)}),
+  readerData:(old,index)=>({...clone(old),row_ids:clone(old.row_ids||old.row_index_type||index.original_row_ids)}),
+  seeds:(source,old)=>source.expose_premises?source.rows.map((r,i)=>({id:'premise:'+r.id,goal:{vector:strvec(vec(r.values))},value:rowValue(old,source.rows.map((_,j)=>i===j?Q.one():Q.zero())),native_proof:{kind:'visible_original_row',record_id:r.id}})):[],
+  lift:(source,old,goal)=>{const coefficients=coordinates(source.rows.map(r=>r.values),goal.vector);ensure(coefficients!==null,'The requested row identity has no native coefficients.');return{value:rowValue(old,coefficients),native_proof:{kind:'exact_rational_elimination_on_original_rows'},costs:{source_scalar_reads:source.rows.length*source.dimension,emitted_coefficients:coefficients.length}};},
+  verdict:(old,goal)=>coordinates(old.rref,goal.vector)!==null,
+  decode:(old,ps,goal)=>{const cs=coordinates(ps.map(p=>p.goal.vector),goal.vector);if(cs===null)return{kind:'no_derivation',reason:'The target is outside the span of the generated producer goals.'};const terms=[];cs.forEach((c,i)=>{if(!Q.eq(c,'0'))terms.push(Q.eq(c,'1')?reference(ps[i]):{op:'scale',params:{scalar:Q.text(c)},args:[reference(ps[i])]});});let term={op:'zero',params:{},args:[]};if(terms.length){term=terms[0];for(let i=1;i<terms.length;i++)term={op:'add',params:{},args:[term,terms[i]]};}return{term};},
+  counterexample:rowCounterexample,
+  rules:{
+    zero:(args,p,old)=>({goal:{vector:Array(old.dimension).fill('0')},value:rowValue(old,zeroVec(old.row_ids.length))}),
+    add:args=>{const a=args[0],b=args[1];ensure(a.goal.vector.length===b.goal.vector.length,'Added row goals have different dimensions.');return{goal:{vector:a.goal.vector.map((x,i)=>Q.text(Q.add(x,b.goal.vector[i])))},value:combineRowValues(a.value,b.value)};},
+    scale:(args,p)=>{const a=args[0],c=rational(p.scalar);return{goal:{vector:a.goal.vector.map(x=>Q.text(Q.mul(c,x)))},value:{row_ids:clone(a.value.row_ids),coefficients:a.value.coefficients.map(x=>Q.text(Q.mul(c,x)))}};}
+  }
+};
+policies.continuity_linear={
+  label:'Positive linear continuity evidence',evidenceLabel:'A positive delta with a × delta ≤ epsilon',prepare:prepareContinuity,goal:continuityGoal,closure:continuityClosure,check:checkContinuity,
+  constructors:[{name:'scale',label:'Scale tolerance and radius together',arity:1,law:'t > 0; Evidence(epsilon,delta) → Evidence(t epsilon,t delta)'}],
+  rank:()=>1,
+  indexSorts:()=>({}),
+  readerData:old=>({...clone(old),visible_bound:old.visible_bound===undefined?null:old.visible_bound}),
+  seeds:(source,old)=>old.visible_bound===null?[]:[{id:'old_unit',goal:{epsilon:'1'},value:{delta:Q.text(Q.div('1',old.visible_bound))},native_proof:{kind:'visible_upper_bound',bound:old.visible_bound}}],
+  lift:(source,old,goal)=>{ensure(Q.eq(goal.epsilon,'1'),'The native unit-radius solver expects the selected unit goal.');let bound=Q.one(),doublings=0;const tests=[];while(true){const value={delta:Q.text(Q.div('1',bound))},accepted=checkContinuity(source,goal,value).accepted;tests.push({dyadic_bound:Q.text(bound),delta:value.delta,accepted});if(accepted)return{value,native_proof:{kind:'dyadic_radius_search',tests},costs:{native_checker_queries:tests.length,doublings,emitted_rational_values:1}};bound=Q.mul(bound,'2');doublings++;}},
+  verdict:()=>true,
+  decode:(old,ps,goal)=>{if(!ps.length)return{kind:'no_derivation',reason:'No visible positive radius producer is available.'};const p=ps[0],scalar=Q.div(goal.epsilon,p.goal.epsilon);return{term:Q.eq(scalar,'1')?reference(p):{op:'scale',params:{scalar:Q.text(scalar)},args:[reference(p)]}};},
+  counterexample:()=>null,
+  rules:{scale:(args,p)=>{const c=rational(p.scalar);ensure(Q.cmp(c,'0')>0,'Continuity scaling must be strictly positive.');return{goal:{epsilon:Q.text(Q.mul(c,args[0].goal.epsilon))},value:{delta:Q.text(Q.mul(c,args[0].value.delta))}};}}
+};
+
+// Generic design loop. It does not inspect a family name, native data fields,
+// an eventual witness value, or a drawing convention when selecting requests.
+function compile(policyName,source){
+  const policy=policies[policyName];ensure(policy,'Unknown proof policy.');
+  const old=policy.prepare(source),seeds=policy.seeds(source,old).map(s=>({...s,evidence_type:evidenceType(policy,s.goal)}));
+  for(const s of seeds)ensure(policy.check(source,s.goal,s.value).accepted,'Declared visible evidence failed native checking.');
+  const requests=[],trace=[],rank=policy.rank(old);let closure;
+  for(let iteration=0;;iteration++){
+    const ps=[...seeds.map(s=>({...s,origin:'seed'})),...requests.map(s=>({...s,origin:'slot'}))];
+    closure=policy.closure(old,claimProducers(ps));
+    trace.push({iteration,constructor_coverage:clone(closure.summary),uncovered:clone(closure.uncovered),gap_certificate:clone(closure.gap_certificate||null)});
+    if(closure.uncovered===null)break;
+    ensure(requests.length<rank,'The stated finite-height bound was exceeded.');
+    const goal=policy.goal(old,closure.uncovered);requests.push({id:'w'+requests.length,goal,evidence_type:evidenceType(policy,goal)});
+  }
+  const extraction=[];
+  const slots=requests.map(request=>{const lifted=policy.lift(source,old,request.goal),checked=policy.check(source,request.goal,lifted.value);ensure(checked.accepted,'Native extraction returned invalid evidence.');extraction.push({slot:request.id,...(lifted.costs||{})});return{...request,value:clone(lifted.value),native_proof:clone(lifted.native_proof),native_check:checked};});
+  const certificate={schema:'q164-evidence-interface-v1',policy:policyName,source:clone(source),old_data:clone(old),index_sorts:policy.indexSorts(source,old),constructors:clone(policy.constructors),seeds,slots,selection_trace:trace,coverage:clone(closure.summary),rank_bound:rank,
+    generated_interface_type:dependentProduct(slots),status:'constructor-complete relative to the stated available old evidence',information_minimal:false,no_new_mark:slots.length===0,selection_has_source_access:false,selection_receives_evidence_values:false,
+    costs:{coverage_calls:trace.length,new_native_extractions:slots.length,visible_evidence_count:seeds.length,extraction,serialized_evidence_characters:JSON.stringify([...seeds,...slots].map(p=>p.value)).length}};
+  const check=checkInterface(certificate,source);ensure(check.accepted,'The generated interface failed verification.');return certificate;
+}
+
+// Generic native-interface checker. Missing coverage and failed evidence are
+// different failures; neither is silently reported as a native counterexample.
+function checkInterface(certificate,source=certificate.source){
+  const policy=policies[certificate.policy];if(!policy)return{accepted:false,status:'invalid_policy',reason:'Unknown proof policy.'};
+  let old;try{old=policy.prepare(source);}catch(error){return{accepted:false,status:'invalid_source',reason:error.message};}
+  const ps=producers(certificate),checks=ps.map(p=>({producer:p.id,kind:p.origin,goal:p.goal,...policy.check(source,p.goal,p.value)}));
+  let coverage;
+  try{coverage=policy.closure(old,claimProducers(ps));}catch(error){return{accepted:false,status:'stale_interface',reason:error.message,native_checks:checks};}
+  const invalid=checks.filter(c=>!c.accepted),complete=coverage.uncovered===null;
+  return{accepted:invalid.length===0&&complete,status:invalid.length?'stale_native_evidence':complete?'accepted':'incomplete_for_current_uses',
+    native_checks:checks,coverage:coverage.summary,uncovered:coverage.uncovered,
+    reason:invalid.length?'Stored evidence fails on the current native source. The claim may still be true.':complete?'Every stored producer checks, and constructor coverage meets the declared uses.':'The stored producers do not cover all current uses; this is not a native refutation.'};
+}
+
+// The public reader has no original source or native extraction trace. Index
+// names and already-produced evidence are retained explicitly.
+function exportReader(certificate){
+  const fields=p=>({id:p.id,origin:p.origin,goal:clone(p.goal),evidence_type:clone(p.evidence_type),value:clone(p.value)});
+  return{schema:'q164-evidence-reader-v1',policy:certificate.policy,old_data:clone(certificate.old_data),index_sorts:clone(certificate.index_sorts||{}),constructors:clone(certificate.constructors),seeds:certificate.seeds.map(fields),slots:certificate.slots.map(fields),coverage:clone(certificate.coverage),rank_bound:certificate.rank_bound,
+    generated_interface_type:clone(certificate.generated_interface_type||dependentProduct(certificate.slots)),status:certificate.status||'constructor-complete relative to the stated available old evidence',information_minimal:false,no_new_mark:certificate.slots.length===0};
+}
+function normalizedReader(reader){
+  ensure(reader&&reader.schema==='q164-evidence-reader-v1','Expected a source-free public reader.');
+  ensure(!Object.prototype.hasOwnProperty.call(reader,'source'),'The public reader must omit the original source.');
+  const policy=policies[reader.policy];ensure(policy,'Unknown proof policy.');
+  ensure(reader.old_data&&typeof reader.old_data==='object','The public reader needs its old observations.');
+  ensure(Array.isArray(reader.constructors),'The public reader needs constructor descriptors.');
+  const signature=xs=>xs.map(c=>String(c.name)+':'+String(c.arity)).sort().join('|');
+  ensure(signature(reader.constructors)===signature(policy.constructors),'The declared constructor signatures do not match this proof policy.');
+  for(const kind of ['seeds','slots']){
+    ensure(Array.isArray(reader[kind]),'The public reader needs an array of '+kind+'.');
+    const ids=new Set();
+    for(const p of reader[kind]){
+      ensure(p&&typeof p.id==='string'&&p.id&&!ids.has(p.id),'Producer IDs must be distinct nonempty strings within '+kind+'.');ids.add(p.id);
+      ensure(p.goal!==undefined&&p.value!==undefined,'Every producer needs a goal and an evidence value.');
+    }
+  }
+  return{...reader,old_data:policy.readerData(reader.old_data,reader.index_sorts||{})};
+}
+
+// Generic SOURCE-FREE term evaluator. It cannot call the native checker or
+// solver: its complete input is the exported public reader and a term.
+function evaluate(reader,term){
+  const certificate=normalizedReader(reader);
+  const policy=policies[certificate.policy],ps=producers(certificate),byId=new Map(ps.map(p=>[p.origin+':'+p.id,p])),trace=[],memo=new Map();
+  function visit(t){
+    const signature=key(t);if(memo.has(signature))return memo.get(signature);
+    let output,label,inputs=[],params={};
+    if(Object.prototype.hasOwnProperty.call(t,'slot')||Object.prototype.hasOwnProperty.call(t,'seed')){
+      const origin=Object.prototype.hasOwnProperty.call(t,'slot')?'slot':'seed',id=t[origin],p=byId.get(origin+':'+id);ensure(p,'Unknown evidence producer '+id+'.');output={goal:clone(p.goal),value:clone(p.value)};label=origin+' '+id;
+    }else{
+      const descriptor=policy.constructors.find(c=>c.name===t.op);ensure(descriptor&&policy.rules[t.op],'Unknown evidence constructor.');ensure(Array.isArray(t.args)&&t.args.length===descriptor.arity,'Constructor arity mismatch.');const args=t.args.map(visit);inputs=args.map(a=>a.node);params=t.params||{};output=policy.rules[t.op](args,params,certificate.old_data);label=descriptor.label;
+    }
+    const node='n'+trace.length;
+    const result={node,...output,evidence_type:evidenceType(policy,output.goal)};
+    trace.push({...result,operator:label,params:clone(params),inputs,rule_constructed:true,accepted:null,native_check:{status:'pending_native_audit'}});memo.set(signature,result);return result;
+  }
+  const result=visit(term);return{...result,trace,produced:true,constructor_nodes:trace.filter(n=>!n.operator.startsWith('slot ')&&!n.operator.startsWith('seed ')).length};
+}
+
+function readFromMarks(publicReader,query){
+  const certificate=normalizedReader(publicReader);
+  const policy=policies[certificate.policy];let goal;
+  try{goal=policy.goal(certificate.old_data,query);}catch(error){return{policy:certificate.policy,query:clone(query),status:'invalid_query',produced:false,accepted:null,reason:error.message};}
+  const oldVerdict=policy.verdict(certificate.old_data,goal);
+  const decoded=policy.decode(certificate.old_data,claimProducers(producers(certificate)),goal);
+  if(!decoded.term)return{policy:certificate.policy,query:goal,status:decoded.kind==='outside_scope'?'outside_scope':'no_constructor_derivation',produced:false,accepted:null,old_verdict:oldVerdict,reason:decoded.reason};
+  const result=evaluate(certificate,decoded.term),sameGoal=key(policy.goal(certificate.old_data,result.goal))===key(goal);ensure(sameGoal,'The constructor term produced a different goal.');
+  return{policy:certificate.policy,query:goal,status:'evidence_constructed',produced:true,accepted:null,pending_native_audit:true,old_verdict:oldVerdict,term:decoded.term,evidence_type:evidenceType(policy,goal),evidence:result.value,evaluation_trace:result.trace,
+    costs:{evaluated_nodes:result.trace.length,constructor_nodes:result.constructor_nodes,native_source_reads:0,native_solver_calls:0,emitted_evidence_characters:JSON.stringify(result.value).length},reason:'The public marks produced a native evidence value without reading the original source. Native audit is still required.'};
+}
+
+// Separate native audit. This stage is allowed to inspect the original source.
+function auditEvidence(source,result){
+  const policy=policies[result.policy];ensure(policy,'Unknown proof policy.');
+  if(!result.produced)return{...result,accepted:false,pending_native_audit:false,reason:result.reason+' No positive evidence value was produced for audit.'};
+  const trace=result.evaluation_trace.map(n=>{const checked=policy.check(source,n.goal,n.value);return{...n,accepted:checked.accepted,native_check:checked};});
+  const finalCheck=policy.check(source,result.query,result.evidence),accepted=finalCheck.accepted&&trace.every(n=>n.accepted);
+  return{...result,status:accepted?'evidence_accepted':'native_evidence_rejected',accepted,pending_native_audit:false,evaluation_trace:trace,native_check:finalCheck,
+    audit_costs:{independent_node_checks:trace.length,independent_final_checks:1},reason:accepted?'The independently audited native evidence proves the requested claim.':'The native audit rejected this evidence. The claim may still be true.'};
+}
+
+function read(certificate,query,source=certificate.source){
+  const publicReader=exportReader(certificate),result=readFromMarks(publicReader,query);
+  if(result.status==='invalid_query')return result;
+  const interfaceCheck=checkInterface(certificate,source);
+  if(!interfaceCheck.accepted)return{...result,status:interfaceCheck.status,accepted:false,interface_check:interfaceCheck,reason:interfaceCheck.reason};
+  if(result.produced)return{...auditEvidence(source,result),interface_check:interfaceCheck};
+  if(result.status==='outside_scope')return{...result,accepted:false,interface_check:interfaceCheck};
+  const counterexample=policies[certificate.policy].counterexample(source,result.query);
+  return{...result,status:counterexample&&counterexample.accepted?'native_refutation':'no_constructor_derivation',accepted:false,interface_check:interfaceCheck,counterexample,
+    reason:counterexample?counterexample.reason:result.reason};
+}
+
+const pathSource={vertices:[1,2,3,4],edges:[{id:'edge1',from:1,to:2},{id:'edge2',from:2,to:3},{id:'edge3',from:3,to:4}],scope:'all'};
+const changedPath={vertices:[1,2,3,4],edges:[{id:'edge1',from:1,to:3},{id:'edge2',from:2,to:3},{id:'edge3',from:2,to:4}],scope:'all'};
+const rowSource={dimension:2,rows:[{id:'row1',values:['1','1']},{id:'row2',values:['1','-1']}]};
+const changedRows={dimension:2,rows:[{id:'row1',values:['1','-1']},{id:'row2',values:['1','1']}]};
+const rankLossRows={dimension:2,rows:[{id:'row1',values:['1','1']},{id:'row2',values:['2','2']}]};
+const presets=[
+  {name:'Paths · identical old readings, different original evidence',policy:'forest_paths',source:pathSource,query:{from:1,to:4},changed_source:changedPath},
+  {name:'Rows · generated coefficient obligations',policy:'linear_rows',source:rowSource,query:{vector:['3','5']},changed_source:changedRows},
+  {name:'Continuity · generated unit-scale evidence',policy:'continuity_linear',source:{slope:'2',visible_bound:null},query:{epsilon:'1/10'},changed_source:{slope:'100',visible_bound:null}},
+  {name:'No new slot · identity-only path uses',policy:'forest_paths',source:{...clone(pathSource),scope:'identities'},query:{from:1,to:1},changed_source:pathSource},
+  {name:'No new slot · original graph premises visible',policy:'forest_paths',source:{...clone(pathSource),expose_premises:true},query:{from:2,to:4},changed_source:{...clone(changedPath),expose_premises:true}},
+  {name:'No new slot · original row premises visible',policy:'linear_rows',source:{...clone(rowSource),expose_premises:true},query:{vector:['3','5']},changed_source:{...clone(changedRows),expose_premises:true}},
+  {name:'No new slot · continuity bound already visible',policy:'continuity_linear',source:{slope:'2',visible_bound:'100'},query:{epsilon:'7/3'},changed_source:{slope:'200',visible_bound:'256'}},
+  {name:'Native refutation · disconnected endpoints',policy:'forest_paths',source:{vertices:[1,2,3,4],edges:[{id:'edge1',from:1,to:2},{id:'edge3',from:3,to:4}],scope:'all'},query:{from:1,to:4},changed_source:pathSource},
+  {name:'Native refutation · target outside the row space',policy:'linear_rows',source:rankLossRows,query:{vector:['1','0']},changed_source:rowSource},
+  {name:'No new slot · the zero row space',policy:'linear_rows',source:{dimension:2,rows:[{id:'row1',values:['0','0']}]},query:{vector:['0','0']},changed_source:rowSource},
+  {name:'Same sufficient mark · different continuous sources',policy:'continuity_linear',source:{slope:'3'},query:{epsilon:'1'},changed_source:{slope:'7/2'}}
+];
+
+function selfTest(){
+  const failures=[],records=[];let checks=0;
+  const expect=(test,message)=>{checks++;if(!test)failures.push(message);};
+  for(const p of presets){const c=compile(p.policy,p.source),r=read(c,p.query);expect(checkInterface(c).accepted,p.name+': generated interface invalid');const expectedRefutation=p.name.startsWith('Native refutation');expect(expectedRefutation?r.status==='native_refutation':r.accepted,p.name+': wrong query result');if(p.name.startsWith('No new slot'))expect(c.slots.length===0,p.name+': added an unnecessary slot relative to the supplied producers');records.push({name:p.name,slots:c.slots.length,seeds:c.seeds.length,status:r.status});}
+  const g1=compile('forest_paths',pathSource),g2=compile('forest_paths',changedPath);
+  expect(key(g1.old_data)===key(g2.old_data),'Control trees should have identical old readings');
+  expect(!checkInterface(g1,changedPath).accepted,'Old edge references should fail on the changed tree');
+  expect(read(g2,{from:1,to:4}).accepted,'Changed tree must have a fresh accepted path');
+  const pathRead=read(g1,{from:2,to:4});expect(pathRead.accepted&&key(pathRead.evidence.vertices)==='[2,3,4]','Composed path must cancel inverse edges and recover the native simple path');
+  const identity=compile('forest_paths',{...clone(pathSource),scope:'identities'});
+  expect(read(identity,{from:1,to:4}).status==='outside_scope','An undeclared endpoint use must not be silently licensed');
+  expect(checkInterface(identity,pathSource).status==='incomplete_for_current_uses','Expanded use requires new constructor coverage');
+  const a=compile('linear_rows',rowSource),b=compile('linear_rows',changedRows);
+  expect(key(a.old_data)===key(b.old_data),'Control row systems should have identical old readings');
+  expect(!checkInterface(a,changedRows).accepted,'Old coefficients should fail on the changed row system');
+  expect(read(b,{vector:['3','5']}).accepted,'Changed rows should support newly extracted coefficients');
+  expect(read(a,{vector:['0','0']}).accepted,'The zero-row constructor should require no new slot');
+  const c=compile('continuity_linear',{slope:'2',visible_bound:null});
+  expect(!checkInterface(c,{slope:'5',visible_bound:null}).accepted,'A stale radius must be rejected even though continuity remains true');
+  const cr=read(c,{epsilon:'1/10'});expect(cr.accepted&&cr.evidence.delta==='1/20','Positive scaling must compute the exact radius');
+  expect(read(c,{epsilon:'0'}).status==='invalid_query','Nonpositive epsilon is outside the policy');
+  const c3=compile('continuity_linear',{slope:'3'}),c35=compile('continuity_linear',{slope:'7/2'});
+  expect(c3.slots[0].value.delta==='1/4'&&key(c3.slots[0].value)===key(c35.slots[0].value),'Different native slopes must be able to produce the same sufficient mark');
+  for(const p of presets.slice(0,3)){
+    const certificate=compile(p.policy,p.source),publicReader=exportReader(certificate),policy=policies[p.policy];
+    expect(!Object.prototype.hasOwnProperty.call(publicReader,'source'),'Public reader must omit the original source');
+    expect([...publicReader.seeds,...publicReader.slots].every(s=>!Object.prototype.hasOwnProperty.call(s,'native_proof')),'Public reader must omit extraction traces');
+    const saved={};for(const name of ['prepare','lift','check','counterexample']){saved[name]=policy[name];policy[name]=()=>{throw new Error('Forbidden native source access from public reader: '+name);};}
+    let produced;
+    try{produced=readFromMarks(publicReader,p.query);}catch(error){failures.push(error.message);}finally{Object.assign(policy,saved);}
+    expect(produced&&produced.produced&&produced.pending_native_audit&&produced.accepted===null,p.name+': source-free reader did not produce pending evidence');
+    if(produced)expect(auditEvidence(p.source,produced).accepted,p.name+': source-free value failed separate native audit');
+  }
+  expect(Q.text(Q.add('9007199254740993/7','1/7'))==='9007199254740994/7','Rational arithmetic must stay exact beyond machine integers');
+  return{ok:!failures.length,checks,presets:records,failures};
+}
+globalThis.Q164Evidence=Object.freeze({rational:Q,linear:{rref,solve,coordinates},policies,compile,checkInterface,evaluate,exportReader,readFromMarks,auditEvidence,export_reader:exportReader,read_from_marks:readFromMarks,audit_evidence:auditEvidence,read,presets:clone(presets),selfTest});
+
+if(typeof document==='undefined')return;
+
+// One renderer for native values, requests, rules and dependency diagrams.
+const $=id=>document.getElementById(id),escape=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let certificate=null,reading=null,selected=0;
+function record(value,depth=0){
+  if(value===null)return'<span class="mono">null</span>';
+  if(typeof value!=='object')return'<span class="mono">'+escape(typeof value==='string'?value:JSON.stringify(value))+'</span>';
+  if(Array.isArray(value)){
+    if(!value.length)return'<span class="mono">[]</span>';
+    if(value.every(x=>x===null||typeof x!=='object'))return'<span class="mono">['+value.map(x=>escape(JSON.stringify(x))).join(', ')+']</span>';
+    return'<table class="record"><tbody>'+value.map((v,i)=>'<tr><th>'+i+'</th><td>'+record(v,depth+1)+'</td></tr>').join('')+'</tbody></table>';
+  }
+  return'<table class="record"><tbody>'+Object.entries(value).map(([k,v])=>'<tr><th>'+escape(k)+'</th><td>'+record(v,depth+1)+'</td></tr>').join('')+'</tbody></table>';
+}
+function table(headers,rows){return'<div class="table-wrap"><table><thead><tr>'+headers.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function status(text,kind='good'){return'<div class="status '+(kind==='bad'?'error':kind==='warn'?'warning':'')+'">'+text+'</div>';}
+function showError(error){$('error').textContent=error.message||String(error);$('error').classList.remove('hidden');}
+function clearError(){$('error').classList.add('hidden');}
+function currentSource(){return JSON.parse($('source').value);}
+function policyDescription(policy){return'<p><strong>'+escape(policy.label)+'</strong></p><p class="small">Accepted evidence: '+escape(policy.evidenceLabel)+'.</p><ul class="rule-list">'+policy.constructors.map(r=>'<li><strong>'+escape(r.label)+'</strong><br><code>'+escape(r.law)+'</code></li>').join('')+'</ul>';}
+function renderProducers(ps){return ps.length?table(['ID','Generated goal','Dependent evidence request','Native value','Extraction or premise reference'],ps.map(p=>[escape(p.id),record(p.goal),record(p.evidence_type),record(p.value),p.native_proof===undefined?'<span class="small">Not retained in the public reader.</span>':record(p.native_proof)])):'<p class="empty">None.</p>';}
+function renderInterfaceType(c){$('interface-type').innerHTML=record({generated_interface_type:c.generated_interface_type||dependentProduct(c.slots),status:c.status,information_minimal:c.information_minimal===undefined?false:c.information_minimal,no_new_mark:c.slots.length===0});}
+function renderInterface(){
+  $('policy-description').innerHTML=policyDescription(policies[certificate.policy]);
+  renderInterfaceType(certificate);
+  $('old-data').innerHTML=record(certificate.old_data);
+  $('coverage').innerHTML=record(certificate.coverage);
+  $('selection-trace').innerHTML=table(['Stage','Constructor coverage','First uncovered goal','Verified constructor gap'],certificate.selection_trace.map(t=>[String(t.iteration),record(t.constructor_coverage),t.uncovered===null?'<span class="badge good">no uncovered goal</span>':record(t.uncovered),record(t.gap_certificate)]));
+  $('slots').innerHTML=certificate.slots.length?renderProducers(certificate.slots):status('No new evidence slot was needed under the declared visible producers and constructors.');
+  $('seeds').innerHTML=renderProducers(certificate.seeds);
+  $('public-reader').value=JSON.stringify(exportReader(certificate),null,2);
+  const stats=[['Requested native slots',certificate.slots.length],['Existing producers',certificate.seeds.length],['Coverage calls',certificate.costs.coverage_calls],['Height bound',certificate.rank_bound],['Evidence characters',certificate.costs.serialized_evidence_characters]];
+  $('construction-status').innerHTML=status('Sufficient interface constructed. Claim-generator selection finished before the '+certificate.slots.length+' new native extraction'+(certificate.slots.length===1?'':'s')+'.')+'<div class="stats">'+stats.map(([label,value])=>'<div class="stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join('')+'</div>';
+}
+function dagSvg(trace){
+  if(!trace.length)return'<p class="empty">No evidence-construction DAG was produced.</p>';
+  const levels=new Map(),byLevel=[];
+  for(const node of trace){const level=node.inputs.length?1+Math.max(...node.inputs.map(id=>levels.get(id))):0;levels.set(node.node,level);if(!byLevel[level])byLevel[level]=[];byLevel[level].push(node);}
+  const max=Math.max(...byLevel.map(a=>a.length)),width=Math.max(520,max*210),height=byLevel.length*105+35,positions=new Map();
+  byLevel.forEach((nodes,level)=>nodes.forEach((node,i)=>positions.set(node.node,{x:(i+.5)*width/nodes.length,y:level*105+20})));
+  let svg='<div class="dag-wrap"><svg class="dag" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Generic proof-operation dependency DAG"><defs><marker id="proof-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c94a5"/></marker></defs>';
+  for(const node of trace){const p=positions.get(node.node);for(const input of node.inputs){const a=positions.get(input);svg+='<path class="edge" marker-end="url(#proof-arrow)" d="M '+a.x+' '+(a.y+62)+' L '+p.x+' '+(p.y-2)+'"/>';}}
+  for(const node of trace){const p=positions.get(node.node),label=node.operator.length>23?node.operator.slice(0,21)+'…':node.operator,verdict=node.accepted===null?'audit pending':node.accepted?'accepted':'rejected';svg+='<g><rect class="node '+(!node.inputs.length?'leaf':'')+'" x="'+(p.x-94)+'" y="'+p.y+'" width="188" height="62" rx="7"/><text x="'+p.x+'" y="'+(p.y+22)+'" text-anchor="middle">'+escape(node.node)+' · '+verdict+'</text><text x="'+p.x+'" y="'+(p.y+43)+'" text-anchor="middle">'+escape(label)+'</text></g>';}
+  return svg+'</svg></div>';
+}
+function renderReading(){
+  const r=reading;
+  const good=r.status==='evidence_accepted',bad=r.status==='native_refutation',kind=good?'good':bad?'bad':'warn';
+  const labels={evidence_constructed:'Evidence produced from marks; native audit pending',evidence_accepted:'Native evidence accepted',native_refutation:'Native claim refuted',outside_scope:'Use outside the declared scope',invalid_query:'Invalid query',invalid_source:'Invalid native premises',stale_native_evidence:'Old native evidence rejected',incomplete_for_current_uses:'Old interface does not cover current uses',stale_interface:'Old interface cannot be reused',no_constructor_derivation:'No constructor derivation produced',native_evidence_rejected:'Constructed native evidence rejected'};
+  $('reader-status').innerHTML=status('<strong>'+escape(labels[r.status]||r.status)+'.</strong> '+escape(r.reason||''),kind);
+  $('old-verdict').innerHTML=Object.prototype.hasOwnProperty.call(r,'old_verdict')?'<p><strong>Conclusion from the compiled old reading:</strong> <span class="badge '+(r.old_verdict?'good':'bad')+'">'+(r.old_verdict?'claim holds':'claim does not hold')+'</span></p><p class="small">This old verdict is displayed separately from the evidence the reader has to construct. It refers to the compiled old source.</p>':'';
+  $('source-check').innerHTML=r.interface_check?'<details><summary>Current-source interface validation</summary>'+record(r.interface_check)+'</details>':'';
+  $('native-result').innerHTML=r.evidence?'<h3>Produced native evidence</h3>'+record(r.evidence)+(r.native_check?'<details><summary>Independent native check</summary>'+record(r.native_check)+'</details>':'<p class="small">This produced value has not yet been audited against the current native source.</p>'):r.counterexample?'<h3>Checked native refutation evidence</h3>'+record(r.counterexample):'<p class="small">No native conclusion is inferred merely from missing or rejected constructor evidence.</p>';
+  const trace=r.evaluation_trace||[];$('dag').innerHTML=dagSvg(trace);
+  $('evaluation-trace').innerHTML=trace.length?table(['Node and rule','Input node references','Goal','Exact native value','Native acceptance'],trace.map(n=>[escape(n.node)+'<br><strong>'+escape(n.operator)+'</strong><br>'+record(n.params),record(n.inputs),record(n.goal),record(n.value),'<span class="badge '+(n.accepted===null?'warn':n.accepted?'good':'bad')+'">'+(n.accepted===null?'audit pending':n.accepted?'accepted':'rejected')+'</span><details><summary>Check</summary>'+record(n.native_check)+'</details>'])):'';
+  $('term').textContent=r.term?JSON.stringify(r.term,null,2):'No construction term was emitted.';
+  $('full-certificate').textContent=JSON.stringify({certificate,public_reader:JSON.parse($('public-reader').value),reading:r},null,2);
+}
+function construct(){try{clearError();const preset=presets[selected];certificate=compile(preset.policy,currentSource());renderInterface();performRead();}catch(error){showError(error);}}
+function marks(){const publicReader=JSON.parse($('public-reader').value);normalizedReader(publicReader);return publicReader;}
+function syncPublicView(publicReader){
+  if(certificate&&key(publicReader)===key(exportReader(certificate))){renderInterface();return;}
+  $('policy-description').innerHTML=policyDescription(policies[publicReader.policy]);
+  renderInterfaceType(publicReader);
+  $('old-data').innerHTML=record(publicReader.old_data);$('coverage').innerHTML=record(publicReader.coverage);
+  $('slots').innerHTML=publicReader.slots.length?renderProducers(publicReader.slots):status('The supplied public reader has no new evidence slots.');
+  $('seeds').innerHTML=renderProducers(publicReader.seeds);
+  $('selection-trace').innerHTML='<p class="note">Imported or edited public reader. A source-free export does not retain the native extraction or construction trace; no new extraction is claimed here.</p>';
+  $('construction-status').innerHTML=status('Displaying the supplied public reader. Its emitted evidence remains pending native audit. The source field is separate.','warn');
+}
+function produceOnly(){try{clearError();const publicReader=marks();syncPublicView(publicReader);reading=readFromMarks(publicReader,JSON.parse($('query').value));renderReading();}catch(error){showError(error);}}
+function auditProduced(){try{clearError();ensure(reading&&reading.produced,'Produce an evidence value from the marks first.');reading=auditEvidence(currentSource(),reading);renderReading();}catch(error){showError(error);}}
+function performRead(){try{clearError();ensure(certificate,'Construct an interface first.');const publicReader=marks();syncPublicView(publicReader);reading=read(publicReader,JSON.parse($('query').value),currentSource());renderReading();}catch(error){showError(error);}}
+function loadPreset(){selected=Number($('preset').value);const p=presets[selected];$('source').value=JSON.stringify(p.source,null,2);$('query').value=JSON.stringify(p.query,null,2);$('policy-description').innerHTML=policyDescription(policies[p.policy]);construct();}
+function changeSource(){try{ensure(certificate,'Construct an interface first.');$('source').value=JSON.stringify(presets[selected].changed_source,null,2);checkCurrent();}catch(error){showError(error);}}
+function checkCurrent(){try{clearError();ensure(certificate,'Construct an interface first.');const publicReader=marks();syncPublicView(publicReader);const checked=checkInterface(publicReader,currentSource());reading=read(publicReader,JSON.parse($('query').value),currentSource());renderReading();$('construction-status').innerHTML=status('<strong>'+escape(checked.accepted?'Stored interface still checks.':'Stored interface cannot be reused as stated.')+'</strong> '+escape(checked.reason),checked.accepted?'good':'warn')+'<details open><summary>Exact validation result</summary>'+record(checked)+'</details>';}catch(error){showError(error);}}
+function exportAll(){try{ensure(certificate,'Construct an interface first.');const payload={certificate,public_reader:marks(),current_source:currentSource(),reading},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download='q164_'+certificate.policy+'_evidence.json';document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){showError(error);}}
+$('preset').innerHTML=presets.map((p,i)=>'<option value="'+i+'">'+escape(p.name)+'</option>').join('');
+$('load').addEventListener('click',loadPreset);$('construct').addEventListener('click',construct);$('produce').addEventListener('click',produceOnly);$('audit').addEventListener('click',auditProduced);$('read').addEventListener('click',performRead);$('change').addEventListener('click',changeSource);$('check').addEventListener('click',checkCurrent);$('export').addEventListener('click',exportAll);
+loadPreset();
+})();
+</script>
+</body>
+</html>

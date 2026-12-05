@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Which graphical choices now return native witnesses, and what still has to be designed | [Nine submissions, reviews and frontier decisions](docs/research/responses/incorporated/bundle-1595e0a/README.md) |
 | How scoped answers relate to the promised design decisions | [Eight original responses, independent checks and formulation audit](docs/research/responses/incorporated/bundle-e466b5a/README.md) |
 | From native questions to graphical operations, proof marks and trustworthy readings | [Seven submissions, checks and frontier decisions](docs/research/responses/incorporated/bundle-f969017/README.md) |
 | Designing proof panels, witness choices, instance languages, inspections and reusable selections | [Nine responses and frontier decisions](docs/research/responses/incorporated/bundle-253aed4/README.md) |

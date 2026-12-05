@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q169 — Choosing path geometry from native semantics</title>
+<style>
+:root{--ink:#172b42;--muted:#506177;--blue:#245b9b;--green:#087653;--red:#a3333a;--line:#d8e0e9;--paper:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);font-size:16px;line-height:1.5}header{background:#12283f;color:#fff;padding:28px max(24px,calc((100vw - 1320px)/2));border-bottom:5px solid #65b5a0}header .eyebrow{font-size:13px;letter-spacing:.13em;font-weight:700;color:#a8d8ce}h1{font-size:clamp(26px,3vw,38px);line-height:1.17;margin:8px 0 12px;font-weight:700}header p{max-width:920px;color:#deE7f1;margin:0;font-size:17px}main{max-width:1368px;margin:auto;padding:26px 24px 52px}h2{font-size:21px;line-height:1.3;margin:0 0 14px}h3{font-size:17px;margin:18px 0 10px}p{margin:10px 0}label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}select,input,textarea,button{font:inherit}select,input,textarea{width:100%;border:1px solid #afbfce;border-radius:6px;padding:10px 11px;background:white;color:var(--ink)}select:focus,input:focus,textarea:focus,button:focus-visible{outline:3px solid #6aaade;outline-offset:2px}button{border:1px solid var(--blue);border-radius:6px;padding:9px 14px;background:var(--blue);color:white;font-size:14px;font-weight:650;cursor:pointer}button.secondary{background:white;color:var(--blue);border-color:#b7c8db}button:hover{filter:brightness(.95)}.top-controls{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px;background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:22px}.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}.card{padding:23px;background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:22px;min-width:0}.muted,.caption{color:var(--muted);font-size:14px}.caption{border-top:1px solid var(--line);padding-top:12px}.tag{display:inline-block;background:#edf2f8;color:var(--blue);padding:4px 9px;border-radius:4px;font-size:13px;font-weight:650;margin-bottom:10px}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row>div{flex:1;min-width:120px}.buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.word-fields{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}.word-fields input{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.result{border-left:5px solid var(--blue);padding:19px 21px;background:white;border-radius:7px;margin:0 0 22px}.result.accepted{border-left-color:var(--green);background:#f1faf6}.result.denied{border-left-color:var(--red);background:#fff6f6}.result h2{margin-bottom:10px}.accepted{color:var(--green)}.denied{color:var(--red)}.counts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}.counts div{border:1px solid var(--line);padding:9px;border-radius:6px}.counts strong{display:block;font-size:20px}.counts span{font-size:12px;color:var(--muted);line-height:1.2;display:block}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#f4f7fa;font-weight:650}td code{font-size:13px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#eaf0f6;border-radius:3px;padding:2px 4px;overflow-wrap:anywhere;font-size:.92em}details{border-top:1px solid var(--line);padding-top:14px;margin-top:17px}summary{font-weight:650;cursor:pointer}textarea{font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;min-height:300px;margin-top:14px}.edge-label{font-family:ui-monospace,SFMono-Regular,monospace;font-size:17px;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:white;stroke-width:6px;stroke-linejoin:round}.node-label{font-size:18px;text-anchor:middle;fill:var(--ink)}.face-label{font-size:17px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:white;stroke-width:8px}.face-label.denied{fill:var(--red)}#graph svg{display:block;width:100%;height:auto;max-height:430px}.proof{margin-bottom:22px}.proof table code{background:transparent}.notice{font-size:14px;background:#eef3f8;padding:13px;border-radius:6px}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}.section-label{text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.09em;color:var(--muted);margin-bottom:8px}@media(max-width:920px){.grid{grid-template-columns:1fr}.top-controls{grid-template-columns:1fr}.counts{grid-template-columns:repeat(3,1fr)}main{padding:18px 14px}header{padding:22px 18px}.card{padding:18px}}@media print{header{background:white;color:var(--ink)}header p{color:var(--muted)}button,.top-controls{display:none}.grid{display:block}.card,.result{break-inside:avoid}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Q169 · OFFLINE EXACT EXPLORER</div><h1>Which path reading does the source license?</h1><p>Choose a native source and a reader task. Enter new words, inspect the recovered witnesses, or edit the source itself. The page computes the consequences; equal endpoints and visible regions do not supply missing laws.</p></header>
+<main>
+<div class="top-controls"><div><label for="source">Native source</label><select id="source"></select></div><div><label for="task">What may the reader do?</label><select id="task"><option value="compare">Compare histories by native equations</option><option value="witness">Select one native path</option><option value="full_homotopy">Use ordinary homotopy and reverse paths</option></select></div></div>
+<div class="grid"><div>
+<section class="card"><div class="section-label">Native graph</div><span id="source-kind" class="tag"></span><h2 id="source-title"></h2><div id="graph"></div><p id="graph-caption" class="caption"></p></section>
+<section class="card"><div class="section-label">Native query</div><h2>Read or compare paths</h2><div class="row"><div><label for="start">Initial interface</label><select id="start"></select></div><div><label for="target">Route target</label><select id="target"></select></div><button id="find-route" type="button">Find a native route</button></div><div id="route-certificate"></div><div class="word-fields"><div><label for="left">Left word / candidate U</label><input id="left" spellcheck="false" autocomplete="off"></div><div><label for="right">Right word / candidate V</label><input id="right" spellcheck="false" autocomplete="off"></div></div><p class="muted">Separate names by spaces, or enter a JSON array. An empty field denotes ε. In the reverse-path task, <code>~name</code> denotes a formal reverse requiring a native decoder.</p><div class="buttons"><button id="run" type="button">Check the selected reading</button><button id="choose-left" class="secondary" type="button">Select U as witness</button><button id="choose-right" class="secondary" type="button">Select V as witness</button></div><h3>Probe a stronger reading</h3><div id="probes" class="buttons"></div></section>
+<section class="card"><div class="section-label">Supplied data</div><h2>Edit the native source</h2><p class="muted">This editor accepts native types, primitive steps, bit-program expressions or path equations. It accepts no source labels that choose a drawing convention. Changes are local to this page.</p><details><summary>Native source JSON and compilation</summary><label for="source-json" class="muted">Source JSON</label><textarea id="source-json" spellcheck="false"></textarea><div class="buttons"><button id="compile-source" type="button">Compile edited source</button><button id="restore-source" class="secondary" type="button">Restore selected fixture</button></div><p id="editor-status" class="muted"></p><p class="notice">Equality compilation uses shortlex orientation and complete typed overlap checks for presentations, or finite function closure for programs. The browser limit is 5 bits per interface, 16 interfaces, 64 generators and 3,000 derived arrows. A failed equality admission leaves graph witnesses available. Inverse search for an edited infinite presentation is bounded and may return unknown.</p></details></section>
+</div><div>
+<section id="result" class="result" aria-live="polite"></section>
+<section class="card"><div class="section-label">Derived evidence</div><h2>What changed the permission?</h2><div id="counts" class="counts"></div><div id="certificate-status"></div><h3>Full reverse-path decoder</h3><p id="groupoid-status"></p><details><summary>Source-derived cycle attachment</summary><div id="attachment"></div></details><details><summary>Native primitive steps and computed tables</summary><p class="muted">In a program table, integer bit i is the register at index i. Bit 0 is the least significant bit. The query table below shows explicit bit arrays.</p><div id="native-steps"></div></details><details><summary>Derived native equations</summary><div id="rule-list"></div></details><details><summary>Formal reverse decoders or obstruction</summary><div id="inverse-list"></div></details></section>
+<section class="card"><div class="section-label">Recoverable native witnesses</div><h2>Proof and counterexample readback</h2><div id="proofs"></div><div id="valuation-table"></div><div class="buttons"><button id="download" class="secondary" type="button">Download current result JSON</button></div></section>
+</div></div>
+<footer><p>This self-contained file makes no network requests. Display placement uses directed graph layers or a graph-derived cycle/circular order. Interiors are never silently promoted to native states. Ordinary homotopy here is operated through formal edge words and native relation cells, with every reverse decoded when the groupoid condition is certified.</p><p>The accompanying Python compiler has a wider configurable resource budget. The browser kernel, interface source, fixture generator and verification transcripts are supplied with the report.</p></footer>
+</main>
+<script id="q169-data" type="application/json">[{"id":"recorded_diamond","title":"Recorded one-shot events","source":{"kind":"presentation","objects":["00","01","10","11"],"generators":[{"name":"a_00","src":"00","dst":"10"},{"name":"b_00","src":"00","dst":"01"},{"name":"b_10","src":"10","dst":"11"},{"name":"a_01","src":"01","dst":"11"}],"equations":[]},"compiled":{"schema":"q169-v2-derived-1","source":{"kind":"presentation","objects":["00","01","10","11"],"generators":[{"name":"a_00","src":"00","dst":"10"},{"name":"b_00","src":"00","dst":"01"},{"name":"b_10","src":"10","dst":"11"},{"name":"a_01","src":"01","dst":"11"}],"equations":[]},"kind":"presentation","source_digest":"d3626a476af4b21e19f57b3065e8416e4f893e6478d22413dabb9ffd7890ad18","objects":[{"name":"00"},{"name":"01"},{"name":"10"},{"name":"11"}],"generators":[{"name":"a_00","src":"00","dst":"10"},{"name":"a_01","src":"01","dst":"11"},{"name":"b_00","src":"00","dst":"01"},{"name":"b_10","src":"10","dst":"11"}],"alphabet":["a_00","a_01","b_00","b_10"],"orientation":{"kind":"shortlex","alphabet":["a_00","a_01","b_00","b_10"]},"rules":[],"confluence":{"kind":"shortlex_termination_and_all_typed_critical_pairs","checked":true,"critical_pairs":[],"critical_pairs_required":true,"enumeration":"All compatible nonempty overlaps, including inclusions, of every pair of rule left sides; symmetric duplicate and identical-reduct cases omitted."},"groupoid":{"status":"no","reason":"A native generator has no inverse among all generated arrows.","inverses":{},"counterexample":{"generator":"a_00","arrow":4,"src":"00","dst":"10","inverse_candidates":[],"candidate_enumeration_complete":true},"finite_arrows":10},"rank_one":{"status":"not_applicable","reason":"This construction requires an enumerated groupoid."},"stats":{"objects":4,"generators":4,"derived_arrows":10,"rules":0,"groupoid":"no","rank_one_status":"not_applicable"},"limits":{"max_valuations":4096,"max_arrows":20000,"max_rules":100000,"max_critical_pairs":100000,"max_rewrite_steps":1000000,"max_irreducible_states":100000,"max_relator_length":200000,"max_route_states":200000},"arrows":[{"id":0,"src":"00","dst":"00","word":[]},{"id":1,"src":"01","dst":"01","word":[]},{"id":2,"src":"10","dst":"10","word":[]},{"id":3,"src":"11","dst":"11","word":[]},{"id":4,"src":"00","dst":"10","word":["a_00"]},{"id":5,"src":"00","dst":"01","word":["b_00"]},{"id":6,"src":"01","dst":"11","word":["a_01"]},{"id":7,"src":"10","dst":"11","word":["b_10"]},{"id":8,"src":"00","dst":"11","word":["a_00","b_10"]},{"id":9,"src":"00","dst":"11","word":["b_00","a_01"]}],"identities":{"00":0,"01":1,"10":2,"11":3},"right_products":[{"arrow":0,"generator":"a_00","result":4},{"arrow":0,"generator":"b_00","result":5},{"arrow":1,"generator":"a_01","result":6},{"arrow":2,"generator":"b_10","result":7},{"arrow":4,"generator":"b_10","result":8},{"arrow":5,"generator":"a_01","result":9}],"irreducible_analysis":{"finite":true,"automaton_states":4,"criterion":"Normal forms are typed words avoiding every rule left side. Their finite automaton accepts finitely many words iff its reachable graph is acyclic.","cyclic_remainder":[],"enumeration":{"status":"complete","arrows":10}}},"query":{"src":"00","left":["a_00","b_10"],"right":["b_00","a_01"]}},{"id":"exchange_diamond","title":"One-shot events with native exchange","source":{"kind":"presentation","objects":["00","01","10","11"],"generators":[{"name":"a_00","src":"00","dst":"10"},{"name":"b_00","src":"00","dst":"01"},{"name":"b_10","src":"10","dst":"11"},{"name":"a_01","src":"01","dst":"11"}],"equations":[{"src":"00","left":["a_00","b_10"],"right":["b_00","a_01"]}]},"compiled":{"schema":"q169-v2-derived-1","source":{"kind":"presentation","objects":["00","01","10","11"],"generators":[{"name":"a_00","src":"00","dst":"10"},{"name":"b_00","src":"00","dst":"01"},{"name":"b_10","src":"10","dst":"11"},{"name":"a_01","src":"01","dst":"11"}],"equations":[{"src":"00","left":["a_00","b_10"],"right":["b_00","a_01"]}]},"kind":"presentation","source_digest":"6e93cc0dbffeba1ba3ce6791be02e86135ea86314fcdc1a24b39b3c960f0e9c5","objects":[{"name":"00"},{"name":"01"},{"name":"10"},{"name":"11"}],"generators":[{"name":"a_00","src":"00","dst":"10"},{"name":"a_01","src":"01","dst":"11"},{"name":"b_00","src":"00","dst":"01"},{"name":"b_10","src":"10","dst":"11"}],"alphabet":["a_00","a_01","b_00","b_10"],"orientation":{"kind":"shortlex","alphabet":["a_00","a_01","b_00","b_10"]},"rules":[{"id":0,"src":"00","dst":"11","left":["b_00","a_01"],"right":["a_00","b_10"],"evidence":{"kind":"native_equation","equation":0}}],"confluence":{"kind":"shortlex_termination_and_all_typed_critical_pairs","checked":true,"critical_pairs":[],"critical_pairs_required":true,"enumeration":"All compatible nonempty overlaps, including inclusions, of every pair of rule left sides; symmetric duplicate and identical-reduct cases omitted."},"groupoid":{"status":"no","reason":"A native generator has no inverse among all generated arrows.","inverses":{},"counterexample":{"generator":"a_00","arrow":4,"src":"00","dst":"10","inverse_candidates":[],"candidate_enumeration_complete":true},"finite_arrows":9},"rank_one":{"status":"not_applicable","reason":"This construction requires an enumerated groupoid."},"stats":{"objects":4,"generators":4,"derived_arrows":9,"rules":1,"groupoid":"no","rank_one_status":"not_applicable"},"limits":{"max_valuations":4096,"max_arrows":20000,"max_rules":100000,"max_critical_pairs":100000,"max_rewrite_steps":1000000,"max_irreducible_states":100000,"max_relator_length":200000,"max_route_states":200000},"arrows":[{"id":0,"src":"00","dst":"00","word":[]},{"id":1,"src":"01","dst":"01","word":[]},{"id":2,"src":"10","dst":"10","word":[]},{"id":3,"src":"11","dst":"11","word":[]},{"id":4,"src":"00","dst":"10","word":["a_00"]},{"id":5,"src":"00","dst":"01","word":["b_00"]},{"id":6,"src":"01","dst":"11","word":["a_01"]},{"id":7,"src":"10","dst":"11","word":["b_10"]},{"id":8,"src":"00","dst":"11","word":["a_00","b_10"]}],"identities":{"00":0,"01":1,"10":2,"11":3},"right_products":[{"arrow":0,"generator":"a_00","result":4},{"arrow":0,"generator":"b_00","result":5},{"arrow":1,"generator":"a_01","result":6},{"arrow":2,"generator":"b_10","result":7},{"arrow":4,"generator":"b_10","result":8},{"arrow":5,"generator":"a_01","result":8}],"irreducible_analysis":{"finite":true,"automaton_states":5,"criterion":"Normal forms are typed words avoiding every rule left side. Their finite automaton accepts finitely many words iff its reachable graph is acyclic.","cyclic_remainder":[],"enumeration":{"status":"complete","arrows":9}}},"query":{"src":"00","left":["a_00","b_10"],"right":["b_00","a_01"]}},{"id":"independent_toggles","title":"Independent reversible updates","source":{"kind":"programs","objects":[{"name":"00","bits":2},{"name":"01","bits":2},{"name":"10","bits":2},{"name":"11","bits":2}],"generators":[{"name":"a_00","src":"00","dst":"10","update":[["not",["bit",0]],["bit",1]]},{"name":"b_00","src":"00","dst":"01","update":[["bit",0],["not",["bit",1]]]},{"name":"a_01","src":"01","dst":"11","update":[["not",["bit",0]],["bit",1]]},{"name":"b_01","src":"01","dst":"00","update":[["bit",0],["not",["bit",1]]]},{"name":"a_10","src":"10","dst":"00","update":[["not",["bit",0]],["bit",1]]},{"name":"b_10","src":"10","dst":"11","update":[["bit",0],["not",["bit",1]]]},{"name":"a_11","src":"11","dst":"01","update":[["not",["bit",0]],["bit",1]]},{"name":"b_11","src":"11","dst":"10","update":[["bit",0],["not",["bit",1]]]}]},"compiled":{"schema":"q169-v2-derived-1","source":{"kind":"programs","objects":[{"name":"00","bits":2},{"name":"01","bits":2},{"name":"10","bits":2},{"name":"11","bits":2}],"generators":[{"name":"a_00","src":"00","dst":"10","update":[["not",["bit",0]],["bit",1]]},{"name":"b_00","src":"00","dst":"01","update":[["bit",0],["not",["bit",1]]]},{"name":"a_01","src":"01","dst":"11","update":[["not",["bit",0]],["bit",1]]},{"name":"b_01","src":"01","dst":"00","update":[["bit",0],["not",["bit",1]]]},{"name":"a_10","src":"10","dst":"00","update":[["not",["bit",0]],["bit",1]]},{"name":"b_10","src":"10","dst":"11","update":[["bit",0],["not",["bit",1]]]},{"name":"a_11","src":"11","dst":"01","update":[["not",["bit",0]],["bit",1]]},{"name":"b_11","src":"11","dst":"10","update":[["bit",0],["not",["bit",1]]]}]},"kind":"programs","source_digest":"74f61fbe279c47adb2833431fa5cefe6864502a8c70ad38978d85c2faa78d459","objects":[{"name":"00","bits":2},{"name":"01","bits":2},{"name":"10","bits":2},{"name":"11","bits":2}],"generators":[{"name":"a_00","src":"00","dst":"10","update":[["not",["bit",0]],["bit",1]],"table":[1,0,3,2]},{"name":"a_01","src":"01","dst":"11","update":[["not",["bit",0]],["bit",1]],"table":[1,0,3,2]},{"name":"a_10","src":"10","dst":"00","update":[["not",["bit",0]],["bit",1]],"table":[1,0,3,2]},{"name":"a_11","src":"11","dst":"01","update":[["not",["bit",0]],["bit",1]],"table":[1,0,3,2]},{"name":"b_00","src":"00","dst":"01","update":[["bit",0],["not",["bit",1]]],"table":[2,3,0,1]},{"name":"b_01","src":"01","dst":"00","update":[["bit",0],["not",["bit",1]]],"table":[2,3,0,1]},{"name":"b_10","src":"10","dst":"11","update":[["bit",0],["not",["bit",1]]],"table":[2,3,0,1]},{"name":"b_11","src":"11","dst":"10","update":[["bit",0],["not",["bit",1]]],"table":[2,3,0,1]}],"alphabet":["a_00","a_01","a_10","a_11","b_00","b_01","b_10","b_11"],"orientation":{"kind":"shortlex","alphabet":["a_00","a_01","a_10","a_11","b_00","b_01","b_10","b_11"]},"rules":[{"id":0,"src":"00","dst":"00","left":["a_00","a_10"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":4,"generator":"a_10","product":0}},{"id":1,"src":"00","dst":"11","left":["b_00","a_01"],"right":["a_00","b_10"],"evidence":{"kind":"computed_function_composition","arrow":5,"generator":"a_01","product":12}},{"id":2,"src":"00","dst":"00","left":["b_00","b_01"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":5,"generator":"b_01","product":0}},{"id":3,"src":"01","dst":"01","left":["a_01","a_11"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":6,"generator":"a_11","product":1}},{"id":4,"src":"01","dst":"10","left":["b_01","a_00"],"right":["a_01","b_11"],"evidence":{"kind":"computed_function_composition","arrow":7,"generator":"a_00","product":13}},{"id":5,"src":"01","dst":"01","left":["b_01","b_00"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":7,"generator":"b_00","product":1}},{"id":6,"src":"10","dst":"10","left":["a_10","a_00"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":8,"generator":"a_00","product":2}},{"id":7,"src":"10","dst":"01","left":["b_10","a_11"],"right":["a_10","b_00"],"evidence":{"kind":"computed_function_composition","arrow":9,"generator":"a_11","product":14}},{"id":8,"src":"10","dst":"10","left":["b_10","b_11"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":9,"generator":"b_11","product":2}},{"id":9,"src":"11","dst":"11","left":["a_11","a_01"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":10,"generator":"a_01","product":3}},{"id":10,"src":"11","dst":"00","left":["b_11","a_10"],"right":["a_11","b_01"],"evidence":{"kind":"computed_function_composition","arrow":11,"generator":"a_10","product":15}},{"id":11,"src":"11","dst":"11","left":["b_11","b_10"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":11,"generator":"b_10","product":3}},{"id":12,"src":"00","dst":"01","left":["a_00","b_10","a_11"],"right":["b_00"],"evidence":{"kind":"computed_function_composition","arrow":12,"generator":"a_11","product":5}},{"id":13,"src":"00","dst":"10","left":["a_00","b_10","b_11"],"right":["a_00"],"evidence":{"kind":"computed_function_composition","arrow":12,"generator":"b_11","product":4}},{"id":14,"src":"01","dst":"00","left":["a_01","b_11","a_10"],"right":["b_01"],"evidence":{"kind":"computed_function_composition","arrow":13,"generator":"a_10","product":7}},{"id":15,"src":"01","dst":"11","left":["a_01","b_11","b_10"],"right":["a_01"],"evidence":{"kind":"computed_function_composition","arrow":13,"generator":"b_10","product":6}},{"id":16,"src":"10","dst":"11","left":["a_10","b_00","a_01"],"right":["b_10"],"evidence":{"kind":"computed_function_composition","arrow":14,"generator":"a_01","product":9}},{"id":17,"src":"10","dst":"00","left":["a_10","b_00","b_01"],"right":["a_10"],"evidence":{"kind":"computed_function_composition","arrow":14,"generator":"b_01","product":8}},{"id":18,"src":"11","dst":"10","left":["a_11","b_01","a_00"],"right":["b_11"],"evidence":{"kind":"computed_function_composition","arrow":15,"generator":"a_00","product":11}},{"id":19,"src":"11","dst":"01","left":["a_11","b_01","b_00"],"right":["a_11"],"evidence":{"kind":"computed_function_composition","arrow":15,"generator":"b_00","product":10}}],"confluence":{"kind":"finite_semantic_prefix_normalization","checked":true,"proof":"Every word normalizes by prefix composition to the shortest-lex native representative of its full function table. Every rule decreases shortlex and preserves that table; therefore irreducibles are unique.","critical_pairs":[],"critical_pairs_required":false},"groupoid":{"status":"yes","reason":"Every native generator has a checked native two-sided inverse.","inverses":{"a_00":{"src":"10","dst":"00","word":["a_10"],"arrow":8,"forward_then_inverse":0,"inverse_then_forward":2},"a_01":{"src":"11","dst":"01","word":["a_11"],"arrow":10,"forward_then_inverse":1,"inverse_then_forward":3},"a_10":{"src":"00","dst":"10","word":["a_00"],"arrow":4,"forward_then_inverse":2,"inverse_then_forward":0},"a_11":{"src":"01","dst":"11","word":["a_01"],"arrow":6,"forward_then_inverse":3,"inverse_then_forward":1},"b_00":{"src":"01","dst":"00","word":["b_01"],"arrow":7,"forward_then_inverse":0,"inverse_then_forward":1},"b_01":{"src":"00","dst":"01","word":["b_00"],"arrow":5,"forward_then_inverse":1,"inverse_then_forward":0},"b_10":{"src":"11","dst":"10","word":["b_11"],"arrow":11,"forward_then_inverse":2,"inverse_then_forward":3},"b_11":{"src":"10","dst":"11","word":["b_10"],"arrow":9,"forward_then_inverse":3,"inverse_then_forward":2}},"finite_arrows":16,"structural_precheck":{"eligible":true,"criterion":"Every generator is bijective and each control edge lies in a strongly connected component.","strongly_connected_components":[["00","10","11","01"]],"failures":[]}},"rank_one":{"status":"rank_one","cycle_rank":1,"objects":["00","01","10","11"],"edges":[{"id":0,"src":"00","dst":"10","forward":"a_00","reverse":"a_10","forward_arrow":4,"reverse_arrow":8,"forward_aliases":["a_00"],"reverse_aliases":["a_10"]},{"id":1,"src":"01","dst":"11","forward":"a_01","reverse":"a_11","forward_arrow":6,"reverse_arrow":10,"forward_aliases":["a_01"],"reverse_aliases":["a_11"]},{"id":2,"src":"00","dst":"01","forward":"b_00","reverse":"b_01","forward_arrow":5,"reverse_arrow":7,"forward_aliases":["b_00"],"reverse_aliases":["b_01"]},{"id":3,"src":"10","dst":"11","forward":"b_10","reverse":"b_11","forward_arrow":9,"reverse_arrow":11,"forward_aliases":["b_10"],"reverse_aliases":["b_11"]}],"root":"00","tree_edges":[0,1,2],"tree_paths":{"00":[],"10":["a_00"],"01":["b_00"],"11":["b_00","a_01"]},"chord_edge":3,"cycle_word":["a_00","b_10","a_11","b_01"],"cycle_arrow":0,"order":1,"powers":[{"exponent":0,"arrow":0},{"exponent":1,"arrow":0}],"disk_boundary":{"word":["a_00","b_10","a_11","b_01"],"repeat":1},"elementary_square_fill":true,"construction":"filled_square","proof":"The paired graph has one independent cycle; its image has order d. The kernel of the integer cycle group is dZ.","aliases_merged_only_by_native_semantic_equality":true,"disk_boundary_proof":{"src":"00","dst":"00","input":["a_00","b_10","a_11","b_01"],"normal_form":[],"steps":[{"rule":12,"position":0,"before":["a_00","b_10","a_11","b_01"],"after":["b_00","b_01"]},{"rule":2,"position":0,"before":["b_00","b_01"],"after":[]}],"arrow":0}},"stats":{"objects":4,"generators":8,"derived_arrows":16,"rules":20,"groupoid":"yes","rank_one_status":"rank_one"},"limits":{"max_valuations":4096,"max_arrows":20000,"max_rules":100000,"max_critical_pairs":100000,"max_rewrite_steps":1000000,"max_irreducible_states":100000,"max_relator_length":200000,"max_route_states":200000},"arrows":[{"id":0,"src":"00","dst":"00","word":[],"table":[0,1,2,3]},{"id":1,"src":"01","dst":"01","word":[],"table":[0,1,2,3]},{"id":2,"src":"10","dst":"10","word":[],"table":[0,1,2,3]},{"id":3,"src":"11","dst":"11","word":[],"table":[0,1,2,3]},{"id":4,"src":"00","dst":"10","word":["a_00"],"table":[1,0,3,2]},{"id":5,"src":"00","dst":"01","word":["b_00"],"table":[2,3,0,1]},{"id":6,"src":"01","dst":"11","word":["a_01"],"table":[1,0,3,2]},{"id":7,"src":"01","dst":"00","word":["b_01"],"table":[2,3,0,1]},{"id":8,"src":"10","dst":"00","word":["a_10"],"table":[1,0,3,2]},{"id":9,"src":"10","dst":"11","word":["b_10"],"table":[2,3,0,1]},{"id":10,"src":"11","dst":"01","word":["a_11"],"table":[1,0,3,2]},{"id":11,"src":"11","dst":"10","word":["b_11"],"table":[2,3,0,1]},{"id":12,"src":"00","dst":"11","word":["a_00","b_10"],"table":[3,2,1,0]},{"id":13,"src":"01","dst":"10","word":["a_01","b_11"],"table":[3,2,1,0]},{"id":14,"src":"10","dst":"01","word":["a_10","b_00"],"table":[3,2,1,0]},{"id":15,"src":"11","dst":"00","word":["a_11","b_01"],"table":[3,2,1,0]}],"identities":{"00":0,"01":1,"10":2,"11":3},"right_products":[{"arrow":0,"generator":"a_00","result":4},{"arrow":0,"generator":"b_00","result":5},{"arrow":1,"generator":"a_01","result":6},{"arrow":1,"generator":"b_01","result":7},{"arrow":2,"generator":"a_10","result":8},{"arrow":2,"generator":"b_10","result":9},{"arrow":3,"generator":"a_11","result":10},{"arrow":3,"generator":"b_11","result":11},{"arrow":4,"generator":"a_10","result":0},{"arrow":4,"generator":"b_10","result":12},{"arrow":5,"generator":"a_01","result":12},{"arrow":5,"generator":"b_01","result":0},{"arrow":6,"generator":"a_11","result":1},{"arrow":6,"generator":"b_11","result":13},{"arrow":7,"generator":"a_00","result":13},{"arrow":7,"generator":"b_00","result":1},{"arrow":8,"generator":"a_00","result":2},{"arrow":8,"generator":"b_00","result":14},{"arrow":9,"generator":"a_11","result":14},{"arrow":9,"generator":"b_11","result":2},{"arrow":10,"generator":"a_01","result":3},{"arrow":10,"generator":"b_01","result":15},{"arrow":11,"generator":"a_10","result":15},{"arrow":11,"generator":"b_10","result":3},{"arrow":12,"generator":"a_11","result":5},{"arrow":12,"generator":"b_11","result":4},{"arrow":13,"generator":"a_10","result":7},{"arrow":13,"generator":"b_10","result":6},{"arrow":14,"generator":"a_01","result":9},{"arrow":14,"generator":"b_01","result":8},{"arrow":15,"generator":"a_00","result":11},{"arrow":15,"generator":"b_00","result":10}]},"query":{"src":"00","left":["a_00","b_10"],"right":["b_00","a_01"],"boundary":["a_00","b_10","a_11","b_01"]}},{"id":"shears","title":"Reversible noncommuting updates","source":{"kind":"programs","objects":[{"name":"00","bits":2},{"name":"01","bits":2},{"name":"10","bits":2},{"name":"11","bits":2}],"generators":[{"name":"a_00","src":"00","dst":"10","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_00","src":"00","dst":"01","update":[["bit",0],["xor",["bit",1],["bit",0]]]},{"name":"a_01","src":"01","dst":"11","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_01","src":"01","dst":"00","update":[["bit",0],["xor",["bit",1],["bit",0]]]},{"name":"a_10","src":"10","dst":"00","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_10","src":"10","dst":"11","update":[["bit",0],["xor",["bit",1],["bit",0]]]},{"name":"a_11","src":"11","dst":"01","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_11","src":"11","dst":"10","update":[["bit",0],["xor",["bit",1],["bit",0]]]}]},"compiled":{"schema":"q169-v2-derived-1","source":{"kind":"programs","objects":[{"name":"00","bits":2},{"name":"01","bits":2},{"name":"10","bits":2},{"name":"11","bits":2}],"generators":[{"name":"a_00","src":"00","dst":"10","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_00","src":"00","dst":"01","update":[["bit",0],["xor",["bit",1],["bit",0]]]},{"name":"a_01","src":"01","dst":"11","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_01","src":"01","dst":"00","update":[["bit",0],["xor",["bit",1],["bit",0]]]},{"name":"a_10","src":"10","dst":"00","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_10","src":"10","dst":"11","update":[["bit",0],["xor",["bit",1],["bit",0]]]},{"name":"a_11","src":"11","dst":"01","update":[["xor",["bit",0],["bit",1]],["bit",1]]},{"name":"b_11","src":"11","dst":"10","update":[["bit",0],["xor",["bit",1],["bit",0]]]}]},"kind":"programs","source_digest":"6ab1ffd0dda1eb2704c7c5991417a30b601ad353af67b67af68a29b0e07d3d6b","objects":[{"name":"00","bits":2},{"name":"01","bits":2},{"name":"10","bits":2},{"name":"11","bits":2}],"generators":[{"name":"a_00","src":"00","dst":"10","update":[["xor",["bit",0],["bit",1]],["bit",1]],"table":[0,1,3,2]},{"name":"a_01","src":"01","dst":"11","update":[["xor",["bit",0],["bit",1]],["bit",1]],"table":[0,1,3,2]},{"name":"a_10","src":"10","dst":"00","update":[["xor",["bit",0],["bit",1]],["bit",1]],"table":[0,1,3,2]},{"name":"a_11","src":"11","dst":"01","update":[["xor",["bit",0],["bit",1]],["bit",1]],"table":[0,1,3,2]},{"name":"b_00","src":"00","dst":"01","update":[["bit",0],["xor",["bit",1],["bit",0]]],"table":[0,3,2,1]},{"name":"b_01","src":"01","dst":"00","update":[["bit",0],["xor",["bit",1],["bit",0]]],"table":[0,3,2,1]},{"name":"b_10","src":"10","dst":"11","update":[["bit",0],["xor",["bit",1],["bit",0]]],"table":[0,3,2,1]},{"name":"b_11","src":"11","dst":"10","update":[["bit",0],["xor",["bit",1],["bit",0]]],"table":[0,3,2,1]}],"alphabet":["a_00","a_01","a_10","a_11","b_00","b_01","b_10","b_11"],"orientation":{"kind":"shortlex","alphabet":["a_00","a_01","a_10","a_11","b_00","b_01","b_10","b_11"]},"rules":[{"id":0,"src":"00","dst":"00","left":["a_00","a_10"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":4,"generator":"a_10","product":0}},{"id":1,"src":"00","dst":"00","left":["b_00","b_01"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":5,"generator":"b_01","product":0}},{"id":2,"src":"01","dst":"01","left":["a_01","a_11"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":6,"generator":"a_11","product":1}},{"id":3,"src":"01","dst":"01","left":["b_01","b_00"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":7,"generator":"b_00","product":1}},{"id":4,"src":"10","dst":"10","left":["a_10","a_00"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":8,"generator":"a_00","product":2}},{"id":5,"src":"10","dst":"10","left":["b_10","b_11"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":9,"generator":"b_11","product":2}},{"id":6,"src":"11","dst":"11","left":["a_11","a_01"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":10,"generator":"a_01","product":3}},{"id":7,"src":"11","dst":"11","left":["b_11","b_10"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":11,"generator":"b_10","product":3}},{"id":8,"src":"00","dst":"10","left":["a_00","b_10","b_11"],"right":["a_00"],"evidence":{"kind":"computed_function_composition","arrow":12,"generator":"b_11","product":4}},{"id":9,"src":"00","dst":"01","left":["b_00","a_01","a_11"],"right":["b_00"],"evidence":{"kind":"computed_function_composition","arrow":13,"generator":"a_11","product":5}},{"id":10,"src":"01","dst":"11","left":["a_01","b_11","b_10"],"right":["a_01"],"evidence":{"kind":"computed_function_composition","arrow":14,"generator":"b_10","product":6}},{"id":11,"src":"01","dst":"00","left":["b_01","a_00","a_10"],"right":["b_01"],"evidence":{"kind":"computed_function_composition","arrow":15,"generator":"a_10","product":7}},{"id":12,"src":"10","dst":"00","left":["a_10","b_00","b_01"],"right":["a_10"],"evidence":{"kind":"computed_function_composition","arrow":16,"generator":"b_01","product":8}},{"id":13,"src":"10","dst":"11","left":["b_10","a_11","a_01"],"right":["b_10"],"evidence":{"kind":"computed_function_composition","arrow":17,"generator":"a_01","product":9}},{"id":14,"src":"11","dst":"01","left":["a_11","b_01","b_00"],"right":["a_11"],"evidence":{"kind":"computed_function_composition","arrow":18,"generator":"b_00","product":10}},{"id":15,"src":"11","dst":"10","left":["b_11","a_10","a_00"],"right":["b_11"],"evidence":{"kind":"computed_function_composition","arrow":19,"generator":"a_00","product":11}},{"id":16,"src":"00","dst":"11","left":["a_00","b_10","a_11","a_01"],"right":["a_00","b_10"],"evidence":{"kind":"computed_function_composition","arrow":20,"generator":"a_01","product":12}},{"id":17,"src":"00","dst":"11","left":["b_00","a_01","b_11","b_10"],"right":["b_00","a_01"],"evidence":{"kind":"computed_function_composition","arrow":21,"generator":"b_10","product":13}},{"id":18,"src":"01","dst":"10","left":["a_01","b_11","a_10","a_00"],"right":["a_01","b_11"],"evidence":{"kind":"computed_function_composition","arrow":22,"generator":"a_00","product":14}},{"id":19,"src":"01","dst":"10","left":["b_01","a_00","b_10","b_11"],"right":["b_01","a_00"],"evidence":{"kind":"computed_function_composition","arrow":23,"generator":"b_11","product":15}},{"id":20,"src":"10","dst":"01","left":["a_10","b_00","a_01","a_11"],"right":["a_10","b_00"],"evidence":{"kind":"computed_function_composition","arrow":24,"generator":"a_11","product":16}},{"id":21,"src":"10","dst":"01","left":["b_10","a_11","b_01","b_00"],"right":["b_10","a_11"],"evidence":{"kind":"computed_function_composition","arrow":25,"generator":"b_00","product":17}},{"id":22,"src":"11","dst":"00","left":["a_11","b_01","a_00","a_10"],"right":["a_11","b_01"],"evidence":{"kind":"computed_function_composition","arrow":26,"generator":"a_10","product":18}},{"id":23,"src":"11","dst":"00","left":["b_11","a_10","b_00","b_01"],"right":["b_11","a_10"],"evidence":{"kind":"computed_function_composition","arrow":27,"generator":"b_01","product":19}},{"id":24,"src":"00","dst":"01","left":["a_00","b_10","a_11","b_01","b_00"],"right":["a_00","b_10","a_11"],"evidence":{"kind":"computed_function_composition","arrow":28,"generator":"b_00","product":20}},{"id":25,"src":"00","dst":"10","left":["b_00","a_01","b_11","a_10","a_00"],"right":["b_00","a_01","b_11"],"evidence":{"kind":"computed_function_composition","arrow":29,"generator":"a_00","product":21}},{"id":26,"src":"01","dst":"00","left":["a_01","b_11","a_10","b_00","b_01"],"right":["a_01","b_11","a_10"],"evidence":{"kind":"computed_function_composition","arrow":30,"generator":"b_01","product":22}},{"id":27,"src":"01","dst":"11","left":["b_01","a_00","b_10","a_11","a_01"],"right":["b_01","a_00","b_10"],"evidence":{"kind":"computed_function_composition","arrow":31,"generator":"a_01","product":23}},{"id":28,"src":"10","dst":"11","left":["a_10","b_00","a_01","b_11","b_10"],"right":["a_10","b_00","a_01"],"evidence":{"kind":"computed_function_composition","arrow":32,"generator":"b_10","product":24}},{"id":29,"src":"10","dst":"00","left":["b_10","a_11","b_01","a_00","a_10"],"right":["b_10","a_11","b_01"],"evidence":{"kind":"computed_function_composition","arrow":33,"generator":"a_10","product":25}},{"id":30,"src":"11","dst":"10","left":["a_11","b_01","a_00","b_10","b_11"],"right":["a_11","b_01","a_00"],"evidence":{"kind":"computed_function_composition","arrow":34,"generator":"b_11","product":26}},{"id":31,"src":"11","dst":"01","left":["b_11","a_10","b_00","a_01","a_11"],"right":["b_11","a_10","b_00"],"evidence":{"kind":"computed_function_composition","arrow":35,"generator":"a_11","product":27}},{"id":32,"src":"00","dst":"00","left":["a_00","b_10","a_11","b_01","a_00","a_10"],"right":["a_00","b_10","a_11","b_01"],"evidence":{"kind":"computed_function_composition","arrow":36,"generator":"a_10","product":28}},{"id":33,"src":"00","dst":"11","left":["b_00","a_01","b_11","a_10","b_00","a_01"],"right":["a_00","b_10","a_11","b_01","a_00","b_10"],"evidence":{"kind":"computed_function_composition","arrow":37,"generator":"a_01","product":44}},{"id":34,"src":"00","dst":"00","left":["b_00","a_01","b_11","a_10","b_00","b_01"],"right":["b_00","a_01","b_11","a_10"],"evidence":{"kind":"computed_function_composition","arrow":37,"generator":"b_01","product":29}},{"id":35,"src":"01","dst":"01","left":["a_01","b_11","a_10","b_00","a_01","a_11"],"right":["a_01","b_11","a_10","b_00"],"evidence":{"kind":"computed_function_composition","arrow":38,"generator":"a_11","product":30}},{"id":36,"src":"01","dst":"10","left":["b_01","a_00","b_10","a_11","b_01","a_00"],"right":["a_01","b_11","a_10","b_00","a_01","b_11"],"evidence":{"kind":"computed_function_composition","arrow":39,"generator":"a_00","product":45}},{"id":37,"src":"01","dst":"01","left":["b_01","a_00","b_10","a_11","b_01","b_00"],"right":["b_01","a_00","b_10","a_11"],"evidence":{"kind":"computed_function_composition","arrow":39,"generator":"b_00","product":31}},{"id":38,"src":"10","dst":"10","left":["a_10","b_00","a_01","b_11","a_10","a_00"],"right":["a_10","b_00","a_01","b_11"],"evidence":{"kind":"computed_function_composition","arrow":40,"generator":"a_00","product":32}},{"id":39,"src":"10","dst":"01","left":["b_10","a_11","b_01","a_00","b_10","a_11"],"right":["a_10","b_00","a_01","b_11","a_10","b_00"],"evidence":{"kind":"computed_function_composition","arrow":41,"generator":"a_11","product":46}},{"id":40,"src":"10","dst":"10","left":["b_10","a_11","b_01","a_00","b_10","b_11"],"right":["b_10","a_11","b_01","a_00"],"evidence":{"kind":"computed_function_composition","arrow":41,"generator":"b_11","product":33}},{"id":41,"src":"11","dst":"11","left":["a_11","b_01","a_00","b_10","a_11","a_01"],"right":["a_11","b_01","a_00","b_10"],"evidence":{"kind":"computed_function_composition","arrow":42,"generator":"a_01","product":34}},{"id":42,"src":"11","dst":"00","left":["b_11","a_10","b_00","a_01","b_11","a_10"],"right":["a_11","b_01","a_00","b_10","a_11","b_01"],"evidence":{"kind":"computed_function_composition","arrow":43,"generator":"a_10","product":47}},{"id":43,"src":"11","dst":"11","left":["b_11","a_10","b_00","a_01","b_11","b_10"],"right":["b_11","a_10","b_00","a_01"],"evidence":{"kind":"computed_function_composition","arrow":43,"generator":"b_10","product":35}},{"id":44,"src":"00","dst":"01","left":["a_00","b_10","a_11","b_01","a_00","b_10","a_11"],"right":["b_00","a_01","b_11","a_10","b_00"],"evidence":{"kind":"computed_function_composition","arrow":44,"generator":"a_11","product":37}},{"id":45,"src":"00","dst":"10","left":["a_00","b_10","a_11","b_01","a_00","b_10","b_11"],"right":["a_00","b_10","a_11","b_01","a_00"],"evidence":{"kind":"computed_function_composition","arrow":44,"generator":"b_11","product":36}},{"id":46,"src":"01","dst":"00","left":["a_01","b_11","a_10","b_00","a_01","b_11","a_10"],"right":["b_01","a_00","b_10","a_11","b_01"],"evidence":{"kind":"computed_function_composition","arrow":45,"generator":"a_10","product":39}},{"id":47,"src":"01","dst":"11","left":["a_01","b_11","a_10","b_00","a_01","b_11","b_10"],"right":["a_01","b_11","a_10","b_00","a_01"],"evidence":{"kind":"computed_function_composition","arrow":45,"generator":"b_10","product":38}},{"id":48,"src":"10","dst":"11","left":["a_10","b_00","a_01","b_11","a_10","b_00","a_01"],"right":["b_10","a_11","b_01","a_00","b_10"],"evidence":{"kind":"computed_function_composition","arrow":46,"generator":"a_01","product":41}},{"id":49,"src":"10","dst":"00","left":["a_10","b_00","a_01","b_11","a_10","b_00","b_01"],"right":["a_10","b_00","a_01","b_11","a_10"],"evidence":{"kind":"computed_function_composition","arrow":46,"generator":"b_01","product":40}},{"id":50,"src":"11","dst":"10","left":["a_11","b_01","a_00","b_10","a_11","b_01","a_00"],"right":["b_11","a_10","b_00","a_01","b_11"],"evidence":{"kind":"computed_function_composition","arrow":47,"generator":"a_00","product":43}},{"id":51,"src":"11","dst":"01","left":["a_11","b_01","a_00","b_10","a_11","b_01","b_00"],"right":["a_11","b_01","a_00","b_10","a_11"],"evidence":{"kind":"computed_function_composition","arrow":47,"generator":"b_00","product":42}}],"confluence":{"kind":"finite_semantic_prefix_normalization","checked":true,"proof":"Every word normalizes by prefix composition to the shortest-lex native representative of its full function table. Every rule decreases shortlex and preserves that table; therefore irreducibles are unique.","critical_pairs":[],"critical_pairs_required":false},"groupoid":{"status":"yes","reason":"Every native generator has a checked native two-sided inverse.","inverses":{"a_00":{"src":"10","dst":"00","word":["a_10"],"arrow":8,"forward_then_inverse":0,"inverse_then_forward":2},"a_01":{"src":"11","dst":"01","word":["a_11"],"arrow":10,"forward_then_inverse":1,"inverse_then_forward":3},"a_10":{"src":"00","dst":"10","word":["a_00"],"arrow":4,"forward_then_inverse":2,"inverse_then_forward":0},"a_11":{"src":"01","dst":"11","word":["a_01"],"arrow":6,"forward_then_inverse":3,"inverse_then_forward":1},"b_00":{"src":"01","dst":"00","word":["b_01"],"arrow":7,"forward_then_inverse":0,"inverse_then_forward":1},"b_01":{"src":"00","dst":"01","word":["b_00"],"arrow":5,"forward_then_inverse":1,"inverse_then_forward":0},"b_10":{"src":"11","dst":"10","word":["b_11"],"arrow":11,"forward_then_inverse":2,"inverse_then_forward":3},"b_11":{"src":"10","dst":"11","word":["b_10"],"arrow":9,"forward_then_inverse":3,"inverse_then_forward":2}},"finite_arrows":48,"structural_precheck":{"eligible":true,"criterion":"Every generator is bijective and each control edge lies in a strongly connected component.","strongly_connected_components":[["00","10","11","01"]],"failures":[]}},"rank_one":{"status":"rank_one","cycle_rank":1,"objects":["00","01","10","11"],"edges":[{"id":0,"src":"00","dst":"10","forward":"a_00","reverse":"a_10","forward_arrow":4,"reverse_arrow":8,"forward_aliases":["a_00"],"reverse_aliases":["a_10"]},{"id":1,"src":"01","dst":"11","forward":"a_01","reverse":"a_11","forward_arrow":6,"reverse_arrow":10,"forward_aliases":["a_01"],"reverse_aliases":["a_11"]},{"id":2,"src":"00","dst":"01","forward":"b_00","reverse":"b_01","forward_arrow":5,"reverse_arrow":7,"forward_aliases":["b_00"],"reverse_aliases":["b_01"]},{"id":3,"src":"10","dst":"11","forward":"b_10","reverse":"b_11","forward_arrow":9,"reverse_arrow":11,"forward_aliases":["b_10"],"reverse_aliases":["b_11"]}],"root":"00","tree_edges":[0,1,2],"tree_paths":{"00":[],"10":["a_00"],"01":["b_00"],"11":["b_00","a_01"]},"chord_edge":3,"cycle_word":["a_00","b_10","a_11","b_01"],"cycle_arrow":28,"order":3,"powers":[{"exponent":0,"arrow":0},{"exponent":1,"arrow":28},{"exponent":2,"arrow":29},{"exponent":3,"arrow":0}],"disk_boundary":{"word":["a_00","b_10","a_11","b_01"],"repeat":3},"elementary_square_fill":false,"construction":"disk_attached_along_repeated_cycle","proof":"The paired graph has one independent cycle; its image has order d. The kernel of the integer cycle group is dZ.","aliases_merged_only_by_native_semantic_equality":true,"disk_boundary_proof":{"src":"00","dst":"00","input":["a_00","b_10","a_11","b_01","a_00","b_10","a_11","b_01","a_00","b_10","a_11","b_01"],"normal_form":[],"steps":[{"rule":44,"position":0,"before":["a_00","b_10","a_11","b_01","a_00","b_10","a_11","b_01","a_00","b_10","a_11","b_01"],"after":["b_00","a_01","b_11","a_10","b_00","b_01","a_00","b_10","a_11","b_01"]},{"rule":34,"position":0,"before":["b_00","a_01","b_11","a_10","b_00","b_01","a_00","b_10","a_11","b_01"],"after":["b_00","a_01","b_11","a_10","a_00","b_10","a_11","b_01"]},{"rule":25,"position":0,"before":["b_00","a_01","b_11","a_10","a_00","b_10","a_11","b_01"],"after":["b_00","a_01","b_11","b_10","a_11","b_01"]},{"rule":17,"position":0,"before":["b_00","a_01","b_11","b_10","a_11","b_01"],"after":["b_00","a_01","a_11","b_01"]},{"rule":9,"position":0,"before":["b_00","a_01","a_11","b_01"],"after":["b_00","b_01"]},{"rule":1,"position":0,"before":["b_00","b_01"],"after":[]}],"arrow":0}},"stats":{"objects":4,"generators":8,"derived_arrows":48,"rules":52,"groupoid":"yes","rank_one_status":"rank_one"},"limits":{"max_valuations":4096,"max_arrows":20000,"max_rules":100000,"max_critical_pairs":100000,"max_rewrite_steps":1000000,"max_irreducible_states":100000,"max_relator_length":200000,"max_route_states":200000},"arrows":[{"id":0,"src":"00","dst":"00","word":[],"table":[0,1,2,3]},{"id":1,"src":"01","dst":"01","word":[],"table":[0,1,2,3]},{"id":2,"src":"10","dst":"10","word":[],"table":[0,1,2,3]},{"id":3,"src":"11","dst":"11","word":[],"table":[0,1,2,3]},{"id":4,"src":"00","dst":"10","word":["a_00"],"table":[0,1,3,2]},{"id":5,"src":"00","dst":"01","word":["b_00"],"table":[0,3,2,1]},{"id":6,"src":"01","dst":"11","word":["a_01"],"table":[0,1,3,2]},{"id":7,"src":"01","dst":"00","word":["b_01"],"table":[0,3,2,1]},{"id":8,"src":"10","dst":"00","word":["a_10"],"table":[0,1,3,2]},{"id":9,"src":"10","dst":"11","word":["b_10"],"table":[0,3,2,1]},{"id":10,"src":"11","dst":"01","word":["a_11"],"table":[0,1,3,2]},{"id":11,"src":"11","dst":"10","word":["b_11"],"table":[0,3,2,1]},{"id":12,"src":"00","dst":"11","word":["a_00","b_10"],"table":[0,3,1,2]},{"id":13,"src":"00","dst":"11","word":["b_00","a_01"],"table":[0,2,3,1]},{"id":14,"src":"01","dst":"10","word":["a_01","b_11"],"table":[0,3,1,2]},{"id":15,"src":"01","dst":"10","word":["b_01","a_00"],"table":[0,2,3,1]},{"id":16,"src":"10","dst":"01","word":["a_10","b_00"],"table":[0,3,1,2]},{"id":17,"src":"10","dst":"01","word":["b_10","a_11"],"table":[0,2,3,1]},{"id":18,"src":"11","dst":"00","word":["a_11","b_01"],"table":[0,3,1,2]},{"id":19,"src":"11","dst":"00","word":["b_11","a_10"],"table":[0,2,3,1]},{"id":20,"src":"00","dst":"01","word":["a_00","b_10","a_11"],"table":[0,2,1,3]},{"id":21,"src":"00","dst":"10","word":["b_00","a_01","b_11"],"table":[0,2,1,3]},{"id":22,"src":"01","dst":"00","word":["a_01","b_11","a_10"],"table":[0,2,1,3]},{"id":23,"src":"01","dst":"11","word":["b_01","a_00","b_10"],"table":[0,2,1,3]},{"id":24,"src":"10","dst":"11","word":["a_10","b_00","a_01"],"table":[0,2,1,3]},{"id":25,"src":"10","dst":"00","word":["b_10","a_11","b_01"],"table":[0,2,1,3]},{"id":26,"src":"11","dst":"10","word":["a_11","b_01","a_00"],"table":[0,2,1,3]},{"id":27,"src":"11","dst":"01","word":["b_11","a_10","b_00"],"table":[0,2,1,3]},{"id":28,"src":"00","dst":"00","word":["a_00","b_10","a_11","b_01"],"table":[0,2,3,1]},{"id":29,"src":"00","dst":"00","word":["b_00","a_01","b_11","a_10"],"table":[0,3,1,2]},{"id":30,"src":"01","dst":"01","word":["a_01","b_11","a_10","b_00"],"table":[0,2,3,1]},{"id":31,"src":"01","dst":"01","word":["b_01","a_00","b_10","a_11"],"table":[0,3,1,2]},{"id":32,"src":"10","dst":"10","word":["a_10","b_00","a_01","b_11"],"table":[0,2,3,1]},{"id":33,"src":"10","dst":"10","word":["b_10","a_11","b_01","a_00"],"table":[0,3,1,2]},{"id":34,"src":"11","dst":"11","word":["a_11","b_01","a_00","b_10"],"table":[0,2,3,1]},{"id":35,"src":"11","dst":"11","word":["b_11","a_10","b_00","a_01"],"table":[0,3,1,2]},{"id":36,"src":"00","dst":"10","word":["a_00","b_10","a_11","b_01","a_00"],"table":[0,3,2,1]},{"id":37,"src":"00","dst":"01","word":["b_00","a_01","b_11","a_10","b_00"],"table":[0,1,3,2]},{"id":38,"src":"01","dst":"11","word":["a_01","b_11","a_10","b_00","a_01"],"table":[0,3,2,1]},{"id":39,"src":"01","dst":"00","word":["b_01","a_00","b_10","a_11","b_01"],"table":[0,1,3,2]},{"id":40,"src":"10","dst":"00","word":["a_10","b_00","a_01","b_11","a_10"],"table":[0,3,2,1]},{"id":41,"src":"10","dst":"11","word":["b_10","a_11","b_01","a_00","b_10"],"table":[0,1,3,2]},{"id":42,"src":"11","dst":"01","word":["a_11","b_01","a_00","b_10","a_11"],"table":[0,3,2,1]},{"id":43,"src":"11","dst":"10","word":["b_11","a_10","b_00","a_01","b_11"],"table":[0,1,3,2]},{"id":44,"src":"00","dst":"11","word":["a_00","b_10","a_11","b_01","a_00","b_10"],"table":[0,1,2,3]},{"id":45,"src":"01","dst":"10","word":["a_01","b_11","a_10","b_00","a_01","b_11"],"table":[0,1,2,3]},{"id":46,"src":"10","dst":"01","word":["a_10","b_00","a_01","b_11","a_10","b_00"],"table":[0,1,2,3]},{"id":47,"src":"11","dst":"00","word":["a_11","b_01","a_00","b_10","a_11","b_01"],"table":[0,1,2,3]}],"identities":{"00":0,"01":1,"10":2,"11":3},"right_products":[{"arrow":0,"generator":"a_00","result":4},{"arrow":0,"generator":"b_00","result":5},{"arrow":1,"generator":"a_01","result":6},{"arrow":1,"generator":"b_01","result":7},{"arrow":2,"generator":"a_10","result":8},{"arrow":2,"generator":"b_10","result":9},{"arrow":3,"generator":"a_11","result":10},{"arrow":3,"generator":"b_11","result":11},{"arrow":4,"generator":"a_10","result":0},{"arrow":4,"generator":"b_10","result":12},{"arrow":5,"generator":"a_01","result":13},{"arrow":5,"generator":"b_01","result":0},{"arrow":6,"generator":"a_11","result":1},{"arrow":6,"generator":"b_11","result":14},{"arrow":7,"generator":"a_00","result":15},{"arrow":7,"generator":"b_00","result":1},{"arrow":8,"generator":"a_00","result":2},{"arrow":8,"generator":"b_00","result":16},{"arrow":9,"generator":"a_11","result":17},{"arrow":9,"generator":"b_11","result":2},{"arrow":10,"generator":"a_01","result":3},{"arrow":10,"generator":"b_01","result":18},{"arrow":11,"generator":"a_10","result":19},{"arrow":11,"generator":"b_10","result":3},{"arrow":12,"generator":"a_11","result":20},{"arrow":12,"generator":"b_11","result":4},{"arrow":13,"generator":"a_11","result":5},{"arrow":13,"generator":"b_11","result":21},{"arrow":14,"generator":"a_10","result":22},{"arrow":14,"generator":"b_10","result":6},{"arrow":15,"generator":"a_10","result":7},{"arrow":15,"generator":"b_10","result":23},{"arrow":16,"generator":"a_01","result":24},{"arrow":16,"generator":"b_01","result":8},{"arrow":17,"generator":"a_01","result":9},{"arrow":17,"generator":"b_01","result":25},{"arrow":18,"generator":"a_00","result":26},{"arrow":18,"generator":"b_00","result":10},{"arrow":19,"generator":"a_00","result":11},{"arrow":19,"generator":"b_00","result":27},{"arrow":20,"generator":"a_01","result":12},{"arrow":20,"generator":"b_01","result":28},{"arrow":21,"generator":"a_10","result":29},{"arrow":21,"generator":"b_10","result":13},{"arrow":22,"generator":"a_00","result":14},{"arrow":22,"generator":"b_00","result":30},{"arrow":23,"generator":"a_11","result":31},{"arrow":23,"generator":"b_11","result":15},{"arrow":24,"generator":"a_11","result":16},{"arrow":24,"generator":"b_11","result":32},{"arrow":25,"generator":"a_00","result":33},{"arrow":25,"generator":"b_00","result":17},{"arrow":26,"generator":"a_10","result":18},{"arrow":26,"generator":"b_10","result":34},{"arrow":27,"generator":"a_01","result":35},{"arrow":27,"generator":"b_01","result":19},{"arrow":28,"generator":"a_00","result":36},{"arrow":28,"generator":"b_00","result":20},{"arrow":29,"generator":"a_00","result":21},{"arrow":29,"generator":"b_00","result":37},{"arrow":30,"generator":"a_01","result":38},{"arrow":30,"generator":"b_01","result":22},{"arrow":31,"generator":"a_01","result":23},{"arrow":31,"generator":"b_01","result":39},{"arrow":32,"generator":"a_10","result":40},{"arrow":32,"generator":"b_10","result":24},{"arrow":33,"generator":"a_10","result":25},{"arrow":33,"generator":"b_10","result":41},{"arrow":34,"generator":"a_11","result":42},{"arrow":34,"generator":"b_11","result":26},{"arrow":35,"generator":"a_11","result":27},{"arrow":35,"generator":"b_11","result":43},{"arrow":36,"generator":"a_10","result":28},{"arrow":36,"generator":"b_10","result":44},{"arrow":37,"generator":"a_01","result":44},{"arrow":37,"generator":"b_01","result":29},{"arrow":38,"generator":"a_11","result":30},{"arrow":38,"generator":"b_11","result":45},{"arrow":39,"generator":"a_00","result":45},{"arrow":39,"generator":"b_00","result":31},{"arrow":40,"generator":"a_00","result":32},{"arrow":40,"generator":"b_00","result":46},{"arrow":41,"generator":"a_11","result":46},{"arrow":41,"generator":"b_11","result":33},{"arrow":42,"generator":"a_01","result":34},{"arrow":42,"generator":"b_01","result":47},{"arrow":43,"generator":"a_10","result":47},{"arrow":43,"generator":"b_10","result":35},{"arrow":44,"generator":"a_11","result":37},{"arrow":44,"generator":"b_11","result":36},{"arrow":45,"generator":"a_10","result":39},{"arrow":45,"generator":"b_10","result":38},{"arrow":46,"generator":"a_01","result":41},{"arrow":46,"generator":"b_01","result":40},{"arrow":47,"generator":"a_00","result":43},{"arrow":47,"generator":"b_00","result":42}]},"query":{"src":"00","left":["a_00","b_10"],"right":["b_00","a_01"],"boundary":["a_00","b_10","a_11","b_01"]}},{"id":"reset","title":"Information-losing reset","source":{"kind":"programs","objects":[{"name":"R","bits":1}],"generators":[{"name":"reset","src":"R","dst":"R","update":[0]}]},"compiled":{"schema":"q169-v2-derived-1","source":{"kind":"programs","objects":[{"name":"R","bits":1}],"generators":[{"name":"reset","src":"R","dst":"R","update":[0]}]},"kind":"programs","source_digest":"f5fde53ef9bb3b5bc76e123f531eb648e246e616ef932fb07d8d3a331c4488b7","objects":[{"name":"R","bits":1}],"generators":[{"name":"reset","src":"R","dst":"R","update":[0],"table":[0,0]}],"alphabet":["reset"],"orientation":{"kind":"shortlex","alphabet":["reset"]},"rules":[{"id":0,"src":"R","dst":"R","left":["reset","reset"],"right":["reset"],"evidence":{"kind":"computed_function_composition","arrow":1,"generator":"reset","product":1}}],"confluence":{"kind":"finite_semantic_prefix_normalization","checked":true,"proof":"Every word normalizes by prefix composition to the shortest-lex native representative of its full function table. Every rule decreases shortlex and preserves that table; therefore irreducibles are unique.","critical_pairs":[],"critical_pairs_required":false},"groupoid":{"status":"no","reason":"A native generator has no inverse among all generated arrows.","inverses":{},"counterexample":{"generator":"reset","arrow":1,"src":"R","dst":"R","inverse_candidates":[{"arrow":0,"word":[],"forward_then_candidate":1,"candidate_then_forward":1,"left_identity":false,"right_identity":false},{"arrow":1,"word":["reset"],"forward_then_candidate":1,"candidate_then_forward":1,"left_identity":false,"right_identity":false}],"candidate_enumeration_complete":true},"finite_arrows":2,"structural_precheck":{"eligible":false,"criterion":"Every generator is bijective and each control edge lies in a strongly connected component.","strongly_connected_components":[["R"]],"failures":[{"generator":"reset","reason":"not_bijective","collision_inputs":[0,1],"missing_outputs":[1]}]}},"rank_one":{"status":"not_applicable","reason":"This construction requires an enumerated groupoid."},"stats":{"objects":1,"generators":1,"derived_arrows":2,"rules":1,"groupoid":"no","rank_one_status":"not_applicable"},"limits":{"max_valuations":4096,"max_arrows":20000,"max_rules":100000,"max_critical_pairs":100000,"max_rewrite_steps":1000000,"max_irreducible_states":100000,"max_relator_length":200000,"max_route_states":200000},"arrows":[{"id":0,"src":"R","dst":"R","word":[],"table":[0,1]},{"id":1,"src":"R","dst":"R","word":["reset"],"table":[0,0]}],"identities":{"R":0},"right_products":[{"arrow":0,"generator":"reset","result":1},{"arrow":1,"generator":"reset","result":1}]},"query":{"src":"R","left":["reset","reset"],"right":["reset"],"probes":[{"src":"R","left":["reset"],"right":[]}]}},{"id":"flip","title":"Reversible involution","source":{"kind":"programs","objects":[{"name":"F","bits":1}],"generators":[{"name":"flip","src":"F","dst":"F","update":[["not",["bit",0]]]}]},"compiled":{"schema":"q169-v2-derived-1","source":{"kind":"programs","objects":[{"name":"F","bits":1}],"generators":[{"name":"flip","src":"F","dst":"F","update":[["not",["bit",0]]]}]},"kind":"programs","source_digest":"cebd79c9bf99f707fe1e8f7be79fb699114e04b9659a0dbcaa771412e16049a1","objects":[{"name":"F","bits":1}],"generators":[{"name":"flip","src":"F","dst":"F","update":[["not",["bit",0]]],"table":[1,0]}],"alphabet":["flip"],"orientation":{"kind":"shortlex","alphabet":["flip"]},"rules":[{"id":0,"src":"F","dst":"F","left":["flip","flip"],"right":[],"evidence":{"kind":"computed_function_composition","arrow":1,"generator":"flip","product":0}}],"confluence":{"kind":"finite_semantic_prefix_normalization","checked":true,"proof":"Every word normalizes by prefix composition to the shortest-lex native representative of its full function table. Every rule decreases shortlex and preserves that table; therefore irreducibles are unique.","critical_pairs":[],"critical_pairs_required":false},"groupoid":{"status":"yes","reason":"Every native generator has a checked native two-sided inverse.","inverses":{"flip":{"src":"F","dst":"F","word":["flip"],"arrow":1,"forward_then_inverse":0,"inverse_then_forward":0}},"finite_arrows":2,"structural_precheck":{"eligible":true,"criterion":"Every generator is bijective and each control edge lies in a strongly connected component.","strongly_connected_components":[["F"]],"failures":[]}},"rank_one":{"status":"rank_one","cycle_rank":1,"objects":["F"],"edges":[{"id":0,"src":"F","dst":"F","forward":"flip","reverse":"flip","forward_arrow":1,"reverse_arrow":1,"forward_aliases":["flip"],"reverse_aliases":["flip"]}],"root":"F","tree_edges":[],"tree_paths":{"F":[]},"chord_edge":0,"cycle_word":["flip"],"cycle_arrow":1,"order":2,"powers":[{"exponent":0,"arrow":0},{"exponent":1,"arrow":1},{"exponent":2,"arrow":0}],"disk_boundary":{"word":["flip"],"repeat":2},"elementary_square_fill":false,"construction":"disk_attached_along_repeated_cycle","proof":"The paired graph has one independent cycle; its image has order d. The kernel of the integer cycle group is dZ.","aliases_merged_only_by_native_semantic_equality":true,"disk_boundary_proof":{"src":"F","dst":"F","input":["flip","flip"],"normal_form":[],"steps":[{"rule":0,"position":0,"before":["flip","flip"],"after":[]}],"arrow":0}},"stats":{"objects":1,"generators":1,"derived_arrows":2,"rules":1,"groupoid":"yes","rank_one_status":"rank_one"},"limits":{"max_valuations":4096,"max_arrows":20000,"max_rules":100000,"max_critical_pairs":100000,"max_rewrite_steps":1000000,"max_irreducible_states":100000,"max_relator_length":200000,"max_route_states":200000},"arrows":[{"id":0,"src":"F","dst":"F","word":[],"table":[0,1]},{"id":1,"src":"F","dst":"F","word":["flip"],"table":[1,0]}],"identities":{"F":0},"right_products":[{"arrow":0,"generator":"flip","result":1},{"arrow":1,"generator":"flip","result":0}]},"query":{"src":"F","left":["flip","flip"],"right":[]}},{"id":"one_way_bijection","title":"Bijective program without a native return","source":{"kind":"programs","objects":[{"name":"P","bits":1},{"name":"Q","bits":1}],"generators":[{"name":"copy","src":"P","dst":"Q","update":[["bit",0]]}]},"compiled":{"schema":"q169-v2-derived-1","source":{"kind":"programs","objects":[{"name":"P","bits":1},{"name":"Q","bits":1}],"generators":[{"name":"copy","src":"P","dst":"Q","update":[["bit",0]]}]},"kind":"programs","source_digest":"6caf1dba8de9d9862b92884d20f33c87e97438be36430e756902c632d5f3b3aa","objects":[{"name":"P","bits":1},{"name":"Q","bits":1}],"generators":[{"name":"copy","src":"P","dst":"Q","update":[["bit",0]],"table":[0,1]}],"alphabet":["copy"],"orientation":{"kind":"shortlex","alphabet":["copy"]},"rules":[],"confluence":{"kind":"finite_semantic_prefix_normalization","checked":true,"proof":"Every word normalizes by prefix composition to the shortest-lex native representative of its full function table. Every rule decreases shortlex and preserves that table; therefore irreducibles are unique.","critical_pairs":[],"critical_pairs_required":false},"groupoid":{"status":"no","reason":"A native generator has no inverse among all generated arrows.","inverses":{},"counterexample":{"generator":"copy","arrow":2,"src":"P","dst":"Q","inverse_candidates":[],"candidate_enumeration_complete":true},"finite_arrows":3,"structural_precheck":{"eligible":false,"criterion":"Every generator is bijective and each control edge lies in a strongly connected component.","strongly_connected_components":[["P"],["Q"]],"failures":[{"generator":"copy","reason":"no_native_return_control_path","reachable_from_target":["Q"]}]}},"rank_one":{"status":"not_applicable","reason":"This construction requires an enumerated groupoid."},"stats":{"objects":2,"generators":1,"derived_arrows":3,"rules":0,"groupoid":"no","rank_one_status":"not_applicable"},"limits":{"max_valuations":4096,"max_arrows":20000,"max_rules":100000,"max_critical_pairs":100000,"max_rewrite_steps":1000000,"max_irreducible_states":100000,"max_relator_length":200000,"max_route_states":200000},"arrows":[{"id":0,"src":"P","dst":"P","word":[],"table":[0,1]},{"id":1,"src":"Q","dst":"Q","word":[],"table":[0,1]},{"id":2,"src":"P","dst":"Q","word":["copy"],"table":[0,1]}],"identities":{"P":0,"Q":1},"right_products":[{"arrow":0,"generator":"copy","result":2}]},"query":{"src":"P","left":["copy"],"right":["copy"]}}]</script>
+<script>/* Exact, dependency-free native path kernel used by the offline explorer. */
+(function (root) {
+  "use strict";
+  const LIMITS = {objects:16, generators:64, bits:5, arrows:3000, rules:10000,
+    word:2000, steps:20000, overlapChecks:500000};
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const wordKey = (src,dst,table) => JSON.stringify([src,dst,table]);
+  const require = (ok,message) => { if (!ok) throw new Error(message); };
+  const names = c => c.objects.map(q => typeof q === "string" ? q : q.name);
+  const genMap = c => new Map(c.generators.map(g => [g.name,g]));
+  const shortlex = (a,b) => a.length-b.length || (() => {
+    for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]<b[i]?-1:1;
+    return 0;
+  })();
+
+  function bits(value,n) { return Array.from({length:n},(_,i)=>(value>>i)&1); }
+  function bitValue(values) { return values.reduce((v,b,i)=>v+(b<<i),0); }
+  function evalExpr(e,values) {
+    if (Number.isInteger(e)) { require(e===0||e===1,"Only 0 and 1 are bit literals."); return e; }
+    require(Array.isArray(e)&&e.length>0,"Malformed bit expression.");
+    const [op,...args]=e;
+    if(op==="bit") { require(args.length===1&&Number.isInteger(args[0])&&args[0]>=0&&args[0]<values.length,"Bit index is outside its source interface."); return values[args[0]]; }
+    if(op==="not") { require(args.length===1,"not needs one argument."); return 1-evalExpr(args[0],values); }
+    require(["xor","and","or"].includes(op)&&args.length===2,"Expected a binary xor, and or or expression.");
+    const [a,b]=args.map(x=>evalExpr(x,values));
+    return op==="xor"?a^b:op==="and"?a&b:a|b;
+  }
+
+  function validateNative(source,forComparison=true) {
+    require(source&&["programs","presentation"].includes(source.kind),"kind must be programs or presentation.");
+    require(Array.isArray(source.objects)&&source.objects.length>0&&source.objects.length<=LIMITS.objects,"Source needs 1–16 native interfaces.");
+    require(Array.isArray(source.generators)&&source.generators.length<=LIMITS.generators,"Source exceeds the 64-generator limit.");
+    const qs=names(source), seen=new Set();
+    for(const q of qs) require(typeof q==="string"&&q.length>0&&!seen.has(q)&&(seen.add(q),true),"Interface names must be distinct nonempty strings.");
+    const gs=new Set();
+    for(const g of source.generators) {
+      require(typeof g.name==="string"&&g.name.length>0&&!g.name.startsWith("~")&&!gs.has(g.name),"Generator names must be distinct nonempty strings not beginning with ~.");
+      gs.add(g.name);
+      require(seen.has(g.src)&&seen.has(g.dst),"A generator has an unknown interface.");
+    }
+    if(source.kind==="programs") {
+      const qs=new Map(source.objects.map(q=>[q.name,q]));
+      for(const q of source.objects) require(Number.isSafeInteger(q.bits)&&q.bits>=0&&(!forComparison||q.bits<=LIMITS.bits),forComparison?"Browser equality compilation supports 0–5 bits per interface; graph witnesses remain available.":"Bit counts must be nonnegative safe integers.");
+      let syntaxChecks=0;
+      for(const g of source.generators) {
+        require(Array.isArray(g.update)&&g.update.length===qs.get(g.dst).bits,"Program output arity differs from its target interface.");
+        const stack=g.update.slice();
+        while(stack.length) {
+          require(++syntaxChecks<=100000,"Program syntax exceeds the browser inspection budget.");
+          const e=stack.pop();
+          if(Number.isInteger(e)) {require(e===0||e===1,"Only 0 and 1 are bit literals.");continue;}
+          require(Array.isArray(e),"Malformed Boolean expression.");
+          if(e[0]==="bit")require(e.length===2&&Number.isInteger(e[1])&&e[1]>=0&&e[1]<qs.get(g.src).bits,"Bit index is outside its source interface.");
+          else if(e[0]==="not") {require(e.length===2,"not needs one argument.");stack.push(e[1]);}
+          else {require(["xor","and","or"].includes(e[0])&&e.length===3,"Expected a binary Boolean operation.");stack.push(e[1],e[2]);}
+        }
+      }
+    }
+    return source;
+  }
+
+  function walk(c,src,word) {
+    require(names(c).includes(src),"Unknown initial interface: "+src);
+    require(Array.isArray(word)&&word.length<=LIMITS.word,"Word exceeds the 2,000-step browser limit.");
+    const gs=genMap(c), vertices=[src]; let q=src;
+    for(const name of word) {
+      const g=gs.get(name); require(g,"Unknown native generator: "+name);
+      require(g.src===q,"Illegal native step "+name+": current interface is "+q+", but the step requires "+g.src+".");
+      q=g.dst; vertices.push(q);
+    }
+    return {src,dst:q,vertices};
+  }
+
+  function evaluate(c,src,word) {
+    const route=walk(c,src,word), qs=new Map(c.objects.map(q=>[q.name,q]));
+    require(c.kind==="programs","No extensional function table belongs to this presentation.");
+    let table=Array.from({length:2**qs.get(src).bits},(_,i)=>i);
+    const gs=genMap(c);
+    for(const name of word) { const t=gs.get(name).table; table=table.map(i=>t[i]); }
+    return {...route,table};
+  }
+
+  function normalize(c,src,word) {
+    const route=walk(c,src,word); let current=word.slice(); const steps=[];
+    const gs=genMap(c), rules=c.rules||[];
+    while(true) {
+      let q=src, chosen=null;
+      for(let position=0;position<current.length&&!chosen;position++) {
+        for(const r of rules) if(r.src===q&&r.left.length&&r.left.every((g,j)=>current[position+j]===g)) {
+          chosen={r,position}; break;
+        }
+        if(!chosen) q=gs.get(current[position]).dst;
+      }
+      if(!chosen) break;
+      require(steps.length<LIMITS.steps,"Normalization exceeded the 20,000-step browser budget; no conclusion was drawn.");
+      const {r,position}=chosen, after=current.slice(0,position).concat(r.right,current.slice(position+r.left.length));
+      steps.push({rule:r.id,position,before:current,after}); current=after;
+    }
+    return {src,dst:route.dst,input:word.slice(),normal_form:current,steps};
+  }
+
+  function criticalPairs(c) {
+    const pairs=[]; let checks=0;
+    for(let i=0;i<c.rules.length;i++) for(let j=0;j<c.rules.length;j++) {
+      const a=c.rules[i], b=c.rules[j];
+      for(let offset=0;offset<a.left.length;offset++) {
+        require(++checks<=LIMITS.overlapChecks,"Critical-overlap checking exceeded the browser budget; no conclusion was drawn.");
+        if(offset===0&&i===j) continue;
+        let compatible=true;
+        for(let k=0;k<b.left.length&&offset+k<a.left.length;k++) if(a.left[offset+k]!==b.left[k]) compatible=false;
+        if(!compatible) continue;
+        const word=a.left.slice();
+        for(let k=0;k<b.left.length;k++) word[offset+k]=b.left[k];
+        let route;
+        try { route=walk(c,a.src,word); } catch (_) { continue; }
+        if(route.vertices[offset]!==b.src) continue;
+        const first=a.right.concat(word.slice(a.left.length));
+        const second=word.slice(0,offset).concat(b.right,word.slice(offset+b.left.length));
+        const left=normalize(c,a.src,first), right=normalize(c,a.src,second);
+        require(same(left.normal_form,right.normal_form),"Unsupported presentation: critical overlap "+word.join(" ")+" has distinct irreducible descendants "+(left.normal_form.join(" ")||"ε")+" and "+(right.normal_form.join(" ")||"ε")+". This orientation is not confluent.");
+        pairs.push({src:a.src,word,first_rule:a.id,second_rule:b.id,offset,left,right});
+      }
+    }
+    return {pairs,checks};
+  }
+
+  function reachable(c,src,dst) {
+    const queue=[src], seen=new Set(queue);
+    for(let i=0;i<queue.length;i++) for(const g of c.generators) if(g.src===queue[i]&&!seen.has(g.dst)) { seen.add(g.dst);queue.push(g.dst); }
+    return seen.has(dst);
+  }
+
+  function route(c,src,dst) {
+    require(names(c).includes(src)&&names(c).includes(dst),"Unknown route interface.");
+    const queue=[src], words=new Map([[src,[]]]);
+    for(let i=0;i<queue.length;i++) {
+      const q=queue[i];if(q===dst)return {status:"reachable",src,dst,word:words.get(q),vertices:walk(c,src,words.get(q)).vertices};
+      for(const g of c.generators)if(g.src===q&&!words.has(g.dst)) {words.set(g.dst,words.get(q).concat(g.name));queue.push(g.dst);}
+    }
+    const reached=Array.from(words.keys()).sort();
+    require(c.generators.every(g=>!words.has(g.src)||words.has(g.dst)),"Internal reachable-cut check failed.");
+    return {status:"unreachable",src,dst,reachable:reached,closed_under_all_native_steps:true};
+  }
+
+  function programGroupoid(c) {
+    const lookup=new Map(c.arrows.map(a=>[wordKey(a.src,a.dst,a.table),a])), qs=new Map(c.objects.map(q=>[q.name,q]));
+    const inverses=Object.create(null);
+    for(const g of c.generators) {
+      const n=2**qs.get(g.src).bits, m=2**qs.get(g.dst).bits;
+      if(n!==m||new Set(g.table).size!==m) return {status:"no",inverses,reason:"Generator "+g.name+" is not a bijection of native valuations.",counterexample:{generator:g.name,kind:"nonbijective_table"}};
+      const table=Array.from({length:n},(_,i)=>g.table.indexOf(i)), inverse=lookup.get(wordKey(g.dst,g.src,table));
+      if(!inverse) return {status:"no",inverses,reason:"Generator "+g.name+" has no native inverse path from "+g.dst+" to "+g.src+".",counterexample:{generator:g.name,kind:"no_native_inverse"}};
+      inverses[g.name]={word:inverse.word.slice(),src:g.dst,dst:g.src};
+    }
+    return {status:"yes",inverses,reason:"Every native generator has a checked native two-sided inverse."};
+  }
+
+  function presentationGroupoid(c) {
+    if(!c.generators.length) return {status:"yes",inverses:{},reason:"Only identity paths exist."};
+    for(const g of c.generators) if(!reachable(c,g.dst,g.src)) return {status:"no",inverses:{},reason:"No native return path for "+g.name+" from "+g.dst+" to "+g.src+".",counterexample:{generator:g.name,kind:"no_return_path"}};
+    if(c.rules.every(r=>r.right.length>0)) return {status:"no",inverses:{},reason:"Every equation preserves nonemptiness. A nonempty generator followed by any native path cannot equal an empty identity path.",counterexample:{kind:"nonempty_invariant"}};
+    const inverses=Object.create(null);
+    for(const g of c.generators) {
+      const queue=[{q:g.dst,word:[]}]; let inverse=null;
+      for(let i=0;i<queue.length&&i<3000;i++) {
+        const p=queue[i];
+        if(p.q===g.src&&normalize(c,g.src,[g.name].concat(p.word)).normal_form.length===0&&normalize(c,g.dst,p.word.concat(g.name)).normal_form.length===0) { inverse=p.word;break; }
+        if(p.word.length<8) for(const h of c.generators) if(h.src===p.q) queue.push({q:h.dst,word:p.word.concat(h.name)});
+      }
+      if(!inverse) return {status:"unknown",inverses,reason:"The browser's bounded inverse search found no complete certificate. It does not establish noninvertibility."};
+      inverses[g.name]={word:inverse,src:g.dst,dst:g.src};
+    }
+    return {status:"yes",inverses,reason:"Native two-sided inverses were found and checked by the convergent rules."};
+  }
+
+  function compile(source) {
+    validateNative(source);
+    const c={kind:source.kind,objects:source.objects.map(q=>typeof q==="string"?{name:q}:{...q}),
+      generators:source.generators.map(g=>({...g})),alphabet:source.generators.map(g=>g.name).sort(),rules:[]};
+    if(c.kind==="programs") {
+      const qs=new Map(c.objects.map(q=>[q.name,q]));
+      for(const g of c.generators) {
+        require(Array.isArray(g.update)&&g.update.length===qs.get(g.dst).bits,"Program output arity differs from its target interface.");
+        g.table=Array.from({length:2**qs.get(g.src).bits},(_,i)=>bitValue(g.update.map(e=>evalExpr(e,bits(i,qs.get(g.src).bits)))));
+      }
+      c.arrows=[]; c.identities=Object.create(null); c.right_products=[];
+      const lookup=new Map();
+      function add(src,dst,table,word) {
+        const key=wordKey(src,dst,table);
+        if(lookup.has(key)) return lookup.get(key);
+        require(c.arrows.length<LIMITS.arrows,"Finite function closure exceeded the 3,000-arrow browser budget; no conclusion was drawn.");
+        require(word.length<=LIMITS.word,"A normal form exceeds the browser word-length budget; no conclusion was drawn.");
+        const a={id:"m"+c.arrows.length,src,dst,table,word}; lookup.set(key,a);c.arrows.push(a);return a;
+      }
+      for(const q of c.objects) c.identities[q.name]=add(q.name,q.name,Array.from({length:2**q.bits},(_,i)=>i),[]).id;
+      const ordered=c.generators.slice().sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0);
+      for(let i=0;i<c.arrows.length;i++) {
+        const a=c.arrows[i];
+        for(const g of ordered) if(g.src===a.dst) {
+          const word=a.word.concat(g.name), next=add(a.src,g.dst,a.table.map(x=>g.table[x]),word);
+          c.right_products.push({arrow:a.id,generator:g.name,result:next.id});
+          if(!same(word,next.word)) { require(c.rules.length<LIMITS.rules,"Derived rules exceed the browser budget; no conclusion was drawn."); c.rules.push({id:"R"+(c.rules.length+1),src:a.src,dst:g.dst,left:word,right:next.word.slice()}); }
+        }
+      }
+      c.groupoid=programGroupoid(c);
+      c.confluence={method:"finite semantic normal forms",checked_extensions:c.right_products.length};
+    } else {
+      require(Array.isArray(source.equations),"A presentation needs an equations array.");
+      const seen=new Set();
+      for(const e of source.equations) {
+        const src=e.src===undefined?e.start:e.src;
+        const a=walk(c,src,e.left), b=walk(c,src,e.right);
+        require(a.dst===b.dst,"Source equation is not between parallel typed words.");
+        if(same(e.left,e.right)) continue;
+        const [left,right]=shortlex(e.left,e.right)>0?[e.left,e.right]:[e.right,e.left], key=JSON.stringify([src,left,right]);
+        if(!seen.has(key)) {seen.add(key);c.rules.push({id:"R"+(c.rules.length+1),src,dst:a.dst,left:left.slice(),right:right.slice()});}
+      }
+      require(c.rules.length<=LIMITS.rules,"Presentation exceeds the rule limit.");
+      const cp=criticalPairs(c); c.confluence={critical_pairs:cp.pairs,overlap_checks:cp.checks};
+      c.groupoid=presentationGroupoid(c);
+    }
+    return c;
+  }
+
+  function verify(source,c) {
+    validateNative(source);
+    require(c.kind===source.kind&&same(names(c).slice().sort(),names(source).slice().sort()),"Certificate/source interface mismatch.");
+    if(c.kind==="programs") for(const q of source.objects)require(c.objects.some(p=>p.name===q.name&&p.bits===q.bits),"Certificate/source bit-domain mismatch.");
+    require(c.generators.length===source.generators.length,"Certificate/source generator count mismatch.");
+    const sourceG=genMap(source), qs=new Map(c.objects.map(q=>[q.name,q]));
+    let valuationChecks=0;
+    for(const g of c.generators) {
+      const original=sourceG.get(g.name);
+      require(original&&original.src===g.src&&original.dst===g.dst,"Certificate/source generator mismatch.");
+      if(c.kind==="programs") {
+        const table=Array.from({length:2**qs.get(g.src).bits},(_,i)=>bitValue(original.update.map(e=>evalExpr(e,bits(i,qs.get(g.src).bits)))));
+        require(same(table,g.table),"Function table disagrees with supplied bit program "+g.name+".");valuationChecks+=table.length;
+      }
+    }
+    for(const r of c.rules) {
+      require(shortlex(r.left,r.right)>0,"A rule does not strictly decrease shortlex.");
+      const a=walk(c,r.src,r.left), b=walk(c,r.src,r.right);
+      require(a.dst===b.dst&&a.dst===r.dst,"Ill-typed certificate rule.");
+      if(c.kind==="programs") require(same(evaluate(c,r.src,r.left).table,evaluate(c,r.src,r.right).table),"A rule changes the native function.");
+    }
+    let closureChecks=0, overlaps=0;
+    if(c.kind==="programs") {
+      const lookup=new Map();
+      for(const a of c.arrows) {
+        const e=evaluate(c,a.src,a.word);
+        require(e.dst===a.dst&&same(e.table,a.table),"An arrow's word does not denote its table.");
+        const key=wordKey(a.src,a.dst,a.table);require(!lookup.has(key),"Duplicate semantic arrow.");lookup.set(key,a);
+        require(same(normalize(c,a.src,a.word).normal_form,a.word),"An alleged canonical word is reducible.");
+      }
+      for(const q of c.objects) require(lookup.has(wordKey(q.name,q.name,Array.from({length:2**q.bits},(_,i)=>i))),"Identity arrow missing.");
+      for(const a of c.arrows) for(const g of c.generators) if(a.dst===g.src) {
+        const next=lookup.get(wordKey(a.src,g.dst,a.table.map(i=>g.table[i])));
+        require(next,"The arrow list is not closed under native generators.");
+        require(same(normalize(c,a.src,a.word.concat(g.name)).normal_form,next.word),"A canonical extension is missing its correct normal form.");closureChecks++;
+      }
+      const derived=programGroupoid(c);
+      require(c.groupoid.status===derived.status,"Groupoid status disagrees with complete semantic closure.");
+    } else {
+      const oriented=compile(source);
+      require(same(oriented.rules.map(r=>JSON.stringify([r.src,r.left,r.right])).sort(),c.rules.map(r=>JSON.stringify([r.src,r.left,r.right])).sort()),"Certificate rules do not equal the source's shortlex orientation.");
+      overlaps=oriented.confluence.critical_pairs.length;
+      if(oriented.groupoid.status!=="unknown")require(c.groupoid.status===oriented.groupoid.status,"Groupoid status contradicts a checked native obstruction or inverse proof.");
+      if(c.arrows) {
+        const lookup=new Map();
+        for(const a of c.arrows) {
+          const nf=normalize(c,a.src,a.word);require(a.dst===nf.dst&&same(a.word,nf.normal_form),"An enumerated presentation arrow is not a typed normal form.");
+          const key=wordKey(a.src,a.dst,a.word);require(!lookup.has(key),"Duplicate native normal form.");lookup.set(key,a);
+        }
+        for(const q of c.objects)require(lookup.has(wordKey(q.name,q.name,[])),"Native identity missing.");
+        for(const a of c.arrows)for(const g of c.generators)if(a.dst===g.src) {
+          const nf=normalize(c,a.src,a.word.concat(g.name));require(lookup.has(wordKey(a.src,g.dst,nf.normal_form)),"Enumerated normal forms are not closed under a native extension.");closureChecks++;
+        }
+        const everyInverse=c.generators.every(g=>c.arrows.some(a=>a.src===g.dst&&a.dst===g.src&&normalize(c,g.src,[g.name].concat(a.word)).normal_form.length===0&&normalize(c,g.dst,a.word.concat(g.name)).normal_form.length===0));
+        require(c.groupoid.status===(everyInverse?"yes":"no"),"Finite presentation groupoid status disagrees with complete inverse enumeration.");
+      }
+    }
+    if(c.groupoid.status==="yes") for(const g of c.generators) {
+      const inverse=c.groupoid.inverses[g.name];
+      require(inverse&&Array.isArray(inverse.word),"An inverse certificate is missing.");
+      require(walk(c,g.dst,inverse.word).dst===g.src,"Inverse has incorrect boundary.");
+      require(normalize(c,g.src,[g.name].concat(inverse.word)).normal_form.length===0&&normalize(c,g.dst,inverse.word.concat(g.name)).normal_form.length===0,"Inverse does not satisfy both native identity equations.");
+    }
+    return {valuationChecks,closureChecks,criticalPairs:overlaps,objects:c.objects.length,generators:c.generators.length,rules:c.rules.length,arrows:c.arrows?c.arrows.length:null,groupoid:c.groupoid.status};
+  }
+
+  function compare(c,src,left,right) {
+    const a=normalize(c,src,left), b=normalize(c,src,right);
+    const result={src,dst:a.dst,parallel:a.dst===b.dst,equal:a.dst===b.dst&&same(a.normal_form,b.normal_form),left:a,right:b};
+    if(c.kind==="programs"&&result.parallel) {
+      const u=evaluate(c,src,left),v=evaluate(c,src,right),qs=new Map(c.objects.map(q=>[q.name,q]));
+      require(result.equal===same(u.table,v.table),"Normal-form and native-table answers disagree.");
+      result.table=u.table.map((value,i)=>({input:bits(i,qs.get(src).bits),left:bits(value,qs.get(u.dst).bits),right:bits(v.table[i],qs.get(v.dst).bits)}));
+      result.counterexample=result.table.find(row=>!same(row.left,row.right))||null;
+    }
+    return result;
+  }
+
+  function decode(c,src,tokens,allowReverse) {
+    let q=src; const word=[],steps=[],gs=genMap(c);
+    for(const token of tokens) {
+      if(token.startsWith("~")) {
+        require(allowReverse,"Formal reverse steps require the ordinary-homotopy task.");
+        require(c.groupoid.status==="yes","Unrestricted reverse paths are not licensed: "+c.groupoid.reason);
+        const g=gs.get(token.slice(1));require(g,"Unknown generator in formal reverse: "+token);
+        require(g.dst===q,"Formal reverse "+token+" starts at "+g.dst+", not "+q+".");
+        const inverse=c.groupoid.inverses[g.name].word;word.push(...inverse);steps.push({formal:token,native:inverse.slice()});q=g.src;
+      } else {
+        const g=gs.get(token);require(g,"Unknown native generator: "+token);require(g.src===q,"Illegal native step "+token+" at "+q+".");word.push(token);q=g.dst;
+      }
+    }
+    walk(c,src,word);return {src,dst:q,word,steps};
+  }
+
+  function rankOne(c) {
+    if(c.groupoid.status!=="yes"||!c.arrows)return {status:"not_applicable",reason:"This attachment procedure requires a completely enumerated groupoid."};
+    const groups=[],keys=new Map();
+    for(const g of c.generators.slice().sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)) {
+      const key=wordKey(g.src,g.dst,normalize(c,g.src,[g.name]).normal_form);
+      if(keys.has(key))groups[keys.get(key)].aliases.push(g.name);
+      else{keys.set(key,groups.length);groups.push({...g,aliases:[g.name]});}
+    }
+    const used=new Set(),edges=[];
+    for(let i=0;i<groups.length;i++)if(!used.has(i)) {
+      const g=groups[i];let partner=-1;
+      for(let j=0;j<groups.length;j++) {
+        const h=groups[j];
+        if(h.src===g.dst&&h.dst===g.src&&normalize(c,g.src,[g.name,h.name]).normal_form.length===0&&normalize(c,g.dst,[h.name,g.name]).normal_form.length===0){partner=j;break;}
+      }
+      if(partner<0)return {status:"not_applicable",reason:"A native inverse exists as a word but has no primitive inverse alias. General typed relation cells remain available."};
+      used.add(i);used.add(partner);const h=groups[partner];
+      edges.push({id:edges.length,src:g.src,dst:g.dst,forward:g.name,reverse:h.name,forward_aliases:g.aliases,reverse_aliases:h.aliases});
+    }
+    const objects=names(c).slice().sort(),parent=new Map(objects.map(q=>[q,q])),rootOf=q=>{while(parent.get(q)!==q)q=parent.get(q);return q;};
+    const tree=[],chords=[];
+    for(const e of edges){const a=rootOf(e.src),b=rootOf(e.dst);if(a===b)chords.push(e);else{parent.set(a,b);tree.push(e);}}
+    if(new Set(objects.map(rootOf)).size!==1)return {status:"not_applicable",reason:"The paired native graph is disconnected; this single-cycle panel requires one connected graph."};
+    if(chords.length!==1)return {status:chords.length===0?"tree":"not_applicable",cycle_rank:chords.length,reason:"The paired native graph has "+chords.length+" independent cycles; this optional attachment procedure requires exactly one."};
+    const root=objects[0],paths=new Map([[root,[]]]),queue=[root],inverse=new Map();
+    for(const e of edges){inverse.set(e.forward,e.reverse);inverse.set(e.reverse,e.forward);}
+    for(let i=0;i<queue.length;i++)for(const e of tree){const q=queue[i],to=e.src===q?e.dst:e.dst===q?e.src:null;if(to!==null&&!paths.has(to)){paths.set(to,paths.get(q).concat(e.src===q?e.forward:e.reverse));queue.push(to);}}
+    const e=chords[0],cycle=paths.get(e.src).concat(e.forward,paths.get(e.dst).slice().reverse().map(g=>inverse.get(g)));
+    let normal=[],order=null;const powers=[{exponent:0,normal_form:[]}];
+    for(let n=1;n<=c.arrows.length;n++){normal=normalize(c,root,normal.concat(cycle)).normal_form;powers.push({exponent:n,normal_form:normal});if(!normal.length){order=n;break;}}
+    require(order!==null,"Finite groupoid cycle order was not found.");
+    return {status:"rank_one",root,edges,cycle_rank:1,cycle_word:cycle,order,powers,
+      disk_boundary:{word:cycle,repeat:order},elementary_cycle_fill:order===1,
+      construction:order===1?"one-circuit attachment":"disk attached along "+order+" circuits"};
+  }
+
+  function parse(text) {
+    const s=text.trim(); if(!s||s==="ε"||s==="epsilon")return [];
+    if(s.startsWith("[")) {const a=JSON.parse(s);require(Array.isArray(a)&&a.every(x=>typeof x==="string"),"A JSON word must be an array of strings.");return a;}
+    return s.split(/[\s,·]+/).filter(Boolean);
+  }
+
+  const api={LIMITS,same,bits,evalExpr,validateNative,compile,verify,walk,route,evaluate,normalize,compare,decode,parse,criticalPairs,shortlex,rankOne};
+  root.Q169Kernel=api;
+  if(typeof module!=="undefined"&&module.exports)module.exports=api;
+})(typeof globalThis!=="undefined"?globalThis:this);
+</script>
+<script>(function () {
+  "use strict";
+  const K=Q169Kernel, DATA=JSON.parse(document.getElementById("q169-data").textContent);
+  const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const word=w=>w.length?w.join(" · "):"ε", code=w=>"<code>"+esc(word(w))+"</code>";
+  const inputWord=w=>w.every(x=>!/[\s,·]/.test(x))?w.join(" "):JSON.stringify(w);
+  let current=null, selected="left", last=null, sourceId=DATA[0].id;
+  const qs=c=>c.objects.map(q=>typeof q==="string"?q:q.name);
+  function element(tag,body,cls) {return "<"+tag+(cls?' class="'+cls+'"':"")+">"+body+"</"+tag+">";}
+  function message(title,body,tone="neutral") {$("result").className="result "+tone;$("result").innerHTML="<h2>"+esc(title)+"</h2>"+body;}
+  function table(headers,rows) {return '<div class="table-scroll"><table><thead><tr>'+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>";}
+
+  function positions(c) {
+    const names=qs(c).slice().sort(), adj=new Map(names.map(q=>[q,new Set()])), degree=new Map(names.map(q=>[q,0])), layer=new Map(names.map(q=>[q,0]));
+    for(const g of c.generators)if(!adj.get(g.src).has(g.dst)){adj.get(g.src).add(g.dst);degree.set(g.dst,degree.get(g.dst)+1);}
+    const queue=names.filter(q=>degree.get(q)===0);
+    for(let i=0;i<queue.length;i++)for(const to of Array.from(adj.get(queue[i])).sort()) {
+      layer.set(to,Math.max(layer.get(to),layer.get(queue[i])+1));degree.set(to,degree.get(to)-1);if(!degree.get(to))queue.push(to);
+    }
+    const out=new Map();
+    if(queue.length===names.length) {
+      const max=Math.max(...Array.from(layer.values()));
+      for(let l=0;l<=max;l++){const row=names.filter(q=>layer.get(q)===l);row.forEach((q,i)=>out.set(q,[330+(i-(row.length-1)/2)*Math.min(180,500/Math.max(1,row.length-1)),max?365-300*l/max:215]));}
+    } else if(names.length===1)out.set(names[0],[330,240]);
+    else {
+      const undirected=new Map(names.map(q=>[q,new Set()]));for(const g of c.generators)if(g.src!==g.dst){undirected.get(g.src).add(g.dst);undirected.get(g.dst).add(g.src);}
+      let order=names;
+      if(names.length>=3&&names.every(q=>undirected.get(q).size===2)) {
+        const visited=[];let prev=null,q=names[0];while(!visited.includes(q)){visited.push(q);const next=Array.from(undirected.get(q)).filter(x=>x!==prev).sort()[0];prev=q;q=next;}
+        if(visited.length===names.length&&q===names[0])order=visited;
+      }
+      order.forEach((q,i)=>out.set(q,[330+155*Math.cos(Math.PI/2+2*Math.PI*i/order.length),215+155*Math.sin(Math.PI/2+2*Math.PI*i/order.length)]));
+    }
+    return out;
+  }
+
+  function renderGraph(result=null,left=[],right=[]) {
+    const c=current.compiled,p=positions(c),pairs=new Set(c.generators.map(g=>g.src+"\u0000"+g.dst)),route=new Set(selected==="left"?left:right),task=$("task").value;
+    let content='<defs><marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#245b9b"/></marker><marker id="arrow-green" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#087653"/></marker></defs>';
+    let square=false;
+    try {const u=K.walk(c,$("start").value,left),v=K.walk(c,$("start").value,right);square=left.length===2&&right.length===2&&u.dst===v.dst&&new Set(u.vertices.concat(v.vertices)).size===4&&p.size===4;} catch(_){}
+    const aid=square&&task==="witness",equation=square&&result&&result.equal&&(task==="compare"||c.groupoid.status==="yes");
+    if(aid||equation) {
+      const points=Array.from(p.values()).sort((a,b)=>Math.atan2(a[1]-215,a[0]-330)-Math.atan2(b[1]-215,b[0]-330));
+      content+='<polygon points="'+points.map(x=>x.join(",")).join(" ")+'" fill="'+(aid?"#e8f0fb":"#e7f4ef")+'"/>';
+      content+='<text x="330" y="220" class="face-label">'+(aid?"selector only":"native equation")+'</text>';
+    } else if(square&&result&&!result.equal)content+='<text x="330" y="220" class="face-label denied">no exchange</text>';
+    const loopIndex=new Map();
+    for(const g of c.generators) {
+      const [x,y]=p.get(g.src),[xx,yy]=p.get(g.dst),green=route.has(g.name),color=green?"#087653":"#245b9b";let path,tx,ty;
+      if(g.src===g.dst) {
+        const loops=c.generators.filter(h=>h.src===g.src&&h.dst===g.src).length,i=loopIndex.get(g.src)||0;loopIndex.set(g.src,i+1);
+        const angle=-Math.PI/2+2*Math.PI*i/loops;
+        const point=(r,t)=>[x+r*Math.cos(t),y+r*Math.sin(t)];
+        const a=point(23,angle-.55),b=point(130,angle-.7),d=point(130,angle+.7),e=point(23,angle+.55);
+        path="M"+a.join(" ")+" C"+b.join(" ")+" "+d.join(" ")+" "+e.join(" ");[tx,ty]=point(125,angle);
+      } else {
+        const dx=xx-x,dy=yy-y,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,both=pairs.has(g.dst+"\u0000"+g.src),curve=both?37:0;
+        const a=[x+dx/len*25,y+dy/len*25],b=[xx-dx/len*28,yy-dy/len*28],middle=[(x+xx)/2+nx*curve,(y+yy)/2+ny*curve];
+        path="M"+a.join(" ")+" Q"+middle.join(" ")+" "+b.join(" ");tx=(x+xx)/2+nx*(both?32:19);ty=(y+yy)/2+ny*(both?32:19);
+      }
+      content+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="'+(green?3.4:2.2)+'" marker-end="url(#arrow-'+(green?"green":"blue")+')"/><text x="'+tx+'" y="'+ty+'" class="edge-label" fill="'+color+'">'+esc(g.name)+'</text>';
+    }
+    for(const [q,[x,y]] of p)content+='<circle cx="'+x+'" cy="'+y+'" r="23" fill="white" stroke="#172b42" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" class="node-label">'+esc(q)+'</text>';
+    $("graph").innerHTML='<svg viewBox="0 0 660 430" role="img" aria-label="Native interfaces and directed primitive steps">'+content+'</svg>';
+    $("graph-caption").textContent=aid?"The shaded aid selects one legal boundary path. Its interior is not a native state, and no path equality is inferred.":equation?"The shaded face records this checked native equation. Only the selected task's operations are licensed.":"Only named interfaces and directed native steps are drawn. Coordinates are derived from the graph and carry no extra semantics.";
+  }
+
+  function showProof(proof,title) {
+    const steps=proof.steps, rows=steps.slice(0,200).map(s=>[esc(String(s.rule)),esc(String(s.position)),code(s.before),code(s.after)]);
+    return '<section class="proof"><h3>'+esc(title)+'</h3><p>'+code(proof.input)+' → '+code(proof.normal_form)+'</p>'+(!steps.length?'<p class="muted">Already irreducible.</p>':table(["Rule","Position","Before","After"],rows))+(steps.length>200?'<p>Showing the first 200 of '+steps.length+' steps. The full certificate remains in the downloadable result.</p>':"")+"</section>";
+  }
+
+  function showEvidence() {
+    const c=current.compiled,v=current.checks;
+    $("source-kind").textContent=c.kind==="programs"?"Finite bit-register programs":"Typed path presentation";
+    $("source-json").value=JSON.stringify(current.source,null,2);
+    const counts=[["Native interfaces",qs(c).length],["Primitive steps",c.generators.length],["Supplied equations",current.source.equations?current.source.equations.length:0],
+      ["Derived arrows",v&&v.arrows!==null?v.arrows:"not enumerated"],["Derived rules",current.admitted?c.rules.length:"not admitted"]];
+    $("counts").innerHTML=counts.map(([label,value])=>'<div><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div>').join("");
+    if(!current.admitted)$("certificate-status").innerHTML='<p class="denied"><strong>Equality admission did not succeed.</strong> '+esc(current.admissionError)+'</p><p>The native directed graph remains available to the witness task.</p>';
+    else $("certificate-status").innerHTML='<p class="accepted"><strong>Certificate checked in this page.</strong></p><p>'+esc(c.kind==="programs"?`${v.valuationChecks} generator valuation checks; ${v.closureChecks} canonical extensions checked. Every listed arrow has a native word, the list is closed under generators, and every rewrite preserves its function.`:`All source equations were oriented by shortlex. Every typed overlap and inclusion was checked for a common normal form (${v.criticalPairs} checked branchings).`)+"</p>";
+    $("groupoid-status").innerHTML='<strong>'+esc(c.groupoid.status.toUpperCase())+'</strong> — '+esc(c.groupoid.reason||"No unrestricted reversal certificate.");
+    const r=current.rankOne;
+    $("attachment").innerHTML=r&&r.status==="rank_one"?'<p>The native primitive steps pair with primitive inverses after merging only semantically equal aliases. The resulting connected graph has one independent cycle.</p><p>Derived circuit: '+code(r.cycle_word)+'. Its native order is <strong>'+r.order+'</strong>. The disk boundary traverses this circuit <strong>'+r.order+'</strong> time'+(r.order===1?'':'s')+' ('+(r.order*r.cycle_word.length)+' native steps).</p><p>'+(r.order===1?'One circuit may be filled for the ordinary-homotopy task.':'Filling one circuit would identify a nonidentity native arrow with identity. The repeated attachment is required.')+'</p>':'<p>'+esc(r?r.reason:"Equality admission is required to derive an attachment.")+'</p>';
+    const rows=c.generators.map(g=>[esc(g.name),esc(g.src)+" → "+esc(g.dst),g.table?esc(JSON.stringify(g.table)):"native step"]);
+    $("native-steps").innerHTML=table(["Name","Boundary","Computed value table"],rows);
+    $("rule-list").innerHTML=current.admitted?(c.rules.length?table(["Rule","Boundary","Oriented native equation"],c.rules.map(r=>[esc(String(r.id)),esc(r.src)+" → "+esc(r.dst),code(r.left)+" ⇒ "+code(r.right)])):'<p>No native equations are needed. Distinct typed words remain distinct.</p>'):'<p>No equality calculus was admitted. This is not a claim that no adequate calculus exists.</p>';
+    $("inverse-list").innerHTML=c.groupoid.status==="yes"?table(["Formal reverse","Native decoder"],c.generators.map(g=>[code(["~"+g.name]),code(c.groupoid.inverses[g.name].word)])):'<p>'+esc(c.groupoid.reason||"Unsupported")+'</p>';
+  }
+
+  function run() {
+    if(!current)return;
+    const c=current.compiled,task=$("task").value,src=$("start").value;
+    $("proofs").innerHTML="";$("valuation-table").innerHTML="";$("route-certificate").innerHTML="";
+    try {
+      const leftTokens=K.parse($("left").value),rightTokens=K.parse($("right").value);
+      if(task==="witness") {
+        const chosen=selected==="left"?leftTokens:rightTokens,route=K.walk(c,src,chosen);
+        last={task,selected,source:current.source,route,word:chosen};
+        message("A native witness is selected",'<p>'+code(chosen)+' takes <strong>'+esc(src)+'</strong> to <strong>'+esc(route.dst)+'</strong>.</p><p>Read '+chosen.length+' directed steps. A drawing aid may select this route. No equality between the two candidate histories is asserted.</p>',"accepted");
+        $("proofs").innerHTML='<h3>Native readback</h3><p>'+route.vertices.map(esc).join(" → ")+'</p><p>'+code(chosen)+"</p>";
+        renderGraph(null,leftTokens,rightTokens);return last;
+      }
+      if(!current.admitted)throw new Error("This equality reading is unsupported by the admitted browser fragment. "+current.admissionError+" Choose the witness task to use the native graph.");
+      if(task==="full_homotopy"&&c.groupoid.status!=="yes") {
+        last={task,status:c.groupoid.status==="no"?"rejected":"unknown",source:current.source,evidence:c.groupoid};
+        message(c.groupoid.status==="no"?"Unrestricted path reversal is rejected":"Unrestricted path reversal is unresolved",'<p>'+esc(c.groupoid.reason)+'</p><p>Native forward paths and supported directed equations remain available in the other tasks. This mode requires a native decoder for every formal reverse.</p>',"denied");renderGraph();return last;
+      }
+      const a=K.decode(c,src,leftTokens,task==="full_homotopy"),b=K.decode(c,src,rightTokens,task==="full_homotopy"),result=K.compare(c,src,a.word,b.word);
+      last={task,source:current.source,left_decode:a,right_decode:b,result};
+      let body='<p>'+code(leftTokens)+(result.equal?" = ":" ≠ ")+code(rightTokens)+"</p>";
+      if(!result.parallel)body+='<p>The native targets differ: '+esc(result.left.dst)+' and '+esc(result.right.dst)+'. These histories are not parallel.</p>';
+      else if(result.equal)body+='<p>Both normalize to '+code(result.left.normal_form)+'. The displayed rewrite steps recover a native derivation.</p>';
+      else if(result.counterexample)body+='<p>Native input <code>'+esc(JSON.stringify(result.counterexample.input))+'</code> produces <code>'+esc(JSON.stringify(result.counterexample.left))+'</code> on the left and <code>'+esc(JSON.stringify(result.counterexample.right))+'</code> on the right.</p>';
+      else body+='<p>The source equations form a checked convergent calculus, and the normal forms are distinct. Equal endpoints do not identify these histories.</p>';
+      body+='<p>'+(task==="full_homotopy"?"Every formal reverse was decoded as a native word using two checked inverse equations. Relation cells may be used with ordinary reversal.":"Use only typed equation pastings. This task does not grant unrestricted reverse travel or cancellation.")+"</p>";
+      message(result.equal?"The native histories are equal":"The native histories remain distinct",body,result.equal?"accepted":"denied");
+      let proofHtml="";
+      if(a.steps.length||b.steps.length)proofHtml+='<h3>Formal reverse decoding</h3>'+table(["Formal step","Native word"],a.steps.concat(b.steps).map(s=>[code([s.formal]),code(s.native)]));
+      proofHtml+=showProof(result.left,"Left path normalization")+showProof(result.right,"Right path normalization");
+      if(result.equal)proofHtml+='<p class="muted">Read the left normalization forward, then the right normalization backward. These are reversals of equality steps, not automatic reversals of native action arrows.</p>';
+      $("proofs").innerHTML=proofHtml;
+      if(result.table)$("valuation-table").innerHTML='<h3>Every native input valuation</h3>'+table(["Input bits","Left output","Right output"],result.table.map(r=>[esc(JSON.stringify(r.input)),esc(JSON.stringify(r.left)),esc(JSON.stringify(r.right))]));
+      renderGraph(result,a.word,b.word);return last;
+    } catch(error) {
+      last={task,status:"unsupported_or_invalid",message:error.message};
+      message("This reading was not licensed",'<p>'+esc(error.message)+"</p>","denied");renderGraph();return last;
+    }
+  }
+
+  function loadProbe(index) {
+    const p=current.probes[index];if(!p)return;
+    $("start").value=p.src;$("left").value=inputWord(p.left);$("right").value=inputWord(p.right);selected="left";$("task").value=p.task||"compare";return run();
+  }
+  function buildProbes(meta) {
+    const c=current.compiled,probes=[{label:"Compare the source's default histories",src:meta.src,left:meta.left,right:meta.right}];
+    const r=current.rankOne;
+    if(r&&r.status==="rank_one") {
+      probes.push({label:"Test a uniform one-circuit fill",src:r.root,left:r.cycle_word,right:[]});
+      if(r.order*r.cycle_word.length<=K.LIMITS.word)probes.push({label:"Test the derived "+r.order+"-circuit attachment",src:r.root,left:Array.from({length:r.order},()=>r.cycle_word).flat(),right:[]});
+    }
+    for(const p of meta.probes||[])probes.push({label:"Test removal of a native step",src:p.src,left:p.left,right:p.right});
+    if(c.generators.length) {
+      const g=c.generators[0],inverse=c.groupoid.inverses&&c.groupoid.inverses[g.name];
+      probes.push({label:"Try a formal reverse step",src:g.dst,left:["~"+g.name],right:inverse?inverse.word:[],task:"full_homotopy"});
+    }
+    current.probes=probes;
+    $("probes").innerHTML=probes.map((p,i)=>'<button type="button" class="secondary" data-probe="'+i+'">'+esc(p.label)+"</button>").join("");
+  }
+  function initializeInputs(meta) {
+    const options=qs(current.compiled).map(q=>'<option value="'+esc(q)+'">'+esc(q)+"</option>").join("");
+    $("start").innerHTML=options;$("target").innerHTML=options;$("start").value=meta.src;$("left").value=inputWord(meta.left);$("right").value=inputWord(meta.right);
+    try{$("target").value=K.walk(current.compiled,meta.src,meta.left).dst;}catch(_){$("target").value=meta.src;}
+    selected="left";buildProbes(meta);showEvidence();run();
+  }
+  function selectSource(id) {
+    const entry=DATA.find(e=>e.id===id);if(!entry)throw new Error("Unknown source fixture.");
+    sourceId=id;$("source").value=id;
+    const checks=K.verify(entry.source,entry.compiled);
+    current={id,title:entry.title,source:entry.source,compiled:entry.compiled,checks,admitted:true,rankOne:K.rankOne(entry.compiled)};
+    $("source-title").textContent=entry.title;$("editor-status").textContent="The source supplies native steps and semantics, not geometry flags or coordinates.";
+    initializeInputs(entry.query);return current;
+  }
+  function compileEdited() {
+    let source;
+    try {source=JSON.parse($("source-json").value);K.validateNative(source,false);} catch(error) {$("editor-status").textContent="Invalid native source: "+error.message;return {status:"invalid",message:error.message};}
+    let compiled,checks=null,error=null;
+    try {compiled=K.compile(source);checks=K.verify(source,compiled);}catch(e){error=e.message;compiled={kind:source.kind,objects:source.objects.map(q=>typeof q==="string"?{name:q}:q),generators:source.generators,rules:[],groupoid:{status:"unknown",inverses:{},reason:"Equality admission did not finish: "+e.message}};}
+    current={id:"edited",title:"Edited native source",source,compiled,checks,admitted:!error,admissionError:error,rankOne:error?null:K.rankOne(compiled)};
+    $("source").innerHTML=DATA.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join("")+'<option value="edited" disabled>Edited source (local)</option>';$("source").value="edited";
+    $("source-title").textContent="Edited native source";$("editor-status").textContent=error?"Native graph accepted; equality admission did not succeed. Witness-only use remains available.":"The page compiled and checked this edited source without using fixture answers.";
+    const src=qs(compiled)[0],g=compiled.generators.find(x=>x.src===src),meta={src,left:g?[g.name]:[],right:[]};
+    initializeInputs(meta);return {status:error?"graph_only":"admitted",message:error,checks};
+  }
+  function findRoute() {
+    const c=current.compiled,src=$("start").value,dst=$("target").value,result=K.route(c,src,dst);
+    $("task").value="witness";selected="left";
+    if(result.status==="reachable") {$("left").value=inputWord(result.word);run();$("route-certificate").innerHTML='<p class="accepted">Graph search recovered a shortest path of '+result.word.length+' primitive steps.</p>';}
+    else {last={task:"witness",source:current.source,route:result};message("The target is unreachable in the native graph",'<p>Reachable interfaces: <code>'+esc(result.reachable.join(", "))+'</code>. The target '+esc(dst)+' is absent, and every native step from this set returns to it.</p>',"denied");$("proofs").innerHTML="";$("valuation-table").innerHTML="";renderGraph();}
+    return result;
+  }
+  function download() {
+    const blob=new Blob([JSON.stringify(last,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="q169-native-reading.json";a.click();URL.revokeObjectURL(url);
+  }
+  $("source").innerHTML=DATA.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+"</option>").join("");
+  $("source").addEventListener("change",()=>selectSource($("source").value));
+  $("task").addEventListener("change",run);$("run").addEventListener("click",run);
+  $("choose-left").addEventListener("click",()=>{selected="left";$("task").value="witness";run();});
+  $("choose-right").addEventListener("click",()=>{selected="right";$("task").value="witness";run();});
+  $("find-route").addEventListener("click",findRoute);$("compile-source").addEventListener("click",compileEdited);
+  $("restore-source").addEventListener("click",()=>selectSource(sourceId));$("download").addEventListener("click",download);
+  $("probes").addEventListener("click",e=>{const button=e.target.closest("[data-probe]");if(button)loadProbe(Number(button.dataset.probe));});
+  globalThis.Q169App={selectSource,run,compileEdited,loadProbe,findRoute,setTask:task=>{$("task").value=task;return run();},chooseWitness:side=>{selected=side;$("task").value="witness";return run();},getState:()=>({current,last,selected})};
+  selectSource(sourceId);
+})();
+</script>
+</body></html>

@@ -1,0 +1,109 @@
+{
+  "title": "Do the two named vectors span the ambient space?",
+  "source": {
+    "kind": "vector",
+    "p": 2
+  },
+  "variables": [
+    "x",
+    "y"
+  ],
+  "prior": {
+    "and": [
+      {
+        "neq": [
+          [
+            "scale",
+            1,
+            "y"
+          ],
+          "zero"
+        ]
+      },
+      {
+        "neq": [
+          [
+            "scale",
+            1,
+            "x"
+          ],
+          "zero"
+        ]
+      },
+      {
+        "neq": [
+          [
+            "add",
+            [
+              "scale",
+              1,
+              "x"
+            ],
+            [
+              "scale",
+              1,
+              "y"
+            ]
+          ],
+          "zero"
+        ]
+      }
+    ]
+  },
+  "question": {
+    "forall": [
+      "z",
+      {
+        "or": [
+          {
+            "eq": [
+              "z",
+              "zero"
+            ]
+          },
+          {
+            "eq": [
+              "z",
+              [
+                "scale",
+                1,
+                "y"
+              ]
+            ]
+          },
+          {
+            "eq": [
+              "z",
+              [
+                "scale",
+                1,
+                "x"
+              ]
+            ]
+          },
+          {
+            "eq": [
+              "z",
+              [
+                "add",
+                [
+                  "scale",
+                  1,
+                  "x"
+                ],
+                [
+                  "scale",
+                  1,
+                  "y"
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "access": {
+    "kind": "coordinates"
+  }
+}

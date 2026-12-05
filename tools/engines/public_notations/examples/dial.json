@@ -1,0 +1,17 @@
+{
+  "native": {
+    "states": ["rest", "heat", "cool"],
+    "reads": {"condition": ["rest", "heat", "cool"]},
+    "operations": [{"name": "advance", "arity": 1, "table": [1, 2, 0]}]
+  },
+  "medium": {
+    "pages": ["●○○", "○●○", "○○●"],
+    "scan_costs": [3, 3, 3],
+    "creates": [
+      {"name": "write-left", "output": 0, "cost": 3},
+      {"name": "write-middle", "output": 1, "cost": 3},
+      {"name": "write-right", "output": 2, "cost": 3}
+    ],
+    "plans": [{"name": "rotate-register", "arity": 1, "table": [1, 2, 0], "cost": 1}]
+  }
+}

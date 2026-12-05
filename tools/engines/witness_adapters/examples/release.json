@@ -1,0 +1,91 @@
+{
+  "kind": "lattice",
+  "states": [
+    "unused",
+    "left-ready",
+    "right-ready",
+    "both-ready",
+    "released"
+  ],
+  "meet": {
+    "unused": {
+      "unused": "unused",
+      "left-ready": "unused",
+      "right-ready": "unused",
+      "both-ready": "unused",
+      "released": "unused"
+    },
+    "left-ready": {
+      "unused": "unused",
+      "left-ready": "left-ready",
+      "right-ready": "unused",
+      "both-ready": "left-ready",
+      "released": "left-ready"
+    },
+    "right-ready": {
+      "unused": "unused",
+      "left-ready": "unused",
+      "right-ready": "right-ready",
+      "both-ready": "right-ready",
+      "released": "right-ready"
+    },
+    "both-ready": {
+      "unused": "unused",
+      "left-ready": "left-ready",
+      "right-ready": "right-ready",
+      "both-ready": "both-ready",
+      "released": "both-ready"
+    },
+    "released": {
+      "unused": "unused",
+      "left-ready": "left-ready",
+      "right-ready": "right-ready",
+      "both-ready": "both-ready",
+      "released": "released"
+    }
+  },
+  "join": {
+    "unused": {
+      "unused": "unused",
+      "left-ready": "left-ready",
+      "right-ready": "right-ready",
+      "both-ready": "both-ready",
+      "released": "released"
+    },
+    "left-ready": {
+      "unused": "left-ready",
+      "left-ready": "left-ready",
+      "right-ready": "both-ready",
+      "both-ready": "both-ready",
+      "released": "released"
+    },
+    "right-ready": {
+      "unused": "right-ready",
+      "left-ready": "both-ready",
+      "right-ready": "right-ready",
+      "both-ready": "both-ready",
+      "released": "released"
+    },
+    "both-ready": {
+      "unused": "both-ready",
+      "left-ready": "both-ready",
+      "right-ready": "both-ready",
+      "both-ready": "both-ready",
+      "released": "released"
+    },
+    "released": {
+      "unused": "released",
+      "left-ready": "released",
+      "right-ready": "released",
+      "both-ready": "released",
+      "released": "released"
+    }
+  },
+  "score": {
+    "unused": 0,
+    "left-ready": 0,
+    "right-ready": 2,
+    "both-ready": 1,
+    "released": 3
+  }
+}

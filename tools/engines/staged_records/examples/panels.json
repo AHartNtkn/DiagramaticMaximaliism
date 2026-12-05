@@ -1,0 +1,41 @@
+{
+  "name": "selector and destructive panels",
+  "modes": [
+    "left",
+    "right"
+  ],
+  "payload_bits": [
+    "u",
+    "v"
+  ],
+  "mode_timing": "before_choice",
+  "panels": [
+    {
+      "id": "L",
+      "value": {
+        "bit": "u"
+      },
+      "open_cost": 1
+    },
+    {
+      "id": "R",
+      "value": {
+        "bit": "v"
+      },
+      "open_cost": 1
+    }
+  ],
+  "target": {
+    "if": [
+      {
+        "mode_is": "left"
+      },
+      {
+        "bit": "u"
+      },
+      {
+        "bit": "v"
+      }
+    ]
+  }
+}

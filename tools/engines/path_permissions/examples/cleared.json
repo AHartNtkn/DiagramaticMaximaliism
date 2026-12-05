@@ -1,0 +1,9 @@
+{
+  "kind": "programs",
+  "objects": [{"name": "counter", "bits": 2}],
+  "generators": [
+    {"name": "advance", "src": "counter", "dst": "counter", "update": [["not", ["bit", 0]], 0]},
+    {"name": "retreat", "src": "counter", "dst": "counter", "update": [["not", ["bit", 0]], ["xor", ["bit", 1], ["not", ["bit", 0]]]]}
+  ],
+  "reading": {"task": "full_homotopy", "src": "counter", "left": ["advance","advance","advance","advance"], "right": []}
+}

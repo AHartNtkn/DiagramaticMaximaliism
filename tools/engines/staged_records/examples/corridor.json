@@ -1,0 +1,62 @@
+{
+  "name": "independent mixed subject: copies, consumed equality data, copies",
+  "layers": [
+    {
+      "kind": "replica",
+      "ports": 5,
+      "good": 3
+    },
+    {
+      "kind": "stream",
+      "source": {
+        "variables": [
+          "a0",
+          "a1",
+          "a2",
+          "b0",
+          "b1",
+          "b2"
+        ],
+        "read_order": [
+          "a0",
+          "a1",
+          "a2",
+          "b0",
+          "b1",
+          "b2"
+        ],
+        "formula": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                "a0",
+                "b0"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                "a1",
+                "b1"
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                "a2",
+                "b2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kind": "replica",
+      "ports": 3,
+      "good": 2
+    }
+  ]
+}

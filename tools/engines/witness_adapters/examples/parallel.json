@@ -1,0 +1,57 @@
+{
+  "kind": "route",
+  "states": [
+    "s0-0",
+    "s0-1",
+    "s0-2",
+    "s0-3",
+    "s1-0",
+    "s1-1",
+    "s1-2",
+    "s1-3"
+  ],
+  "start": "s0-0",
+  "actions": [
+    "advance"
+  ],
+  "observations": {
+    "s0-0": "same station face",
+    "s0-1": "same station face",
+    "s0-2": "same station face",
+    "s0-3": "same station face",
+    "s1-0": "same station face",
+    "s1-1": "same station face",
+    "s1-2": "same station face",
+    "s1-3": "same station face"
+  },
+  "goals": [
+    "s0-0"
+  ],
+  "exact_length": 4,
+  "transitions": {
+    "s0-0": {
+      "advance": "s0-1"
+    },
+    "s0-1": {
+      "advance": "s0-2"
+    },
+    "s0-2": {
+      "advance": "s0-3"
+    },
+    "s0-3": {
+      "advance": "s0-0"
+    },
+    "s1-0": {
+      "advance": "s1-1"
+    },
+    "s1-1": {
+      "advance": "s1-2"
+    },
+    "s1-2": {
+      "advance": "s1-3"
+    },
+    "s1-3": {
+      "advance": "s1-0"
+    }
+  }
+}

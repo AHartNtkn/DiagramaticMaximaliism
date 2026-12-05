@@ -10,6 +10,10 @@ Run `python3 tools/dm.py cad` from the repository root to find a method by desig
 
 For finite command tables, symmetric relations, polynomial reading comparisons, text contrast, a restricted Unicode text input and ordered intervention networks, keep the source and its checked views in a [subject workspace](subject-workspace.md). It records the claims a method can currently settle, their witnesses and the decisions still open to the designer.
 
+## Can the same marks carry two different uses?
+
+A designer can derive marks for combining lattice elements and then ask whether a graph optimizer can use those marks to select an element of minimum cost. The two methods impose different mathematical requirements. On a five-state lattice the operation marks can serve as cut coordinates and a minimum cut returns the native selection `unused`. Changing the score can invalidate the cut representation while every mark still supports the original operation. In a three-atom lattice a join requires one mark to respond to the others, violating the coordinatewise interpretation required by the cut. The workflow checks these requirements against native tables and returns the witness or the obstruction. [Run the two methods together](engines/witness_adapters/README.md#can-the-operation-marks-serve-as-graph-cut-vertices)
+
 ## Follow one subject across the library
 
 Suppose the subject is given as a set of states with commands acting on them. A word of commands is a history. It determines an action on all states. Applying the action to a chosen state gives one final state. The three objects support different drawings. Undoing one step needs information about the history. Reading the image of one state can use much less information than identifying the action.
