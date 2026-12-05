@@ -1,5 +1,7 @@
 # Deriving a visual proof from a claim
 
+To distinguish demonstrations and compose them, [derive which proof invocations a figure must keep](../toolkit/proof-identity-and-inference.md#which-proof-did-the-author-give). To show why a claim follows, [derive what a visible operation preserves, resets or returns to](../toolkit/proof-identity-and-inference.md#what-does-the-figure-allow-the-reader-to-infer).
+
 A picture can establish a claim by the way its parts fit, by an invariant under motion, by containment, by a correspondence, or by another inference the subject supports. A static picture can carry the entire argument. The claim may concern numbers, sets, or some other subject whose objects admit a geometric interpretation.
 
 Start with the hypotheses and conclusion. Give each relevant part of the picture its mathematical meaning. Identify the inference a reader can make from the geometry and the assumptions licensing it. Show why an arbitrary admissible instance has the advertised configuration, including the cases where pieces vanish or a chosen orientation changes. If a picture represents only one case, specify how the other cases are covered. An author can use this account to check an existing picture. Generating a picture from the claim also requires finding the configuration, the correspondence or the invariant that carries the argument.

@@ -1,0 +1,88 @@
+{
+  "name": "Assign distinct colours",
+  "variables": [
+    {
+      "name": "A",
+      "values": [
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "name": "B",
+      "values": [
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "name": "C",
+      "values": [
+        "red",
+        "green",
+        "blue"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "name": "distinct colours",
+      "scope": [
+        "A",
+        "B",
+        "C"
+      ],
+      "allowed": [
+        [
+          "red",
+          "green",
+          "blue"
+        ],
+        [
+          "red",
+          "blue",
+          "green"
+        ],
+        [
+          "green",
+          "red",
+          "blue"
+        ],
+        [
+          "green",
+          "blue",
+          "red"
+        ],
+        [
+          "blue",
+          "red",
+          "green"
+        ],
+        [
+          "blue",
+          "green",
+          "red"
+        ]
+      ]
+    }
+  ],
+  "focus": {
+    "A": "red",
+    "B": "green",
+    "C": "blue"
+  },
+  "variation": {
+    "kind": "valid_replacement",
+    "editable": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "device": {
+    "max_scope": 2,
+    "allow_witness_ids": false
+  }
+}

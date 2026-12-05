@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explore the constructed models</title>
+<style>:root{color-scheme:light dark;--bg:#f7f8fa;--paper:#fff;--ink:#142336;--muted:#4d6174;--line:#d9e1e9;--accent:#176a8b;--p:#1869a5;--q:#ca5b21;--band:#c8e4e7;--edge:#b7c4cf}
+@media(prefers-color-scheme:dark){:root{--bg:#111820;--paper:#18232f;--ink:#e3edf6;--muted:#aabccc;--line:#354353;--accent:#73c4db;--p:#70baff;--q:#ffb37d;--band:#254953;--edge:#53697b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:0 auto;padding:30px 22px 60px}h1{font-size:30px;margin:0 0 8px}h2{font-size:23px;margin:0 0 14px}h3{font-size:18px;margin:18px 0 8px}p{margin:8px 0}section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;margin:24px 0}header p,.muted,.note{color:var(--muted)}.controls{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0}.controls label{display:flex;flex-direction:column;gap:4px}.controls .inline{flex-direction:row;align-items:center}button,input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:7px 10px}input[type=text],input[type=number]{width:125px}input[type=range]{width:230px}button{cursor:pointer}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}.readout{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.large{font-size:20px}pre{font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px;border-radius:6px}svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}svg text{font:13px system-ui,sans-serif;fill:var(--ink)}.grid{stroke:var(--line);stroke-width:1}.tick{fill:var(--muted)}.token-p{fill:var(--p);stroke:var(--paper);stroke-width:2}.token-q{fill:var(--q);stroke:var(--paper);stroke-width:2}.graph-edge{stroke:var(--edge);stroke-width:.8}.path-edge{stroke:var(--q);stroke-width:3}.diagonal{stroke:var(--muted);stroke-width:1;stroke-dasharray:6 5}.band-area{fill:var(--band);opacity:.8}.band-boundary{fill:none;stroke:var(--accent);stroke-width:1.3}.center-curve{fill:none;stroke:var(--p);stroke-width:2}.old-sample{fill:var(--muted)}.new-sample{fill:var(--q)}.selected-fibre{stroke:var(--ink);stroke-width:4}.cobweb{stroke:var(--q);stroke-width:1.8}.error-bar{stroke:var(--ink);stroke-width:3}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--p)}.legend .orange:before{background:var(--q)}.legend .teal:before{background:var(--accent)}#error{color:var(--q);min-height:24px;font-weight:600}details{margin:14px 0}summary{cursor:pointer;color:var(--accent)}.subtle{font-size:14px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:600px){main{padding:18px 10px}section{padding:15px}h1{font-size:25px}button,input,select{min-height:42px}.controls{gap:9px}svg text{font-size:13px}}
+</style></head><body><main>
+<header><h1>Explore the constructed models</h1><p>Choose new walks, comparisons, initial values, and iteration counts. The controls act on the compiled geometry.</p></header>
+<p id="error" role="alert"></p>
+<section aria-labelledby="group-heading"><h2 id="group-heading">Exact translation quotients</h2>
+<div class="controls"><label>Constructed model<select id="group-select"></select></label><label>Active token<select id="token-select"><option value="0">P</option><option value="1">Q</option></select></label><label>Move count<input id="move-count" type="text" value="1" inputmode="numeric"></label><div id="group-moves" class="controls"></div></div>
+<p id="group-kind" class="large"></p><p id="compiled-moves" class="readout subtle"></p><p id="addresses" class="readout large"></p><p id="equality" class="readout"></p>
+<svg id="group-plot" viewBox="0 0 780 330" role="img" aria-label="Native ticks and two tokens in the derived translation quotient"></svg>
+<p class="note">Blue P and orange Q have exact integer addresses. Pixel overlap is not an equality test. A large or free axis shows a window around the active token.</p>
+<div class="controls"><button id="zero-token">Set active token to zero</button><button id="negate-token">Negate active token</button><button id="add-token">Add the other token</button><label class="inline"><input type="checkbox" id="metric-toggle">Include the generator word metric</label></div>
+<p id="native-words" class="readout subtle"></p><details><summary>Recent geometric actions and seam crossings</summary><pre id="walk-log"></pre></details>
+<div id="graph-panel" hidden><h3>Unit-edge generator graph</h3><p class="note">Distance counts permitted moves. The length of an ink curve has no metric meaning. Only marked endpoints establish incidence.</p><svg id="graph-plot" viewBox="0 0 780 340" role="img" aria-label="Generator graph with native ticks as vertices"></svg><div class="controls"><button id="graph-distance">Shortest graph path P → Q</button></div><p id="metric-result" class="readout"></p></div>
+</section>
+<section aria-labelledby="band-heading"><h2 id="band-heading">A function from certified observations</h2><div class="controls"><label>Constructed model<select id="band-select"></select></label><label>Exposed refinement stage<input id="band-level" type="range" min="0" max="6" value="2"></label></div><p id="band-counts" class="readout"></p>
+<div class="controls"><label>Initial x<input type="text" id="initial-x" value="1/4"></label><label>Iterations<input id="iteration-count" type="number" min="0" max="1000" value="3"></label><label>Threshold<input id="threshold" type="text" value="1/2"></label><label>Error tolerance<input id="tolerance" type="text" value="1/100"></label><button id="read-orbit" class="primary">Read the model</button><button id="refine-tolerance">Reveal a sufficient stage</button></div>
+<svg id="band-plot" viewBox="0 0 780 425" role="img" aria-label="Certified graph band, midpoint polygon, diagonal and reader-selected cobweb iteration"></svg><div class="legend"><span class="teal">Possible-value boundaries</span><span>Midpoint polygon</span><span class="orange">Chosen orbit and new sample marks</span></div>
+<p id="orbit-result" class="readout"></p><p id="tolerance-result" class="readout"></p>
+<div class="controls"><label>Interval left<input id="interval-left" type="text" value="1/5"></label><label>Interval right<input id="interval-right" type="text" value="4/5"></label></div><p id="interval-result" class="readout"></p>
+<p class="note">The shaded band is pointwise uncertainty. Different heights selected from it need not belong to one function. The displayed orbit uses the single midpoint polygon and a proved accumulated error bound.</p>
+<p class="note">This offline reader stores finite, already acquired stages. Revealing another stage exposes additional native evidence; zooming a fixed stage does not. Use the supplied acquisition program for further whole-domain stages.</p>
+</section><footer class="subtle">Exact integer and rational computations determine the readings. Floating-point screen coordinates only position marks. Full proofs, source contracts, costs and reproducible checks accompany this reader.</footer>
+<script id="model-data" type="application/json">__MODELS__</script><script>"use strict";
+// Geometry reader. All decisions use BigInt integers or exact fractions.
+// Number conversion is restricted to positioning marks on the screen.
+const DATA = JSON.parse(document.getElementById("model-data").textContent);
+const $ = id => document.getElementById(id);
+const abs = x => x < 0n ? -x : x;
+function gcd(a,b) { a=abs(a); b=abs(b); while(b) [a,b]=[b,a%b]; return a; }
+class Rat {
+  constructor(n,d=1n) { n=BigInt(n); d=BigInt(d); if(!d) throw Error("Zero denominator"); if(d<0n){n=-n;d=-d;} const g=gcd(n,d); this.n=n/g;this.d=d/g; }
+  static from(x) {
+    if(x instanceof Rat) return x;
+    const s=String(x).trim();
+    if (/^-?\d+(\/\d+)?$/.test(s)) { const v=s.split("/"); return new Rat(v[0],v[1]||"1"); }
+    if (/^-?\d+\.\d+$/.test(s)) { const neg=s.startsWith("-"); const a=s.replace("-","").split("."); return new Rat((neg?"-":"")+a[0]+a[1],10n**BigInt(a[1].length)); }
+    throw Error("Enter an integer, fraction, or terminating decimal");
+  }
+  add(x){x=Rat.from(x);return new Rat(this.n*x.d+x.n*this.d,this.d*x.d);}
+  sub(x){x=Rat.from(x);return new Rat(this.n*x.d-x.n*this.d,this.d*x.d);}
+  mul(x){x=Rat.from(x);return new Rat(this.n*x.n,this.d*x.d);}
+  div(x){x=Rat.from(x);return new Rat(this.n*x.d,this.d*x.n);}
+  cmp(x){x=Rat.from(x);const v=this.n*x.d-x.n*this.d;return v<0n?-1:v>0n?1:0;}
+  num(){return Number(this.n*1000000000000n/this.d)/1e12;}
+  toString(){return this.d===1n?String(this.n):`${this.n}/${this.d}`;}
+}
+const R=x=>Rat.from(x), rmin=(a,b)=>R(a).cmp(b)<=0?R(a):R(b), rmax=(a,b)=>R(a).cmp(b)>=0?R(a):R(b);
+const mod=(x,d)=>d ? ((x%d)+d)%d : x;
+const polygonCache=new WeakMap();
+function polygon(m){if(!polygonCache.has(m))polygonCache.set(m,m.vertices.map(row=>row.map(R)));return polygonCache.get(m);}
+function norm(m,p){return p.map((x,i)=>mod(BigInt(x),BigInt(m.moduli[i])));}
+function plus(m,p,q){return norm(m,p.map((x,i)=>BigInt(x)+BigInt(q[i])));}
+function translate(m,p,j,count=1n){return plus(m,p,m.moves[j].map(x=>BigInt(x)*count));}
+function mvec(a,x){return a.map(row=>row.reduce((s,v,j)=>s+BigInt(v)*BigInt(x[j]),0n));}
+function positionText(p){return `(${p.map(String).join(", ")})`;}
+function fibre(m,x){
+  x=R(x); if(x.cmp(0)<0||x.cmp(1)>0)throw Error("Initial point must lie in [0,1]");
+  const v=polygon(m);let a=0,b=v.length-1;
+  while(b-a>1){const c=Math.floor((a+b)/2);if(v[c][0].cmp(x)<=0)a=c;else b=c;}
+  const t=x.sub(v[a][0]).div(v[b][0].sub(v[a][0]));
+  return [v[a][1].add(v[b][1].sub(v[a][1]).mul(t)),v[a][2].add(v[b][2].sub(v[a][2]).mul(t))];
+}
+function orbit(m,x,k){
+  if(!Number.isInteger(k)||k<0||k>1000)throw Error("Choose 0–1000 steps for this viewer");
+  let y=R(x),error=R(0);if(y.cmp(0)<0||y.cmp(1)>0)throw Error("Initial point must lie in [0,1]");
+  const result=[{y,error,lo:y,hi:y}];
+  for(let i=0;i<k;i++) {const [a,b]=fibre(m,y);y=a.add(b).div(2);error=rmin(1,R(m.L).mul(error).add(m.epsilon));result.push({y,error,lo:rmax(0,y.sub(error)),hi:rmin(1,y.add(error))});}
+  return result;
+}
+function intervalQueries(m,a,b){
+  a=R(a);b=R(b);if(a.cmp(0)<0||b.cmp(1)>0||a.cmp(b)>0)throw Error("Choose 0 ≤ left ≤ right ≤ 1");
+  const xs=[a,...m.vertices.map(r=>R(r[0])).filter(x=>x.cmp(a)>0&&x.cmp(b)<0),b];
+  let lo=R(0),hi=R(0),ml=R(-1),mu=R(-1);
+  xs.forEach(x=>{const [l,u]=fibre(m,x);ml=rmax(ml,l);mu=rmax(mu,u);});
+  for(let i=0;i+1<xs.length;i++){const [l,u]=fibre(m,xs[i]),[ll,uu]=fibre(m,xs[i+1]);const dx=xs[i+1].sub(xs[i]);lo=lo.add(dx.mul(l.add(ll)).div(2));hi=hi.add(dx.mul(u.add(uu)).div(2));}
+  return {integral:[lo,hi],maximum:[ml,mu]};
+}
+function graphSearch(m,start,end,budget=10000){
+  const key=p=>p.map(String).join(","),s=norm(m,start),t=key(norm(m,end));const queue=[s],seen=new Map([[key(s),null]]);
+  for(let head=0;head<queue.length;head++){const p=queue[head],pk=key(p);if(pk===t){const path=[];let k=pk;while(seen.get(k)!==null){const e=seen.get(k);path.push(e);k=e.from;}path.reverse();return {status:"exact",distance:path.length,path,visited:seen.size};}
+    for(let j=0;j<m.moves.length;j++)for(const sign of [1n,-1n]){const q=translate(m,p,j,sign),qk=key(q);if(!seen.has(qk)){if(seen.size>=budget)return {status:"resource-limit",visited:seen.size};seen.set(qk,{from:pk,to:qk,j,sign:String(sign)});queue.push(q);}}
+  }throw Error("Disconnected generator graph");
+}
+const ns="http://www.w3.org/2000/svg";
+function svgEl(tag,attrs={},text=null){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(text!==null)e.textContent=text;return e;}
+function line(svg,x1,y1,x2,y2,cls="grid"){svg.append(svgEl("line",{x1,y1,x2,y2,class:cls}));}
+function label(svg,x,y,text,attrs={}){svg.append(svgEl("text",{x,y,...attrs},text));}
+function selectOptions(id,models){const e=$(id);models.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m.id;e.append(o);});}
+let gm,points,words,walklog=[],lastPath=null;
+function resetGroup(){gm=DATA.groups[Number($("group-select").value)];points=[gm.moduli.map(()=>0n),gm.moduli.map(()=>0n)];words=points.map(p=>p.slice());walklog=[];lastPath=null;$("group-moves").replaceChildren();gm.generators.forEach((name,j)=>{for(const sign of [1n,-1n]){const b=document.createElement("button");b.textContent=`${sign===1n?"+":"−"}${name}`;b.onclick=()=>guard(()=>groupMove(j,sign));$("group-moves").append(b);}});$("metric-toggle").disabled=!gm.word_metric;$("metric-toggle").checked=false;$("graph-panel").hidden=true;renderGroup();}
+function selected(){return Number($("token-select").value);}
+function groupMove(j,sign){
+  const raw=$("move-count").value.trim();if(!/^-?\d+$/.test(raw))throw Error("Move count must be an integer");const count=BigInt(raw)*sign,t=selected(),old=points[t].slice();
+  points[t]=translate(gm,points[t],j,count);words[t][j]+=count;
+  const seams=old.map((x,i)=>{const d=BigInt(gm.moduli[i]);return d?(x+BigInt(gm.moves[j][i])*count-points[t][i])/d:0n;});
+  walklog.push(`${t===0?"P":"Q"}: ${count} × ${gm.generators[j]} → ${positionText(points[t])}; seams ${positionText(seams)}`);lastPath=null;renderGroup();
+}
+function groupCombine(kind){const t=selected(),other=1-t;if(kind==="zero"){points[t]=gm.moduli.map(()=>0n);words[t]=points[t].slice();}else if(kind==="negate"){points[t]=norm(gm,points[t].map(x=>-x));words[t]=words[t].map(x=>-x);}else {points[t]=plus(gm,points[t],points[other]);words[t]=words[t].map((x,i)=>x+words[other][i]);}walklog.push(`${t===0?"P":"Q"}: ${kind} → ${positionText(points[t])}`);lastPath=null;renderGroup();}
+function renderGroup(){
+  const active=gm.active_axes;
+  $("group-kind").textContent=active.length?active.map(i=>gm.moduli[i]==="0"?"integer line":`${gm.moduli[i]}-tick cycle`).join(" × "):"one native point";
+  $("native-words").textContent=`Native coefficients: P ${positionText(words[0])}; Q ${positionText(words[1])}. Order: ${gm.finite?gm.order:"infinite"}.`;
+  $("addresses").textContent=`P ${positionText(points[0])}    Q ${positionText(points[1])}`;
+  const equal=points[0].every((x,i)=>x===points[1][i]);const diff=words[0].map((x,i)=>x-words[1][i]);const z=mvec(gm.U,diff);
+  if(equal){const t=Array(gm.relation_count).fill(0n);gm.moduli.forEach((d,i)=>{if(BigInt(d))t[i]=z[i]/BigInt(d);});$("equality").textContent=`Same native point. Relation coefficients for P − Q: ${positionText(mvec(gm.V,t))}.`;}
+  else {const i=points[0].findIndex((x,i)=>x!==points[1][i]);$("equality").textContent=`Distinct native points: axis ${i+1} separates them (${points[0][i]} versus ${points[1][i]}${gm.moduli[i]==="0"?"":`, modulo ${gm.moduli[i]}`}).`;}
+  $("compiled-moves").textContent=gm.generators.map((name,j)=>`${name} ↦ ${positionText(gm.moves[j])}`).join("; ");
+  $("walk-log").textContent=walklog.slice(-8).join("\n")||"Choose a token, then apply a move. Both tokens start at zero.";
+  drawTicks();if($("metric-toggle").checked)drawGraph();
+}
+function drawTicks(){
+  const svg=$("group-plot");svg.replaceChildren();const ax=gm.active_axes.slice(0,2),w=780,h=330,pad=60;
+  if(!ax.length){svg.append(svgEl("circle",{cx:w/2,cy:h/2,r:12,class:"token-p"}));label(svg,w/2,h/2+35,"P = Q = 0",{"text-anchor":"middle"});return;}
+  const ranges=ax.map(i=>{const d=BigInt(gm.moduli[i]);if(d&&d<=32n)return [0n,d-1n];const c=points[selected()][i];return [c-6n,c+6n];});
+  const coord=(p,j)=>{if(j>=ax.length)return h/2;const [lo,hi]=ranges[j],ratio=Number(BigInt(p[ax[j]])-lo)/Math.max(1,Number(hi-lo));return j===0?pad+ratio*(w-2*pad):h-pad-ratio*(h-2*pad);};
+  const xvals=[];for(let v=ranges[0][0];v<=ranges[0][1];v++)xvals.push(v);
+  const yvals=ax.length>1?[]:[0n];if(ax.length>1)for(let v=ranges[1][0];v<=ranges[1][1];v++)yvals.push(v);
+  xvals.forEach(x=>{const p=gm.moduli.map(()=>0n);p[ax[0]]=x;const xx=coord(p,0);line(svg,xx,30,xx,h-pad,"grid");label(svg,xx,h-pad+22,String(x),{"text-anchor":"middle"});});
+  if(ax.length>1)yvals.forEach(y=>{const p=gm.moduli.map(()=>0n);p[ax[1]]=y;const yy=coord(p,1);line(svg,pad,yy,w-pad,yy,"grid");label(svg,pad-12,yy+4,String(y),{"text-anchor":"end"});});
+  for(const x of xvals)for(const y of yvals){const p=gm.moduli.map(()=>0n);p[ax[0]]=x;if(ax.length>1)p[ax[1]]=y;svg.append(svgEl("circle",{cx:coord(p,0),cy:ax.length>1?coord(p,1):h/2,r:2.5,class:"tick"}));}
+  points.forEach((p,i)=>{const visible=ax.every((a,j)=>p[a]>=ranges[j][0]&&p[a]<=ranges[j][1]);if(visible){svg.append(svgEl("circle",{cx:coord(p,0),cy:ax.length>1?coord(p,1):h/2,r:i===0?10:5.5,class:i===0?"token-p":"token-q"}));label(svg,coord(p,0)+14,(ax.length>1?coord(p,1):h/2)-10,i===0?"P":"Q");}});
+  label(svg,pad,20,ax.map(i=>`axis ${i+1}: ${gm.moduli[i]==="0"?"free":`seam ${gm.moduli[i]} ≡ 0`}`).join("     "));
+  label(svg,w/2,h-10,ax.length<gm.active_axes.length?"Projection: equality uses every exact coordinate above.":"Only marked integer ticks denote native elements.",{"text-anchor":"middle"});
+}
+function allPoints(m){if(!m.finite||BigInt(m.order)>160n)return null;let ps=[[]];m.moduli.forEach(d=>{const out=[];for(const p of ps)for(let i=0;i<Number(d);i++)out.push([...p,BigInt(i)]);ps=out;});return ps;}
+function drawGraph(){
+  const svg=$("graph-plot");svg.replaceChildren();
+  const pathText=lastPath?(lastPath.status==="exact"?`Shortest permitted path: ${lastPath.distance} unit edges; ${lastPath.visited} vertices discovered. Labels: ${lastPath.path.map(e=>`${e.sign==="-1"?"−":"+"}${gm.generators[e.j]}`).join(" ")||"empty path"}.`:"Search reached the 10,000-vertex budget."):"";
+  const ps=allPoints(gm);if(!ps){$("metric-result").textContent=`${pathText} The full graph exceeds this viewer’s 160-vertex drawing limit. The fixed edge rule remains available.`;label(svg,30,50,"Full graph not expanded; its exact edge rule and returned path still apply.");return;}
+  const n=ps.length,key=p=>p.map(String).join(","),index=new Map(ps.map((p,i)=>[key(p),i]));const xy=i=>[390+138*Math.cos(2*Math.PI*i/n-Math.PI/2),170+138*Math.sin(2*Math.PI*i/n-Math.PI/2)];
+  const chosen=new Set(lastPath?.path.flatMap(e=>[`${e.from}|${e.to}`,`${e.to}|${e.from}`])||[]);
+  ps.forEach((p,i)=>gm.moves.forEach((_,j)=>{const q=translate(gm,p,j),k=index.get(key(q));const [x1,y1]=xy(i),[x2,y2]=xy(k);line(svg,x1,y1,x2,y2,chosen.has(`${key(p)}|${key(q)}`)?"path-edge":"graph-edge");}));
+  ps.forEach((p,i)=>{const [x,y]=xy(i),isP=key(p)===key(points[0]),isQ=key(p)===key(points[1]);const dot=svgEl("circle",{cx:x,cy:y,r:isP||isQ?7:3.5,class:isP?"token-p":isQ?"token-q":"tick",tabindex:0,role:"button","aria-label":`Select ${key(p)}`});dot.append(svgEl("title",{},`Native tick ${key(p)}`));const choose=()=>{points[selected()]=p.slice();words[selected()]=mvec(gm.U_inverse,p);lastPath=null;renderGroup();};dot.onclick=choose;dot.onkeydown=e=>{if(e.key==="Enter")choose();};svg.append(dot);if(n<=24)label(svg,x+(x>390?10:-10),y+4,p.filter((_,j)=>gm.active_axes.includes(j)).map(String).join(","),{"text-anchor":x>390?"start":"end"});});
+  if(lastPath)$("metric-result").textContent=pathText;
+  else $("metric-result").textContent=`${n} native vertices. Edge curves intersect without becoming incident. Select endpoints and request their graph distance.`;
+}
+let refinement,bm,lastOrbit=[];
+function resetBand(){refinement=DATA.refinements[Number($("band-select").value)];$("band-level").max=refinement.levels.length-1;$("band-level").value=Math.min(2,refinement.levels.length-1);renderBand();}
+function renderBand(){
+  const level=Number($("band-level").value);bm=refinement.levels[level];
+  $("band-counts").textContent=`Level ${level}: ${bm.samples.length} observations exposed; ${refinement.total_observations_acquired} acquired for this offline file. L = ${bm.L}; uniform error ≤ ${bm.epsilon}.`;
+  lastOrbit=orbit(bm,$("initial-x").value,Number($("iteration-count").value));const end=lastOrbit[lastOrbit.length-1],threshold=R($("threshold").value),tol=R($("tolerance").value);if(tol.cmp(0)<=0)throw Error("Tolerance must be positive");
+  const verdict=end.lo.cmp(threshold)>0?"certified true":end.hi.cmp(threshold)<=0?"certified false":"unresolved by this enclosure";
+  $("orbit-result").textContent=`f^${lastOrbit.length-1}(${$("initial-x").value}) ∈ [${end.lo}, ${end.hi}]. Midpoint-polygon iterate ${end.y}; error ≤ ${end.error}. Above ${threshold}: ${verdict}.`;
+  $("tolerance-result").textContent=end.error.cmp(tol)<=0?`Requested tolerance ${tol} is certified.`:`Requested tolerance ${tol} is not yet certified. Reveal a finer acquired stage, or acquire more observations.`;
+  const iq=intervalQueries(bm,$("interval-left").value,$("interval-right").value);
+  $("interval-result").textContent=`Integral range [${iq.integral.join(", ")}]; maximum range [${iq.maximum.join(", ")}]. These are exact feasible ranges for the observations currently exposed.`;
+  drawBand();
+}
+function refineToTolerance(){
+  const tol=R($("tolerance").value),x=$("initial-x").value,k=Number($("iteration-count").value);if(tol.cmp(0)<=0)throw Error("Tolerance must be positive");
+  const current=Number($("band-level").value);
+  for(let i=current;i<refinement.levels.length;i++){const o=orbit(refinement.levels[i],x,k);if(o[o.length-1].error.cmp(tol)<=0){$("band-level").value=i;renderBand();return;}}
+  $("band-level").value=refinement.levels.length-1;renderBand();$("tolerance-result").textContent="No stored stage certifies this request with the uniform-error reading. Further whole-mesh observations can improve its bound; magnification cannot supply them.";
+}
+function drawBand(){
+  const svg=$("band-plot");svg.replaceChildren();const W=780,H=425,p=58,X=x=>p+R(x).num()*(W-2*p),Y=y=>H-p-R(y).num()*(H-2*p);
+  for(let i=0;i<=4;i++){const t=R(`${i}/4`);line(svg,X(t),p,X(t),H-p);line(svg,p,Y(t),W-p,Y(t));label(svg,X(t),H-p+22,String(t),{"text-anchor":"middle"});label(svg,p-12,Y(t)+4,String(t),{"text-anchor":"end"});}
+  line(svg,X(0),Y(0),X(1),Y(1),"diagonal");
+  const v=polygon(bm);const shape=[...v.map(([x,l,u])=>`${X(x)},${Y(u)}`),...v.slice().reverse().map(([x,l,u])=>`${X(x)},${Y(l)}`)].join(" ");svg.append(svgEl("polygon",{points:shape,class:"band-area"}));
+  for(const j of [1,2])svg.append(svgEl("polyline",{points:v.map(row=>`${X(row[0])},${Y(row[j])}`).join(" "),class:"band-boundary"}));
+  svg.append(svgEl("polyline",{points:v.map(([x,l,u])=>`${X(x)},${Y(l.add(u).div(2))}`).join(" "),class:"center-curve"}));
+  const lev=Number($("band-level").value),old=new Set(lev?refinement.levels[lev-1].samples.map(r=>r[0]):[]);
+  const stride=Math.max(1,Math.ceil(bm.samples.length/600));
+  bm.samples.forEach(([x,l,u],i)=>{if(i%stride&&i!==bm.samples.length-1)return;const dot=svgEl("circle",{cx:X(x),cy:Y(R(l).add(u).div(2)),r:3,class:old.has(x)?"old-sample":"new-sample"});dot.append(svgEl("title",{},`x=${x}; measured [${l}, ${u}]`));svg.append(dot);});
+  if(stride>1)label(svg,p,24,"Sample dots are thinned at this scale; all observation constraints are used.");
+  const x=R($("initial-x").value),[lo,hi]=fibre(bm,x);line(svg,X(x),Y(lo),X(x),Y(hi),"selected-fibre");
+  for(let i=1;i<lastOrbit.length;i++){const a=lastOrbit[i-1].y,b=lastOrbit[i].y;line(svg,X(a),Y(i===1?0:a),X(a),Y(b),"cobweb");line(svg,X(a),Y(b),X(b),Y(b),"cobweb");}
+  const e=lastOrbit[lastOrbit.length-1];line(svg,X(e.y),Y(e.lo),X(e.y),Y(e.hi),"error-bar");
+  label(svg,W/2,H-8,"native input x",{"text-anchor":"middle"});label(svg,12,20,"native value y");
+}
+function guard(f){try{$("error").textContent="";f();}catch(e){$("error").textContent=e.message;}}
+function init(){
+  selectOptions("group-select",DATA.groups);selectOptions("band-select",DATA.refinements);
+  $("group-select").onchange=()=>guard(resetGroup);$("token-select").onchange=()=>guard(renderGroup);
+  $("zero-token").onclick=()=>guard(()=>groupCombine("zero"));$("negate-token").onclick=()=>guard(()=>groupCombine("negate"));$("add-token").onclick=()=>guard(()=>groupCombine("add other token"));
+  $("metric-toggle").onchange=()=>{ $("graph-panel").hidden=!$("metric-toggle").checked;guard(renderGroup);};
+  $("graph-distance").onclick=()=>guard(()=>{lastPath=graphSearch(gm,points[0],points[1]);drawGraph();});
+  $("band-select").onchange=()=>guard(resetBand);$("band-level").oninput=()=>guard(renderBand);
+  $("read-orbit").onclick=()=>guard(renderBand);$("refine-tolerance").onclick=()=>guard(refineToTolerance);
+  if (DATA.groups.length) guard(resetGroup);
+  else $("group-select").closest("section").hidden = true;
+  if (DATA.refinements.length) guard(resetBand);
+  else $("band-select").closest("section").hidden = true;
+}
+init();
+</script></main></body></html>

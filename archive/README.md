@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| What a designer still had to invent and how to research those decisions | [Portfolio review and worked control](decisions/where-the-designer-had-to-invent.md) · [Eleven original submissions and assessments](docs/research/responses/incorporated/bundle-24f22dd/README.md) |
 | Older design goals that could remain unmet with six successful diagram inventions | [Portfolio review from the reader’s next use](decisions/beyond-a-finished-figure.md) |
 | Which diagram inventions the six requests actually demanded | [Responses, checks and review of the research frontier](docs/research/responses/incorporated/bundle-ed06eeb/README.md) |
 | What native laws can determine about marks and arrangements, and where diagram invention is still open | [Ten assessments, sources and frontier decisions](docs/research/responses/incorporated/bundle-5b36095/README.md) |

@@ -1,0 +1,11 @@
+Run the frozen learned procedure in mode donor.
+
+Read and follow /workspace/scratch/19391672f94f/q185r2/planner_prompt.txt. Read only the allowed_readable_files in /workspace/scratch/19391672f94f/q185r2/runs/donor/invocation.json, that invocation file itself, and files you create under /workspace/scratch/19391672f94f/q185r2/runs/donor. Do not read other workspace files, other runs, prepared controls, private target records, or any reference depiction. No external retrieval, subagents, or messages to other agents.
+
+Use the native packet and native explanation named in the invocation. The target author committed them after the method freeze. No target geometric construction or interpretation is supplied.
+
+Submit scenes only using:
+python3 /workspace/scratch/19391672f94f/q185r2/submit.py /workspace/scratch/19391672f94f/q185r2/runs/donor/invocation.json /workspace/scratch/19391672f94f/q185r2/runs/donor/proposal1.json --candidate 1 --revision 0
+Write that finished scene before submitting, or use another actual filename of your choice. Candidate IDs are1–3 and revisions0–3. Record every submitted version. Use --select on that same invocation after the last submission.
+
+Do not modify any frozen resource or the invocation. Return finished scenes, interpretation.md with a mathematical proof and source/target analysis, and effort.json reporting source correspondences considered, candidates, revisions, and reader actions. Distinguish your internal reasoning from measured submissions. You may view PNGs generated from your own SVGs using the frozen rasterize.py.

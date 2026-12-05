@@ -1,0 +1,236 @@
+{
+  "status": "PASS",
+  "all_finite_split_pairs_checked": 174,
+  "empty_case_checked": true,
+  "file_sha256": {
+    "engine_sha256": "1dd2d11559a6580d0854006ae386a8b28071a17249a2279b8973cfb6ee66fc37",
+    "independent_input_sha256": "f399f574801cf89bb83cf0a964a1539541f6580c85d54bfecf5396049879ea22",
+    "independent_native_only_sha256": "80f01ecc8942a5541eadfc53e6eb30969936a19bbb06d0cdc6ebedc81c261953",
+    "frozen_procedure_sha256": "4c019d606380b44fcaeb5dc48182ac82a8c44fc26e1d9354ef675741430cc0e6"
+  },
+  "semantic_guard_checks": [
+    {
+      "case": "target names undeclared permutation",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "invalid exponent -1",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "invalid exponent 1.5",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "invalid exponent True",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "invalid exponent '9'",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "unrecognized native constraint",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "unrecognized source premise",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "JSON table key collision",
+      "status": "INCONSISTENT_PREMISES"
+    },
+    {
+      "case": "unrecognized word convention",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "empty selected word outside split fragment",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "case": "infinite formulas with a non-N declared type",
+      "status": "UNSUPPORTED"
+    }
+  ],
+  "finite_split_counts": [
+    {
+      "index_size": 1,
+      "state_size": 1,
+      "all_split_pairs": 1
+    },
+    {
+      "index_size": 1,
+      "state_size": 2,
+      "all_split_pairs": 2
+    },
+    {
+      "index_size": 1,
+      "state_size": 3,
+      "all_split_pairs": 3
+    },
+    {
+      "index_size": 1,
+      "state_size": 4,
+      "all_split_pairs": 4
+    },
+    {
+      "index_size": 2,
+      "state_size": 2,
+      "all_split_pairs": 2
+    },
+    {
+      "index_size": 2,
+      "state_size": 3,
+      "all_split_pairs": 12
+    },
+    {
+      "index_size": 2,
+      "state_size": 4,
+      "all_split_pairs": 48
+    },
+    {
+      "index_size": 3,
+      "state_size": 3,
+      "all_split_pairs": 6
+    },
+    {
+      "index_size": 3,
+      "state_size": 4,
+      "all_split_pairs": 72
+    },
+    {
+      "index_size": 4,
+      "state_size": 4,
+      "all_split_pairs": 24
+    }
+  ],
+  "tests": [
+    "Native typed rewrite termination and critical pairs",
+    "Unsupported is distinct from refuted",
+    "Native alphabet renaming",
+    "Identity and idempotence inference require different evidence",
+    "Every reader state is distinct; all f and g data recoverable",
+    "Identity and idempotence use the same source-derived image",
+    "Exact affine endpoint equals native composite for every finite audited state",
+    "Exact symbolic infinite interval composition",
+    "Expected-answer annotations ignored"
+  ],
+  "symbolic_infinite_checks": [
+    {
+      "cutoff": 0,
+      "counterexample": {
+        "input": 0,
+        "left_value": 1,
+        "right_value": 0
+      },
+      "method": "exact interval composition"
+    },
+    {
+      "cutoff": 1,
+      "counterexample": {
+        "input": 1,
+        "left_value": 2,
+        "right_value": 1
+      },
+      "method": "exact interval composition"
+    },
+    {
+      "cutoff": 7,
+      "counterexample": {
+        "input": 7,
+        "left_value": 8,
+        "right_value": 7
+      },
+      "method": "exact interval composition"
+    },
+    {
+      "cutoff": 1000,
+      "counterexample": {
+        "input": 1000,
+        "left_value": 1001,
+        "right_value": 1000
+      },
+      "method": "exact interval composition"
+    }
+  ],
+  "derived_affine_checks": [
+    {
+      "id": "cycle_three",
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "native_period": 3
+    },
+    {
+      "id": "swap_with_fixed",
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "native_period": 2
+    }
+  ],
+  "independent_inputs": [
+    {
+      "id": "typed_composite_split",
+      "status": "PROVED",
+      "cut": 2,
+      "native_model_count": null,
+      "return_exponent": null
+    },
+    {
+      "id": "typed_composite_split_changed",
+      "status": "REFUTED",
+      "cut": 2,
+      "native_model_count": null,
+      "return_exponent": null
+    },
+    {
+      "id": "typed_composite_split_changed_target",
+      "status": "PROVED",
+      "cut": 2,
+      "native_model_count": null,
+      "return_exponent": null
+    },
+    {
+      "id": "three_values_return_nine",
+      "status": "PROVED",
+      "cut": null,
+      "native_model_count": 2,
+      "return_exponent": 3
+    },
+    {
+      "id": "three_values_return_nine_changed",
+      "status": "REFUTED",
+      "cut": null,
+      "native_model_count": 5,
+      "return_exponent": 6
+    }
+  ],
+  "limits": [
+    "Finite implementation audits supplement the unbounded mathematical proof.",
+    "The finite permutation-class enumerator is limited to seven values.",
+    "The implemented single-action permutation reader figure is for three native states.",
+    "A failed split certificate search does not refute the native target.",
+    "Finite subsets of an infinite scene never license a closed finite census."
+  ]
+}

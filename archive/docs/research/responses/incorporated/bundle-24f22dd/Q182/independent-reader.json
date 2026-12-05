@@ -1,0 +1,689 @@
+{
+  "schema": "q182-native-first-reader-v1",
+  "scenarios": [
+    {
+      "id": "typed_composite_split",
+      "kind": "pointed_fibres",
+      "points": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "selected": true,
+          "column": "a0"
+        },
+        {
+          "id": "b0",
+          "x": 1,
+          "y": 0,
+          "selected": true,
+          "column": "a1"
+        }
+      ],
+      "columns": [
+        {
+          "id": "a0",
+          "x": 0,
+          "selected": "b1"
+        },
+        {
+          "id": "a1",
+          "x": 1,
+          "selected": "b0"
+        }
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "native": {
+        "f_word": [
+          "q",
+          "r"
+        ],
+        "g_word": [
+          "s",
+          "t"
+        ],
+        "f_table": {
+          "b0": "a1",
+          "b1": "a0"
+        },
+        "g_table": {
+          "a0": "b1",
+          "a1": "b0"
+        },
+        "source_sets": {
+          "A": [
+            "a0",
+            "a1"
+          ],
+          "B": [
+            "b0",
+            "b1"
+          ],
+          "C": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "D": [
+            "d0",
+            "d1",
+            "d2"
+          ]
+        },
+        "source_maps": {
+          "t": {
+            "domain": "A",
+            "codomain": "C",
+            "values": {
+              "a0": "c2",
+              "a1": "c0"
+            }
+          },
+          "s": {
+            "domain": "C",
+            "codomain": "B",
+            "values": {
+              "c0": "b0",
+              "c1": "b0",
+              "c2": "b1"
+            }
+          },
+          "r": {
+            "domain": "B",
+            "codomain": "D",
+            "values": {
+              "b0": "d2",
+              "b1": "d0"
+            }
+          },
+          "q": {
+            "domain": "D",
+            "codomain": "A",
+            "values": {
+              "d0": "a0",
+              "d1": "a0",
+              "d2": "a1"
+            }
+          }
+        },
+        "source_laws": [
+          {
+            "left": [
+              "q",
+              "r",
+              "s",
+              "t"
+            ],
+            "right": [],
+            "identity_type": "A"
+          }
+        ],
+        "cardinality_premise": {
+          "left_set": "A",
+          "relation": "eq",
+          "right_set": "B"
+        }
+      },
+      "census": {
+        "finite": true,
+        "exhaustive": true,
+        "state_count": 2,
+        "index_count": 2
+      },
+      "question": {
+        "kind": "identity",
+        "word": [
+          "s",
+          "t",
+          "q",
+          "r"
+        ],
+        "native_target": {
+          "kind": "word_is_identity",
+          "word": [
+            "s",
+            "t",
+            "q",
+            "r"
+          ],
+          "type": "B"
+        }
+      },
+      "premises": [
+        "The displayed set enumerations are exhaustive.",
+        "For every index a, applying g and then f returns a."
+      ],
+      "legend": {
+        "column": "The value of f at each state mark in that column.",
+        "selected": "The state selected by g at the column's native index.",
+        "cursor": "Move the separate probe by the displayed solved affine map; native state marks remain fixed."
+      }
+    },
+    {
+      "id": "typed_composite_split_changed",
+      "kind": "pointed_fibres",
+      "points": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "selected": true,
+          "column": "a0"
+        },
+        {
+          "id": "b2",
+          "x": 0,
+          "y": 1,
+          "selected": false,
+          "column": "a0"
+        },
+        {
+          "id": "b0",
+          "x": 1,
+          "y": 0,
+          "selected": true,
+          "column": "a1"
+        }
+      ],
+      "columns": [
+        {
+          "id": "a0",
+          "x": 0,
+          "selected": "b1"
+        },
+        {
+          "id": "a1",
+          "x": 1,
+          "selected": "b0"
+        }
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "native": {
+        "f_word": [
+          "q",
+          "r"
+        ],
+        "g_word": [
+          "s",
+          "t"
+        ],
+        "f_table": {
+          "b0": "a1",
+          "b1": "a0",
+          "b2": "a0"
+        },
+        "g_table": {
+          "a0": "b1",
+          "a1": "b0"
+        },
+        "source_sets": {
+          "A": [
+            "a0",
+            "a1"
+          ],
+          "B": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "C": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "D": [
+            "d0",
+            "d1",
+            "d2"
+          ]
+        },
+        "source_maps": {
+          "t": {
+            "domain": "A",
+            "codomain": "C",
+            "values": {
+              "a0": "c2",
+              "a1": "c0"
+            }
+          },
+          "s": {
+            "domain": "C",
+            "codomain": "B",
+            "values": {
+              "c0": "b0",
+              "c1": "b0",
+              "c2": "b1"
+            }
+          },
+          "r": {
+            "domain": "B",
+            "codomain": "D",
+            "values": {
+              "b0": "d2",
+              "b1": "d0",
+              "b2": "d0"
+            }
+          },
+          "q": {
+            "domain": "D",
+            "codomain": "A",
+            "values": {
+              "d0": "a0",
+              "d1": "a0",
+              "d2": "a1"
+            }
+          }
+        },
+        "source_laws": [
+          {
+            "left": [
+              "q",
+              "r",
+              "s",
+              "t"
+            ],
+            "right": [],
+            "identity_type": "A"
+          }
+        ]
+      },
+      "census": {
+        "finite": true,
+        "exhaustive": true,
+        "state_count": 3,
+        "index_count": 2
+      },
+      "question": {
+        "kind": "identity",
+        "word": [
+          "s",
+          "t",
+          "q",
+          "r"
+        ],
+        "native_target": {
+          "kind": "word_is_identity",
+          "word": [
+            "s",
+            "t",
+            "q",
+            "r"
+          ],
+          "type": "B"
+        }
+      },
+      "premises": [
+        "The displayed set enumerations are exhaustive.",
+        "For every index a, applying g and then f returns a."
+      ],
+      "legend": {
+        "column": "The value of f at each state mark in that column.",
+        "selected": "The state selected by g at the column's native index.",
+        "cursor": "Move the separate probe by the displayed solved affine map; native state marks remain fixed."
+      }
+    },
+    {
+      "id": "typed_composite_split_changed_target",
+      "kind": "pointed_fibres",
+      "points": [
+        {
+          "id": "b1",
+          "x": 0,
+          "y": 0,
+          "selected": true,
+          "column": "a0"
+        },
+        {
+          "id": "b2",
+          "x": 0,
+          "y": 1,
+          "selected": false,
+          "column": "a0"
+        },
+        {
+          "id": "b0",
+          "x": 1,
+          "y": 0,
+          "selected": true,
+          "column": "a1"
+        }
+      ],
+      "columns": [
+        {
+          "id": "a0",
+          "x": 0,
+          "selected": "b1"
+        },
+        {
+          "id": "a1",
+          "x": 1,
+          "selected": "b0"
+        }
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "native": {
+        "f_word": [
+          "q",
+          "r"
+        ],
+        "g_word": [
+          "s",
+          "t"
+        ],
+        "f_table": {
+          "b0": "a1",
+          "b1": "a0",
+          "b2": "a0"
+        },
+        "g_table": {
+          "a0": "b1",
+          "a1": "b0"
+        },
+        "source_sets": {
+          "A": [
+            "a0",
+            "a1"
+          ],
+          "B": [
+            "b0",
+            "b1",
+            "b2"
+          ],
+          "C": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "D": [
+            "d0",
+            "d1",
+            "d2"
+          ]
+        },
+        "source_maps": {
+          "t": {
+            "domain": "A",
+            "codomain": "C",
+            "values": {
+              "a0": "c2",
+              "a1": "c0"
+            }
+          },
+          "s": {
+            "domain": "C",
+            "codomain": "B",
+            "values": {
+              "c0": "b0",
+              "c1": "b0",
+              "c2": "b1"
+            }
+          },
+          "r": {
+            "domain": "B",
+            "codomain": "D",
+            "values": {
+              "b0": "d2",
+              "b1": "d0",
+              "b2": "d0"
+            }
+          },
+          "q": {
+            "domain": "D",
+            "codomain": "A",
+            "values": {
+              "d0": "a0",
+              "d1": "a0",
+              "d2": "a1"
+            }
+          }
+        },
+        "source_laws": [
+          {
+            "left": [
+              "q",
+              "r",
+              "s",
+              "t"
+            ],
+            "right": [],
+            "identity_type": "A"
+          }
+        ]
+      },
+      "census": {
+        "finite": true,
+        "exhaustive": true,
+        "state_count": 3,
+        "index_count": 2
+      },
+      "question": {
+        "kind": "idempotence",
+        "word": [
+          "s",
+          "t",
+          "q",
+          "r"
+        ],
+        "native_target": {
+          "kind": "word_equation",
+          "left": [
+            "s",
+            "t",
+            "q",
+            "r",
+            "s",
+            "t",
+            "q",
+            "r"
+          ],
+          "right": [
+            "s",
+            "t",
+            "q",
+            "r"
+          ],
+          "type": "B"
+        }
+      },
+      "premises": [
+        "The displayed set enumerations are exhaustive.",
+        "For every index a, applying g and then f returns a."
+      ],
+      "legend": {
+        "column": "The value of f at each state mark in that column.",
+        "selected": "The state selected by g at the column's native index.",
+        "cursor": "Move the separate probe by the displayed solved affine map; native state marks remain fixed."
+      }
+    },
+    {
+      "id": "three_values_return_nine",
+      "kind": "affine_permutation",
+      "points": [
+        {
+          "id": "cedar",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "fern",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "moss",
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "columns": [],
+      "matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          -1,
+          1
+        ]
+      ],
+      "native": {
+        "map_name": "rho",
+        "labels": [
+          "cedar",
+          "fern",
+          "moss"
+        ],
+        "successor": [
+          2,
+          0,
+          1
+        ],
+        "source_table": {
+          "cedar": "moss",
+          "fern": "cedar",
+          "moss": "fern"
+        },
+        "constraints": {
+          "total": true,
+          "bijective": true,
+          "fixed_point_count": {
+            "relation": "eq",
+            "value": 0
+          }
+        }
+      },
+      "census": {
+        "finite": true,
+        "exhaustive": true,
+        "state_count": 3
+      },
+      "question": {
+        "kind": "iterate_is_identity",
+        "map": "rho",
+        "exponent": 9
+      },
+      "premises": [
+        "The three displayed labels exhaust the native set.",
+        "The native map is a bijection.",
+        "Native fixed-point condition: {'relation': 'eq', 'value': 0}"
+      ],
+      "legend": {
+        "cursor": "One application moves the probe by the solved affine map; native state marks remain fixed."
+      }
+    },
+    {
+      "id": "three_values_return_nine_changed",
+      "kind": "affine_permutation",
+      "points": [
+        {
+          "id": "cedar",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "fern",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "id": "moss",
+          "x": 0,
+          "y": 1
+        }
+      ],
+      "columns": [],
+      "matrix": [
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "native": {
+        "map_name": "rho",
+        "labels": [
+          "cedar",
+          "fern",
+          "moss"
+        ],
+        "successor": [
+          1,
+          0,
+          2
+        ],
+        "source_table": {
+          "cedar": "fern",
+          "fern": "cedar",
+          "moss": "moss"
+        },
+        "constraints": {
+          "total": true,
+          "bijective": true,
+          "fixed_point_count": {
+            "relation": "le",
+            "value": 1
+          }
+        }
+      },
+      "census": {
+        "finite": true,
+        "exhaustive": true,
+        "state_count": 3
+      },
+      "question": {
+        "kind": "iterate_is_identity",
+        "map": "rho",
+        "exponent": 9
+      },
+      "premises": [
+        "The three displayed labels exhaust the native set.",
+        "The native map is a bijection.",
+        "Native fixed-point condition: {'relation': 'le', 'value': 1}"
+      ],
+      "legend": {
+        "cursor": "One application moves the probe by the solved affine map; native state marks remain fixed."
+      }
+    }
+  ],
+  "contract": "Source premises and marks only; no producer verdicts, proof-search traces or target-composite tables."
+}

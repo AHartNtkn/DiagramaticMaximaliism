@@ -13,6 +13,10 @@ For finite command tables, symmetric relations, polynomial reading comparisons, 
 
 From native binary operation tables, the designer can [derive the meaning, order, and actions of marks on an aligned strip](../docs/toolkit/subject-to-conventions.md). From a finite partial order and rational quantities, the [region construction](../docs/toolkit/constructing-proof-and-reference-figures.md#draw-containment-and-quantity-on-the-same-figure) derives areas and containment on one common scale. In the former case the device is an input. In the latter case the intended spatial reading is an input.
 
+## How much of the design is given?
+
+Suppose the brief gives native operations and asks for an explanation. The [readings and controls guide](../docs/toolkit/inventing-readings-and-actions.md) derives a complete test for supported kinds of movement and constructs its spatial reading. If the designer does not yet know what mathematical relationship to investigate, the [exploration guide](../docs/toolkit/finding-significant-relations.md) shows experiments that can separate proposed explanations. If several charts have already been proposed, the [model and chart tools](../docs/toolkit/models-and-linked-views.md) can establish which joint readings survive. These entry points put different decisions in the designer’s hands.
+
 ## Which picture does this assignment question need?
 
 With only a permission table, a reader can already [see why an allowed worker–job pair occurs in no complete assignment](../docs/toolkit/insights-from-figures.md). With a particular complete assignment, the reader can [trace who else must move when one worker changes jobs](../docs/toolkit/instance-explanations.md). If each worker also ranks the jobs and the question is which changes make nobody worse off, the designer can [draw the space of improvements](../docs/toolkit/surrounding-alternatives.md). A drawing of every permission cannot establish a preference. A drawing restricted to improvements can omit exchanges relevant to feasibility. Choose the input and the reading together.

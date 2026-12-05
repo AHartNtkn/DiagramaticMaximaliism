@@ -1,0 +1,270 @@
+{
+  "arithmetic_suite": {
+    "checks": {
+      "dependent_span_cases": 25,
+      "edge_cases": 18,
+      "fourier_motzkin_cases": 25,
+      "integer_gcd_cases": 45,
+      "invalid_inputs_rejected": 19,
+      "invertible_2D_cases": 135,
+      "known_cone_cases": 50,
+      "monoid_DP_targets": 3096,
+      "tampered_certificates_rejected": 4
+    },
+    "comparators": [
+      "one-dimensional gcd membership",
+      "2x2 determinant formulas",
+      "rank-one collinearity",
+      "known primal/dual cone instances",
+      "bounded exhaustive nonnegative-integer DP",
+      "known-feasible rational inequalities"
+    ],
+    "seed": 187,
+    "status": "passed",
+    "total_checks": 3417
+  },
+  "circle_suite": {
+    "constant_phase_checked": true,
+    "degrees_checked_exactly": [
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "invalid_family_rejected": true
+  },
+  "fixture_certificates": {
+    "circle_first": {
+      "degree": 1,
+      "endpoint_permutation": [
+        1,
+        0
+      ],
+      "exact_phase_identity": true
+    },
+    "circle_second": {
+      "degree": 2,
+      "endpoint_permutation": [
+        0,
+        1
+      ],
+      "exact_phase_identity": true
+    },
+    "cold_N_62": {
+      "construction": "positive_integer_thresholds",
+      "status": "unreachable"
+    },
+    "cold_N_63": {
+      "construction": "positive_integer_thresholds",
+      "status": "unreachable"
+    },
+    "cold_N_86": {
+      "construction": "positive_integer_thresholds",
+      "status": "reachable"
+    },
+    "cold_Q_nonnegative_62": {
+      "construction": "nonnegative_rational_cone",
+      "status": "reachable"
+    },
+    "cold_Q_nonnegative_63": {
+      "construction": "nonnegative_rational_cone",
+      "status": "reachable"
+    },
+    "cold_Q_nonnegative_86": {
+      "construction": "nonnegative_rational_cone",
+      "status": "reachable"
+    },
+    "cold_Z_62": {
+      "construction": "smith_quotient",
+      "status": "reachable"
+    },
+    "cold_Z_63": {
+      "construction": "smith_quotient",
+      "status": "unreachable"
+    },
+    "cold_Z_86": {
+      "construction": "smith_quotient",
+      "status": "reachable"
+    },
+    "packets43": {
+      "construction": "positive_integer_thresholds",
+      "status": "unreachable"
+    },
+    "packets44": {
+      "construction": "positive_integer_thresholds",
+      "status": "reachable"
+    },
+    "probe_integer": {
+      "construction": "smith_quotient",
+      "status": "unreachable"
+    },
+    "probe_rational": {
+      "construction": "rational_span",
+      "status": "reachable"
+    },
+    "same_matrix_Q": {
+      "construction": "rational_span",
+      "status": "reachable"
+    },
+    "same_matrix_Z": {
+      "construction": "smith_quotient",
+      "status": "unreachable"
+    },
+    "same_matrix_positive": {
+      "construction": "nonnegative_rational_cone",
+      "status": "unreachable"
+    }
+  },
+  "fixture_count": 18,
+  "formal_reader": {
+    "changed_matching_detected": true,
+    "changed_threshold_rejected": true,
+    "exact_path_native_checks": 2,
+    "native_answer_fields_absent": true,
+    "readings": {
+      "circle_first": {
+        "conclusion": "no_section",
+        "fixed_ports": [],
+        "paths_traced": 2
+      },
+      "circle_second": {
+        "conclusion": "section_exists",
+        "fixed_ports": [
+          0,
+          1
+        ],
+        "paths_traced": 2
+      },
+      "integer_probe": {
+        "conclusion": "unreachable",
+        "scalar_comparisons": 5
+      },
+      "packets": {
+        "local_inequalities_checked": 18,
+        "target_comparisons": 2,
+        "targets": {
+          "43": {
+            "conclusion": "unreachable"
+          },
+          "44": {
+            "conclusion": "reachable",
+            "recovered_word": [
+              20,
+              6,
+              6,
+              6,
+              6
+            ]
+          }
+        },
+        "threshold_attainments_checked": 6
+      },
+      "rational_probe": {
+        "conclusion": "reachable",
+        "endpoint_coordinate_comparisons": 2,
+        "steps_traced": 2
+      },
+      "same_matrix_integer": {
+        "conclusion": "unreachable",
+        "scalar_comparisons": 3
+      },
+      "same_matrix_positive": {
+        "conclusion": "unreachable",
+        "order_comparisons": 3
+      },
+      "same_matrix_rational": {
+        "conclusion": "reachable",
+        "endpoint_coordinate_comparisons": 2,
+        "steps_traced": 2
+      }
+    }
+  },
+  "frozen_handoff_sha256": "c3995a529610f1506932fd2d832edd9f318581a729eb4a7487968409a979e373",
+  "independent_cold_application": {
+    "bounded_DP_range": [
+      0,
+      108
+    ],
+    "independent_program_sha256": "4f615aa509b1dab0c29ea41dae66f57f85e228dcbfa47bb69dc23922f4646194",
+    "independent_program_stdout": "Verified thresholds: [0, None, 74, None, 40, None, 54, None, 20, None, 34, None]\nForward decisions: {62: False, 86: True, 63: False}\nRecovered word: (20, 20, 34, 12)\nDijkstra counts: {'pushes': 6, 'pops': 6, 'relaxations': 18, 'improvements': 5, 'stale': 0}\nAll local inequalities, control certificates, and finite cross-checks passed.\n",
+    "native_cases": {
+      "cold_N_62": "unreachable",
+      "cold_N_63": "unreachable",
+      "cold_N_86": "reachable",
+      "cold_Q_nonnegative_62": "reachable",
+      "cold_Q_nonnegative_63": "reachable",
+      "cold_Q_nonnegative_86": "reachable",
+      "cold_Z_62": "reachable",
+      "cold_Z_63": "unreachable",
+      "cold_Z_86": "reachable"
+    },
+    "negative_targets_checked": [
+      -24,
+      -1
+    ]
+  },
+  "limits": [
+    "No human comprehension or speed experiment was conducted.",
+    "The general semialgebraic procedure is a proved library-based mathematical construction; the executable circle compiler implements the specified polynomial subclass.",
+    "Construction counters are generated by the algorithms; the independent verifier checks mathematical certificates, not their runtime counters."
+  ],
+  "media": {
+    "cold_metric_height_needed_mm": 594,
+    "cold_rank_height_mm": 135,
+    "cold_svg_mm": [
+      210,
+      297
+    ],
+    "embedded_reader_figures": 5,
+    "initially_hidden_answers": 5,
+    "limitation": "Pixel dimensions and exact data are checked; legibility is not a measured human outcome. Reported port clearances are conservative layout bounds, not an image-segmentation measurement.",
+    "main_plate_pixels": {
+      "01-arithmetic": [
+        1400,
+        760
+      ],
+      "02-continuation": [
+        1400,
+        760
+      ],
+      "03-thresholds": [
+        1400,
+        900
+      ],
+      "04-law-choice": [
+        1400,
+        750
+      ]
+    }
+  },
+  "native_identities": {
+    "common_fixed_points_not_product_identity": true,
+    "complex_section_extra_premise": true,
+    "eigenvector_square_root_relation": true,
+    "lattice_sufficiency_identity": true,
+    "rational_probe_path": true,
+    "report_Smith_identity": true,
+    "squared_family_section": true,
+    "three_law_control": true
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "sympy": "1.14.0"
+  },
+  "status": "passed"
+}

@@ -1,0 +1,223 @@
+{
+  "integer_probe": {
+    "kind": "invariant_slots",
+    "start_slot": 0,
+    "target_slot": 2,
+    "move_slot_changes": [
+      0,
+      0,
+      0
+    ],
+    "free_tests": [
+      0
+    ],
+    "functional": [
+      1,
+      -1,
+      0
+    ],
+    "modulus": 3
+  },
+  "rational_probe": {
+    "kind": "vector_path",
+    "points": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "2/3",
+        "-1/3"
+      ],
+      [
+        "1",
+        "-1"
+      ]
+    ],
+    "target": [
+      "1",
+      "-1"
+    ],
+    "step_labels": [
+      "-m1/3",
+      "m2/3"
+    ]
+  },
+  "circle_first": {
+    "kind": "transport",
+    "paths": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "root_ports": [
+      0,
+      1
+    ]
+  },
+  "circle_second": {
+    "kind": "transport",
+    "paths": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "root_ports": [
+      0,
+      1
+    ]
+  },
+  "packets": {
+    "kind": "threshold",
+    "modulus": 6,
+    "lanes": [
+      {
+        "r": 0,
+        "first_height": 0,
+        "first_word": []
+      },
+      {
+        "r": 1,
+        "first_height": 49,
+        "first_word": [
+          9,
+          20,
+          20
+        ]
+      },
+      {
+        "r": 2,
+        "first_height": 20,
+        "first_word": [
+          20
+        ]
+      },
+      {
+        "r": 3,
+        "first_height": 9,
+        "first_word": [
+          9
+        ]
+      },
+      {
+        "r": 4,
+        "first_height": 40,
+        "first_word": [
+          20,
+          20
+        ]
+      },
+      {
+        "r": 5,
+        "first_height": 29,
+        "first_word": [
+          9,
+          20
+        ]
+      }
+    ],
+    "targets": [
+      {
+        "label": "43",
+        "lane": 1,
+        "height": 43
+      },
+      {
+        "label": "44",
+        "lane": 2,
+        "height": 44
+      }
+    ],
+    "increments": [
+      6,
+      9,
+      20
+    ],
+    "slacks": [
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        6,
+        18,
+        60
+      ],
+      [
+        6,
+        0,
+        0
+      ],
+      [
+        6,
+        18,
+        0
+      ],
+      [
+        6,
+        0,
+        60
+      ],
+      [
+        6,
+        18,
+        0
+      ]
+    ]
+  },
+  "same_matrix_integer": {
+    "kind": "invariant_slots",
+    "start_slot": 0,
+    "target_slot": 2,
+    "move_slot_changes": [
+      0,
+      0
+    ],
+    "free_tests": []
+  },
+  "same_matrix_positive": {
+    "kind": "ordered_separator",
+    "move_positions": [
+      0,
+      3
+    ],
+    "target_position": -1,
+    "boundary": 0
+  },
+  "same_matrix_rational": {
+    "kind": "vector_path",
+    "points": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "4/3",
+        "2/3"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "target": [
+      "1",
+      "0"
+    ],
+    "step_labels": [
+      "2a/3",
+      "-b/3"
+    ]
+  }
+}

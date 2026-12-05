@@ -1,0 +1,192 @@
+{
+  "schema": "q128-03.constraint-family/1",
+  "method_freeze_sha256": "0adf095d65081a8ddc5a5c15b5d9ce120793a10d03b7320a24e445d1922b6fd9",
+  "compiler_sha256": "689f868911d68580b025de744f6d79be52c4d8b2f1d711fe319388e4fbfeff6f",
+  "source_sha256": "4b41b10c51b77d3df322d61088b90e39d98d459cbbe8eff6053672f93e3fbaf9",
+  "source": {
+    "name": "One native value",
+    "variables": [
+      {
+        "name": "field",
+        "values": [
+          "only"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "name": "true",
+        "scope": [],
+        "allowed": [
+          []
+        ]
+      }
+    ],
+    "focus": {
+      "field": "only"
+    },
+    "variation": {
+      "kind": "valid_replacement",
+      "editable": [
+        "field"
+      ]
+    },
+    "device": {
+      "max_scope": 1,
+      "allow_witness_ids": false
+    }
+  },
+  "variable_order": [
+    "field"
+  ],
+  "domains": [
+    [
+      "only"
+    ]
+  ],
+  "focus_row": [
+    "only"
+  ],
+  "legal_rows": [
+    [
+      "only"
+    ]
+  ],
+  "alternative_rows": [
+    [
+      "only"
+    ]
+  ],
+  "variation_kind": "valid_replacement",
+  "editable": [
+    "field"
+  ],
+  "locked": [],
+  "variation_paths": [],
+  "native_step_edges": [],
+  "route_evidence": {
+    "kind": "valid_replacement_law",
+    "retained_step_records": 0,
+    "native_endpoint_values": 0,
+    "focus_path_records": 0,
+    "focus_path_step_references": 0,
+    "scope": "Endpoint incidence charts alone do not determine native-step permissions. Route construction reads these retained supplied step records; displayed route witnesses are generated on demand and priced separately."
+  },
+  "factorization": {
+    "finest_partition": [
+      [
+        "field"
+      ]
+    ],
+    "factor_rows": [
+      {
+        "scope": [
+          "field"
+        ],
+        "rows": [
+          [
+            "only"
+          ]
+        ]
+      }
+    ],
+    "valid_partitions": [
+      [
+        [
+          "field"
+        ]
+      ]
+    ],
+    "criterion": "S equals the product of its full block projections; their product cardinality equals |S|.",
+    "unique_finest": true
+  },
+  "charts": [
+    {
+      "id": "c000",
+      "scope": [
+        "field"
+      ],
+      "scope_indices": [
+        0
+      ],
+      "tuples": [
+        [
+          "only"
+        ]
+      ],
+      "marks": [
+        1
+      ],
+      "sites": 1,
+      "headers": 1,
+      "primary_cost": 2,
+      "marked_tuple_count": 1,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "lexicographic_tuple_list"
+    }
+  ],
+  "ghost_rows": [],
+  "demands": [],
+  "families": [
+    {
+      "id": "f000",
+      "chart_ids": [],
+      "cost_vector": {
+        "sites": 0,
+        "headers": 0,
+        "chart_count": 0
+      },
+      "primary_cost": 0,
+      "ablation_witnesses": [],
+      "equality_links": []
+    }
+  ],
+  "minimum_native_primary_cost": 0,
+  "obstruction": null,
+  "witness_lift": null,
+  "display_choice": "f000",
+  "display_tie_rule": "Among every retained minimum-primary-cost native family, display one with fewest charts, then lexicographic chart IDs; all primary ties remain certified.",
+  "stopping": {
+    "status": "STOP_NATIVE",
+    "complete": true,
+    "pin_context_count": 2,
+    "purpose": "All coordinate-pin contexts, compatible native alternatives, native witnesses, coherent same-assignment transfer, and declared-variation edit evidence.",
+    "argument": "Exact reconstruction covers every pin context; adding/removing pins preserves the invariant by induction on any finite update sequence. Native-step routes additionally use the retained supplied-step evidence, not endpoint membership alone.",
+    "no_actual_history_claim": true
+  },
+  "physical_contract": {
+    "alphabet": [
+      "blank",
+      "marked"
+    ],
+    "scope_limit": 1,
+    "primary_native_chart_cost": "number of binary relation sites plus native-coordinate header registrations",
+    "composition": "Natural join on identical native-coordinate bindings; common-witness lift uses ONE witness ID.",
+    "keys": "Native domain values and tuple positions are explicit; all key/label reads are separate from site inspection counts.",
+    "witness_layout": "One incidence board; its native tuple key is decoded from its marked incidences.",
+    "membership": "A chart tuple is marked iff it extends to an allowed alternative, not merely an arbitrary legal state.",
+    "selection": "A separate selection marker retains the same native assignment; it does not change membership ink."
+  },
+  "work": {
+    "native_constraint_membership_tests": 1,
+    "native_constraint_coordinate_reads": 0,
+    "native_step_endpoint_checks": 0,
+    "reachable_native_step_scans": 0,
+    "projection_row_visits": 1,
+    "projection_coordinate_reads": 1,
+    "factor_partition_tests": 1,
+    "ghost_scope_membership_tests": 0,
+    "cover_subproblems": 1,
+    "cover_branches": 0,
+    "native_product_rows": 1,
+    "legal_rows": 1,
+    "alternative_rows": 1,
+    "candidate_chart_scopes": 1,
+    "candidate_chart_sites": 1,
+    "native_constraint_input_rows": 1,
+    "accounting": "Named discovery-stage counts; not elapsed time, a complete CPU-operation count, or empirical human effort."
+  },
+  "coverage": "All nonempty native scopes up to the device limit and all minimum sites-plus-headers covers; witness lift is a complete separately priced fallback, not a universal cost optimum."
+}

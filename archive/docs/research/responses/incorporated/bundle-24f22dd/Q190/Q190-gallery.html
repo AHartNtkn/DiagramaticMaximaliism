@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q190 · Joint diagram synthesis</title>
+<style>
+:root{color-scheme:light;--ink:#17313c;--muted:#536971;--blue:#236e8a;--line:#d8e2e4;--paper:#f8faf9;--good:#24634d;--bad:#a14235}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1160px;margin:auto;padding:38px 24px 65px}header{padding:12px 0 23px;border-bottom:1px solid var(--line)}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.025em;line-height:1.15;margin:10px 0 18px}h2{font-size:27px;line-height:1.25;margin:0 0 16px}h3{font-size:20px;margin:12px 0}p{max-width:90ch}.eyebrow{color:var(--blue);font-weight:700;letter-spacing:.12em;font-size:12px}.note{font-size:14px;color:var(--muted)}section{margin-top:34px;padding:26px;background:white;border:1px solid var(--line);border-radius:12px}.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:20px 0}label{font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:6px}select,button,input{font:inherit}select,button{border:1px solid #b3c5cb;border-radius:6px;background:white;color:var(--ink);padding:9px 12px}button{cursor:pointer}button:hover{background:#eaf2f3}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dfa868;outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.card{border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}.field{display:flex;width:100%;margin:16px 0 44px;min-height:64px}.cell{height:64px;position:relative;flex:1;min-width:0;border:0}.cell.seed:before{content:'seed';position:absolute;top:-23px;left:0;right:0;text-align:center;font-size:12px;color:var(--blue);font-weight:700}.cell.selected:after{content:'';position:absolute;inset:4px;border:3px solid #fff;outline:2px solid #17313c;border-radius:1px}.cell span{position:absolute;top:70px;left:0;right:0;color:var(--ink);text-align:center;font-size:17px;font-weight:600}.cell.empty{background:#fff!important;box-shadow:inset 0 0 0 1px #e0e7e8}.cell.empty span{font-size:11px;font-weight:400;color:var(--muted)}.readout{min-height:115px;background:#f5f8f7;border-radius:7px;padding:12px;margin-top:12px}.good{color:var(--good)}.bad{color:var(--bad)}.metrics{font-size:14px;color:var(--muted);margin:9px 0}.figure svg{width:100%;height:auto;display:block}.figure{overflow:auto;margin:18px 0}.divider{height:1px;background:var(--line);margin:20px 0}.rowbuttons{display:flex;gap:8px;flex-wrap:wrap}.mono{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px}.wide{width:100%;border-collapse:collapse;font-size:15px}.wide th,.wide td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}#routeSvg svg{width:100%;height:auto;max-height:280px}.summary{background:#edf4f4;border-left:4px solid var(--blue);padding:13px 17px}.badge{display:inline-block;border:1px solid var(--line);padding:3px 8px;border-radius:5px;font-size:13px}footer{padding-top:32px;color:var(--muted);font-size:13px}@media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:20px 12px}section{padding:18px}.wide{font-size:13px}}
+</style></head><body><main>
+<header><div class="eyebrow">Q190 · COMPLETE CONSTRUCTION AND NATIVE REPLAY</div>
+<h1>Invent the marks and the reading rule together</h1>
+<p>These designs begin with native equivalence classes and blank physical cells. The search chooses name positions, pigments, and the primary command. The replay checks what both available commands actually select.</p>
+<p class="note">All error probabilities are consequences of stated controllers. This page reports no observations of human attention or misunderstanding. The full proofs and scope are in the accompanying resolution.</p></header>
+<section><h2>1. Select a native equivalence class</h2>
+<p>Two calibrated commands are available: select all cells with the seed's <strong>pigment</strong>, or select its entire adjacent <strong>foreground run</strong>. Both cost one action. The teaching budget permits one primary command for all seed names. Labels are outside the selectable field.</p>
+<div class="controls"><label>Native source<select id="source"></select></label><label>Seed name<select id="seed"></select></label><label>Alternate-command probability p <input id="prob" type="range" min="0" max="1" step="0.05" value="0.5"><span id="probLabel"></span></label></div>
+<div class="grid" id="stripPanels"></div>
+<p class="note">The panels have the same allocated field. Colored cells have no blank space between adjacent addresses. A literal blank cell interrupts foreground selection. Click either operation to recover its actual native set; no drawing defect is pre-labelled as a penalty.</p>
+<div class="summary" id="nativeSummary"></div>
+</section>
+<section><h2>2. A forbidden terminal with the same intended trace cost</h2>
+<p>The two drawings have the same endpoints, allocated canvas, total stroke length, and prescribed path turn angles. A correct trace costs one uninterrupted gesture in either. The crossed drawing also admits route choices that terminate at the other native endpoint.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="1240" height="650" viewBox="0 0 1240 650" role="img" aria-labelledby="title desc">
+<title id="title">Equal correct tracing costs, different available routes</title>
+<desc id="desc">Two identity-correspondence drawings use exactly matched path lengths and turn angles. The first has two crossings; the second has separated excursions. Under independent branch-switch probability one quarter, endpoint error is three eighths versus zero.</desc>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif} .mono{font-family:DejaVu Sans Mono,monospace}</style>
+<rect width="1240" height="650" fill="#ffffff"/>
+<text x="28.000" y="35.000" font-size="24" fill="#203447" font-weight="bold" text-anchor="start" class="">Endpoint correspondence: same correct route cost, different extra routes</text>
+<text x="28.000" y="62.000" font-size="16" fill="#526879" font-weight="normal" text-anchor="start" class="">Native relation: A ↦ 1, B ↦ 2. Both panels use the same coordinates, scale, stroke weight and canvas.</text>
+<rect x="20.000" y="82.000" width="580.000" height="486.000" rx="9.000" fill="none" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="42.000" y="115.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="start" class="">Two crossings</text>
+<polyline points="155.000,253.000 209.000,253.000 263.000,361.000 317.000,361.000 371.000,253.000 425.000,253.000" fill="none" stroke="#173b58" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="155.000" cy="253.000" r="4.500" fill="#173b58"/>
+<circle cx="425.000" cy="253.000" r="4.500" fill="#173b58"/>
+<text x="137.000" y="259.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">A</text>
+<text x="443.000" y="259.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="start" class="">1</text>
+<polyline points="155.000,361.000 209.000,361.000 263.000,253.000 317.000,253.000 371.000,361.000 425.000,361.000" fill="none" stroke="#173b58" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="155.000" cy="361.000" r="4.500" fill="#173b58"/>
+<circle cx="425.000" cy="361.000" r="4.500" fill="#173b58"/>
+<text x="137.000" y="367.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">B</text>
+<text x="443.000" y="367.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="start" class="">2</text>
+<text x="42.000" y="504.000" font-size="15" fill="#526879" font-weight="normal" text-anchor="start" class="">Extra forward routes reach the forbidden terminal</text>
+<text x="42.000" y="535.000" font-size="18" fill="#9b5926" font-weight="bold" text-anchor="start" class="">Conditional error: 3/8</text>
+<rect x="640.000" y="82.000" width="580.000" height="486.000" rx="9.000" fill="none" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="662.000" y="115.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="start" class="">Separated trajectories</text>
+<polyline points="775.000,253.000 829.000,253.000 883.000,145.000 937.000,145.000 991.000,253.000 1045.000,253.000" fill="none" stroke="#173b58" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="775.000" cy="253.000" r="4.500" fill="#173b58"/>
+<circle cx="1045.000" cy="253.000" r="4.500" fill="#173b58"/>
+<text x="757.000" y="259.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">A</text>
+<text x="1063.000" y="259.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="start" class="">1</text>
+<polyline points="775.000,361.000 829.000,361.000 883.000,469.000 937.000,469.000 991.000,361.000 1045.000,361.000" fill="none" stroke="#173b58" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="775.000" cy="361.000" r="4.500" fill="#173b58"/>
+<circle cx="1045.000" cy="361.000" r="4.500" fill="#173b58"/>
+<text x="757.000" y="367.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">B</text>
+<text x="1063.000" y="367.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="start" class="">2</text>
+<text x="662.000" y="504.000" font-size="15" fill="#526879" font-weight="normal" text-anchor="start" class="">Every forward route reaches its native terminal</text>
+<text x="662.000" y="535.000" font-size="18" fill="#196a50" font-weight="bold" text-anchor="start" class="">Conditional error: 0</text>
+<text x="28.000" y="600.000" font-size="17" fill="#203447" font-weight="normal" text-anchor="start" class="">Each prescribed path: length 3 + 2√5; 5 segments; 4 absolute turns of arctan(2).</text>
+<text x="28.000" y="627.000" font-size="14" fill="#526879" font-weight="normal" text-anchor="start" class="">Conditional model: switch trajectories independently with probability q = 1/4 at each intersection. This is not a reader measurement.</text>
+</svg>
+</div>
+<div class="controls"><label>Starting name<select id="routeStart"><option>A</option><option>B</option></select></label><label>Continuation choices<select id="routeBits"><option value="00">No switches</option><option value="10">Switch at first intersection</option><option value="01">Switch at second intersection</option><option value="11">Switch at both intersections</option></select></label></div>
+<div id="routeSvg"></div><div class="readout" id="routeResult"></div>
+<p class="note">At each intersection the stipulated controller switches trajectories independently with probability 1/4. Exactly one switch gives a wrong terminal, so total error is 3/8. This is not a crossing-count penalty or a measured human rate.</p>
+</section>
+<section><h2>3. Change the use: preserve the two actual swaps</h2>
+<p>The endpoint permutation is the identity in both cases, but the two-swap history differs from a no-swap history. Removing the exchange evidence fails the history task. A chronological token table gives a different graphical convention for preserving that evidence.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" role="img" aria-labelledby="title desc">
+<title id="title">Two exchanges are useful evidence when history is the task</title>
+<desc id="desc">A three-column native-state tableau lists A over B, then B over A, then A over B. It distinguishes a two-exchange history from an empty history although both have identity endpoint correspondence.</desc>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif} .mono{font-family:DejaVu Sans Mono,monospace}</style>
+<rect width="1080" height="470" fill="#ffffff"/>
+<text x="28.000" y="38.000" font-size="25" fill="#203447" font-weight="bold" text-anchor="start" class="">Changed use: recover the actual exchange history</text>
+<text x="28.000" y="68.000" font-size="17" fill="#526879" font-weight="normal" text-anchor="start" class="">Native history has two exchanges. Its endpoint permutation is still the identity.</text>
+<text x="96.000" y="200.000" font-size="19" fill="#203447" font-weight="normal" text-anchor="start" class="">Upper lane</text>
+<text x="96.000" y="284.000" font-size="19" fill="#203447" font-weight="normal" text-anchor="start" class="">Lower lane</text>
+<text x="350.000" y="125.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="middle" class="">t0</text>
+<rect x="277.000" y="150.000" width="146.000" height="168.000" rx="7.000" fill="#f5f8fa" stroke="#d8e1e8" stroke-width="1.000"/>
+<line x1="277.000" y1="234.000" x2="423.000" y2="234.000" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="350.000" y="203.000" font-size="31" fill="#173b58" font-weight="bold" text-anchor="middle" class="">A</text>
+<text x="350.000" y="287.000" font-size="31" fill="#173b58" font-weight="bold" text-anchor="middle" class="">B</text>
+<text x="580.000" y="125.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="middle" class="">t1</text>
+<rect x="507.000" y="150.000" width="146.000" height="168.000" rx="7.000" fill="#f5f8fa" stroke="#d8e1e8" stroke-width="1.000"/>
+<line x1="507.000" y1="234.000" x2="653.000" y2="234.000" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="580.000" y="203.000" font-size="31" fill="#173b58" font-weight="bold" text-anchor="middle" class="">B</text>
+<text x="580.000" y="287.000" font-size="31" fill="#173b58" font-weight="bold" text-anchor="middle" class="">A</text>
+<text x="810.000" y="125.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="middle" class="">t2</text>
+<rect x="737.000" y="150.000" width="146.000" height="168.000" rx="7.000" fill="#f5f8fa" stroke="#d8e1e8" stroke-width="1.000"/>
+<line x1="737.000" y1="234.000" x2="883.000" y2="234.000" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="810.000" y="203.000" font-size="31" fill="#173b58" font-weight="bold" text-anchor="middle" class="">A</text>
+<text x="810.000" y="287.000" font-size="31" fill="#173b58" font-weight="bold" text-anchor="middle" class="">B</text>
+<text x="465.000" y="229.000" font-size="16" fill="#526879" font-weight="normal" text-anchor="middle" class="">swap</text>
+<text x="695.000" y="229.000" font-size="16" fill="#526879" font-weight="normal" text-anchor="middle" class="">swap</text>
+<text x="28.000" y="368.000" font-size="18" fill="#203447" font-weight="normal" text-anchor="start" class="">Crossed trajectories: A B → B A → A B. Separated trajectories: A B → A B → A B.</text>
+<text x="28.000" y="404.000" font-size="18" fill="#9b5926" font-weight="normal" text-anchor="start" class="">Removing both crossings loses two required events under the time-and-lane convention.</text>
+<text x="28.000" y="438.000" font-size="17" fill="#526879" font-weight="normal" text-anchor="start" class="">The tableau preserves those events using ordered token comparisons, with no connecting trajectories.</text>
+</svg>
+</div></section>
+<section><h2>4. Equal now, independently adjustable, or locked together?</h2>
+<p>Two filled rows each cover length three. Their cut positions are both one in the displayed state. Equality in this state holds under either law; compulsory equality does not.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="1620" height="650" viewBox="0 0 1620 650" role="img" aria-labelledby="title desc">
+<title id="title">Wire-free subdivisions: current equality and permitted elementary changes</title>
+<desc id="desc">Three panels show equal current cut coordinates: independent laws with a joined red-blue interface, independent laws with a separating blank band, and locked laws with a joined interface. The joined interface selects both rows. The separated interfaces select one row each. The elementary action law, not mere equality at the snapshot, decides whether that support is admissible.</desc>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif} .mono{font-family:DejaVu Sans Mono,monospace}</style>
+<rect width="1620" height="650" fill="#ffffff"/>
+<text x="28.000" y="37.000" font-size="24" fill="#203447" font-weight="bold" text-anchor="start" class="">Wire-free subdivisions: a continuous interface has different warrants under different laws</text>
+<text x="28.000" y="66.000" font-size="17" fill="#526879" font-weight="normal" text-anchor="start" class="">Snapshot in every panel: x = y = 1; each whole row has extent 3. Follow only the straight red/blue interface.</text>
+<rect x="20.000" y="90.000" width="500.000" height="464.000" rx="9.000" fill="none" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="40.000" y="125.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="start" class="">Independent parameters</text>
+<text x="40.000" y="153.000" font-size="16" fill="#526879" font-weight="normal" text-anchor="start" class="">Elementary supports: {U}, {V}</text>
+<rect x="135.000" y="186.000" width="91.000" height="140.000" rx="0.000" fill="#d77561" stroke="none" stroke-width="1.000"/>
+<rect x="226.000" y="186.000" width="182.000" height="140.000" rx="0.000" fill="#75a8c4" stroke="none" stroke-width="1.000"/>
+<rect x="135.000" y="186.000" width="273.000" height="140.000" rx="0.000" fill="none" stroke="#203447" stroke-width="1.000"/>
+<text x="107.000" y="227.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">U</text>
+<line x1="125.000" y1="186.000" x2="132.000" y2="186.000" stroke="#203447" stroke-width="1.300"/>
+<line x1="125.000" y1="256.000" x2="132.000" y2="256.000" stroke="#203447" stroke-width="1.300"/>
+<text x="180.500" y="227.000" font-size="19" fill="#47271f" font-weight="normal" text-anchor="middle" class="">1</text>
+<text x="317.000" y="227.000" font-size="19" fill="#173b58" font-weight="normal" text-anchor="middle" class="">2</text>
+<text x="107.000" y="297.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">V</text>
+<line x1="125.000" y1="256.000" x2="132.000" y2="256.000" stroke="#203447" stroke-width="1.300"/>
+<line x1="125.000" y1="326.000" x2="132.000" y2="326.000" stroke="#203447" stroke-width="1.300"/>
+<text x="180.500" y="297.000" font-size="19" fill="#47271f" font-weight="normal" text-anchor="middle" class="">1</text>
+<text x="317.000" y="297.000" font-size="19" fill="#173b58" font-weight="normal" text-anchor="middle" class="">2</text>
+<text x="40.000" y="398.000" font-size="17" fill="#203447" font-weight="bold" text-anchor="start" class="">Whole interface selects {U,V}</text>
+<text x="40.000" y="427.000" font-size="16" fill="#9b5926" font-weight="normal" text-anchor="start" class="">Not one elementary update</text>
+<text x="40.000" y="470.000" font-size="16" fill="#203447" font-weight="normal" text-anchor="start" class="">Best intended selection: 1</text>
+<text x="40.000" y="507.000" font-size="16" fill="#9b5926" font-weight="bold" text-anchor="start" class="">Conditional failure: p</text>
+<rect x="560.000" y="90.000" width="500.000" height="464.000" rx="9.000" fill="none" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="580.000" y="125.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="start" class="">Independent parameters</text>
+<text x="580.000" y="153.000" font-size="16" fill="#526879" font-weight="normal" text-anchor="start" class="">Elementary supports: {U}, {V}</text>
+<rect x="675.000" y="186.000" width="91.000" height="70.000" rx="0.000" fill="#d77561" stroke="none" stroke-width="1.000"/>
+<rect x="766.000" y="186.000" width="182.000" height="70.000" rx="0.000" fill="#75a8c4" stroke="none" stroke-width="1.000"/>
+<rect x="675.000" y="186.000" width="273.000" height="70.000" rx="0.000" fill="none" stroke="#203447" stroke-width="1.000"/>
+<rect x="675.000" y="284.000" width="91.000" height="70.000" rx="0.000" fill="#d77561" stroke="none" stroke-width="1.000"/>
+<rect x="766.000" y="284.000" width="182.000" height="70.000" rx="0.000" fill="#75a8c4" stroke="none" stroke-width="1.000"/>
+<rect x="675.000" y="284.000" width="273.000" height="70.000" rx="0.000" fill="none" stroke="#203447" stroke-width="1.000"/>
+<text x="647.000" y="227.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">U</text>
+<line x1="665.000" y1="186.000" x2="672.000" y2="186.000" stroke="#203447" stroke-width="1.300"/>
+<line x1="665.000" y1="256.000" x2="672.000" y2="256.000" stroke="#203447" stroke-width="1.300"/>
+<text x="720.500" y="227.000" font-size="19" fill="#47271f" font-weight="normal" text-anchor="middle" class="">1</text>
+<text x="857.000" y="227.000" font-size="19" fill="#173b58" font-weight="normal" text-anchor="middle" class="">2</text>
+<text x="647.000" y="325.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">V</text>
+<line x1="665.000" y1="284.000" x2="672.000" y2="284.000" stroke="#203447" stroke-width="1.300"/>
+<line x1="665.000" y1="354.000" x2="672.000" y2="354.000" stroke="#203447" stroke-width="1.300"/>
+<text x="720.500" y="325.000" font-size="19" fill="#47271f" font-weight="normal" text-anchor="middle" class="">1</text>
+<text x="857.000" y="325.000" font-size="19" fill="#173b58" font-weight="normal" text-anchor="middle" class="">2</text>
+<text x="580.000" y="398.000" font-size="17" fill="#203447" font-weight="bold" text-anchor="start" class="">Upper interface selects {U}</text>
+<text x="580.000" y="427.000" font-size="16" fill="#196a50" font-weight="normal" text-anchor="start" class="">One admissible elementary update</text>
+<text x="580.000" y="470.000" font-size="16" fill="#203447" font-weight="normal" text-anchor="start" class="">Best intended selection: 1</text>
+<text x="580.000" y="507.000" font-size="16" fill="#196a50" font-weight="bold" text-anchor="start" class="">Conditional failure: 0</text>
+<rect x="1100.000" y="90.000" width="500.000" height="464.000" rx="9.000" fill="none" stroke="#d8e1e8" stroke-width="1.000"/>
+<text x="1120.000" y="125.000" font-size="21" fill="#203447" font-weight="bold" text-anchor="start" class="">Locked parameter</text>
+<text x="1120.000" y="153.000" font-size="16" fill="#526879" font-weight="normal" text-anchor="start" class="">Elementary supports: {U,V}</text>
+<rect x="1215.000" y="186.000" width="91.000" height="140.000" rx="0.000" fill="#d77561" stroke="none" stroke-width="1.000"/>
+<rect x="1306.000" y="186.000" width="182.000" height="140.000" rx="0.000" fill="#75a8c4" stroke="none" stroke-width="1.000"/>
+<rect x="1215.000" y="186.000" width="273.000" height="140.000" rx="0.000" fill="none" stroke="#203447" stroke-width="1.000"/>
+<text x="1187.000" y="227.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">U</text>
+<line x1="1205.000" y1="186.000" x2="1212.000" y2="186.000" stroke="#203447" stroke-width="1.300"/>
+<line x1="1205.000" y1="256.000" x2="1212.000" y2="256.000" stroke="#203447" stroke-width="1.300"/>
+<text x="1260.500" y="227.000" font-size="19" fill="#47271f" font-weight="normal" text-anchor="middle" class="">1</text>
+<text x="1397.000" y="227.000" font-size="19" fill="#173b58" font-weight="normal" text-anchor="middle" class="">2</text>
+<text x="1187.000" y="297.000" font-size="20" fill="#203447" font-weight="bold" text-anchor="end" class="">V</text>
+<line x1="1205.000" y1="256.000" x2="1212.000" y2="256.000" stroke="#203447" stroke-width="1.300"/>
+<line x1="1205.000" y1="326.000" x2="1212.000" y2="326.000" stroke="#203447" stroke-width="1.300"/>
+<text x="1260.500" y="297.000" font-size="19" fill="#47271f" font-weight="normal" text-anchor="middle" class="">1</text>
+<text x="1397.000" y="297.000" font-size="19" fill="#173b58" font-weight="normal" text-anchor="middle" class="">2</text>
+<text x="1120.000" y="398.000" font-size="17" fill="#203447" font-weight="bold" text-anchor="start" class="">Whole interface selects {U,V}</text>
+<text x="1120.000" y="427.000" font-size="16" fill="#196a50" font-weight="normal" text-anchor="start" class="">One admissible elementary update</text>
+<text x="1120.000" y="470.000" font-size="16" fill="#203447" font-weight="normal" text-anchor="start" class="">Best whole-interface selection: 1</text>
+<text x="1120.000" y="507.000" font-size="16" fill="#196a50" font-weight="bold" text-anchor="start" class="">Separated counterpart needs 2 selections</text>
+<text x="28.000" y="589.000" font-size="16" fill="#203447" font-weight="normal" text-anchor="start" class="">Independent law: (1,1) → (2,1) and (1,1) → (1,2) are elementary; (1,1) → (2,2) needs two elementary updates.</text>
+<text x="28.000" y="616.000" font-size="15" fill="#526879" font-weight="normal" text-anchor="start" class="">Locked law: only the joint change is elementary. p is an assumed chance of choosing the whole contour instead of the correct row-local selection.</text>
+<text x="28.000" y="639.000" font-size="15" fill="#526879" font-weight="normal" text-anchor="start" class="">A separating blank band preserves current extent equality. It distinguishes which rows an uninterrupted interface selects.</text>
+</svg>
+</div>
+<div class="controls"><label>Native law<select id="law"><option value="independent">Independent: one coordinate per elementary edit</option><option value="locked">Locked: both coordinates per elementary edit</option></select></label><label>Physical arrangement<select id="separation"><option value="joined">Touching rows</option><option value="separated">Rows separated by resolved blank band</option></select></label><label>Seeded row<select id="seamSeed"><option>U</option><option>V</option></select></label></div>
+<div class="rowbuttons"><button id="localCut">Select the cut in the seeded row</button><button id="wholeCut">Select the whole uninterrupted interface</button><button id="bothCut">Select the two local cuts in succession</button></div>
+<div class="readout" id="seamResult"></div>
+<p class="note">A whole-interface command follows a straight interface with the same ordered pigment pair. Outer edges have the background as one pigment and are excluded by that generic rule. A two-coordinate change is a legal final state under the independent law, but requires two elementary updates.</p>
+</section>
+<section><h2>5. What the construction proves</h2>
+<table class="wide"><thead><tr><th>Resource or requirement</th><th>Exact consequence in the one-primary-command field</th></tr></thead><tbody>
+<tr><td>n names in k native classes, r pigments</td><td>Pigment primary: W ≥ n and r ≥ k.</td></tr>
+<tr><td>Foreground primary</td><td>W ≥ n + k − 1; each class occupies a separate consecutive run.</td></tr>
+<tr><td>Both operations correct</td><td>W ≥ n + k − 1 and r ≥ k.</td></tr>
+<tr><td>Two two-name classes, two pigments</td><td>At p &gt; 0, (W,error) = (4,p) and (5,0) are incomparable.</td></tr>
+<tr><td>Three classes of sizes 2,1,1; two pigments</td><td>Foreground primary needs W ≥ 6; the best uniform-seed error is p/2.</td></tr>
+<tr><td>Seven-cell exhaustive comparison</td><td>13,440 raw drawings; 2,352 admit a correct primary; 96 are correct under both commands.</td></tr>
+</tbody></table>
+<p>With a larger teaching program, a query-dependent choice of commands can admit other drawings. With other physical operations, other conventions can be synthesized. The general bounded theorem covers finite programs and primitive rasters; these field formulas remain specific to the stated scope.</p>
+<p class="mono">python3 token_synthesis.py --constructive --partition '[["u","w"],["v"],["x","y"]]' --widths 5,7 --pigments 3 --p 1/3</p>
+</section>
+<footer>Rebuild all data, figures, and this page with <span class="mono">python3 build_gallery.py</span>. Python 3.10+; standard library only. No external scripts, fonts, images, or network calls are used.</footer>
+</main>
+<script>
+const DATA = {"cases":[{"label":"Two classes: {a,c}, {b,d}","partition":[["a","c"],["b","d"]],"task":{"canvas_width":5,"occupied_span":4,"ink_cells":4,"registration":{"a":0,"b":1,"c":2,"d":3},"pixels":{"0":0,"1":1,"2":0,"3":1},"primary":"pigment","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":4,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":1,"denominator":1},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":1,"denominator":2},"per_query":{"a":{"required":["a","c"],"returns":{"pigment":["a","c"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}},"b":{"required":["b","d"],"returns":{"pigment":["b","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}},"c":{"required":["a","c"],"returns":{"pigment":["a","c"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}},"d":{"required":["b","d"],"returns":{"pigment":["b","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}}}},"audited":{"canvas_width":5,"occupied_span":5,"ink_cells":4,"registration":{"a":0,"c":1,"b":3,"d":4},"pixels":{"0":0,"1":0,"3":1,"4":1},"primary":"pigment","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":0,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":0,"denominator":1},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":0,"denominator":1},"per_query":{"a":{"required":["a","c"],"returns":{"pigment":["a","c"],"flood":["a","c"]},"valid":{"pigment":true,"flood":true}},"b":{"required":["b","d"],"returns":{"pigment":["b","d"],"flood":["b","d"]},"valid":{"pigment":true,"flood":true}},"c":{"required":["a","c"],"returns":{"pigment":["a","c"],"flood":["a","c"]},"valid":{"pigment":true,"flood":true}},"d":{"required":["b","d"],"returns":{"pigment":["b","d"],"flood":["b","d"]},"valid":{"pigment":true,"flood":true}}}}},{"label":"Changed source: {a,d}, {b,c}","partition":[["a","d"],["b","c"]],"task":{"canvas_width":5,"occupied_span":4,"ink_cells":4,"registration":{"a":0,"b":1,"c":2,"d":3},"pixels":{"0":0,"1":1,"2":1,"3":0},"primary":"pigment","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":4,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":1,"denominator":1},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":1,"denominator":2},"per_query":{"a":{"required":["a","d"],"returns":{"pigment":["a","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}},"b":{"required":["b","c"],"returns":{"pigment":["b","c"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}},"c":{"required":["b","c"],"returns":{"pigment":["b","c"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}},"d":{"required":["a","d"],"returns":{"pigment":["a","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":false}}}},"audited":{"canvas_width":5,"occupied_span":5,"ink_cells":4,"registration":{"a":0,"d":1,"b":3,"c":4},"pixels":{"0":0,"1":0,"3":1,"4":1},"primary":"pigment","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":0,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":0,"denominator":1},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":0,"denominator":1},"per_query":{"a":{"required":["a","d"],"returns":{"pigment":["a","d"],"flood":["a","d"]},"valid":{"pigment":true,"flood":true}},"b":{"required":["b","c"],"returns":{"pigment":["b","c"],"flood":["b","c"]},"valid":{"pigment":true,"flood":true}},"c":{"required":["b","c"],"returns":{"pigment":["b","c"],"flood":["b","c"]},"valid":{"pigment":true,"flood":true}},"d":{"required":["a","d"],"returns":{"pigment":["a","d"],"flood":["a","d"]},"valid":{"pigment":true,"flood":true}}}}},{"label":"Three classes: {a,b}, {c}, {d}","partition":[["a","b"],["c"],["d"]],"task":{"canvas_width":7,"occupied_span":6,"ink_cells":4,"registration":{"a":0,"b":1,"c":3,"d":5},"pixels":{"0":0,"1":0,"3":0,"5":0},"primary":"flood","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":4,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":1,"denominator":1},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":1,"denominator":2},"per_query":{"a":{"required":["a","b"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b"]},"valid":{"pigment":false,"flood":true}},"b":{"required":["a","b"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b"]},"valid":{"pigment":false,"flood":true}},"c":{"required":["c"],"returns":{"pigment":["a","b","c","d"],"flood":["c"]},"valid":{"pigment":false,"flood":true}},"d":{"required":["d"],"returns":{"pigment":["a","b","c","d"],"flood":["d"]},"valid":{"pigment":false,"flood":true}}}},"audited":{"canvas_width":7,"occupied_span":6,"ink_cells":4,"registration":{"a":0,"b":1,"c":3,"d":5},"pixels":{"0":0,"1":0,"3":1,"5":1},"primary":"flood","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":2,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":1,"denominator":2},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":1,"denominator":4},"per_query":{"a":{"required":["a","b"],"returns":{"pigment":["a","b"],"flood":["a","b"]},"valid":{"pigment":true,"flood":true}},"b":{"required":["a","b"],"returns":{"pigment":["a","b"],"flood":["a","b"]},"valid":{"pigment":true,"flood":true}},"c":{"required":["c"],"returns":{"pigment":["c","d"],"flood":["c"]},"valid":{"pigment":false,"flood":true}},"d":{"required":["d"],"returns":{"pigment":["c","d"],"flood":["d"]},"valid":{"pigment":false,"flood":true}}}}},{"label":"One class: {a,b,c,d}","partition":[["a","b","c","d"]],"task":{"canvas_width":5,"occupied_span":4,"ink_cells":4,"registration":{"a":0,"b":1,"c":2,"d":3},"pixels":{"0":0,"1":0,"2":0,"3":0},"primary":"pigment","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":0,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":0,"denominator":1},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":0,"denominator":1},"per_query":{"a":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}},"b":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}},"c":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}},"d":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}}}},"audited":{"canvas_width":5,"occupied_span":4,"ink_cells":4,"registration":{"a":0,"b":1,"c":2,"d":3},"pixels":{"0":0,"1":0,"2":0,"3":0},"primary":"pigment","available_actions":["pigment","flood"],"primary_cost":1,"alternate_wrong_queries":0,"alternate_query_action_pairs":4,"alternate_error_fraction":{"numerator":0,"denominator":1},"p":{"numerator":1,"denominator":2},"controller_error_probability":{"numerator":0,"denominator":1},"per_query":{"a":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}},"b":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}},"c":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}},"d":{"required":["a","b","c","d"],"returns":{"pigment":["a","b","c","d"],"flood":["a","b","c","d"]},"valid":{"pigment":true,"flood":true}}}}}],"routes":[{"start":"A","switches":[0,0],"terminal":"1","forbidden_terminal":false,"probability":"9/16","vertices":[["0","0"],["1","0"],["3/2","1"],["2","2"],["3","2"],["7/2","1"],["4","0"],["5","0"]]},{"start":"A","switches":[0,1],"terminal":"2","forbidden_terminal":true,"probability":"3/16","vertices":[["0","0"],["1","0"],["3/2","1"],["2","2"],["3","2"],["7/2","1"],["4","2"],["5","2"]]},{"start":"A","switches":[1,0],"terminal":"2","forbidden_terminal":true,"probability":"3/16","vertices":[["0","0"],["1","0"],["3/2","1"],["2","0"],["3","0"],["7/2","1"],["4","2"],["5","2"]]},{"start":"A","switches":[1,1],"terminal":"1","forbidden_terminal":false,"probability":"1/16","vertices":[["0","0"],["1","0"],["3/2","1"],["2","0"],["3","0"],["7/2","1"],["4","0"],["5","0"]]},{"start":"B","switches":[0,0],"terminal":"2","forbidden_terminal":false,"probability":"9/16","vertices":[["0","2"],["1","2"],["3/2","1"],["2","0"],["3","0"],["7/2","1"],["4","2"],["5","2"]]},{"start":"B","switches":[0,1],"terminal":"1","forbidden_terminal":true,"probability":"3/16","vertices":[["0","2"],["1","2"],["3/2","1"],["2","0"],["3","0"],["7/2","1"],["4","0"],["5","0"]]},{"start":"B","switches":[1,0],"terminal":"1","forbidden_terminal":true,"probability":"3/16","vertices":[["0","2"],["1","2"],["3/2","1"],["2","2"],["3","2"],["7/2","1"],["4","0"],["5","0"]]},{"start":"B","switches":[1,1],"terminal":"2","forbidden_terminal":false,"probability":"1/16","vertices":[["0","2"],["1","2"],["3/2","1"],["2","2"],["3","2"],["7/2","1"],["4","2"],["5","2"]]}],"crossed":{"A":[["0","0"],["1","0"],["2","2"],["3","2"],["4","0"],["5","0"]],"B":[["0","2"],["1","2"],["2","0"],["3","0"],["4","2"],["5","2"]]}};
+const COLORS = ['#236e8a','#dd7b37','#4a8365','#8b668b'];
+const byId = id => document.getElementById(id);
+const sorted = xs => [...xs].sort();
+const same = (a,b) => JSON.stringify(sorted(a))===JSON.stringify(sorted(b));
+const fmt = xs => '{'+sorted(xs).join(', ')+'}';
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lastActions={task:null,audited:null};
+function selectedNames(design,seed,action){
+  const start=design.registration[seed], occupied=new Set(Object.keys(design.pixels).map(Number));
+  let selection;
+  if(action==='pigment') selection=[...occupied].filter(x=>design.pixels[x]===design.pixels[start]);
+  else {const found=new Set([start]),todo=[start];while(todo.length){const x=todo.pop();for(const y of [x-1,x+1])if(occupied.has(y)&&!found.has(y)){found.add(y);todo.push(y);}}selection=[...found];}
+  return Object.keys(design.registration).filter(name=>selection.includes(design.registration[name]));
+}
+function currentCase(){return DATA.cases[Number(byId('source').value)];}
+function refreshSeeds(){const names=Object.keys(currentCase().task.registration).sort();byId('seed').innerHTML=names.map(n=>'<option>'+esc(n)+'</option>').join('');lastActions={task:null,audited:null};renderStrips();}
+function perform(kind,action){lastActions[kind]=action;renderStrips();}
+function renderStrips(){
+ const c=currentCase(),seed=byId('seed').value,p=Number(byId('prob').value);byId('probLabel').textContent=p.toFixed(2)+' (assumed)';
+ const required=c.partition.find(block=>block.includes(seed));
+ byId('stripPanels').innerHTML=['task','audited'].map(kind=>{
+   const d=c[kind],action=lastActions[kind],returned=action?selectedNames(d,seed,action):[],ok=action?same(returned,required):null;
+   const inverse={};Object.entries(d.registration).forEach(([name,x])=>inverse[x]=name);
+   const coefficient=d.alternate_error_fraction.numerator/d.alternate_error_fraction.denominator;
+   let cells='';for(let x=0;x<d.canvas_width;x++){const occupied=Object.hasOwn(d.pixels,String(x));const name=inverse[x];const classes=['cell',occupied?'':'empty',name===seed?'seed':'',returned.includes(name)?'selected':''].join(' ');cells+='<div class="'+classes+'" style="background:'+(occupied?COLORS[d.pixels[x]%COLORS.length]:'#fff')+'"><span>'+esc(name??'blank')+'</span></div>';}
+   return '<article class="card"><h3>'+(kind==='task'?'Primary task only: deterministic tie':'Minimum alternate-command loss')+'</h3><div class="metrics">Primary: '+d.primary+' · intended optimum: 1 command<br>Allocated width: '+d.canvas_width+' · occupied span: '+d.occupied_span+' · occupied cells: '+d.ink_cells+'<br>Conditional error: '+(p*coefficient).toFixed(3)+'</div><div class="field">'+cells+'</div><div class="rowbuttons"><button data-kind="'+kind+'" data-action="pigment"'+(d.primary==='pigment'?' class="primary"':'')+'>Select pigment</button><button data-kind="'+kind+'" data-action="flood"'+(d.primary==='flood'?' class="primary"':'')+'>Select foreground</button></div><div class="readout">'+(action?'<strong class="'+(ok?'good':'bad')+'">'+(ok?'Native check passed':'Native check failed')+'</strong><br>'+esc(action)+' returns '+esc(fmt(returned))+'<br>Required class: '+esc(fmt(required)):'Choose an operation. The returned set is computed from cell pigments and adjacency, then checked against the native partition.')+'</div></article>';
+ }).join('');
+ byId('stripPanels').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>perform(b.dataset.kind,b.dataset.action)));
+ byId('nativeSummary').textContent='Native partition: '+c.partition.map(fmt).join(' | ')+'. A correct symbolic answer alone does not perform the required nonempty selection; one physical command is a proved minimum.';
+}
+function svgPath(vertices){return vertices.map((p,i)=>(i?'L':'M')+(60+Number(p[0])*130)+','+(190-Number(p[1])*42)).join(' ');}
+function rational(s){if(typeof s==='number')return s;const a=s.split('/').map(Number);return a.length===1?a[0]:a[0]/a[1];}
+function renderRoute(){const start=byId('routeStart').value,bits=byId('routeBits').value;
+ const r=DATA.routes.find(r=>r.start===start&&r.switches.join('')===bits);
+ const convert=pts=>pts.map(p=>p.map(rational));
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" role="img" aria-label="Selected physical route"><rect width="780" height="250" rx="8" fill="#f5f8f7"/>';
+ for(const [name,pts] of Object.entries(DATA.crossed))svg+='<path d="'+svgPath(convert(pts))+'" fill="none" stroke="'+(name==='A'?COLORS[0]:COLORS[1])+'" opacity=".3" stroke-width="8"/>';
+ svg+='<path d="'+svgPath(convert(r.vertices))+'" fill="none" stroke="#17313c" stroke-width="4" stroke-linejoin="round"/>';
+ for(const [label,x,y] of [['A',25,196],['B',25,112],['1',733,196],['2',733,112]])svg+='<text x="'+x+'" y="'+y+'" fill="#17313c" font-size="22" font-family="system-ui">'+label+'</text>';
+ svg+='</svg>';byId('routeSvg').innerHTML=svg;
+ byId('routeResult').innerHTML='<strong class="'+(r.forbidden_terminal?'bad':'good')+'">'+(r.forbidden_terminal?'Native endpoint check failed':'Native endpoint check passed')+'</strong><br>Start '+start+'; switches '+bits.split('').join(', ')+'; terminal '+r.terminal+'. Required terminal: '+(start==='A'?'1':'2')+'.<br>Probability of this branch history when each independent switch has probability 1/4: '+r.probability+'.';
+}
+let seamAction='local';
+function renderSeam(){const law=byId('law').value,joined=byId('separation').value==='joined',seed=byId('seamSeed').value;
+ const selected=seamAction==='both'?['U','V']:seamAction==='whole'&&joined?['U','V']:[seed];
+ const allowed=law==='independent'?selected.length===1:selected.length===2;
+ const cost=seamAction==='both'?2:1;
+ const after=['U','V'].map(row=>selected.includes(row)?2:1);
+ byId('seamResult').innerHTML='<strong class="'+(allowed?'good':'bad')+'">'+(allowed?'Elementary edit accepted':'Elementary edit rejected')+'</strong><br>Selected cuts: '+esc(fmt(selected))+' in '+cost+' selection command'+(cost===1?'':'s')+'. Proposed state: ('+after.join(',')+').<br>Equal now: true. Forced equal by the law: '+(law==='locked'?'true':'false')+'. Independent one-cut change permitted: '+(law==='independent'?'true':'false')+'.'+(!allowed&&law==='independent'?'<br>The proposed final state is legal, but reaching it requires two elementary native updates.':'');
+}
+byId('source').innerHTML=DATA.cases.map((c,i)=>'<option value="'+i+'">'+esc(c.label)+'</option>').join('');
+byId('source').addEventListener('change',refreshSeeds);byId('seed').addEventListener('change',()=>{lastActions={task:null,audited:null};renderStrips();});byId('prob').addEventListener('input',renderStrips);
+byId('routeStart').addEventListener('change',renderRoute);byId('routeBits').addEventListener('change',renderRoute);
+for(const id of ['law','separation','seamSeed'])byId(id).addEventListener('change',renderSeam);
+for(const [id,mode] of [['localCut','local'],['wholeCut','whole'],['bothCut','both']])byId(id).addEventListener('click',()=>{seamAction=mode;renderSeam();});
+refreshSeeds();renderRoute();renderSeam();
+</script></body></html>

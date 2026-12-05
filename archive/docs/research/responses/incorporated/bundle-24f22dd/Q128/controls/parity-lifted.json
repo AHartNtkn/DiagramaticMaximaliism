@@ -1,0 +1,75 @@
+{
+  "name": "Even native sum",
+  "variables": [
+    {
+      "name": "x",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "y",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "z",
+      "values": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "name": "sum is even",
+      "scope": [
+        "x",
+        "y",
+        "z"
+      ],
+      "allowed": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "focus": {
+    "x": "0",
+    "y": "0",
+    "z": "0"
+  },
+  "variation": {
+    "kind": "valid_replacement",
+    "editable": [
+      "x",
+      "y",
+      "z"
+    ]
+  },
+  "device": {
+    "max_scope": 2,
+    "allow_witness_ids": true
+  }
+}

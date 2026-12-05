@@ -1,0 +1,45 @@
+{
+  "name": "Directed permissions with the same reachable values",
+  "variables": [
+    {
+      "name": "stage",
+      "values": [
+        "origin",
+        "middle",
+        "target"
+      ]
+    }
+  ],
+  "constraints": [],
+  "focus": {
+    "stage": "origin"
+  },
+  "variation": {
+    "kind": "native_steps",
+    "editable": [
+      "stage"
+    ],
+    "steps": [
+      {
+        "from": {
+          "stage": "origin"
+        },
+        "to": {
+          "stage": "middle"
+        }
+      },
+      {
+        "from": {
+          "stage": "middle"
+        },
+        "to": {
+          "stage": "target"
+        }
+      }
+    ]
+  },
+  "device": {
+    "max_scope": 1,
+    "allow_witness_ids": false
+  }
+}

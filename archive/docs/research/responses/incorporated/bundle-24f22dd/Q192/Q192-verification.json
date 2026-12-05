@@ -1,0 +1,775 @@
+{
+  "claim_type": "Exact mathematical and finite-readout verification; no human-learning evidence",
+  "edge_cases": {
+    "case_count": 13,
+    "cases": {
+      "conflicting_parallel_edges": {
+        "certificate": {
+          "all_native_left_coefficients_cancel": true,
+          "checked": true,
+          "equation_ids": [
+            {
+              "index": 0,
+              "kind": "edge"
+            },
+            {
+              "index": 1,
+              "kind": "edge"
+            }
+          ],
+          "native_equations": [
+            "0 same 1",
+            "1 different 0"
+          ],
+          "walk": [
+            "0",
+            "1",
+            "0"
+          ],
+          "xor_of_right_sides": 1
+        },
+        "status": "inconsistent"
+      },
+      "conflicting_pins_same_vertex": {
+        "certificate": {
+          "all_native_left_coefficients_cancel": true,
+          "checked": true,
+          "equation_ids": [
+            {
+              "index": 0,
+              "kind": "pin"
+            },
+            {
+              "index": 1,
+              "kind": "pin"
+            }
+          ],
+          "native_equations": [
+            "0 = 0",
+            "0 = 1"
+          ],
+          "walk": [
+            "reference=0",
+            "0",
+            "reference=0"
+          ],
+          "xor_of_right_sides": 1
+        },
+        "status": "inconsistent"
+      },
+      "connected_compatible_pins": {
+        "assignment": {
+          "0": 0,
+          "1": 1
+        },
+        "free_roots": [],
+        "solution_count": 1,
+        "status": "satisfiable"
+      },
+      "connected_conflicting_pins": {
+        "certificate": {
+          "all_native_left_coefficients_cancel": true,
+          "checked": true,
+          "equation_ids": [
+            {
+              "index": 0,
+              "kind": "pin"
+            },
+            {
+              "index": 1,
+              "kind": "pin"
+            },
+            {
+              "index": 0,
+              "kind": "edge"
+            }
+          ],
+          "native_equations": [
+            "0 = 0",
+            "1 = 0",
+            "0 different 1"
+          ],
+          "walk": [
+            "0",
+            "reference=0",
+            "1",
+            "0"
+          ],
+          "xor_of_right_sides": 1
+        },
+        "status": "inconsistent"
+      },
+      "different_self_loop": {
+        "certificate": {
+          "all_native_left_coefficients_cancel": true,
+          "checked": true,
+          "equation_ids": [
+            {
+              "index": 0,
+              "kind": "edge"
+            }
+          ],
+          "native_equations": [
+            "0 different 0"
+          ],
+          "walk": [
+            "0",
+            "0"
+          ],
+          "xor_of_right_sides": 1
+        },
+        "status": "inconsistent"
+      },
+      "disconnected_pins": {
+        "assignment": {
+          "0": 0,
+          "1": 1
+        },
+        "free_roots": [],
+        "solution_count": 1,
+        "status": "satisfiable"
+      },
+      "duplicate_different_edge": {
+        "assignment": {
+          "0": 0,
+          "1": 1
+        },
+        "free_roots": [
+          "0"
+        ],
+        "solution_count": 2,
+        "status": "satisfiable"
+      },
+      "duplicate_pin": {
+        "assignment": {
+          "0": 1
+        },
+        "free_roots": [],
+        "solution_count": 1,
+        "status": "satisfiable"
+      },
+      "duplicate_same_edge": {
+        "assignment": {
+          "0": 0,
+          "1": 0
+        },
+        "free_roots": [
+          "0"
+        ],
+        "solution_count": 2,
+        "status": "satisfiable"
+      },
+      "empty": {
+        "assignment": {},
+        "free_roots": [],
+        "solution_count": 1,
+        "status": "satisfiable"
+      },
+      "isolated": {
+        "assignment": {
+          "0": 0
+        },
+        "free_roots": [
+          "0"
+        ],
+        "solution_count": 2,
+        "status": "satisfiable"
+      },
+      "isolated_pinned_one": {
+        "assignment": {
+          "0": 1
+        },
+        "free_roots": [],
+        "solution_count": 1,
+        "status": "satisfiable"
+      },
+      "same_self_loop": {
+        "assignment": {
+          "0": 0
+        },
+        "free_roots": [
+          "0"
+        ],
+        "solution_count": 2,
+        "status": "satisfiable"
+      }
+    }
+  },
+  "exhaustive": {
+    "every_assignment_count_compared_with_brute_force": true,
+    "every_returned_witness_or_refusal_certificate_checked": true,
+    "groups": [
+      {
+        "inconsistent": 0,
+        "instances": 1,
+        "n": 0,
+        "pin_patterns": "all absent/0/1",
+        "satisfiable": 1
+      },
+      {
+        "inconsistent": 0,
+        "instances": 3,
+        "n": 1,
+        "pin_patterns": "all absent/0/1",
+        "satisfiable": 3
+      },
+      {
+        "inconsistent": 4,
+        "instances": 27,
+        "n": 2,
+        "pin_patterns": "all absent/0/1",
+        "satisfiable": 23
+      },
+      {
+        "inconsistent": 336,
+        "instances": 729,
+        "n": 3,
+        "pin_patterns": "all absent/0/1",
+        "satisfiable": 393
+      },
+      {
+        "inconsistent": 45320,
+        "instances": 59049,
+        "n": 4,
+        "pin_patterns": "all absent/0/1",
+        "satisfiable": 13729
+      },
+      {
+        "inconsistent": 45320,
+        "instances": 59049,
+        "n": 5,
+        "pin_patterns": "unpinned only",
+        "satisfiable": 13729
+      }
+    ],
+    "total_instances": 118858
+  },
+  "exported_figure_binding": {
+    "connections_checked": 40,
+    "panels": {
+      "ablation.merged": {
+        "component_sizes": [
+          10
+        ],
+        "connections": 10,
+        "display_records": 5,
+        "exact_native_constraints_checked": true,
+        "legend_connection_binding_checked": true,
+        "reaches_A1_from_A0": true,
+        "semantic_quotient_equals_native_lift": true,
+        "state_ports": 10
+      },
+      "ablation.split": {
+        "component_sizes": [
+          6,
+          6
+        ],
+        "connections": 10,
+        "display_records": 6,
+        "exact_native_constraints_checked": true,
+        "legend_connection_binding_checked": true,
+        "reaches_A1_from_A0": false,
+        "semantic_quotient_equals_native_lift": true,
+        "state_ports": 12
+      },
+      "teaching.left": {
+        "component_sizes": [
+          5,
+          5
+        ],
+        "connections": 10,
+        "display_records": 5,
+        "exact_native_constraints_checked": true,
+        "legend_connection_binding_checked": true,
+        "reaches_A1_from_A0": false,
+        "semantic_quotient_equals_native_lift": true,
+        "state_ports": 10
+      },
+      "teaching.right": {
+        "component_sizes": [
+          10
+        ],
+        "connections": 10,
+        "display_records": 5,
+        "exact_native_constraints_checked": true,
+        "legend_connection_binding_checked": true,
+        "reaches_A1_from_A0": true,
+        "semantic_quotient_equals_native_lift": true,
+        "state_ports": 10
+      }
+    },
+    "panels_checked": 4,
+    "rules_extracted_from_legend": {
+      "F": 1,
+      "K": 0
+    },
+    "source_file": "Q192-figure-data.json",
+    "source_sha256": "9db8f06e5bf379a53cc74d2c95e80b908834b2ccdbc9d6a1219addad45be5280",
+    "state_ports_checked": 42
+  },
+  "finite_permutation_extension": {
+    "a_colliding_lift_component_coexists_with_a_valid_solution_component": true,
+    "alphabet_size": 3,
+    "correct_general_rule": "Select a connected lift component meeting each native-variable fiber exactly once.",
+    "lift_component_sizes": [
+      3,
+      6
+    ],
+    "native_solutions": [
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "triangle_edge_permutations": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        2
+      ]
+    ]
+  },
+  "local_state_relabellings": {
+    "all_local_bit_relabellings_per_variant": 32,
+    "cases_checked": 64,
+    "lift_isomorphism_and_return_readout_preserved": true,
+    "native_solutions_map_by_xor_with_local_relabelling": true,
+    "teaching_variants": 2
+  },
+  "passed": true,
+  "relation_scope": {
+    "T4_OR": {
+      "allowed_pair_graph_connected": true,
+      "refusing_this_method_does_not_mean_the_native_problem_is_inconsistent": true,
+      "satisfying_assignments": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "scope": {
+        "column_degrees": [
+          1,
+          2
+        ],
+        "reason": "The allowed-pair relation is not a bijection.",
+        "row_degrees": [
+          1,
+          2
+        ],
+        "supported": false
+      },
+      "solution_count": 3
+    },
+    "all_binary_relation_tables_checked": 16,
+    "supported_tables": [
+      {
+        "pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "xor_label": 1
+      },
+      {
+        "pairs": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "xor_label": 0
+      }
+    ]
+  },
+  "teaching_figure_and_ablation": {
+    "F_variant": {
+      "adding_keep_links_between_D_and_Dcopy_component_sizes": [
+        12
+      ],
+      "identified_lift_reaches_A1_from_A0": true,
+      "identifying_equal_native_variable_state_labels_recovers_exact_lift": true,
+      "identity_link_repair_reaches_A1_from_A0": true,
+      "lift_component_sizes": [
+        10
+      ],
+      "native_result": {
+        "certificate": {
+          "all_native_left_coefficients_cancel": true,
+          "checked": true,
+          "equation_ids": [
+            {
+              "index": 2,
+              "kind": "edge"
+            },
+            {
+              "index": 0,
+              "kind": "edge"
+            },
+            {
+              "index": 1,
+              "kind": "edge"
+            },
+            {
+              "index": 3,
+              "kind": "edge"
+            }
+          ],
+          "native_equations": [
+            "A same C",
+            "A different B",
+            "B different D",
+            "C different D"
+          ],
+          "walk": [
+            "C",
+            "A",
+            "B",
+            "D",
+            "C"
+          ],
+          "xor_of_right_sides": 1
+        },
+        "status": "inconsistent"
+      },
+      "total_flip_edges": 4,
+      "unfolded_route_graph_component_sizes": [
+        6,
+        6
+      ],
+      "unfolded_route_graph_reaches_A1_from_A0": false
+    },
+    "K_variant": {
+      "adding_keep_links_between_D_and_Dcopy_component_sizes": [
+        6,
+        6
+      ],
+      "identified_lift_reaches_A1_from_A0": false,
+      "identifying_equal_native_variable_state_labels_recovers_exact_lift": true,
+      "identity_link_repair_reaches_A1_from_A0": false,
+      "lift_component_sizes": [
+        5,
+        5
+      ],
+      "native_result": {
+        "assignment": {
+          "A": 0,
+          "B": 1,
+          "C": 0,
+          "D": 0,
+          "E": 1
+        },
+        "free_roots": [
+          "A"
+        ],
+        "solution_count": 2,
+        "status": "satisfiable"
+      },
+      "total_flip_edges": 3,
+      "unfolded_route_graph_component_sizes": [
+        6,
+        6
+      ],
+      "unfolded_route_graph_reaches_A1_from_A0": false
+    },
+    "ablation_limit": {
+      "claim": "The ablation defeats this connectivity readout; it does not erase the labelled input or preclude symbolic reasoning.",
+      "native_edge_labels_still_differ": true,
+      "same_unlabelled_native_adjacency": true
+    }
+  },
+  "transfer_cases": {
+    "T1": {
+      "all_assignments_in_named_order": [
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "assignment": {
+        "Iris": 1,
+        "Jules": 0,
+        "Kai": 1,
+        "Lena": 0,
+        "Mina": 0,
+        "Noor": 0,
+        "Omar": 0,
+        "Pia": 0
+      },
+      "free_roots": [
+        "Noor",
+        "Pia"
+      ],
+      "solution_count": 4,
+      "status": "satisfiable",
+      "total_flip_edges": 3,
+      "variable_order": [
+        "Iris",
+        "Jules",
+        "Kai",
+        "Lena",
+        "Mina",
+        "Noor",
+        "Omar",
+        "Pia"
+      ]
+    },
+    "T2": {
+      "certificate": {
+        "all_native_left_coefficients_cancel": true,
+        "checked": true,
+        "equation_ids": [
+          {
+            "index": 2,
+            "kind": "edge"
+          },
+          {
+            "index": 5,
+            "kind": "edge"
+          },
+          {
+            "index": 0,
+            "kind": "edge"
+          },
+          {
+            "index": 3,
+            "kind": "edge"
+          },
+          {
+            "index": 1,
+            "kind": "edge"
+          },
+          {
+            "index": 4,
+            "kind": "edge"
+          }
+        ],
+        "native_equations": [
+          "Vera same Wes",
+          "Wes different Rhea",
+          "Rhea same Sam",
+          "Sam different Tariq",
+          "Tariq same Uma",
+          "Uma different Vera"
+        ],
+        "walk": [
+          "Vera",
+          "Wes",
+          "Rhea",
+          "Sam",
+          "Tariq",
+          "Uma",
+          "Vera"
+        ],
+        "xor_of_right_sides": 1
+      },
+      "status": "inconsistent",
+      "total_flip_edges": 4,
+      "without_Xena": {
+        "certificate": {
+          "all_native_left_coefficients_cancel": true,
+          "checked": true,
+          "equation_ids": [
+            {
+              "index": 2,
+              "kind": "edge"
+            },
+            {
+              "index": 5,
+              "kind": "edge"
+            },
+            {
+              "index": 0,
+              "kind": "edge"
+            },
+            {
+              "index": 3,
+              "kind": "edge"
+            },
+            {
+              "index": 1,
+              "kind": "edge"
+            },
+            {
+              "index": 4,
+              "kind": "edge"
+            }
+          ],
+          "native_equations": [
+            "Vera same Wes",
+            "Wes different Rhea",
+            "Rhea same Sam",
+            "Sam different Tariq",
+            "Tariq same Uma",
+            "Uma different Vera"
+          ],
+          "walk": [
+            "Vera",
+            "Wes",
+            "Rhea",
+            "Sam",
+            "Tariq",
+            "Uma",
+            "Vera"
+          ],
+          "xor_of_right_sides": 1
+        },
+        "status": "inconsistent",
+        "total_flip_edges": 3
+      }
+    },
+    "T3": {
+      "certificate": {
+        "all_native_left_coefficients_cancel": true,
+        "checked": true,
+        "equation_ids": [
+          {
+            "index": 0,
+            "kind": "edge"
+          },
+          {
+            "index": 0,
+            "kind": "pin"
+          },
+          {
+            "index": 1,
+            "kind": "pin"
+          },
+          {
+            "index": 2,
+            "kind": "edge"
+          },
+          {
+            "index": 1,
+            "kind": "edge"
+          }
+        ],
+        "native_equations": [
+          "Ava same Ben",
+          "Ava = 0",
+          "Dion = 0",
+          "Cora same Dion",
+          "Ben different Cora"
+        ],
+        "walk": [
+          "Ben",
+          "Ava",
+          "reference=0",
+          "Dion",
+          "Cora",
+          "Ben"
+        ],
+        "xor_of_right_sides": 1
+      },
+      "status": "inconsistent",
+      "total_flip_edges": 1
+    },
+    "T5": {
+      "final_state": 1,
+      "incorrectly_identifying_all_times_makes_a_different_inconsistent_problem": true,
+      "operations": [
+        "F",
+        "K",
+        "F",
+        "F"
+      ],
+      "state_trace": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "time_indexed_scope": {
+        "identity_premise": "one fixed binary value per variable",
+        "relation_checks": [
+          {
+            "supported": true,
+            "xor_label": 1
+          },
+          {
+            "supported": true,
+            "xor_label": 0
+          },
+          {
+            "supported": true,
+            "xor_label": 1
+          },
+          {
+            "supported": true,
+            "xor_label": 1
+          }
+        ],
+        "supported": true
+      },
+      "unindexed_mutable_name_scope": {
+        "reason": "The same variable identifier denotes changing states; index it by time.",
+        "supported": false
+      }
+    }
+  }
+}

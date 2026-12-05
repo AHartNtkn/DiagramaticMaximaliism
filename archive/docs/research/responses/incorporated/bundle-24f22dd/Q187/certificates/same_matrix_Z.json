@@ -1,0 +1,148 @@
+{
+  "status": "unreachable",
+  "construction": "smith_quotient",
+  "certificate": {
+    "scale": 1,
+    "integer_matrix": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "integer_displacement": [
+      1,
+      0
+    ],
+    "D": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "U": [
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        2
+      ]
+    ],
+    "V": [
+      [
+        1,
+        -2
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "transformed_displacement": [
+      0,
+      -1
+    ],
+    "rank": 2,
+    "invariants": [
+      {
+        "row": 0,
+        "kind": "residue",
+        "modulus": 1,
+        "functional": [
+          0,
+          1
+        ],
+        "target_value": 0,
+        "target_residue": 0,
+        "satisfied": true
+      },
+      {
+        "row": 1,
+        "kind": "residue",
+        "modulus": 3,
+        "functional": [
+          -1,
+          2
+        ],
+        "target_value": -1,
+        "target_residue": 2,
+        "satisfied": false
+      }
+    ],
+    "witness": null,
+    "obstruction": {
+      "row": 1,
+      "kind": "residue",
+      "modulus": 3,
+      "functional": [
+        -1,
+        2
+      ],
+      "target_value": -1,
+      "target_residue": 2,
+      "satisfied": false
+    }
+  },
+  "meaning": {
+    "native_displacement": "b = target - start; columns of A are the supplied increments",
+    "coordinate_map": "p(s) = U * scale * (s - start), on the grid scale*(s-start) in Z^n",
+    "same_cyclic_slot": "row i<rank has the same residue modulo D[i,i]",
+    "same_free_position": "row i>=rank has the same exact integer value",
+    "legal_step": "each increment preserves every cyclic residue and every free value",
+    "test": "target is reachable exactly when every displayed residue is 0 and every free value is 0",
+    "witness": "entry j is the signed integer coefficient of increments[j]; inverse legal moves implement negative entries",
+    "precision": "cyclic identity and exact labels, not approximately equal geometric lengths"
+  },
+  "counters": {
+    "smith_library_calls": 1,
+    "smith_elementary_operations": null,
+    "smith_elementary_operations_note": "not instrumented by SymPy",
+    "invariants_checked": 2
+  },
+  "bounds": {
+    "invariant_rows": 2,
+    "nontrivial_cyclic_rows": 1,
+    "free_rows": 0,
+    "expanded_cyclic_slots": 3,
+    "witness_coefficients": 2
+  },
+  "schema": "q187-arithmetic-certificate-v1",
+  "native": {
+    "increments": [
+      [
+        "2",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "start": [
+      "0",
+      "0"
+    ],
+    "target": [
+      "1",
+      "0"
+    ],
+    "coefficients": "Z"
+  },
+  "label_resources": {
+    "scope": "numeric scalar entries in native plus certificate, including repeated entries",
+    "numeric_scalar_entries": 48,
+    "maximum_numerator_bits": 2,
+    "maximum_denominator_bits": 1,
+    "maximum_exact_label_characters": 2,
+    "total_exact_label_characters": 55
+  }
+}

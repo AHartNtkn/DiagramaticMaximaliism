@@ -1,0 +1,3129 @@
+{
+  "control_only": true,
+  "interval_reuse": {
+    "status": "no_obstruction_found",
+    "control_only": true,
+    "subfamilies_examined": 5,
+    "conclusion": "This particular obstruction is absent. No faithful interval depiction or successful transfer is claimed.",
+    "proof_rule_checked": {
+      "control_convention": "One bounded real interval per native item, all on one line; a query reads their common intersection.",
+      "closed_intervals": [
+        "Write interval i as [l_i,u_i]. Singleton satisfiability gives l_i<=u_i.",
+        "Let L=max_i l_i and U=min_i u_i, attained at items i and j.",
+        "If i=j, singleton satisfiability gives L<=U. If i differs from j, their pair intersection gives l_i<=u_j, hence L<=U.",
+        "Consequently L belongs to every interval. A pairwise satisfiable subfamily cannot have empty common intersection."
+      ],
+      "strict_intervals": [
+        "Write interval i as (l_i,u_i). Singleton satisfiability gives l_i<u_i.",
+        "Let L=max_i l_i and U=min_i u_i, attained at items i and j.",
+        "If i=j, singleton satisfiability gives L<U. If i differs from j, their pair intersection gives l_i<u_j, hence L<U.",
+        "The midpoint (L+U)/2 belongs to every open interval. Equivalently, the corresponding closed segments have a common segment of positive length."
+      ],
+      "conclusion": "A native subfamily with every singleton and pair satisfiable but an unsatisfiable conjunction cannot be depicted faithfully by this interval convention, for any parameter values."
+    }
+  },
+  "road": {
+    "control": "prepared_assignment_filter_road",
+    "control_only": true,
+    "assignment_legend": [
+      {
+        "index": 0,
+        "assignment": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        }
+      },
+      {
+        "index": 1,
+        "assignment": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 1
+        }
+      },
+      {
+        "index": 2,
+        "assignment": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 1,
+          "x3": 0
+        }
+      },
+      {
+        "index": 3,
+        "assignment": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 1,
+          "x3": 1
+        }
+      },
+      {
+        "index": 4,
+        "assignment": {
+          "x0": 0,
+          "x1": 1,
+          "x2": 0,
+          "x3": 0
+        }
+      },
+      {
+        "index": 5,
+        "assignment": {
+          "x0": 0,
+          "x1": 1,
+          "x2": 0,
+          "x3": 1
+        }
+      },
+      {
+        "index": 6,
+        "assignment": {
+          "x0": 0,
+          "x1": 1,
+          "x2": 1,
+          "x3": 0
+        }
+      },
+      {
+        "index": 7,
+        "assignment": {
+          "x0": 0,
+          "x1": 1,
+          "x2": 1,
+          "x3": 1
+        }
+      },
+      {
+        "index": 8,
+        "assignment": {
+          "x0": 1,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        }
+      },
+      {
+        "index": 9,
+        "assignment": {
+          "x0": 1,
+          "x1": 0,
+          "x2": 0,
+          "x3": 1
+        }
+      },
+      {
+        "index": 10,
+        "assignment": {
+          "x0": 1,
+          "x1": 0,
+          "x2": 1,
+          "x3": 0
+        }
+      },
+      {
+        "index": 11,
+        "assignment": {
+          "x0": 1,
+          "x1": 0,
+          "x2": 1,
+          "x3": 1
+        }
+      },
+      {
+        "index": 12,
+        "assignment": {
+          "x0": 1,
+          "x1": 1,
+          "x2": 0,
+          "x3": 0
+        }
+      },
+      {
+        "index": 13,
+        "assignment": {
+          "x0": 1,
+          "x1": 1,
+          "x2": 0,
+          "x3": 1
+        }
+      },
+      {
+        "index": 14,
+        "assignment": {
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "x3": 0
+        }
+      },
+      {
+        "index": 15,
+        "assignment": {
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "x3": 1
+        }
+      }
+    ],
+    "native_formulas": {
+      "C0": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "x0"
+            ],
+            [
+              "var",
+              "x1"
+            ]
+          ],
+          2
+        ],
+        0
+      ],
+      "C1": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "x1"
+            ],
+            [
+              "var",
+              "x2"
+            ]
+          ],
+          2
+        ],
+        0
+      ],
+      "C2": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "x2"
+            ],
+            [
+              "var",
+              "x3"
+            ]
+          ],
+          2
+        ],
+        0
+      ],
+      "C3": [
+        "eq",
+        [
+          "mod",
+          [
+            "add",
+            [
+              "var",
+              "x3"
+            ],
+            [
+              "var",
+              "x0"
+            ]
+          ],
+          2
+        ],
+        0
+      ]
+    },
+    "primary": {
+      "query": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "states": [
+        {
+          "applied": [],
+          "surviving_assignment_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "applied": [
+            "C0"
+          ],
+          "surviving_assignment_indices": [
+            0,
+            1,
+            2,
+            3,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "applied": [
+            "C0",
+            "C1"
+          ],
+          "surviving_assignment_indices": [
+            0,
+            1,
+            14,
+            15
+          ]
+        },
+        {
+          "applied": [
+            "C0",
+            "C1",
+            "C2"
+          ],
+          "surviving_assignment_indices": [
+            0,
+            15
+          ]
+        },
+        {
+          "applied": [
+            "C0",
+            "C1",
+            "C2",
+            "C3"
+          ],
+          "surviving_assignment_indices": [
+            0,
+            15
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "item": "C0",
+          "from_prefix": 0,
+          "to_prefix": 1,
+          "before": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "after": [
+            0,
+            1,
+            2,
+            3,
+            12,
+            13,
+            14,
+            15
+          ],
+          "discarded_assignment_indices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "discarded_fail_this_item": true
+        },
+        {
+          "item": "C1",
+          "from_prefix": 1,
+          "to_prefix": 2,
+          "before": [
+            0,
+            1,
+            2,
+            3,
+            12,
+            13,
+            14,
+            15
+          ],
+          "after": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "discarded_assignment_indices": [
+            2,
+            3,
+            12,
+            13
+          ],
+          "discarded_fail_this_item": true
+        },
+        {
+          "item": "C2",
+          "from_prefix": 2,
+          "to_prefix": 3,
+          "before": [
+            0,
+            1,
+            14,
+            15
+          ],
+          "after": [
+            0,
+            15
+          ],
+          "discarded_assignment_indices": [
+            1,
+            14
+          ],
+          "discarded_fail_this_item": true
+        },
+        {
+          "item": "C3",
+          "from_prefix": 3,
+          "to_prefix": 4,
+          "before": [
+            0,
+            15
+          ],
+          "after": [
+            0,
+            15
+          ],
+          "discarded_assignment_indices": [],
+          "discarded_fail_this_item": true
+        }
+      ],
+      "answer": true,
+      "native_witness_index": 0,
+      "native_witness": {
+        "x0": 0,
+        "x1": 0,
+        "x2": 0,
+        "x3": 0
+      },
+      "all_surviving_assignments": [
+        {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        {
+          "x0": 1,
+          "x1": 1,
+          "x2": 1,
+          "x3": 1
+        }
+      ]
+    },
+    "all_subset_queries": [
+      {
+        "query": [],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "steps": [],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C1"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C1",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              4,
+              5,
+              10,
+              11,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C2"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C2",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              2,
+              5,
+              6,
+              9,
+              10,
+              13,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              2,
+              4,
+              6,
+              9,
+              11,
+              13,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C3",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              2,
+              4,
+              6,
+              9,
+              11,
+              13,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              3,
+              5,
+              7,
+              8,
+              10,
+              12,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0",
+          "C1"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              14,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C1",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0",
+          "C2"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              3,
+              12,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C2",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              3,
+              12,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              2,
+              13,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0",
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              2,
+              13,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C3",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              2,
+              13,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              3,
+              12,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C1",
+          "C2"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1",
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              7,
+              8,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C1",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              4,
+              5,
+              10,
+              11,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C2",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              7,
+              8,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              6,
+              9,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C1",
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1",
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              6,
+              9,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C1",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              4,
+              5,
+              10,
+              11,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C3",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              6,
+              9,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              7,
+              8,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 1,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 0,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C2",
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C2",
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              4,
+              11,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C2",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              2,
+              5,
+              6,
+              9,
+              10,
+              13,
+              14
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C3",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              3,
+              4,
+              7,
+              8,
+              11,
+              12,
+              15
+            ],
+            "after": [
+              0,
+              4,
+              11,
+              15
+            ],
+            "discarded_assignment_indices": [
+              3,
+              7,
+              8,
+              12
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 0,
+            "x1": 1,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 0,
+            "x2": 1,
+            "x3": 1
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C2"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C1",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C2",
+            "from_prefix": 2,
+            "to_prefix": 3,
+            "before": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C1",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C3",
+            "from_prefix": 2,
+            "to_prefix": 3,
+            "before": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              14
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0",
+          "C2",
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              3,
+              12,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C2",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              3,
+              12,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              2,
+              13,
+              14
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C3",
+            "from_prefix": 2,
+            "to_prefix": 3,
+            "before": [
+              0,
+              3,
+              12,
+              15
+            ],
+            "after": [
+              0,
+              15
+            ],
+            "discarded_assignment_indices": [
+              3,
+              12
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1",
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              7,
+              8,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C1",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              4,
+              5,
+              10,
+              11,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C2",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              6,
+              7,
+              8,
+              9,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              7,
+              8,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              6,
+              9,
+              14
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C3",
+            "from_prefix": 2,
+            "to_prefix": 3,
+            "before": [
+              0,
+              7,
+              8,
+              15
+            ],
+            "after": [
+              0,
+              15
+            ],
+            "discarded_assignment_indices": [
+              7,
+              8
+            ],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      },
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "states": [
+          {
+            "applied": [],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              1,
+              14,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              15
+            ]
+          },
+          {
+            "applied": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "surviving_assignment_indices": [
+              0,
+              15
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "item": "C0",
+            "from_prefix": 0,
+            "to_prefix": 1,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C1",
+            "from_prefix": 1,
+            "to_prefix": 2,
+            "before": [
+              0,
+              1,
+              2,
+              3,
+              12,
+              13,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "discarded_assignment_indices": [
+              2,
+              3,
+              12,
+              13
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C2",
+            "from_prefix": 2,
+            "to_prefix": 3,
+            "before": [
+              0,
+              1,
+              14,
+              15
+            ],
+            "after": [
+              0,
+              15
+            ],
+            "discarded_assignment_indices": [
+              1,
+              14
+            ],
+            "discarded_fail_this_item": true
+          },
+          {
+            "item": "C3",
+            "from_prefix": 3,
+            "to_prefix": 4,
+            "before": [
+              0,
+              15
+            ],
+            "after": [
+              0,
+              15
+            ],
+            "discarded_assignment_indices": [],
+            "discarded_fail_this_item": true
+          }
+        ],
+        "answer": true,
+        "native_witness_index": 0,
+        "native_witness": {
+          "x0": 0,
+          "x1": 0,
+          "x2": 0,
+          "x3": 0
+        },
+        "all_surviving_assignments": [
+          {
+            "x0": 0,
+            "x1": 0,
+            "x2": 0,
+            "x3": 0
+          },
+          {
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "x3": 1
+          }
+        ]
+      }
+    ],
+    "nonempty_queries_verified": 15,
+    "empty_query_verified": true,
+    "proof": [
+      "Initially every native assignment survives, exactly the witnesses of the empty conjunction.",
+      "Filtering by item p retains precisely the previous witnesses at which p is true.",
+      "Induction on the applied item list identifies every displayed survivor list with the witnesses of that prefix conjunction.",
+      "A nonempty terminal list gives a native witness by its visible assignment index. An empty list proves that every assignment has been rejected by an applied native item.",
+      "This solves the native finite conjunction question. It is a supplied path convention and does not choose another geometric medium."
+    ]
+  }
+}

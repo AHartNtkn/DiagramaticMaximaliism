@@ -1,0 +1,425 @@
+{
+  "schema": "q128-03.constraint-family/1",
+  "method_freeze_sha256": "0adf095d65081a8ddc5a5c15b5d9ce120793a10d03b7320a24e445d1922b6fd9",
+  "compiler_sha256": "689f868911d68580b025de744f6d79be52c4d8b2f1d711fe319388e4fbfeff6f",
+  "source_sha256": "10070ccc45b893e2d5dd471c467049b2530b1bb2247762958f671c345b53ef58",
+  "source": {
+    "name": "Independent switches",
+    "variables": [
+      {
+        "name": "a",
+        "values": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "b",
+        "values": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "constraints": [],
+    "focus": {
+      "a": "0",
+      "b": "0"
+    },
+    "variation": {
+      "kind": "valid_replacement",
+      "editable": [
+        "a",
+        "b"
+      ]
+    },
+    "device": {
+      "max_scope": 2,
+      "allow_witness_ids": false
+    }
+  },
+  "variable_order": [
+    "a",
+    "b"
+  ],
+  "domains": [
+    [
+      "0",
+      "1"
+    ],
+    [
+      "0",
+      "1"
+    ]
+  ],
+  "focus_row": [
+    "0",
+    "0"
+  ],
+  "legal_rows": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1"
+    ],
+    [
+      "1",
+      "0"
+    ],
+    [
+      "1",
+      "1"
+    ]
+  ],
+  "alternative_rows": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1"
+    ],
+    [
+      "1",
+      "0"
+    ],
+    [
+      "1",
+      "1"
+    ]
+  ],
+  "variation_kind": "valid_replacement",
+  "editable": [
+    "a",
+    "b"
+  ],
+  "locked": [],
+  "variation_paths": [],
+  "native_step_edges": [],
+  "route_evidence": {
+    "kind": "valid_replacement_law",
+    "retained_step_records": 0,
+    "native_endpoint_values": 0,
+    "focus_path_records": 0,
+    "focus_path_step_references": 0,
+    "scope": "Endpoint incidence charts alone do not determine native-step permissions. Route construction reads these retained supplied step records; displayed route witnesses are generated on demand and priced separately."
+  },
+  "factorization": {
+    "finest_partition": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "factor_rows": [
+      {
+        "scope": [
+          "a"
+        ],
+        "rows": [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ]
+        ]
+      },
+      {
+        "scope": [
+          "b"
+        ],
+        "rows": [
+          [
+            "0"
+          ],
+          [
+            "1"
+          ]
+        ]
+      }
+    ],
+    "valid_partitions": [
+      [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ]
+      ]
+    ],
+    "criterion": "S equals the product of its full block projections; their product cardinality equals |S|.",
+    "unique_finest": true
+  },
+  "charts": [
+    {
+      "id": "c000",
+      "scope": [
+        "a"
+      ],
+      "scope_indices": [
+        0
+      ],
+      "tuples": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        1
+      ],
+      "sites": 2,
+      "headers": 1,
+      "primary_cost": 3,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [
+        "a"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "lexicographic_tuple_list"
+    },
+    {
+      "id": "c001",
+      "scope": [
+        "b"
+      ],
+      "scope_indices": [
+        1
+      ],
+      "tuples": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        1
+      ],
+      "sites": 2,
+      "headers": 1,
+      "primary_cost": 3,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [
+        "b"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "lexicographic_tuple_list"
+    },
+    {
+      "id": "c002",
+      "scope": [
+        "a",
+        "b"
+      ],
+      "scope_indices": [
+        0,
+        1
+      ],
+      "tuples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "sites": 4,
+      "headers": 2,
+      "primary_cost": 6,
+      "marked_tuple_count": 4,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [
+        "a",
+        "b"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "grid"
+    }
+  ],
+  "ghost_rows": [],
+  "demands": [
+    {
+      "kind": "show_coordinate",
+      "variable": "a"
+    },
+    {
+      "kind": "show_coordinate",
+      "variable": "b"
+    }
+  ],
+  "families": [
+    {
+      "id": "f000",
+      "chart_ids": [
+        "c000",
+        "c001"
+      ],
+      "cost_vector": {
+        "sites": 4,
+        "headers": 2,
+        "chart_count": 2
+      },
+      "primary_cost": 6,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c000",
+          "missing_demand": {
+            "kind": "show_coordinate",
+            "variable": "a"
+          },
+          "native_pair": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "remaining_observed_coordinates": [
+            "b"
+          ]
+        },
+        {
+          "removed_chart": "c001",
+          "missing_demand": {
+            "kind": "show_coordinate",
+            "variable": "b"
+          },
+          "native_pair": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "1"
+            ]
+          ],
+          "remaining_observed_coordinates": [
+            "a"
+          ]
+        }
+      ],
+      "equality_links": []
+    },
+    {
+      "id": "f001",
+      "chart_ids": [
+        "c002"
+      ],
+      "cost_vector": {
+        "sites": 4,
+        "headers": 2,
+        "chart_count": 1
+      },
+      "primary_cost": 6,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c002",
+          "missing_demand": {
+            "kind": "show_coordinate",
+            "variable": "a"
+          },
+          "native_pair": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0"
+            ]
+          ],
+          "remaining_observed_coordinates": []
+        }
+      ],
+      "equality_links": []
+    }
+  ],
+  "minimum_native_primary_cost": 6,
+  "obstruction": null,
+  "witness_lift": null,
+  "display_choice": "f001",
+  "display_tie_rule": "Among every retained minimum-primary-cost native family, display one with fewest charts, then lexicographic chart IDs; all primary ties remain certified.",
+  "stopping": {
+    "status": "STOP_NATIVE",
+    "complete": true,
+    "pin_context_count": 9,
+    "purpose": "All coordinate-pin contexts, compatible native alternatives, native witnesses, coherent same-assignment transfer, and declared-variation edit evidence.",
+    "argument": "Exact reconstruction covers every pin context; adding/removing pins preserves the invariant by induction on any finite update sequence. Native-step routes additionally use the retained supplied-step evidence, not endpoint membership alone.",
+    "no_actual_history_claim": true
+  },
+  "physical_contract": {
+    "alphabet": [
+      "blank",
+      "marked"
+    ],
+    "scope_limit": 2,
+    "primary_native_chart_cost": "number of binary relation sites plus native-coordinate header registrations",
+    "composition": "Natural join on identical native-coordinate bindings; common-witness lift uses ONE witness ID.",
+    "keys": "Native domain values and tuple positions are explicit; all key/label reads are separate from site inspection counts.",
+    "witness_layout": "One incidence board; its native tuple key is decoded from its marked incidences.",
+    "membership": "A chart tuple is marked iff it extends to an allowed alternative, not merely an arbitrary legal state.",
+    "selection": "A separate selection marker retains the same native assignment; it does not change membership ink."
+  },
+  "work": {
+    "native_constraint_membership_tests": 0,
+    "native_constraint_coordinate_reads": 0,
+    "native_step_endpoint_checks": 0,
+    "reachable_native_step_scans": 0,
+    "projection_row_visits": 12,
+    "projection_coordinate_reads": 16,
+    "factor_partition_tests": 2,
+    "ghost_scope_membership_tests": 0,
+    "cover_subproblems": 3,
+    "cover_branches": 4,
+    "native_product_rows": 4,
+    "legal_rows": 4,
+    "alternative_rows": 4,
+    "candidate_chart_scopes": 3,
+    "candidate_chart_sites": 8,
+    "native_constraint_input_rows": 0,
+    "accounting": "Named discovery-stage counts; not elapsed time, a complete CPU-operation count, or empirical human effort."
+  },
+  "coverage": "All nonempty native scopes up to the device limit and all minimum sites-plus-headers covers; witness lift is a complete separately priced fallback, not a universal cost optimum."
+}

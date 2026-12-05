@@ -1,0 +1,2031 @@
+{
+  "schema": "q128-03.constraint-family/1",
+  "method_freeze_sha256": "0adf095d65081a8ddc5a5c15b5d9ce120793a10d03b7320a24e445d1922b6fd9",
+  "compiler_sha256": "689f868911d68580b025de744f6d79be52c4d8b2f1d711fe319388e4fbfeff6f",
+  "source_sha256": "783f92ef478727955b60d896bd0264d3dc190db4afe705df47f80bb64d9c7080",
+  "source": {
+    "name": "One synchronization law added",
+    "variables": [
+      {
+        "name": "a",
+        "values": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "b",
+        "values": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "c",
+        "values": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "name": "d",
+        "values": [
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "name": "a equals b",
+        "scope": [
+          "a",
+          "b"
+        ],
+        "allowed": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "c equals d",
+        "scope": [
+          "c",
+          "d"
+        ],
+        "allowed": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "name": "b equals c",
+        "scope": [
+          "b",
+          "c"
+        ],
+        "allowed": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      }
+    ],
+    "focus": {
+      "a": "0",
+      "b": "0",
+      "c": "0",
+      "d": "0"
+    },
+    "variation": {
+      "kind": "valid_replacement",
+      "editable": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "device": {
+      "max_scope": 2,
+      "allow_witness_ids": false
+    }
+  },
+  "variable_order": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "domains": [
+    [
+      "0",
+      "1"
+    ],
+    [
+      "0",
+      "1"
+    ],
+    [
+      "0",
+      "1"
+    ],
+    [
+      "0",
+      "1"
+    ]
+  ],
+  "focus_row": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "legal_rows": [
+    [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "1",
+      "1",
+      "1"
+    ]
+  ],
+  "alternative_rows": [
+    [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "1",
+      "1",
+      "1"
+    ]
+  ],
+  "variation_kind": "valid_replacement",
+  "editable": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "locked": [],
+  "variation_paths": [],
+  "native_step_edges": [],
+  "route_evidence": {
+    "kind": "valid_replacement_law",
+    "retained_step_records": 0,
+    "native_endpoint_values": 0,
+    "focus_path_records": 0,
+    "focus_path_step_references": 0,
+    "scope": "Endpoint incidence charts alone do not determine native-step permissions. Route construction reads these retained supplied step records; displayed route witnesses are generated on demand and priced separately."
+  },
+  "factorization": {
+    "finest_partition": [
+      [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    ],
+    "factor_rows": [
+      {
+        "scope": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        ]
+      }
+    ],
+    "valid_partitions": [
+      [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ]
+    ],
+    "criterion": "S equals the product of its full block projections; their product cardinality equals |S|.",
+    "unique_finest": true
+  },
+  "charts": [
+    {
+      "id": "c000",
+      "scope": [
+        "a"
+      ],
+      "scope_indices": [
+        0
+      ],
+      "tuples": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        1
+      ],
+      "sites": 2,
+      "headers": 1,
+      "primary_cost": 3,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [
+        "a"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "lexicographic_tuple_list"
+    },
+    {
+      "id": "c001",
+      "scope": [
+        "b"
+      ],
+      "scope_indices": [
+        1
+      ],
+      "tuples": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        1
+      ],
+      "sites": 2,
+      "headers": 1,
+      "primary_cost": 3,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [
+        "b"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "lexicographic_tuple_list"
+    },
+    {
+      "id": "c002",
+      "scope": [
+        "c"
+      ],
+      "scope_indices": [
+        2
+      ],
+      "tuples": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        1
+      ],
+      "sites": 2,
+      "headers": 1,
+      "primary_cost": 3,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [
+        "c"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "lexicographic_tuple_list"
+    },
+    {
+      "id": "c003",
+      "scope": [
+        "d"
+      ],
+      "scope_indices": [
+        3
+      ],
+      "tuples": [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        1
+      ],
+      "sites": 2,
+      "headers": 1,
+      "primary_cost": 3,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [],
+      "visible_coordinates": [
+        "d"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "lexicographic_tuple_list"
+    },
+    {
+      "id": "c004",
+      "scope": [
+        "a",
+        "b"
+      ],
+      "scope_indices": [
+        0,
+        1
+      ],
+      "tuples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "sites": 4,
+      "headers": 2,
+      "primary_cost": 6,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "visible_coordinates": [
+        "a",
+        "b"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "grid"
+    },
+    {
+      "id": "c005",
+      "scope": [
+        "a",
+        "c"
+      ],
+      "scope_indices": [
+        0,
+        2
+      ],
+      "tuples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "sites": 4,
+      "headers": 2,
+      "primary_cost": 6,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12
+      ],
+      "visible_coordinates": [
+        "a",
+        "c"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "grid"
+    },
+    {
+      "id": "c006",
+      "scope": [
+        "a",
+        "d"
+      ],
+      "scope_indices": [
+        0,
+        3
+      ],
+      "tuples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "sites": 4,
+      "headers": 2,
+      "primary_cost": 6,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11,
+        13
+      ],
+      "visible_coordinates": [
+        "a",
+        "d"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "grid"
+    },
+    {
+      "id": "c007",
+      "scope": [
+        "b",
+        "c"
+      ],
+      "scope_indices": [
+        1,
+        2
+      ],
+      "tuples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "sites": 4,
+      "headers": 2,
+      "primary_cost": 6,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "visible_coordinates": [
+        "b",
+        "c"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "grid"
+    },
+    {
+      "id": "c008",
+      "scope": [
+        "b",
+        "d"
+      ],
+      "scope_indices": [
+        1,
+        3
+      ],
+      "tuples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "sites": 4,
+      "headers": 2,
+      "primary_cost": 6,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [
+        0,
+        2,
+        3,
+        5,
+        8,
+        10,
+        11,
+        13
+      ],
+      "visible_coordinates": [
+        "b",
+        "d"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "grid"
+    },
+    {
+      "id": "c009",
+      "scope": [
+        "c",
+        "d"
+      ],
+      "scope_indices": [
+        2,
+        3
+      ],
+      "tuples": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ],
+      "marks": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "sites": 4,
+      "headers": 2,
+      "primary_cost": 6,
+      "marked_tuple_count": 2,
+      "excluded_ghost_indices": [
+        0,
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ],
+      "visible_coordinates": [
+        "c",
+        "d"
+      ],
+      "mark_meaning": "This native tuple extends to at least one allowed alternative.",
+      "drawing": "grid"
+    }
+  ],
+  "ghost_rows": [
+    [
+      "0",
+      "0",
+      "0",
+      "1"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "0",
+      "1",
+      "1"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "0",
+      "1"
+    ],
+    [
+      "0",
+      "1",
+      "1",
+      "0"
+    ],
+    [
+      "0",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "0",
+      "0",
+      "1"
+    ],
+    [
+      "1",
+      "0",
+      "1",
+      "0"
+    ],
+    [
+      "1",
+      "0",
+      "1",
+      "1"
+    ],
+    [
+      "1",
+      "1",
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "1",
+      "0",
+      "1"
+    ],
+    [
+      "1",
+      "1",
+      "1",
+      "0"
+    ]
+  ],
+  "demands": [
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "0",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "0",
+        "1",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "0",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "1",
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "1",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "1",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "1",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "kind": "exclude_ghost",
+      "row": [
+        "1",
+        "1",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "kind": "show_coordinate",
+      "variable": "a"
+    },
+    {
+      "kind": "show_coordinate",
+      "variable": "b"
+    },
+    {
+      "kind": "show_coordinate",
+      "variable": "c"
+    },
+    {
+      "kind": "show_coordinate",
+      "variable": "d"
+    }
+  ],
+  "families": [
+    {
+      "id": "f000",
+      "chart_ids": [
+        "c004",
+        "c005",
+        "c006"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "a",
+          "charts": [
+            "c004",
+            "c005",
+            "c006"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f001",
+      "chart_ids": [
+        "c004",
+        "c005",
+        "c008"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "a",
+          "charts": [
+            "c004",
+            "c005"
+          ]
+        },
+        {
+          "variable": "b",
+          "charts": [
+            "c004",
+            "c008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f002",
+      "chart_ids": [
+        "c004",
+        "c005",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "a",
+          "charts": [
+            "c004",
+            "c005"
+          ]
+        },
+        {
+          "variable": "c",
+          "charts": [
+            "c005",
+            "c009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f003",
+      "chart_ids": [
+        "c004",
+        "c006",
+        "c007"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "a",
+          "charts": [
+            "c004",
+            "c006"
+          ]
+        },
+        {
+          "variable": "b",
+          "charts": [
+            "c004",
+            "c007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f004",
+      "chart_ids": [
+        "c004",
+        "c006",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "a",
+          "charts": [
+            "c004",
+            "c006"
+          ]
+        },
+        {
+          "variable": "d",
+          "charts": [
+            "c006",
+            "c009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f005",
+      "chart_ids": [
+        "c004",
+        "c007",
+        "c008"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "b",
+          "charts": [
+            "c004",
+            "c007",
+            "c008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f006",
+      "chart_ids": [
+        "c004",
+        "c007",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "b",
+          "charts": [
+            "c004",
+            "c007"
+          ]
+        },
+        {
+          "variable": "c",
+          "charts": [
+            "c007",
+            "c009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f007",
+      "chart_ids": [
+        "c004",
+        "c008",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c004",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "b",
+          "charts": [
+            "c004",
+            "c008"
+          ]
+        },
+        {
+          "variable": "d",
+          "charts": [
+            "c008",
+            "c009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f008",
+      "chart_ids": [
+        "c005",
+        "c006",
+        "c007"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "a",
+          "charts": [
+            "c005",
+            "c006"
+          ]
+        },
+        {
+          "variable": "c",
+          "charts": [
+            "c005",
+            "c007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f009",
+      "chart_ids": [
+        "c005",
+        "c006",
+        "c008"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "a",
+          "charts": [
+            "c005",
+            "c006"
+          ]
+        },
+        {
+          "variable": "d",
+          "charts": [
+            "c006",
+            "c008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f010",
+      "chart_ids": [
+        "c005",
+        "c007",
+        "c008"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "b",
+          "charts": [
+            "c007",
+            "c008"
+          ]
+        },
+        {
+          "variable": "c",
+          "charts": [
+            "c005",
+            "c007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f011",
+      "chart_ids": [
+        "c005",
+        "c007",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "c",
+          "charts": [
+            "c005",
+            "c007",
+            "c009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f012",
+      "chart_ids": [
+        "c005",
+        "c008",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c005",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "1"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "c",
+          "charts": [
+            "c005",
+            "c009"
+          ]
+        },
+        {
+          "variable": "d",
+          "charts": [
+            "c008",
+            "c009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f013",
+      "chart_ids": [
+        "c006",
+        "c007",
+        "c008"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "b",
+          "charts": [
+            "c007",
+            "c008"
+          ]
+        },
+        {
+          "variable": "d",
+          "charts": [
+            "c006",
+            "c008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f014",
+      "chart_ids": [
+        "c006",
+        "c007",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c007",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "c",
+          "charts": [
+            "c007",
+            "c009"
+          ]
+        },
+        {
+          "variable": "d",
+          "charts": [
+            "c006",
+            "c009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f015",
+      "chart_ids": [
+        "c006",
+        "c008",
+        "c009"
+      ],
+      "cost_vector": {
+        "sites": 12,
+        "headers": 6,
+        "chart_count": 3
+      },
+      "primary_cost": 18,
+      "ablation_witnesses": [
+        {
+          "removed_chart": "c006",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c008",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ]
+          }
+        },
+        {
+          "removed_chart": "c009",
+          "missing_demand": {
+            "kind": "exclude_ghost",
+            "row": [
+              "0",
+              "0",
+              "1",
+              "0"
+            ]
+          }
+        }
+      ],
+      "equality_links": [
+        {
+          "variable": "d",
+          "charts": [
+            "c006",
+            "c008",
+            "c009"
+          ]
+        }
+      ]
+    }
+  ],
+  "minimum_native_primary_cost": 18,
+  "obstruction": null,
+  "witness_lift": null,
+  "display_choice": "f000",
+  "display_tie_rule": "Among every retained minimum-primary-cost native family, display one with fewest charts, then lexicographic chart IDs; all primary ties remain certified.",
+  "stopping": {
+    "status": "STOP_NATIVE",
+    "complete": true,
+    "pin_context_count": 81,
+    "purpose": "All coordinate-pin contexts, compatible native alternatives, native witnesses, coherent same-assignment transfer, and declared-variation edit evidence.",
+    "argument": "Exact reconstruction covers every pin context; adding/removing pins preserves the invariant by induction on any finite update sequence. Native-step routes additionally use the retained supplied-step evidence, not endpoint membership alone.",
+    "no_actual_history_claim": true
+  },
+  "physical_contract": {
+    "alphabet": [
+      "blank",
+      "marked"
+    ],
+    "scope_limit": 2,
+    "primary_native_chart_cost": "number of binary relation sites plus native-coordinate header registrations",
+    "composition": "Natural join on identical native-coordinate bindings; common-witness lift uses ONE witness ID.",
+    "keys": "Native domain values and tuple positions are explicit; all key/label reads are separate from site inspection counts.",
+    "witness_layout": "One incidence board; its native tuple key is decoded from its marked incidences.",
+    "membership": "A chart tuple is marked iff it extends to an allowed alternative, not merely an arbitrary legal state.",
+    "selection": "A separate selection marker retains the same native assignment; it does not change membership ink."
+  },
+  "work": {
+    "native_constraint_membership_tests": 28,
+    "native_constraint_coordinate_reads": 56,
+    "native_step_endpoint_checks": 0,
+    "reachable_native_step_scans": 0,
+    "projection_row_visits": 30,
+    "projection_coordinate_reads": 64,
+    "factor_partition_tests": 15,
+    "ghost_scope_membership_tests": 140,
+    "cover_subproblems": 10,
+    "cover_branches": 30,
+    "native_product_rows": 16,
+    "legal_rows": 2,
+    "alternative_rows": 2,
+    "candidate_chart_scopes": 10,
+    "candidate_chart_sites": 32,
+    "native_constraint_input_rows": 6,
+    "accounting": "Named discovery-stage counts; not elapsed time, a complete CPU-operation count, or empirical human effort."
+  },
+  "coverage": "All nonempty native scopes up to the device limit and all minimum sites-plus-headers covers; witness lift is a complete separately priced fallback, not a universal cost optimum."
+}

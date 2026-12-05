@@ -1,0 +1,131 @@
+{
+  "status": "reachable",
+  "construction": "rational_span",
+  "certificate": {
+    "reduced_matrix": [
+      [
+        "1",
+        "0",
+        "-1"
+      ],
+      [
+        "0",
+        "1",
+        "-1"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "row_transform": [
+      [
+        "-2/3",
+        "-1/3",
+        "0"
+      ],
+      [
+        "-1/3",
+        "-2/3",
+        "0"
+      ],
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "transformed_displacement": [
+      "-1/3",
+      "1/3",
+      "0"
+    ],
+    "pivot_columns": [
+      0,
+      1
+    ],
+    "rank": 2,
+    "left_null_basis": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "kernel_basis": [
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "witness": [
+      "-1/3",
+      "1/3",
+      "0"
+    ],
+    "obstruction": null
+  },
+  "meaning": {
+    "native_displacement": "b = target - start; columns of A are the supplied increments",
+    "coordinate_map": "p(s) = E * (s - start)",
+    "same_free_position": "rows rank,...,n-1 have the same exact rational value",
+    "legal_step": "every rational multiple of an increment preserves those free coordinates",
+    "test": "target is reachable exactly when all free coordinates are 0",
+    "witness": "entry j is the signed rational coefficient of increments[j]",
+    "precision": "exact coordinate labels establish equality; finite-resolution proximity does not"
+  },
+  "counters": {
+    "gaussian_calls": 1,
+    "pivot_candidate_tests": 3,
+    "row_swaps": 0,
+    "row_normalizations": 2,
+    "row_eliminations": 4,
+    "field_operations": 60
+  },
+  "bounds": {
+    "residual_coordinate_rows": 1,
+    "witness_nonzero_coefficients_at_most": 2,
+    "kernel_basis_vectors": 1
+  },
+  "schema": "q187-arithmetic-certificate-v1",
+  "native": {
+    "increments": [
+      [
+        "-2",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "-2",
+        "1"
+      ],
+      [
+        "1",
+        "1",
+        "-2"
+      ]
+    ],
+    "start": [
+      "0",
+      "0",
+      "0"
+    ],
+    "target": [
+      "1",
+      "-1",
+      "0"
+    ],
+    "coefficients": "Q"
+  },
+  "label_resources": {
+    "scope": "numeric scalar entries in native plus certificate, including repeated entries",
+    "numeric_scalar_entries": 48,
+    "maximum_numerator_bits": 2,
+    "maximum_denominator_bits": 2,
+    "maximum_exact_label_characters": 4,
+    "total_exact_label_characters": 76
+  }
+}

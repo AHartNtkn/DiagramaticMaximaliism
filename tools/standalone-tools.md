@@ -4,6 +4,15 @@ Choose an entry by the material you have and the decision you need to make. Run 
 
 Use the [subject workspace](subject-workspace.md) to return to the same subject over several changes. Two external specifications have runnable workflows for [ordinary-text contrast](../docs/domain-problems/text-contrast.md) and [Unicode grapheme boundaries on a restricted alphabet](grapheme_trial/README.md).
 
+## Construct a view for another person to use
+
+- [Derive a complete reading or a lawful control](../docs/toolkit/inventing-readings-and-actions.md). Construct a distinguishing test or parameterize a set of admissible outcomes. The input class, operator access and physical realization matter.
+- [Build a model for questions posed after delivery](../docs/toolkit/models-and-linked-views.md). Select compatible charts, identify where a walk ends, or certify what a later numerical query permits. Each family has a specified realization.
+- [Draw the proof or its inferential warrant](../docs/toolkit/proof-identity-and-inference.md). Derive which rule uses share a mark or which distinction a composite resets. Native proof policy and supported map structure enter separately.
+- [Author and join prerequisite diagrams](../docs/toolkit/inventing-compositional-notation.md). Derive the parts, test boundary compatibility and read the joined construction.
+- [Discover a consequential relation or selection](../docs/toolkit/finding-significant-relations.md). Use native experiments to test a proposed insight. In a supplied selection device, derive marks and measure competing readings.
+- [Transfer a principle to another mathematical use](../docs/toolkit/learning-visual-principles.md). Build and check a target interpretation or a figure for reconstructing a reasoning strategy. Human acquisition is a separate claim.
+
 ## Draw from native data
 
 For feasibility or change, use [a permission grid](../docs/toolkit/insights-from-figures.md), [a comparison of possible allocations](../docs/toolkit/surrounding-alternatives.md), or [a figure isolating the evidence for this instance](../docs/toolkit/instance-explanations.md). To make an operation legible, [draw routes derived from a multiplication table](../docs/toolkit/medium-from-obstructions.md). To make reasoning visible, [build a strand figure from equations](../docs/domain-problems/visual-proofs.md#construct-a-moving-proof-from-pairwise-laws) or [interpret a donor figure on a new rule system](../docs/toolkit/inventing-by-analogy.md). Each guide states which visual conventions the constructor uses.

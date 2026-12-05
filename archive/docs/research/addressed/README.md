@@ -1,5 +1,7 @@
 # Addressed research
 
+[What can two proof records identify?](Q127-round-02.md) · [What has to be carried between charts?](Q128-round-03.md) · [What part of an inference must be visible?](Q182-round-02.md) · [How did a designer find a worthwhile question?](Q184-round-02.md) · [What changes when a donor reading changes?](Q185-round-02.md) · [Which residual test deserves a picture?](Q187.md) · [Which choice can the operator make?](Q188.md) · [What must two authors expose at a join?](Q189.md) · [Which incidental grouping can change an action?](Q190.md) · [Can the reader ask a fresh question after delivery?](Q191.md) · [Which reason could a reader reconstruct later?](Q192.md)
+
 [Explanatory arrangements](Q181.md) · [Motion as evidence for an equation](Q182.md) · [The alternatives around one allocation](Q183.md) · [What an ordered permission grid reveals](Q184.md) · [Which donor inference to reuse](Q185.md) · [When marks need routing](Q186.md)
 
 [What aligned marks mean](Q128-round-02-intake.md) · [Which activities survive a change of presentation](Q172.md) · [How to assemble a proof in a figure](Q173.md) · [What warrants a spatial relationship](Q174.md) · [How to compose procedures and return one witness](Q175.md) · [What authors must retain about a shared origin](Q176.md) · [Which native object approximate readings support](Q177.md) · [When a discovered feature can be selected or changed](Q178.md) · [Which joint observations a model class permits](Q179.md) · [Which incidental visual relations warrant a redraw](Q180.md)

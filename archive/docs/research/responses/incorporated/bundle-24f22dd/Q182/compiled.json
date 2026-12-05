@@ -1,0 +1,1513 @@
+{
+  "schema": "q182-native-first-producer-v1",
+  "results": [
+    {
+      "id": "finite_six",
+      "status": "PROVED",
+      "native_scope": "Every split pair with these finite cardinalities; the displayed data instantiate the uniform argument.",
+      "native_confluence": {
+        "strict_length_decrease": true,
+        "typed_critical_pairs_checked": 1,
+        "all_joinable": true,
+        "failures": []
+      },
+      "cut_search": [
+        {
+          "cut_after": 1,
+          "g_word": [
+            "g"
+          ],
+          "f_word": [
+            "f"
+          ],
+          "index_type": "A",
+          "state_type": "B",
+          "reverse_word": [
+            "f",
+            "g"
+          ],
+          "normal_form": [],
+          "is_split": true,
+          "proof": [
+            {
+              "before": [
+                "f",
+                "g"
+              ],
+              "after": [],
+              "position": 0,
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": []
+            }
+          ]
+        }
+      ],
+      "selected_split": {
+        "cut_after": 1,
+        "g_word": [
+          "g"
+        ],
+        "f_word": [
+          "f"
+        ],
+        "index_type": "A",
+        "state_type": "B",
+        "reverse_word": [
+          "f",
+          "g"
+        ],
+        "normal_form": [],
+        "is_split": true,
+        "proof": [
+          {
+            "before": [
+              "f",
+              "g"
+            ],
+            "after": [],
+            "position": 0,
+            "left": [
+              "f",
+              "g"
+            ],
+            "right": []
+          }
+        ]
+      },
+      "census_certificate": {
+        "finite_exhaustion_available": true,
+        "indices": 6,
+        "states": 6,
+        "extra_values": 0,
+        "accounting_equation": "6 = 6 + 0"
+      },
+      "affine_interpolation": {
+        "native_f": [
+          0,
+          1,
+          0
+        ],
+        "native_g": [
+          0,
+          1
+        ],
+        "reference_points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "successor_indices": [
+          0,
+          1,
+          0
+        ],
+        "method": "Solve six affine interpolation equations from native successor constraints."
+      },
+      "counterexample": null,
+      "reader": {
+        "id": "finite_six",
+        "kind": "pointed_fibres",
+        "points": [
+          {
+            "id": 2,
+            "x": 0,
+            "y": 0,
+            "selected": true,
+            "column": 0
+          },
+          {
+            "id": 5,
+            "x": 1,
+            "y": 0,
+            "selected": true,
+            "column": 1
+          },
+          {
+            "id": 1,
+            "x": 2,
+            "y": 0,
+            "selected": true,
+            "column": 2
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 0,
+            "selected": true,
+            "column": 3
+          },
+          {
+            "id": 0,
+            "x": 4,
+            "y": 0,
+            "selected": true,
+            "column": 4
+          },
+          {
+            "id": 3,
+            "x": 5,
+            "y": 0,
+            "selected": true,
+            "column": 5
+          }
+        ],
+        "columns": [
+          {
+            "id": 0,
+            "x": 0,
+            "selected": 2
+          },
+          {
+            "id": 1,
+            "x": 1,
+            "selected": 5
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "selected": 1
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "selected": 4
+          },
+          {
+            "id": 4,
+            "x": 4,
+            "selected": 0
+          },
+          {
+            "id": 5,
+            "x": 5,
+            "selected": 3
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "native": {
+          "f_word": [
+            "f"
+          ],
+          "g_word": [
+            "g"
+          ],
+          "f_table": {
+            "0": 4,
+            "1": 2,
+            "2": 0,
+            "3": 5,
+            "4": 3,
+            "5": 1
+          },
+          "g_table": {
+            "0": 2,
+            "1": 5,
+            "2": 1,
+            "3": 4,
+            "4": 0,
+            "5": 3
+          },
+          "source_sets": {
+            "A": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "B": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "source_maps": {
+            "f": {
+              "domain": "B",
+              "codomain": "A",
+              "values": {
+                "0": 4,
+                "1": 2,
+                "2": 0,
+                "3": 5,
+                "4": 3,
+                "5": 1
+              }
+            },
+            "g": {
+              "domain": "A",
+              "codomain": "B",
+              "values": {
+                "0": 2,
+                "1": 5,
+                "2": 1,
+                "3": 4,
+                "4": 0,
+                "5": 3
+              }
+            }
+          },
+          "source_laws": [
+            {
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [],
+              "identity_type": "A"
+            }
+          ],
+          "cardinality_premise": {
+            "left_set": "A",
+            "relation": "eq",
+            "right_set": "B"
+          }
+        },
+        "census": {
+          "finite": true,
+          "exhaustive": true,
+          "state_count": 6,
+          "index_count": 6
+        },
+        "question": {
+          "kind": "identity",
+          "word": [
+            "g",
+            "f"
+          ],
+          "native_target": {
+            "kind": "word_is_identity",
+            "word": [
+              "g",
+              "f"
+            ],
+            "type": "B"
+          }
+        },
+        "premises": [
+          "The displayed set enumerations are exhaustive.",
+          "For every index a, applying g and then f returns a."
+        ],
+        "legend": {
+          "column": "The value of f at each state mark in that column.",
+          "selected": "The state selected by g at the column's native index.",
+          "cursor": "Move the separate probe by the displayed solved affine map; native state marks remain fixed."
+        }
+      }
+    },
+    {
+      "id": "finite_surplus",
+      "status": "REFUTED",
+      "native_scope": "The supplied full native model refutes the target.",
+      "native_confluence": {
+        "strict_length_decrease": true,
+        "typed_critical_pairs_checked": 1,
+        "all_joinable": true,
+        "failures": []
+      },
+      "cut_search": [
+        {
+          "cut_after": 1,
+          "g_word": [
+            "g"
+          ],
+          "f_word": [
+            "f"
+          ],
+          "index_type": "A",
+          "state_type": "B",
+          "reverse_word": [
+            "f",
+            "g"
+          ],
+          "normal_form": [],
+          "is_split": true,
+          "proof": [
+            {
+              "before": [
+                "f",
+                "g"
+              ],
+              "after": [],
+              "position": 0,
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": []
+            }
+          ]
+        }
+      ],
+      "selected_split": {
+        "cut_after": 1,
+        "g_word": [
+          "g"
+        ],
+        "f_word": [
+          "f"
+        ],
+        "index_type": "A",
+        "state_type": "B",
+        "reverse_word": [
+          "f",
+          "g"
+        ],
+        "normal_form": [],
+        "is_split": true,
+        "proof": [
+          {
+            "before": [
+              "f",
+              "g"
+            ],
+            "after": [],
+            "position": 0,
+            "left": [
+              "f",
+              "g"
+            ],
+            "right": []
+          }
+        ]
+      },
+      "census_certificate": {
+        "finite_exhaustion_available": true,
+        "indices": 3,
+        "states": 5,
+        "extra_values": 2,
+        "accounting_equation": "5 = 3 + 2"
+      },
+      "affine_interpolation": {
+        "native_f": [
+          0,
+          1,
+          0
+        ],
+        "native_g": [
+          0,
+          1
+        ],
+        "reference_points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "successor_indices": [
+          0,
+          1,
+          0
+        ],
+        "method": "Solve six affine interpolation equations from native successor constraints."
+      },
+      "counterexample": {
+        "input": 0,
+        "left_value": 2,
+        "right_value": 0
+      },
+      "reader": {
+        "id": "finite_surplus",
+        "kind": "pointed_fibres",
+        "points": [
+          {
+            "id": 2,
+            "x": 0,
+            "y": 0,
+            "selected": true,
+            "column": 0
+          },
+          {
+            "id": 0,
+            "x": 0,
+            "y": 1,
+            "selected": false,
+            "column": 0
+          },
+          {
+            "id": 3,
+            "x": 1,
+            "y": 0,
+            "selected": true,
+            "column": 1
+          },
+          {
+            "id": 1,
+            "x": 2,
+            "y": 0,
+            "selected": true,
+            "column": 2
+          },
+          {
+            "id": 4,
+            "x": 2,
+            "y": 1,
+            "selected": false,
+            "column": 2
+          }
+        ],
+        "columns": [
+          {
+            "id": 0,
+            "x": 0,
+            "selected": 2
+          },
+          {
+            "id": 1,
+            "x": 1,
+            "selected": 3
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "selected": 1
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "native": {
+          "f_word": [
+            "f"
+          ],
+          "g_word": [
+            "g"
+          ],
+          "f_table": {
+            "0": 0,
+            "1": 2,
+            "2": 0,
+            "3": 1,
+            "4": 2
+          },
+          "g_table": {
+            "0": 2,
+            "1": 3,
+            "2": 1
+          },
+          "source_sets": {
+            "A": [
+              0,
+              1,
+              2
+            ],
+            "B": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "source_maps": {
+            "f": {
+              "domain": "B",
+              "codomain": "A",
+              "values": {
+                "0": 0,
+                "1": 2,
+                "2": 0,
+                "3": 1,
+                "4": 2
+              }
+            },
+            "g": {
+              "domain": "A",
+              "codomain": "B",
+              "values": {
+                "0": 2,
+                "1": 3,
+                "2": 1
+              }
+            }
+          },
+          "source_laws": [
+            {
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [],
+              "identity_type": "A"
+            }
+          ]
+        },
+        "census": {
+          "finite": true,
+          "exhaustive": true,
+          "state_count": 5,
+          "index_count": 3
+        },
+        "question": {
+          "kind": "identity",
+          "word": [
+            "g",
+            "f"
+          ],
+          "native_target": {
+            "kind": "word_is_identity",
+            "word": [
+              "g",
+              "f"
+            ],
+            "type": "B"
+          }
+        },
+        "premises": [
+          "The displayed set enumerations are exhaustive.",
+          "For every index a, applying g and then f returns a."
+        ],
+        "legend": {
+          "column": "The value of f at each state mark in that column.",
+          "selected": "The state selected by g at the column's native index.",
+          "cursor": "Move the separate probe by the displayed solved affine map; native state marks remain fixed."
+        }
+      }
+    },
+    {
+      "id": "infinite_shift",
+      "status": "REFUTED",
+      "native_scope": "The exact global piecewise-translation model; equations checked by interval composition.",
+      "native_confluence": {
+        "strict_length_decrease": true,
+        "typed_critical_pairs_checked": 1,
+        "all_joinable": true,
+        "failures": []
+      },
+      "cut_search": [
+        {
+          "cut_after": 1,
+          "g_word": [
+            "g"
+          ],
+          "f_word": [
+            "f"
+          ],
+          "index_type": "N",
+          "state_type": "N",
+          "reverse_word": [
+            "f",
+            "g"
+          ],
+          "normal_form": [],
+          "is_split": true,
+          "proof": [
+            {
+              "before": [
+                "f",
+                "g"
+              ],
+              "after": [],
+              "position": 0,
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": []
+            }
+          ]
+        }
+      ],
+      "selected_split": {
+        "cut_after": 1,
+        "g_word": [
+          "g"
+        ],
+        "f_word": [
+          "f"
+        ],
+        "index_type": "N",
+        "state_type": "N",
+        "reverse_word": [
+          "f",
+          "g"
+        ],
+        "normal_form": [],
+        "is_split": true,
+        "proof": [
+          {
+            "before": [
+              "f",
+              "g"
+            ],
+            "after": [],
+            "position": 0,
+            "left": [
+              "f",
+              "g"
+            ],
+            "right": []
+          }
+        ]
+      },
+      "census_certificate": {
+        "finite_exhaustion_available": false
+      },
+      "affine_interpolation": {
+        "native_f": [
+          0,
+          1,
+          0
+        ],
+        "native_g": [
+          0,
+          1
+        ],
+        "reference_points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "successor_indices": [
+          0,
+          1,
+          0
+        ],
+        "method": "Solve six affine interpolation equations from native successor constraints."
+      },
+      "counterexample": {
+        "input": 0,
+        "left_value": 1,
+        "right_value": 0
+      },
+      "reader": {
+        "id": "infinite_shift",
+        "kind": "pointed_fibres",
+        "points": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "selected": true,
+            "column": 0
+          },
+          {
+            "id": 0,
+            "x": 0,
+            "y": 1,
+            "selected": false,
+            "column": 0
+          },
+          {
+            "id": 2,
+            "x": 1,
+            "y": 0,
+            "selected": true,
+            "column": 1
+          },
+          {
+            "id": 3,
+            "x": 2,
+            "y": 0,
+            "selected": true,
+            "column": 2
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 0,
+            "selected": true,
+            "column": 3
+          },
+          {
+            "id": 5,
+            "x": 4,
+            "y": 0,
+            "selected": true,
+            "column": 4
+          },
+          {
+            "id": 6,
+            "x": 5,
+            "y": 0,
+            "selected": true,
+            "column": 5
+          }
+        ],
+        "columns": [
+          {
+            "id": 0,
+            "x": 0,
+            "selected": 1
+          },
+          {
+            "id": 1,
+            "x": 1,
+            "selected": 2
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "selected": 3
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "selected": 4
+          },
+          {
+            "id": 4,
+            "x": 4,
+            "selected": 5
+          },
+          {
+            "id": 5,
+            "x": 5,
+            "selected": 6
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "native": {
+          "f_word": [
+            "f"
+          ],
+          "g_word": [
+            "g"
+          ],
+          "f_formula": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              null,
+              -1
+            ]
+          ],
+          "g_formula": [
+            [
+              0,
+              null,
+              1
+            ]
+          ],
+          "source_sets": {
+            "N": "N"
+          },
+          "source_maps": {
+            "f": {
+              "domain": "N",
+              "codomain": "N",
+              "formula": {
+                "kind": "piecewise_translation",
+                "pieces": [
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    null,
+                    -1
+                  ]
+                ]
+              }
+            },
+            "g": {
+              "domain": "N",
+              "codomain": "N",
+              "formula": {
+                "kind": "piecewise_translation",
+                "pieces": [
+                  [
+                    0,
+                    null,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "source_laws": [
+            {
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [],
+              "identity_type": "N"
+            }
+          ]
+        },
+        "census": {
+          "finite": false,
+          "exhaustive": false,
+          "state_count": null,
+          "index_count": null,
+          "continuation": "All native indices a >= the displayed cutoff continue to the right.",
+          "displayed_fibres_complete": true
+        },
+        "question": {
+          "kind": "identity",
+          "word": [
+            "g",
+            "f"
+          ],
+          "native_target": {
+            "kind": "word_is_identity",
+            "word": [
+              "g",
+              "f"
+            ],
+            "type": "N"
+          }
+        },
+        "premises": [
+          "The source and target are N, not a finite displayed window.",
+          "The displayed formulas hold globally, and f after g is the identity."
+        ],
+        "legend": {
+          "column": "The value of f at each native state mark.",
+          "selected": "The value of g at this native index.",
+          "cursor": "Only a separate probe moves; the labelled state marks remain fixed."
+        }
+      }
+    },
+    {
+      "id": "infinite_idempotence",
+      "status": "PROVED",
+      "native_scope": "The exact global piecewise-translation model; equations checked by interval composition.",
+      "native_confluence": {
+        "strict_length_decrease": true,
+        "typed_critical_pairs_checked": 1,
+        "all_joinable": true,
+        "failures": []
+      },
+      "cut_search": [
+        {
+          "cut_after": 1,
+          "g_word": [
+            "g"
+          ],
+          "f_word": [
+            "f"
+          ],
+          "index_type": "N",
+          "state_type": "N",
+          "reverse_word": [
+            "f",
+            "g"
+          ],
+          "normal_form": [],
+          "is_split": true,
+          "proof": [
+            {
+              "before": [
+                "f",
+                "g"
+              ],
+              "after": [],
+              "position": 0,
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": []
+            }
+          ]
+        }
+      ],
+      "selected_split": {
+        "cut_after": 1,
+        "g_word": [
+          "g"
+        ],
+        "f_word": [
+          "f"
+        ],
+        "index_type": "N",
+        "state_type": "N",
+        "reverse_word": [
+          "f",
+          "g"
+        ],
+        "normal_form": [],
+        "is_split": true,
+        "proof": [
+          {
+            "before": [
+              "f",
+              "g"
+            ],
+            "after": [],
+            "position": 0,
+            "left": [
+              "f",
+              "g"
+            ],
+            "right": []
+          }
+        ]
+      },
+      "census_certificate": {
+        "finite_exhaustion_available": false
+      },
+      "affine_interpolation": {
+        "native_f": [
+          0,
+          1,
+          0
+        ],
+        "native_g": [
+          0,
+          1
+        ],
+        "reference_points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "successor_indices": [
+          0,
+          1,
+          0
+        ],
+        "method": "Solve six affine interpolation equations from native successor constraints."
+      },
+      "counterexample": null,
+      "reader": {
+        "id": "infinite_idempotence",
+        "kind": "pointed_fibres",
+        "points": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "selected": true,
+            "column": 0
+          },
+          {
+            "id": 0,
+            "x": 0,
+            "y": 1,
+            "selected": false,
+            "column": 0
+          },
+          {
+            "id": 2,
+            "x": 1,
+            "y": 0,
+            "selected": true,
+            "column": 1
+          },
+          {
+            "id": 3,
+            "x": 2,
+            "y": 0,
+            "selected": true,
+            "column": 2
+          },
+          {
+            "id": 4,
+            "x": 3,
+            "y": 0,
+            "selected": true,
+            "column": 3
+          },
+          {
+            "id": 5,
+            "x": 4,
+            "y": 0,
+            "selected": true,
+            "column": 4
+          },
+          {
+            "id": 6,
+            "x": 5,
+            "y": 0,
+            "selected": true,
+            "column": 5
+          }
+        ],
+        "columns": [
+          {
+            "id": 0,
+            "x": 0,
+            "selected": 1
+          },
+          {
+            "id": 1,
+            "x": 1,
+            "selected": 2
+          },
+          {
+            "id": 2,
+            "x": 2,
+            "selected": 3
+          },
+          {
+            "id": 3,
+            "x": 3,
+            "selected": 4
+          },
+          {
+            "id": 4,
+            "x": 4,
+            "selected": 5
+          },
+          {
+            "id": 5,
+            "x": 5,
+            "selected": 6
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "native": {
+          "f_word": [
+            "f"
+          ],
+          "g_word": [
+            "g"
+          ],
+          "f_formula": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              null,
+              -1
+            ]
+          ],
+          "g_formula": [
+            [
+              0,
+              null,
+              1
+            ]
+          ],
+          "source_sets": {
+            "N": "N"
+          },
+          "source_maps": {
+            "f": {
+              "domain": "N",
+              "codomain": "N",
+              "formula": {
+                "kind": "piecewise_translation",
+                "pieces": [
+                  [
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    null,
+                    -1
+                  ]
+                ]
+              }
+            },
+            "g": {
+              "domain": "N",
+              "codomain": "N",
+              "formula": {
+                "kind": "piecewise_translation",
+                "pieces": [
+                  [
+                    0,
+                    null,
+                    1
+                  ]
+                ]
+              }
+            }
+          },
+          "source_laws": [
+            {
+              "left": [
+                "f",
+                "g"
+              ],
+              "right": [],
+              "identity_type": "N"
+            }
+          ]
+        },
+        "census": {
+          "finite": false,
+          "exhaustive": false,
+          "state_count": null,
+          "index_count": null,
+          "continuation": "All native indices a >= the displayed cutoff continue to the right.",
+          "displayed_fibres_complete": true
+        },
+        "question": {
+          "kind": "idempotence",
+          "word": [
+            "g",
+            "f"
+          ],
+          "native_target": {
+            "kind": "word_equation",
+            "left": [
+              "g",
+              "f",
+              "g",
+              "f"
+            ],
+            "right": [
+              "g",
+              "f"
+            ],
+            "type": "N"
+          }
+        },
+        "premises": [
+          "The source and target are N, not a finite displayed window.",
+          "The displayed formulas hold globally, and f after g is the identity."
+        ],
+        "legend": {
+          "column": "The value of f at each native state mark.",
+          "selected": "The value of g at this native index.",
+          "cursor": "Only a separate probe moves; the labelled state marks remain fixed."
+        }
+      }
+    },
+    {
+      "id": "cycle_three",
+      "status": "PROVED",
+      "native_scope": "Every permutation in the fully enumerated native constraint class.",
+      "native_model_count": 2,
+      "minimum_universal_positive_return_exponent": 3,
+      "requested_exponent": 3,
+      "counterexample": null,
+      "specimen_cycle_lengths": [
+        3
+      ],
+      "affine_interpolation": {
+        "reference_points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "native_successor_indices": [
+          1,
+          2,
+          0
+        ],
+        "matrix": [
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "reader": {
+        "id": "cycle_three",
+        "kind": "affine_permutation",
+        "points": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 1,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "columns": [],
+        "matrix": [
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "native": {
+          "map_name": "r",
+          "labels": [
+            0,
+            1,
+            2
+          ],
+          "successor": [
+            1,
+            2,
+            0
+          ],
+          "source_table": {
+            "0": 1,
+            "1": 2,
+            "2": 0
+          },
+          "constraints": {
+            "total": true,
+            "bijective": true,
+            "fixed_point_count": {
+              "relation": "eq",
+              "value": 0
+            }
+          }
+        },
+        "census": {
+          "finite": true,
+          "exhaustive": true,
+          "state_count": 3
+        },
+        "question": {
+          "kind": "iterate_is_identity",
+          "map": "r",
+          "exponent": 3
+        },
+        "premises": [
+          "The three displayed labels exhaust the native set.",
+          "The native map is a bijection.",
+          "Native fixed-point condition: {'relation': 'eq', 'value': 0}"
+        ],
+        "legend": {
+          "cursor": "One application moves the probe by the solved affine map; native state marks remain fixed."
+        }
+      }
+    },
+    {
+      "id": "swap_with_fixed",
+      "status": "REFUTED",
+      "native_scope": "Every permutation in the fully enumerated native constraint class.",
+      "native_model_count": 5,
+      "minimum_universal_positive_return_exponent": 6,
+      "requested_exponent": 3,
+      "counterexample": {
+        "permutation": {
+          "0": 0,
+          "1": 2,
+          "2": 1
+        },
+        "input": 1,
+        "after": 2
+      },
+      "specimen_cycle_lengths": [
+        2,
+        1
+      ],
+      "affine_interpolation": {
+        "reference_points": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "native_successor_indices": [
+          1,
+          0,
+          2
+        ],
+        "matrix": [
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "reader": {
+        "id": "swap_with_fixed",
+        "kind": "affine_permutation",
+        "points": [
+          {
+            "id": 0,
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": 1,
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "columns": [],
+        "matrix": [
+          [
+            -1,
+            -1,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "native": {
+          "map_name": "r",
+          "labels": [
+            0,
+            1,
+            2
+          ],
+          "successor": [
+            1,
+            0,
+            2
+          ],
+          "source_table": {
+            "0": 1,
+            "1": 0,
+            "2": 2
+          },
+          "constraints": {
+            "total": true,
+            "bijective": true,
+            "fixed_point_count": {
+              "relation": "le",
+              "value": 1
+            }
+          }
+        },
+        "census": {
+          "finite": true,
+          "exhaustive": true,
+          "state_count": 3
+        },
+        "question": {
+          "kind": "iterate_is_identity",
+          "map": "r",
+          "exponent": 3
+        },
+        "premises": [
+          "The three displayed labels exhaust the native set.",
+          "The native map is a bijection.",
+          "Native fixed-point condition: {'relation': 'le', 'value': 1}"
+        ],
+        "legend": {
+          "cursor": "One application moves the probe by the solved affine map; native state marks remain fixed."
+        }
+      }
+    }
+  ]
+}

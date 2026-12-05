@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q188 · Move the gap, change the tree</title>
+<style>
+:root{color-scheme:light;--ink:#152c3a;--muted:#536a76;--paper:#f4f7f8;--line:#d7e1e5;--teal:#076c6a;--mint:#e1f3ee;--amber:#c16a06;--amberlight:#fff1d5;--red:#a83232;--blue:#275e90}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1220px;margin:0 auto;padding:28px 24px 48px}header{margin-bottom:20px}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:750;color:var(--teal);text-transform:uppercase}h1{font-size:clamp(26px,3vw,38px);line-height:1.15;margin:8px 0 12px}h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:12px 0 6px}p{margin:8px 0}.lead{max-width:860px;color:var(--muted)}.instructions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}.step strong{display:block;color:var(--teal);margin-bottom:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}.cardhead{display:flex;justify-content:space-between;align-items:start;gap:14px}.badge{display:inline-block;white-space:nowrap;background:var(--mint);color:var(--teal);padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}.badge.wait{background:var(--amberlight);color:#86510a}.badge.error{background:#ffe9e7;color:var(--red)}.small{font-size:13px;color:var(--muted)}.diagram{width:100%;height:auto;display:block;touch-action:none;user-select:none}.diagram text{font-family:inherit;fill:var(--ink)}.native-edge{cursor:pointer}.native-edge.present{cursor:default}.native-edge line{stroke:#aabac4;stroke-width:2.5;stroke-dasharray:7 7}.native-edge.present line{stroke:var(--teal);stroke-width:5;stroke-dasharray:none}.native-edge.wanted line{stroke:var(--amber);stroke-width:4}.native-edge text{font-size:13px;font-weight:650;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.native-edge.forbidden line{stroke:#bdc4c8}.native-edge:hover:not(.present) line,.native-edge:focus:not(.present) line{stroke:var(--amber);stroke-width:5}.native-vertex circle{fill:#fff;stroke:var(--ink);stroke-width:2}.native-vertex text{font-size:16px;font-weight:750;text-anchor:middle;dominant-baseline:central}.cycle-edge{stroke:var(--teal);stroke-width:5}.cycle-edge.absent{stroke:var(--amber);stroke-dasharray:9 7}.cycle-edge.blocked{stroke:#8f9da5}.cycle-label{font-size:15px;font-weight:750;text-anchor:middle;dominant-baseline:middle}.slot circle{fill:#fff;stroke:var(--teal);stroke-width:2}.slot text{font-size:21px;text-anchor:middle;dominant-baseline:central;fill:var(--teal)}.slot{cursor:pointer}.slot:hover circle,.slot:focus circle,.slot.preview circle{fill:#c6ede1;stroke-width:4}.slot.blocked{cursor:not-allowed}.slot.blocked circle{fill:#eef1f3;stroke:#a5afb5}.slot.blocked text{fill:#798891;font-size:17px}#gap-handle{cursor:grab}#gap-handle:active{cursor:grabbing}#gap-handle rect{fill:var(--amberlight);stroke:var(--amber);stroke-width:2.5}#gap-handle text{font-size:12px;font-weight:800;fill:#92510a;text-anchor:middle;dominant-baseline:central}.native-vertex,.cycle-vertex{pointer-events:none}.cycle-vertex circle{fill:#fff;stroke:#9db0ba;stroke-width:1.5}.cycle-vertex text{font-size:15px;font-weight:700;text-anchor:middle;dominant-baseline:central}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:10px}label{font-size:14px}select,input[type=text]{font:inherit;color:var(--ink);border:1px solid #a9bbc6;border-radius:7px;padding:7px 9px;background:#fff;max-width:100%}button{font:inherit;font-size:14px;font-weight:600;border:1px solid #a7bcc5;background:#fff;color:var(--ink);border-radius:7px;padding:8px 12px;cursor:pointer}button:hover{background:#eef5f6}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:var(--teal);border-color:var(--teal);color:white}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #4a86bc;outline-offset:3px}.preview-text{min-height:72px;border-left:4px solid var(--amber);padding:8px 12px;background:#fff8ea;font-size:14px;margin-top:8px}.choice-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.choice-list button{font-size:13px;padding:6px 10px}.readback{margin-top:18px}.readback .state{font:600 22px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--teal);overflow-wrap:anywhere}.readgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.metric{padding:10px 12px;background:#f3f7f8;border-radius:8px}.metric b{display:block;font-size:17px}.metric span{font-size:12px;color:var(--muted)}.status{margin:14px 0 0;padding:10px 13px;background:#e7f3ee;border-radius:8px;color:#1b5f4e;font-size:14px}.status.error{background:#fff0ec;color:#963c20}.status.neutral{background:#eef3f7;color:#3e6076}.details{margin-top:18px}details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:12px}summary{cursor:pointer;font-weight:700}.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f4f7f8;border-radius:7px;padding:12px}.constraints{border-collapse:collapse;margin-top:12px;width:100%;max-width:520px}.constraints th,.constraints td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px}.constraints th{font-size:12px;color:var(--muted)}.constraints input{width:18px;height:18px;vertical-align:middle}.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}.key{display:inline-block;width:22px;border-top:4px solid var(--teal);vertical-align:middle;margin-right:5px}.key.absent{border-top:2px dashed #9cabb7}.key.goal{border-top:3px dashed var(--amber)}.task{font-size:14px;padding:8px 11px;background:#e9f4f2;border-radius:7px;margin-bottom:10px}.empty{fill:#657e8b;font-size:15px;text-anchor:middle}.hidden{display:none!important}footer{margin-top:20px;color:var(--muted);font-size:12px}.native-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.native-row input{flex:1;min-width:210px}#chosen-effect{font-weight:650}.hint{padding:10px;background:#f5f7f9;border-radius:7px}.ledger{margin:12px 0 0;padding-left:20px;font-size:14px}.ledger li{margin:5px 0}
+@media(max-width:760px){main{padding:18px 12px 32px}.grid{grid-template-columns:1fr}.instructions{grid-template-columns:1fr;gap:7px}.step{padding:9px 12px}.readgrid{grid-template-columns:1fr}.card{padding:15px}.diagram{max-height:440px}.cardhead{gap:8px}.badge{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Q188 · An operable mathematical figure</div><h1>Move the gap, change the tree</h1><p class="lead">Keep five vertices connected with exactly four edges. Choose an absent edge to add; the figure derives a cycle and lets you choose which existing edge to release.</p></header>
+<div class="task"><strong>Initial intent:</strong> obtain a direct A–E connection. The brief does not say which existing connection to give up.</div>
+<section class="instructions" aria-label="Operating instructions">
+<div class="step"><strong>1 · Choose an addition</strong>Select a dashed edge in the left drawing, or use its menu. The initial choice is AE.</div>
+<div class="step"><strong>2 · Predict the exchange</strong>Inspect the derived cycle. Moving its gap to an edge removes that edge and adds the chosen one. All other memberships stay fixed.</div>
+<div class="step"><strong>3 · Place the gap</strong>Drag the amber GAP onto a green − slot and release. Clicking a slot or its button performs the same exact change.</div>
+</section>
+<section class="grid">
+<article class="card"><div class="cardhead"><div><h2>Current native tree</h2><p class="small">Solid edges belong to T. Dashed edges do not. Only labelled circles are vertices; crossing strokes do not join.</p></div><span id="tree-badge" class="badge">Legal tree</span></div>
+<svg id="native-svg" class="diagram" viewBox="0 0 500 400" aria-label="Current spanning tree and absent available edges" role="img"></svg>
+<div class="legend"><span><i class="key"></i>present</span><span><i class="key absent"></i>absent</span><span><i class="key goal"></i>chosen addition</span></div>
+<div class="controls"><label for="edge-select">Add edge</label><select id="edge-select"></select><button id="choose-edge" type="button">Derive choices</button></div>
+</article>
+<article class="card"><div class="cardhead"><div><h2>Derived cycle</h2><p id="cycle-subtitle" class="small">One missing edge; choose where the gap goes.</p></div><span id="chart-badge" class="badge wait">Choice required</span></div>
+<svg id="cycle-svg" class="diagram" viewBox="0 0 500 400" aria-label="Drag the cycle gap to an eligible edge" role="group"></svg>
+<div id="preview" class="preview-text" aria-live="polite"></div>
+<div id="choice-list" class="choice-list" aria-label="Equivalent exact exchange buttons"></div>
+<p class="small">Native T stays fixed while you drag. A valid drop commits one discrete replacement. No intermediate tree is asserted.</p>
+</article>
+</section>
+<section class="card readback" aria-label="Exact native readback"><div class="cardhead"><h2>Read the result in native terms</h2><span id="goal-badge" class="badge wait">AE absent</span></div><div id="state-readback" class="state"></div><div class="readgrid"><div class="metric"><b id="structure-readback"></b><span>native legality</span></div><div class="metric"><b id="degree-readback"></b><span>degrees in vertex order A, B, C, D, E</span></div><div class="metric"><b id="restriction-readback"></b><span>active required / forbidden edge counts</span></div></div><div id="status" class="status neutral" role="status" aria-live="polite"></div><div class="controls"><button id="undo" type="button">Undo native change</button><button id="reset" type="button">Reset baseline</button><button id="alternate" type="button">Use another legal tree</button></div></section>
+<section class="details">
+<details><summary>Why this control follows from this brief</summary><p class="small">All transitions between legal spanning trees are authorized. The interface adds a declared locality policy: retain every solution whose set of changed native edge memberships is inclusion-minimal. This policy chooses the scale of an edit; it does not choose your resulting tree.</p><div id="derivation"></div><p class="small">The engine enumerates native legal edge sets and computes those minimal changed supports. It then reconstructs the cycle from endpoint incidence. Its cyclic order determines the polygon and gap locations. The renderer supplies spacing, typography, colors, pointing and dragging.</p></details>
+<details><summary>Change the native restrictions</summary><p class="small">Required edges must belong to every state; forbidden edges must not. Applying restrictions is refused if the current tree would violate them. These are explicit changes to the brief, distinct from the interface's minimal-support policy.</p><table class="constraints"><thead><tr><th>Edge</th><th>Required</th><th>Forbidden</th></tr></thead><tbody id="constraints-body"></tbody></table><div class="controls"><button id="apply-constraints" class="primary" type="button">Apply restrictions</button><button id="clear-constraints" type="button">Clear restrictions</button></div></details>
+<details><summary>Specify another starting tree exactly</summary><p class="small">Enter four distinct edge IDs. The native checker rejects disconnection, unknown or repeated IDs, and violations of active restrictions. This symbolic editor is an explicit alternative to the gap interaction.</p><div class="native-row"><input id="state-input" type="text" value="AB BC CD DE" aria-label="Exact native tree edge IDs"><button id="import-state" type="button">Load starting tree</button></div></details>
+<details><summary>Physical resolution and native semantics</summary><ul class="ledger"><li>Only the displayed finite edge sets are native states. Floating-point screen positions never become native numerical values.</li><li>A drop is accepted within 31 SVG units of one eligible slot. At a rendered diagram width of w CSS pixels, that radius is 31w/500 CSS pixels. Slots are visually separated; clicking the labelled buttons supplies an exact equivalent.</li><li>If the pointer is outside every eligible slot, the tree stays fixed. If restrictions change during a drag, the stale gesture is rejected.</li><li>One commit adds one absent edge and removes one present edge. It preserves connectedness, acyclicity, edge count and every membership outside those two edges.</li><li>Drag geometry is a preview of a proposed discrete action. Moving a vertex label or selecting a dashed edge does not change the native tree.</li></ul></details>
+</section>
+<footer>Standalone figure · Exact finite states · No network requests, target-state answer table, or prerecorded animation.</footer>
+</main>
+<script>
+'use strict';
+(() => {
+const baseline = {
+ vertices:['A','B','C','D','E'],
+ edges:[{id:'AB',ends:['A','B']},{id:'BC',ends:['B','C']},{id:'CD',ends:['C','D']},{id:'DE',ends:['D','E']},{id:'AC',ends:['A','C']},{id:'BD',ends:['B','D']},{id:'CE',ends:['C','E']},{id:'AE',ends:['A','E']}],
+ required:[], forbidden:[], purpose:'AE', initialMask:15
+};
+const copy = value => JSON.parse(JSON.stringify(value));
+const popcount = value => { let count=0; for(let v=value; v; v&=v-1)count++; return count; };
+const edgeBit = (id,m) => {const i=m.edges.findIndex(e=>e.id===id);return i<0?null:2**i;};
+const names = (mask,m) => m.edges.filter((_,i)=>(mask&2**i)!==0).map(e=>e.id);
+function validateModel(m){
+ const errors=[];
+ if(!m||!Array.isArray(m.vertices)||!Array.isArray(m.edges))return {valid:false,errors:['Model must provide vertex and edge arrays.']};
+ if(m.vertices.length<1||m.vertices.some(v=>typeof v!=='string'||!v.length)||new Set(m.vertices).size!==m.vertices.length)errors.push('Vertex labels must be distinct nonempty strings.');
+ if(m.edges.length>20)errors.push('Exact enumeration supports at most 20 edges.');
+ const ids=new Set(),pairs=new Set();
+ for(const e of m.edges){
+  if(!e||typeof e.id!=='string'||!e.id.length||ids.has(e.id)){errors.push('Edge IDs must be distinct nonempty strings.');continue;}
+  ids.add(e.id);
+  if(!Array.isArray(e.ends)||e.ends.length!==2||e.ends[0]===e.ends[1]||e.ends.some(v=>!m.vertices.includes(v))){errors.push('Every edge must join two distinct declared vertices.');continue;}
+  const key=JSON.stringify([...e.ends].sort());if(pairs.has(key))errors.push('Parallel edges are outside this simple-graph model.');pairs.add(key);
+ }
+ for(const name of ['required','forbidden']){
+  if(!Array.isArray(m[name]))errors.push(name+' must be an array.');
+  else if(m[name].some(id=>typeof id!=='string'||!ids.has(id))||new Set(m[name]).size!==m[name].length)errors.push(name+' IDs must be distinct declared edges.');
+ }
+ if(Array.isArray(m.required)&&Array.isArray(m.forbidden)&&m.required.some(id=>m.forbidden.includes(id)))errors.push('An edge cannot be both required and forbidden.');
+ return {valid:errors.length===0,errors};
+}
+function validateState(mask,m=baseline){
+ const mv=validateModel(m);
+ if(!mv.valid)return {valid:false,connected:false,acyclic:false,edgeCount:null,degree:{},violations:mv.errors};
+ if(!Number.isSafeInteger(mask)||mask<0||mask>=2**m.edges.length)return {valid:false,connected:false,acyclic:false,edgeCount:null,degree:{},violations:['State mask must be an integer in the declared edge range.']};
+ const parent=new Map(m.vertices.map(v=>[v,v])), degree=Object.fromEntries(m.vertices.map(v=>[v,0]));
+ const find=v=>{while(parent.get(v)!==v)v=parent.get(v);return v;};
+ let acyclic=true;
+ m.edges.forEach((e,i)=>{if(mask&2**i){const [a,b]=e.ends;degree[a]++;degree[b]++;const ra=find(a),rb=find(b);if(ra===rb)acyclic=false;else parent.set(ra,rb);}});
+ const connected=m.vertices.every(v=>find(v)===find(m.vertices[0]));
+ const edgeCount=popcount(mask),violations=[];
+ if(!connected)violations.push('The graph is disconnected.');
+ if(!acyclic)violations.push('The graph has a cycle.');
+ if(edgeCount!==m.vertices.length-1)violations.push('A spanning tree must have '+(m.vertices.length-1)+' edges.');
+ for(const e of m.required)if(!(mask&edgeBit(e,m)))violations.push('Required edge '+e+' is absent.');
+ for(const e of m.forbidden)if(mask&edgeBit(e,m))violations.push('Forbidden edge '+e+' is present.');
+ return {valid:violations.length===0,connected,acyclic,edgeCount,degree,violations};
+}
+function enumerate(m=baseline){
+ const v=validateModel(m);if(!v.valid)throw new Error(v.errors.join(' '));
+ const out=[];for(let mask=0;mask<2**m.edges.length;mask++)if(popcount(mask)===m.vertices.length-1&&validateState(mask,m).valid)out.push(mask);return out;
+}
+function minimalCompletions(mask,desiredEdge,m=baseline){
+ if(!validateState(mask,m).valid)throw new Error('Initial state is not legal.');
+ const bit=edgeBit(desiredEdge,m);if(bit===null)throw new Error('Unknown desired edge.');
+ const all=enumerate(m).filter(t=>(t&bit)!==0).map(t=>({mask:t,deltaMask:mask^t}));
+ return all.filter(a=>!all.some(b=>b.deltaMask!==a.deltaMask&&(b.deltaMask&a.deltaMask)===b.deltaMask)).map(a=>({...a,added:names(a.mask&~mask,m),removed:names(mask&~a.mask,m)}));
+}
+function deriveCycle(mask,desiredEdge,m=baseline){
+ const core={...m,required:[],forbidden:[]};
+ if(!validateState(mask,core).valid)throw new Error('Cycle derivation requires a spanning tree.');
+ const edge=m.edges.find(e=>e.id===desiredEdge);if(!edge)throw new Error('Unknown desired edge.');
+ const bit=edgeBit(desiredEdge,m);if(mask&bit)return null;
+ const adjacency=new Map(m.vertices.map(v=>[v,[]]));
+ m.edges.forEach((e,i)=>{if(mask&2**i){adjacency.get(e.ends[0]).push({v:e.ends[1],id:e.id});adjacency.get(e.ends[1]).push({v:e.ends[0],id:e.id});}});
+ const [start,end]=edge.ends,queue=[start],seen=new Set([start]),previous=new Map();
+ for(let j=0;j<queue.length&&!seen.has(end);j++)for(const step of adjacency.get(queue[j]))if(!seen.has(step.v)){seen.add(step.v);previous.set(step.v,{v:queue[j],id:step.id});queue.push(step.v);}
+ if(!seen.has(end))throw new Error('Tree path was not found.');
+ const vertices=[end],edges=[];let v=end;
+ while(v!==start){const p=previous.get(v);edges.push(p.id);v=p.v;vertices.push(v);}
+ vertices.reverse();edges.reverse();edges.push(desiredEdge);
+ return {vertices,edges,unionMask:mask|bit};
+}
+let model=copy(baseline),state=baseline.initialMask,selected='AE',chart=null,version=0,history=[],drag=null,previewEdge=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ns='http://www.w3.org/2000/svg';
+function el(name,attrs={},children=[]){const e=document.createElementNS(ns,name);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);for(const child of children)e.append(typeof child==='string'?document.createTextNode(child):child);return e;}
+function message(text,kind='neutral'){$('status').textContent=text;$('status').className='status '+kind;}
+function getState(){const validity=validateState(state,model);return {mask:state,edges:names(state,model),version,goalEdge:model.purpose,goalSatisfied:Boolean(state&edgeBit(model.purpose,model)),...validity,required:[...model.required],forbidden:[...model.forbidden]};}
+function buildChart(){
+ if(selected===null)return null;
+ const bit=edgeBit(selected,model);
+ if(bit===null)return {status:'blocked',selectedEdge:selected,reason:'Unknown selected edge.'};
+ if(state&bit)return {status:'satisfied',selectedEdge:selected,reason:selected+' already belongs to the tree.'};
+ const minimal=minimalCompletions(state,selected,model),cycle=deriveCycle(state,selected,model);
+ const result={selectedEdge:selected,baseMask:state,version,unionMask:cycle.unionMask,cycleVertices:cycle.vertices,cycleEdges:cycle.edges,minimalSupports:minimal,candidateMasks:minimal.map(a=>a.mask),eligibleRemovals:[],blockedSlots:[],status:'ready'};
+ if(!minimal.length){result.status='blocked';result.reason='No legal tree under the active restrictions can include '+selected+'.';}
+ else if(minimal.some(a=>a.added.length!==1||a.added[0]!==selected||a.removed.length!==1)){result.status='unsupported';result.reason='Minimal changes are not single exchanges. This cycle control is not warranted.';}
+ else result.eligibleRemovals=minimal.map(a=>a.removed[0]);
+ for(const id of cycle.edges){
+  if(id===selected)continue;
+  if(!result.eligibleRemovals.includes(id)){
+   const check=validateState(cycle.unionMask&~edgeBit(id,model),model);
+   result.blockedSlots.push({edge:id,reason:check.violations.join(' ')||'Not an inclusion-minimal authorized completion.'});
+  }
+ }
+ return result;
+}
+function selectEdge(id){
+ if(typeof id!=='string'||edgeBit(id,model)===null){message('Unknown edge ID. No native change.','error');return {ok:false,reason:'unknown-edge'};}
+ if(state&edgeBit(id,model)){message(id+' already belongs to T. Choose an absent edge.','error');return {ok:false,reason:'already-present'};}
+ selected=id;drag=null;previewEdge=null;render();message('Chosen addition '+id+'. Inspect every eligible removal before committing.');return {ok:true,chart:copy(chart)};
+}
+function commitRemoval(id,expectedVersion=version){
+ if(expectedVersion!==version){message('The state or restrictions changed during this action. Start a new gesture.','error');return {ok:false,reason:'stale-gesture'};}
+ chart=buildChart();
+ if(!chart||chart.status!=='ready'||!chart.eligibleRemovals.includes(id)){message('That removal is not an eligible completion. T is unchanged.','error');return {ok:false,reason:'ineligible-removal'};}
+ const before=state,added=selected,next=chart.unionMask&~edgeBit(id,model),check=validateState(next,model);
+ if(!check.valid){message(check.violations.join(' '),'error');return {ok:false,reason:'native-check',violations:check.violations};}
+ history.push(state);state=next;version++;selected=null;drag=null;previewEdge=null;render();message('Committed: added '+added+'; removed '+id+'. Every other edge membership is unchanged.','');return {ok:true,before,after:state,added,removed:id,state:getState()};
+}
+function stateMask(input,m=model){
+ if(Number.isSafeInteger(input)&&input>=0&&input<2**m.edges.length)return {ok:true,mask:input};
+ if(!Array.isArray(input))return {ok:false,reason:'Use a valid integer mask or an array of edge IDs.'};
+ if(input.some(id=>typeof id!=='string'||edgeBit(id,m)===null))return {ok:false,reason:'Every state entry must be a declared edge ID.'};
+ if(new Set(input).size!==input.length)return {ok:false,reason:'Repeated edge IDs are rejected.'};
+ return {ok:true,mask:input.reduce((a,id)=>a|edgeBit(id,m),0)};
+}
+function setState(input){
+ const p=stateMask(input);if(!p.ok){message(p.reason,'error');return p;}
+ const check=validateState(p.mask,model);if(!check.valid){message(check.violations.join(' ')+' T is unchanged.','error');return {ok:false,reason:'illegal-state',violations:check.violations};}
+ if(p.mask!==state)history.push(state);state=p.mask;version++;selected=null;drag=null;previewEdge=null;render();message('Loaded the explicitly supplied legal starting tree.');return {ok:true,state:getState()};
+}
+function setConstraints(required,forbidden){
+ if(arguments.length===1&&required&&typeof required==='object'&&!Array.isArray(required)){forbidden=required.forbidden;required=required.required;}
+ const proposal={...model,required:copy(required??null),forbidden:copy(forbidden??null)},valid=validateModel(proposal);
+ if(!valid.valid){message(valid.errors.join(' ')+' Restrictions are unchanged.','error');return {ok:false,reason:'invalid-restrictions',violations:valid.errors};}
+ const check=validateState(state,proposal);if(!check.valid){message('Restrictions rejected: '+check.violations.join(' ')+' Current T is unchanged.','error');return {ok:false,reason:'current-state-violates-restrictions',violations:check.violations};}
+ model=proposal;version++;history=[];drag=null;previewEdge=null;render();message('Applied explicit native restrictions; all choices were derived again.');return {ok:true,state:getState(),chart:copy(chart)};
+}
+function reset(){model=copy(baseline);state=baseline.initialMask;selected='AE';version++;history=[];drag=null;previewEdge=null;render();message('Baseline restored. AE is selected; you choose which existing edge to release.');return {ok:true,state:getState(),chart:copy(chart)};}
+function undo(){
+ if(!history.length)return {ok:false,reason:'empty-history'};
+ const next=history[history.length-1];if(!validateState(next,model).valid){message('The previous state no longer satisfies the restrictions.','error');return {ok:false,reason:'restricted-history'};}
+ history.pop();state=next;version++;selected=null;drag=null;previewEdge=null;render();message('Restored the preceding native tree.');return {ok:true,state:getState()};
+}
+function cyclePoints(){
+ if(!chart?.cycleVertices)return [];
+ const n=chart.cycleVertices.length,r=n===3?145:150;
+ return chart.cycleVertices.map((v,i)=>({id:v,x:250+r*Math.cos(-Math.PI/2+2*Math.PI*i/n),y:202+r*Math.sin(-Math.PI/2+2*Math.PI*i/n)}));
+}
+function slotPoints(){const ps=cyclePoints();return ps.map((p,i)=>({edge:chart.cycleEdges[i],x:(p.x+ps[(i+1)%ps.length].x)/2,y:(p.y+ps[(i+1)%ps.length].y)/2}));}
+function showPreview(id=null){
+ previewEdge=id;
+ if(!chart){$('preview').textContent='Choose another absent edge in the native drawing to derive a new cycle. The current edge set below is the committed result.';return;}
+ if(chart.status!=='ready'){$('preview').textContent=chart.reason;return;}
+ if(!id){$('preview').textContent=chart.eligibleRemovals.length+' eligible removal'+(chart.eligibleRemovals.length===1?'':'s')+'. Drag the GAP to a green − slot. Hover or focus a slot to read the exact effect before committing.';return;}
+ if(!chart.eligibleRemovals.includes(id)){
+  const reason=chart.blockedSlots.find(s=>s.edge===id)?.reason;
+  $('preview').textContent=reason||'This is the current gap. No addition has committed.';return;
+ }
+ const next=chart.unionMask&~edgeBit(id,model),check=validateState(next,model);
+ $('preview').innerHTML='<span id="chosen-effect">If committed: add '+esc(selected)+', remove '+esc(id)+'.</span> The resulting tree has degrees ('+Object.values(check.degree).join(', ')+') and remains connected with four edges. T is still unchanged.';
+ for(const node of $('cycle-svg').querySelectorAll('[data-slot]'))node.classList.toggle('preview',node.getAttribute('data-slot')===id);
+}
+function renderNative(){
+ const svg=$('native-svg');svg.replaceChildren();
+ const positions=new Map(model.vertices.map((v,i)=>[v,{x:250+155*Math.cos(-Math.PI/2+2*Math.PI*i/model.vertices.length),y:200+155*Math.sin(-Math.PI/2+2*Math.PI*i/model.vertices.length)}]));
+ for(let i=0;i<model.edges.length;i++){
+  const e=model.edges[i],[a,b]=e.ends.map(v=>positions.get(v)),present=Boolean(state&2**i),g=el('g',{class:'native-edge'+(present?' present':'')+(selected===e.id?' wanted':'')+(model.forbidden.includes(e.id)?' forbidden':''),'data-native-edge':e.id,tabindex:present?'-1':'0',role:'button','aria-label':present?e.id+' is present':'Choose absent edge '+e.id});
+  g.append(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y}));
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,off=14;
+  g.append(el('text',{x:mx+(mx-250)*.07,y:my+(my-200)*.07-off/2,'text-anchor':'middle'},[e.id+(model.required.includes(e.id)?' •':'')+(model.forbidden.includes(e.id)?' ×':'')]));
+  if(!present){g.addEventListener('click',()=>selectEdge(e.id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectEdge(e.id);}});}
+  svg.append(g);
+ }
+ for(const [id,p]of positions){svg.append(el('g',{class:'native-vertex'},[el('circle',{cx:p.x,cy:p.y,r:19}),el('text',{x:p.x,y:p.y},[id])]));}
+ const available=model.edges.filter((e,i)=>!(state&2**i));$('edge-select').innerHTML=available.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.id)+(model.forbidden.includes(e.id)?' — forbidden':'')+'</option>').join('');
+ if(selected&&available.some(e=>e.id===selected))$('edge-select').value=selected;
+ $('choose-edge').disabled=!available.length;
+}
+function renderCycle(){
+ const svg=$('cycle-svg');svg.replaceChildren();$('choice-list').replaceChildren();
+ if(!chart){svg.append(el('text',{x:250,y:180,class:'empty'},['The native change has committed.']),el('text',{x:250,y:208,class:'empty'},['Choose another absent edge to continue.']));$('chart-badge').textContent='Ready for another edit';$('chart-badge').className='badge';$('cycle-subtitle').textContent='A new chart will be derived from the current tree.';showPreview();return;}
+ $('cycle-subtitle').textContent=chart.status==='ready'?'Add '+selected+' by moving its gap to one chosen edge.':chart.reason;
+ $('chart-badge').textContent=chart.status==='ready'?chart.eligibleRemovals.length+' choice'+(chart.eligibleRemovals.length===1?'':'s'):'Action unavailable';$('chart-badge').className='badge '+(chart.status==='ready'?'wait':'error');
+ const ps=cyclePoints(),slots=slotPoints();
+ for(let i=0;i<ps.length;i++){
+  const p=ps[i],q=ps[(i+1)%ps.length],id=chart.cycleEdges[i],s=slots[i],eligible=chart.eligibleRemovals.includes(id),absent=id===selected;
+  svg.append(el('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,class:'cycle-edge'+(absent?' absent':!eligible?' blocked':'')}));
+  const factor=1.34,tx=250+(s.x-250)*factor,ty=202+(s.y-202)*factor;
+  svg.append(el('text',{x:tx,y:ty,class:'cycle-label'},[id]));
+  if(!absent){
+   const slot=el('g',{class:'slot'+(!eligible?' blocked':''),transform:'translate('+s.x+' '+s.y+')','data-slot':id,tabindex:'0',role:'button','aria-disabled':String(!eligible),'aria-label':eligible?'Add '+selected+' and remove '+id:'Removal '+id+' unavailable'});
+   slot.append(el('circle',{r:20}),el('text',{x:0,y:0},[eligible?'−':'×']));
+   slot.addEventListener('mouseenter',()=>showPreview(id));slot.addEventListener('focus',()=>showPreview(id));slot.addEventListener('mouseleave',()=>{if(!drag)showPreview();});
+   slot.addEventListener('click',()=>eligible?commitRemoval(id):showPreview(id));
+   slot.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(eligible)commitRemoval(id);else showPreview(id);}});
+   svg.append(slot);
+  }
+ }
+ for(const p of ps)svg.append(el('g',{class:'cycle-vertex'},[el('circle',{cx:p.x,cy:p.y,r:16}),el('text',{x:p.x,y:p.y},[p.id])]));
+ const home=slots.find(s=>s.edge===selected);
+ if(home){
+  const gap=el('g',{id:'gap-handle',transform:'translate('+home.x+' '+home.y+')',role:'button',tabindex:'0','data-edge':selected,'aria-label':'Drag gap from '+selected+' onto an eligible removal slot'});
+  gap.append(el('rect',{x:-26,y:-18,width:52,height:36,rx:8}),el('text',{x:0,y:0},['GAP']));
+  gap.addEventListener('pointerdown',ev=>{if(chart.status!=='ready')return;ev.preventDefault();drag={pointer:ev.pointerId,version,home};svg.setPointerCapture(ev.pointerId);gap.style.opacity='.85';message('Preview only: the native tree remains fixed until an eligible drop.');});
+  gap.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();$('choice-list').querySelector('button')?.focus();}});
+  svg.append(gap);
+ }
+ for(const id of chart.eligibleRemovals){const b=document.createElement('button');b.type='button';b.textContent='Remove '+id;b.setAttribute('data-remove',id);b.setAttribute('aria-label','Add '+selected+' and remove '+id);b.addEventListener('mouseenter',()=>showPreview(id));b.addEventListener('focus',()=>showPreview(id));b.addEventListener('mouseleave',()=>{if(!drag)showPreview();});b.addEventListener('click',()=>commitRemoval(id));$('choice-list').append(b);}
+ showPreview();
+}
+function renderReadback(){
+ const s=getState();$('state-readback').textContent='T = {'+s.edges.join(', ')+'}';$('state-input').value=s.edges.join(' ');
+ $('structure-readback').textContent=s.edgeCount+' edges · connected · acyclic';$('degree-readback').textContent='('+model.vertices.map(v=>s.degree[v]).join(', ')+')';$('restriction-readback').textContent=model.required.length+' required / '+model.forbidden.length+' forbidden';
+ $('goal-badge').textContent=s.goalSatisfied?'AE present — initial intent met':'AE absent — initial intent unmet';$('goal-badge').className='badge '+(s.goalSatisfied?'':'wait');$('undo').disabled=history.length===0;
+ $('constraints-body').innerHTML=model.edges.map(e=>'<tr><td>'+esc(e.id)+'</td><td><input type="checkbox" data-required="'+esc(e.id)+'" aria-label="Require '+esc(e.id)+'"'+(model.required.includes(e.id)?' checked':'')+'></td><td><input type="checkbox" data-forbidden="'+esc(e.id)+'" aria-label="Forbid '+esc(e.id)+'"'+(model.forbidden.includes(e.id)?' checked':'')+'></td></tr>').join('');
+}
+function renderDerivation(){
+ if(!chart){$('derivation').innerHTML='<p class="small">Select an absent edge to compute its minimal changes and incidence cycle.</p>';return;}
+ const supports=chart.minimalSupports.map(a=>'{'+names(a.deltaMask,model).join(', ')+'}');
+ $('derivation').innerHTML='<p><strong>Requested native membership:</strong> '+esc(selected)+' ∈ T′.</p><p><strong>All inclusion-minimal changed supports:</strong> <span class="mono">'+(supports.length?supports.map(esc).join(' ; '):'none')+'</span>.</p><p><strong>Cycle from native incidence:</strong> <span class="mono">'+esc(chart.cycleVertices.concat(chart.cycleVertices[0]).join(' → '))+'</span>.</p><p><strong>Readback rule for gap f:</strong> <span class="mono">T′ = (T ∪ {'+esc(selected)+'}) ∖ {f}</span>. An eligible slot denotes a legal native tree, not a solver-selected preferred answer.</p>';
+}
+function render(){chart=buildChart();renderNative();renderCycle();renderReadback();renderDerivation();}
+function svgPoint(ev){const p=$('cycle-svg').createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform($('cycle-svg').getScreenCTM().inverse());}
+function nearestSlot(p){
+ if(!chart)return null;
+ let best=null,distance=31;
+ for(const s of slotPoints())if(chart.eligibleRemovals.includes(s.edge)){const d=Math.hypot(s.x-p.x,s.y-p.y);if(d<=distance){best=s;distance=d;}}
+ return best;
+}
+$('cycle-svg').addEventListener('pointermove',ev=>{if(!drag||drag.pointer!==ev.pointerId)return;const p=svgPoint(ev),gap=$('gap-handle');gap?.setAttribute('transform','translate('+p.x+' '+p.y+')');const target=nearestSlot(p);showPreview(target?.edge??null);});
+$('cycle-svg').addEventListener('pointerup',ev=>{
+ if(!drag||drag.pointer!==ev.pointerId)return;
+ const p=svgPoint(ev),target=nearestSlot(p),old=drag;drag=null;
+ try{$('cycle-svg').releasePointerCapture(ev.pointerId);}catch(_e){}
+ if(target)commitRemoval(target.edge,old.version);
+ else{renderCycle();message('Drop cancelled: no eligible slot was selected. T is unchanged.');}
+});
+$('cycle-svg').addEventListener('pointercancel',()=>{if(drag){drag=null;renderCycle();message('Gesture cancelled. T is unchanged.');}});
+$('choose-edge').addEventListener('click',()=>selectEdge($('edge-select').value));
+$('edge-select').addEventListener('change',()=>selectEdge($('edge-select').value));
+$('reset').addEventListener('click',reset);$('undo').addEventListener('click',undo);
+$('alternate').addEventListener('click',()=>{const legal=enumerate(model),at=legal.indexOf(state);if(legal.length<2){message('The restrictions leave no other legal tree.','error');return;}setState(legal[(at+1)%legal.length]);});
+$('apply-constraints').addEventListener('click',()=>setConstraints([...document.querySelectorAll('[data-required]:checked')].map(n=>n.dataset.required),[...document.querySelectorAll('[data-forbidden]:checked')].map(n=>n.dataset.forbidden)));
+$('clear-constraints').addEventListener('click',()=>setConstraints([],[]));
+$('import-state').addEventListener('click',()=>{const raw=$('state-input').value.trim();let input;try{input=raw.startsWith('[')?JSON.parse(raw):raw.split(/[\s,;{}]+/).filter(Boolean);}catch(_e){message('Invalid JSON array. T is unchanged.','error');return;}setState(input);});
+window.Q188=Object.freeze({getState:()=>copy(getState()),getModel:()=>copy(model),getChart:()=>copy(chart),validateModel,validateState,enumerate,minimalCompletions,deriveCycle,selectEdge,commitRemoval,setState,setConstraints,reset,undo});
+render();message('AE is selected. Four inclusion-minimal outcomes remain; choose which existing edge to release.');
+})();
+</script>
+</body>
+</html>

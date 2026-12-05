@@ -1,0 +1,239 @@
+{
+  "status": "unreachable",
+  "construction": "positive_integer_thresholds",
+  "certificate": {
+    "modulus": 6,
+    "thresholds": [
+      0,
+      49,
+      20,
+      9,
+      40,
+      29
+    ],
+    "predecessors": [
+      null,
+      {
+        "residue": 5,
+        "increment": 2
+      },
+      {
+        "residue": 0,
+        "increment": 2
+      },
+      {
+        "residue": 0,
+        "increment": 1
+      },
+      {
+        "residue": 2,
+        "increment": 2
+      },
+      {
+        "residue": 3,
+        "increment": 2
+      }
+    ],
+    "reachable_residues": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "bellman": [
+      {
+        "source": 0,
+        "increment": 0,
+        "destination": 0,
+        "source_reachable": true,
+        "slack": 6
+      },
+      {
+        "source": 0,
+        "increment": 1,
+        "destination": 3,
+        "source_reachable": true,
+        "slack": 0
+      },
+      {
+        "source": 0,
+        "increment": 2,
+        "destination": 2,
+        "source_reachable": true,
+        "slack": 0
+      },
+      {
+        "source": 1,
+        "increment": 0,
+        "destination": 1,
+        "source_reachable": true,
+        "slack": 6
+      },
+      {
+        "source": 1,
+        "increment": 1,
+        "destination": 4,
+        "source_reachable": true,
+        "slack": 18
+      },
+      {
+        "source": 1,
+        "increment": 2,
+        "destination": 3,
+        "source_reachable": true,
+        "slack": 60
+      },
+      {
+        "source": 2,
+        "increment": 0,
+        "destination": 2,
+        "source_reachable": true,
+        "slack": 6
+      },
+      {
+        "source": 2,
+        "increment": 1,
+        "destination": 5,
+        "source_reachable": true,
+        "slack": 0
+      },
+      {
+        "source": 2,
+        "increment": 2,
+        "destination": 4,
+        "source_reachable": true,
+        "slack": 0
+      },
+      {
+        "source": 3,
+        "increment": 0,
+        "destination": 3,
+        "source_reachable": true,
+        "slack": 6
+      },
+      {
+        "source": 3,
+        "increment": 1,
+        "destination": 0,
+        "source_reachable": true,
+        "slack": 18
+      },
+      {
+        "source": 3,
+        "increment": 2,
+        "destination": 5,
+        "source_reachable": true,
+        "slack": 0
+      },
+      {
+        "source": 4,
+        "increment": 0,
+        "destination": 4,
+        "source_reachable": true,
+        "slack": 6
+      },
+      {
+        "source": 4,
+        "increment": 1,
+        "destination": 1,
+        "source_reachable": true,
+        "slack": 0
+      },
+      {
+        "source": 4,
+        "increment": 2,
+        "destination": 0,
+        "source_reachable": true,
+        "slack": 60
+      },
+      {
+        "source": 5,
+        "increment": 0,
+        "destination": 5,
+        "source_reachable": true,
+        "slack": 6
+      },
+      {
+        "source": 5,
+        "increment": 1,
+        "destination": 2,
+        "source_reachable": true,
+        "slack": 18
+      },
+      {
+        "source": 5,
+        "increment": 2,
+        "destination": 1,
+        "source_reachable": true,
+        "slack": 0
+      }
+    ],
+    "target_displacement": "43",
+    "target_residue": 1,
+    "witness": null,
+    "obstruction": {
+      "kind": "below_threshold",
+      "residue": 1,
+      "target_value": 43,
+      "threshold": 49,
+      "shortfall": 6
+    }
+  },
+  "meaning": {
+    "column": "column r denotes displacements congruent to r modulo min(increments)",
+    "threshold": "the first reachable displacement in column r; null denotes an unreachable residue",
+    "upward_progression": "w_r + modulus*N, not an interval of real numbers",
+    "height": "ordinary numerical order; the target must be integral and at or above its threshold",
+    "predecessor_edge": "one supplied increment realizes the equality between predecessor distance and threshold",
+    "bellman_comparison": "every finite threshold plus every supplied increment is at or above the destination threshold",
+    "witness": "entry j is the nonnegative integer number of uses of increments[j]",
+    "precision": "rank-compressed height preserves order only; exact labels and arithmetic certify each addition"
+  },
+  "counters": {
+    "heap_entries_popped": 6,
+    "stale_heap_entries": 0,
+    "residues_processed": 6,
+    "edges_scanned": 18,
+    "distance_updates": 5,
+    "bellman_rows": 18
+  },
+  "bounds": {
+    "residue_columns": 6,
+    "reachable_columns": 6,
+    "directed_edges": 18,
+    "shortest_path_edges_at_most": 5,
+    "finite_threshold_at_most": 100,
+    "witness_coefficients": 3
+  },
+  "schema": "q187-arithmetic-certificate-v1",
+  "native": {
+    "increments": [
+      [
+        "6"
+      ],
+      [
+        "9"
+      ],
+      [
+        "20"
+      ]
+    ],
+    "start": [
+      "0"
+    ],
+    "target": [
+      "43"
+    ],
+    "coefficients": "N"
+  },
+  "label_resources": {
+    "scope": "numeric scalar entries in native plus certificate, including repeated entries",
+    "numeric_scalar_entries": 106,
+    "maximum_numerator_bits": 6,
+    "maximum_denominator_bits": 1,
+    "maximum_exact_label_characters": 2,
+    "total_exact_label_characters": 120
+  }
+}

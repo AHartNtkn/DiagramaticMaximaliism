@@ -1,0 +1,3359 @@
+{
+  "status": "all assertions passed",
+  "verification_only_written_after_trial": true,
+  "method": {
+    "frozen": true,
+    "manifest_sha256": "e6d60a4d221ef7c0036a6bb91727a585a6682320fe705e4b58520a36d5e77a2c",
+    "unchanged": true,
+    "mismatches": []
+  },
+  "target_commitment_sha256": "49fb0800c68f8ef2748e0700845de83c995218908d13ac90cc14437deb932bc5",
+  "native_checker": "target/private/check_native.py",
+  "native_assignments_checked": 32,
+  "native_answers_checked": 30,
+  "modes": {
+    "donor": {
+      "submitted": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "revisions": 0,
+      "selection_score": [
+        6,
+        15,
+        5,
+        "candidate2_v0-receipt.json"
+      ],
+      "selected_scene": "runs/donor/submissions/candidate2_v0.json",
+      "native_subsets": 15,
+      "ordered_scene_checks": 64,
+      "ordered_svg_checks": 64,
+      "donor_observations": 1465,
+      "geometry_ablation": {
+        "owner": "C0",
+        "scale": "1",
+        "translation": [
+          1,
+          0
+        ],
+        "query": [
+          "C0",
+          "C1"
+        ],
+        "native_answer": true,
+        "rearranged_reading": false,
+        "labels_and_ownership_preserved": true
+      },
+      "independent_svg_queries": 15,
+      "independent_rearrangement_mismatches": 5
+    },
+    "direct": {
+      "submitted": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "revisions": 0,
+      "selection_score": [
+        4,
+        24,
+        5,
+        "candidate1_v0-receipt.json"
+      ],
+      "selected_scene": "runs/direct/submissions/candidate1_v0.json",
+      "native_subsets": 15,
+      "ordered_scene_checks": 64,
+      "ordered_svg_checks": 64,
+      "donor_observations": 0,
+      "geometry_ablation": {
+        "owner": "C0",
+        "scale": "1",
+        "translation": [
+          4,
+          0
+        ],
+        "query": [
+          "C0",
+          "C2"
+        ],
+        "native_answer": true,
+        "rearranged_reading": false,
+        "labels_and_ownership_preserved": true
+      },
+      "independent_svg_queries": 15,
+      "independent_rearrangement_mismatches": 3
+    },
+    "changed_donor": {
+      "submitted": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "revisions": 0,
+      "selection_score": [
+        4,
+        12,
+        5,
+        "candidate1_v0-receipt.json"
+      ],
+      "selected_scene": "runs/changed_donor/submissions/candidate1_v0.json",
+      "native_subsets": 15,
+      "ordered_scene_checks": 64,
+      "ordered_svg_checks": 64,
+      "donor_observations": 1465,
+      "geometry_ablation": {
+        "owner": "C0",
+        "scale": "1",
+        "translation": [
+          1,
+          0
+        ],
+        "query": [
+          "C0",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "native_answer": false,
+        "rearranged_reading": true,
+        "labels_and_ownership_preserved": true
+      },
+      "independent_svg_queries": 15,
+      "independent_rearrangement_mismatches": 1
+    },
+    "changed_target": {
+      "submitted": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "revisions": 0,
+      "selection_score": [
+        8,
+        30,
+        5,
+        "candidate1_v0-receipt.json"
+      ],
+      "selected_scene": "runs/changed_target/submissions/candidate1_v0.json",
+      "native_subsets": 15,
+      "ordered_scene_checks": 64,
+      "ordered_svg_checks": 64,
+      "donor_observations": 1465,
+      "geometry_ablation": {
+        "owner": "C0",
+        "scale": "1",
+        "translation": [
+          4,
+          0
+        ],
+        "query": [
+          "C0",
+          "C1",
+          "C2"
+        ],
+        "native_answer": true,
+        "rearranged_reading": false,
+        "labels_and_ownership_preserved": true
+      },
+      "independent_svg_queries": 15,
+      "independent_rearrangement_mismatches": 2
+    }
+  },
+  "all_submissions_replayed": 6,
+  "donor_change": {
+    "closed_scene_with_strict_reader": [
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C2"
+        ],
+        "native": true,
+        "visual": false
+      },
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C3"
+        ],
+        "native": true,
+        "visual": false
+      },
+      {
+        "query": [
+          "C0",
+          "C2",
+          "C3"
+        ],
+        "native": true,
+        "visual": false
+      },
+      {
+        "query": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "native": true,
+        "visual": false
+      }
+    ],
+    "strict_scene_with_closed_reader": [
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "native": false,
+        "visual": true
+      }
+    ],
+    "direct_scene_with_strict_reader": [],
+    "closed_reader_on_strict_source": {
+      "fits": false,
+      "tested": 2,
+      "intervals": [
+        [
+          0,
+          0
+        ]
+      ],
+      "native_answer": false,
+      "visual_answer": true
+    },
+    "strict_reader_on_closed_source": {
+      "fits": false,
+      "tested": 2,
+      "intervals": [
+        [
+          0,
+          0
+        ]
+      ],
+      "native_answer": true,
+      "visual_answer": false
+    },
+    "boundary_observation": {
+      "intervals": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "closed_native": true,
+      "strict_native": false,
+      "closed_reading": true,
+      "strict_reading": false
+    }
+  },
+  "native_law_change": {
+    "primary_figure_on_changed_native": [
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "native": true,
+        "visual": false
+      }
+    ],
+    "changed_figure_on_primary_native": [
+      {
+        "query": [
+          "C0",
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "native": false,
+        "visual": true
+      }
+    ],
+    "native_answers_changed": [
+      [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ]
+    ]
+  },
+  "post_trial_filled_perimeter_counterexample": [
+    {
+      "query": [
+        "C0",
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "native": false,
+      "visual": true
+    }
+  ],
+  "independent_svg_checks": {
+    "donor": {
+      "original": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/donor/submissions/candidate2_v0.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "ge",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": true,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "7/4"
+              ],
+              "edge_witness": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "3/2",
+                "7/4"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "2",
+                "5/2"
+              ],
+              "edge_witness": [
+                [
+                  "2",
+                  "1"
+                ],
+                [
+                  "2",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "3",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "2",
+                  "1"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "3",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "2",
+                  "4"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 0,
+              "witness": [
+                "2",
+                "1"
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 0,
+              "witness": [
+                "2",
+                "4"
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 0,
+              "witness": [
+                "4",
+                "0"
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 0,
+              "witness": [
+                "0",
+                "0"
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": false,
+            "agrees": true
+          }
+        ]
+      },
+      "rearranged": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/donor/submissions/candidate2_v0-rearranged.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "ge",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": false,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "7/4"
+              ],
+              "edge_witness": [
+                [
+                  "3",
+                  "4"
+                ],
+                [
+                  "5",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "3/2",
+                "7/4"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "10/3",
+                "4/3"
+              ],
+              "edge_witness": [
+                [
+                  "3",
+                  "2"
+                ],
+                [
+                  "11/3",
+                  "2/3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "2",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 0,
+              "witness": [
+                "0",
+                "0"
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": false,
+            "agrees": true
+          }
+        ]
+      }
+    },
+    "direct": {
+      "original": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/direct/submissions/candidate1_v0.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "ge",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": true,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "1"
+              ],
+              "edge_witness": [
+                [
+                  "3",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "7/2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "3"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "3",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "3",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "7/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "4"
+                ],
+                [
+                  "1",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "7/2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "3"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "3",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": false,
+            "agrees": true
+          }
+        ]
+      },
+      "rearranged": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/direct/submissions/candidate1_v0-rearranged.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "ge",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": false,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "15/2",
+                "1"
+              ],
+              "edge_witness": [
+                [
+                  "7",
+                  "0"
+                ],
+                [
+                  "8",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "4",
+                "7/2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "3"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "4",
+                "7/2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "3"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "4",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "4",
+                "7/2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "3"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": false,
+            "agrees": true
+          }
+        ]
+      }
+    },
+    "changed_donor": {
+      "original": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/changed_donor/submissions/candidate1_v0.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "gt",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": true,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "-1/2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "-1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "-1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "0",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "0",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "0",
+                "-1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "0",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "-1/2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "-1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "3/4",
+                "1/4"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "0",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "0",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1/2",
+                "-1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "-1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "-1/2",
+                "-1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "-1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 0,
+              "witness": [
+                "0",
+                "0"
+              ]
+            },
+            "visual_answer": false,
+            "native_answer": false,
+            "agrees": true
+          }
+        ]
+      },
+      "rearranged": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/changed_donor/submissions/candidate1_v0-rearranged.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "gt",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": false,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/2",
+                "-1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "0",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "0",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/4",
+                "-1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "-1"
+                ],
+                [
+                  "0",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/4",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/4",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "3/4",
+                "1/4"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "0",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "-1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "0",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "-1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/8",
+                "1/8"
+              ],
+              "edge_witness": [
+                [
+                  "1/2",
+                  "1/2"
+                ],
+                [
+                  "1",
+                  "0"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1/4",
+                "1/4"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "1/4",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "0",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1/2",
+                "1/2"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 1,
+              "witness": [
+                "1/4",
+                "1/4"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "0"
+                ],
+                [
+                  "1/2",
+                  "1/2"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": false,
+            "agrees": false
+          }
+        ]
+      }
+    },
+    "changed_target": {
+      "original": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/changed_target/submissions/candidate1_v0.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "ge",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": true,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "5/2"
+              ],
+              "edge_witness": [
+                [
+                  "1",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/4",
+                "5/2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "-3"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "-5/4"
+              ],
+              "edge_witness": [
+                [
+                  "1",
+                  "-4"
+                ],
+                [
+                  "4",
+                  "-4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "5/2"
+              ],
+              "edge_witness": [
+                [
+                  "1",
+                  "4"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "-3"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          }
+        ]
+      },
+      "rearranged": {
+        "svg": "/workspace/scratch/19391672f94f/q185r2/runs/changed_target/submissions/candidate1_v0-rearranged.svg",
+        "method_geometry_imported": false,
+        "method_native_imported": false,
+        "reader": [
+          "ge",
+          [
+            "dimension",
+            [
+              "common",
+              "selected"
+            ]
+          ],
+          0
+        ],
+        "all_queries_agree": false,
+        "query_count": 15,
+        "answers": [
+          {
+            "query": [
+              "C0"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "13/2",
+                "5/2"
+              ],
+              "edge_witness": [
+                [
+                  "5",
+                  "4"
+                ],
+                [
+                  "8",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/4",
+                "5/2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "-3"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "-5/4"
+              ],
+              "edge_witness": [
+                [
+                  "1",
+                  "-4"
+                ],
+                [
+                  "4",
+                  "-4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "3/2",
+                "-13/4"
+              ],
+              "edge_witness": [
+                [
+                  "0",
+                  "-4"
+                ],
+                [
+                  "3",
+                  "-4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "-5/4"
+              ],
+              "edge_witness": [
+                [
+                  "2",
+                  "-1"
+                ],
+                [
+                  "3",
+                  "-1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "-2"
+              ],
+              "edge_witness": [
+                [
+                  "1",
+                  "-1"
+                ],
+                [
+                  "3",
+                  "-1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "0"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "-3"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "2",
+                "-7/2"
+              ],
+              "edge_witness": [
+                [
+                  "1",
+                  "-4"
+                ],
+                [
+                  "3",
+                  "-4"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "5/2",
+                "-5/4"
+              ],
+              "edge_witness": [
+                [
+                  "2",
+                  "-1"
+                ],
+                [
+                  "3",
+                  "-1"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": 2,
+              "witness": [
+                "7/2",
+                "2"
+              ],
+              "edge_witness": [
+                [
+                  "4",
+                  "1"
+                ],
+                [
+                  "4",
+                  "3"
+                ]
+              ]
+            },
+            "visual_answer": true,
+            "native_answer": true,
+            "agrees": true
+          },
+          {
+            "query": [
+              "C0",
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "independent_geometry": {
+              "dimension": -1,
+              "witness": null
+            },
+            "visual_answer": false,
+            "native_answer": true,
+            "agrees": false
+          }
+        ]
+      }
+    }
+  }
+}

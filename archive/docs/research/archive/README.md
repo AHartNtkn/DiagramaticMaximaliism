@@ -1,5 +1,7 @@
 # Request history
 
+[Eleven issued dispatches on diagram invention and their assessments](../responses/incorporated/bundle-24f22dd/README.md)
+
 [Six issued questions on inventing diagrams and what their terms actually settled](../responses/incorporated/bundle-ed06eeb/README.md)
 
 [Ten issued requests on conventions, proof figures, spatial references and supporting decisions](../responses/incorporated/bundle-5b36095/README.md)

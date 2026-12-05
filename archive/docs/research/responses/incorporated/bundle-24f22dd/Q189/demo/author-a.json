@@ -1,0 +1,83 @@
+{
+  "mode": "distinct_named_tests",
+  "events": [
+    "check",
+    "draft",
+    "release"
+  ],
+  "edges": [
+    [
+      "check",
+      "release"
+    ],
+    [
+      "draft",
+      "check"
+    ]
+  ],
+  "cover_edges": [
+    [
+      "check",
+      "release"
+    ],
+    [
+      "draft",
+      "check"
+    ]
+  ],
+  "strict_order": [
+    [
+      "check",
+      "release"
+    ],
+    [
+      "draft",
+      "check"
+    ],
+    [
+      "draft",
+      "release"
+    ]
+  ],
+  "states": [
+    [],
+    [
+      "draft"
+    ],
+    [
+      "check",
+      "draft"
+    ],
+    [
+      "check",
+      "draft",
+      "release"
+    ]
+  ],
+  "boundary": [
+    "draft",
+    "release"
+  ],
+  "boundary_strict_order": [
+    [
+      "draft",
+      "release"
+    ]
+  ],
+  "boundary_states": [
+    [],
+    [
+      "draft"
+    ],
+    [
+      "draft",
+      "release"
+    ]
+  ],
+  "semantics": "a -> b means every feasible state with b also has a",
+  "boundary_observations": "feasible subsets after projecting away private event IDs",
+  "not_preserved_by_boundary_equality": [
+    "private event identities",
+    "number of full states"
+  ]
+}

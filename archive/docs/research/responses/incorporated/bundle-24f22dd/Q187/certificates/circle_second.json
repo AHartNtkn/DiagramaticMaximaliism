@@ -1,0 +1,61 @@
+{
+  "schema": "q187.circle.v1",
+  "native_matrix": [
+    [
+      "x**2 - y**2",
+      "2*x*y"
+    ],
+    [
+      "2*x*y",
+      "-x**2 + y**2"
+    ]
+  ],
+  "base_equation": "x^2+y^2=1",
+  "witness_equations": [
+    "A(x,y)*(u,v)^T=(u,v)^T",
+    "u^2+v^2=1"
+  ],
+  "normalization_checks": {
+    "symmetry": "0",
+    "trace_zero": "0",
+    "unit_phase": "0"
+  },
+  "derived_witness_relation": "(u+i*v)^2=a(x,y)+i*b(x,y)",
+  "phase_polynomial": "2*I*x*y - 2*y**2 + 1",
+  "laurent_phase": "z**2",
+  "phase_coefficient": [
+    "1",
+    "0"
+  ],
+  "degree": 2,
+  "initial_signed_vector": [
+    "1",
+    "0"
+  ],
+  "branch_formula": "epsilon * R(degree*theta/2) * initial_signed_vector; epsilon in {+1,-1}",
+  "endpoint_permutation": [
+    0,
+    1
+  ],
+  "fixed_ports": [
+    0,
+    1
+  ],
+  "continuous_section_exists": true,
+  "meaning": {
+    "port": "one signed unit eigenvector at the marked base setting",
+    "strand": "unique continuous continuation along one cut circuit",
+    "joined_endpoints": "equality of native signed vectors at the same setting",
+    "lane_height": "a distinct choice label, not a vector coordinate",
+    "crossing": "no native equality unless a junction is explicitly marked"
+  },
+  "cost": {
+    "input_terms": 6,
+    "maximum_native_total_degree": 2,
+    "nonzero_laurent_terms_after_collection": 1,
+    "root_ports": 2,
+    "return_ports": 2,
+    "continuation_paths": 2,
+    "integer_degree_bits": 2
+  }
+}

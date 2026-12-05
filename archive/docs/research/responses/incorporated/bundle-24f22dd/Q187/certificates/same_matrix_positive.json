@@ -1,0 +1,98 @@
+{
+  "status": "unreachable",
+  "construction": "nonnegative_rational_cone",
+  "certificate": {
+    "rank": 2,
+    "witness": null,
+    "support": null,
+    "dual": [
+      "-1",
+      "2"
+    ],
+    "dual_pairings": [
+      "0",
+      "3"
+    ],
+    "target_pairing": "-1"
+  },
+  "meaning": {
+    "native_displacement": "b = target - start; columns of A are the supplied increments",
+    "dual_height": "if a separator is returned, height(s) = dual dot (s-start)",
+    "baseline": "height 0 denotes the starting state and the kernel of the separator",
+    "at_or_above": "every permitted nonnegative rational combination has height >= 0",
+    "below_baseline": "the target has certified height -1, so no permitted combination reaches it",
+    "witness": "if a witness is returned, its nonnegative coefficients give an explicit sum of the increments",
+    "precision": "height has order semantics; rank-compressing heights preserves order but not metric addition"
+  },
+  "counters": {
+    "supports_tested": 4,
+    "dependent_supports_rejected": 0,
+    "gaussian_calls": 5,
+    "gaussian_field_operations": 63,
+    "fourier_motzkin": {
+      "input_constraints": 4,
+      "normalized_input_constraints": 4,
+      "generated_pairs": 1,
+      "maximum_active_constraints": 4,
+      "elimination_stages": [
+        {
+          "variables_before": 2,
+          "constraints_before": 4,
+          "positive": 2,
+          "negative": 0,
+          "zero": 2,
+          "pairs_generated": 0,
+          "constraints_after": 2,
+          "consistent": true
+        },
+        {
+          "variables_before": 1,
+          "constraints_before": 2,
+          "positive": 1,
+          "negative": 1,
+          "zero": 0,
+          "pairs_generated": 1,
+          "constraints_after": 0,
+          "consistent": true
+        }
+      ]
+    }
+  },
+  "bounds": {
+    "support_size_at_most": 2,
+    "dual_height_marks_at_most": 4,
+    "fourier_motzkin_initial_constraints": 4,
+    "fourier_motzkin_variables": 2,
+    "fourier_motzkin_constraint_recurrence": "M_next <= M + floor(M*M/4), before duplicate removal"
+  },
+  "schema": "q187-arithmetic-certificate-v1",
+  "native": {
+    "increments": [
+      [
+        "2",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "start": [
+      "0",
+      "0"
+    ],
+    "target": [
+      "1",
+      "0"
+    ],
+    "coefficients": "Q_nonnegative"
+  },
+  "label_resources": {
+    "scope": "numeric scalar entries in native plus certificate, including repeated entries",
+    "numeric_scalar_entries": 14,
+    "maximum_numerator_bits": 2,
+    "maximum_denominator_bits": 1,
+    "maximum_exact_label_characters": 2,
+    "total_exact_label_characters": 16
+  }
+}

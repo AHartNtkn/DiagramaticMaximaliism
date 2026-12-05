@@ -1,0 +1,356 @@
+{
+  "schema": "Q182-02-independent-native-inputs-v1",
+  "provenance": {
+    "specified_by": "round2_adversary",
+    "frozen_procedure_file": "Q182-02-procedure.md",
+    "verified_procedure_sha256": "4c019d606380b44fcaeb5dc48182ac82a8c44fc26e1d9354ef675741430cc0e6",
+    "timing": "These inputs were specified after checking the frozen procedure digest.",
+    "claim_of_blinding": false,
+    "limitation": "Related example ideas were discussed beforehand. Independence here means separate native input specification without any coordinates, gesture, layout or interpretation supplied.",
+    "audit_only_data": "Fields called audit_only_native_witness are expected results for validation and must not be consulted by the constructor or shown as reader evidence."
+  },
+  "inputs": [
+    {
+      "id": "typed_composite_split",
+      "native_kind": "typed_unary_maps",
+      "word_order": "outermost_to_innermost",
+      "source": {
+        "sets": {
+          "A": [
+            "a0",
+            "a1"
+          ],
+          "B": [
+            "b0",
+            "b1"
+          ],
+          "C": [
+            "c0",
+            "c1",
+            "c2"
+          ],
+          "D": [
+            "d0",
+            "d1",
+            "d2"
+          ]
+        },
+        "maps": {
+          "t": {
+            "domain": "A",
+            "codomain": "C",
+            "values": {
+              "a0": "c2",
+              "a1": "c0"
+            }
+          },
+          "s": {
+            "domain": "C",
+            "codomain": "B",
+            "values": {
+              "c0": "b0",
+              "c1": "b0",
+              "c2": "b1"
+            }
+          },
+          "r": {
+            "domain": "B",
+            "codomain": "D",
+            "values": {
+              "b0": "d2",
+              "b1": "d0"
+            }
+          },
+          "q": {
+            "domain": "D",
+            "codomain": "A",
+            "values": {
+              "d0": "a0",
+              "d1": "a0",
+              "d2": "a1"
+            }
+          }
+        },
+        "all_set_enumerations_exhaustive": true,
+        "global_laws": [
+          {
+            "left": [
+              "q",
+              "r",
+              "s",
+              "t"
+            ],
+            "right": [],
+            "identity_type": "A"
+          }
+        ],
+        "cardinality_premise": {
+          "left_set": "A",
+          "relation": "eq",
+          "right_set": "B"
+        },
+        "scope": "The universal claim concerns all total typed maps with the stated types, the displayed equation, and finite equal cardinalities of A and B. The tables are a concrete instance for the produced reader figure."
+      },
+      "target": {
+        "kind": "word_is_identity",
+        "word": [
+          "s",
+          "t",
+          "q",
+          "r"
+        ],
+        "type": "B"
+      },
+      "changed_hypothesis": {
+        "description": "Remove equal cardinality by adding one value b2 to B, with r(b2)=d0. Keep all other table entries and qrst=id_A.",
+        "source": {
+          "sets": {
+            "A": [
+              "a0",
+              "a1"
+            ],
+            "B": [
+              "b0",
+              "b1",
+              "b2"
+            ],
+            "C": [
+              "c0",
+              "c1",
+              "c2"
+            ],
+            "D": [
+              "d0",
+              "d1",
+              "d2"
+            ]
+          },
+          "maps": {
+            "t": {
+              "domain": "A",
+              "codomain": "C",
+              "values": {
+                "a0": "c2",
+                "a1": "c0"
+              }
+            },
+            "s": {
+              "domain": "C",
+              "codomain": "B",
+              "values": {
+                "c0": "b0",
+                "c1": "b0",
+                "c2": "b1"
+              }
+            },
+            "r": {
+              "domain": "B",
+              "codomain": "D",
+              "values": {
+                "b0": "d2",
+                "b1": "d0",
+                "b2": "d0"
+              }
+            },
+            "q": {
+              "domain": "D",
+              "codomain": "A",
+              "values": {
+                "d0": "a0",
+                "d1": "a0",
+                "d2": "a1"
+              }
+            }
+          },
+          "all_set_enumerations_exhaustive": true,
+          "global_laws": [
+            {
+              "left": [
+                "q",
+                "r",
+                "s",
+                "t"
+              ],
+              "right": [],
+              "identity_type": "A"
+            }
+          ]
+        },
+        "target": {
+          "kind": "word_is_identity",
+          "word": [
+            "s",
+            "t",
+            "q",
+            "r"
+          ],
+          "type": "B"
+        },
+        "additional_changed_target": {
+          "kind": "word_equation",
+          "left": [
+            "s",
+            "t",
+            "q",
+            "r",
+            "s",
+            "t",
+            "q",
+            "r"
+          ],
+          "right": [
+            "s",
+            "t",
+            "q",
+            "r"
+          ],
+          "type": "B"
+        }
+      },
+      "audit_only_native_witness": {
+        "base_target_table": {
+          "b0": "b0",
+          "b1": "b1"
+        },
+        "base_target_true": true,
+        "proper_nonempty_cut_reverse_normal_forms": [
+          {
+            "cut_after": 1,
+            "reverse_word": [
+              "t",
+              "q",
+              "r",
+              "s"
+            ],
+            "normal_form": [
+              "t",
+              "q",
+              "r",
+              "s"
+            ]
+          },
+          {
+            "cut_after": 2,
+            "reverse_word": [
+              "q",
+              "r",
+              "s",
+              "t"
+            ],
+            "normal_form": []
+          },
+          {
+            "cut_after": 3,
+            "reverse_word": [
+              "r",
+              "s",
+              "t",
+              "q"
+            ],
+            "normal_form": [
+              "r",
+              "s",
+              "t",
+              "q"
+            ]
+          }
+        ],
+        "changed_target_table": {
+          "b0": "b0",
+          "b1": "b1",
+          "b2": "b1"
+        },
+        "changed_identity_counterexample": {
+          "input": "b2",
+          "output": "b1"
+        },
+        "changed_idempotence_true": true
+      }
+    },
+    {
+      "id": "three_values_return_nine",
+      "native_kind": "finite_permutation_class",
+      "source": {
+        "set": [
+          "cedar",
+          "fern",
+          "moss"
+        ],
+        "enumeration_exhaustive": true,
+        "map_name": "rho",
+        "constraints": {
+          "total": true,
+          "bijective": true,
+          "fixed_point_count": {
+            "relation": "eq",
+            "value": 0
+          }
+        },
+        "scope": "Every permutation of the three listed values satisfying the constraints.",
+        "specimen": {
+          "cedar": "moss",
+          "fern": "cedar",
+          "moss": "fern"
+        }
+      },
+      "target": {
+        "kind": "iterate_is_identity",
+        "map": "rho",
+        "exponent": 9
+      },
+      "changed_hypothesis": {
+        "description": "Replace zero fixed values by at most one fixed value; keep three values, totality, bijectivity and exponent nine.",
+        "source": {
+          "set": [
+            "cedar",
+            "fern",
+            "moss"
+          ],
+          "enumeration_exhaustive": true,
+          "map_name": "rho",
+          "constraints": {
+            "total": true,
+            "bijective": true,
+            "fixed_point_count": {
+              "relation": "le",
+              "value": 1
+            }
+          },
+          "scope": "Every permutation of the three listed values satisfying the modified constraints.",
+          "specimen": {
+            "cedar": "fern",
+            "fern": "cedar",
+            "moss": "moss"
+          }
+        },
+        "target": {
+          "kind": "iterate_is_identity",
+          "map": "rho",
+          "exponent": 9
+        }
+      },
+      "audit_only_native_witness": {
+        "base_model_count": 2,
+        "base_minimum_universal_positive_return_exponent": 3,
+        "base_exponent_nine_true": true,
+        "base_specimen_cycle": [
+          "cedar",
+          "moss",
+          "fern"
+        ],
+        "changed_model_count": 5,
+        "changed_minimum_universal_positive_return_exponent": 6,
+        "changed_exponent_nine_true": false,
+        "changed_counterexample": {
+          "permutation": {
+            "cedar": "fern",
+            "fern": "cedar",
+            "moss": "moss"
+          },
+          "input": "cedar",
+          "after_nine": "fern"
+        }
+      }
+    }
+  ]
+}

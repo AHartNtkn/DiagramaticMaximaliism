@@ -1,0 +1,70 @@
+{
+  "bounds": {
+    "dual_height_marks_at_most": 5,
+    "fourier_motzkin_constraint_recurrence": "M_next <= M + floor(M*M/4), before duplicate removal",
+    "fourier_motzkin_initial_constraints": 5,
+    "fourier_motzkin_variables": 1,
+    "support_size_at_most": 1
+  },
+  "certificate": {
+    "dual": null,
+    "dual_pairings": null,
+    "rank": 1,
+    "support": [
+      0
+    ],
+    "target_pairing": null,
+    "witness": [
+      "31/6",
+      "0",
+      "0"
+    ]
+  },
+  "construction": "nonnegative_rational_cone",
+  "counters": {
+    "dependent_supports_rejected": 0,
+    "fourier_motzkin": null,
+    "gaussian_calls": 3,
+    "gaussian_field_operations": 6,
+    "supports_tested": 2
+  },
+  "label_resources": {
+    "maximum_denominator_bits": 3,
+    "maximum_exact_label_characters": 4,
+    "maximum_numerator_bits": 6,
+    "numeric_scalar_entries": 10,
+    "scope": "numeric scalar entries in native plus certificate, including repeated entries",
+    "total_exact_label_characters": 17
+  },
+  "meaning": {
+    "at_or_above": "every permitted nonnegative rational combination has height >= 0",
+    "baseline": "height 0 denotes the starting state and the kernel of the separator",
+    "below_baseline": "the target has certified height -1, so no permitted combination reaches it",
+    "dual_height": "if a separator is returned, height(s) = dual dot (s-start)",
+    "native_displacement": "b = target - start; columns of A are the supplied increments",
+    "precision": "height has order semantics; rank-compressing heights preserves order but not metric addition",
+    "witness": "if a witness is returned, its nonnegative coefficients give an explicit sum of the increments"
+  },
+  "native": {
+    "coefficients": "Q_nonnegative",
+    "increments": [
+      [
+        "12"
+      ],
+      [
+        "20"
+      ],
+      [
+        "34"
+      ]
+    ],
+    "start": [
+      "0"
+    ],
+    "target": [
+      "62"
+    ]
+  },
+  "schema": "q187-arithmetic-certificate-v1",
+  "status": "reachable"
+}

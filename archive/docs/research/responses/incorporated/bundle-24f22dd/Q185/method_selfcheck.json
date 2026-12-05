@@ -1,0 +1,98 @@
+{
+  "passed": 10,
+  "heldout_subject_used": false,
+  "temporary_files_removed": true,
+  "checks": [
+    {
+      "name": "native_source_and_svg_acceptance",
+      "evidence": {
+        "failure": null,
+        "details": null,
+        "native_ordered_queries": 4,
+        "native_subsets": 3,
+        "svg_ordered_queries": 4,
+        "donor_queries": 1465
+      }
+    },
+    {
+      "name": "all_native_subsets_and_ordered_visible_svg_queries_checked"
+    },
+    {
+      "name": "exported_visible_owner_and_reader_binding"
+    },
+    {
+      "name": "geometry_ablation_finds_a_changed_inference",
+      "evidence": {
+        "owner": "P0",
+        "scale": "1",
+        "translation": [
+          -1,
+          0
+        ],
+        "query": [
+          "P0",
+          "P1"
+        ],
+        "native_answer": true,
+        "rearranged_reading": false,
+        "labels_and_ownership_preserved": true
+      }
+    },
+    {
+      "name": "ablation_export_keeps_labels_reader_and_ownership"
+    },
+    {
+      "name": "native_mismatch_is_rejected_before_export",
+      "evidence": {
+        "failure": "native_visible_disagreement",
+        "counterexample": {
+          "query": [
+            "P0",
+            "P1"
+          ],
+          "native_answer": true,
+          "visible_answer": false
+        }
+      }
+    },
+    {
+      "name": "native_correct_but_donor_incompatible_reader_is_rejected",
+      "evidence": {
+        "failure": "donor_reader_disagreement",
+        "counterexample": {
+          "fits": false,
+          "tested": 12,
+          "intervals": [
+            [
+              1,
+              0
+            ]
+          ],
+          "native_answer": false,
+          "visual_answer": true
+        }
+      }
+    },
+    {
+      "name": "primary_budget_rejects_native_witness_decorations",
+      "evidence": {
+        "failure": "ValueError",
+        "details": "Witness glyph budget exceeded"
+      }
+    },
+    {
+      "name": "target_svg_rasterizes_to_nonempty_png",
+      "evidence": {
+        "pixel_width": 1683,
+        "pixel_height": 1239
+      }
+    },
+    {
+      "name": "raw_source_svg_rasterizes_without_a_supplied_reader",
+      "evidence": {
+        "pixel_width": 1683,
+        "pixel_height": 899
+      }
+    }
+  ]
+}

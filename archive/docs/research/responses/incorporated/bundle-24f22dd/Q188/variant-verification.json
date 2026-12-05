@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "kind": "Actual handlers with DOM test double; not browser rendering",
+  "frozen_variant_1": {
+    "required": [
+      "AB",
+      "CD",
+      "DE"
+    ],
+    "only_removal": "BC",
+    "result": [
+      "AB",
+      "CD",
+      "DE",
+      "AE"
+    ]
+  },
+  "frozen_variant_2": {
+    "required": [
+      "AB",
+      "BC",
+      "CD",
+      "DE"
+    ],
+    "status": "blocked",
+    "unchanged_mask": 15
+  },
+  "frozen_variant_3": {
+    "start": [
+      "AC",
+      "BC",
+      "BD",
+      "CE"
+    ],
+    "cycle": [
+      "A",
+      "C",
+      "E"
+    ],
+    "removals": [
+      "AC",
+      "CE"
+    ],
+    "chosen": "AC",
+    "result": [
+      "BC",
+      "BD",
+      "CE",
+      "AE"
+    ]
+  },
+  "second_gesture_after_triangle": {
+    "added": "AB",
+    "removed": "AE",
+    "result": [
+      "AB",
+      "BC",
+      "BD",
+      "CE"
+    ]
+  },
+  "cancellation_preserves_native_state": true
+}

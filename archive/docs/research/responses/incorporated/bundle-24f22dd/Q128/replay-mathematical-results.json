@@ -1,0 +1,1478 @@
+{
+  "schema": "q128-03.replay/1",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:27:56+00:00",
+  "python": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "requested": {
+    "mathematics": true,
+    "render": false,
+    "actual_browser": false
+  },
+  "scope": "Only gates marked passed ran successfully in this replay. Existing optional artifacts do not make a skipped gate pass.",
+  "gates": [
+    {
+      "gate": "frozen_input_integrity_before",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:56+00:00",
+      "commands": [],
+      "result": {
+        "verified_files": [
+          {
+            "path": "family_synthesis.py",
+            "bytes": 38203,
+            "sha256": "689f868911d68580b025de744f6d79be52c4d8b2f1d711fe319388e4fbfeff6f"
+          },
+          {
+            "path": "METHOD-FREEZE.md",
+            "bytes": 10183,
+            "sha256": "0adf095d65081a8ddc5a5c15b5d9ce120793a10d03b7320a24e445d1922b6fd9"
+          },
+          {
+            "path": "fresh/NATIVE-SPEC.md",
+            "bytes": 5369,
+            "sha256": "e0e512b70a8e6ee42f08d90518bd7da6de656b55a7bc4b809b7a482e9db22649"
+          },
+          {
+            "path": "fresh/make_native_inputs.py",
+            "bytes": 1949,
+            "sha256": "711aace5726b5d86a5fb6f6547e921683e1e9c7607b716c448ba8411e0aecac9"
+          },
+          {
+            "path": "fresh/ultrametric-replacement.json",
+            "bytes": 1612,
+            "sha256": "b7b8863ae7ab7831b4163b8bd75d2025c67d1bc8db1a33e794f8b5a0181f255d"
+          },
+          {
+            "path": "fresh/ultrametric-steps.json",
+            "bytes": 6614,
+            "sha256": "f3dd6271c5ae0bde30d1efc8c6ef0f057b9af3ed721e970e7f519d8cee5f8762"
+          }
+        ],
+        "seal": {
+          "path": "compiler-seal.json",
+          "bytes": 667,
+          "sha256": "30692f97ae9b7c58aaafc13430b02628e9fe3bf49088b1e78018602f1e46c4bc"
+        },
+        "selection_commit": {
+          "path": "fresh/SELECTION-COMMIT.json",
+          "bytes": 729,
+          "sha256": "904bfc23a13ab812e7b3bdd65ec9b3429b2e85f3606c327663448fbfe7a831f4"
+        },
+        "scope": "Checks byte integrity against recorded hashes; a replay does not independently prove historical chronology."
+      },
+      "elapsed_seconds": 0.001541,
+      "finished_utc": "2026-12-05T15:27:56+00:00"
+    },
+    {
+      "gate": "native_source_regeneration",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:56+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "/tmp/q128-native-replay-cg40rnx3/make_native_inputs.py"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "elapsed_seconds": 0.02785
+        }
+      ],
+      "result": {
+        "generated_in_temporary_directory": true,
+        "source_files_overwritten": false,
+        "comparisons": [
+          {
+            "file": "fresh/ultrametric-replacement.json",
+            "sha256": "b7b8863ae7ab7831b4163b8bd75d2025c67d1bc8db1a33e794f8b5a0181f255d",
+            "byte_equal": true
+          },
+          {
+            "file": "fresh/ultrametric-steps.json",
+            "sha256": "f3dd6271c5ae0bde30d1efc8c6ef0f057b9af3ed721e970e7f519d8cee5f8762",
+            "byte_equal": true
+          }
+        ]
+      },
+      "elapsed_seconds": 0.028307,
+      "finished_utc": "2026-12-05T15:27:56+00:00"
+    },
+    {
+      "gate": "independent_native_verification",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:56+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "fresh/verify_native.py"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"assignments\": 27,\n  \"legal_ultrametrics\": 12,\n  \"native_directed_steps\": 24,\n  \"step_reachable_from_focus\": 7,\n  \"pin_contexts_per_use\": 64,\n  \"report\": \"/workspace/scratch/7e42170bb808/q128-03-evidence/fresh/native-verification.json\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.035705
+        }
+      ],
+      "result": {
+        "verified": true,
+        "assignments": 27,
+        "legal_ultrametrics": 12,
+        "native_directed_steps": 24,
+        "step_reachable_from_focus": 7,
+        "pin_contexts_per_use": 64,
+        "report": "/workspace/scratch/7e42170bb808/q128-03-evidence/fresh/native-verification.json"
+      },
+      "elapsed_seconds": 0.036119,
+      "finished_utc": "2026-12-05T15:27:56+00:00"
+    },
+    {
+      "gate": "generate_ten_control_sources",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:56+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "controls.py"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"controls\": 10, \"directory\": \"/workspace/scratch/7e42170bb808/q128-03-evidence/controls\"}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.02576
+        }
+      ],
+      "result": {
+        "controls": 10,
+        "directory": "/workspace/scratch/7e42170bb808/q128-03-evidence/controls"
+      },
+      "elapsed_seconds": 0.026111,
+      "finished_utc": "2026-12-05T15:27:56+00:00"
+    },
+    {
+      "gate": "compile_twelve_certificates",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:56+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/coupled-pairs.json",
+            "certificates/coupled-pairs.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/coupled-pairs.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 2, \"alternatives\": 2, \"minimum_families\": 16, \"minimum_native_primary_cost\": 18}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.043289
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/independent.json",
+            "certificates/independent.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/independent.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 4, \"alternatives\": 4, \"minimum_families\": 2, \"minimum_native_primary_cost\": 6}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.059081
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/nullary.json",
+            "certificates/nullary.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/nullary.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 1, \"alternatives\": 1, \"minimum_families\": 1, \"minimum_native_primary_cost\": 0}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.047523
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/parity-blocked.json",
+            "certificates/parity-blocked.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/parity-blocked.json\", \"status\": \"NEEDS_RESOURCE\", \"legal_rows\": 4, \"alternatives\": 4, \"minimum_families\": 0, \"minimum_native_primary_cost\": null}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.038653
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/parity-lifted.json",
+            "certificates/parity-lifted.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/parity-lifted.json\", \"status\": \"STOP_WITNESS\", \"legal_rows\": 4, \"alternatives\": 4, \"minimum_families\": 0, \"minimum_native_primary_cost\": null}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.042624
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/parity-widened.json",
+            "certificates/parity-widened.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/parity-widened.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 4, \"alternatives\": 4, \"minimum_families\": 1, \"minimum_native_primary_cost\": 11}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.03681
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/product-pairs.json",
+            "certificates/product-pairs.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/product-pairs.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 4, \"alternatives\": 4, \"minimum_families\": 1, \"minimum_native_primary_cost\": 12}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.046324
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/route-a.json",
+            "certificates/route-a.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/route-a.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 3, \"alternatives\": 3, \"minimum_families\": 1, \"minimum_native_primary_cost\": 4}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.038201
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/route-b.json",
+            "certificates/route-b.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/route-b.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 3, \"alternatives\": 3, \"minimum_families\": 1, \"minimum_native_primary_cost\": 4}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.045237
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "controls/singleton.json",
+            "certificates/singleton.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/singleton.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 1, \"alternatives\": 1, \"minimum_families\": 1, \"minimum_native_primary_cost\": 0}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.038101
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "fresh/ultrametric-replacement.json",
+            "certificates/ultrametric-replacement.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/ultrametric-replacement.json\", \"status\": \"STOP_WITNESS\", \"legal_rows\": 12, \"alternatives\": 12, \"minimum_families\": 0, \"minimum_native_primary_cost\": null}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.035576
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "family_synthesis.py",
+            "fresh/ultrametric-steps.json",
+            "certificates/ultrametric-steps.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\"written\": \"certificates/ultrametric-steps.json\", \"status\": \"STOP_NATIVE\", \"legal_rows\": 12, \"alternatives\": 7, \"minimum_families\": 1, \"minimum_native_primary_cost\": 33}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.057906
+        }
+      ],
+      "result": {
+        "certificates": 12,
+        "cases": [
+          {
+            "source": "controls/coupled-pairs.json",
+            "status": "STOP_NATIVE",
+            "legal": 2,
+            "alternatives": 2,
+            "families": 16,
+            "price": 18,
+            "choice": "f000"
+          },
+          {
+            "source": "controls/independent.json",
+            "status": "STOP_NATIVE",
+            "legal": 4,
+            "alternatives": 4,
+            "families": 2,
+            "price": 6,
+            "choice": "f001"
+          },
+          {
+            "source": "controls/nullary.json",
+            "status": "STOP_NATIVE",
+            "legal": 1,
+            "alternatives": 1,
+            "families": 1,
+            "price": 0,
+            "choice": "f000"
+          },
+          {
+            "source": "controls/parity-blocked.json",
+            "status": "NEEDS_RESOURCE",
+            "legal": 4,
+            "alternatives": 4,
+            "families": 0,
+            "price": null,
+            "choice": null
+          },
+          {
+            "source": "controls/parity-lifted.json",
+            "status": "STOP_WITNESS",
+            "legal": 4,
+            "alternatives": 4,
+            "families": 0,
+            "price": null,
+            "choice": "common-witness"
+          },
+          {
+            "source": "controls/parity-widened.json",
+            "status": "STOP_NATIVE",
+            "legal": 4,
+            "alternatives": 4,
+            "families": 1,
+            "price": 11,
+            "choice": "f000"
+          },
+          {
+            "source": "controls/product-pairs.json",
+            "status": "STOP_NATIVE",
+            "legal": 4,
+            "alternatives": 4,
+            "families": 1,
+            "price": 12,
+            "choice": "f000"
+          },
+          {
+            "source": "controls/route-a.json",
+            "status": "STOP_NATIVE",
+            "legal": 3,
+            "alternatives": 3,
+            "families": 1,
+            "price": 4,
+            "choice": "f000"
+          },
+          {
+            "source": "controls/route-b.json",
+            "status": "STOP_NATIVE",
+            "legal": 3,
+            "alternatives": 3,
+            "families": 1,
+            "price": 4,
+            "choice": "f000"
+          },
+          {
+            "source": "controls/singleton.json",
+            "status": "STOP_NATIVE",
+            "legal": 1,
+            "alternatives": 1,
+            "families": 1,
+            "price": 0,
+            "choice": "f000"
+          },
+          {
+            "source": "fresh/ultrametric-replacement.json",
+            "status": "STOP_WITNESS",
+            "legal": 12,
+            "alternatives": 12,
+            "families": 0,
+            "price": null,
+            "choice": "common-witness"
+          },
+          {
+            "source": "fresh/ultrametric-steps.json",
+            "status": "STOP_NATIVE",
+            "legal": 12,
+            "alternatives": 7,
+            "families": 1,
+            "price": 33,
+            "choice": "f000"
+          }
+        ],
+        "expected_noncompletion": "parity-blocked is intentionally NEEDS_RESOURCE; its obstruction is verified rather than treated as a replay failure."
+      },
+      "elapsed_seconds": 0.532689,
+      "finished_utc": "2026-12-05T15:27:56+00:00"
+    },
+    {
+      "gate": "independently_verify_twelve_certificates",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:56+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/coupled-pairs.json",
+            "certificates/coupled-pairs.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 2,\n  \"candidate_charts\": 10,\n  \"minimum_families\": 16,\n  \"minimum_native_primary_cost\": 18,\n  \"native_pin_contexts_checked\": 81,\n  \"portfolio_pin_readings_checked\": 1296,\n  \"independent_partition_candidates\": 15,\n  \"independent_weighted_subset_states\": 853,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.065928
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/independent.json",
+            "certificates/independent.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 4,\n  \"candidate_charts\": 3,\n  \"minimum_families\": 2,\n  \"minimum_native_primary_cost\": 6,\n  \"native_pin_contexts_checked\": 9,\n  \"portfolio_pin_readings_checked\": 18,\n  \"independent_partition_candidates\": 2,\n  \"independent_weighted_subset_states\": 13,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.038077
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/nullary.json",
+            "certificates/nullary.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 1,\n  \"candidate_charts\": 0,\n  \"minimum_families\": 1,\n  \"minimum_native_primary_cost\": 0,\n  \"native_pin_contexts_checked\": 1,\n  \"portfolio_pin_readings_checked\": 1,\n  \"independent_partition_candidates\": 1,\n  \"independent_weighted_subset_states\": 1,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.035863
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/parity-blocked.json",
+            "certificates/parity-blocked.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"NEEDS_RESOURCE\",\n  \"alternatives\": 4,\n  \"candidate_charts\": 6,\n  \"minimum_families\": 0,\n  \"minimum_native_primary_cost\": null,\n  \"native_pin_contexts_checked\": 0,\n  \"portfolio_pin_readings_checked\": 0,\n  \"independent_partition_candidates\": 5,\n  \"independent_weighted_subset_states\": 0,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.035639
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/parity-lifted.json",
+            "certificates/parity-lifted.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_WITNESS\",\n  \"alternatives\": 4,\n  \"candidate_charts\": 6,\n  \"minimum_families\": 0,\n  \"minimum_native_primary_cost\": null,\n  \"native_pin_contexts_checked\": 27,\n  \"portfolio_pin_readings_checked\": 27,\n  \"independent_partition_candidates\": 5,\n  \"independent_weighted_subset_states\": 0,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.033617
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/parity-widened.json",
+            "certificates/parity-widened.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 4,\n  \"candidate_charts\": 7,\n  \"minimum_families\": 1,\n  \"minimum_native_primary_cost\": 11,\n  \"native_pin_contexts_checked\": 27,\n  \"portfolio_pin_readings_checked\": 27,\n  \"independent_partition_candidates\": 5,\n  \"independent_weighted_subset_states\": 118,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.034689
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/product-pairs.json",
+            "certificates/product-pairs.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 4,\n  \"candidate_charts\": 10,\n  \"minimum_families\": 1,\n  \"minimum_native_primary_cost\": 12,\n  \"native_pin_contexts_checked\": 81,\n  \"portfolio_pin_readings_checked\": 81,\n  \"independent_partition_candidates\": 15,\n  \"independent_weighted_subset_states\": 367,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.037193
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/route-a.json",
+            "certificates/route-a.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 3,\n  \"candidate_charts\": 1,\n  \"minimum_families\": 1,\n  \"minimum_native_primary_cost\": 4,\n  \"native_pin_contexts_checked\": 4,\n  \"portfolio_pin_readings_checked\": 4,\n  \"independent_partition_candidates\": 1,\n  \"independent_weighted_subset_states\": 3,\n  \"native_route_witnesses_checked\": 3,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.032365
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/route-b.json",
+            "certificates/route-b.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 3,\n  \"candidate_charts\": 1,\n  \"minimum_families\": 1,\n  \"minimum_native_primary_cost\": 4,\n  \"native_pin_contexts_checked\": 4,\n  \"portfolio_pin_readings_checked\": 4,\n  \"independent_partition_candidates\": 1,\n  \"independent_weighted_subset_states\": 3,\n  \"native_route_witnesses_checked\": 3,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.037211
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "controls/singleton.json",
+            "certificates/singleton.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 1,\n  \"candidate_charts\": 1,\n  \"minimum_families\": 1,\n  \"minimum_native_primary_cost\": 0,\n  \"native_pin_contexts_checked\": 2,\n  \"portfolio_pin_readings_checked\": 2,\n  \"independent_partition_candidates\": 1,\n  \"independent_weighted_subset_states\": 1,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.034933
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "fresh/ultrametric-replacement.json",
+            "certificates/ultrametric-replacement.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_WITNESS\",\n  \"alternatives\": 12,\n  \"candidate_charts\": 6,\n  \"minimum_families\": 0,\n  \"minimum_native_primary_cost\": null,\n  \"native_pin_contexts_checked\": 64,\n  \"portfolio_pin_readings_checked\": 64,\n  \"independent_partition_candidates\": 5,\n  \"independent_weighted_subset_states\": 0,\n  \"native_route_witnesses_checked\": 0,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.042177
+        },
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "verify_family.py",
+            "fresh/ultrametric-steps.json",
+            "certificates/ultrametric-steps.json"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"verified\": true,\n  \"status\": \"STOP_NATIVE\",\n  \"alternatives\": 7,\n  \"candidate_charts\": 6,\n  \"minimum_families\": 1,\n  \"minimum_native_primary_cost\": 33,\n  \"native_pin_contexts_checked\": 64,\n  \"portfolio_pin_readings_checked\": 64,\n  \"independent_partition_candidates\": 5,\n  \"independent_weighted_subset_states\": 125,\n  \"native_route_witnesses_checked\": 7,\n  \"reader_scope\": \"Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.041796
+        }
+      ],
+      "result": {
+        "verified": true,
+        "cases_checked": 12,
+        "results": [
+          {
+            "source": "controls/coupled-pairs.json",
+            "certificate": "certificates/coupled-pairs.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 2,
+              "candidate_charts": 10,
+              "minimum_families": 16,
+              "minimum_native_primary_cost": 18,
+              "native_pin_contexts_checked": 81,
+              "portfolio_pin_readings_checked": 1296,
+              "independent_partition_candidates": 15,
+              "independent_weighted_subset_states": 853,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/independent.json",
+            "certificate": "certificates/independent.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 4,
+              "candidate_charts": 3,
+              "minimum_families": 2,
+              "minimum_native_primary_cost": 6,
+              "native_pin_contexts_checked": 9,
+              "portfolio_pin_readings_checked": 18,
+              "independent_partition_candidates": 2,
+              "independent_weighted_subset_states": 13,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/nullary.json",
+            "certificate": "certificates/nullary.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 1,
+              "candidate_charts": 0,
+              "minimum_families": 1,
+              "minimum_native_primary_cost": 0,
+              "native_pin_contexts_checked": 1,
+              "portfolio_pin_readings_checked": 1,
+              "independent_partition_candidates": 1,
+              "independent_weighted_subset_states": 1,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/parity-blocked.json",
+            "certificate": "certificates/parity-blocked.json",
+            "verification": {
+              "verified": true,
+              "status": "NEEDS_RESOURCE",
+              "alternatives": 4,
+              "candidate_charts": 6,
+              "minimum_families": 0,
+              "minimum_native_primary_cost": null,
+              "native_pin_contexts_checked": 0,
+              "portfolio_pin_readings_checked": 0,
+              "independent_partition_candidates": 5,
+              "independent_weighted_subset_states": 0,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/parity-lifted.json",
+            "certificate": "certificates/parity-lifted.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_WITNESS",
+              "alternatives": 4,
+              "candidate_charts": 6,
+              "minimum_families": 0,
+              "minimum_native_primary_cost": null,
+              "native_pin_contexts_checked": 27,
+              "portfolio_pin_readings_checked": 27,
+              "independent_partition_candidates": 5,
+              "independent_weighted_subset_states": 0,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/parity-widened.json",
+            "certificate": "certificates/parity-widened.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 4,
+              "candidate_charts": 7,
+              "minimum_families": 1,
+              "minimum_native_primary_cost": 11,
+              "native_pin_contexts_checked": 27,
+              "portfolio_pin_readings_checked": 27,
+              "independent_partition_candidates": 5,
+              "independent_weighted_subset_states": 118,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/product-pairs.json",
+            "certificate": "certificates/product-pairs.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 4,
+              "candidate_charts": 10,
+              "minimum_families": 1,
+              "minimum_native_primary_cost": 12,
+              "native_pin_contexts_checked": 81,
+              "portfolio_pin_readings_checked": 81,
+              "independent_partition_candidates": 15,
+              "independent_weighted_subset_states": 367,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/route-a.json",
+            "certificate": "certificates/route-a.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 3,
+              "candidate_charts": 1,
+              "minimum_families": 1,
+              "minimum_native_primary_cost": 4,
+              "native_pin_contexts_checked": 4,
+              "portfolio_pin_readings_checked": 4,
+              "independent_partition_candidates": 1,
+              "independent_weighted_subset_states": 3,
+              "native_route_witnesses_checked": 3,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/route-b.json",
+            "certificate": "certificates/route-b.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 3,
+              "candidate_charts": 1,
+              "minimum_families": 1,
+              "minimum_native_primary_cost": 4,
+              "native_pin_contexts_checked": 4,
+              "portfolio_pin_readings_checked": 4,
+              "independent_partition_candidates": 1,
+              "independent_weighted_subset_states": 3,
+              "native_route_witnesses_checked": 3,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "controls/singleton.json",
+            "certificate": "certificates/singleton.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 1,
+              "candidate_charts": 1,
+              "minimum_families": 1,
+              "minimum_native_primary_cost": 0,
+              "native_pin_contexts_checked": 2,
+              "portfolio_pin_readings_checked": 2,
+              "independent_partition_candidates": 1,
+              "independent_weighted_subset_states": 1,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "fresh/ultrametric-replacement.json",
+            "certificate": "certificates/ultrametric-replacement.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_WITNESS",
+              "alternatives": 12,
+              "candidate_charts": 6,
+              "minimum_families": 0,
+              "minimum_native_primary_cost": null,
+              "native_pin_contexts_checked": 64,
+              "portfolio_pin_readings_checked": 64,
+              "independent_partition_candidates": 5,
+              "independent_weighted_subset_states": 0,
+              "native_route_witnesses_checked": 0,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          },
+          {
+            "source": "fresh/ultrametric-steps.json",
+            "certificate": "certificates/ultrametric-steps.json",
+            "verification": {
+              "verified": true,
+              "status": "STOP_NATIVE",
+              "alternatives": 7,
+              "candidate_charts": 6,
+              "minimum_families": 1,
+              "minimum_native_primary_cost": 33,
+              "native_pin_contexts_checked": 64,
+              "portfolio_pin_readings_checked": 64,
+              "independent_partition_candidates": 5,
+              "independent_weighted_subset_states": 125,
+              "native_route_witnesses_checked": 7,
+              "reader_scope": "Emitted tuple keys and membership marks, with native equality and ONE common witness; cached alternative rows are not reader inputs."
+            }
+          }
+        ]
+      },
+      "elapsed_seconds": 0.470478,
+      "finished_utc": "2026-12-05T15:27:57+00:00"
+    },
+    {
+      "gate": "semantic_and_tampering_tests",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:57+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "-m",
+            "unittest",
+            "-v",
+            "test_verifier"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "test_actual_marks_keys_prices_and_all_chart_scopes_are_checked (test_verifier.FamilyVerificationTests.test_actual_marks_keys_prices_and_all_chart_scopes_are_checked) ... ok\ntest_atomic_arguments_and_tampering (test_verifier.FamilyVerificationTests.test_atomic_arguments_and_tampering) ... ok\ntest_complete_minimum_families_links_and_ablations_are_checked (test_verifier.FamilyVerificationTests.test_complete_minimum_families_links_and_ablations_are_checked) ... ok\ntest_contracts_and_false_stop_are_rejected (test_verifier.FamilyVerificationTests.test_contracts_and_false_stop_are_rejected) ... ok\ntest_discovery_work_and_accounting_scope_are_checked (test_verifier.FamilyVerificationTests.test_discovery_work_and_accounting_scope_are_checked) ... ok\ntest_every_control_and_every_minimum_portfolio (test_verifier.FamilyVerificationTests.test_every_control_and_every_minimum_portfolio) ... ok\ntest_native_strings_nullary_and_duplicate_relation_rows (test_verifier.FamilyVerificationTests.test_native_strings_nullary_and_duplicate_relation_rows) ... ok\ntest_obstruction_and_common_witness_binding_are_checked (test_verifier.FamilyVerificationTests.test_obstruction_and_common_witness_binding_are_checked) ... ok\ntest_reader_uses_marks_and_pin_deletion_restores_rows (test_verifier.FamilyVerificationTests.test_reader_uses_marks_and_pin_deletion_restores_rows) ... ok\ntest_route_permissions_and_evidence_are_checked (test_verifier.FamilyVerificationTests.test_route_permissions_and_evidence_are_checked) ... ok\ntest_selections_keep_joint_native_bindings (test_verifier.FamilyVerificationTests.test_selections_keep_joint_native_bindings) ... ok\ntest_source_alternatives_and_product_factors_are_checked (test_verifier.FamilyVerificationTests.test_source_alternatives_and_product_factors_are_checked) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.128s\n\nOK\n",
+          "elapsed_seconds": 0.178164
+        }
+      ],
+      "result": {
+        "tests": 12,
+        "suite": "test_verifier",
+        "passed": true
+      },
+      "elapsed_seconds": 0.178368,
+      "finished_utc": "2026-12-05T15:27:57+00:00"
+    },
+    {
+      "gate": "exhaustive_three_boolean_coordinate_relations",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:57+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "exhaustive_controls.py"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 600,
+          "returncode": 0,
+          "stdout": "{\n  \"status\": \"all_exhaustive_checks_passed\",\n  \"native_relations\": 255,\n  \"native_pin_contexts\": 6885,\n  \"portfolio_pin_readings\": 9936,\n  \"atomic_endpoint_pairs\": 4608,\n  \"atomic_patches\": 5552,\n  \"STOP_NATIVE\": 165,\n  \"STOP_WITNESS\": 90,\n  \"minimum_family_count_histogram\": {\n    \"4\": 27,\n    \"1\": 110,\n    \"0\": 90,\n    \"3\": 4,\n    \"2\": 24\n  },\n  \"scope\": \"All nonempty subsets of {0,1}^3; all native min-cost portfolios under max_scope=2; witness fallback when needed; every partial pin map and every ordered endpoint pair.\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 1.279637
+        }
+      ],
+      "result": {
+        "status": "all_exhaustive_checks_passed",
+        "native_relations": 255,
+        "native_pin_contexts": 6885,
+        "portfolio_pin_readings": 9936,
+        "atomic_endpoint_pairs": 4608,
+        "atomic_patches": 5552,
+        "STOP_NATIVE": 165,
+        "STOP_WITNESS": 90,
+        "minimum_family_count_histogram": {
+          "4": 27,
+          "1": 110,
+          "0": 90,
+          "3": 4,
+          "2": 24
+        },
+        "scope": "All nonempty subsets of {0,1}^3; all native min-cost portfolios under max_scope=2; witness fallback when needed; every partial pin map and every ordered endpoint pair."
+      },
+      "elapsed_seconds": 1.279812,
+      "finished_utc": "2026-12-05T15:27:58+00:00"
+    },
+    {
+      "gate": "five_reader_cost_protocols",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:58+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "baseline_costs.py"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"written\": \"/workspace/scratch/7e42170bb808/q128-03-evidence/baseline-costs.json\",\n  \"cases\": [\n    {\n      \"source\": \"ultrametric-replacement\",\n      \"contexts\": 64,\n      \"witnesses\": 96,\n      \"family_bit_writes\": 108,\n      \"packed_data_bits\": 72,\n      \"packed_codebook_bits\": 6,\n      \"site_reads_all_contexts\": 6912\n    },\n    {\n      \"source\": \"ultrametric-steps\",\n      \"contexts\": 64,\n      \"witnesses\": 56,\n      \"family_bit_writes\": 27,\n      \"packed_data_bits\": 42,\n      \"packed_codebook_bits\": 6,\n      \"site_reads_all_contexts\": 1728\n    }\n  ]\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.045134
+        }
+      ],
+      "result": {
+        "written": "/workspace/scratch/7e42170bb808/q128-03-evidence/baseline-costs.json",
+        "cases": [
+          {
+            "source": "ultrametric-replacement",
+            "contexts": 64,
+            "witnesses": 96,
+            "family_bit_writes": 108,
+            "packed_data_bits": 72,
+            "packed_codebook_bits": 6,
+            "site_reads_all_contexts": 6912
+          },
+          {
+            "source": "ultrametric-steps",
+            "contexts": 64,
+            "witnesses": 56,
+            "family_bit_writes": 27,
+            "packed_data_bits": 42,
+            "packed_codebook_bits": 6,
+            "site_reads_all_contexts": 1728
+          }
+        ]
+      },
+      "elapsed_seconds": 0.047034,
+      "finished_utc": "2026-12-05T15:27:58+00:00"
+    },
+    {
+      "gate": "characteristic_vector_and_native_law_baselines",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:58+00:00",
+      "commands": [
+        {
+          "argv": [
+            "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+            "-B",
+            "stronger_baselines.py"
+          ],
+          "cwd": ".",
+          "timeout_seconds": 300,
+          "returncode": 0,
+          "stdout": "{\n  \"cases\": {\n    \"ultrametric-replacement\": {\n      \"all_context_use_totals\": {\n        \"addressed_characteristic_vector\": {\n          \"address_encoder_recipe_reads\": 64,\n          \"binary_site_inspections\": 216,\n          \"candidate_rank_tuples\": 216,\n          \"decoded_native_values_written\": 288,\n          \"generated_coordinate_ranks\": 648,\n          \"integer_address_additions\": 432,\n          \"integer_address_multiplications\": 432,\n          \"native_coordinate_header_reads\": 192,\n          \"native_domain_index_lookups\": 288,\n          \"native_domain_value_key_reads\": 576,\n          \"native_key_index_entries\": 576,\n          \"pinned_native_value_index_lookups\": 144,\n          \"radix_integer_reads\": 192\n        },\n        \"characteristic_vector\": {\n          \"address_decoder_recipe_reads\": 64,\n          \"binary_site_inspections\": 1728,\n          \"decoded_native_values_written\": 288,\n          \"integer_divmod_operations\": 2304,\n          \"marked_tuple_address_decodings\": 768,\n          \"native_coordinate_header_reads\": 192,\n          \"native_domain_index_lookups\": 2304,\n          \"native_domain_value_key_reads\": 576,\n          \"pin_native_value_comparisons\": 1008,\n          \"radix_integer_reads\": 192\n        },\n        \"native_law\": {\n          \"decoded_native_values_written\": 288,\n          \"generated_native_coordinate_values\": 648,\n          \"native_coordinate_header_reads\": 192,\n          \"native_domain_value_key_reads\": 576,\n          \"native_integer_map_lookups\": 648,\n          \"native_law_calls\": 216,\n          \"native_law_recipe_reads\": 64,\n          \"native_product_candidates\": 216,\n          \"native_value_to_integer_decodings\": 576,\n          \"numeric_equality_comparisons\": 144,\n          \"numeric_greater_than_comparisons\": 144,\n          \"numeric_less_equal_comparisons\": 72,\n          \"numeric_less_than_comparisons\": 216,\n          \"pin_domain_restrictions\": 144\n        },\n        \"native_parametric_generator\": {\n          \"decoded_native_values_written\": 288,\n          \"generated_native_coordinate_values\": 2304,\n          \"generator_coordinate_choices\": 576,\n          \"generator_diameter_choices\": 192,\n          \"generator_lower_value_choices\": 192,\n          \"native_coordinate_header_reads\": 192,\n          \"native_domain_value_key_reads\": 576,\n          \"native_law_recipe_reads\": 0,\n          \"native_parametric_generator_recipe_reads\": 64,\n          \"native_product_candidates\": 768,\n          \"native_value_to_integer_decodings\": 0,\n          \"pin_domain_restrictions\": 0,\n          \"pin_native_value_comparisons\": 1008\n        }\n      },\n      \"characteristic_binary_sites\": 27,\n      \"native_alternatives\": 12,\n      \"pin_contexts\": 64\n    },\n    \"ultrametric-steps\": {\n      \"all_context_use_totals\": {\n        \"addressed_characteristic_vector\": {\n          \"address_encoder_recipe_reads\": 64,\n          \"binary_site_inspections\": 216,\n          \"candidate_rank_tuples\": 216,\n          \"decoded_native_values_written\": 168,\n          \"generated_coordinate_ranks\": 648,\n          \"integer_address_additions\": 432,\n          \"integer_address_multiplications\": 432,\n          \"native_coordinate_header_reads\": 192,\n          \"native_domain_index_lookups\": 168,\n          \"native_domain_value_key_reads\": 576,\n          \"native_key_index_entries\": 576,\n          \"pinned_native_value_index_lookups\": 144,\n          \"radix_integer_reads\": 192\n        },\n        \"characteristic_vector\": {\n          \"address_decoder_recipe_reads\": 64,\n          \"binary_site_inspections\": 1728,\n          \"decoded_native_values_written\": 168,\n          \"integer_divmod_operations\": 1344,\n          \"marked_tuple_address_decodings\": 448,\n          \"native_coordinate_header_reads\": 192,\n          \"native_domain_index_lookups\": 1344,\n          \"native_domain_value_key_reads\": 576,\n          \"pin_native_value_comparisons\": 588,\n          \"radix_integer_reads\": 192\n        },\n        \"native_law\": {\n          \"decoded_native_values_written\": 168,\n          \"generated_native_coordinate_values\": 648,\n          \"native_coordinate_header_reads\": 192,\n          \"native_diameter_equality_comparisons\": 96,\n          \"native_domain_value_key_reads\": 576,\n          \"native_focus_integer_lookups\": 192,\n          \"native_focus_value_reads\": 192,\n          \"native_integer_map_lookups\": 648,\n          \"native_law_calls\": 216,\n          \"native_law_recipe_reads\": 64,\n          \"native_product_candidates\": 216,\n          \"native_step_invariant_recipe_reads\": 64,\n          \"native_value_to_integer_decodings\": 576,\n          \"numeric_equality_comparisons\": 144,\n          \"numeric_greater_than_comparisons\": 144,\n          \"numeric_less_equal_comparisons\": 72,\n          \"numeric_less_than_comparisons\": 216,\n          \"numeric_maximum_comparisons\": 320,\n          \"pin_domain_restrictions\": 144\n        },\n        \"native_parametric_generator\": {\n          \"decoded_native_values_written\": 168,\n          \"diameter_native_key_lookup\": 64,\n          \"generated_native_coordinate_values\": 1344,\n          \"generator_coordinate_choices\": 384,\n          \"generator_diameter_choices\": 64,\n          \"generator_lower_value_choices\": 128,\n          \"native_coordinate_header_reads\": 192,\n          \"native_domain_value_key_reads\": 576,\n          \"native_focus_integer_lookups\": 192,\n          \"native_focus_value_reads\": 192,\n          \"native_law_recipe_reads\": 0,\n          \"native_parametric_generator_recipe_reads\": 64,\n          \"native_product_candidates\": 448,\n          \"native_step_invariant_recipe_reads\": 64,\n          \"native_value_to_integer_decodings\": 576,\n          \"numeric_maximum_comparisons\": 128,\n          \"pin_domain_restrictions\": 0,\n          \"pin_native_value_comparisons\": 588\n        }\n      },\n      \"characteristic_binary_sites\": 27,\n      \"native_alternatives\": 7,\n      \"pin_contexts\": 64\n    }\n  },\n  \"status\": \"all_stronger_baselines_passed\"\n}\n",
+          "stderr": "",
+          "elapsed_seconds": 0.048746
+        }
+      ],
+      "result": {
+        "cases": {
+          "ultrametric-replacement": {
+            "all_context_use_totals": {
+              "addressed_characteristic_vector": {
+                "address_encoder_recipe_reads": 64,
+                "binary_site_inspections": 216,
+                "candidate_rank_tuples": 216,
+                "decoded_native_values_written": 288,
+                "generated_coordinate_ranks": 648,
+                "integer_address_additions": 432,
+                "integer_address_multiplications": 432,
+                "native_coordinate_header_reads": 192,
+                "native_domain_index_lookups": 288,
+                "native_domain_value_key_reads": 576,
+                "native_key_index_entries": 576,
+                "pinned_native_value_index_lookups": 144,
+                "radix_integer_reads": 192
+              },
+              "characteristic_vector": {
+                "address_decoder_recipe_reads": 64,
+                "binary_site_inspections": 1728,
+                "decoded_native_values_written": 288,
+                "integer_divmod_operations": 2304,
+                "marked_tuple_address_decodings": 768,
+                "native_coordinate_header_reads": 192,
+                "native_domain_index_lookups": 2304,
+                "native_domain_value_key_reads": 576,
+                "pin_native_value_comparisons": 1008,
+                "radix_integer_reads": 192
+              },
+              "native_law": {
+                "decoded_native_values_written": 288,
+                "generated_native_coordinate_values": 648,
+                "native_coordinate_header_reads": 192,
+                "native_domain_value_key_reads": 576,
+                "native_integer_map_lookups": 648,
+                "native_law_calls": 216,
+                "native_law_recipe_reads": 64,
+                "native_product_candidates": 216,
+                "native_value_to_integer_decodings": 576,
+                "numeric_equality_comparisons": 144,
+                "numeric_greater_than_comparisons": 144,
+                "numeric_less_equal_comparisons": 72,
+                "numeric_less_than_comparisons": 216,
+                "pin_domain_restrictions": 144
+              },
+              "native_parametric_generator": {
+                "decoded_native_values_written": 288,
+                "generated_native_coordinate_values": 2304,
+                "generator_coordinate_choices": 576,
+                "generator_diameter_choices": 192,
+                "generator_lower_value_choices": 192,
+                "native_coordinate_header_reads": 192,
+                "native_domain_value_key_reads": 576,
+                "native_law_recipe_reads": 0,
+                "native_parametric_generator_recipe_reads": 64,
+                "native_product_candidates": 768,
+                "native_value_to_integer_decodings": 0,
+                "pin_domain_restrictions": 0,
+                "pin_native_value_comparisons": 1008
+              }
+            },
+            "characteristic_binary_sites": 27,
+            "native_alternatives": 12,
+            "pin_contexts": 64
+          },
+          "ultrametric-steps": {
+            "all_context_use_totals": {
+              "addressed_characteristic_vector": {
+                "address_encoder_recipe_reads": 64,
+                "binary_site_inspections": 216,
+                "candidate_rank_tuples": 216,
+                "decoded_native_values_written": 168,
+                "generated_coordinate_ranks": 648,
+                "integer_address_additions": 432,
+                "integer_address_multiplications": 432,
+                "native_coordinate_header_reads": 192,
+                "native_domain_index_lookups": 168,
+                "native_domain_value_key_reads": 576,
+                "native_key_index_entries": 576,
+                "pinned_native_value_index_lookups": 144,
+                "radix_integer_reads": 192
+              },
+              "characteristic_vector": {
+                "address_decoder_recipe_reads": 64,
+                "binary_site_inspections": 1728,
+                "decoded_native_values_written": 168,
+                "integer_divmod_operations": 1344,
+                "marked_tuple_address_decodings": 448,
+                "native_coordinate_header_reads": 192,
+                "native_domain_index_lookups": 1344,
+                "native_domain_value_key_reads": 576,
+                "pin_native_value_comparisons": 588,
+                "radix_integer_reads": 192
+              },
+              "native_law": {
+                "decoded_native_values_written": 168,
+                "generated_native_coordinate_values": 648,
+                "native_coordinate_header_reads": 192,
+                "native_diameter_equality_comparisons": 96,
+                "native_domain_value_key_reads": 576,
+                "native_focus_integer_lookups": 192,
+                "native_focus_value_reads": 192,
+                "native_integer_map_lookups": 648,
+                "native_law_calls": 216,
+                "native_law_recipe_reads": 64,
+                "native_product_candidates": 216,
+                "native_step_invariant_recipe_reads": 64,
+                "native_value_to_integer_decodings": 576,
+                "numeric_equality_comparisons": 144,
+                "numeric_greater_than_comparisons": 144,
+                "numeric_less_equal_comparisons": 72,
+                "numeric_less_than_comparisons": 216,
+                "numeric_maximum_comparisons": 320,
+                "pin_domain_restrictions": 144
+              },
+              "native_parametric_generator": {
+                "decoded_native_values_written": 168,
+                "diameter_native_key_lookup": 64,
+                "generated_native_coordinate_values": 1344,
+                "generator_coordinate_choices": 384,
+                "generator_diameter_choices": 64,
+                "generator_lower_value_choices": 128,
+                "native_coordinate_header_reads": 192,
+                "native_domain_value_key_reads": 576,
+                "native_focus_integer_lookups": 192,
+                "native_focus_value_reads": 192,
+                "native_law_recipe_reads": 0,
+                "native_parametric_generator_recipe_reads": 64,
+                "native_product_candidates": 448,
+                "native_step_invariant_recipe_reads": 64,
+                "native_value_to_integer_decodings": 576,
+                "numeric_maximum_comparisons": 128,
+                "pin_domain_restrictions": 0,
+                "pin_native_value_comparisons": 588
+              }
+            },
+            "characteristic_binary_sites": 27,
+            "native_alternatives": 7,
+            "pin_contexts": 64
+          }
+        },
+        "status": "all_stronger_baselines_passed"
+      },
+      "elapsed_seconds": 0.050699,
+      "finished_utc": "2026-12-05T15:27:59+00:00"
+    },
+    {
+      "gate": "render_and_actual_javascript_reader",
+      "status": "skipped",
+      "reason": "Not requested; use --render. Requires Inkscape and Node."
+    },
+    {
+      "gate": "actual_browser_dom",
+      "status": "skipped",
+      "reason": "Not requested; use --browser. Requires Slicer with QtWebEngine and Qt platform plugins."
+    },
+    {
+      "gate": "frozen_input_integrity_after",
+      "status": "passed",
+      "started_utc": "2026-12-05T15:27:59+00:00",
+      "commands": [],
+      "result": {
+        "verified_files": [
+          {
+            "path": "family_synthesis.py",
+            "bytes": 38203,
+            "sha256": "689f868911d68580b025de744f6d79be52c4d8b2f1d711fe319388e4fbfeff6f"
+          },
+          {
+            "path": "METHOD-FREEZE.md",
+            "bytes": 10183,
+            "sha256": "0adf095d65081a8ddc5a5c15b5d9ce120793a10d03b7320a24e445d1922b6fd9"
+          },
+          {
+            "path": "fresh/NATIVE-SPEC.md",
+            "bytes": 5369,
+            "sha256": "e0e512b70a8e6ee42f08d90518bd7da6de656b55a7bc4b809b7a482e9db22649"
+          },
+          {
+            "path": "fresh/make_native_inputs.py",
+            "bytes": 1949,
+            "sha256": "711aace5726b5d86a5fb6f6547e921683e1e9c7607b716c448ba8411e0aecac9"
+          },
+          {
+            "path": "fresh/ultrametric-replacement.json",
+            "bytes": 1612,
+            "sha256": "b7b8863ae7ab7831b4163b8bd75d2025c67d1bc8db1a33e794f8b5a0181f255d"
+          },
+          {
+            "path": "fresh/ultrametric-steps.json",
+            "bytes": 6614,
+            "sha256": "f3dd6271c5ae0bde30d1efc8c6ef0f057b9af3ed721e970e7f519d8cee5f8762"
+          }
+        ],
+        "seal": {
+          "path": "compiler-seal.json",
+          "bytes": 667,
+          "sha256": "30692f97ae9b7c58aaafc13430b02628e9fe3bf49088b1e78018602f1e46c4bc"
+        },
+        "selection_commit": {
+          "path": "fresh/SELECTION-COMMIT.json",
+          "bytes": 729,
+          "sha256": "904bfc23a13ab812e7b3bdd65ec9b3429b2e85f3606c327663448fbfe7a831f4"
+        },
+        "scope": "Checks byte integrity against recorded hashes; a replay does not independently prove historical chronology."
+      },
+      "elapsed_seconds": 0.000649,
+      "finished_utc": "2026-12-05T15:27:59+00:00"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "METHOD-FREEZE.md",
+      "bytes": 10183,
+      "sha256": "0adf095d65081a8ddc5a5c15b5d9ce120793a10d03b7320a24e445d1922b6fd9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17341,
+      "sha256": "cb6b74a22a6210e16fc334620e117161f468c5581229f5397a6f11e315ed019b"
+    },
+    {
+      "path": "baseline-costs.json",
+      "bytes": 304781,
+      "sha256": "7723827f3e62d3e5a08970eb66fb078d1b491092c0b706960e463b899c5a1465"
+    },
+    {
+      "path": "baseline_costs.py",
+      "bytes": 19291,
+      "sha256": "19982d361674a8a8286dbebd3f065163815d7804d7d0d58563c27b72a56fd6e4"
+    },
+    {
+      "path": "certificates/coupled-pairs.json",
+      "bytes": 36550,
+      "sha256": "a20139644d3bc39986cc6f49c382abc2ac436c4d1079a4ff6981c9b03b62a48c"
+    },
+    {
+      "path": "certificates/independent.json",
+      "bytes": 9128,
+      "sha256": "ad97ff28fd995c6fbf6fd6c81ce4a21c2696c6132370b4581be1c822979f2c2c"
+    },
+    {
+      "path": "certificates/nullary.json",
+      "bytes": 4379,
+      "sha256": "0bcec7f6b1a87ba771fe5404ef3571642b134b1635fbc978ff00452cf7465b76"
+    },
+    {
+      "path": "certificates/parity-blocked.json",
+      "bytes": 11520,
+      "sha256": "0b661b85d0cabfaeacc5fa188f38e994e85558a5183a7b22e01f8913a973ce20"
+    },
+    {
+      "path": "certificates/parity-lifted.json",
+      "bytes": 15274,
+      "sha256": "c27b091f7de0cdecff6e58c22d16c700de074ebd390d1fa89febbf2682b429aa"
+    },
+    {
+      "path": "certificates/parity-widened.json",
+      "bytes": 12538,
+      "sha256": "5f3fdf61a0f2d65fe3746f0a18df0e575025754d7072fc2e66b215c160167835"
+    },
+    {
+      "path": "certificates/product-pairs.json",
+      "bytes": 16680,
+      "sha256": "d5e8504b2bd3a82687504d04b851543b9114f469a32673712971a0977c2ab8d5"
+    },
+    {
+      "path": "certificates/route-a.json",
+      "bytes": 7390,
+      "sha256": "ddb0cf5364721c4eb6d39a6d48d7cd856a385d7162792d1cb18309d72b0c38ca"
+    },
+    {
+      "path": "certificates/route-b.json",
+      "bytes": 7390,
+      "sha256": "296def28c3bc605554bf7c22a9f9f37ffc8d4020a8a28520a07cf7554445f2cb"
+    },
+    {
+      "path": "certificates/singleton.json",
+      "bytes": 5479,
+      "sha256": "cdec6ba688017af8f1db235066cdbc40c1bc34413ed6cb045692230308888762"
+    },
+    {
+      "path": "certificates/ultrametric-replacement.json",
+      "bytes": 28099,
+      "sha256": "69c34dc15580d74e83c343a706954b2cc5d936afb604ad196baca0d67354b442"
+    },
+    {
+      "path": "certificates/ultrametric-steps.json",
+      "bytes": 28683,
+      "sha256": "2351df30f01b22e38672d4576146aafb21f0eb479817d33413720f2256f000e5"
+    },
+    {
+      "path": "compilation-results.json",
+      "bytes": 2165,
+      "sha256": "61f5ae01e936da74db2f27a3e2d4d98db440d95f902e9ab1490bf9c793c41252"
+    },
+    {
+      "path": "compiler-seal.json",
+      "bytes": 667,
+      "sha256": "30692f97ae9b7c58aaafc13430b02628e9fe3bf49088b1e78018602f1e46c4bc"
+    },
+    {
+      "path": "controls.py",
+      "bytes": 3489,
+      "sha256": "c6d6621e68202327d7af9acf38d9756e323a6bdc2152732a216110551cdf556b"
+    },
+    {
+      "path": "controls/coupled-pairs.json",
+      "bytes": 1341,
+      "sha256": "5769dee75a99fdd2a6c176f43c10baa2ae07bb273b7495e3752d82d3215e7c35"
+    },
+    {
+      "path": "controls/independent.json",
+      "bytes": 460,
+      "sha256": "2f3913798a854afbdc00e9da2bea4035ae36aa58615e32a6cf4d1c4888816b1d"
+    },
+    {
+      "path": "controls/nullary.json",
+      "bytes": 231,
+      "sha256": "2fc8ca7bb289d0b871e7dc0b466b7e83157b9ec66fcdf6d3cb1d05e657e8cd19"
+    },
+    {
+      "path": "controls/parity-blocked.json",
+      "bytes": 957,
+      "sha256": "9f4055c7c7a037a3dc665ae0bea07d5c627c8bcaae22553ad9a9f7b24706357e"
+    },
+    {
+      "path": "controls/parity-lifted.json",
+      "bytes": 956,
+      "sha256": "d685809c01cbc34fb962e5500ca8a4540e46872785386c626edbd1ca696243ae"
+    },
+    {
+      "path": "controls/parity-widened.json",
+      "bytes": 957,
+      "sha256": "f6b8111186bca0ddbd03f47b060db781433989f61ad6476551b86749dda291b1"
+    },
+    {
+      "path": "controls/product-pairs.json",
+      "bytes": 1130,
+      "sha256": "c13b85b9d6d7f969971db6bf0b6cea499cef797b455ab69665378176e74745a9"
+    },
+    {
+      "path": "controls/route-a.json",
+      "bytes": 700,
+      "sha256": "8fb38e34f3f8f92137179af79cc210af5ba649af1626cedac51b3386ef78c1a1"
+    },
+    {
+      "path": "controls/route-b.json",
+      "bytes": 700,
+      "sha256": "ef567fa3174681a993d2a4bcae2ec8d5965cac9e2834ad993eadc0fd43ae7653"
+    },
+    {
+      "path": "controls/singleton.json",
+      "bytes": 447,
+      "sha256": "ecefc9c126f70d7349e79e71f789fd08e43f3a985f6b5dc9a75e30b0a15f3fbc"
+    },
+    {
+      "path": "exhaustive-results.json",
+      "bytes": 531,
+      "sha256": "e0c917ca0c0f473dac30a86a87a906485d63c6e017b124fe6b96347eea2571e5"
+    },
+    {
+      "path": "exhaustive_controls.py",
+      "bytes": 4067,
+      "sha256": "2692dcddd4d690ee953f938d1264c319aa333c018361913043def8b5a09d3114"
+    },
+    {
+      "path": "family_synthesis.py",
+      "bytes": 38203,
+      "sha256": "689f868911d68580b025de744f6d79be52c4d8b2f1d711fe319388e4fbfeff6f"
+    },
+    {
+      "path": "fresh/NATIVE-SPEC.md",
+      "bytes": 5369,
+      "sha256": "e0e512b70a8e6ee42f08d90518bd7da6de656b55a7bc4b809b7a482e9db22649"
+    },
+    {
+      "path": "fresh/SELECTION-COMMIT.json",
+      "bytes": 729,
+      "sha256": "904bfc23a13ab812e7b3bdd65ec9b3429b2e85f3606c327663448fbfe7a831f4"
+    },
+    {
+      "path": "fresh/make_native_inputs.py",
+      "bytes": 1949,
+      "sha256": "711aace5726b5d86a5fb6f6547e921683e1e9c7607b716c448ba8411e0aecac9"
+    },
+    {
+      "path": "fresh/native-verification.json",
+      "bytes": 36196,
+      "sha256": "3393748ae4eb45b683a418798cb26f925b01348c88c06371d043b8d72fae7c36"
+    },
+    {
+      "path": "fresh/ultrametric-replacement.json",
+      "bytes": 1612,
+      "sha256": "b7b8863ae7ab7831b4163b8bd75d2025c67d1bc8db1a33e794f8b5a0181f255d"
+    },
+    {
+      "path": "fresh/ultrametric-steps.json",
+      "bytes": 6614,
+      "sha256": "f3dd6271c5ae0bde30d1efc8c6ef0f057b9af3ed721e970e7f519d8cee5f8762"
+    },
+    {
+      "path": "fresh/verify_native.py",
+      "bytes": 8993,
+      "sha256": "484db9ee49695ebd5e872a23e257b35b51c3727f606b47327fc1f3468ccae734"
+    },
+    {
+      "path": "prior/prior-art-assessment.md",
+      "bytes": 8932,
+      "sha256": "8c668d5f644e8206f705e5906a1aa740375a093e2b46f3a723a02ab30bfeb9f4"
+    },
+    {
+      "path": "prior/provenance.json",
+      "bytes": 2754,
+      "sha256": "046432da26a08d5fd58e05ed4c45da851750811fc71335f7308afa35dd06a341"
+    },
+    {
+      "path": "reference_model.py",
+      "bytes": 11066,
+      "sha256": "b902075f0f741415b50c687f413db5ea8c822f019a14eb9f7b7604dfd393dcea"
+    },
+    {
+      "path": "replay-family-verification.json",
+      "bytes": 8791,
+      "sha256": "c3f88eea735f4ca21aa1cd19fd9a792078dbe1d6ccd5190d661eaaa2100a02a5"
+    },
+    {
+      "path": "request/Q128-request-03.md",
+      "bytes": 4843,
+      "sha256": "4fcf75e3df1e1cc2d291737533c72591bd87fddf6ab17d99f6495eed11dcf92c"
+    },
+    {
+      "path": "run_all.py",
+      "bytes": 20845,
+      "sha256": "a7c9e388d2638c55866a9b53da378af985e3ac58596e82d2e40a5efe94e418a1"
+    },
+    {
+      "path": "stronger-baselines.json",
+      "bytes": 407898,
+      "sha256": "259144ff2c9184efffed37a16e795d33a9256a8349de6382ef3ca898c0a0f61e"
+    },
+    {
+      "path": "stronger_baselines.py",
+      "bytes": 31868,
+      "sha256": "9557e16a57f69c625deecd858f923649bb76a9714e36189b853a61d8c0cdea7c"
+    },
+    {
+      "path": "test_verifier.py",
+      "bytes": 12437,
+      "sha256": "05d7e2205bd9688242d55ceef050f94469cbd912e277bd00f6e88af496179d7e"
+    },
+    {
+      "path": "verify_family.py",
+      "bytes": 39890,
+      "sha256": "9a4c333c80b6bdcb2fc5e9b7f09371d07b54531b0184d52869cf76807928dcb9"
+    }
+  ],
+  "finished_utc": "2026-12-05T15:27:59+00:00",
+  "elapsed_seconds": 2.674293,
+  "gate_counts": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 2
+  }
+}

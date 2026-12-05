@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q188 · Change a symmetric matrix</title>
+<style>
+:root{color-scheme:light;--ink:#142432;--muted:#516371;--blue:#125e8a;--gold:#956600;--paper:#f6f8fa;--border:#cbd5dc;--bad:#a52831;--ok:#12634a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:28px 22px 45px}h1{font-size:29px;line-height:1.2;margin:0 0 9px}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0 14px}.intro{max-width:960px;color:var(--muted)}.row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:18px}.settings{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:20px 0}.settings label{display:flex;flex-direction:column;gap:5px;font-size:14px}.settings input,.settings select,button{font:inherit;border:1px solid #9baebd;border-radius:6px;padding:8px 10px;background:white;color:var(--ink)}input{width:115px}button{cursor:pointer}button:hover{background:#eaf2f7}button:disabled{cursor:default;opacity:.5}.buttons{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}svg{display:block;width:100%;height:auto;border-radius:8px;touch-action:none;outline-offset:3px;background:#fff}svg:focus-visible{outline:3px solid #2c83bb}svg text{font-family:system-ui,sans-serif;fill:var(--muted)}.instruction{font-size:14px;color:var(--muted);margin:12px 0 0}.status{padding:10px 12px;border-left:4px solid var(--blue);background:#edf5f9;min-height:66px;margin:12px 0}.status.bad{border-color:var(--bad);background:#fff1f2}.status.good{border-color:var(--ok);background:#eef8f2}.matrix{font:25px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;display:grid;grid-template-columns:auto auto;gap:0 20px;text-align:center;border-left:2px solid var(--ink);border-right:2px solid var(--ink);padding:4px 16px;margin:12px auto 18px;max-width:100%;width:max-content}.matrix span{overflow-wrap:anywhere}.readings{width:100%;border-collapse:collapse;font-size:14px}.readings th,.readings td{padding:7px 4px;border-bottom:1px solid #e1e6e9;text-align:left}.readings th{font-weight:500;color:var(--muted)}.readings td{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.tag{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);font-weight:700}.small{font-size:13px;color:var(--muted)}.checks{font-size:14px;line-height:1.8;margin:10px 0}.checks .pass{color:var(--ok)}details{margin-top:18px}summary{cursor:pointer;font-weight:600}details p,details li{font-size:14px}code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.history{padding-left:20px;font-size:13px;max-height:155px;overflow:auto}.native{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.footer{margin-top:18px;font-size:13px;color:var(--muted)}@media(max-width:800px){main{padding:20px 12px}.row{grid-template-columns:1fr}.matrix{font-size:22px}.settings{gap:10px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Change a symmetric matrix</h1>
+<p class="intro">Keep the ordered basis fixed. The matrix must remain symmetric and positive definite, with trace 3 and determinant 2. Move the point to choose a new matrix; its two visible coordinates determine every entry.</p>
+<div class="settings">
+<label>Native brief<select id="mode"><option value="full">Original family</option><option value="left">Add a ≤ d</option></select></label>
+<label>Requested off-diagonal b<input id="target" value="2/5" inputmode="text" maxlength="32" aria-label="Requested off-diagonal value"></label>
+<button id="applyTarget">Show request</button>
+<span class="small">Changing the brief starts again at the specified initial matrix.</span>
+</div>
+<div class="row">
+<section class="panel">
+<h2>The operating track</h2>
+<svg id="figure" viewBox="0 0 640 480" role="application" aria-label="Matrix change track. Left and right arrow keys preview a step around the track. Enter commits. Escape cancels." tabindex="0">
+<title>A point on a circle determines a symmetric matrix</title>
+<desc>The horizontal coordinate is a minus d. The vertical coordinate is twice b. The legal circle has radius one. In the restricted brief only its left semicircle is allowed.</desc>
+<g id="scene"></g>
+</svg>
+<p class="instruction">Press near the track, drag, and release to commit. You can also click a position. The gold line shows the requested b; it does not choose an intersection. <strong>←</strong> previews a clockwise step; <strong>→</strong> a counterclockwise step; <strong>Enter</strong> commits; <strong>Esc</strong> cancels.</p>
+<div id="eventStatus" class="status" role="status" aria-live="polite">Initial matrix selected. Choose a point where the requested line meets the track.</div>
+<div class="buttons"><button id="reset">Reset initial matrix</button><button id="undo" disabled>Undo</button><button id="export">Export current state</button></div>
+</section>
+<section class="panel">
+<div class="tag" id="stateLabel">Committed native state</div>
+<div class="matrix" id="matrix" aria-label="Current matrix"></div>
+<table class="readings"><tbody id="readings"></tbody></table>
+<div class="checks" id="checks"></div>
+<div id="taskStatus" class="status" role="status" aria-live="polite"></div>
+<p class="small" id="deviceStatus"></p>
+<h2>What this movement means</h2>
+<p class="small">Moving right increases a and decreases d by the same amount. Moving upward increases b. The point's position selects which diagonal is larger, so two matrices with the same b remain distinct.</p>
+<h2>Committed changes</h2>
+<ol id="history" class="history"></ol>
+</section>
+</div>
+<details class="panel">
+<summary>Exact meaning, resolution, and authorized paths</summary>
+<p>Write <code>u = a − d</code> and <code>v = 2b</code>. The native equations give <code>u² + v² = 1</code>. Conversely, <code>a = (3 + u)/2</code>, <code>b = v/2</code>, and <code>d = (3 − u)/2</code>. The screen axes have these meanings; a change of basis is never applied.</p>
+<p>The ideal track depicts every real matrix in the family. This device has 480 exact selectable matrices on the full circle and 241 on the left semicircle. Let <code>N = 120</code>, <code>t = k/N</code> with integer <code>−N ≤ k ≤ N</code>, and side <code>s ∈ {−1,+1}</code>. Each snap point means <code>u = s(1 − t²)/(1 + t²)</code> and <code>v = 2t/(1 + t²)</code>. The two signs agree at <code>t = ±1</code>, where they denote one matrix each. All printed entries are exact reduced rational numbers.</p>
+<p>Screen pointing searches for the nearest displayed snap point to the radial projection of the pointer. A squared-distance improvement of at most 10⁻¹⁴ is treated as a tie; the first sample in counterclockwise order from the top is retained. This Euclidean screen convention and the denominator 120 are device choices. Floating-point coordinates choose a snap identifier only; native decoding and checks use exact integer arithmetic. The active region starts between 60% and 140% of the track radius. The central 12-pixel disk has no direction. In the restricted brief a request to the right of the vertical axis is refused.</p>
+<p>Moving the pointer previews legal matrices. The committed matrix changes only on release, click, or Enter. An invalid release leaves it unchanged. Keyboard previews stop at the restricted semicircle's endpoints. Undo returns to the previous committed matrix. Changing the request alone never changes a matrix.</p>
+<p>Every commit has a continuous authorized path. Within one side, interpolate <code>t</code> linearly between the two selected values. Between opposite sides, interpolate to <code>t = 1</code> on the first side and then from <code>t = 1</code> on the second side. Both decoders agree at that top point. The rule is an explicit witness convention; it makes no claim about shortest paths or monotone b. In the restricted brief both ends have side −1, so the entire witness stays on the left semicircle. Pointer motion and a straight chord are not claimed to be that path.</p>
+<p>A requested value can be feasible for real matrices but unavailable at this finite snap resolution. The status distinguishes those facts. For any decoded matrix, <code>1 ≤ a ≤ 2</code> and determinant 2; hence <code>[x y] M [x y]ᵀ = a(x + by/a)² + (2/a)y² &gt; 0</code> for every nonzero pair.</p>
+</details>
+<p class="footer">Q188 transfer trial. The circular geometry and decoder were derived from a held-out native brief using a frozen design guide. This is a complete finite-resolution device; it is not a claim of universal exact real-number input or a human usability study. No external scripts or network access are used.</p>
+</main>
+<script>
+"use strict";
+(() => {
+  const N = 120;
+  const CX = 320, CY = 240, R = 170;
+  const $ = id => document.getElementById(id);
+  const abs = n => n < 0n ? -n : n;
+  const gcd = (a,b) => { a=abs(a); b=abs(b); while(b){const t=a%b; a=b; b=t;} return a; };
+  const rat = (n,d=1n) => { n=BigInt(n); d=BigInt(d); if(d===0n) throw Error("Zero denominator"); if(d<0n){n=-n;d=-d;} const g=gcd(n,d); return {n:n/g,d:d/g}; };
+  const add = (x,y) => rat(x.n*y.d+y.n*x.d,x.d*y.d);
+  const sub = (x,y) => rat(x.n*y.d-y.n*x.d,x.d*y.d);
+  const mul = (x,y) => rat(x.n*y.n,x.d*y.d);
+  const eq = (x,y) => x.n*y.d===y.n*x.d;
+  const cmp = (x,y) => { const z=x.n*y.d-y.n*x.d; return z<0n?-1:z>0n?1:0; };
+  const num = x => Number(x.n)/Number(x.d);
+  const fmt = x => x.d===1n?String(x.n):String(x.n)+"/"+String(x.d);
+  function parse(s){
+    s=s.trim(); if(s.length>32) throw Error("Use at most 32 characters.");
+    if(/^[+-]?\d+\/[+-]?\d+$/.test(s)){ const [a,b]=s.split("/"); return rat(BigInt(a),BigInt(b)); }
+    if(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)){
+      const neg=s[0]==="-"; s=s.replace(/^[+-]/,""); const [whole,frac=""]=s.split("."); const d=10n**BigInt(frac.length); return rat((neg?-1n:1n)*BigInt((whole||"0")+frac),d);
+    }
+    throw Error("Enter an integer, finite decimal, or fraction such as 2/5.");
+  }
+  function canonical(s,k){
+    if((s!==-1&&s!==1)||!Number.isInteger(k)||Math.abs(k)>N) throw Error("Invalid sample identifier");
+    return {s:Math.abs(k)===N?-1:s,k};
+  }
+  const same = (x,y) => x.s===y.s&&x.k===y.k;
+  function decode(sample){
+    const {s,k}=canonical(sample.s,sample.k); const nn=BigInt(N),kk=BigInt(k),ss=BigInt(s);
+    const den=nn*nn+kk*kk,delta=nn*nn-kk*kk;
+    return {a:rat(3n*den+ss*delta,2n*den),b:rat(kk*nn,den),d:rat(3n*den-ss*delta,2n*den),u:rat(ss*delta,den),v:rat(2n*kk*nn,den)};
+  }
+  function nativeCheck(sample){
+    const m=decode(sample),tr=add(m.a,m.d),det=sub(mul(m.a,m.d),mul(m.b,m.b));
+    return {trace:eq(tr,rat(3)),determinant:eq(det,rat(2)),positiveDefinite:cmp(m.a,rat(0))>0&&cmp(det,rat(0))>0,restricted:cmp(m.a,m.d)<=0,traceValue:fmt(tr),determinantValue:fmt(det)};
+  }
+  const allSamples=[];
+  for(const s of [-1,1]) for(let k=-N;k<=N;k++){
+    if(s===1&&Math.abs(k)===N)continue;
+    const sample=canonical(s,k),m=decode(sample),u=num(m.u),v=num(m.v);
+    let angle=Math.atan2(v,u); if(angle<Math.PI/2-1e-12)angle+=2*Math.PI;
+    allSamples.push({...sample,u,v,angle});
+  }
+  allSamples.sort((a,b)=>a.angle-b.angle);
+  let mode="full",current=canonical(-1,0),preview=null,target=rat(2,5),targetError="",activePointerId=null,invalidPointer=false;
+  const undoStack=[],records=[];
+  const available=()=>allSamples.filter(p=>mode==="full"||p.s===-1);
+  const displayed=()=>preview||current;
+  function point(sample){const m=decode(sample);return {x:CX+R*num(m.u),y:CY-R*num(m.v)};}
+  function familyCount(q){const c=cmp(rat(2n*abs(q.n),q.d),rat(1));return c>0?0:c===0?1:mode==="left"?1:2;}
+  function targetMatches(q){return available().filter(p=>eq(decode(p).b,q));}
+  function setEvent(message,kind=""){const e=$("eventStatus");e.textContent=message;e.className="status"+(kind?" "+kind:"");}
+  function certificate(from,to){
+    from=canonical(from.s,from.k);to=canonical(to.s,to.k);
+    return {rule:from.s===to.s?"linear t on one semicircle":"two linear t paths through top seam",from,to,N,firstSeam:from.s===to.s?null:{t:"1",u:"0",v:"1"}};
+  }
+  function commit(sample,source="Pointer"){
+    sample=canonical(sample.s,sample.k);
+    if(mode==="left"&&sample.s===1){setEvent("Refused: a > d is outside this brief. The committed matrix is unchanged.","bad");preview=null;render();return false;}
+    if(!same(sample,current)){
+      const before=current;undoStack.push({...before});current={...sample};
+      const m=decode(current);records.unshift({sample:{...current},source,path:certificate(before,current),text:source+": [["+fmt(m.a)+", "+fmt(m.b)+"], ["+fmt(m.b)+", "+fmt(m.d)+"]]"});
+      if(records.length>20)records.pop();
+      setEvent("Committed. "+(before.s===current.s?"A continuous path stays on this semicircle.":"The declared continuous path joins the two semicircles at the top point."),"good");
+    }else setEvent("This is already the committed matrix. No native change.");
+    preview=null;invalidPointer=false;render();return true;
+  }
+  function stopPointer(){
+    if(activePointerId!==null&&$("figure").hasPointerCapture(activePointerId))$("figure").releasePointerCapture(activePointerId);
+    activePointerId=null;
+  }
+  function reset(message="Returned to the specified initial matrix."){
+    current=canonical(-1,0);preview=null;stopPointer();invalidPointer=false;undoStack.length=0;records.length=0;setEvent(message);render();
+  }
+  function pointerSample(x,y,starting=false){
+    const dx=x-CX,dy=CY-y,dist=Math.hypot(dx,dy);
+    if(dist<12)return {error:"No direction at the center. The committed matrix is unchanged."};
+    if(starting&&(dist<0.6*R||dist>1.4*R))return {error:"Start near the circular track."};
+    if(mode==="left"&&dx>1e-9)return {error:"Refused: the right semicircle has a > d. This brief requires a ≤ d."};
+    const nx=dx/dist,ny=dy/dist;let best=null,bestDist=Infinity;
+    for(const p of available()){
+      const dd=(p.u-nx)**2+(p.v-ny)**2;
+      if(dd<bestDist-1e-14){best=p;bestDist=dd;}
+    }
+    return {sample:canonical(best.s,best.k)};
+  }
+  function svgPoint(event){const box=$("figure").getBoundingClientRect();return {x:(event.clientX-box.left)*640/box.width,y:(event.clientY-box.top)*480/box.height};}
+  function updatePointer(event,starting=false){
+    const p=svgPoint(event),r=pointerSample(p.x,p.y,starting);
+    if(r.error){invalidPointer=true;setEvent(r.error,"bad");return false;}
+    invalidPointer=false;preview=r.sample;setEvent("Preview only. Release to commit the matrix printed beside the track.");render();return true;
+  }
+  function render(){
+    const show=displayed(),m=decode(show),c=nativeCheck(show),p=point(show),pc=point(current);
+    const scene=[];
+    scene.push('<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="#f4f9fc"/>');
+    if(mode==="left")scene.push('<path d="M '+CX+' '+(CY-R)+' A '+R+' '+R+' 0 0 1 '+CX+' '+(CY+R)+' Z" fill="#eceff2"/>');
+    for(const q of [-1,-0.5,0.5,1]){
+      const x=CX+R*q,y=CY-R*q;
+      scene.push('<line x1="'+x+'" y1="'+(CY-4)+'" x2="'+x+'" y2="'+(CY+4)+'" stroke="#9baebd"/><text x="'+x+'" y="'+(CY+22)+'" font-size="12" text-anchor="middle">'+q+'</text>');
+      scene.push('<line x1="'+(CX-4)+'" y1="'+y+'" x2="'+(CX+4)+'" y2="'+y+'" stroke="#9baebd"/><text x="'+(CX+8)+'" y="'+(y+4)+'" font-size="12">'+q+'</text>');
+    }
+    scene.push('<line x1="110" y1="'+CY+'" x2="530" y2="'+CY+'" stroke="#9baebd"/><line x1="'+CX+'" y1="30" x2="'+CX+'" y2="450" stroke="#9baebd"/>');
+    scene.push('<text x="535" y="'+(CY+5)+'" font-size="15">u = a − d</text><text x="'+(CX+14)+'" y="28" font-size="15">v = 2b</text>');
+    if(mode==="full")scene.push('<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="#125e8a" stroke-width="4"/>');
+    else scene.push('<path d="M '+CX+' '+(CY-R)+' A '+R+' '+R+' 0 0 0 '+CX+' '+(CY+R)+'" fill="none" stroke="#125e8a" stroke-width="4"/><path d="M '+CX+' '+(CY-R)+' A '+R+' '+R+' 0 0 1 '+CX+' '+(CY+R)+'" fill="none" stroke="#b5bec5" stroke-dasharray="6 6" stroke-width="2"/>');
+    for(const s of available().filter(z=>z.k%20===0)){
+      const dot=point(s);scene.push('<circle cx="'+dot.x+'" cy="'+dot.y+'" r="2.5" fill="#fff" stroke="#125e8a"/>');
+    }
+    scene.push('<text x="218" y="285" font-size="14" text-anchor="middle">a &lt; d</text><text x="422" y="285" font-size="14" text-anchor="middle">'+(mode==="left"?'forbidden':'a &gt; d')+'</text>');
+    if(!targetError){
+      const v=2*num(target),y=CY-R*v;
+      if(y>=18&&y<=462)scene.push('<line x1="115" y1="'+y+'" x2="525" y2="'+y+'" stroke="'+(familyCount(target)?'#a77708':'#a52831')+'" stroke-width="2" stroke-dasharray="6 4"/><text x="118" y="'+(y-8)+'" font-size="13">requested 2b = '+fmt(rat(2n*target.n,target.d))+'</text>');
+    }
+    if(preview&&!same(preview,current))scene.push('<circle cx="'+pc.x+'" cy="'+pc.y+'" r="6" fill="#125e8a" opacity=".35"/>');
+    scene.push('<line x1="'+p.x+'" y1="'+p.y+'" x2="'+p.x+'" y2="'+CY+'" stroke="#88a9bc" stroke-dasharray="3 4"/><line x1="'+p.x+'" y1="'+p.y+'" x2="'+CX+'" y2="'+p.y+'" stroke="#88a9bc" stroke-dasharray="3 4"/>');
+    scene.push('<circle id="statePoint" cx="'+p.x+'" cy="'+p.y+'" r="9" fill="'+(preview?'#b46b00':'#125e8a')+'" stroke="#fff" stroke-width="3"/>');
+    $("scene").innerHTML=scene.join("");
+    $("matrix").innerHTML=[m.a,m.b,m.b,m.d].map(q=>'<span>'+fmt(q)+'</span>').join("");
+    $("stateLabel").textContent=preview?"Preview · not yet committed":"Committed native state";
+    $("readings").innerHTML=[['a − d',fmt(m.u)],['2b',fmt(m.v)],['Exact off-diagonal b',fmt(m.b)],['Sample identifier','side '+show.s+', k '+show.k+' / '+N]].map(([x,y])=>'<tr><th>'+x+'</th><td>'+y+'</td></tr>').join("");
+    $("checks").innerHTML='<span class="pass">✓ Trace: '+c.traceValue+' &nbsp; ✓ Determinant: '+c.determinantValue+'<br>✓ Positive definite'+(mode==="left"?' &nbsp; ✓ a ≤ d':'')+'</span>';
+    const ts=$("taskStatus");
+    if(targetError){ts.textContent=targetError;ts.className="status bad";}
+    else{
+      const count=familyCount(target),matches=targetMatches(target),met=eq(m.b,target);
+      if(count===0){ts.textContent='Impossible in the native family: |b| ≤ 1/2, so b = '+fmt(target)+' has no outcome. The request has not changed the matrix.';ts.className='status bad';}
+      else if(matches.length===0){ts.textContent='The real family has '+count+' outcome'+(count===1?'':'s')+' with b = '+fmt(target)+', but no exact snap point at this device resolution. Approximation is not reported as success.';ts.className='status bad';}
+      else{ts.textContent=(met?(preview?'Preview meets the request. Commit to make the change. ':'Committed matrix meets the request. '):'Request: b = '+fmt(target)+'. ')+count+' native outcome'+(count===1?' is':'s are')+' possible. '+(count>1?'Choose the side of the track; neither is selected automatically.':'The permitted track resolves the branch.');ts.className='status'+(met?' good':'');}
+    }
+    $("deviceStatus").textContent=available().length+' exact selectable matrices. The solid track shows the real family; sparse white ticks are reference marks, not the full snap list.';
+    $("undo").disabled=undoStack.length===0;
+    $("history").innerHTML=records.length?records.slice(0,8).map(z=>'<li>'+z.text+'</li>').join(""):'<li>No native change committed.</li>';
+  }
+  const figure=$("figure");
+  figure.addEventListener("pointerdown",event=>{if(event.button!==0||activePointerId!==null)return;event.preventDefault();figure.focus();if(updatePointer(event,true)){activePointerId=event.pointerId;figure.setPointerCapture(event.pointerId);}});
+  figure.addEventListener("pointermove",event=>{if(activePointerId===event.pointerId)updatePointer(event);});
+  figure.addEventListener("pointerup",event=>{if(activePointerId!==event.pointerId)return;stopPointer();updatePointer(event);if(invalidPointer){preview=null;render();return;}if(preview)commit(preview);});
+  figure.addEventListener("pointercancel",event=>{if(activePointerId!==event.pointerId)return;stopPointer();preview=null;invalidPointer=false;setEvent("Preview cancelled. The committed matrix is unchanged.");render();});
+  figure.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){event.preventDefault();preview=null;stopPointer();invalidPointer=false;setEvent("Preview cancelled. The committed matrix is unchanged.");render();return;}
+    if(event.key==="Enter"){event.preventDefault();if(preview)commit(preview,"Keyboard");return;}
+    if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
+    event.preventDefault();const list=available();let i=list.findIndex(z=>same(z,displayed()));const delta=event.key==="ArrowRight"?1:-1;
+    if(mode==="left"&&(i+delta<0||i+delta>=list.length)){setEvent("Boundary: continuing would leave a ≤ d. The committed matrix is unchanged.","bad");return;}
+    i=(i+delta+list.length)%list.length;preview=canonical(list[i].s,list[i].k);setEvent("Keyboard preview. Enter commits; Escape cancels.");render();
+  });
+  $("mode").addEventListener("change",()=>{mode=$("mode").value;reset("Changed native brief. Started again at its specified initial matrix.");});
+  function applyTarget(){try{target=parse($("target").value);targetError="";}catch(e){targetError=e.message;}render();}
+  $("applyTarget").addEventListener("click",applyTarget);
+  $("target").addEventListener("keydown",event=>{if(event.key==="Enter")applyTarget();});
+  $("reset").addEventListener("click",()=>reset());
+  $("undo").addEventListener("click",()=>{if(!undoStack.length)return;const before=current;current=undoStack.pop();preview=null;const m=decode(current);records.unshift({sample:{...current},source:"Undo",path:certificate(before,current),text:'Undo: [['+fmt(m.a)+', '+fmt(m.b)+'], ['+fmt(m.b)+', '+fmt(m.d)+']]'});setEvent("Returned to the previous committed matrix through an authorized continuous path.");render();});
+  function stateJSON(){const m=decode(current);return {brief:mode==='left'?'trace 3, determinant 2, positive definite, a <= d':'trace 3, determinant 2, positive definite',basis:'fixed ordered basis',sample:{...current,N},matrix:[[fmt(m.a),fmt(m.b)],[fmt(m.b),fmt(m.d)]],u:fmt(m.u),v:fmt(m.v),checks:nativeCheck(current),lastCommitPath:records.length?records[0].path:null};}
+  $("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(stateJSON(),null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download='Q188-matrix-state.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  window.TransferAPI={N,decode:s=>{const m=decode(s);return Object.fromEntries(Object.entries(m).map(([k,v])=>[k,fmt(v)]));},check:nativeCheck,samples:()=>available().map(z=>canonical(z.s,z.k)),state:stateJSON,pointerSample,certificate,commit:(s)=>commit(s,"Test"),setMode:m=>{if(!['full','left'].includes(m))throw Error('Invalid mode');mode=m;$("mode").value=m;reset();},setTarget:s=>{$("target").value=s;applyTarget();},familyCount:s=>familyCount(parse(s)),deviceTargetCount:s=>targetMatches(parse(s)).length,reset};
+  render();
+})();
+</script>
+</body>
+</html>

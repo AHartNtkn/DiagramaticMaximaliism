@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Where useful readings, marks and practices come from](bundle-24f22dd/README.md) | Q127 round 02, Q128 round 03, Q182/Q184/Q185 round 02 and Q187–Q192 |
 | [Invention from a given subject and what the author supplied](bundle-ed06eeb/README.md) | Q181–Q186 |
 | [Deriving conventions and figures from native evidence](bundle-5b36095/README.md) | Second round of Q128 and Q172–Q180 |
 | [From diagram decisions to native witnesses](bundle-1595e0a/README.md) | Second rounds of Q162–Q164 and Q166–Q169, Q170 and Q171 |

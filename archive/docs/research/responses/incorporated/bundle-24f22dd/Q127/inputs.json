@@ -1,0 +1,364 @@
+{
+  "signature": {
+    "h": [
+      [
+        "A"
+      ],
+      "B"
+    ],
+    "k": [
+      [
+        "A"
+      ],
+      "B"
+    ],
+    "g": [
+      [
+        "B"
+      ],
+      "C"
+    ],
+    "p": [
+      [
+        "B",
+        "B"
+      ],
+      "C"
+    ]
+  },
+  "specifications": {
+    "sensitive": {
+      "equations": []
+    },
+    "merge_h": {
+      "equations": [
+        {
+          "left": {
+            "inputs": [
+              "A"
+            ],
+            "bindings": [
+              [
+                "h",
+                [
+                  0
+                ]
+              ]
+            ],
+            "outputs": [
+              1,
+              1
+            ]
+          },
+          "right": {
+            "inputs": [
+              "A"
+            ],
+            "bindings": [
+              [
+                "h",
+                [
+                  0
+                ]
+              ],
+              [
+                "h",
+                [
+                  0
+                ]
+              ]
+            ],
+            "outputs": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "concealed_h": {
+      "equations": [
+        {
+          "left": {
+            "inputs": [
+              "A"
+            ],
+            "bindings": [
+              [
+                "h",
+                [
+                  0
+                ]
+              ],
+              [
+                "h",
+                [
+                  0
+                ]
+              ],
+              [
+                "k",
+                [
+                  0
+                ]
+              ]
+            ],
+            "outputs": [
+              3,
+              1,
+              2
+            ]
+          },
+          "right": {
+            "inputs": [
+              "A"
+            ],
+            "bindings": [
+              [
+                "k",
+                [
+                  0
+                ]
+              ],
+              [
+                "h",
+                [
+                  0
+                ]
+              ]
+            ],
+            "outputs": [
+              1,
+              2,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    "opaque_equation_rejected": {
+      "equations": [
+        {
+          "left": {
+            "inputs": [
+              "A"
+            ],
+            "bindings": [
+              [
+                "h",
+                [
+                  0
+                ]
+              ],
+              [
+                "h",
+                [
+                  0
+                ]
+              ],
+              [
+                "p",
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "outputs": [
+              3
+            ]
+          },
+          "right": {
+            "inputs": [
+              "A"
+            ],
+            "bindings": [
+              [
+                "h",
+                [
+                  0
+                ]
+              ],
+              [
+                "p",
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "outputs": [
+              2
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proofs": {
+    "shared": {
+      "inputs": [
+        "A"
+      ],
+      "bindings": [
+        [
+          "h",
+          [
+            0
+          ]
+        ]
+      ],
+      "outputs": [
+        1,
+        1
+      ]
+    },
+    "separate": {
+      "inputs": [
+        "A"
+      ],
+      "bindings": [
+        [
+          "h",
+          [
+            0
+          ]
+        ],
+        [
+          "h",
+          [
+            0
+          ]
+        ]
+      ],
+      "outputs": [
+        1,
+        2
+      ]
+    },
+    "hk": {
+      "inputs": [
+        "A"
+      ],
+      "bindings": [
+        [
+          "h",
+          [
+            0
+          ]
+        ],
+        [
+          "k",
+          [
+            0
+          ]
+        ]
+      ],
+      "outputs": [
+        1,
+        2
+      ]
+    },
+    "kh_same_returns": {
+      "inputs": [
+        "A"
+      ],
+      "bindings": [
+        [
+          "k",
+          [
+            0
+          ]
+        ],
+        [
+          "h",
+          [
+            0
+          ]
+        ]
+      ],
+      "outputs": [
+        2,
+        1
+      ]
+    },
+    "hk_reversed_returns": {
+      "inputs": [
+        "A"
+      ],
+      "bindings": [
+        [
+          "h",
+          [
+            0
+          ]
+        ],
+        [
+          "k",
+          [
+            0
+          ]
+        ]
+      ],
+      "outputs": [
+        2,
+        1
+      ]
+    },
+    "identity_pair": {
+      "inputs": [
+        "B",
+        "B"
+      ],
+      "bindings": [],
+      "outputs": [
+        0,
+        1
+      ]
+    },
+    "first_projection": {
+      "inputs": [
+        "B",
+        "B"
+      ],
+      "bindings": [],
+      "outputs": [
+        0
+      ]
+    },
+    "copy_input": {
+      "inputs": [
+        "A"
+      ],
+      "bindings": [],
+      "outputs": [
+        0,
+        0
+      ]
+    },
+    "two_distinct_premises": {
+      "inputs": [
+        "A",
+        "A"
+      ],
+      "bindings": [
+        [
+          "h",
+          [
+            0
+          ]
+        ],
+        [
+          "h",
+          [
+            1
+          ]
+        ]
+      ],
+      "outputs": [
+        2,
+        3
+      ]
+    }
+  }
+}

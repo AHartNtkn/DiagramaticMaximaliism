@@ -1,0 +1,121 @@
+{
+  "bounds": {
+    "expanded_cyclic_slots": 2,
+    "free_rows": 0,
+    "invariant_rows": 1,
+    "nontrivial_cyclic_rows": 1,
+    "witness_coefficients": 3
+  },
+  "certificate": {
+    "D": [
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "U": [
+      [
+        1
+      ]
+    ],
+    "V": [
+      [
+        -16,
+        5,
+        34
+      ],
+      [
+        8,
+        -3,
+        -17
+      ],
+      [
+        1,
+        0,
+        -2
+      ]
+    ],
+    "integer_displacement": [
+      62
+    ],
+    "integer_matrix": [
+      [
+        12,
+        20,
+        34
+      ]
+    ],
+    "invariants": [
+      {
+        "functional": [
+          1
+        ],
+        "kind": "residue",
+        "modulus": 2,
+        "row": 0,
+        "satisfied": true,
+        "target_residue": 0,
+        "target_value": 62
+      }
+    ],
+    "obstruction": null,
+    "rank": 1,
+    "scale": 1,
+    "transformed_displacement": [
+      62
+    ],
+    "witness": [
+      -496,
+      248,
+      31
+    ]
+  },
+  "construction": "smith_quotient",
+  "counters": {
+    "invariants_checked": 1,
+    "smith_elementary_operations": null,
+    "smith_elementary_operations_note": "not instrumented by SymPy",
+    "smith_library_calls": 1
+  },
+  "label_resources": {
+    "maximum_denominator_bits": 1,
+    "maximum_exact_label_characters": 4,
+    "maximum_numerator_bits": 9,
+    "numeric_scalar_entries": 33,
+    "scope": "numeric scalar entries in native plus certificate, including repeated entries",
+    "total_exact_label_characters": 56
+  },
+  "meaning": {
+    "coordinate_map": "p(s) = U * scale * (s - start), on the grid scale*(s-start) in Z^n",
+    "legal_step": "each increment preserves every cyclic residue and every free value",
+    "native_displacement": "b = target - start; columns of A are the supplied increments",
+    "precision": "cyclic identity and exact labels, not approximately equal geometric lengths",
+    "same_cyclic_slot": "row i<rank has the same residue modulo D[i,i]",
+    "same_free_position": "row i>=rank has the same exact integer value",
+    "test": "target is reachable exactly when every displayed residue is 0 and every free value is 0",
+    "witness": "entry j is the signed integer coefficient of increments[j]; inverse legal moves implement negative entries"
+  },
+  "native": {
+    "coefficients": "Z",
+    "increments": [
+      [
+        "12"
+      ],
+      [
+        "20"
+      ],
+      [
+        "34"
+      ]
+    ],
+    "start": [
+      "0"
+    ],
+    "target": [
+      "62"
+    ]
+  },
+  "schema": "q187-arithmetic-certificate-v1",
+  "status": "reachable"
+}

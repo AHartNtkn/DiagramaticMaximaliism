@@ -2,6 +2,17 @@
 
 Start with the object or relation that is specified and the judgment someone needs to make. If a method takes a projection, a reading vocabulary, a proof grammar or a reader model as input, that choice is still the designer’s responsibility. The engine documentation gives the native input, an example, and the scope of the answer. The [design briefs](domain-problems/brief.md) give runnable subject-and-task inputs.
 
+## Where to start before a visual interpretation has been chosen
+
+| Native starting material | Designer’s route | What the result establishes |
+| --- | --- | --- |
+| Movement questions and constrained changes | [Derive a complete reading or a lawful control](toolkit/inventing-readings-and-actions.md) | Construct a distinguishing test or parameterize a set of admissible outcomes. The input class, operator access and physical realization matter. |
+| Finite relational assignments, abelian group presentations or sampled Lipschitz maps | [Build a model for questions posed after delivery](toolkit/models-and-linked-views.md) | Select compatible charts, identify where a walk ends, or certify what a later numerical query permits. Each family has a specified realization. |
+| Proof records, typed compositions and supported split maps | [Draw the proof or its inferential warrant](toolkit/proof-identity-and-inference.md) | Derive which rule uses share a mark or which distinction a composite resets. Native proof policy and supported map structure enter separately. |
+| Finite distributive lattices with native agreement operations | [Author and join prerequisite diagrams](toolkit/inventing-compositional-notation.md) | Derive the parts, test boundary compatibility and read the joined construction. |
+| Exploratory product/response experiments or finite selection interfaces | [Discover a consequential relation or selection](toolkit/finding-significant-relations.md) | Use native experiments to test a proposed insight. In a supplied selection device, derive marks and measure competing readings. |
+| A worked contact reading, or finite bijection constraints and a later independent task | [Transfer a principle to another mathematical use](toolkit/learning-visual-principles.md) | Build and check a target interpretation or a figure for reconstructing a reasoning strategy. Human acquisition is a separate claim. |
+
 ## Construct a diagram for a native question
 
 | What someone wants to see | Method and assumptions |

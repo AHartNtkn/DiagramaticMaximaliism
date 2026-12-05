@@ -1,0 +1,88 @@
+{
+  "name": "Two independently synchronized pairs",
+  "variables": [
+    {
+      "name": "a",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "b",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "c",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "d",
+      "values": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "name": "a equals b",
+      "scope": [
+        "a",
+        "b"
+      ],
+      "allowed": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "c equals d",
+      "scope": [
+        "c",
+        "d"
+      ],
+      "allowed": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "focus": {
+    "a": "0",
+    "b": "0",
+    "c": "0",
+    "d": "0"
+  },
+  "variation": {
+    "kind": "valid_replacement",
+    "editable": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  "device": {
+    "max_scope": 2,
+    "allow_witness_ids": false
+  }
+}

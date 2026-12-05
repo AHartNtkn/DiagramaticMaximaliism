@@ -1,0 +1,29 @@
+{
+  "title": "Four affine congruences over F_2",
+  "subject": "Simultaneous satisfiability of affine linear equations over the two-element field. Determine whether one choice of four binary variables satisfies the selected equations.",
+  "variables": {
+    "x0": [0, 1],
+    "x1": [0, 1],
+    "x2": [0, 1],
+    "x3": [0, 1]
+  },
+  "items": [
+    {
+      "id": "C0",
+      "formula": ["eq", ["mod", ["add", ["var", "x0"], ["var", "x1"]], 2], 0]
+    },
+    {
+      "id": "C1",
+      "formula": ["eq", ["mod", ["add", ["var", "x1"], ["var", "x2"]], 2], 0]
+    },
+    {
+      "id": "C2",
+      "formula": ["eq", ["mod", ["add", ["var", "x2"], ["var", "x3"]], 2], 0]
+    },
+    {
+      "id": "C3",
+      "formula": ["eq", ["mod", ["add", ["var", "x3"], ["var", "x0"]], 2], 1]
+    }
+  ],
+  "goal": ["C0", "C1", "C2", "C3"]
+}
