@@ -2,16 +2,17 @@
 
 ## Highest priorities
 
-1. **Choose methods that work together on the original question.** A designer can use individual compilers and still have to invent the object or witness passed between them. Discovering a warranted composition would put more of the existing library to work from the designer’s actual starting point. [Choose and compose methods](open/Q175-request-01.md)
-2. **Derive the geometric meaning of a drawing.** Incidence or reachability alone can leave a visually obvious midpoint or distance unfounded. Finding what relation or physical reference warrants such a reading would help generate useful geometry for individual objects. [Discover spatial references](open/Q174-request-01.md)
-3. **Find the incidental structure that matters.** A designer needs to know what a reader can accidentally join, group or equate even when the problematic feature has no name in the supplied description. That would support comparison and repair across both wired and wire-free drawings. [Discover unintended visual relationships](open/Q180-request-01.md)
-4. **Offer purposes that survive a change of presentation.** The same mathematics can be packaged with a shortcut, a readable history or a new piece of notation. Discovering which activity depends on which addition would let designers make defensible offers from very different starting descriptions. [Compare purposes across presentations](open/Q172-request-01.md)
+1. **Derive a family of graphical conventions from the subject.** Construct usable depictions of individual objects, explain what can be seen or inferred in each, and derive how their information relates. This is the outstanding design decision when the subject is given and nobody has chosen the visual language. [Discover a family of depictions](open/Q128-request-02.md)
+2. **Derive the geometric meaning of a drawing.** Identify which spatial relations can express a native use and which reference would warrant them. This would let a designer justify a midpoint, comparison or displacement in a newly constructed figure. [Discover spatial references](open/Q174-request-01.md)
+3. **Derive the rules of a graphical argument.** Turn native proof semantics into pieces someone can draw, combine and check to establish a fresh conclusion. This covers subjects for which the needed output is a way to reason. [Discover graphical proof operations](open/Q173-request-01.md)
+4. **Judge the incidental structure in proposed diagrams.** Discover when an apparent crossing, enclosure or grouping affects a warranted reading and what a redesign would buy. This advances the comparison of candidate depictions even where automatic generation is unavailable. [Discover unintended visual relationships](open/Q180-request-01.md)
 
 ## All open requests
 
 | Design decision | What a resolution would make possible |
 | --- | --- |
-| [Choose and compose methods for a native question](open/Q175-request-01.md) | Make a usable design from the subject when nobody has chosen a solver or an intermediate representation. |
+| [Derive a family of graphical conventions](open/Q128-request-02.md) | Start before the renderers and their correspondences are chosen. Obtain usable views and evidence of what each contributes to the subject. |
+| [Choose and compose methods for a native question](open/Q175-request-01.md) | Choose procedures for a native question and recover a joint witness when their individual outputs can disagree. |
 | [Discover which spatial relations and references to draw](open/Q174-request-01.md) | Give positions, distances or intermediate points a meaning warranted by the subject and available reference information. |
 | [Discover incidental visual relations and decide which matter](open/Q180-request-01.md) | Identify which apparent relation warrants a repair, even when the designer supplied no list of distracting cues. |
 | [Distinguish native purposes from presentation-dependent opportunities](open/Q172-request-01.md) | Offer activities whose value can be justified when two formal descriptions give the same underlying subject but expose different actions. |

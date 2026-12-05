@@ -4,6 +4,7 @@
 
 | Design decision | Discriminating test and completion condition |
 | --- | --- |
+| [Derive a family of graphical conventions from the subject](open/Q128-request-02.md) | Start from native laws or models with the renderers and cross-view meanings withheld. Demonstrate how a reader recovers a native answer from a fresh figure; test a change that alters what the family should show. Compare with supplying the renderers by hand. |
 | [Choose and compose methods for a native question](open/Q175-request-01.md) | Two path finders can return locally valid pieces that disagree on the joining object. Derive the shared witness the methods must carry and return a native result for the composed use. |
 | [Discover which spatial relations and references to draw](open/Q174-request-01.md) | Two fixed endpoints and preserved incidence can coexist with a changed midpoint under projective re-description. Derive the missing reference or a different sound reading, with a native test. |
 | [Discover incidental visual relations and decide which matter](open/Q180-request-01.md) | Compare an incidental crossing and a false grouping on a wire-free drawing. Derive what extra relation an available operation reads and how a native-preserving redraw changes its consequences. |
