@@ -1,0 +1,4853 @@
+{
+  "format": "Q196-r2-static-v1",
+  "source": {
+    "title": "Two specifications for a request-admission controller",
+    "staffing": {
+      "workers": [
+        "staff_8",
+        "staff_9"
+      ],
+      "clients": [
+        "Birch",
+        "Maple",
+        "Pine",
+        "Willow"
+      ],
+      "idle_label": "idle",
+      "eligibility": {
+        "staff_9": [
+          "Willow",
+          "Pine",
+          "Maple",
+          "Birch"
+        ],
+        "staff_8": [
+          "Willow",
+          "Pine",
+          "Maple",
+          "Birch"
+        ]
+      },
+      "native_rule": "Each worker receives at most one eligible client job. No two workers receive the same non-idle client label."
+    },
+    "telemetry": {
+      "field": 2,
+      "channels": [
+        "wire_1",
+        "wire_3",
+        "wire_5",
+        "wire_7"
+      ],
+      "received_equations": {
+        "P": [
+          "wire_7",
+          "wire_5",
+          "wire_1"
+        ],
+        "Q": [
+          "wire_5",
+          "wire_3"
+        ]
+      },
+      "native_rule": "Each channel is inactive or active with bit zero or one. Inactive means known zero. Active bits are arbitrary unknown values. The receiver knows the active channel list and receives the two displayed field sums."
+    },
+    "installation_evidence": {
+      "clients_use_distinct_channels": true,
+      "one_channel_per_client": true,
+      "commissioning_records": [
+        {
+          "sole_active_client": "Birch",
+          "known_message_bit": 1,
+          "received": {
+            "P": 0,
+            "Q": 1
+          }
+        }
+      ],
+      "available_future_observation": "Make one named client active with known bit one and record L,R. No future outcome is supplied."
+    }
+  },
+  "input_sha256": "e5c513b11af6bd838cc36b3bf1b089b554d003ae5cad2b2aff5d2ff506e165d4",
+  "protocol_sha256": "da4c8700d97975f5d0321acf3376e6398801bbc428d03d48dfc4b4158a565cbd",
+  "clients": [
+    "Birch",
+    "Maple",
+    "Pine",
+    "Willow"
+  ],
+  "staffing": {
+    "configurations": [
+      {
+        "worker_assignment": {
+          "staff_8": "idle",
+          "staff_9": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "idle",
+          "staff_9": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "idle",
+          "staff_9": "Pine"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "idle",
+          "staff_9": "Maple"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "idle",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Willow",
+          "staff_9": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Willow",
+          "staff_9": "Pine"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Willow",
+          "staff_9": "Maple"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Willow",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Pine",
+          "staff_9": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Pine",
+          "staff_9": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Pine",
+          "staff_9": "Maple"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Pine",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Maple",
+          "staff_9": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Maple",
+          "staff_9": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Maple",
+          "staff_9": "Pine"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Maple",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Birch",
+          "staff_9": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Birch",
+          "staff_9": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Birch",
+          "staff_9": "Pine"
+        }
+      },
+      {
+        "worker_assignment": {
+          "staff_8": "Birch",
+          "staff_9": "Maple"
+        }
+      }
+    ],
+    "queries": [
+      {
+        "request": 0,
+        "clients": [],
+        "admitted": true,
+        "assignment_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "witness": {
+          "staff_8": "idle",
+          "staff_9": "idle"
+        }
+      },
+      {
+        "request": 1,
+        "clients": [
+          "Birch"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          4,
+          8,
+          12,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "witness": {
+          "staff_8": "idle",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "request": 2,
+        "clients": [
+          "Maple"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          3,
+          7,
+          11,
+          13,
+          14,
+          15,
+          16,
+          20
+        ],
+        "witness": {
+          "staff_8": "idle",
+          "staff_9": "Maple"
+        }
+      },
+      {
+        "request": 3,
+        "clients": [
+          "Birch",
+          "Maple"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          16,
+          20
+        ],
+        "witness": {
+          "staff_8": "Maple",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "request": 4,
+        "clients": [
+          "Pine"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19
+        ],
+        "witness": {
+          "staff_8": "idle",
+          "staff_9": "Pine"
+        }
+      },
+      {
+        "request": 5,
+        "clients": [
+          "Birch",
+          "Pine"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          12,
+          19
+        ],
+        "witness": {
+          "staff_8": "Pine",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "request": 6,
+        "clients": [
+          "Maple",
+          "Pine"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          11,
+          15
+        ],
+        "witness": {
+          "staff_8": "Pine",
+          "staff_9": "Maple"
+        }
+      },
+      {
+        "request": 7,
+        "clients": [
+          "Birch",
+          "Maple",
+          "Pine"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 8,
+        "clients": [
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          10,
+          14,
+          18
+        ],
+        "witness": {
+          "staff_8": "idle",
+          "staff_9": "Willow"
+        }
+      },
+      {
+        "request": 9,
+        "clients": [
+          "Birch",
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          8,
+          18
+        ],
+        "witness": {
+          "staff_8": "Willow",
+          "staff_9": "Birch"
+        }
+      },
+      {
+        "request": 10,
+        "clients": [
+          "Maple",
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          7,
+          14
+        ],
+        "witness": {
+          "staff_8": "Willow",
+          "staff_9": "Maple"
+        }
+      },
+      {
+        "request": 11,
+        "clients": [
+          "Birch",
+          "Maple",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 12,
+        "clients": [
+          "Pine",
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          6,
+          10
+        ],
+        "witness": {
+          "staff_8": "Willow",
+          "staff_9": "Pine"
+        }
+      },
+      {
+        "request": 13,
+        "clients": [
+          "Birch",
+          "Pine",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 14,
+        "clients": [
+          "Maple",
+          "Pine",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 15,
+        "clients": [
+          "Birch",
+          "Maple",
+          "Pine",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      }
+    ],
+    "feasible_requests": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "counts": {
+      "native_assignments": 21,
+      "assignment_coverage_checks": 336,
+      "native_worker_labels_read": 42
+    }
+  },
+  "telemetry": {
+    "configurations": [
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_3"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_3"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": null,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 0,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": null,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 0,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": null,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": 0,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 1
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": null
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": 0
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 0,
+          "Q": 0
+        }
+      },
+      {
+        "channel_values": {
+          "wire_1": 1,
+          "wire_3": 1,
+          "wire_5": 1,
+          "wire_7": 1
+        },
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "received": {
+          "P": 1,
+          "Q": 0
+        }
+      }
+    ],
+    "queries": [
+      {
+        "active_mask": 0,
+        "active_channels": [],
+        "guaranteed_recovery": true,
+        "message_count": 1,
+        "distinct_received_count": 1,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {}
+          }
+        ]
+      },
+      {
+        "active_mask": 1,
+        "active_channels": [
+          "wire_1"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_1": 0
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 0
+            },
+            "message": {
+              "wire_1": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 2,
+        "active_channels": [
+          "wire_3"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_3": 0
+            }
+          },
+          {
+            "received": {
+              "P": 0,
+              "Q": 1
+            },
+            "message": {
+              "wire_3": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 3,
+        "active_channels": [
+          "wire_1",
+          "wire_3"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_1": 0,
+              "wire_3": 0
+            }
+          },
+          {
+            "received": {
+              "P": 0,
+              "Q": 1
+            },
+            "message": {
+              "wire_1": 0,
+              "wire_3": 1
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 0
+            },
+            "message": {
+              "wire_1": 1,
+              "wire_3": 0
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 1
+            },
+            "message": {
+              "wire_1": 1,
+              "wire_3": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 4,
+        "active_channels": [
+          "wire_5"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_5": 0
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 1
+            },
+            "message": {
+              "wire_5": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 5,
+        "active_channels": [
+          "wire_1",
+          "wire_5"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_1": 0,
+              "wire_5": 0
+            }
+          },
+          {
+            "received": {
+              "P": 0,
+              "Q": 1
+            },
+            "message": {
+              "wire_1": 1,
+              "wire_5": 1
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 0
+            },
+            "message": {
+              "wire_1": 1,
+              "wire_5": 0
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 1
+            },
+            "message": {
+              "wire_1": 0,
+              "wire_5": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 6,
+        "active_channels": [
+          "wire_3",
+          "wire_5"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_3": 0,
+              "wire_5": 0
+            }
+          },
+          {
+            "received": {
+              "P": 0,
+              "Q": 1
+            },
+            "message": {
+              "wire_3": 1,
+              "wire_5": 0
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 0
+            },
+            "message": {
+              "wire_3": 1,
+              "wire_5": 1
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 1
+            },
+            "message": {
+              "wire_3": 0,
+              "wire_5": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 7,
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "P": 0,
+            "Q": 0
+          },
+          "configuration_ids": [
+            39,
+            78
+          ],
+          "messages": [
+            {
+              "wire_1": 0,
+              "wire_3": 0,
+              "wire_5": 0
+            },
+            {
+              "wire_1": 1,
+              "wire_3": 1,
+              "wire_5": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 8,
+        "active_channels": [
+          "wire_7"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_7": 0
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 0
+            },
+            "message": {
+              "wire_7": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 9,
+        "active_channels": [
+          "wire_1",
+          "wire_7"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 4,
+        "distinct_received_count": 2,
+        "first_collision": {
+          "received": {
+            "P": 0,
+            "Q": 0
+          },
+          "configuration_ids": [
+            28,
+            56
+          ],
+          "messages": [
+            {
+              "wire_1": 0,
+              "wire_7": 0
+            },
+            {
+              "wire_1": 1,
+              "wire_7": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 10,
+        "active_channels": [
+          "wire_3",
+          "wire_7"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_3": 0,
+              "wire_7": 0
+            }
+          },
+          {
+            "received": {
+              "P": 0,
+              "Q": 1
+            },
+            "message": {
+              "wire_3": 1,
+              "wire_7": 0
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 0
+            },
+            "message": {
+              "wire_3": 0,
+              "wire_7": 1
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 1
+            },
+            "message": {
+              "wire_3": 1,
+              "wire_7": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 11,
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_7"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "P": 0,
+            "Q": 0
+          },
+          "configuration_ids": [
+            37,
+            65
+          ],
+          "messages": [
+            {
+              "wire_1": 0,
+              "wire_3": 0,
+              "wire_7": 0
+            },
+            {
+              "wire_1": 1,
+              "wire_3": 0,
+              "wire_7": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 12,
+        "active_channels": [
+          "wire_5",
+          "wire_7"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "P": 0,
+              "Q": 0
+            },
+            "message": {
+              "wire_5": 0,
+              "wire_7": 0
+            }
+          },
+          {
+            "received": {
+              "P": 0,
+              "Q": 1
+            },
+            "message": {
+              "wire_5": 1,
+              "wire_7": 1
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 0
+            },
+            "message": {
+              "wire_5": 0,
+              "wire_7": 1
+            }
+          },
+          {
+            "received": {
+              "P": 1,
+              "Q": 1
+            },
+            "message": {
+              "wire_5": 1,
+              "wire_7": 0
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 13,
+        "active_channels": [
+          "wire_1",
+          "wire_5",
+          "wire_7"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "P": 0,
+            "Q": 0
+          },
+          "configuration_ids": [
+            31,
+            59
+          ],
+          "messages": [
+            {
+              "wire_1": 0,
+              "wire_5": 0,
+              "wire_7": 0
+            },
+            {
+              "wire_1": 1,
+              "wire_5": 0,
+              "wire_7": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 14,
+        "active_channels": [
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "P": 0,
+            "Q": 0
+          },
+          "configuration_ids": [
+            13,
+            26
+          ],
+          "messages": [
+            {
+              "wire_3": 0,
+              "wire_5": 0,
+              "wire_7": 0
+            },
+            {
+              "wire_3": 1,
+              "wire_5": 1,
+              "wire_7": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 15,
+        "active_channels": [
+          "wire_1",
+          "wire_3",
+          "wire_5",
+          "wire_7"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 16,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "P": 0,
+            "Q": 0
+          },
+          "configuration_ids": [
+            40,
+            53
+          ],
+          "messages": [
+            {
+              "wire_1": 0,
+              "wire_3": 0,
+              "wire_5": 0,
+              "wire_7": 0
+            },
+            {
+              "wire_1": 0,
+              "wire_3": 1,
+              "wire_5": 1,
+              "wire_7": 1
+            }
+          ]
+        },
+        "decoder": null
+      }
+    ],
+    "single_channel_signatures": {
+      "wire_1": {
+        "P": 1,
+        "Q": 0
+      },
+      "wire_3": {
+        "P": 0,
+        "Q": 1
+      },
+      "wire_5": {
+        "P": 1,
+        "Q": 1
+      },
+      "wire_7": {
+        "P": 1,
+        "Q": 0
+      }
+    },
+    "feasible_active_sets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+    ],
+    "counts": {
+      "native_configurations": 81,
+      "ambiguity_fibre_insertions": 81,
+      "native_equation_evaluations": 162,
+      "native_xor_accumulations": 405,
+      "one_hot_signature_evaluations": 8
+    }
+  },
+  "interpretations_tested": 24,
+  "interpretations": [
+    {
+      "id": 0,
+      "mapping": {
+        "Birch": "wire_3",
+        "Maple": "wire_1",
+        "Pine": "wire_5",
+        "Willow": "wire_7"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 7,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 11,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 13,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          10
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        10
+      ],
+      "unary_false_positives": [
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        10
+      ],
+      "minimum_obstructions": {
+        "10": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 7,
+            "rejects": [
+              7,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 10,
+            "rejects": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 13,
+            "rejects": [
+              13,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "mapping": {
+        "Birch": "wire_3",
+        "Maple": "wire_1",
+        "Pine": "wire_7",
+        "Willow": "wire_5"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 7,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 11,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 13,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          6
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        6
+      ],
+      "unary_false_positives": [
+        6,
+        7,
+        11,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        6
+      ],
+      "minimum_obstructions": {
+        "6": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 6,
+            "rejects": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 11,
+            "rejects": [
+              11,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 13,
+            "rejects": [
+              13,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "mapping": {
+        "Birch": "wire_3",
+        "Maple": "wire_5",
+        "Pine": "wire_1",
+        "Willow": "wire_7"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 7,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 11,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 13,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          12
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        12
+      ],
+      "unary_false_positives": [
+        7,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        12
+      ],
+      "minimum_obstructions": {
+        "12": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 7,
+            "rejects": [
+              7,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 11,
+            "rejects": [
+              11,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 12,
+            "rejects": [
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "mapping": {
+        "Birch": "wire_3",
+        "Maple": "wire_5",
+        "Pine": "wire_7",
+        "Willow": "wire_1"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 7,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 11,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 13,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          12
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        12
+      ],
+      "unary_false_positives": [
+        7,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        12
+      ],
+      "minimum_obstructions": {
+        "12": [
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 7,
+            "rejects": [
+              7,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 11,
+            "rejects": [
+              11,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 12,
+            "rejects": [
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "mapping": {
+        "Birch": "wire_3",
+        "Maple": "wire_7",
+        "Pine": "wire_1",
+        "Willow": "wire_5"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 7,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 11,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 13,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          6
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        6
+      ],
+      "unary_false_positives": [
+        6,
+        7,
+        11,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        6
+      ],
+      "minimum_obstructions": {
+        "6": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 6,
+            "rejects": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 11,
+            "rejects": [
+              11,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 13,
+            "rejects": [
+              13,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "mapping": {
+        "Birch": "wire_3",
+        "Maple": "wire_7",
+        "Pine": "wire_5",
+        "Willow": "wire_1"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 7,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 11,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 13,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          10
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        10
+      ],
+      "unary_false_positives": [
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        10
+      ],
+      "minimum_obstructions": {
+        "10": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 7,
+            "rejects": [
+              7,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 10,
+            "rejects": [
+              10,
+              11,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 13,
+            "rejects": [
+              13,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "policy_classes": [
+    {
+      "world_ids": [
+        2,
+        3
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "world_ids": [
+        0,
+        5
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "world_ids": [
+        1,
+        4
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12
+      ]
+    }
+  ],
+  "robust_telemetry_requests": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9
+  ],
+  "possible_telemetry_requests": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12
+  ],
+  "staffing_display_basis": {
+    "candidate_clauses": [
+      {
+        "kind": "capacity",
+        "bound": 2,
+        "rejects": [
+          7,
+          11,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 7,
+        "rejects": [
+          7,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 11,
+        "rejects": [
+          11,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 13,
+        "rejects": [
+          13,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 14,
+        "rejects": [
+          14,
+          15
+        ]
+      }
+    ],
+    "minimum_clause_count": 1,
+    "all_minimum_bases": [
+      [
+        0
+      ]
+    ]
+  },
+  "query_decisions": [
+    {
+      "request": 0,
+      "clients": [],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 1,
+      "clients": [
+        "Birch"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 2,
+      "clients": [
+        "Maple"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 3,
+      "clients": [
+        "Birch",
+        "Maple"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 4,
+      "clients": [
+        "Pine"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 5,
+      "clients": [
+        "Birch",
+        "Pine"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 6,
+      "clients": [
+        "Maple",
+        "Pine"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        false,
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 1,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "optimal_tests": [
+            {
+              "test": "Willow",
+              "cost": 1,
+              "branches": [
+                {
+                  "answer": [
+                    1,
+                    0
+                  ],
+                  "continuation": {
+                    "cost": 0,
+                    "world_ids": [
+                      0,
+                      2,
+                      3,
+                      5
+                    ],
+                    "decision": true,
+                    "optimal_tests": []
+                  }
+                },
+                {
+                  "answer": [
+                    1,
+                    1
+                  ],
+                  "continuation": {
+                    "cost": 0,
+                    "world_ids": [
+                      1,
+                      4
+                    ],
+                    "decision": false,
+                    "optimal_tests": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "decision_states_solved": 7
+      }
+    },
+    {
+      "request": 7,
+      "clients": [
+        "Birch",
+        "Maple",
+        "Pine"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 8,
+      "clients": [
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 9,
+      "clients": [
+        "Birch",
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 10,
+      "clients": [
+        "Maple",
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        false,
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 1,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "optimal_tests": [
+            {
+              "test": "Pine",
+              "cost": 1,
+              "branches": [
+                {
+                  "answer": [
+                    1,
+                    0
+                  ],
+                  "continuation": {
+                    "cost": 0,
+                    "world_ids": [
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "decision": true,
+                    "optimal_tests": []
+                  }
+                },
+                {
+                  "answer": [
+                    1,
+                    1
+                  ],
+                  "continuation": {
+                    "cost": 0,
+                    "world_ids": [
+                      0,
+                      5
+                    ],
+                    "decision": false,
+                    "optimal_tests": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "decision_states_solved": 7
+      }
+    },
+    {
+      "request": 11,
+      "clients": [
+        "Birch",
+        "Maple",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 12,
+      "clients": [
+        "Pine",
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        false,
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 1,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "optimal_tests": [
+            {
+              "test": "Maple",
+              "cost": 1,
+              "branches": [
+                {
+                  "answer": [
+                    1,
+                    0
+                  ],
+                  "continuation": {
+                    "cost": 0,
+                    "world_ids": [
+                      0,
+                      1,
+                      4,
+                      5
+                    ],
+                    "decision": true,
+                    "optimal_tests": []
+                  }
+                },
+                {
+                  "answer": [
+                    1,
+                    1
+                  ],
+                  "continuation": {
+                    "cost": 0,
+                    "world_ids": [
+                      2,
+                      3
+                    ],
+                    "decision": false,
+                    "optimal_tests": []
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "decision_states_solved": 7
+      }
+    },
+    {
+      "request": 13,
+      "clients": [
+        "Birch",
+        "Pine",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 14,
+      "clients": [
+        "Maple",
+        "Pine",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 15,
+      "clients": [
+        "Birch",
+        "Maple",
+        "Pine",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    }
+  ],
+  "full_policy_observation_plan": {
+    "plan": {
+      "cost": 2,
+      "world_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "optimal_tests": [
+        {
+          "test": "Maple",
+          "cost": 2,
+          "branches": [
+            {
+              "answer": [
+                1,
+                0
+              ],
+              "continuation": {
+                "cost": 1,
+                "world_ids": [
+                  0,
+                  1,
+                  4,
+                  5
+                ],
+                "optimal_tests": [
+                  {
+                    "test": "Pine",
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "answer": [
+                          1,
+                          0
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            1,
+                            4
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            8,
+                            9,
+                            10,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      },
+                      {
+                        "answer": [
+                          1,
+                          1
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            0,
+                            5
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "test": "Willow",
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "answer": [
+                          1,
+                          0
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            0,
+                            5
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      },
+                      {
+                        "answer": [
+                          1,
+                          1
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            1,
+                            4
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            8,
+                            9,
+                            10,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "answer": [
+                1,
+                1
+              ],
+              "continuation": {
+                "cost": 0,
+                "world_ids": [
+                  2,
+                  3
+                ],
+                "decision": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  10
+                ],
+                "optimal_tests": []
+              }
+            }
+          ]
+        },
+        {
+          "test": "Pine",
+          "cost": 2,
+          "branches": [
+            {
+              "answer": [
+                1,
+                0
+              ],
+              "continuation": {
+                "cost": 1,
+                "world_ids": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "optimal_tests": [
+                  {
+                    "test": "Maple",
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "answer": [
+                          1,
+                          0
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            1,
+                            4
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            8,
+                            9,
+                            10,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      },
+                      {
+                        "answer": [
+                          1,
+                          1
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            2,
+                            3
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            10
+                          ],
+                          "optimal_tests": []
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "test": "Willow",
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "answer": [
+                          1,
+                          0
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            2,
+                            3
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            10
+                          ],
+                          "optimal_tests": []
+                        }
+                      },
+                      {
+                        "answer": [
+                          1,
+                          1
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            1,
+                            4
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            8,
+                            9,
+                            10,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "answer": [
+                1,
+                1
+              ],
+              "continuation": {
+                "cost": 0,
+                "world_ids": [
+                  0,
+                  5
+                ],
+                "decision": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9,
+                  12
+                ],
+                "optimal_tests": []
+              }
+            }
+          ]
+        },
+        {
+          "test": "Willow",
+          "cost": 2,
+          "branches": [
+            {
+              "answer": [
+                1,
+                0
+              ],
+              "continuation": {
+                "cost": 1,
+                "world_ids": [
+                  0,
+                  2,
+                  3,
+                  5
+                ],
+                "optimal_tests": [
+                  {
+                    "test": "Maple",
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "answer": [
+                          1,
+                          0
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            0,
+                            5
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      },
+                      {
+                        "answer": [
+                          1,
+                          1
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            2,
+                            3
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            10
+                          ],
+                          "optimal_tests": []
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "test": "Pine",
+                    "cost": 1,
+                    "branches": [
+                      {
+                        "answer": [
+                          1,
+                          0
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            2,
+                            3
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            10
+                          ],
+                          "optimal_tests": []
+                        }
+                      },
+                      {
+                        "answer": [
+                          1,
+                          1
+                        ],
+                        "continuation": {
+                          "cost": 0,
+                          "world_ids": [
+                            0,
+                            5
+                          ],
+                          "decision": [
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            8,
+                            9,
+                            12
+                          ],
+                          "optimal_tests": []
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "answer": [
+                1,
+                1
+              ],
+              "continuation": {
+                "cost": 0,
+                "world_ids": [
+                  1,
+                  4
+                ],
+                "decision": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  8,
+                  9,
+                  10,
+                  12
+                ],
+                "optimal_tests": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "decision_states_solved": 7
+  },
+  "indistinguishable_installation_classes": [
+    [
+      0,
+      5
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "reading_contracts": [
+    {
+      "meaning": "Each named client alone can receive its native service",
+      "claim": "Separate attainability",
+      "sufficient_for": "Only singleton requests"
+    },
+    {
+      "meaning": "Cardinality of some serviceable request",
+      "claim": "Compare attainable cardinalities",
+      "sufficient_for": "Choosing how many clients can be served when identities are free"
+    },
+    {
+      "meaning": "A specified set of requested clients each receives its native guarantee",
+      "claim": "Joint feasibility and directional approval transfer",
+      "sufficient_for": "The controller's stated admission use"
+    }
+  ],
+  "quantifiers": {
+    "staffing": "There exists an admissible worker assignment covering every requested client.",
+    "telemetry": "For the corresponding active channel set, every received pair has at most one active message vector; equivalently every possible message is uniquely recoverable."
+  }
+}

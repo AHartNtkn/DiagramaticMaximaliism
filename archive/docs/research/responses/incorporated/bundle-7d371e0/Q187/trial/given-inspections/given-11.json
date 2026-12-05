@@ -1,0 +1,77 @@
+{
+  "title": "Given-inspection renderer: fuel limit 11",
+  "quantities": [
+    "H",
+    "E"
+  ],
+  "viewport": [
+    "0",
+    "10",
+    "0",
+    "5"
+  ],
+  "axis_meanings": "H is delivered heat (MW); E is delivered electricity (MW).",
+  "viewport_meaning": "0 ≤ H ≤ 10 and 0 ≤ E ≤ 5. The printed inequalities define the full native set.",
+  "inspections": [
+    {
+      "coefficients": [
+        "-1",
+        "0"
+      ],
+      "bound": "0",
+      "label": "H ≥ 0"
+    },
+    {
+      "coefficients": [
+        "0",
+        "-1"
+      ],
+      "bound": "0",
+      "label": "E ≥ 0"
+    },
+    {
+      "coefficients": [
+        "1",
+        "-2"
+      ],
+      "bound": "6",
+      "label": "H − 2E ≤ 6"
+    },
+    {
+      "coefficients": [
+        "-1",
+        "2"
+      ],
+      "bound": "6",
+      "label": "2E − H ≤ 6"
+    },
+    {
+      "coefficients": [
+        "1",
+        "2"
+      ],
+      "bound": "11",
+      "label": "H + 2E ≤ 11"
+    },
+    {
+      "coefficients": [
+        "1",
+        "6"
+      ],
+      "bound": "22",
+      "label": "H + 6E ≤ 22"
+    }
+  ],
+  "points": [],
+  "provided_instructions": [
+    "Supplied native witness: C = min(H/2, E), B = H − 2C, T = E − C.",
+    "For a near-boundary request, evaluate the exact printed inequalities; do not estimate from ink.",
+    "The sufficiency proof and native coefficient identities are supplied with the baseline preparation."
+  ],
+  "provenance": {
+    "created_utc": "2026-12-05T18:32:59.678154+00:00",
+    "inspection_discovery_by_this_renderer": false,
+    "native_source_sha256": "bad0d5764e11387a8b2461bb072fb728af96a3bd946b80fb9e71641a39fb4530",
+    "preparation": "Root supplies the proved six-test family and dispatch; generation cost is charged to native/inspection derivation, not waived."
+  }
+}

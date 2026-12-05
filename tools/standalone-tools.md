@@ -7,6 +7,7 @@ Use the [subject workspace](subject-workspace.md) to return to the same subject 
 ## Construct a view for another person to use
 
 - [Derive a complete reading or a lawful control](../docs/toolkit/inventing-readings-and-actions.md). Construct a distinguishing test or parameterize a set of admissible outcomes. The input class, operator access and physical realization matter.
+- [Work from a compact law](../docs/toolkit/working-from-compact-laws.md). Compile joint inspections of rational affine laws or derive a cyclic tile model from a local binary update rule. The reader can ask for a new native witness after the model is built.
 - [Build a model for questions posed after delivery](../docs/toolkit/models-and-linked-views.md). Select compatible charts, identify where a walk ends, or certify what a later numerical query permits. Each family has a specified realization.
 - [Recover a native edit from a desired output](../docs/toolkit/models-and-linked-views.md#follow-a-proposed-edit-into-a-response-view-and-back). For a finite typed calculation, derive which permitted groups of equal-valued inputs can reach the target and let the reader choose the records to change.
 - [Draw the proof or its inferential warrant](../docs/toolkit/proof-identity-and-inference.md). Derive which rule uses share a mark or which distinction a composite resets. Native proof policy and supported map structure enter separately.

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q194 · After the correction</title>
+<style>
+:root{--ink:#173343;--muted:#506573;--paper:#f6f7f4;--card:#fff;--line:#ccd8dd;--blue:#235d89;--blue-light:#eaf3fa;--green:#206749;--green-light:#edf7f0;--red:#a13f37;--red-light:#fff1ed;--gold:#8b5d1b;--gold-light:#fcf5e8;--shadow:0 4px 18px #17334309}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}button,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e2a72f;outline-offset:3px}a{color:var(--blue)}header{background:#142e40;color:#fff;padding:34px max(24px,calc((100vw - 1460px)/2));border-bottom:5px solid #80b7bf}header .eyebrow{color:#a9d6dc;letter-spacing:.12em;font-size:12px;font-weight:750;text-transform:uppercase}h1{font-size:clamp(27px,3.2vw,42px);line-height:1.16;margin:9px 0 12px;letter-spacing:-.025em}header p{max-width:1020px;margin:0;color:#d4e1e8;font-size:16px}.shell{max-width:1508px;margin:auto;padding:22px 24px 38px}.notice{padding:12px 16px;border:1px solid #b8ccd3;background:#eef5f6;border-radius:8px;margin-bottom:20px}.notice strong{color:#153f52}.toolbar{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.toolbar label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}select{min-width:290px;padding:10px 13px;background:#fff;border:1px solid #8da5b2;border-radius:7px;color:var(--ink)}.button{border:1px solid #7896a7;background:#fff;color:var(--ink);padding:9px 13px;border-radius:7px;font-weight:650}.button:hover:not(:disabled){background:#f0f6f8}.button.primary{background:var(--blue);border-color:var(--blue);color:#fff}.button.primary:hover:not(:disabled){background:#18496e}.button.small{font-size:13px;padding:7px 10px}.preset-group{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 20px}.preset-group button{background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:6px;color:var(--ink);font-size:13px}.preset-group button:hover{border-color:var(--blue);background:var(--blue-light)}.preset-label{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(330px,.92fr) minmax(450px,1.35fr);gap:18px;align-items:start}.stack{display:grid;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:20px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:20px;margin:0 0 7px;line-height:1.25}.card h3{font-size:15px;margin:18px 0 7px}.subtitle{color:var(--muted);font-size:13px;margin:0 0 14px}.small{font-size:13px;color:var(--muted)}.small p{margin:7px 0}.state-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.state-heading strong{font-size:14px}.binary{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:750;font-size:18px;letter-spacing:.12em;white-space:nowrap}.bit-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.bit{display:flex;flex-direction:column;align-items:center;justify-content:center;width:47px;min-height:65px;border:1px solid #abc0ca;border-radius:7px;background:#f2f7f9;color:var(--ink)}.bit .reg{font-size:11px;font-weight:700;color:var(--muted)}.bit .value{font-size:25px;font-weight:750;line-height:1.2}.bit.on{background:#204f6b;color:#fff;border-color:#204f6b}.bit.on .reg{color:#d5e6ee}.bit.target{border:2px solid #7698ad;background:#fff;min-height:65px}.bit.target.on{background:var(--blue);color:#fff;border-color:var(--blue)}.bit.target:hover{box-shadow:0 0 0 3px #235d8916}.bit.target.on .reg{color:#d8e8f1}.row-divider{border:0;border-top:1px solid #e0e7ea;margin:17px 0}.commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.command{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid #a7bac4;border-radius:7px;padding:9px 11px;background:#f9fbfc;color:var(--ink);text-align:left}.command:hover{background:var(--blue-light);border-color:var(--blue)}.command strong{font-size:14px}.command code{font-size:13px;color:var(--muted);white-space:nowrap}.source-law{background:#f4f6f7;border-left:3px solid #789baa;padding:10px 12px;font-size:13px;color:#365466;margin:12px 0}.result{border-radius:8px;border:1px solid #bed2c5;background:var(--green-light);padding:12px 14px;margin:12px 0}.result.no{background:var(--red-light);border-color:#dfbdb7}.result .result-title{font-weight:750;color:var(--green);display:block}.result.no .result-title{color:var(--red)}.result .detail{font-size:13px;margin-top:3px}.word{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;overflow-wrap:anywhere}.run-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.chip{font-size:12px;padding:3px 7px;border:1px solid #b7ceda;border-radius:5px;background:#edf4f8}.chip.bad{background:#fceae5;border-color:#d69c91;color:#8f332c}.trace-wrap{max-height:285px;overflow:auto;border:1px solid #dce5e9;border-radius:7px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e2e9ed;vertical-align:top}th{background:#f1f5f7;color:#3d5969;font-weight:700;position:sticky;top:0}tr:last-child td{border-bottom:0}td code{font-weight:700;white-space:nowrap}.trace-warning{color:#9a392f;font-size:12px}.tag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:12px;font-weight:700;background:#edf3f6;color:#37586a}.tag.good{background:#e9f5ed;color:var(--green)}.tag.bad{background:#fbece8;color:var(--red)}.drawing{overflow:auto;border:1px solid #dce6eb;background:#fcfdfd;border-radius:8px}.drawing svg{display:block;width:100%;min-width:600px;height:auto}.legend{font-size:12px;color:var(--muted);margin:8px 0}.checks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.parity-card{border:1px solid #bfd3c5;border-radius:8px;background:#f5faf6;overflow:hidden}.parity-card.fail{border-color:#ddbbb5;background:#fff6f2}.parity-card svg{width:100%;height:auto;display:block}.parity-text{padding:0 10px 9px;text-align:center;font-size:12px;font-weight:650}.parity-text.pass{color:var(--green)}.parity-text.fail{color:var(--red)}.proof{margin-top:12px;padding:11px 13px;background:#f3f6f8;border-radius:7px;font-size:13px;color:#365566}.proof p{margin:5px 0}.full-width{grid-column:1/-1}.facts-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}.fact-stat{padding:11px;background:#f1f6f8;border-radius:7px}.fact-stat strong{display:block;font-size:22px;color:#24546f}.fact-stat span{font-size:12px;color:var(--muted)}details{margin-top:12px}summary{cursor:pointer;font-size:14px;font-weight:650;color:#2b566e;padding:4px 0}.projection-table{max-height:280px;overflow:auto;border:1px solid #dce5e9;border-radius:7px;margin-top:9px}.family-note{padding:11px 13px;background:var(--gold-light);border:1px solid #e3cfa8;border-radius:7px;font-size:13px;color:#6a4d22;margin-top:12px}.statusline{margin:12px 0 0;padding:10px 12px;background:#f1f6f8;border-radius:7px;font-size:13px;color:#36596b;min-height:40px}.self-checks{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #ccd8de;margin-top:23px;padding-top:17px;font-size:13px;color:var(--muted)}.self-checks strong{color:var(--green)}.self-checks strong.fail{color:var(--red)}.model-desc{font-size:14px;color:var(--muted);max-width:900px;margin:0 0 14px}.loader-label{font-size:13px;font-weight:700;color:#3b5b6d;margin-top:12px}.derivation-tag{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#3d687d;font-weight:750;margin-bottom:6px}.screenreader{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{font-size:12px;color:#5b707c;margin-top:18px}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}noscript{display:block;margin:20px;padding:16px;background:#fff1ed;border:1px solid #b8594d}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.full-width{grid-column:auto}.shell{padding:18px 16px 30px}header{padding:28px 20px}.checks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:17px}.drawing svg{min-width:600px}}
+@media(max-width:540px){.checks-grid{grid-template-columns:1fr}.facts-summary{grid-template-columns:1fr}.fact-stat strong{display:inline;margin-right:7px}.commands{grid-template-columns:1fr}.toolbar{align-items:stretch}.toolbar>div,.toolbar select{width:100%;min-width:0}.binary{font-size:16px}.bit{width:39px;min-height:60px}.bit.target{min-height:60px}.card{padding:14px}.drawing svg{min-width:600px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Q194 · Post-derivation workbench</div>
+  <h1>After the correction</h1>
+  <p>Execute the native commands, change a requested target, and inspect why completed pairwise facts fail to determine the new reading.</p>
+</header>
+<noscript>This workbench needs JavaScript. The complete native laws and examples are also supplied in the accompanying resolution.</noscript>
+<main class="shell">
+  <div class="notice"><strong>Evidence scope.</strong> This is an exploration tool built after the mathematical and graphical distinctions were derived. It is not a catalogue supplied in the initial encounter, and its simulated executions are not observations of participant recognition or preference.</div>
+  <div class="toolbar">
+    <div><label for="model-select">Native system</label><select id="model-select"><option value="P4">P4 · adjacent pair toggles</option><option value="I4">I4 · independent toggles</option><option value="U7">U7 · overlapping four-register toggles</option><option value="L4">L4 · overwrite loader</option></select></div>
+    <button id="restart" class="button" type="button">Restart trial at the native initial state</button>
+  </div>
+  <p class="model-desc" id="model-description"></p>
+  <div class="preset-label">Worked encounters and counterexamples</div>
+  <div class="preset-group" aria-label="Load a worked encounter">
+    <button type="button" data-preset="p-original">P4: target 1110</button>
+    <button type="button" data-preset="i-original">I4: target 1110</button>
+    <button type="button" data-preset="p-transient">P4: target 1010</button>
+    <button type="button" data-preset="u-reachable">U7: target 1100110</button>
+    <button type="button" data-preset="u-obstruction">U7: target 1100000</button>
+    <button type="button" data-preset="l-overwrite">L4: execute load12, then load34</button>
+    <button type="button" data-preset="l-singleton">L4: target 1000</button>
+  </div>
+  <div class="grid">
+    <div class="stack">
+      <section class="card" aria-labelledby="native-title">
+        <h2 id="native-title">Native state and actions</h2>
+        <p class="subtitle">Only a native command changes the current values. Target buttons change the request, not the system.</p>
+        <div class="state-heading"><strong>Current native values</strong><span id="current-string" class="binary"></span></div>
+        <div id="current-bits" class="bit-row" aria-label="Current register values"></div>
+        <div class="state-heading"><strong>Requested target — click to change</strong><span id="target-string" class="binary"></span></div>
+        <div id="target-bits" class="bit-row" aria-label="Editable target register values"></div>
+        <p class="small">Changing the target begins a new trace review at the unchanged current state. The target remains fixed while native commands execute.</p>
+        <div id="source-law" class="source-law"></div>
+        <h3>Execute one actual native command</h3>
+        <div id="commands" class="commands"></div>
+        <div id="status" class="statusline" role="status" aria-live="polite"></div>
+      </section>
+      <section class="card" aria-labelledby="decision-title">
+        <h2 id="decision-title">Two checked readings</h2>
+        <p class="subtitle">Both refer to the current values and the displayed target. They are mathematical readings, not inferred claims about a real person.</p>
+        <div id="eventual-result"></div>
+        <div class="run-row"><button id="run-eventual" class="button primary" type="button">Execute computed eventual word</button></div>
+        <div id="preserving-result"></div>
+        <div class="run-row"><button id="run-preserving" class="button" type="button">Execute computed preserving word</button></div>
+        <div id="preserving-explanation" class="proof"></div>
+      </section>
+      <section class="card" aria-labelledby="trace-title">
+        <h2 id="trace-title">Actual trial trace</h2>
+        <p class="subtitle">“Disturbed” names a register that matched the fixed target before this step and no longer matches afterward.</p>
+        <div class="trace-wrap"><table><thead><tr><th>Step / native action</th><th>State afterward</th><th>Disturbed already-correct registers</th></tr></thead><tbody id="trace"></tbody></table></div>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="card" aria-labelledby="diagram-title">
+        <div class="derivation-tag">New graphical interpretation</div>
+        <h2 id="diagram-title">Action incidence and cancellation</h2>
+        <p id="diagram-subtitle" class="subtitle"></p>
+        <div id="diagram" class="drawing"></div>
+        <p id="diagram-legend" class="legend"></p>
+        <div id="diagram-reading" class="proof"></div>
+      </section>
+      <section class="card" id="invariant-section" aria-labelledby="invariant-title">
+        <div class="derivation-tag">Derived from the native commands</div>
+        <h2 id="invariant-title">Parity junctions</h2>
+        <p id="invariant-subtitle" class="subtitle"></p>
+        <div id="invariants" class="checks-grid"></div>
+        <div id="invariant-explanation" class="proof"></div>
+      </section>
+      <section class="card" aria-labelledby="old-title">
+        <div class="derivation-tag">Original restricted vocabulary</div>
+        <h2 id="old-title">Every unary and pairwise completed-state fact</h2>
+        <p class="subtitle">Computed by native breadth-first search from the initial state. A pair row means that some completed state realizes those two values; it is not a native action line.</p>
+        <div id="projection-summary" class="facts-summary"></div>
+        <div id="projection-note" class="family-note"></div>
+        <details><summary>Inspect the complete unary and binary projection table</summary><div class="projection-table"><table><thead><tr><th>Selected registers</th><th>Permitted value assignments</th><th>Completeness</th></tr></thead><tbody id="projections"></tbody></table></div></details>
+        <details><summary>Additional native audit: complete reachable states</summary><p class="small">This complete-state information is additional native analysis. It is not part of the original unary/pairwise display.</p><div id="reachable-states" class="chips"></div></details>
+      </section>
+    </div>
+  </div>
+  <div class="self-checks">
+    <div><strong id="selfcheck-status">Checking the native calculations…</strong><div id="selfcheck-detail"></div></div>
+    <button id="run-checks" class="button small" type="button">Run internal checks again</button>
+  </div>
+  <details><summary>What the calculations assume</summary><div class="small">
+    <p>P4, I4, and U7 use always-legal XOR commands. A finite command word reaches a target exactly when its mismatch vector is in the binary span of the command masks. A preserving word additionally requires pairwise disjoint selected supports whose union is the mismatch set.</p>
+    <p>L4 has different native semantics: each command overwrites the whole vector. A complete reachable state has either zero or two active registers. The displayed selection bays are graphical counting positions, not physical tokens. Their complete codes are Empty and Pair(i,j), with i&lt;j. A load replaces both positions atomically.</p>
+    <p>Preservation means that no coordinate already equal to its requested value is subsequently changed away from that value. For L4 the workbench checks this condition directly on native transitions; it does not apply the toggle exact-cover theorem to overwrites.</p>
+    <p>No probabilities, costs, participant responses, hidden actions, or safety claims are added. All distinctions and figures in this file are post-derivation examples. The public function <code>runQ194Checks()</code> repeats the finite correctness checks and returns their report.</p>
+  </div></details>
+  <footer>Wide figures scroll horizontally on narrow screens. Standalone HTML. No network requests, external scripts, fonts, or libraries. Native state, target, planned word, and original projection facts remain separate throughout.</footer>
+</main>
+<script>
+"use strict";
+(() => {
+  const parse = s => [...s].reduce((v,c,i) => v | ((c === "1" ? 1 : 0) << i), 0);
+  const binary = (v,n) => Array.from({length:n},(_,i) => String((v >> i) & 1)).join("");
+  const indices = (v,n) => Array.from({length:n},(_,i) => i).filter(i => (v >> i) & 1);
+  const weight = v => { let n=0; for (;v;v&=v-1) n++; return n; };
+  const parity = v => weight(v) & 1;
+  const command = (id,name,mask) => ({id,name,mask:parse(mask),maskText:mask});
+  const models = {
+    P4:{id:"P4",n:4,kind:"toggle",name:"Adjacent pair toggles",description:"Four registers. Each always-legal command flips one adjacent pair; all other registers retain their values.",law:"Native law: new state = current state XOR the selected command mask. Repeating a command twice restores its prior effect.",commands:[command("p12","flip 1,2","1100"),command("p23","flip 2,3","0110"),command("p34","flip 3,4","0011")]},
+    I4:{id:"I4",n:4,kind:"toggle",name:"Independent toggles",description:"Four registers. Each always-legal command flips one selected register and leaves the other three unchanged.",law:"Native law: new state = current state XOR a unit mask. The four individual register commands are all available.",commands:[command("i1","flip 1","1000"),command("i2","flip 2","0100"),command("i3","flip 3","0010"),command("i4","flip 4","0001")]},
+    U7:{id:"U7",n:7,kind:"toggle",name:"Overlapping four-register toggles",description:"Seven registers. Each of three always-legal commands flips four registers. A command is one four-way native action, not a collection of independently selectable pair actions.",law:"Native law: XOR one of 1001101, 0101011, or 0010111 into the current seven-register state.",commands:[command("u1","flip 1,4,5,7","1001101"),command("u2","flip 2,4,6,7","0101011"),command("u3","flip 3,5,6,7","0010111")]},
+    L4:{id:"L4",n:4,kind:"overwrite",name:"Overwrite loader",description:"Four registers. Reset clears all four. Every load(i,j) replaces the entire state with exactly registers i and j active; prior active registers are not accumulated.",law:"Native law: reset writes 0000. load(i,j) writes the whole pair mask, independently of the prior state.",commands:[command("reset","reset","0000")]}
+  };
+  for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) {
+    const mask=(1<<i)|(1<<j);
+    models.L4.commands.push({id:`load${i+1}${j+1}`,name:`load ${i+1},${j+1}`,mask,maskText:binary(mask,4)});
+  }
+  const step = (model,state,cmd) => model.kind === "toggle" ? state ^ cmd.mask : cmd.mask;
+  function explore(model,start=0,guard=null,target=0) {
+    const words=new Map([[start,[]]]), queue=[start];
+    for(let head=0;head<queue.length;head++) {
+      const state=queue[head];
+      for(const cmd of model.commands) {
+        const next=step(model,state,cmd);
+        if(guard && !guard(state,next,target)) continue;
+        if(!words.has(next)) { words.set(next,words.get(state).concat(cmd.id)); queue.push(next); }
+      }
+    }
+    return words;
+  }
+  const preservingStep=(before,after,target) => (((after^target)&~(before^target))===0);
+  function solveLinear(model,delta) {
+    const basis=Array(model.n).fill(null);
+    model.commands.forEach((cmd,j) => {
+      let v=cmd.mask, coefficient=1<<j;
+      for(let i=0;i<model.n;i++) if((v>>i)&1) {
+        if(basis[i]) { v^=basis[i].v; coefficient^=basis[i].coefficient; }
+        else { basis[i]={v,coefficient}; break; }
+      }
+    });
+    let v=delta, coefficient=0;
+    for(let i=0;i<model.n;i++) if((v>>i)&1) {
+      if(!basis[i]) return null;
+      v^=basis[i].v; coefficient^=basis[i].coefficient;
+    }
+    return model.commands.filter((_,j)=>(coefficient>>j)&1).map(cmd=>cmd.id);
+  }
+  function exactCover(model,delta) {
+    if(delta===0) return [];
+    const first=delta&-delta;
+    for(const cmd of model.commands) {
+      if(cmd.mask!==0 && (cmd.mask&first)!==0 && (cmd.mask&~delta)===0) {
+        const tail=exactCover(model,delta^cmd.mask);
+        if(tail!==null) return [cmd.id,...tail];
+      }
+    }
+    return null;
+  }
+  function addIndependent(basis,v,n) {
+    for(let i=0;i<n;i++) if((v>>i)&1) {
+      if(basis[i]) v^=basis[i];
+      else { basis[i]=v; return true; }
+    }
+    return false;
+  }
+  function invariants(model) {
+    const candidates=[];
+    for(let mask=1;mask<(1<<model.n);mask++)
+      if(model.commands.every(cmd=>parity(mask&cmd.mask)===0)) candidates.push(mask);
+    candidates.sort((a,b)=>weight(a)-weight(b)||a-b);
+    const basis=Array(model.n).fill(0), selected=[];
+    for(const mask of candidates) if(addIndependent(basis,mask,model.n)) selected.push(mask);
+    return selected;
+  }
+  function projections(model,reachable) {
+    const rows=[],states=Array.from(reachable);
+    for(let i=0;i<model.n;i++) {
+      const values=[...new Set(states.map(s=>String((s>>i)&1)))].sort();
+      rows.push({registers:[i],values,capacity:2});
+    }
+    for(let i=0;i<model.n;i++) for(let j=i+1;j<model.n;j++) {
+      const values=[...new Set(states.map(s=>`${(s>>i)&1}${(s>>j)&1}`))].sort();
+      rows.push({registers:[i,j],values,capacity:4});
+    }
+    return rows;
+  }
+  function eventualWord(model,current,target) {
+    if(model.kind==="toggle") return solveLinear(model,current^target);
+    if(current===target) return [];
+    if(target===0) return ["reset"];
+    if(weight(target)!==2) return null;
+    const found=model.commands.find(cmd=>cmd.mask===target);
+    return found ? [found.id] : null;
+  }
+  function preservingWord(model,current,target) {
+    if(model.kind==="toggle") return exactCover(model,current^target);
+    const found=explore(model,current,preservingStep,target).get(target);
+    return found===undefined ? null : found;
+  }
+  const cache={};
+  for(const model of Object.values(models)) {
+    const reachable=explore(model);
+    cache[model.id]={reachable,projections:projections(model,reachable.keys()),invariants:model.kind==="toggle"?invariants(model):[]};
+  }
+  const state={modelId:"P4",current:0,target:parse("1110"),trace:[{state:0,action:"Initial state",broken:[]}],status:"Target 1110 is offered for comparison. Execute native commands or inspect the derived obstruction."};
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const commandById=(model,id)=>model.commands.find(cmd=>cmd.id===id);
+  const wordText=(model,word)=>word===null?"No native word exists under this reading.":word.length===0?"Empty word — the target already holds.":word.map(id=>commandById(model,id).name).join(" → ");
+  function nativeExecute(id,renderAfter=true) {
+    const model=models[state.modelId],cmd=commandById(model,id);
+    if(!cmd) throw new Error(`Unknown native command ${id}`);
+    const before=state.current,next=step(model,before,cmd);
+    const broken=indices((next^state.target)&~(before^state.target),model.n).map(i=>i+1);
+    state.current=next; state.trace.push({state:next,action:cmd.name,broken});
+    state.status=`Executed ${cmd.name}. Current native values: ${binary(next,model.n)}.`+(broken.length?` Already-correct register${broken.length===1?"":"s"} ${broken.join(", ")} ${broken.length===1?"was":"were"} disturbed.`:"");
+    if(renderAfter) render();
+  }
+  function restart() {
+    state.current=0; state.trace=[{state:0,action:"Initial state",broken:[]}];
+    state.status="Started a new trial at the native initial state. This restart is not a command in the trial.";
+    render();
+  }
+  function chooseModel(id,target=null) {
+    state.modelId=id; const model=models[id]; state.current=0;
+    state.target=target===null?parse(id==="U7"?"1100110":id==="L4"?"1111":"1110"):parse(target);
+    state.trace=[{state:0,action:"Initial state",broken:[]}];
+    state.status=`New ${id} trial. Target ${binary(state.target,model.n)} is a requested value, not an assertion that it is attainable.`;
+    $("model-select").value=id;render();
+  }
+  function executeWord(kind) {
+    const model=models[state.modelId];
+    const word=kind==="eventual"?eventualWord(model,state.current,state.target):preservingWord(model,state.current,state.target);
+    if(word===null) return;
+    if(word.length===0) {state.status="No command was executed: the current values already equal the target.";render();return;}
+    const description=wordText(model,word);
+    word.forEach(id=>nativeExecute(id,false));
+    state.status=`Executed the computed ${kind} word: ${description}. Current values: ${binary(state.current,model.n)}. Inspect the trace for intermediate changes.`;
+    render();
+  }
+  function bitHTML(model,current,target=false) {
+    return Array.from({length:model.n},(_,i)=>{
+      const bit=(current>>i)&1;
+      return target?`<button type="button" class="bit target ${bit?"on":""}" data-target-bit="${i}" aria-pressed="${bit?"true":"false"}" aria-label="Target register ${i+1}: ${bit}. Activate to change the request."><span class="reg">r${i+1}</span><span class="value">${bit}</span></button>`:`<div class="bit ${bit?"on":""}" aria-label="Current register ${i+1}: ${bit}"><span class="reg">r${i+1}</span><span class="value">${bit}</span></div>`;
+    }).join("");
+  }
+  function actionSVG(model,word) {
+    const n=model.n,m=model.commands.length,H=Math.max(310,72*n+45),W=690;
+    const chosen=new Set(word||[]),delta=state.current^state.target;
+    const actionY=j=>56+j*(H-110)/Math.max(1,m-1),regY=i=>48+i*(H-85)/Math.max(1,n-1);
+    let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Native action incidence. Selected command nodes supply an eventual target word; register labels show required change and selected incidence parity."><title>Native commands and register incidence</title><desc>Each line joins one command to a register it toggles. Crossings have no additional incidence. These lines are not the old completed-state pair relations.</desc>`;
+    for(let j=0;j<m;j++) for(const i of indices(model.commands[j].mask,n)) {
+      const selected=chosen.has(model.commands[j].id),ay=actionY(j),ry=regY(i);
+      out+=`<path d="M 245 ${ay} C 340 ${ay}, 355 ${ry}, 445 ${ry}" fill="none" stroke="${selected?"#235d89":"#cbd8df"}" stroke-width="${selected?3:1.4}" ${selected?"":"stroke-dasharray='5 4'"}/>`;
+    }
+    for(let j=0;j<m;j++) {
+      const cmd=model.commands[j],selected=chosen.has(cmd.id),y=actionY(j);
+      out+=`<rect x="18" y="${y-23}" width="227" height="46" rx="7" fill="${selected?"#235d89":"#f2f6f8"}" stroke="${selected?"#235d89":"#9eb5c2"}"/><text x="31" y="${y-4}" fill="${selected?"#fff":"#173343"}" font-family="system-ui,sans-serif" font-size="14" font-weight="700">${esc(cmd.name)}</text><text x="31" y="${y+14}" fill="${selected?"#d5e7f2":"#526c7b"}" font-family="monospace" font-size="12">${selected?"selected: 1":"selected: 0"} · mask ${cmd.maskText}</text>`;
+    }
+    for(let i=0;i<n;i++) {
+      const y=regY(i),needed=(delta>>i)&1,count=model.commands.filter(cmd=>chosen.has(cmd.id)&&((cmd.mask>>i)&1)).length;
+      const reached=count&1,ok=reached===needed;
+      out+=`<rect x="445" y="${y-25}" width="228" height="50" rx="7" fill="${word===null?"#f6f8f9":ok?"#edf7f0":"#fff1ed"}" stroke="${word===null?"#aabcc7":ok?"#8eb49c":"#c7887d"}"/><text x="458" y="${y-5}" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#173343">r${i+1}: now ${(state.current>>i)&1} → target ${(state.target>>i)&1}</text><text x="458" y="${y+14}" font-family="system-ui,sans-serif" font-size="12" fill="#476472">need ${needed}; ${count} selected toggles → ${reached}</text>`;
+    }
+    out+="</svg>";return out;
+  }
+  function paritySVG(model,mask) {
+    const ids=indices(mask,model.n),delta=state.current^state.target,value=parity(mask&delta),color=value?"#a13f37":"#206749";
+    let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 137" role="img" aria-label="Parity check on registers ${ids.map(i=>i+1).join(", ")}: ${value}, required zero."><title>Parity check on ${ids.map(i=>`r${i+1}`).join(", ")}</title>`;
+    ids.forEach((i,k)=>{
+      const x=35+(k+.5)*340/ids.length;
+      out+=`<path d="M ${x} 44 L 205 82" stroke="${color}" stroke-width="1.5" fill="none"/><rect x="${x-29}" y="9" width="58" height="37" rx="6" fill="#fff" stroke="${color}"/><text x="${x}" y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#173343">r${i+1}: ${(delta>>i)&1}</text>`;
+    });
+    out+=`<path d="M 205 65 L 244 89 L 205 113 L 166 89 Z" fill="#fff" stroke="${color}" stroke-width="2"/><text x="205" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="750" fill="${color}">XOR 0</text><text x="205" y="132" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="${color}">${value?"VIOLATION: actual XOR is 1":"PASS: actual XOR is 0"}</text></svg>`;
+    return out;
+  }
+  function canonical(model,v) {
+    const ids=indices(v,model.n).map(i=>i+1);
+    if(ids.length===0) return {valid:true,name:"Empty",ids};
+    if(ids.length===2) return {valid:true,name:`Pair(${ids[0]},${ids[1]})`,ids};
+    return {valid:false,name:`No code: ${ids.length} selected registers`,ids};
+  }
+  function loaderSVG(model) {
+    const now=canonical(model,state.current),goal=canonical(model,state.target),W=690,H=300;
+    let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Loader selection bays. Current code ${esc(now.name)}. Requested code ${esc(goal.name)}."><title>Whole-state replacement in a pair of selection bays</title>`;
+    const draw=(x,label,code)=>{
+      const color=code.valid?"#235d89":"#a13f37";
+      let s=`<text x="${x+140}" y="29" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#173343">${label}</text><rect x="${x}" y="49" width="280" height="157" rx="10" fill="${code.valid?"#eff5f9":"#fff3ef"}" stroke="${color}" stroke-width="1.6"/>`;
+      if(code.valid) {
+        for(let i=0;i<2;i++) {
+          s+=`<rect x="${x+24+i*124}" y="82" width="108" height="64" rx="7" fill="#fff" stroke="#8ca9bb" stroke-width="1.4"/><text x="${x+78+i*124}" y="120" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" font-weight="700" fill="#173343">${code.ids.length?`r${code.ids[i]}`:"vacant"}</text>`;
+        }
+        s+=`<path d="M ${x+31} 158 L ${x+31} 167 L ${x+249} 167 L ${x+249} 158" fill="none" stroke="#5b7f95" stroke-width="1.4"/><text x="${x+140}" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#355b71">${esc(code.name)}</text>`;
+      } else {
+        s+=`<text x="${x+140}" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#a13f37">NO COMPLETE PLACEMENT</text><text x="${x+140}" y="129" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#753e36">Requested: ${code.ids.map(i=>`r${i}`).join(", ")}</text><text x="${x+140}" y="161" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#753e36">There must be 0 or 2 selections.</text>`;
+      }
+      return s;
+    };
+    out+=draw(22,"Current native state",now)+draw(388,"Requested target",goal);
+    out+=`<path d="M 315 128 L 373 128" stroke="#5b7f95" stroke-width="2"/><path d="M 373 128 L 364 122 L 364 134 Z" fill="#5b7f95"/><text x="345" y="111" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#496a7e">replace</text><text x="345" y="244" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#355b71">Complete codes: Empty or Pair(i,j), with i &lt; j.</text><text x="345" y="268" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#526f80">Both bays are replaced by one load; old selections are not retained.</text></svg>`;
+    return out;
+  }
+  function renderDecision(model,word,kind) {
+    const eventual=kind==="eventual",yes=word!==null;
+    const heading=eventual?"Eventual target attainment":"Preserve every already-correct register";
+    let detail;
+    if(eventual) detail=yes?"A legal native word reaches the requested final values.":"No legal native word reaches this target from the current state.";
+    else detail=yes?"A legal word reaches the target without disturbing any register once it agrees with its target.":"No such preserving word exists, even if eventual attainment is possible.";
+    return `<div class="result ${yes?"":"no"}"><span class="result-title">${yes?"YES":"NO"} · ${heading}</span><div class="detail">${detail}</div><div class="word">${esc(wordText(model,word))}</div></div>`;
+  }
+  function render() {
+    const model=models[state.modelId],entry=cache[model.id],delta=state.current^state.target;
+    const eventual=eventualWord(model,state.current,state.target),preserving=preservingWord(model,state.current,state.target);
+    $("model-description").textContent=model.description;
+    $("current-string").textContent=binary(state.current,model.n);$("target-string").textContent=binary(state.target,model.n);
+    $("current-bits").innerHTML=bitHTML(model,state.current);$("target-bits").innerHTML=bitHTML(model,state.target,true);
+    $("source-law").textContent=model.law;$("status").textContent=state.status;
+    $("commands").innerHTML=model.commands.map(cmd=>`<button class="command" type="button" data-command="${cmd.id}" aria-label="Execute native command ${esc(cmd.name)}. ${model.kind==="toggle"?"XOR":"Write"} mask ${cmd.maskText}."><strong>${esc(cmd.name)}</strong><code>${cmd.maskText}</code></button>`).join("");
+    $("eventual-result").innerHTML=renderDecision(model,eventual,"eventual");$("preserving-result").innerHTML=renderDecision(model,preserving,"preserving");
+    $("run-eventual").disabled=eventual===null;$("run-preserving").disabled=preserving===null;
+    if(model.kind==="toggle") {
+      const mismatch=indices(delta,model.n).map(i=>`r${i+1}`);
+      const tiles=preserving===null?"No exact cover exists.":preserving.length===0?"No tiles are needed.":preserving.map(id=>`{${indices(commandById(model,id).mask,model.n).map(i=>`r${i+1}`).join(", ")}}`).join(" + ");
+      $("preserving-explanation").innerHTML=`<p><strong>Exact-cover reading.</strong> Initially mismatching registers: ${mismatch.length?esc(mismatch.join(", ")):"none"}.</p><p>Each selected native command must cover only still-mismatching registers. Selected supports must be disjoint and their union must equal this mismatch set.</p><p class="word">${esc(tiles)}</p>`;
+      $("diagram-title").textContent="Action incidence and cancellation";
+      $("diagram-subtitle").textContent="Highlighted commands form the computed eventual word. Each line means that this one native command toggles that register. A selected incidence count of two cancels in the final values.";
+      $("diagram").innerHTML=actionSVG(model,eventual);
+      $("diagram-legend").textContent="Solid highlighted lines: selected commands. Dashed lines: unselected native incidence. Only labeled endpoints are incident; unmarked crossings are not vertices. The line meaning differs from the old completed-pair facts.";
+      $("diagram-reading").innerHTML=eventual===null?`<p><strong>No selected solution.</strong> The native source still has the displayed commands, but no subset of them gives the required difference ${binary(delta,model.n)}. A failed parity junction below certifies the obstruction.</p>`:`<p><strong>Constructive reading.</strong> Execute each highlighted command once: ${esc(wordText(model,eventual))}. At every register, the parity of selected incidences equals its required change. This describes the final values and does not promise that intermediate values are acceptable.</p>`;
+      $("invariant-section").hidden=false;$("invariant-title").textContent="Parity junctions";
+      $("invariant-subtitle").textContent="Port values are required changes (current XOR target), not the current native values. Every displayed XOR must be zero. The junctions are derived from the native masks.";
+      $("invariants").innerHTML=entry.invariants.length?entry.invariants.map(mask=>{const fail=parity(mask&delta);return `<div class="parity-card ${fail?"fail":""}">${paritySVG(model,mask)}<div class="parity-text ${fail?"fail":"pass"}">${indices(mask,model.n).map(i=>`r${i+1}`).join(" ⊕ ")} = ${fail} · required 0</div></div>`;}).join(""):`<div class="proof"><strong>No nontrivial parity restriction.</strong> Each register has its own command, so every target difference is attainable.</div>`;
+      $("invariant-explanation").innerHTML=`<p><strong>Complete for these toggle laws.</strong> The ${entry.invariants.length} independent checks describe exactly the binary span of the command masks. The on-load tests compare this reading against every native reachable target.</p><p>${model.id==="U7"?"U7 needs four overlapping three-port checks. One whole-system even-parity check would accept 1100000 incorrectly.":model.id==="P4"?"P4 has one four-port even-parity check. For 1010 it passes, but the shared middle register of the selected actions is transiently changed.":"I4 has no additional invariant check. Every requested difference can be constructed with individual register commands."}</p>`;
+    } else {
+      $("preserving-explanation").innerHTML="<p><strong>Native transition check.</strong> This source overwrites whole states. The toggle exact-cover theorem does not apply. The workbench instead searches the finite native graph while rejecting every step that disturbs an already-correct register.</p>";
+      $("diagram-title").textContent="Paired selections with atomic replacement";
+      $("diagram-subtitle").textContent="The new complete codes are Empty and Pair(i,j). Two bays express a cardinality convention; they are not physical tokens or independently retained memory slots.";
+      $("diagram").innerHTML=loaderSVG(model);
+      $("diagram-legend").textContent="A valid code has both bays vacant or both occupied by distinct register identifiers. A load replaces both labels at once. An incomplete single selection is not an allowed code.";
+      const targetCode=canonical(model,state.target);
+      $("diagram-reading").innerHTML=`<p><strong>Native completeness check.</strong> The last command writes either zero active registers or exactly two. Conversely, reset constructs Empty, and load(i,j) constructs every distinct pair.</p><p>${targetCode.valid?`Requested code: ${esc(targetCode.name)}. ${state.current===state.target?"It already holds.":`Use ${esc(wordText(model,eventual))}.`}`:`The target has ${targetCode.ids.length} active register${targetCode.ids.length===1?"":"s"}. No Empty or Pair code denotes it.`}</p>`;
+      $("invariant-section").hidden=false;$("invariant-title").textContent="Why parity alone is insufficient here";
+      $("invariant-subtitle").textContent="This source is not closed under XOR composition. Its full linear-invariant theory is still only even parity, which does not determine the exact reachable set.";
+      const even=parity(state.target)===0;
+      $("invariants").innerHTML=`<div class="result ${even?"":"no"}"><span class="result-title">${even?"PASS":"FAIL"} · even final parity</span><div class="detail">Target ${binary(state.target,4)} has ${weight(state.target)} active registers.</div></div><div class="result ${targetCode.valid?"":"no"}"><span class="result-title">${targetCode.valid?"PASS":"FAIL"} · complete Empty/Pair grammar</span><div class="detail">Exactly zero or two active registers are permitted.</div></div>`;
+      $("invariant-explanation").innerHTML="<p><strong>Strictly stronger depiction.</strong> Target 1111 passes every native linear invariant but has no allowed Empty/Pair code. Target 1000 fits neither code and also fails parity. The bays make the missing finite-cardinality condition usable.</p>";
+    }
+    $("trace").innerHTML=state.trace.map((row,k)=>`<tr><td>${k}. ${esc(row.action)}</td><td><code>${binary(row.state,model.n)}</code></td><td>${row.broken.length?`<span class="trace-warning">${row.broken.map(i=>`r${i}`).join(", ")} — disturbed</span>`:k===0?"—":"none"}</td></tr>`).join("");
+    const rows=entry.projections,total=rows.reduce((sum,row)=>sum+row.capacity,0),present=rows.reduce((sum,row)=>sum+row.values.length,0);
+    $("projection-summary").innerHTML=`<div class="fact-stat"><strong>${model.n}</strong><span>unary relations</span></div><div class="fact-stat"><strong>${model.n*(model.n-1)/2}</strong><span>binary relations</span></div><div class="fact-stat"><strong>${present} / ${total}</strong><span>possible assignments occur</span></div>`;
+    $("projection-note").textContent=model.n===4?"P4, I4, and L4 have exactly the same complete unary/pairwise projection tables. The displayed target can nevertheless receive different native answers. Rearranging these same projection data cannot recover the missing distinction.":"Every unary and binary projection of U7 is full. All selected pairs of target bits pass, including for unreachable target 1100000; the overlapping three-port constraints supply information absent from those pair facts.";
+    $("projections").innerHTML=rows.map(row=>`<tr><td>${row.registers.map(i=>`r${i+1}`).join(", ")}</td><td><code>${row.values.join(" · ")}</code></td><td>${row.values.length===row.capacity?"all assignments":"restricted"}</td></tr>`).join("");
+    $("reachable-states").innerHTML=[...entry.reachable.keys()].sort((a,b)=>binary(a,model.n).localeCompare(binary(b,model.n))).map(v=>`<span class="chip ${v===state.target?"bad":""}">${binary(v,model.n)}${v===state.target?" · requested":""}</span>`).join("");
+  }
+  $("model-select").addEventListener("change",event=>chooseModel(event.target.value));
+  $("restart").addEventListener("click",restart);
+  $("target-bits").addEventListener("click",event=>{
+    const button=event.target.closest("[data-target-bit]");if(!button)return;
+    const i=Number(button.dataset.targetBit);state.target^=1<<i;
+    state.trace=[{state:state.current,action:"Review begins at unchanged current state",broken:[]}];
+    state.status=`Changed only target register ${i+1}. Current native values are unchanged.`;render();
+    $("target-bits").querySelector(`[data-target-bit="${i}"]`).focus();
+  });
+  $("commands").addEventListener("click",event=>{const button=event.target.closest("[data-command]");if(button){const id=button.dataset.command;nativeExecute(id);$("commands").querySelector(`[data-command="${id}"]`).focus();}});
+  $("run-eventual").addEventListener("click",()=>executeWord("eventual"));
+  $("run-preserving").addEventListener("click",()=>executeWord("preserving"));
+  document.querySelectorAll("[data-preset]").forEach(button=>button.addEventListener("click",()=>{
+    const p=button.dataset.preset;
+    if(p==="p-original")chooseModel("P4","1110");
+    if(p==="i-original")chooseModel("I4","1110");
+    if(p==="p-transient")chooseModel("P4","1010");
+    if(p==="u-reachable")chooseModel("U7","1100110");
+    if(p==="u-obstruction")chooseModel("U7","1100000");
+    if(p==="l-singleton")chooseModel("L4","1000");
+    if(p==="l-overwrite") {
+      chooseModel("L4","1111");nativeExecute("load12",false);nativeExecute("load34",false);
+      state.status="Executed load 1,2 followed by load 3,4. The final native state is 0011, not 1111: the second load replaces the first selection.";render();
+    }
+  }));
+  function runSelfChecks() {
+    let checks=0;const failures=[];
+    const check=(condition,message)=>{checks++;if(!condition)failures.push(message);};
+    const applyWord=(model,start,word)=>word.reduce((x,id)=>step(model,x,commandById(model,id)),start);
+    const sizes={P4:8,I4:16,U7:8,L4:7};
+    for(const model of Object.values(models)) {
+      const entry=cache[model.id];check(entry.reachable.size===sizes[model.id],`${model.id} reachable count`);
+      for(const row of entry.projections)check(row.values.length===row.capacity,`${model.id} full projection ${row.registers}`);
+      for(const [value,word] of entry.reachable)check(applyWord(model,0,word)===value,`${model.id} BFS witness ${value}`);
+      for(const current of entry.reachable.keys()) {
+        const reachable=explore(model,current);
+        for(let target=0;target<(1<<model.n);target++) {
+          const eventual=eventualWord(model,current,target),preserve=preservingWord(model,current,target),nativePreserve=explore(model,current,preservingStep,target).get(target);
+          check((eventual!==null)===reachable.has(target),`${model.id} eventual existence ${current}/${target}`);
+          if(eventual!==null)check(applyWord(model,current,eventual)===target,`${model.id} eventual word ${current}/${target}`);
+          check((preserve!==null)===(nativePreserve!==undefined),`${model.id} preserving existence ${current}/${target}`);
+          if(preserve!==null) {
+            let x=current,valid=true;
+            for(const id of preserve){const y=step(model,x,commandById(model,id));valid=valid&&preservingStep(x,y,target);x=y;}
+            check(valid&&x===target,`${model.id} preserving word ${current}/${target}`);
+          }
+          if(model.kind==="toggle")check(entry.invariants.every(mask=>parity(mask&(current^target))===0)===reachable.has(target),`${model.id} complete parity basis ${current}/${target}`);
+        }
+      }
+    }
+    const projectionKey=id=>JSON.stringify(cache[id].projections.map(row=>({registers:row.registers,values:row.values})));
+    check(projectionKey("P4")===projectionKey("I4"),"P4/I4 equal old projection data");
+    check(projectionKey("P4")===projectionKey("L4"),"P4/L4 equal old projection data");
+    check(!cache.P4.reachable.has(parse("1110"))&&cache.I4.reachable.has(parse("1110")),"initial correction 1110");
+    check(applyWord(models.P4,0,["p12","p23"])===parse("1010"),"P4 two-step separator endpoint");
+    check(!preservingStep(parse("0000"),parse("1100"),parse("1010")),"P4 separator disturbs register 2");
+    check(eventualWord(models.P4,0,parse("1010"))!==null&&preservingWord(models.P4,0,parse("1010"))===null,"P4 readings differ at1010");
+    check(applyWord(models.U7,0,["u1","u2"])===parse("1100110"),"U7 overlapping command completion");
+    check(eventualWord(models.U7,0,parse("1100110"))!==null&&preservingWord(models.U7,0,parse("1100110"))===null,"U7 eventual/preserving contrast");
+    check(eventualWord(models.U7,0,parse("1100000"))===null,"U7 even target obstruction");
+    check(cache.U7.invariants.length===4&&cache.U7.invariants.every(mask=>weight(mask)===3),"U7 four three-port checks");
+    check(applyWord(models.L4,0,["load12","load34"])===parse("0011"),"loader replaces rather than accumulates");
+    check(eventualWord(models.L4,0,parse("1000"))===null,"loader rejects singleton");
+    check(eventualWord(models.L4,0,parse("1111"))===null&&parity(parse("1111"))===0,"loader rejects even four-register target");
+    for(let v=0;v<16;v++)check(cache.L4.reachable.has(v)===(weight(v)===0||weight(v)===2),`loader exact Empty/Pair criterion ${v}`);
+    const validLinear=id=>Array.from({length:16},(_,mask)=>mask).filter(mask=>[...cache[id].reachable.keys()].every(x=>parity(x&mask)===0));
+    check(JSON.stringify(validLinear("P4"))===JSON.stringify(validLinear("L4")),"loader and pair toggles have identical full linear invariant theories");
+    check(JSON.stringify(validLinear("L4"))===JSON.stringify([0,15]),"loader only linear invariant is even parity");
+    const report={status:failures.length?"failed":"passed",checks,failures,nativeReachableCounts:Object.fromEntries(Object.entries(cache).map(([id,value])=>[id,value.reachable.size])),humanObservations:0};
+    $("selfcheck-status").textContent=failures.length?`${failures.length} internal check(s) failed.`:`${checks.toLocaleString()} internal checks passed.`;
+    $("selfcheck-status").className=failures.length?"fail":"";
+    $("selfcheck-detail").textContent=failures.length?failures.slice(0,3).join("; "):"Derived words, parity checks, and exact covers agree with native BFS. Human observations: 0.";
+    return report;
+  }
+  window.runQ194Checks=runSelfChecks;
+  window.Q194Native={models,parse,binary,step,explore,solveLinear,exactCover,invariants,canonical,eventualWord,preservingWord};
+  $("run-checks").addEventListener("click",runSelfChecks);
+  render();runSelfChecks();
+})();
+</script>
+</body>
+</html>

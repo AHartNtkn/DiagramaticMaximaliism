@@ -1,0 +1,34 @@
+{
+  "title": "Two specifications for a request-admission controller",
+  "staffing": {
+    "workers": ["Rowan", "Sable"],
+    "clients": ["Birch", "Maple", "Pine", "Willow"],
+    "idle_label": "idle",
+    "eligibility": {
+      "Rowan": ["Birch", "Maple", "Pine", "Willow"],
+      "Sable": ["Birch", "Maple", "Pine", "Willow"]
+    },
+    "native_rule": "Each worker receives at most one eligible client job. No two workers receive the same non-idle client label."
+  },
+  "telemetry": {
+    "field": 2,
+    "channels": ["copper", "silver", "gold", "iron"],
+    "received_equations": {
+      "L": ["copper", "gold", "iron"],
+      "R": ["silver", "gold"]
+    },
+    "native_rule": "Each channel is inactive or active with bit zero or one. Inactive means known zero. Active bits are arbitrary unknown values. The receiver knows the active channel list and receives the two displayed field sums."
+  },
+  "installation_evidence": {
+    "clients_use_distinct_channels": true,
+    "one_channel_per_client": true,
+    "commissioning_records": [
+      {
+        "sole_active_client": "Birch",
+        "known_message_bit": 1,
+        "received": {"L": 1, "R": 1}
+      }
+    ],
+    "available_future_observation": "Make one named client active with known bit one and record L,R. No future outcome is supplied."
+  }
+}

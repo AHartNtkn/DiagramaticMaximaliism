@@ -1,0 +1,704 @@
+{
+  "id": "two-channel-command-qualification",
+  "source": {
+    "id": "two-channel-command-qualification",
+    "readings": [
+      {
+        "name": "Response",
+        "A": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "2",
+            "5"
+          ]
+        ],
+        "b": [
+          "0",
+          "0"
+        ],
+        "c": "0"
+      },
+      {
+        "name": "Disturbance",
+        "A": [
+          [
+            "5",
+            "14"
+          ],
+          [
+            "14",
+            "41"
+          ]
+        ],
+        "b": [
+          "0",
+          "0"
+        ],
+        "c": "0"
+      }
+    ],
+    "q1_max": "20",
+    "probes": [
+      {
+        "id": "P",
+        "x": [
+          "7",
+          "-3"
+        ]
+      },
+      {
+        "id": "B",
+        "x": [
+          "5",
+          "-1"
+        ]
+      },
+      {
+        "id": "C",
+        "x": [
+          "-5",
+          "1"
+        ]
+      },
+      {
+        "id": "D",
+        "x": [
+          "-7",
+          "3"
+        ]
+      },
+      {
+        "id": "J",
+        "x": [
+          "3",
+          "-1"
+        ]
+      },
+      {
+        "id": "K",
+        "x": [
+          "1",
+          "-1"
+        ]
+      },
+      {
+        "id": "M",
+        "x": [
+          "2",
+          "-1"
+        ]
+      },
+      {
+        "id": "T",
+        "x": [
+          "9",
+          "-3"
+        ]
+      },
+      {
+        "id": "N",
+        "x": [
+          "6",
+          "-2"
+        ]
+      },
+      {
+        "id": "Z",
+        "x": [
+          "3",
+          "-3"
+        ]
+      }
+    ],
+    "resources": {
+      "width": 600,
+      "height": 600,
+      "padding": 55,
+      "endpoint_error": "1"
+    }
+  },
+  "mode": "signed_square",
+  "math": {
+    "centers": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "centers_numeric": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "minima": [
+      "0",
+      "0"
+    ],
+    "minima_numeric": [
+      0.0,
+      0.0
+    ],
+    "proportionality": null,
+    "proportionality_numeric": null,
+    "common_center": true,
+    "eigenvalues": [
+      "1",
+      "9"
+    ],
+    "eigenvalues_numeric": [
+      1.0,
+      9.0
+    ],
+    "V": [
+      [
+        "3",
+        "1"
+      ],
+      [
+        "-1",
+        "-1"
+      ]
+    ],
+    "V_numeric": [
+      [
+        3.0,
+        1.0
+      ],
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "weights": [
+      "2",
+      "2"
+    ],
+    "weights_numeric": [
+      2.0,
+      2.0
+    ],
+    "to_plot_matrix": [
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "-1/2",
+        "-3/2"
+      ]
+    ],
+    "to_plot_matrix_numeric": [
+      [
+        0.5,
+        0.5
+      ],
+      [
+        -0.5,
+        -1.5
+      ]
+    ],
+    "from_plot_matrix": [
+      [
+        "3",
+        "1"
+      ],
+      [
+        "-1",
+        "-1"
+      ]
+    ],
+    "from_plot_matrix_numeric": [
+      [
+        3.0,
+        1.0
+      ],
+      [
+        -1.0,
+        -1.0
+      ]
+    ],
+    "translation": [
+      "0",
+      "0"
+    ],
+    "translation_numeric": [
+      0.0,
+      0.0
+    ],
+    "coordinate_expressions": [
+      "(x + y)*Abs(x + y)/2",
+      "-(x + 3*y)*Abs(x + 3*y)/2"
+    ],
+    "inverse_expressions": [
+      "3*sqrt(2)*sqrt(Abs(u))*sign(u)/2 + sqrt(2)*sqrt(Abs(v))*sign(v)/2",
+      "-sqrt(2)*sqrt(Abs(u))*sign(u)/2 - sqrt(2)*sqrt(Abs(v))*sign(v)/2"
+    ],
+    "plot_readings": [
+      {
+        "kind": "absolute_linear",
+        "constant": "0",
+        "constant_numeric": 0.0,
+        "weights": [
+          "1",
+          "1"
+        ],
+        "weights_numeric": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "kind": "absolute_linear",
+        "constant": "0",
+        "constant_numeric": 0.0,
+        "weights": [
+          "1",
+          "9"
+        ],
+        "weights_numeric": [
+          1.0,
+          9.0
+        ]
+      }
+    ],
+    "identities_verified": true,
+    "anchor_separation_squared_exact": "0",
+    "anchor_separation_squared_numeric": 0.0,
+    "domain_budget_exact": "20",
+    "domain_budget_numeric": 20.0,
+    "domain_q1_max_exact": "20",
+    "domain_q1_max_numeric": 20.0,
+    "native_quadratic_matrices": [
+      [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "5"
+        ]
+      ],
+      [
+        [
+          "5",
+          "14"
+        ],
+        [
+          "14",
+          "41"
+        ]
+      ]
+    ],
+    "anonymous_fibre_type": "four_two_or_one_native_points_without_signs; unique_with_signed_coordinates",
+    "scope": "Native selected actions are points, not arbitrary differences of depicted state endpoints."
+  },
+  "plot": {
+    "width": 600,
+    "height": 600,
+    "padding": 55,
+    "endpoint_error_exact": "1",
+    "endpoint_error": 1.0,
+    "scale": 12.24999999998775,
+    "fitting_scale_numeric": 12.25,
+    "origin": [
+      300.0,
+      300.0
+    ],
+    "domain": [
+      [
+        -20.0,
+        20.0
+      ],
+      [
+        -20.0,
+        20.0
+      ]
+    ],
+    "domain_exact": [
+      [
+        "-20",
+        "20"
+      ],
+      [
+        "-20",
+        "20"
+      ]
+    ],
+    "probes": [
+      {
+        "id": "P",
+        "native_exact": [
+          "7",
+          "-3"
+        ],
+        "native": [
+          7.0,
+          -3.0
+        ],
+        "coord_exact": [
+          "8",
+          "2"
+        ],
+        "coord": [
+          8.0,
+          2.0
+        ],
+        "pixel": [
+          397.999999999902,
+          275.5000000000245
+        ],
+        "readings_exact": [
+          "10",
+          "26"
+        ],
+        "readings": [
+          10.0,
+          26.0
+        ]
+      },
+      {
+        "id": "B",
+        "native_exact": [
+          "5",
+          "-1"
+        ],
+        "native": [
+          5.0,
+          -1.0
+        ],
+        "coord_exact": [
+          "8",
+          "-2"
+        ],
+        "coord": [
+          8.0,
+          -2.0
+        ],
+        "pixel": [
+          397.999999999902,
+          324.4999999999755
+        ],
+        "readings_exact": [
+          "10",
+          "26"
+        ],
+        "readings": [
+          10.0,
+          26.0
+        ]
+      },
+      {
+        "id": "C",
+        "native_exact": [
+          "-5",
+          "1"
+        ],
+        "native": [
+          -5.0,
+          1.0
+        ],
+        "coord_exact": [
+          "-8",
+          "2"
+        ],
+        "coord": [
+          -8.0,
+          2.0
+        ],
+        "pixel": [
+          202.000000000098,
+          275.5000000000245
+        ],
+        "readings_exact": [
+          "10",
+          "26"
+        ],
+        "readings": [
+          10.0,
+          26.0
+        ]
+      },
+      {
+        "id": "D",
+        "native_exact": [
+          "-7",
+          "3"
+        ],
+        "native": [
+          -7.0,
+          3.0
+        ],
+        "coord_exact": [
+          "-8",
+          "-2"
+        ],
+        "coord": [
+          -8.0,
+          -2.0
+        ],
+        "pixel": [
+          202.000000000098,
+          324.4999999999755
+        ],
+        "readings_exact": [
+          "10",
+          "26"
+        ],
+        "readings": [
+          10.0,
+          26.0
+        ]
+      },
+      {
+        "id": "J",
+        "native_exact": [
+          "3",
+          "-1"
+        ],
+        "native": [
+          3.0,
+          -1.0
+        ],
+        "coord_exact": [
+          "2",
+          "0"
+        ],
+        "coord": [
+          2.0,
+          0.0
+        ],
+        "pixel": [
+          324.4999999999755,
+          300.0
+        ],
+        "readings_exact": [
+          "2",
+          "2"
+        ],
+        "readings": [
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "id": "K",
+        "native_exact": [
+          "1",
+          "-1"
+        ],
+        "native": [
+          1.0,
+          -1.0
+        ],
+        "coord_exact": [
+          "0",
+          "2"
+        ],
+        "coord": [
+          0.0,
+          2.0
+        ],
+        "pixel": [
+          300.0,
+          275.5000000000245
+        ],
+        "readings_exact": [
+          "2",
+          "18"
+        ],
+        "readings": [
+          2.0,
+          18.0
+        ]
+      },
+      {
+        "id": "M",
+        "native_exact": [
+          "2",
+          "-1"
+        ],
+        "native": [
+          2.0,
+          -1.0
+        ],
+        "coord_exact": [
+          "1/2",
+          "1/2"
+        ],
+        "coord": [
+          0.5,
+          0.5
+        ],
+        "pixel": [
+          306.12499999999386,
+          293.87500000000614
+        ],
+        "readings_exact": [
+          "1",
+          "5"
+        ],
+        "readings": [
+          1.0,
+          5.0
+        ]
+      },
+      {
+        "id": "T",
+        "native_exact": [
+          "9",
+          "-3"
+        ],
+        "native": [
+          9.0,
+          -3.0
+        ],
+        "coord_exact": [
+          "18",
+          "0"
+        ],
+        "coord": [
+          18.0,
+          0.0
+        ],
+        "pixel": [
+          520.4999999997794,
+          300.0
+        ],
+        "readings_exact": [
+          "18",
+          "18"
+        ],
+        "readings": [
+          18.0,
+          18.0
+        ]
+      },
+      {
+        "id": "N",
+        "native_exact": [
+          "6",
+          "-2"
+        ],
+        "native": [
+          6.0,
+          -2.0
+        ],
+        "coord_exact": [
+          "8",
+          "0"
+        ],
+        "coord": [
+          8.0,
+          0.0
+        ],
+        "pixel": [
+          397.999999999902,
+          300.0
+        ],
+        "readings_exact": [
+          "8",
+          "8"
+        ],
+        "readings": [
+          8.0,
+          8.0
+        ]
+      },
+      {
+        "id": "Z",
+        "native_exact": [
+          "3",
+          "-3"
+        ],
+        "native": [
+          3.0,
+          -3.0
+        ],
+        "coord_exact": [
+          "0",
+          "18"
+        ],
+        "coord": [
+          0.0,
+          18.0
+        ],
+        "pixel": [
+          300.0,
+          79.5000000002205
+        ],
+        "readings_exact": [
+          "18",
+          "162"
+        ],
+        "readings": [
+          18.0,
+          162.0
+        ]
+      }
+    ],
+    "anchors": [
+      {
+        "id": "center1",
+        "native_exact": [
+          "0",
+          "0"
+        ],
+        "coord_exact": [
+          "0",
+          "0"
+        ],
+        "coord": [
+          0.0,
+          0.0
+        ],
+        "pixel": [
+          300.0,
+          300.0
+        ]
+      },
+      {
+        "id": "center2",
+        "native_exact": [
+          "0",
+          "0"
+        ],
+        "coord_exact": [
+          "0",
+          "0"
+        ],
+        "coord": [
+          0.0,
+          0.0
+        ],
+        "pixel": [
+          300.0,
+          300.0
+        ]
+      }
+    ]
+  },
+  "certificate": {
+    "completed_square_identities": true,
+    "common_metric_compatible": false,
+    "all_named_probe_inverses_verified": true,
+    "probe_count": 10,
+    "threshold_query_or_selected_probe_used_during_construction": false,
+    "source_sha256": "c62ab1df88191b623fcb14b84d5f87c8de159bfbcf85301d3a6b1872695c8c3d",
+    "compiler_sha256": "6770e1f5b6c2f0e4438800573fc311852f27dde1b85dcc9ad5982a9d164409f8",
+    "sympy_version": "1.14.0",
+    "physical_scope": "Numeric fitting is reported separately; no unconditional reader-resolution claim is made here."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "format": "q191-frozen-reader-questions-v1",
+  "frozen_utc": "2026-12-05 18:24:52 UTC",
+  "model_sha256": {
+    "primary": "0c19ba6864cfdfcfa1c13e3d50651cfc8ce1e2bbb9068391db8d9dc13cbb6c81",
+    "changed": "8af08632055cefdfd7578531281f1d41973e089e91f56542435d8c7515e2a92c"
+  },
+  "reader_inputs_before_choice": [
+    "frozen method",
+    "frozen geometric reader",
+    "frozen prepared baseline",
+    "primary model JSON",
+    "changed model JSON"
+  ],
+  "source_program_read": false,
+  "compilation_receipt_read": false,
+  "selection_reason": "After graph delivery, zero-color orbit lengths 127 and 17 determine two nontrivial seam lengths. Literal state changes and press words were then chosen without running them. Questions include complete witness fibres, shortest words, opposite law-change reachability tests, composition, and n smaller than both memory widths.",
+  "questions": [
+    {
+      "id": "q1_law_change_at_17",
+      "kind": "compare",
+      "initial": "11001010010010010",
+      "target": "11001110010010010",
+      "intent": "Change only bit 5 of the stated initial configuration; retain all selections and shortest native words for each law."
+    },
+    {
+      "id": "q2_changed_composition",
+      "kind": "compose",
+      "model": "changed",
+      "first": "10100100100101001",
+      "second": "01101000101000101",
+      "intent": "Apply and compose two independently chosen commands, then recover every parity selection and a shortest word for their combined effect."
+    },
+    {
+      "id": "q3_small_alias_forward",
+      "kind": "forward",
+      "model": "primary",
+      "selection": "10110",
+      "intent": "Read a forward effect at n=5 below the seven-port memory width, retaining original index labels."
+    },
+    {
+      "id": "q4_small_alias_inverse",
+      "kind": "compare",
+      "target": "10101",
+      "intent": "Recover complete selection fibres for an arbitrary five-bit target below both memory widths."
+    },
+    {
+      "id": "q5_primary_composition",
+      "kind": "compose",
+      "model": "primary",
+      "first": "1011010100101011010100101011010100101001010110101001010110101001010110101001010010101101010010101101010010101101010010100101011",
+      "second": "1110010101011001111100110101010011111111001010101100111110011010101001111111100101010110011111001101010100111111110010101011001",
+      "intent": "At the primary graph orbit length, compose two dense actions and recover all selections and the minimum native macro-word length."
+    },
+    {
+      "id": "q6_opposite_change_at_127",
+      "kind": "compare",
+      "target": "0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000",
+      "intent": "Try a one-bit target at the other graph orbit length; inspect all seams and determine how the changed realization changes the warrant."
+    }
+  ]
+}

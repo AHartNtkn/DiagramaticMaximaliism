@@ -1,0 +1,2422 @@
+{
+  "status": "PASS",
+  "audited_utc": "2026-12-05T18:47:03.301398+00:00",
+  "program": "review/verify_handoff_integrity.py",
+  "checked_hash_references_and_conditions": 592,
+  "distinct_files_hashed": 431,
+  "private_custodian_files_read": 0,
+  "native_evaluator_requests": 0,
+  "historical_files_modified": 0,
+  "a_timeline": {
+    "method_freeze": "2026-12-05T18:09:33.158670+00:00",
+    "designer_freeze": "2026-12-05T18:29:16.064288+00:00",
+    "initial_delivery": "2026-12-05T18:29:16.138532+00:00",
+    "artifact_seal": "2026-12-05T18:29:16.412389+00:00",
+    "reader_handoff": "2026-12-05T18:33:11.195784+00:00",
+    "observation_and_recognition": "2026-12-05T18:34:12.303266+00:00",
+    "question_and_prediction": "2026-12-05T18:34:41.541723+00:00",
+    "initial_record_traces_complete": "2026-12-05T18:35:00.899690+00:00",
+    "derivation_acknowledged": "2026-12-05T18:35:34.469284+00:00",
+    "exact_query_predictions": "2026-12-05T18:35:35.114469+00:00",
+    "first_new_native_record": "2026-12-05T18:35:52.596252+00:00",
+    "last_new_native_record": "2026-12-05T18:36:08.986416+00:00",
+    "offline_prediction": "2026-12-05T18:36:51.531818+00:00",
+    "first_offline_run": "2026-12-05T18:38:35.621857+00:00",
+    "completion_annotation": "2026-12-05T18:39:06.250138+00:00",
+    "encounter_seal": "2026-12-05T18:43:06.635699+00:00"
+  },
+  "b_timeline": {
+    "method_freeze": "2026-12-05T18:09:33.158670+00:00",
+    "designer_freeze": "2026-12-05T18:23:11.335794+00:00",
+    "initial_observation": "2026-12-05T18:23:19.033051+00:00",
+    "initial_artifact_seal": "2026-12-05T18:23:19.407150+00:00",
+    "reader_handoff": "2026-12-05T18:27:03.611721+00:00",
+    "reader_observation": "2026-12-05T18:28:16.270673+00:00",
+    "recognition": "2026-12-05T18:28:16.849975+00:00",
+    "question": "2026-12-05T18:29:33.815810+00:00",
+    "first_prediction": "2026-12-05T18:29:34.339111+00:00",
+    "first_follow_trace": "2026-12-05T18:29:35.913180+00:00",
+    "first_new_native": "2026-12-05T18:29:43.689428+00:00",
+    "seven_cell_prediction": "2026-12-05T18:30:33.134488+00:00",
+    "seven_cell_observation": "2026-12-05T18:30:37.841056+00:00",
+    "proof_check_prediction": "2026-12-05T18:31:38.488500+00:00",
+    "completion_annotation": "2026-12-05T18:34:11.284399+00:00",
+    "encounter_seal": "2026-12-05T18:36:58.212495+00:00"
+  },
+  "limits": [
+    "Local timestamps and matching hashes establish retained consistency, not a trusted external clock or an operating-system access audit.",
+    "Native mathematics, source construction and custodian request-ledger verification belong to the separate native audit.",
+    "This program does not prove that no earlier unrecorded file read or discarded attempt occurred.",
+    "Long narrative files are not treated as individually sealed pre-test sections."
+  ],
+  "checks": [
+    {
+      "check": "hash evidence/pre-source-freeze.json -> DESIGN-METHOD.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/pre-source-freeze.json -> SOURCE-CONTRACT.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/pre-source-freeze.json -> REQUEST.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> reader-a/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> instrument-a/diagram.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> instrument-a/README.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> instrument-a/reader-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> instrument-a/DELIVERY-SEAL.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> instrument-a/initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> reader-a/work/states/000/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-handoff.json -> reader-a/work/states/000/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> reader-b/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> comparison-b/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> instrument-b/instrument.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> instrument-b/README.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> instrument-b/session/native-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> instrument-b/session/frames/frame-0001.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> instrument-b/session/initial-artifact-seal.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-handoff.json -> instrument-b/session/initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-comparison-handoff.json -> comparison-a/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-comparison-handoff.json -> comparison-a/native-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-comparison-handoff.json -> instrument-a/initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-comparison-handoff.json -> COMPARISON-CONTRACT.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/REPORT.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/check-results.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/chronology.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/derived-arithmetic.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/derived-tables.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/first-run-results.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/initial-acquisition-metadata.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/initial-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/initial-tables.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/native-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/pretest.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/symmetry-candidates.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> comparison-a/verify.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/AUTHOR-LAYOUT-QA.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/DELIVERY-SEAL.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/DESIGN.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/DEVELOPMENT-CHECK.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/PREQUERY-FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/README.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/delivered/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/delivered/states/000/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/delivered/states/000/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/delivered/states/000/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/delivered/states/000/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/development-fixture/fixture.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/development-fixture/fixture.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/diagram.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/initial-query-metadata.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/initial-query-stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/initial-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/initial-render-stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/initial-render-stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/initial-views.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/prepare_delivery.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> instrument-a/reader-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/CHRONOLOGY.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/RESULT.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/offline-result.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/000/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/000/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/001/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/001/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/002/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/002/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/003/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/003/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/004/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/004/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/005/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/005/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/006/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/006/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/007/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/007/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/008/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/008/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/009/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/009/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/010/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/010/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/011/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/011/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/012/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/012/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/013/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/013/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/014/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/014/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/015/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/015/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/016/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/016/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/017/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/017/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/018/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/018/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/019/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/019/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/020/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/020/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/021/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/021/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/022/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/022/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/023/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/023/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/024/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/024/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/025/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/025/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/026/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/026/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay/replay.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay-stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/replay-stdout.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/verification-run-01.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/verification-run-01.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/verify.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/020/before-query.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/020/native.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/020/query-stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/020/query-stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/020/requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/021/before-query.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/021/native.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/021/query-stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/021/query-stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/021/requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/022/before-query.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/022/native.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/022/query-stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/022/query-stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/acquisitions/022/requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/000/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/000/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/000/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/000/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/001/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/001/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/001/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/001/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/002/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/002/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/002/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/002/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/003/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/003/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/003/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/003/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/004/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/004/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/004/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/004/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/005/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/005/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/005/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/005/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/006/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/006/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/006/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/006/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/007/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/007/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/007/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/007/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/008/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/008/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/008/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/008/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/009/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/009/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/009/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/009/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/010/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/010/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/010/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/010/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/011/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/011/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/011/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/011/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/012/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/012/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/012/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/012/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/013/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/013/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/013/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/013/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/014/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/014/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/014/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/014/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/015/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/015/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/015/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/015/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/016/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/016/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/016/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/016/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/017/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/017/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/017/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/017/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/018/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/018/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/018/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/018/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/019/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/019/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/019/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/019/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/020/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/020/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/020/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/020/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/021/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/021/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/021/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/021/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/022/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/022/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/022/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/022/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/023/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/023/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/023/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/023/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/024/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/024/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/024/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/024/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/025/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/025/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/025/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/025/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/026/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/026/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/026/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/a-encounters-sealed.json -> reader-a/work/states/026/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/01-frozen-inquiry.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/02-structural-proof-before-followup.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/README.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/artifact-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/classify_initial.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/derived-complete-table.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/derived-complete-table.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/derived-initial-completions.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/followup-acquisition-metadata.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/followup-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/followup-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/initial-acquisition-metadata.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/initial-check-results.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/initial-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/initial-table.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/logical-underdetermination-witnesses.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/query-accounting.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/verification-results.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> comparison-b/verify.py",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/process-0001.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/process-0002.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/process-0003.txt",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/request-0001.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/request-0002.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/request-0003.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/result-0001.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/result-0002.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/acquisitions/result-0003.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/actions.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/config.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/current-state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/designer-freeze.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0001.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0001.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0001.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0001.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0002.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0002.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0002.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0002.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0003.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0003.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0003.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0003.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0004.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0004.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0004.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0004.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0005.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0005.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0005.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0005.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0006.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0006.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0006.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0006.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0007.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0007.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0007.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0007.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0008.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0008.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0008.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0008.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0009.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0009.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0009.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0009.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0010.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0010.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0010.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0010.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0011.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0011.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0011.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0011.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0012.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0012.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0012.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0012.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0013.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0013.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0013.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0013.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0014.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0014.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0014.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0014.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0015.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0015.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0015.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0015.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0016.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0016.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0016.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0016.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0017.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0017.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0017.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0017.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0018.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0018.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0018.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0018.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0019.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0019.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0019.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0019.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0020.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0020.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0020.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0020.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0021.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0021.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0021.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0021.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0022.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0022.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0022.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0022.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0023.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0023.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0023.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0023.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0024.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0024.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0024.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0024.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0025.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0025.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0025.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0025.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0026.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0026.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0026.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/frames/frame-0026.svg",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/initial-artifact-seal.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/initial-state.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/native-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0000.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0001.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0002.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0003.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0004.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0005.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0006.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0007.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0008.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0009.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0010.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0011.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0012.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0013.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0014.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0015.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0016.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0017.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0018.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0019.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0020.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0021.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> instrument-b/session/states/state-0022.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/INVITATION.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/RESULT.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/chronology.md",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/congruence-certificates.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/derivation-certificate.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/derived-table.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/access-status.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/acquisitions/request-0001.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/acquisitions/request-0002.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/acquisitions/request-0003.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/acquisitions/result-0001.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/acquisitions/result-0002.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/acquisitions/result-0003.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/actions.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/before-first-probe.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/before-proof-check.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/copied-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/designer-freeze.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/factor-probe-result.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/final-frame.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/first-probe-result.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/initial-artifact-seal.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/initial-frame.png",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/native-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/prediction-snapshot.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/evidence/sha256.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/factor-probes.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/verification-result.json",
+      "passed": true
+    },
+    {
+      "check": "hash evidence/b-encounters-sealed.json -> reader-b/verify.py",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> diagram.py",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> README.md",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> DESIGN.md",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> DEVELOPMENT-CHECK.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> prepare_delivery.py",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> reader-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/PREQUERY-FREEZE.json -> initial-views.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/DELIVERY-SEAL.json -> PREQUERY-FREEZE.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/DELIVERY-SEAL.json -> initial-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/DELIVERY-SEAL.json -> delivered/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/DELIVERY-SEAL.json -> delivered/states/000/state.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/DELIVERY-SEAL.json -> delivered/states/000/figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/DELIVERY-SEAL.json -> delivered/states/000/figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-a/DELIVERY-SEAL.json -> delivered/states/000/manifest.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> ../instrument.py",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> ../README.md",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> ../DESIGN-RATIONALE.md",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> config.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> native-schema.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> initial-state.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> ../../sources/ACCESS.md",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/designer-freeze.json -> ../../sources/COMMITMENTS.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/initial-artifact-seal.json -> frames/frame-0001.json",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/initial-artifact-seal.json -> frames/frame-0001.svg",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/initial-artifact-seal.json -> frames/frame-0001.png",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/initial-artifact-seal.json -> frames/frame-0001.observations.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash instrument-b/session/initial-artifact-seal.json -> designer-freeze.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> README.md",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> initial-table.md",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> 01-frozen-inquiry.md",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> 02-structural-proof-before-followup.md",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> initial-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> initial-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> initial-acquisition-metadata.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> followup-requests.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> followup-records.jsonl",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> followup-acquisition-metadata.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> classify_initial.py",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> verify.py",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> derived-initial-completions.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> logical-underdetermination-witnesses.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> derived-complete-table.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> derived-complete-table.md",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> initial-check-results.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> verification-results.json",
+      "passed": true
+    },
+    {
+      "check": "hash comparison-b/artifact-manifest.json -> query-accounting.json",
+      "passed": true
+    },
+    {
+      "check": "coordinator checkpoint hash",
+      "passed": true
+    },
+    {
+      "check": "comparison contract freeze",
+      "passed": true
+    },
+    {
+      "check": "A comparison initial request bytes equal",
+      "passed": true
+    },
+    {
+      "check": "A comparison initial response bytes equal",
+      "passed": true
+    },
+    {
+      "check": "A public native signature and laws equal",
+      "passed": true
+    },
+    {
+      "check": "B comparison initial request bytes equal",
+      "passed": true
+    },
+    {
+      "check": "B comparison initial response bytes equal",
+      "passed": true
+    },
+    {
+      "check": "B public native signature and laws equal",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/000/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/000/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/000/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/001/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/001/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/001/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/002/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/002/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/002/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/003/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/003/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/003/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/004/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/004/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/004/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/005/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/005/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/005/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/006/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/006/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/006/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/007/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/007/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/007/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/008/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/008/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/008/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/009/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/009/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/009/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/010/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/010/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/010/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/011/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/011/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/011/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/012/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/012/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/012/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/013/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/013/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/013/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/014/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/014/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/014/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/015/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/015/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/015/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/016/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/016/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/016/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/017/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/017/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/017/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/018/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/018/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/018/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/019/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/019/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/019/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/020/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/020/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/020/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/021/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/021/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/021/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/022/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/022/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/022/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/023/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/023/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/023/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/024/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/024/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/024/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/025/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/025/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/025/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/026/manifest.json -> state.json",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/026/manifest.json -> figure.svg",
+      "passed": true
+    },
+    {
+      "check": "hash reader-a/work/states/026/manifest.json -> figure.png",
+      "passed": true
+    },
+    {
+      "check": "A event indices consecutive",
+      "passed": true
+    },
+    {
+      "check": "A event times strictly increasing",
+      "passed": true
+    },
+    {
+      "check": "A freeze/delivery/question/prediction/test order",
+      "passed": true
+    },
+    {
+      "check": "A acquisition 20 prediction retained",
+      "passed": true
+    },
+    {
+      "check": "A acquisition 21 prediction retained",
+      "passed": true
+    },
+    {
+      "check": "A acquisition 22 prediction retained",
+      "passed": true
+    },
+    {
+      "check": "B event indices consecutive",
+      "passed": true
+    },
+    {
+      "check": "B event times strictly increasing",
+      "passed": true
+    },
+    {
+      "check": "B freeze/delivery/question/prediction/test order",
+      "passed": true
+    },
+    {
+      "check": "B exported copies retain unchanged mathematical state",
+      "passed": true
+    }
+  ]
+}

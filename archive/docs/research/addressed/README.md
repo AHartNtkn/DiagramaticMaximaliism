@@ -1,5 +1,7 @@
 # Addressed research
 
+[Twelve assessments of source-to-diagram constructions, transfer and closure](../responses/incorporated/bundle-7d371e0/README.md)
+
 [From a selected input to the possible effects of editing it in context](Q128-round-04.md)
 
 [Which question arose while drawing and which facts the initial sheet already implied](Q184-round-03.md)

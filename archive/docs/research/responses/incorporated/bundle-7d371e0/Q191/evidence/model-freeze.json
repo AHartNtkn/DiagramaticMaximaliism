@@ -1,0 +1,80 @@
+{
+  "stage": "models compiled and locally certified before any parameter or question selection",
+  "timestamp_utc": "2026-12-05T18:21:57.317882+00:00",
+  "source_author": "/root/alternative_geometry",
+  "second_designer": "/root/v2_audit",
+  "future_reader": "/root/succinct_construction",
+  "method_file_hashes_verified": {
+    "METHOD.md": "ab729060580a2c8a90f39bf91d94e9a5a2d90730c36e57b6ad38e5f7b403ef2d",
+    "compile_model.py": "480670c15b60fb5dd1b92a86b2b3f7dda7a6243cabf55321b2105512154d98ea",
+    "read_model.py": "6c8f95075179cdbbaca7343b3148c68c7d9f09ddd897041919a51127e104afc9",
+    "verify_native.py": "6b026e905205c8a8bd82f33bbb0483e5e8dbd00a8a54da93235fe54b806f74cf",
+    "prepared_seam.py": "6e9a8c312b47f699ca7ffeeaee7ee677ae2f02dc957136215f27124d0f0bb35b",
+    "reader.js": "ab50daaa9b98538cc3fb0ff7dafa81371e595da862c6917384aa058f48e19c6a",
+    "build_viewer.py": "0b46ee5f3a4d809a7dd41224ebb824da09e954a580002c6adb254140a8ca1c6c"
+  },
+  "files": {
+    "evidence/method-freeze.json": "669b6c5b750a6c2ede10b5d941196654a54346adcf8ffdea3a74980e0b793eed",
+    "evidence/source-choice.json": "a63a0666b369f10b71afbc830c5c3a1be6c7f3bbb94097f1fdb7d9b11edd58fd",
+    "sources/holdout.json": "03c88e6bdf28cbfeb9244e918cd643d9ac60884486e06611c4fc93dc08a541dc",
+    "models/holdout.json": "18753b140b79d11f24d4fa5e98b632302677ed9677e9cf48be9c3ec9984a5651",
+    "evidence/compile-holdout.json": "22ffafcef76f0778fcb5e2a329cb9604617061a058b9499ec9cafadc2e846a79",
+    "evidence/local-verify-holdout.json": "3bffb1a8fd75b42665df20482135f3ab378a29d362623c3da00ac5044faba362",
+    "sources/holdout_changed.json": "c3296834566181154eaf841a332ea86dbbd6dbbda5393128bbe29a03685f41bb",
+    "models/holdout_changed.json": "d60ec43f4551cdbd3c9ad73595b9e2c6a0a40f7a4735a8a83694f8fb3c095002",
+    "evidence/compile-holdout_changed.json": "7b3832a3324fc89230f4a1741b4182aab676c94623c3c35b4df39ff86764d4a5",
+    "evidence/local-verify-holdout_changed.json": "b2ed89fac35782996165c4148739df92c5a08baa8826650f23d8e87aa6be1f20"
+  },
+  "models": {
+    "holdout": {
+      "paths": {
+        "source": "sources/holdout.json",
+        "model": "models/holdout.json",
+        "compilation": "evidence/compile-holdout.json",
+        "local_verification": "evidence/local-verify-holdout.json"
+      },
+      "source_file_sha256": "03c88e6bdf28cbfeb9244e918cd643d9ac60884486e06611c4fc93dc08a541dc",
+      "source_canonical_sha256": "61d40453303bdd9ca2d55be1ed8eeef2c21ad31206a9f104e853d01a4dafa835",
+      "model_file_sha256": "18753b140b79d11f24d4fa5e98b632302677ed9677e9cf48be9c3ec9984a5651",
+      "model_canonical_sha256": "0c19ba6864cfdfcfa1c13e3d50651cfc8ce1e2bbb9068391db8d9dc13cbb6c81",
+      "history_width": 7,
+      "vertices": 128,
+      "arcs": 256,
+      "local_ast_graph_certificate": "passed",
+      "finite_parameter_values_selected": []
+    },
+    "holdout_changed": {
+      "paths": {
+        "source": "sources/holdout_changed.json",
+        "model": "models/holdout_changed.json",
+        "compilation": "evidence/compile-holdout_changed.json",
+        "local_verification": "evidence/local-verify-holdout_changed.json"
+      },
+      "source_file_sha256": "c3296834566181154eaf841a332ea86dbbd6dbbda5393128bbe29a03685f41bb",
+      "source_canonical_sha256": "70eec6e60627559849fefc962ce8190cd66e4c162d3b6806c03770d411bdd685",
+      "model_file_sha256": "d60ec43f4551cdbd3c9ad73595b9e2c6a0a40f7a4735a8a83694f8fb3c095002",
+      "model_canonical_sha256": "8af08632055cefdfd7578531281f1d41973e089e91f56542435d8c7515e2a92c",
+      "history_width": 8,
+      "vertices": 256,
+      "arcs": 512,
+      "local_ast_graph_certificate": "passed",
+      "finite_parameter_values_selected": []
+    }
+  },
+  "procedure": [
+    "Read and verified all frozen method files before reading independent sources.",
+    "Verified source file hashes declared by the source author.",
+    "Applied frozen compiler to both sources, without n, initial state or target.",
+    "Applied frozen independent verifier with --finite-max 0 to certify exact AST/graph local correspondence, without native finite-register execution.",
+    "Froze model files and certificates before notifying the future reader."
+  ],
+  "declarations": {
+    "n_chosen": false,
+    "targets_chosen": false,
+    "initial_states_chosen": false,
+    "selected_witnesses_computed": false,
+    "native_finite_audits_run": false,
+    "reader_queries_known": false
+  },
+  "qualification": "Separate agents in one shared environment; procedural independence, not cryptographic isolation or human usability evidence."
+}

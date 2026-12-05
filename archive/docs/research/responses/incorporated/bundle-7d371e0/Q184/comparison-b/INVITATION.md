@@ -1,0 +1,11 @@
+# Independent ordinary-table / blank-workspace encounter B
+
+Read ../COMPARISON-CONTRACT.md and only source B's public schema in ../sources/schema.json plus ../sources/ACCESS.md. Copy exactly ../instrument-b/session/initial-requests.json without reading any other instrument file. Acquire those same 36 starting cells through the literal CLI under role comparison_b; these count against your separate 256-cell allowance. Present them as an ordinary complete-index operation table with unknown entries explicitly marked, and preserve that initial table before starting your mathematical inquiry.
+
+You receive the same initial native information and allowed mathematics as the graphical reader, but no figure, graphical observation or intended native question. Your workspace is otherwise blank. You may choose any useful notation, alignment, algebraic construction, program or diagram; record which arrangements you construct beyond the supplied ordinary table. Do not artificially restrict your mathematical methods to raw scanning.
+
+Independently choose and complete a consequential native inquiry. Preserve your first observations, question, live possibilities, prediction and disconfirming criterion before the resolving observation/calculation. Distinguish logical underdetermination from a consequence of the supplied information that you have not yet worked out. Retain failed conjectures. Supply a complete proof or counterexample and runnable checks using only your acquired native records, plus exact query accounting and a description of what the ordinary table already afforded versus what you built in the blank workspace.
+
+Use comparison_b only. Do not inspect any diagrams, instruments other than the specifically permitted initial request array, graphical reader files, other comparisons, prior Q184 work, the request attachment, or custodian files. The original source construction and complete native table remain withheld during this encounter. No native question or target result is assigned, and no result should be requested from the coordinator.
+
+Write all work in this comparison-b directory. At completion, report exact scope, acquisition count, whether you constructed a diagram or another organization, and complete code/data paths. Do not alter historical requests, predictions or source files.

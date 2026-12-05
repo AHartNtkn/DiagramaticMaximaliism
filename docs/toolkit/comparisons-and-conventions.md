@@ -30,3 +30,20 @@ python3 tools/comparison_figures/operation_lesson.py tools/comparison_figures/di
 ```
 
 Give the reader the native subject, the rings/return convention and the generated figure. Keep the printed answer key separate. For a five-value chain, every adjacent pair in the true order must be demonstrated to identify its names: interchanging adjacent ranks changes only their mutual comparison. Four observations suffice. In a four-element diamond, exchanging the two middle values preserves every meet, so even observing all pairs leaves their *names* ambiguous. Add `--anchor NAME` to supply a named dot if identification is required. Pure meet and join predictions can survive that ambiguity. A reader who already knows a positional formula may prefer direct instruction; the number of demonstrations sufficient to identify a dictionary is a different cost. [Proofs, baselines and assumptions](../../archive/docs/research/responses/incorporated/bundle-28d9e1b/Q197/Q197-resolved.md)
+
+## Which groups can each account serve?
+
+Two accounts can share a consequential question even if their native operations differ. A staffing service needs **some** legal assignment that serves an entire named group. A telemetry service must recover **every** possible active payload from the received outputs and the active channel list. Ask whether each service can make its own promise to the *same group*. Partial installation records may leave the correspondence between people and channels unresolved. Retain every consistent installation, derive the feasible groups in each, and combine installations only when the relevant decisions agree. A concrete assignment or an indistinguishable pair of payloads can justify different answers on the same row.
+
+For the [three-client source](../../tools/comparison_figures/request-guarantees.json), run from the repository root with Python 3:
+
+```sh
+method=archive/docs/research/responses/incorporated/bundle-7d371e0/Q196
+python3 "$method/derive.py" --input tools/comparison_figures/request-guarantees.json --out /tmp/admission.json
+python3 "$method/checker.py" /tmp/admission.json
+python3 tools/comparison_figures/guarantee_rows.py /tmp/admission.json /tmp/admission.html
+```
+
+Open `/tmp/admission.html` and read across row **A, B**. Only worker X can serve either, so staffing refuses. Two of the receiver channels have identical signatures (1,0), while the remaining channel has signature (0,1). Look at the possible installations. If C uses the distinct channel, A and B collide and the receiver cannot recover both bits. If C uses either other channel, the two requested signatures are independent. One single-client test of C with a known bit of 1 settles this row. Two tests are required in the worst case to settle all rows. These are possible measurements, without presumed outcomes. With receiver equations `"L": ["u","w"], "R": ["v","w"]`, even the third channel has a distinct signature. Every pair is now recoverable under all six installations. The one-column telemetry result needs no test.
+
+The finite procedure chooses surviving installations, policy classes, separating requests and minimum adaptive test cost given native adapters and the meaning of the joint service question. A designer must justify which native guarantee to compare and which installation evidence is legitimate. The worked design includes a stronger alternative using ordinary native assignments and receiver readouts and a control in which the appropriate comparison is raw or transformed quantity. [Four-client reader and evidence](../../archive/docs/research/responses/incorporated/bundle-7d371e0/Q196/Q196-reader.html) · [Choice of comparison basis](../../archive/docs/research/responses/incorporated/bundle-7d371e0/Q196/designer-derivation.md)

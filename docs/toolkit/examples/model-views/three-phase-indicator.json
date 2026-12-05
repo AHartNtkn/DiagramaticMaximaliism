@@ -1,0 +1,15 @@
+{
+  "machine": {
+    "states": ["red", "amber", "green"],
+    "output": {"red": "stop", "amber": "wait", "green": "go"},
+    "transitions": {"advance": {"red": "amber", "amber": "green", "green": "red"}}
+  },
+  "use": "trace",
+  "selection": {"members": ["red"], "mode": "individual"},
+  "events": [
+    {"kind": "hidden_tick", "action": "advance", "coin": "gate"},
+    {"kind": "hidden_tick", "action": "advance", "coin": "gate"},
+    {"kind": "hidden_tick", "action": "advance", "coin": "gate"},
+    {"kind": "hidden_tick", "action": "advance", "coin": "gate"}
+  ]
+}

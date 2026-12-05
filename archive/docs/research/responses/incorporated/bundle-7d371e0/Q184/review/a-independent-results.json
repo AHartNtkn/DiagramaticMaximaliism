@@ -1,0 +1,238 @@
+{
+  "status": "PASS for A native arithmetic, exact symmetries, literal accounting, seals, and historical-state consistency",
+  "native_evaluator_calls": 0,
+  "historical_artifacts_modified": false,
+  "sealed_artifacts_checked": 226,
+  "native_A_sha256": "a9176b1012fbc23405d3b3cf2c8c601b58c36ed6c85899242d65c7ed8d557768",
+  "checks_by_group": {
+    "integrity": 354,
+    "laws": 2379,
+    "ledgers": 494,
+    "records": 225,
+    "reconstruction": 9,
+    "automorphisms": 205,
+    "history": 327
+  },
+  "ledger_results": {
+    "reader_a": {
+      "path": "custodian/ledgers/4718a767fffe9f6aaf5ff049a5678e97900947d436280b105ad18789e0bdd30e.jsonl",
+      "sha256": "74ddb4435186a1754a41629582b21d3c499de8b23f17ffbeda1cb0239b513ad7",
+      "batches": [
+        36,
+        1,
+        1,
+        1
+      ],
+      "charged": 39,
+      "distinct": 39,
+      "remaining": 217,
+      "first_utc": "2026-12-05T18:29:16.090093+00:00",
+      "last_utc": "2026-12-05T18:36:08.976905+00:00",
+      "last_entry_sha256": "3adbcda0a0fcdc2102aef0667b1451eb514f6b9ecb19f46579ad3cd149658fdb"
+    },
+    "comparison_a": {
+      "path": "custodian/ledgers/8c0039d34dbb0df5d791016dd0abbf8db2bcb798a45fa3010a5bda0576e76a49.jsonl",
+      "sha256": "853e43d47e71b61f1b40099378f3a41904ff523e73732efb6c5fbe61c2095cba",
+      "batches": [
+        36
+      ],
+      "charged": 36,
+      "distinct": 36,
+      "remaining": 220,
+      "first_utc": "2026-12-05T18:36:29.670765+00:00",
+      "last_utc": "2026-12-05T18:36:29.671208+00:00",
+      "last_entry_sha256": "3f04f73a692a4740a077e94e5668bf7a43893a47b32adb5e5faf4618bf0cf399"
+    }
+  },
+  "arithmetic": {
+    "native_cells": 162,
+    "initial_cells_sufficient_for_unique_labeled_reconstruction": 36,
+    "reader_extra_cells": 3,
+    "reader_extra_cells_logical_status": "All three are entailed by the initial data and laws; all are corroborating native checks.",
+    "native_and_both_encounter_tables_exactly_equal": true,
+    "orbit": [
+      "a1",
+      "a4",
+      "a6",
+      "a7",
+      "a2",
+      "a8",
+      "a3",
+      "a5"
+    ],
+    "zero": "a0",
+    "one": "a1",
+    "law_triples_per_ternary_law": 729,
+    "corroborated_values": [
+      {
+        "args": [
+          "a7",
+          "a1"
+        ],
+        "value": "a8"
+      },
+      {
+        "args": [
+          "a8",
+          "a1"
+        ],
+        "value": "a6"
+      },
+      {
+        "args": [
+          "a5",
+          "a1"
+        ],
+        "value": "a3"
+      }
+    ]
+  },
+  "automorphisms": {
+    "all_native_permutations_examined": 362880,
+    "addition": 48,
+    "multiplication": 4,
+    "joint": 2,
+    "joint_maps": [
+      {
+        "a0": "a0",
+        "a1": "a1",
+        "a2": "a2",
+        "a3": "a3",
+        "a4": "a4",
+        "a5": "a5",
+        "a6": "a6",
+        "a7": "a7",
+        "a8": "a8"
+      },
+      {
+        "a0": "a0",
+        "a1": "a1",
+        "a2": "a2",
+        "a3": "a6",
+        "a4": "a7",
+        "a5": "a8",
+        "a6": "a3",
+        "a7": "a4",
+        "a8": "a5"
+      }
+    ],
+    "odd_candidates": [
+      {
+        "exponent": 1,
+        "map": {
+          "a0": "a0",
+          "a1": "a1",
+          "a2": "a2",
+          "a3": "a3",
+          "a4": "a4",
+          "a5": "a5",
+          "a6": "a6",
+          "a7": "a7",
+          "a8": "a8"
+        },
+        "additive_failures": 0,
+        "witness_pair": [
+          "a4",
+          "a1"
+        ],
+        "image_of_sum": "a5",
+        "sum_of_images": "a5"
+      },
+      {
+        "exponent": 3,
+        "map": {
+          "a0": "a0",
+          "a1": "a1",
+          "a2": "a2",
+          "a3": "a6",
+          "a4": "a7",
+          "a5": "a8",
+          "a6": "a3",
+          "a7": "a4",
+          "a8": "a5"
+        },
+        "additive_failures": 0,
+        "witness_pair": [
+          "a4",
+          "a1"
+        ],
+        "image_of_sum": "a8",
+        "sum_of_images": "a8"
+      },
+      {
+        "exponent": 5,
+        "map": {
+          "a0": "a0",
+          "a1": "a1",
+          "a2": "a2",
+          "a3": "a3",
+          "a4": "a8",
+          "a5": "a7",
+          "a6": "a6",
+          "a7": "a5",
+          "a8": "a4"
+        },
+        "additive_failures": 48,
+        "witness_pair": [
+          "a4",
+          "a1"
+        ],
+        "image_of_sum": "a7",
+        "sum_of_images": "a6"
+      },
+      {
+        "exponent": 7,
+        "map": {
+          "a0": "a0",
+          "a1": "a1",
+          "a2": "a2",
+          "a3": "a6",
+          "a4": "a5",
+          "a5": "a4",
+          "a6": "a3",
+          "a7": "a8",
+          "a8": "a7"
+        },
+        "additive_failures": 48,
+        "witness_pair": [
+          "a4",
+          "a1"
+        ],
+        "image_of_sum": "a4",
+        "sum_of_images": "a3"
+      }
+    ],
+    "all_reported_permutation_lists_and_rejected_cells_match_native": true
+  },
+  "historical_frames": {
+    "state_count": 27,
+    "all_manifests_verified": true,
+    "every_state_transition_accounted_for": true,
+    "every_trace_identity_verified": true,
+    "saved_reader_offline_replays_byte_equal": 54,
+    "new_native_queries": 0
+  },
+  "reader_chronology_utc": {
+    "author_freeze": "2026-12-05T18:29:16.064288+00:00",
+    "first_native_query": "2026-12-05T18:29:16.090093+00:00",
+    "delivery_seal": "2026-12-05T18:29:16.412389+00:00",
+    "reader_handoff": "2026-12-05T18:33:11.195784+00:00",
+    "observation_and_recognition": "2026-12-05T18:34:12.303266+00:00",
+    "question_and_prediction": "2026-12-05T18:34:41.541723+00:00",
+    "derivation_before_probes": "2026-12-05T18:35:34.469284+00:00",
+    "three_cell_prediction": "2026-12-05T18:35:35.114469+00:00",
+    "first_new_native": "2026-12-05T18:35:52.588603+00:00",
+    "last_new_native": "2026-12-05T18:36:08.976905+00:00",
+    "offline_prediction": "2026-12-05T18:36:51.531818+00:00",
+    "offline_result": "2026-12-05T18:38:35.621857+00:00",
+    "conclusion": "2026-12-05T18:39:06.250138+00:00",
+    "encounter_seal": "2026-12-05T18:43:06.635699+00:00"
+  },
+  "disclosed_limitations": [
+    "All structural arithmetic and symmetry facts are consequences of the initial evidence; no law-satisfying competing table is left for the three native probes to choose between.",
+    "The pre-query derivation annotation explicitly records that entailment before the three probes.",
+    "Long captions overflow their cards in historical states 019 onward; audit does not credit later renderer changes as initial delivery.",
+    "First-pixel inspection, absence of private reads, and absence of external lookups are procedural attestations; hashes and local timestamps do not establish enforced isolation.",
+    "This checker compares retained replay bytes with original bytes but does not rerun the A renderer; the original replay command and retained results remain in the sealed encounter."
+  ]
+}

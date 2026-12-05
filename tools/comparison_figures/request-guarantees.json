@@ -1,0 +1,49 @@
+{
+  "title": "Two technicians and three sensors",
+  "staffing": {
+    "workers": [
+      "X",
+      "Y"
+    ],
+    "clients": [
+      "A",
+      "B",
+      "C"
+    ],
+    "idle_label": "idle",
+    "eligibility": {
+      "X": [
+        "A",
+        "B"
+      ],
+      "Y": [
+        "C"
+      ]
+    },
+    "native_rule": "Each worker receives at most one eligible client job. No two workers receive the same non-idle client label."
+  },
+  "telemetry": {
+    "field": 2,
+    "channels": [
+      "u",
+      "v",
+      "w"
+    ],
+    "received_equations": {
+      "L": [
+        "u",
+        "v"
+      ],
+      "R": [
+        "w"
+      ]
+    },
+    "native_rule": "Each channel is inactive or active with bit zero or one. Inactive means known zero. Active bits are arbitrary unknown values. The receiver knows the active channel list and receives the two displayed field sums."
+  },
+  "installation_evidence": {
+    "clients_use_distinct_channels": true,
+    "one_channel_per_client": true,
+    "commissioning_records": [],
+    "available_future_observation": "Make one named client active with known bit one and record L,R. No future outcome is supplied."
+  }
+}

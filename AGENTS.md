@@ -18,6 +18,12 @@ Identify distinct object kinds and the maps or judgments relating them. A histor
 
 Judge quality by what visible structure helps the task, what it suggests without justification, what can be removed by layout or a change of medium, and what it costs to locate evidence. Two necessary marks can create a gratuitous intersection or apparent equality. A crossing can instead record a swap. Apply a proposed generalization to the concern that motivated it and to a different medium. Separate mathematical judgments, assumptions about access and salience, and empirical claims about readers. Retain incomparable alternatives.
 
+## Completion is the unit of commissioning
+
+Maintain the [completion standard and goal register](docs/research/completion.md). Before opening, revising, merging or deferring a goal, state the independently specified starting problem, what someone will be able to do when it is finished, the warrant for its reach, how completion will be judged, and a case that would reopen it. Give each new project goal its own stopping judgment. An external request must ask for the conclusion that would close its goal and include the acceptance conditions in the file the researcher receives. If the cheapest fully compliant answer merely advances the goal, reformulate it before dispatch. Publish the end-to-end objective itself when successful component answers would still leave their coordination or sufficiency unproved.
+
+A mathematical result can completely settle a restricted class. Credit that result and its practical use. For the general objective, selecting a tractable class after choosing a method, running a battery of examples, or declaring every other input unsupported cannot establish closure. Require a warranted relationship between the source-defined remit and the method's scope, independent use, and substantive boundaries. At intake record separately the outcome of the issued contract, the remaining general obligation, and the request that actually asks to finish it. Keep issued assignments immutable while researchers are working.
+
 ## Research selection
 
 Focus strictly on advancing the **general theory of diagrammatic maximalism**, avoiding both forms of myopia:

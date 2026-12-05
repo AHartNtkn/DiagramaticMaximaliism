@@ -2,6 +2,21 @@
 
 A mathematical checker can confirm a construction, a counterexample or a claim scoped to a particular search. Some inputs yield only an inconclusive result. A verified result from one engine transfers to another when their states, observations, domains and permitted operations agree under a justified translation. The [library guide](../../tools/library.md) shows which conversions are executable and who supplies the intervening choices.
 
+## How far the design methods reach
+
+Exact results can eliminate an important design choice once the native purpose and available evidence are clear. They can also expose which choice came earlier.
+
+| Designer's problem | What is usable and what still has to be supplied |
+| --- | --- |
+| A short law describes many objects | For rational affine feasibility, elimination discovers joint inequalities and a native witness. For cyclic binary pulse laws, tiles return a witness for a later register and target. The designer still has to recognize the appropriate native roles or local pulse law. [Working from compact laws](../toolkit/working-from-compact-laws.md) |
+| A figure should reveal or establish a consequential fact | An alternating route constructs a matching or proves a shortage across all finite permission tables. On nested permissions the same shortage can occupy one blank rectangle in an ordered grid. The proof's coverage and the reader's ability to find it are separate claims, and the reader needs the row and column conventions. [Two depictions of assignment](../toolkit/seeing-structure-and-necessity.md#one-assignment-problem-two-different-things-to-draw) |
+| A person has yet to say what matters | An executable board can support a new investigator's inquiry. A correction about temporary changes can require different marks even when all final configurations are the same. A formal contact policy or software investigator establishes a conditional outcome. [Exploratory handoff](../toolkit/finding-significant-relations.md#hand-someone-a-figure-before-they-have-a-question) · [A correction outside the sketch](../toolkit/designing-with-sketches.md#replace-a-distinction-that-every-available-card-misses) |
+| Actions or authored parts must work together | A finite product-state calculation derives reachability-preserving actions under given permissions. Certain four-place laws support a derived type of transport with public compositions. These methods use a specified intervention policy or search for a chosen algebraic structure. [Joint controls](../toolkit/inventing-readings-and-actions.md#derive-controls-that-work-together) · [Transport between native values](../toolkit/inventing-compositional-notation.md#derive-a-type-of-transport-between-native-values) |
+| A native selection has several meanings or continuations | A family of views can expose distinct aspects of a product; a finite observation model can calculate possible continuations along a path. A specific native relationship or intended notion of persistence still has to be recognized. [Discover related views](../toolkit/models-and-linked-views.md#discover-which-objects-need-a-view) · [Follow a selection through change](../toolkit/models-and-linked-views.md#follow-a-selection-across-a-change) |
+| Two readings or accounts must be compared | Linked portrayals of planar quadratic readings permit both readings of one selected witness. A comparison of accounts can expose a difference between a possible allocation and guaranteed recovery, once the designer identifies that as a meaningful comparison. [Two readings of one state](../toolkit/selective-geometry.md#find-the-same-state-under-two-readings) · [What each account can serve](../toolkit/comparisons-and-conventions.md#which-groups-can-each-account-serve) |
+
+[Standards for closing the general design goals](completion.md)
+
 ## Decide what the figure should reveal
 
 A designer may bring a precise use, recognize it only after seeing a sketch, or want to explore a subject before choosing a question. These inputs support different kinds of discovery.

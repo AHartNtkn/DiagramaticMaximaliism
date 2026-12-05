@@ -1,0 +1,625 @@
+{
+  "status": "passed",
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "packages": {
+      "PyMuPDF": "1.26.6",
+      "reportlab": "4.4.9",
+      "Pillow": "13.0.0",
+      "pypdf": "6.21.4"
+    },
+    "commands": {
+      "inkscape": "/usr/bin/inkscape",
+      "pdftoppm": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm",
+      "pdfinfo": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override/pdfinfo"
+    },
+    "fonts": [
+      {
+        "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+      },
+      {
+        "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+      }
+    ],
+    "portability_scope": "Relocated project and renderer-only builds in temporary directories on this runtime; no clean-platform or dependency-free claim."
+  },
+  "commands": [
+    {
+      "label": "engine derive original",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./inspect_affine.py",
+        "derive",
+        "./trial/designer/native.json",
+        "./audit-temporary-derived/certificate.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.11419540500355652,
+      "stdout_bytes": 512,
+      "stdout_sha256": "da39ed57bd1ee0de457406b54f73fd2fe3a8e45b943d0741de84918e8507d929",
+      "stderr": ""
+    },
+    {
+      "label": "engine derive changed-",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./inspect_affine.py",
+        "derive",
+        "./trial/designer/changed-native.json",
+        "./audit-temporary-derived/changed-certificate.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.11289589299849467,
+      "stdout_bytes": 520,
+      "stdout_sha256": "e391d4bc2545a3b1be4b19f632fa4683330ab596d862da92748ba3bb81fd6dc6",
+      "stderr": ""
+    },
+    {
+      "label": "engine explicit verification",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import json,sys;from pathlib import Path;sys.path.insert(0,str(Path.cwd()));import inspect_affine as e;d=Path('trial/designer');print(json.dumps([e.verify(json.loads((d/(s+'native.json')).read_text()),json.loads((d/(s+'certificate.json')).read_text())) for s in ('','changed-')]))"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.10917298799904529,
+      "stdout_bytes": 551,
+      "stdout_sha256": "0fdefd5e8f0f165d3c4d6667a38d3982a16b19b12e61e990044df7718a08ced9",
+      "stderr": ""
+    },
+    {
+      "label": "native trial verifier",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./verify_trial.py",
+        "--output",
+        "./audit-temporary-derived/native-verification.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.6060511010000482,
+      "stdout_bytes": 718,
+      "stdout_sha256": "8c8752580397a77367234f47dff11e3f6ccc30c1c31a2ca15bcdded7964a2e5b",
+      "stderr": ""
+    },
+    {
+      "label": "fresh-reader independent verifier",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./verify_reader.py",
+        "--output",
+        "./audit-temporary-derived/reader-verification.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.03999388100055512,
+      "stdout_bytes": 708,
+      "stdout_sha256": "6ffd0e3c976b5b168f9d8cd096b0548868126dd078d4c3dcf26e44ca3075a6f5",
+      "stderr": ""
+    },
+    {
+      "label": "private native source generator",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./trial/source/PRIVATE-GENERATE.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.02290302400069777,
+      "stdout_bytes": 207,
+      "stdout_sha256": "66a137cfd6536fd8b2964821ce0e3c4ea80f90c813d30754e529e8d7712dc413",
+      "stderr": ""
+    },
+    {
+      "label": "designer mathematical verifier",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./trial/designer/verify_designer.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.2739316629995301,
+      "stdout_bytes": 1194,
+      "stdout_sha256": "6c62a5876683319703428d7e3ee3f98200ad5038de7c3890938494f1ad006de4",
+      "stderr": ""
+    },
+    {
+      "label": "designer reader rebuild",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./trial/designer/build_reader.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.506725417002599,
+      "stdout_bytes": 2370,
+      "stdout_sha256": "9fe11a5b220f15ca72ff062e4cb834e31684fc1018c85c30866434471fe245f8",
+      "stderr": ""
+    },
+    {
+      "label": "baseline sealed hash verification",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./trial/native-baseline/build_check.py",
+        "--verify-seal"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.0684012839992647,
+      "stdout_bytes": 30,
+      "stdout_sha256": "dc0ef45cf4f4c82f0e4745f9bce31ad5483847675730d77b47de2c9570f0a5a6",
+      "stderr": ""
+    },
+    {
+      "label": "baseline native mathematics",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./trial/native-baseline/build_check.py",
+        "--check-only"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.06582450300265918,
+      "stdout_bytes": 571,
+      "stdout_sha256": "2478977b0eb823cb1739364ff554da3f87a48948eccdc1a3e281ac14698491ec",
+      "stderr": ""
+    },
+    {
+      "label": "baseline complete rebuild",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./trial/native-baseline/build_check.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5746677790011745,
+      "stdout_bytes": 3852,
+      "stdout_sha256": "cbf91aadfe8162ad42b5f3defa8740e368633e460f6003a3b14b043866267a57",
+      "stderr": ""
+    },
+    {
+      "label": "authored controls with PDF rendering",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./build_controls.py",
+        "--pdf"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.723325216000376,
+      "stdout_bytes": 1405,
+      "stdout_sha256": "399350013fcdc75138f28d5dc4883ad44159a653b970ab9eff07586c5f56a3a8",
+      "stderr": ""
+    },
+    {
+      "label": "given-inspections renderer 12",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./render_given_inspections.py",
+        "./trial/given-inspections/given-12.json",
+        "./trial/given-inspections/given-12.svg"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.03768694400059758,
+      "stdout_bytes": 544,
+      "stdout_sha256": "bbc3a73efbc2e5d94de64264580b83229deaf48c56702a4c820549a5e532fab4",
+      "stderr": ""
+    },
+    {
+      "label": "given-inspections PDF render 12",
+      "command": [
+        "inkscape",
+        "./trial/given-inspections/given-12.svg",
+        "--export-type=pdf",
+        "--export-filename=./trial/given-inspections/given-12.pdf"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1661803390015848,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "\n** (inkscape:74): WARNING **: 13:48:11.437: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:74): WARNING **: 13:48:11.515: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n"
+    },
+    {
+      "label": "given-inspections renderer 11",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "./render_given_inspections.py",
+        "./trial/given-inspections/given-11.json",
+        "./trial/given-inspections/given-11.svg"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.028861048001999734,
+      "stdout_bytes": 551,
+      "stdout_sha256": "89dca0ffd2327722be6c86e47b2f4197e8fd14dfaed0737b31779e2d64dd3998",
+      "stderr": ""
+    },
+    {
+      "label": "given-inspections PDF render 11",
+      "command": [
+        "inkscape",
+        "./trial/given-inspections/given-11.svg",
+        "--export-type=pdf",
+        "--export-filename=./trial/given-inspections/given-11.pdf"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1664916469999298,
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "\n** (inkscape:82): WARNING **: 13:48:11.634: Failed to wrap object of type 'PangoFT2FontMap'. Hint: this error is commonly caused by failing to call a library init() function.\n\n** (inkscape:82): WARNING **: 13:48:11.711: Failed to wrap object of type 'GtkRecentManager'. Hint: this error is commonly caused by failing to call a library init() function.\n"
+    },
+    {
+      "label": "renderer-only absence of engine",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-I",
+        "-c",
+        "import importlib.util;assert importlib.util.find_spec('inspect_affine') is None;print('No inspection engine import is available.')"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.01126480899984017,
+      "stdout_bytes": 42,
+      "stdout_sha256": "7f40199063c1862b698215e37fa05de0c30f56fc3af4b37caac18d07f56d3734",
+      "stderr": ""
+    },
+    {
+      "label": "matched full reader from prepared geometry and text",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-I",
+        "./build_reader.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.38396941400060314,
+      "stdout_bytes": 2370,
+      "stdout_sha256": "9fe11a5b220f15ca72ff062e4cb834e31684fc1018c85c30866434471fe245f8",
+      "stderr": ""
+    }
+  ],
+  "comparisons": {
+    "relocated_historical_path_seals_verified": 74,
+    "fresh_reader_verification_replay": {
+      "status": "pass",
+      "verification_utc": "2026-12-05T18:48:06.937077+00:00",
+      "reader_seal_utc": "2026-12-05T18:43:24.146913Z",
+      "sealed_input_and_output_hashes_checked": 12,
+      "point_records": 12,
+      "exact_point_residuals_checked": 72,
+      "accepted_native_witnesses": 10,
+      "rejected_native_requests": 2,
+      "atomic_native_clause_checks": 90,
+      "rectangle_minima_checked": 18,
+      "corner_row_evaluations_for_minima": 72,
+      "universal_endpoint_identity": "R5(6,5/2+epsilon)=-2*epsilon<0 for every epsilon>0",
+      "all_question_conclusions_agree": true,
+      "distinct_valid_marginal_witnesses_accepted": true,
+      "reader_reported_unresolved_issues": [],
+      "finite_checks_do_not_replace_continuum_proofs": true
+    },
+    "designer_svg_bytes_identical": [
+      "reader-01-native-task.svg",
+      "reader-02-fuel-12.svg",
+      "reader-03-fuel-11.svg",
+      "reader-04-dictionary.svg",
+      "reader-05-native-proof.svg"
+    ],
+    "designer_pdf": {
+      "original_sha256": "a99ed8cd4dea8b71430d8ee3a9ee492409183915791e89fe31245cbc83e019a2",
+      "rebuilt_sha256": "744cb2bd7590ba8cc77adeee08ee538174b9b7862b74fbc2ef376de5ffaaca31",
+      "binary_identical": false,
+      "pages": [
+        {
+          "page": 1,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "623c038100535854c82da115f3e6e048a9e13a06e112486122e62b2650e60d6b"
+        },
+        {
+          "page": 2,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "60ddd5fcd89bcb720bc42d419612390cf4898c0508888e72185acdadcc59e6f6"
+        },
+        {
+          "page": 3,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "2fe3435dea1af69e477bed16a67e8f77fdf53f281b546a17766c1f82139b184c"
+        },
+        {
+          "page": 4,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "fed4eaaf9fd342fe92fb508a4ee9c6fa158d5cc6a9c808e1c9b04729288b54d7"
+        },
+        {
+          "page": 5,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "33b3c286d6b4025ea8ab7d77f3eec8e540681568c26dee02b5dc1b152ba41769"
+        }
+      ]
+    },
+    "baseline_svg_bytes_identical": [
+      "01_fuel12_promise.svg",
+      "02_joint_and_marginal.svg",
+      "03_fuel11_optimal_promise.svg",
+      "04_dictionary_and_region_proof.svg",
+      "05_answers_and_continuum_certificates.svg"
+    ],
+    "baseline_pdf": {
+      "original_sha256": "090845308e63b387adfbe84427800a6f9d8dc3136e8d0968dfe53b1af6c111f5",
+      "rebuilt_sha256": "090845308e63b387adfbe84427800a6f9d8dc3136e8d0968dfe53b1af6c111f5",
+      "binary_identical": true,
+      "pages": [
+        {
+          "page": 1,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "9a48dac84edaadb427c69409aa98393283bfc3f449e6329ecdfb138b78c2c647"
+        },
+        {
+          "page": 2,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "b46c099305ec1caaa0269bb02936e9c66fd0d39e3a7db7890ccc596fdc1b4e73"
+        },
+        {
+          "page": 3,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "585b2bed11379718a8fc73b7c634d474fb6609b9814f42fa06c957f86253d206"
+        },
+        {
+          "page": 4,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "9d40ea96e53e783e03538e46dcb98574ccaa99948bcb78c26da16956cba053f1"
+        },
+        {
+          "page": 5,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "4440f84c2187ef1a0baa37f459fd538fa266485641f8d2eeaf6f84d97a9a26a8"
+        }
+      ]
+    },
+    "control_svg_bytes_identical": [
+      "01-choice-policy.svg",
+      "02-policy-ambiguity.svg",
+      "03-supplied-matching-control.svg",
+      "04-bound-change-pruning.svg"
+    ],
+    "controls_pdf": {
+      "original_sha256": "c302577899c4ea923589ad28d4959f6cb53e2d9b777f92b089d68f354b32c3cb",
+      "rebuilt_sha256": "c302577899c4ea923589ad28d4959f6cb53e2d9b777f92b089d68f354b32c3cb",
+      "binary_identical": true,
+      "pages": [
+        {
+          "page": 1,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "ea6deaa66c2b6f24b11b43b7180e73d424bfa1c49aa0473f75b9f96dd56e390e"
+        },
+        {
+          "page": 2,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "a4bdcdea2aebfa77df409e23441f5ba5a46914ffe26323dee99a73dae25be58b"
+        },
+        {
+          "page": 3,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "1cf12691b62f70bbf8d43c28c989d400b487c7409e750b057c996d2038c74c60"
+        },
+        {
+          "page": 4,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "1f390d7c4174ea694b2542236ea654a42f7e82e17ede417036b862410069bff3"
+        }
+      ]
+    },
+    "given_inspections_pdf": {
+      "original_sha256": "7e17fda8ee0908ee29b91b680a543ce83e98eafd6b3948bc918b9d22e0b47892",
+      "rebuilt_sha256": "7e17fda8ee0908ee29b91b680a543ce83e98eafd6b3948bc918b9d22e0b47892",
+      "binary_identical": true,
+      "pages": [
+        {
+          "page": 1,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "bdf86fd2f167105902760210432824a95da18f2110599ca9405df26449028982"
+        },
+        {
+          "page": 2,
+          "text_identical": true,
+          "pixels_identical_at_dpi": 72,
+          "rgb_sha256": "b3f6280caa486bf58b92549565c9ec9f5a9b77bfcb2e808286f372644730b32b"
+        }
+      ]
+    },
+    "given_inspections_counts": [
+      {
+        "provided_inspections": 6,
+        "provided_points": 0,
+        "provided_instruction_lines": 3,
+        "output_polygon_vertices": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "6",
+            "0"
+          ],
+          [
+            "9",
+            "3/2"
+          ],
+          [
+            "6",
+            "3"
+          ],
+          [
+            "3/2",
+            "15/4"
+          ],
+          [
+            "0",
+            "3"
+          ]
+        ],
+        "edge_side_tests": 56,
+        "line_intersections": 8,
+        "renderer_elapsed_seconds": 0.0004130590023123659,
+        "native_inspections_discovered": 0,
+        "minimum_text_pt": 10.5,
+        "page_mm": [
+          297,
+          210
+        ],
+        "fuel": 12
+      },
+      {
+        "provided_inspections": 6,
+        "provided_points": 0,
+        "provided_instruction_lines": 3,
+        "output_polygon_vertices": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "6",
+            "0"
+          ],
+          [
+            "17/2",
+            "5/4"
+          ],
+          [
+            "11/2",
+            "11/4"
+          ],
+          [
+            "1",
+            "7/2"
+          ],
+          [
+            "0",
+            "3"
+          ]
+        ],
+        "edge_side_tests": 56,
+        "line_intersections": 8,
+        "renderer_elapsed_seconds": 0.00041618400064180605,
+        "native_inspections_discovered": 0,
+        "minimum_text_pt": 10.5,
+        "page_mm": [
+          297,
+          210
+        ],
+        "fuel": 11
+      }
+    ],
+    "matched_output_given_vocabulary": {
+      "prepared_inputs": [
+        {
+          "file": "build_reader.py",
+          "bytes": 25239,
+          "sha256": "3b600c59bfb5e392cd0ac9c7a74e3bfe57e9f90f88974d08818ea485065b5077"
+        },
+        {
+          "file": "figure-geometry-data.json",
+          "bytes": 6512,
+          "sha256": "8847ee695fa69a5d6e26e848ebda5e1580212b531f1f2748422a072edfd4b127"
+        }
+      ],
+      "prepared_input_bytes": 31751,
+      "supplied_information": [
+        "exact polygon vertices for both fuel supplies",
+        "six winning inspections and native labels",
+        "native source and questions as composed text",
+        "native witness rule",
+        "necessity and sufficiency proof text",
+        "axis scales, coordinate placements, line styles, typography, page layout, and measurement code"
+      ],
+      "native_inspections_discovered": 0,
+      "execution_scope": "Only prepared renderer and prepared geometry plus installed general dependencies; inspection engine unavailable.",
+      "five_svg_files_byte_identical": [
+        {
+          "file": "reader-01-native-task.svg",
+          "sha256": "11fa486f04e6798607a34ba98c18a43220d27125c47b444de3ef81a999d41ff4"
+        },
+        {
+          "file": "reader-02-fuel-12.svg",
+          "sha256": "aae82ee0cd9b4d32b5d01162de82c03fb78b3d99e82da82bbb496d183e6cab09"
+        },
+        {
+          "file": "reader-03-fuel-11.svg",
+          "sha256": "855b78b347b1c619c58195056c9e396cd80a8116fc47586e91ddd33eca1cf024"
+        },
+        {
+          "file": "reader-04-dictionary.svg",
+          "sha256": "edb80c194f490c2c09fd907c6a4bf2989c3c9e8c8c3d9114425eb7bea95d7a4a"
+        },
+        {
+          "file": "reader-05-native-proof.svg",
+          "sha256": "ec727d9d56310a8d73d899b5c0e358596afc09c73f6f6cb792554cd377fc5e3d"
+        }
+      ],
+      "pdf": {
+        "original_sha256": "a99ed8cd4dea8b71430d8ee3a9ee492409183915791e89fe31245cbc83e019a2",
+        "rebuilt_sha256": "9209291e2247c2f746379772ff0d2369f4de0fee71b61ab2b619b4fb43068780",
+        "binary_identical": false,
+        "pages": [
+          {
+            "page": 1,
+            "text_identical": true,
+            "pixels_identical_at_dpi": 72,
+            "rgb_sha256": "623c038100535854c82da115f3e6e048a9e13a06e112486122e62b2650e60d6b"
+          },
+          {
+            "page": 2,
+            "text_identical": true,
+            "pixels_identical_at_dpi": 72,
+            "rgb_sha256": "60ddd5fcd89bcb720bc42d419612390cf4898c0508888e72185acdadcc59e6f6"
+          },
+          {
+            "page": 3,
+            "text_identical": true,
+            "pixels_identical_at_dpi": 72,
+            "rgb_sha256": "2fe3435dea1af69e477bed16a67e8f77fdf53f281b546a17766c1f82139b184c"
+          },
+          {
+            "page": 4,
+            "text_identical": true,
+            "pixels_identical_at_dpi": 72,
+            "rgb_sha256": "fed4eaaf9fd342fe92fb508a4ee9c6fa158d5cc6a9c808e1c9b04729288b54d7"
+          },
+          {
+            "page": 5,
+            "text_identical": true,
+            "pixels_identical_at_dpi": 72,
+            "rgb_sha256": "33b3c286d6b4025ea8ab7d77f3eec8e540681568c26dee02b5dc1b152ba41769"
+          }
+        ]
+      },
+      "render_build_elapsed_seconds": 0.38396941400060314,
+      "time_scope": "Build only: PDF/SVG creation, geometry measurement and PNG rendering. Excludes inspection discovery, proof construction, preparation, and human or software-agent reasoning time.",
+      "preparation_charge": "All task-specific code, text, geometry, vocabulary, witness, proof, and layout are supplied inputs. This demonstrates reproduction with that preparation; it is not an independent invention trial."
+    }
+  },
+  "all_build_mutations_confined_to_removed_temporary_directories": true,
+  "original_sealed_files_unchanged": true
+}

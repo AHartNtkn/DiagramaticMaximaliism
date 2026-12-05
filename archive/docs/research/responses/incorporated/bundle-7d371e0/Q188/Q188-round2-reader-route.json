@@ -1,0 +1,1192 @@
+{
+  "format": "Q188-R2-route-v1",
+  "model": {
+    "vertices": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "colors": [
+      0,
+      1,
+      2
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "initial": [
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    "maxWrites": null
+  },
+  "start": [
+    0,
+    1,
+    2,
+    0,
+    1
+  ],
+  "commits": [
+    {
+      "index": 1,
+      "revisionBefore": 0,
+      "revisionAfter": 1,
+      "before": [
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "after": [
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "changed": [
+        1,
+        2
+      ],
+      "action": {
+        "id": "2>7",
+        "kind": "bridge-swap",
+        "writeCount": 2,
+        "controlBudget": 2,
+        "reason": "control"
+      },
+      "dependency": {
+        "support": [
+          1,
+          2
+        ],
+        "arcs": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "stronglyConnected": true,
+        "blocks": [
+          [
+            1,
+            2
+          ]
+        ],
+        "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+      },
+      "atomic": true,
+      "authority": {
+        "maxWrites": null
+      },
+      "revision": 1,
+      "writes": [
+        {
+          "index": 1,
+          "vertex": "1",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "index": 2,
+          "vertex": "2",
+          "from": 2,
+          "to": 1
+        }
+      ],
+      "dependencies": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "commitment": "atomic",
+      "gestureBudget": 2
+    },
+    {
+      "index": 2,
+      "revisionBefore": 1,
+      "revisionAfter": 2,
+      "before": [
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "after": [
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "changed": [
+        4
+      ],
+      "action": {
+        "id": "7>8",
+        "kind": "vertex",
+        "writeCount": 1,
+        "controlBudget": 2,
+        "reason": "control"
+      },
+      "dependency": {
+        "support": [
+          4
+        ],
+        "arcs": [],
+        "stronglyConnected": true,
+        "blocks": [
+          [
+            4
+          ]
+        ],
+        "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+      },
+      "atomic": true,
+      "authority": {
+        "maxWrites": null
+      },
+      "revision": 2,
+      "writes": [
+        {
+          "index": 4,
+          "vertex": "4",
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "dependencies": [],
+      "commitment": "atomic",
+      "gestureBudget": 2
+    },
+    {
+      "index": 3,
+      "revisionBefore": 2,
+      "revisionAfter": 3,
+      "before": [
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "after": [
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      "changed": [
+        1,
+        2
+      ],
+      "action": {
+        "id": "8>3",
+        "kind": "bridge-swap",
+        "writeCount": 2,
+        "controlBudget": 2,
+        "reason": "control"
+      },
+      "dependency": {
+        "support": [
+          1,
+          2
+        ],
+        "arcs": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "stronglyConnected": true,
+        "blocks": [
+          [
+            1,
+            2
+          ]
+        ],
+        "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+      },
+      "atomic": true,
+      "authority": {
+        "maxWrites": null
+      },
+      "revision": 3,
+      "writes": [
+        {
+          "index": 1,
+          "vertex": "1",
+          "from": 2,
+          "to": 1
+        },
+        {
+          "index": 2,
+          "vertex": "2",
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "dependencies": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "commitment": "atomic",
+      "gestureBudget": 2
+    },
+    {
+      "index": 4,
+      "revisionBefore": 3,
+      "revisionAfter": 4,
+      "before": [
+        0,
+        1,
+        2,
+        0,
+        2
+      ],
+      "after": [
+        0,
+        1,
+        2,
+        1,
+        2
+      ],
+      "changed": [
+        3
+      ],
+      "action": {
+        "id": "3>4",
+        "kind": "vertex",
+        "writeCount": 1,
+        "controlBudget": 2,
+        "reason": "control"
+      },
+      "dependency": {
+        "support": [
+          3
+        ],
+        "arcs": [],
+        "stronglyConnected": true,
+        "blocks": [
+          [
+            3
+          ]
+        ],
+        "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+      },
+      "atomic": true,
+      "authority": {
+        "maxWrites": null
+      },
+      "revision": 4,
+      "writes": [
+        {
+          "index": 3,
+          "vertex": "3",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "dependencies": [],
+      "commitment": "atomic",
+      "gestureBudget": 2
+    },
+    {
+      "index": 5,
+      "revisionBefore": 4,
+      "revisionAfter": 5,
+      "before": [
+        0,
+        1,
+        2,
+        1,
+        2
+      ],
+      "after": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "changed": [
+        0,
+        4
+      ],
+      "action": {
+        "id": "4>29",
+        "kind": "bridge-swap",
+        "writeCount": 2,
+        "controlBudget": 2,
+        "reason": "control"
+      },
+      "dependency": {
+        "support": [
+          0,
+          4
+        ],
+        "arcs": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "stronglyConnected": true,
+        "blocks": [
+          [
+            0,
+            4
+          ]
+        ],
+        "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+      },
+      "atomic": true,
+      "authority": {
+        "maxWrites": null
+      },
+      "revision": 5,
+      "writes": [
+        {
+          "index": 0,
+          "vertex": "0",
+          "from": 0,
+          "to": 2
+        },
+        {
+          "index": 4,
+          "vertex": "4",
+          "from": 2,
+          "to": 0
+        }
+      ],
+      "dependencies": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "commitment": "atomic",
+      "gestureBudget": 2
+    },
+    {
+      "index": 6,
+      "revisionBefore": 5,
+      "revisionAfter": 6,
+      "before": [
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "after": [
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "changed": [
+        1
+      ],
+      "action": {
+        "id": "29>24",
+        "kind": "vertex",
+        "writeCount": 1,
+        "controlBudget": 2,
+        "reason": "control"
+      },
+      "dependency": {
+        "support": [
+          1
+        ],
+        "arcs": [],
+        "stronglyConnected": true,
+        "blocks": [
+          [
+            1
+          ]
+        ],
+        "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+      },
+      "atomic": true,
+      "authority": {
+        "maxWrites": null
+      },
+      "revision": 6,
+      "writes": [
+        {
+          "index": 1,
+          "vertex": "1",
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "dependencies": [],
+      "commitment": "atomic",
+      "gestureBudget": 2
+    }
+  ],
+  "current": [
+    2,
+    0,
+    2,
+    1,
+    0
+  ],
+  "target": [
+    2,
+    0,
+    2,
+    1,
+    0
+  ],
+  "targetReached": true,
+  "segment": 0,
+  "reason": "initial-native-brief",
+  "events": [
+    {
+      "kind": "target",
+      "atCommit": 0,
+      "current": [
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "target": [
+        0,
+        2,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "target",
+      "atCommit": 2,
+      "current": [
+        0,
+        2,
+        1,
+        0,
+        2
+      ],
+      "target": [
+        2,
+        0,
+        2,
+        1,
+        0
+      ]
+    }
+  ],
+  "states": [
+    [
+      0,
+      1,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      1,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      1,
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      2,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      2,
+      1,
+      0
+    ]
+  ],
+  "nativeBrief": {
+    "universe": "Assignments of declared color labels to the ordered, labelled vertices; every listed edge has unequal endpoint colors",
+    "authorization": "Proper before and after tuples; maxWrites is null for unrestricted simultaneous replacement, otherwise the changed-index count is bounded by maxWrites",
+    "promise": "Construct each future proper target from the actual current tuple, or exhibit a native obstruction when source permission makes this impossible"
+  },
+  "nativeEquality": "Pointwise equality with fixed vertex and color labels",
+  "semantics": "Each commitment is an authorized simultaneous replacement. Previews have no native effect. Separate evidence segments state separate native authorities or explicit initial assumptions; they are not asserted to be one native path.",
+  "segments": [
+    {
+      "format": "Q188-R2-route-v1",
+      "model": {
+        "vertices": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "colors": [
+          0,
+          1,
+          2
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "initial": [
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        "maxWrites": null
+      },
+      "start": [
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "commits": [
+        {
+          "index": 1,
+          "revisionBefore": 0,
+          "revisionAfter": 1,
+          "before": [
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          "after": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "changed": [
+            1,
+            2
+          ],
+          "action": {
+            "id": "2>7",
+            "kind": "bridge-swap",
+            "writeCount": 2,
+            "controlBudget": 2,
+            "reason": "control"
+          },
+          "dependency": {
+            "support": [
+              1,
+              2
+            ],
+            "arcs": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "stronglyConnected": true,
+            "blocks": [
+              [
+                1,
+                2
+              ]
+            ],
+            "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+          },
+          "atomic": true,
+          "authority": {
+            "maxWrites": null
+          },
+          "revision": 1,
+          "writes": [
+            {
+              "index": 1,
+              "vertex": "1",
+              "from": 1,
+              "to": 2
+            },
+            {
+              "index": 2,
+              "vertex": "2",
+              "from": 2,
+              "to": 1
+            }
+          ],
+          "dependencies": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "commitment": "atomic",
+          "gestureBudget": 2
+        },
+        {
+          "index": 2,
+          "revisionBefore": 1,
+          "revisionAfter": 2,
+          "before": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            0,
+            2,
+            1,
+            0,
+            2
+          ],
+          "changed": [
+            4
+          ],
+          "action": {
+            "id": "7>8",
+            "kind": "vertex",
+            "writeCount": 1,
+            "controlBudget": 2,
+            "reason": "control"
+          },
+          "dependency": {
+            "support": [
+              4
+            ],
+            "arcs": [],
+            "stronglyConnected": true,
+            "blocks": [
+              [
+                4
+              ]
+            ],
+            "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+          },
+          "atomic": true,
+          "authority": {
+            "maxWrites": null
+          },
+          "revision": 2,
+          "writes": [
+            {
+              "index": 4,
+              "vertex": "4",
+              "from": 1,
+              "to": 2
+            }
+          ],
+          "dependencies": [],
+          "commitment": "atomic",
+          "gestureBudget": 2
+        },
+        {
+          "index": 3,
+          "revisionBefore": 2,
+          "revisionAfter": 3,
+          "before": [
+            0,
+            2,
+            1,
+            0,
+            2
+          ],
+          "after": [
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          "changed": [
+            1,
+            2
+          ],
+          "action": {
+            "id": "8>3",
+            "kind": "bridge-swap",
+            "writeCount": 2,
+            "controlBudget": 2,
+            "reason": "control"
+          },
+          "dependency": {
+            "support": [
+              1,
+              2
+            ],
+            "arcs": [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "stronglyConnected": true,
+            "blocks": [
+              [
+                1,
+                2
+              ]
+            ],
+            "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+          },
+          "atomic": true,
+          "authority": {
+            "maxWrites": null
+          },
+          "revision": 3,
+          "writes": [
+            {
+              "index": 1,
+              "vertex": "1",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "index": 2,
+              "vertex": "2",
+              "from": 1,
+              "to": 2
+            }
+          ],
+          "dependencies": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "commitment": "atomic",
+          "gestureBudget": 2
+        },
+        {
+          "index": 4,
+          "revisionBefore": 3,
+          "revisionAfter": 4,
+          "before": [
+            0,
+            1,
+            2,
+            0,
+            2
+          ],
+          "after": [
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          "changed": [
+            3
+          ],
+          "action": {
+            "id": "3>4",
+            "kind": "vertex",
+            "writeCount": 1,
+            "controlBudget": 2,
+            "reason": "control"
+          },
+          "dependency": {
+            "support": [
+              3
+            ],
+            "arcs": [],
+            "stronglyConnected": true,
+            "blocks": [
+              [
+                3
+              ]
+            ],
+            "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+          },
+          "atomic": true,
+          "authority": {
+            "maxWrites": null
+          },
+          "revision": 4,
+          "writes": [
+            {
+              "index": 3,
+              "vertex": "3",
+              "from": 0,
+              "to": 1
+            }
+          ],
+          "dependencies": [],
+          "commitment": "atomic",
+          "gestureBudget": 2
+        },
+        {
+          "index": 5,
+          "revisionBefore": 4,
+          "revisionAfter": 5,
+          "before": [
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          "after": [
+            2,
+            1,
+            2,
+            1,
+            0
+          ],
+          "changed": [
+            0,
+            4
+          ],
+          "action": {
+            "id": "4>29",
+            "kind": "bridge-swap",
+            "writeCount": 2,
+            "controlBudget": 2,
+            "reason": "control"
+          },
+          "dependency": {
+            "support": [
+              0,
+              4
+            ],
+            "arcs": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "stronglyConnected": true,
+            "blocks": [
+              [
+                0,
+                4
+              ]
+            ],
+            "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+          },
+          "atomic": true,
+          "authority": {
+            "maxWrites": null
+          },
+          "revision": 5,
+          "writes": [
+            {
+              "index": 0,
+              "vertex": "0",
+              "from": 0,
+              "to": 2
+            },
+            {
+              "index": 4,
+              "vertex": "4",
+              "from": 2,
+              "to": 0
+            }
+          ],
+          "dependencies": [
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "commitment": "atomic",
+          "gestureBudget": 2
+        },
+        {
+          "index": 6,
+          "revisionBefore": 5,
+          "revisionAfter": 6,
+          "before": [
+            2,
+            1,
+            2,
+            1,
+            0
+          ],
+          "after": [
+            2,
+            0,
+            2,
+            1,
+            0
+          ],
+          "changed": [
+            1
+          ],
+          "action": {
+            "id": "29>24",
+            "kind": "vertex",
+            "writeCount": 1,
+            "controlBudget": 2,
+            "reason": "control"
+          },
+          "dependency": {
+            "support": [
+              1
+            ],
+            "arcs": [],
+            "stronglyConnected": true,
+            "blocks": [
+              [
+                1
+              ]
+            ],
+            "meaning": "An arc i→j means updating i to its after-value requires j to leave its before-value in the same or an earlier commitment."
+          },
+          "atomic": true,
+          "authority": {
+            "maxWrites": null
+          },
+          "revision": 6,
+          "writes": [
+            {
+              "index": 1,
+              "vertex": "1",
+              "from": 1,
+              "to": 0
+            }
+          ],
+          "dependencies": [],
+          "commitment": "atomic",
+          "gestureBudget": 2
+        }
+      ],
+      "current": [
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "target": [
+        2,
+        0,
+        2,
+        1,
+        0
+      ],
+      "targetReached": true,
+      "segment": 0,
+      "reason": "initial-native-brief",
+      "events": [
+        {
+          "kind": "target",
+          "atCommit": 0,
+          "current": [
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          "target": [
+            0,
+            2,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "kind": "target",
+          "atCommit": 2,
+          "current": [
+            0,
+            2,
+            1,
+            0,
+            2
+          ],
+          "target": [
+            2,
+            0,
+            2,
+            1,
+            0
+          ]
+        }
+      ],
+      "states": [
+        [
+          0,
+          1,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "currentSegment": 0
+}

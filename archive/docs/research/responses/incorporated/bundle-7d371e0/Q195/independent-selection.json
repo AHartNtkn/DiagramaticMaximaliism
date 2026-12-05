@@ -1,0 +1,86 @@
+{
+  "kind": "independent_agent_mathematical_selection_not_human_study",
+  "source_sha256": "34a1f8590ea1073778510dda9afc6df66858a9dd88e0bbe8d9fe3629ee9899dc",
+  "compiler_freeze_sha256": "6770e1f5b6c2f0e4438800573fc311852f27dde1b85dcc9ad5982a9d164409f8",
+  "compiled_figure_sha256": "a9191c2b384863d3304a500b9f9f55eb2da03ed9eaf3593d1dd351be8c409134",
+  "selection_rule": "After figure construction, enumerate native half-grid points with i,j in -4..4; retain the exact filtered pool in independent_select.py; choose certificate hash modulo pool size.",
+  "candidate_count": 6,
+  "selected_zero_based_index": 4,
+  "source_centers": [
+    [
+      "-1",
+      "1/2"
+    ],
+    [
+      "2",
+      "-3/2"
+    ]
+  ],
+  "anchor_distance_squared": "14",
+  "source_domain": "q1 <= 16",
+  "anonymous_query": {
+    "readings": [
+      "21/2",
+      "19/2"
+    ],
+    "provenance": "For this constructed test, both channels measure the same latent native state. Its coordinates are not supplied to the reader.",
+    "complete_native_witness_set": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "3/14",
+        "-15/7"
+      ]
+    ],
+    "discriminant": "363",
+    "transverse_coordinate_squared": "363/56",
+    "native_construction": "center1 + (15/28)*(3,-2) \u00b1 (11/28)*(1,4)",
+    "both_witnesses_checked_against_both_source_polynomials": true,
+    "without_common_provenance": "This set proves only that common native states are possible; it does not establish that two independently sourced reports actually describe one state."
+  },
+  "additional_source_observation": {
+    "native_ground_truth_for_this_constructed_test": [
+      "1",
+      "1"
+    ],
+    "measurement": "sign(det(center2-center1, native_state-center1))",
+    "reported_bit": "+",
+    "determinant_at_selected_witness": "11/2",
+    "determinant_at_other_witness": "-11/2",
+    "unique_remaining_witness": [
+      "1",
+      "1"
+    ],
+    "information_status": "An additional actual observation of the same latent state, not information obtained merely by drawing or labeling the half-plane."
+  },
+  "exclusion_query": {
+    "readings": [
+      "1",
+      "1"
+    ],
+    "common_native_witness_set": [],
+    "reason": "The two radii are 1, but the common-metric anchor distance is sqrt(14) > 2.",
+    "first_reading_alone_witness": "center1 + (1/sqrt(2),0)",
+    "second_reading_alone_witness": "center2 - (center2-center1)/sqrt(14)",
+    "second_alone_first_reading": "(sqrt(14)-1)^2 < 16",
+    "each_individual_reading_is_attainable_in_source_domain": true
+  },
+  "physical": {
+    "screen_scale": "61.24999999993875",
+    "endpoint_error_bound": "1",
+    "two_witness_separation_lower_pixels": "31188564611056632435388912179/100000000000000000000000000",
+    "two_witness_separation_approx_pixels": 311.8856461105663,
+    "external_circle_intersection_margin_lower_pixels": "31616269557920714730442047669/200000000000000000000000000",
+    "internal_circle_intersection_margin_lower_pixels": "87795603956747405396043164799/400000000000000000000000000",
+    "exclusion_circle_separation_lower_pixels": "85341211951837767788048076891/800000000000000000000000000",
+    "exclusion_circle_separation_approx_pixels": 106.67651493979722,
+    "distance_measurement_error_at_most": "2",
+    "each_radius_measurement_error_at_most": "2",
+    "triangle_condition_error_at_most": "6",
+    "triangle_condition_proof": "Each center or radius endpoint has localization error at most eta. Center distance and each radius therefore err by at most 2eta. The errors in r1+r2-d, d-|r1-r2|, and d-r1-r2 are at most 6eta.",
+    "two_intersections_and_exclusion_robust_under_this_measurement_model": true,
+    "claim": "Exact coordinates and the witness count follow from the polynomials. These rational lower bounds separately show large screen separation and non-tangency margins; they do not establish human performance."
+  }
+}

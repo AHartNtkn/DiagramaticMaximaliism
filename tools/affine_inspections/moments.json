@@ -1,0 +1,47 @@
+{
+  "domain": "real",
+  "quantities": [
+    "mean",
+    "square",
+    "p",
+    "q",
+    "r"
+  ],
+  "constraints": [
+    {
+      "id": "mass",
+      "formula": "p+q+r=1"
+    },
+    {
+      "id": "first",
+      "formula": "mean=q+2*r"
+    },
+    {
+      "id": "second",
+      "formula": "square=q+4*r"
+    },
+    {
+      "id": "nonnegative0",
+      "formula": "p>=0"
+    },
+    {
+      "id": "nonnegative1",
+      "formula": "q>=0"
+    },
+    {
+      "id": "nonnegative2",
+      "formula": "r>=0"
+    }
+  ],
+  "purpose": {
+    "vary": [
+      "mean",
+      "square"
+    ],
+    "choose": [
+      "p",
+      "q",
+      "r"
+    ]
+  }
+}

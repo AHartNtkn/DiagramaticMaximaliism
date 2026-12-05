@@ -1,0 +1,31 @@
+{
+  "schema": "q182-04-independent-native-v1",
+  "procedure_sha256": "3ef14c1831ad9b5f3fef1d164ed5c06b85cd07d54db9d200c8495fc23aa443bb",
+  "requests": ["a", "b", "c", "d"],
+  "tokens": [0, 1, 2, 3],
+  "native_input": "complete Boolean relation A on requests times tokens",
+  "legal_input": "for every request subset I, the union of tokens permitted by at least one request in I has cardinality at least cardinality(I)",
+  "target": "choose one permitted token for every request, with pairwise distinct chosen tokens",
+  "dependency": "each output may depend on the entire input relation",
+  "weakened_legal_input": "the same union inequality only for request subsets of cardinality at most two",
+  "restricted_dependency": "row order a,b,c,d; each output may depend only on the current and earlier rows, and earlier outputs cannot be revised",
+  "tables": {
+    "A0": [[1,1,0,0],[1,1,0,0],[1,0,1,0],[0,1,0,1]],
+    "A1": [[1,1,0,0],[0,1,1,0],[0,0,1,1],[1,0,0,0]],
+    "B": [[1,1,0,0],[1,1,0,0],[1,1,0,0],[0,0,1,1]],
+    "C": [[1,1,0,0],[1,0,1,0],[1,0,0,1],[1,1,0,0]],
+    "D": [[1,1,0,0],[1,0,1,0],[0,1,1,0],[1,1,0,0]],
+    "E0": [[1,1,0,0],[1,0,0,0],[0,0,1,0],[0,0,0,1]],
+    "E1": [[1,1,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
+  },
+  "illustrated_input": "A0",
+  "unfamiliar_input": "A1",
+  "observation_controls": [
+    {"inputs": ["A0", "B"], "observation": "ordered row sums, ordered column sums, truth of assignment existence for every request subset of size at most two"},
+    {"inputs": ["C", "D"], "observation": "token population, ordered row sums, all labelled pairwise row-intersection cardinalities"}
+  ],
+  "dependency_controls": ["E0", "E1"],
+  "symbolic_proof_supplied": false,
+  "geometry_supplied": false,
+  "proof_decomposition_supplied": false
+}

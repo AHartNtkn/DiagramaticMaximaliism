@@ -2,7 +2,7 @@
 
 Given a precise mathematical subject, what could a diagram help someone see, prove or do? If the person already has a question, which diagram would help them answer it? The subject might be specified by axioms, by a model, or by a family of models. The aim is to derive the representation where possible and give a mathematical reason to prefer one representation to another where a choice remains.
 
-The current research objective is to **develop a robust theory for creating novel diagrams from a precisely specified mathematical subject**. A single figure can reveal a relationship in one object or explain a particular proof. When the resulting conventions support further figures, they form a visual language. [Research objective and evidence of progress](docs/research/plan.md)
+The current research objective is to **develop a robust theory for creating novel diagrams from a precisely specified mathematical subject**. A single figure can reveal a relationship in one object or explain a particular proof. When the resulting conventions support further figures, they form a visual language. [What would establish completion](docs/research/completion.md) · [Research plan](docs/research/plan.md)
 
 For a concrete design, try [arranging the evidence that explains one instance](docs/toolkit/instance-explanations.md), [deriving a graphical convention from operation tables](docs/toolkit/subject-to-conventions.md), or [making a proof visible](docs/domain-problems/visual-proofs.md). Each method identifies which visual meanings it can derive and which it assumes.
 

@@ -1,0 +1,3398 @@
+{
+  "format": "Q196-r2-static-v1",
+  "source": {
+    "title": "Two specifications for a request-admission controller",
+    "staffing": {
+      "workers": [
+        "Rowan",
+        "Sable"
+      ],
+      "clients": [
+        "Birch",
+        "Maple",
+        "Pine",
+        "Willow"
+      ],
+      "idle_label": "idle",
+      "eligibility": {
+        "Rowan": [
+          "Birch",
+          "Maple",
+          "Pine",
+          "Willow"
+        ],
+        "Sable": [
+          "Birch",
+          "Maple",
+          "Pine",
+          "Willow"
+        ]
+      },
+      "native_rule": "Each worker receives at most one eligible client job. No two workers receive the same non-idle client label."
+    },
+    "telemetry": {
+      "field": 2,
+      "channels": [
+        "copper",
+        "silver",
+        "gold",
+        "iron"
+      ],
+      "received_equations": {
+        "L": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "R": [
+          "silver",
+          "gold"
+        ]
+      },
+      "native_rule": "Each channel is inactive or active with bit zero or one. Inactive means known zero. Active bits are arbitrary unknown values. The receiver knows the active channel list and receives the two displayed field sums."
+    },
+    "installation_evidence": {
+      "clients_use_distinct_channels": true,
+      "one_channel_per_client": true,
+      "commissioning_records": [
+        {
+          "sole_active_client": "Birch",
+          "known_message_bit": 1,
+          "received": {
+            "L": 1,
+            "R": 1
+          }
+        },
+        {
+          "sole_active_client": "Willow",
+          "known_message_bit": 1,
+          "received": {
+            "L": 0,
+            "R": 1
+          },
+          "status": "hypothetical additional grounding"
+        }
+      ],
+      "available_future_observation": "Make one named client active with known bit one and record L,R. No future outcome is supplied."
+    }
+  },
+  "input_sha256": "6ad20c2fdb625616157cc2281187ad0bb4cba4d5f2b8d116b53017a7050e1f4c",
+  "protocol_sha256": "da4c8700d97975f5d0321acf3376e6398801bbc428d03d48dfc4b4158a565cbd",
+  "clients": [
+    "Birch",
+    "Maple",
+    "Pine",
+    "Willow"
+  ],
+  "staffing": {
+    "configurations": [
+      {
+        "worker_assignment": {
+          "Rowan": "idle",
+          "Sable": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "idle",
+          "Sable": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "idle",
+          "Sable": "Maple"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "idle",
+          "Sable": "Pine"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "idle",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Birch",
+          "Sable": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Birch",
+          "Sable": "Maple"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Birch",
+          "Sable": "Pine"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Birch",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Maple",
+          "Sable": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Maple",
+          "Sable": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Maple",
+          "Sable": "Pine"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Maple",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Pine",
+          "Sable": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Pine",
+          "Sable": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Pine",
+          "Sable": "Maple"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Pine",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Willow",
+          "Sable": "idle"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Willow",
+          "Sable": "Birch"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Willow",
+          "Sable": "Maple"
+        }
+      },
+      {
+        "worker_assignment": {
+          "Rowan": "Willow",
+          "Sable": "Pine"
+        }
+      }
+    ],
+    "queries": [
+      {
+        "request": 0,
+        "clients": [],
+        "admitted": true,
+        "assignment_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "witness": {
+          "Rowan": "idle",
+          "Sable": "idle"
+        }
+      },
+      {
+        "request": 1,
+        "clients": [
+          "Birch"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          1,
+          5,
+          6,
+          7,
+          8,
+          10,
+          14,
+          18
+        ],
+        "witness": {
+          "Rowan": "idle",
+          "Sable": "Birch"
+        }
+      },
+      {
+        "request": 2,
+        "clients": [
+          "Maple"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          2,
+          6,
+          9,
+          10,
+          11,
+          12,
+          15,
+          19
+        ],
+        "witness": {
+          "Rowan": "idle",
+          "Sable": "Maple"
+        }
+      },
+      {
+        "request": 3,
+        "clients": [
+          "Birch",
+          "Maple"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          6,
+          10
+        ],
+        "witness": {
+          "Rowan": "Birch",
+          "Sable": "Maple"
+        }
+      },
+      {
+        "request": 4,
+        "clients": [
+          "Pine"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          3,
+          7,
+          11,
+          13,
+          14,
+          15,
+          16,
+          20
+        ],
+        "witness": {
+          "Rowan": "idle",
+          "Sable": "Pine"
+        }
+      },
+      {
+        "request": 5,
+        "clients": [
+          "Birch",
+          "Pine"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          7,
+          14
+        ],
+        "witness": {
+          "Rowan": "Birch",
+          "Sable": "Pine"
+        }
+      },
+      {
+        "request": 6,
+        "clients": [
+          "Maple",
+          "Pine"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          11,
+          15
+        ],
+        "witness": {
+          "Rowan": "Maple",
+          "Sable": "Pine"
+        }
+      },
+      {
+        "request": 7,
+        "clients": [
+          "Birch",
+          "Maple",
+          "Pine"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 8,
+        "clients": [
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          4,
+          8,
+          12,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "witness": {
+          "Rowan": "idle",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "request": 9,
+        "clients": [
+          "Birch",
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          8,
+          18
+        ],
+        "witness": {
+          "Rowan": "Birch",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "request": 10,
+        "clients": [
+          "Maple",
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          12,
+          19
+        ],
+        "witness": {
+          "Rowan": "Maple",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "request": 11,
+        "clients": [
+          "Birch",
+          "Maple",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 12,
+        "clients": [
+          "Pine",
+          "Willow"
+        ],
+        "admitted": true,
+        "assignment_ids": [
+          16,
+          20
+        ],
+        "witness": {
+          "Rowan": "Pine",
+          "Sable": "Willow"
+        }
+      },
+      {
+        "request": 13,
+        "clients": [
+          "Birch",
+          "Pine",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 14,
+        "clients": [
+          "Maple",
+          "Pine",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      },
+      {
+        "request": 15,
+        "clients": [
+          "Birch",
+          "Maple",
+          "Pine",
+          "Willow"
+        ],
+        "admitted": false,
+        "assignment_ids": [],
+        "witness": null
+      }
+    ],
+    "feasible_requests": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "counts": {
+      "native_assignments": 21,
+      "assignment_coverage_checks": 336,
+      "native_worker_labels_read": 42
+    }
+  },
+  "telemetry": {
+    "configurations": [
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": null,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "silver"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 0,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "silver"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": null,
+          "silver": 1,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "copper"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": null,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 0,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 0,
+          "silver": 1,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "copper"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": null,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 0,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": null,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": null,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": null,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": 0,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": 0,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": 0,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 1
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": 1,
+          "iron": null
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": 1,
+          "iron": 0
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 0,
+          "R": 0
+        }
+      },
+      {
+        "channel_values": {
+          "copper": 1,
+          "silver": 1,
+          "gold": 1,
+          "iron": 1
+        },
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "received": {
+          "L": 1,
+          "R": 0
+        }
+      }
+    ],
+    "queries": [
+      {
+        "active_mask": 0,
+        "active_channels": [],
+        "guaranteed_recovery": true,
+        "message_count": 1,
+        "distinct_received_count": 1,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {}
+          }
+        ]
+      },
+      {
+        "active_mask": 1,
+        "active_channels": [
+          "copper"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "copper": 0
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 0
+            },
+            "message": {
+              "copper": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 2,
+        "active_channels": [
+          "silver"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "silver": 0
+            }
+          },
+          {
+            "received": {
+              "L": 0,
+              "R": 1
+            },
+            "message": {
+              "silver": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 3,
+        "active_channels": [
+          "copper",
+          "silver"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "copper": 0,
+              "silver": 0
+            }
+          },
+          {
+            "received": {
+              "L": 0,
+              "R": 1
+            },
+            "message": {
+              "copper": 0,
+              "silver": 1
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 0
+            },
+            "message": {
+              "copper": 1,
+              "silver": 0
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 1
+            },
+            "message": {
+              "copper": 1,
+              "silver": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 4,
+        "active_channels": [
+          "gold"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "gold": 0
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 1
+            },
+            "message": {
+              "gold": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 5,
+        "active_channels": [
+          "copper",
+          "gold"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "copper": 0,
+              "gold": 0
+            }
+          },
+          {
+            "received": {
+              "L": 0,
+              "R": 1
+            },
+            "message": {
+              "copper": 1,
+              "gold": 1
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 0
+            },
+            "message": {
+              "copper": 1,
+              "gold": 0
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 1
+            },
+            "message": {
+              "copper": 0,
+              "gold": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 6,
+        "active_channels": [
+          "silver",
+          "gold"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "silver": 0,
+              "gold": 0
+            }
+          },
+          {
+            "received": {
+              "L": 0,
+              "R": 1
+            },
+            "message": {
+              "silver": 1,
+              "gold": 0
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 0
+            },
+            "message": {
+              "silver": 1,
+              "gold": 1
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 1
+            },
+            "message": {
+              "silver": 0,
+              "gold": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 7,
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "L": 0,
+            "R": 0
+          },
+          "configuration_ids": [
+            39,
+            78
+          ],
+          "messages": [
+            {
+              "copper": 0,
+              "silver": 0,
+              "gold": 0
+            },
+            {
+              "copper": 1,
+              "silver": 1,
+              "gold": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 8,
+        "active_channels": [
+          "iron"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 2,
+        "distinct_received_count": 2,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "iron": 0
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 0
+            },
+            "message": {
+              "iron": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 9,
+        "active_channels": [
+          "copper",
+          "iron"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 4,
+        "distinct_received_count": 2,
+        "first_collision": {
+          "received": {
+            "L": 0,
+            "R": 0
+          },
+          "configuration_ids": [
+            28,
+            56
+          ],
+          "messages": [
+            {
+              "copper": 0,
+              "iron": 0
+            },
+            {
+              "copper": 1,
+              "iron": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 10,
+        "active_channels": [
+          "silver",
+          "iron"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "silver": 0,
+              "iron": 0
+            }
+          },
+          {
+            "received": {
+              "L": 0,
+              "R": 1
+            },
+            "message": {
+              "silver": 1,
+              "iron": 0
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 0
+            },
+            "message": {
+              "silver": 0,
+              "iron": 1
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 1
+            },
+            "message": {
+              "silver": 1,
+              "iron": 1
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 11,
+        "active_channels": [
+          "copper",
+          "silver",
+          "iron"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "L": 0,
+            "R": 0
+          },
+          "configuration_ids": [
+            37,
+            65
+          ],
+          "messages": [
+            {
+              "copper": 0,
+              "silver": 0,
+              "iron": 0
+            },
+            {
+              "copper": 1,
+              "silver": 0,
+              "iron": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 12,
+        "active_channels": [
+          "gold",
+          "iron"
+        ],
+        "guaranteed_recovery": true,
+        "message_count": 4,
+        "distinct_received_count": 4,
+        "first_collision": null,
+        "decoder": [
+          {
+            "received": {
+              "L": 0,
+              "R": 0
+            },
+            "message": {
+              "gold": 0,
+              "iron": 0
+            }
+          },
+          {
+            "received": {
+              "L": 0,
+              "R": 1
+            },
+            "message": {
+              "gold": 1,
+              "iron": 1
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 0
+            },
+            "message": {
+              "gold": 0,
+              "iron": 1
+            }
+          },
+          {
+            "received": {
+              "L": 1,
+              "R": 1
+            },
+            "message": {
+              "gold": 1,
+              "iron": 0
+            }
+          }
+        ]
+      },
+      {
+        "active_mask": 13,
+        "active_channels": [
+          "copper",
+          "gold",
+          "iron"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "L": 0,
+            "R": 0
+          },
+          "configuration_ids": [
+            31,
+            59
+          ],
+          "messages": [
+            {
+              "copper": 0,
+              "gold": 0,
+              "iron": 0
+            },
+            {
+              "copper": 1,
+              "gold": 0,
+              "iron": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 14,
+        "active_channels": [
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 8,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "L": 0,
+            "R": 0
+          },
+          "configuration_ids": [
+            13,
+            26
+          ],
+          "messages": [
+            {
+              "silver": 0,
+              "gold": 0,
+              "iron": 0
+            },
+            {
+              "silver": 1,
+              "gold": 1,
+              "iron": 1
+            }
+          ]
+        },
+        "decoder": null
+      },
+      {
+        "active_mask": 15,
+        "active_channels": [
+          "copper",
+          "silver",
+          "gold",
+          "iron"
+        ],
+        "guaranteed_recovery": false,
+        "message_count": 16,
+        "distinct_received_count": 4,
+        "first_collision": {
+          "received": {
+            "L": 0,
+            "R": 0
+          },
+          "configuration_ids": [
+            40,
+            53
+          ],
+          "messages": [
+            {
+              "copper": 0,
+              "silver": 0,
+              "gold": 0,
+              "iron": 0
+            },
+            {
+              "copper": 0,
+              "silver": 1,
+              "gold": 1,
+              "iron": 1
+            }
+          ]
+        },
+        "decoder": null
+      }
+    ],
+    "single_channel_signatures": {
+      "copper": {
+        "L": 1,
+        "R": 0
+      },
+      "silver": {
+        "L": 0,
+        "R": 1
+      },
+      "gold": {
+        "L": 1,
+        "R": 1
+      },
+      "iron": {
+        "L": 1,
+        "R": 0
+      }
+    },
+    "feasible_active_sets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+    ],
+    "counts": {
+      "native_configurations": 81,
+      "ambiguity_fibre_insertions": 81,
+      "native_equation_evaluations": 162,
+      "native_xor_accumulations": 405,
+      "one_hot_signature_evaluations": 8
+    }
+  },
+  "interpretations_tested": 24,
+  "interpretations": [
+    {
+      "id": 0,
+      "mapping": {
+        "Birch": "gold",
+        "Maple": "copper",
+        "Pine": "iron",
+        "Willow": "silver"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 7,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 11,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 13,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          6
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        6
+      ],
+      "unary_false_positives": [
+        6,
+        7,
+        11,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        6
+      ],
+      "minimum_obstructions": {
+        "6": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 6,
+            "rejects": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 11,
+            "rejects": [
+              11,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 13,
+            "rejects": [
+              13,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "mapping": {
+        "Birch": "gold",
+        "Maple": "iron",
+        "Pine": "copper",
+        "Willow": "silver"
+      },
+      "requests": [
+        {
+          "request": 0,
+          "active_mask": 0,
+          "admitted": true
+        },
+        {
+          "request": 1,
+          "active_mask": 4,
+          "admitted": true
+        },
+        {
+          "request": 2,
+          "active_mask": 8,
+          "admitted": true
+        },
+        {
+          "request": 3,
+          "active_mask": 12,
+          "admitted": true
+        },
+        {
+          "request": 4,
+          "active_mask": 1,
+          "admitted": true
+        },
+        {
+          "request": 5,
+          "active_mask": 5,
+          "admitted": true
+        },
+        {
+          "request": 6,
+          "active_mask": 9,
+          "admitted": false
+        },
+        {
+          "request": 7,
+          "active_mask": 13,
+          "admitted": false
+        },
+        {
+          "request": 8,
+          "active_mask": 2,
+          "admitted": true
+        },
+        {
+          "request": 9,
+          "active_mask": 6,
+          "admitted": true
+        },
+        {
+          "request": 10,
+          "active_mask": 10,
+          "admitted": true
+        },
+        {
+          "request": 11,
+          "active_mask": 14,
+          "admitted": false
+        },
+        {
+          "request": 12,
+          "active_mask": 3,
+          "admitted": true
+        },
+        {
+          "request": 13,
+          "active_mask": 7,
+          "admitted": false
+        },
+        {
+          "request": 14,
+          "active_mask": 11,
+          "admitted": false
+        },
+        {
+          "request": 15,
+          "active_mask": 15,
+          "admitted": false
+        }
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12
+      ],
+      "comparison": {
+        "classification": "right_strict_subset",
+        "left_implies_right": false,
+        "right_implies_left": true,
+        "left_only": [
+          6
+        ],
+        "right_only": []
+      },
+      "minimum_discrepancy_size": 2,
+      "all_minimum_discrepancies": [
+        6
+      ],
+      "unary_false_positives": [
+        6,
+        7,
+        11,
+        13,
+        14,
+        15
+      ],
+      "attainable_request_sizes": [
+        0,
+        1,
+        2
+      ],
+      "capacity_false_positives": [
+        6
+      ],
+      "minimum_obstructions": {
+        "6": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "exact_display_basis": {
+        "candidate_clauses": [
+          {
+            "kind": "capacity",
+            "bound": 2,
+            "rejects": [
+              7,
+              11,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 6,
+            "rejects": [
+              6,
+              7,
+              14,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 11,
+            "rejects": [
+              11,
+              15
+            ]
+          },
+          {
+            "kind": "forbidden_subset",
+            "mask": 13,
+            "rejects": [
+              13,
+              15
+            ]
+          }
+        ],
+        "minimum_clause_count": 2,
+        "all_minimum_bases": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "policy_classes": [
+    {
+      "world_ids": [
+        0,
+        1
+      ],
+      "feasible_requests": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12
+      ]
+    }
+  ],
+  "robust_telemetry_requests": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    12
+  ],
+  "possible_telemetry_requests": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    12
+  ],
+  "staffing_display_basis": {
+    "candidate_clauses": [
+      {
+        "kind": "capacity",
+        "bound": 2,
+        "rejects": [
+          7,
+          11,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 7,
+        "rejects": [
+          7,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 11,
+        "rejects": [
+          11,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 13,
+        "rejects": [
+          13,
+          15
+        ]
+      },
+      {
+        "kind": "forbidden_subset",
+        "mask": 14,
+        "rejects": [
+          14,
+          15
+        ]
+      }
+    ],
+    "minimum_clause_count": 1,
+    "all_minimum_bases": [
+      [
+        0
+      ]
+    ]
+  },
+  "query_decisions": [
+    {
+      "request": 0,
+      "clients": [],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 1,
+      "clients": [
+        "Birch"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 2,
+      "clients": [
+        "Maple"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 3,
+      "clients": [
+        "Birch",
+        "Maple"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 4,
+      "clients": [
+        "Pine"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 5,
+      "clients": [
+        "Birch",
+        "Pine"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 6,
+      "clients": [
+        "Maple",
+        "Pine"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 7,
+      "clients": [
+        "Birch",
+        "Maple",
+        "Pine"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 8,
+      "clients": [
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 9,
+      "clients": [
+        "Birch",
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 10,
+      "clients": [
+        "Maple",
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 11,
+      "clients": [
+        "Birch",
+        "Maple",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 12,
+      "clients": [
+        "Pine",
+        "Willow"
+      ],
+      "staffing": true,
+      "telemetry_answers": [
+        true
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": true,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 13,
+      "clients": [
+        "Birch",
+        "Pine",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 14,
+      "clients": [
+        "Maple",
+        "Pine",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    },
+    {
+      "request": 15,
+      "clients": [
+        "Birch",
+        "Maple",
+        "Pine",
+        "Willow"
+      ],
+      "staffing": false,
+      "telemetry_answers": [
+        false
+      ],
+      "observation_plan": {
+        "plan": {
+          "cost": 0,
+          "world_ids": [
+            0,
+            1
+          ],
+          "decision": false,
+          "optimal_tests": []
+        },
+        "decision_states_solved": 1
+      }
+    }
+  ],
+  "full_policy_observation_plan": {
+    "plan": {
+      "cost": 0,
+      "world_ids": [
+        0,
+        1
+      ],
+      "decision": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        12
+      ],
+      "optimal_tests": []
+    },
+    "decision_states_solved": 1
+  },
+  "indistinguishable_installation_classes": [
+    [
+      0,
+      1
+    ]
+  ],
+  "reading_contracts": [
+    {
+      "meaning": "Each named client alone can receive its native service",
+      "claim": "Separate attainability",
+      "sufficient_for": "Only singleton requests"
+    },
+    {
+      "meaning": "Cardinality of some serviceable request",
+      "claim": "Compare attainable cardinalities",
+      "sufficient_for": "Choosing how many clients can be served when identities are free"
+    },
+    {
+      "meaning": "A specified set of requested clients each receives its native guarantee",
+      "claim": "Joint feasibility and directional approval transfer",
+      "sufficient_for": "The controller's stated admission use"
+    }
+  ],
+  "quantifiers": {
+    "staffing": "There exists an admissible worker assignment covering every requested client.",
+    "telemetry": "For the corresponding active channel set, every received pair has at most one active message vector; equivalently every possible message is uniquely recoverable."
+  }
+}

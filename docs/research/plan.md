@@ -4,30 +4,22 @@
 
 Begin with the mathematical subject and, when one is given, the aspect someone wants to understand. Ask what to draw, how to arrange it, and what the reader can see or infer through that arrangement. A single drawing that exposes a consequential relationship in one fixed object can fully serve its purpose. A method may also produce a figure that explains one proof, several related views, or conventions for a visual language.
 
-## Evidence of a robust theory
+## Work backwards from completion
 
-- **Creation.** Give the method an independently specified subject while withholding the intended diagram. Identify a feature of the mathematics that led to a particular graphical choice. Show what insight a reader can recover from the resulting figure.
-- **Sensitivity and transfer.** Hold the discovery method fixed and vary the subject or the aspect of interest. Explain why the arrangement should change or why it remains appropriate. The method can generalize even when each resulting figure is specific to its instance.
-- **Applicability.** State which assumptions make the construction possible, which choices the designer supplies and how a missing premise can be recognized. Compare the result with ordinary symbolic reasoning and the strongest available construction for the same use.
+The [standard for finishing the core, a particular subject and each design goal](completion.md) governs research selection. Keep the general commission open until the method can take a designer across the whole gap. Each specialist commission seeks the conclusion for a distinct kind of design work. Results can contribute to more than one. Add a new independent goal only with its own decision, coverage standard, falsifier and stopping condition.
 
-## Decisions the theory needs to settle
-
-Start once from an unfinished design. Record the first point at which the person can recognize a promising or defective sketch but cannot yet specify what would replace it. Two equally valid readings can lead to different choices. Distinguish them by an attainable consequence in the original mathematics; use the resulting test to formulate the research question. A proof technique, scoring rule or language of candidates can itself be the missing invention.
-
-| Design decision | Test at the next intake |
+| Commission | Manager's next decision on a response |
 | --- | --- |
-| [Discover what to inspect and draw](open/Q187-request-03.md) | Give the designer a fresh subject without the winning observation vocabulary. Ask what led them to the decisive inspection, what rival it rules out, and what the reader can recover from the resulting marks. |
-| [Invent an exploratory figure someone else can use to discover their own question](open/Q184-request-04.md) | Give a new recipient open mathematical material and the instrument before they choose a question. Trace what they see, what they predict, and how an attainable native test distinguishes rival answers. |
-| [Discover which related objects need views together](open/Q128-request-05.md) | Ask a reader to distinguish the construction actually used from a possible construction of the same object. Choose a new question after delivery and check what the family of views lets them recover, and which view they could omit. |
-| [Construct a working model directly from compact laws](open/Q191-request-02.md) | Choose the instance size and task after construction. Ask for evidence in the original mathematics. Account for preprocessing, human translation, and a direct symbolic solution that already avoids enumeration. |
-| [Help a new reader find evidence and discover what it means](open/Q193-request-02.md) | Rearrange the marks while preserving all labels and demonstrations. Score finding the evidence and interpreting it separately. Give the ordinary method the same information and access. |
-| [Discover the visual reason an inference covers every case](open/Q182-request-04.md) | Withhold the form of the proof. Check whether the reader can recover why the conclusion survives every legal variation, and identify the failing inference on a nearby changed law. |
-| [Invent a visual distinction from a correction the sketch cannot express](open/Q194-request-02.md) | Present two native cases every initial card treats alike. Use an attainable correction to generate a new reading and a figure, then check the person's consequential choice on a fresh case. |
-| [Discover what should stay identifiable when the subject changes](open/Q198-request-01.md) | Compare independently correct redraws under a harmless renaming, a native change and two paths with one endpoint. Check the continuation against the native history available to the reader. |
-| [Design for two conflicting readings of the same selection](open/Q195-request-02.md) | Ask a question requiring both readings of one item. Compare direct labels and coordinated separate views. Charge the effort of matching selections and recovering the joint native witness. |
-| [Invent a set of graphical actions that can accomplish the intended changes](open/Q188-request-02.md) | Give the designer legal objects and the actual operating constraints. Compare two plausible sets of gestures on a later target. Verify each intermediate native state and a case where a valid endpoint cannot be reached. |
-| [Invent a reusable part whose interface is missing from the source](open/Q189-request-03.md) | Give independent authors a later assembly or substitution where hidden realizations matter. Test what must be public and which renamings of the new part can change a native result. |
-| [Discover on what basis two mathematical accounts can be compared](open/Q196-request-02.md) | Keep two candidate comparisons consistent with the familiar examples. Ask for a concrete native decision that separates them and a drawing that exposes any missing common reference. |
+| [General invention](open/Q199-request-01.md) | Start before the source has been translated for any engine. Follow a new brief all the way to a usable figure and a stopping judgment. Inspect the coverage argument, adversarial cases and every place an expert supplied the decisive idea. |
+| [Exploratory and collaborative purpose formation](open/Q184-request-05.md) | Try an unprompted inquiry and an out-of-vocabulary correction separately. Determine whether the design procedure gives a usable answer in both, including when missing preferences require contact. |
+| [Joint coverage by related views](open/Q128-request-06.md) | Withhold the relationship worth drawing. Require a correct combined reading, a test across accounts, a path-dependent continuation, and a warranted decision about which views can be omitted under the respective uses. |
+| [Quality-guided design](open/Q200-request-01.md) | Test spurious and meaningful coincidences, shuffled positions at matched information, and a joint use where one reading can mislead about the other. Check what supports the stated reader model. |
+| [Models from compact laws](open/Q191-request-03.md) | Hand over an independently chosen succinct law and choose later questions after construction. Check the guarantee across parameters, native readback and whether choosing the model language still took unaided invention. |
+| [Visual proof discovery](open/Q182-request-05.md) | Withhold the proof device on a claim of a different mathematical kind. Locate the visible warrant, its quantifiers, and the failing inference under a changed premise. |
+| [Graphical actions](open/Q188-request-03.md) | Withhold gesture meanings. Operate the result to reach a fresh target, verify the actual native steps, and compare authorized atomic moves with superficially similar unlawful ones. |
+| [Compositional notation](open/Q189-request-04.md) | Two authors build and substitute previously unseen pieces. Test a later use where hidden realizations change the answer, then examine how the inventor discovered the parts and their meanings. |
+
+At intake, judge both the issued brief and the standing goal. If the named outcome and stopping standard have been met, close the goal. Archive bounded advances as usable results with their exact scope. If substantial work remains, record the missing conclusion and require the outside request to settle it. A new example, larger parameter or natural generalization needs an independent consequence for closure before it warrants dispatch.
 
 ## Evidence to collect at intake
 

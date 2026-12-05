@@ -1,5 +1,7 @@
 # Request history
 
+[Twelve exact issued briefs with their replies and disposition](../responses/incorporated/bundle-7d371e0/README.md)
+
 [Discovering when to change viewpoint](Q128-request-04.md) · [Submission, assessment and scope](../responses/incorporated/bundle-6db7bdd/README.md)
 
 [Inventing a diagram before its designer knows what to ask](Q184-request-03.md) · [Response, replay and assessment](../responses/incorporated/bundle-a8a4411/README.md)

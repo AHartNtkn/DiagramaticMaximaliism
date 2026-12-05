@@ -1,0 +1,126 @@
+{
+  "kind": "independently_chosen_third_source_and_use",
+  "independence": "The independent designer selected both matrices, centers, domain, probe endpoints, and the complete-blend-set use. The parent constrained only the rational SPD planar quadratic source class and the already supported renderer interface; no geometric branch was prescribed.",
+  "compiler_freeze_sha256": "6770e1f5b6c2f0e4438800573fc311852f27dde1b85dcc9ad5982a9d164409f8",
+  "source_sha256": "f9bc1e94e21d8318652b6fcf1a21ecdf2c19e9a904d120f0b03f2c54585d9469",
+  "compiled_figure_sha256": "e4dd4d6021638a8fd8cf96cd836540a63ee7ad3cf425459d6d89e8f1350e5bb2",
+  "source_and_use_selected_before_compilation": true,
+  "thresholds_selected_after_compilation": true,
+  "query_selection_method": "After inspecting the frozen coordinate certificate, choose R=1 and C=11 to test an isolated feasible blend parameter as well as a nontrivial feasible interval. This is a deliberate exact stress case, not a random or blinded trial.",
+  "derived_mode": "native_conic_overlay",
+  "derived_centers": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "-1"
+    ]
+  ],
+  "matrices_proportional": false,
+  "native_access": {
+    "kind": "source_endpoint_ids_and_exact_blend_parameter",
+    "endpoint_ids": [
+      "V",
+      "W"
+    ],
+    "blend_native": [
+      "-3+6*t",
+      "0"
+    ],
+    "parameter_domain": "[0,1]"
+  },
+  "query": {
+    "thresholds": [
+      "1",
+      "11"
+    ],
+    "active_exact_parameter": "1/3",
+    "active_native": [
+      "-1",
+      "0"
+    ],
+    "active_readings": [
+      "1",
+      "11"
+    ],
+    "active_verdict": true
+  },
+  "demanded_complete_answer": "All t in [0,1] for which both q1(blend(V,W,t))>=1 and q2(blend(V,W,t))<=11; retain isolated feasible parameters as well as intervals.",
+  "derivation": {
+    "q1_on_path": "36*t^2-36*t+9",
+    "q2_on_path": "72*t^2-96*t+35",
+    "response_factor": "q1-1=4*(3*t-1)*(3*t-2)",
+    "cost_factor": "q2-11=24*(3*t-1)*(t-1)",
+    "response_set": "[0,1/3] union [2/3,1]",
+    "cost_set": "[1/3,1]",
+    "complete_joint_set": "{1/3} union [2/3,1]",
+    "complete_native_set": "{(-1,0)} union {(x,0):1<=x<=3}",
+    "isolated_parameter_proof": "For every sufficiently small epsilon>0, t=1/3-epsilon fails cost and t=1/3+epsilon fails response, while exact t=1/3 passes both closed inequalities.",
+    "each_reading_necessary": [
+      {
+        "parameter": "1/6",
+        "native": [
+          "-2",
+          "0"
+        ],
+        "readings": [
+          "4",
+          "21"
+        ],
+        "response": true,
+        "cost": false
+      },
+      {
+        "parameter": "1/2",
+        "native": [
+          "0",
+          "0"
+        ],
+        "readings": [
+          "0",
+          "5"
+        ],
+        "response": false,
+        "cost": true
+      }
+    ],
+    "robust_joint_witness": {
+      "parameter": "5/6",
+      "native": [
+        "2",
+        "0"
+      ],
+      "readings": [
+        "4",
+        "5"
+      ],
+      "joint": true
+    }
+  },
+  "conflict_and_resolution": {
+    "change_from_main": "Different centers and nonproportional matrices prevent the common-metric two-radius construction, while the common-center signed-square identity does not apply. The complete path query also requires preserving an isolated feasible parameter, which endpoint checks and generic finite sampling do not certify.",
+    "derived_resolution": "Keep the native affine plane, draw both source conics and their joint permitted region, retain both endpoint source IDs, and plot their exact straight native blend. This also is the first-reading faithful metric plane because A1=I.",
+    "what_it_preserves": "Native affine interpolation, both complete scalar laws, native identity, and exact source access.",
+    "what_is_not_claimed": "No two-radius or piecewise-affine straight-contour reading is claimed. The executable draws the conics and selected blend parameter; the complete parameter set is derived by the separate disclosed exact polynomial calculation, not by an unimplemented GUI interval solver."
+  },
+  "physical": {
+    "scale": "61.24999999993875",
+    "endpoint_error": "1",
+    "isolated_parameter_visual_guarantee": false,
+    "isolated_parameter_qualified_outcome": "With any positive positional uncertainty on the native path, a neighborhood of the isolated feasible point includes failures on both sides. Pixels alone cannot certify the singleton; exact source parameter and arithmetic certify it.",
+    "pointer_parameter_radius_from_one_pixel": "1/(6*61.24999999993875)",
+    "robust_witness_response_boundary_distance_pixels": "61.24999999993875",
+    "robust_witness_cost_boundary_distance_lower_pixels": "61.24999999993875*3/sqrt(33)",
+    "robust_witness_cost_boundary_distance_proof": "Inside q2<=11, ||grad q2||<=2*sqrt(33). The witness has cost slack 6, so its Euclidean distance to the ellipse boundary is at least 6/(2*sqrt(33)).",
+    "robust_witness_both_margins_above_two_pixels": true
+  },
+  "charged_resources": {
+    "selection": "Two source endpoint IDs and the exact parameter; the system retains them across views.",
+    "binding": "No inter-view identity lookup in the one-plane overlay; endpoint-to-path denotation is the native affine formula.",
+    "whole_set_calculation": "Substitute the affine path into both quadratics, factor or solve the resulting univariate quadratic inequalities, order their roots, and intersect their permitted intervals including equality endpoints.",
+    "point_query_calculation": "Two exact polynomial evaluations and two comparisons when equality cannot be settled from pixels.",
+    "baseline_outcome": "The native/first-metric conic overlay preserves the straight blend and wins this use over an unnecessary nonlinear distortion. A symbolic factored answer is simplest for certifying the complete set and its isolated point. Linked metric views retain both endpoint IDs and require cross-view evidence; a finite pointwise key does not certify the continuum without a formula."
+  }
+}

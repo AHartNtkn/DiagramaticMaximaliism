@@ -6,6 +6,8 @@ To put a requirement to work, find a construction whose input you actually have 
 
 For the supported finite, polynomial and text inputs, the [subject workspace](../../tools/subject-workspace.md) makes this working record executable. Reopen the source and views together, request a capability by name, and inspect which conclusions survive a changed input.
 
+For the stopping decision, test the promised uses together and ask what an independent reader can recover from the actual depictions. [When one subject is finished](../research/completion.md#one-subject-can-be-finished-before-the-general-theory-is-finished)
+
 ## Establish what the starting point licenses
 
 | What you have | What you can use directly | What would need further justification |

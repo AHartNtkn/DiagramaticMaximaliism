@@ -1,0 +1,141 @@
+{
+  "status": "PASS for preserved source commitments, reconstructed formulas, chronology consistency and reported measurable costs; one candidate-rationale error retained",
+  "program": "review/verify_source_provenance.py",
+  "native_evaluator_calls": 0,
+  "constructor_or_transport_validator_executions": 0,
+  "historical_files_modified": false,
+  "checks_by_category": {
+    "hashes": 27,
+    "chronology": 11,
+    "construction": 283,
+    "costs": 10,
+    "transport": 522,
+    "candidate_diagnosis": 1,
+    "enumeration_effects": 3
+  },
+  "committed_files_checked": 13,
+  "source_chronology_utc": [
+    "2026-12-05T18:09:33.158670+00:00",
+    "2026-12-05T18:14:50.765682+00:00",
+    "2026-12-05T18:17:52.559915+00:00",
+    "2026-12-05T18:18:00.683196+00:00",
+    "2026-12-05T18:18:00.691021+00:00",
+    "2026-12-05T18:20:38.802898+00:00",
+    "2026-12-05T18:21:46.779488+00:00"
+  ],
+  "first_investigative_requests_utc": {
+    "reader_a": "2026-12-05T18:29:16.090093+00:00",
+    "comparison_a": "2026-12-05T18:36:29.670765+00:00",
+    "comparison_b": "2026-12-05T18:27:35.579434+00:00",
+    "reader_b": "2026-12-05T18:23:19.023803+00:00"
+  },
+  "generation_events": 1,
+  "retained_sources": [
+    "A",
+    "B"
+  ],
+  "independently_reconstructed_native_cells": 262,
+  "native_label_enumeration": {
+    "A": "Coefficient order a_(3b+a) = a + b*t; no permutation",
+    "B": "Zero first, then row-major E_ij; no permutation"
+  },
+  "A_middle_anchor_a4_nonzero_orbit": [
+    "a1",
+    "a4",
+    "a6",
+    "a7",
+    "a2",
+    "a8",
+    "a3",
+    "a5"
+  ],
+  "B_first_two_anchors": {
+    "b0": "absorbing zero",
+    "b1": "E_11 diagonal idempotent"
+  },
+  "recorded_anticipation": [
+    "A is a field of characteristic three. Addition is an abelian group operation, multiplication is commutative and associative, and nonzero elements have multiplicative inverses. These expectations follow from the chosen quotient definition, not a property search.",
+    "For A, t^2 = 2, so (a+b*t)(c+d*t) = (a*c+2*b*d)+(a*d+b*c)*t, with coefficients reduced modulo three.",
+    "B has associative multiplication, an absorbing zero, diagonal idempotents, and off-diagonal matrix units whose squares are zero. Composability depends on equality of the middle indices. These are direct symbolic consequences of its definition.",
+    "B has a unique semigroup inverse for each element, given by transposing its pair and fixing zero. This is an anticipated defining feature; no inverse operation will be exposed.",
+    "No downstream theorem, diagram, statistic, ordering, observation, or favorable investigator question is selected."
+  ],
+  "costs": {
+    "generated_cells": 262,
+    "generation_wall_elapsed_ns": 7900283,
+    "generation_cpu_elapsed_ns": 3358377,
+    "generation_tracemalloc_peak_bytes": 31471,
+    "source_preparation_recorded_interval_seconds": 416.013806,
+    "transport_ledger_path": "custodian/ledgers/438b01172fe712578b345c254b2f1a85a3b27abe49954cf91cd53a732718c46b.jsonl",
+    "transport_invocations": 5,
+    "transport_attempts": 258,
+    "transport_charged": 256,
+    "transport_successful_records": 3,
+    "transport_distinct_successful_cells": 2,
+    "transport_status_counts": {
+      "ok": 3,
+      "unknown_operation": 252,
+      "invalid_batch": 1,
+      "budget_exhausted": 2
+    }
+  },
+  "candidate_error": {
+    "recorded_phrase": "affine transformation monoid of the three-element field ... six elements",
+    "all_affine_maps_count": 9,
+    "bijective_affine_maps_count": 6,
+    "all_affine_maps": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "effect": "Recorded rejected-candidate rationale is inaccurate unless interpreted as the affine group; no table for this candidate was instantiated."
+  },
+  "limitations": [
+    "Hashes and self-authored timestamps verify the retained record, not the absence of unlogged actions or reads.",
+    "No random source sampling, random native-label permutation, or blindness to source-family mathematics occurred.",
+    "Source-family anticipation is disclosed and is compatible with the source contract; it is not proof of mathematical hint transfer to investigators.",
+    "Generation process timing excludes prior model reasoning, model tokens/inference compute and tool-transport overhead; it is not total effort or runtime."
+  ]
+}

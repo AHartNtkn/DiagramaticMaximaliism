@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q198 · What survives a change?</title>
+<style>
+:root{color-scheme:light;--ink:#142b38;--muted:#4d6673;--line:#b9cbd4;--paper:#f4f7f8;--blue:#1b5b88;--green:#126843;--pale:#dff2e7;--orange:#98501b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}header{background:#153849;color:white;padding:28px max(24px,calc((100vw - 1400px)/2))}header h1{font-size:30px;margin:0 0 6px;font-weight:650}header p{margin:0;max-width:920px;color:#d8e6ed}main{max-width:1450px;margin:auto;padding:22px}.panel{background:white;border:1px solid var(--line);border-radius:9px;padding:20px;margin:0 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid>.panel{min-width:0}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:16px 0 8px}p{margin:8px 0 12px}.muted{color:var(--muted)}.small{font-size:14px}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:12px 0}label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}label.check{display:inline-flex;flex-direction:row;align-items:center;font-weight:400;margin-right:15px}select,input,button,textarea{font:inherit}select,input{padding:7px;border:1px solid #9db4c1;border-radius:5px;background:white;color:var(--ink)}input[type=checkbox]{width:18px;height:18px}button{padding:8px 13px;border:1px solid #8aa5b7;border-radius:5px;background:#f4f8fb;color:#164c70;cursor:pointer;min-height:40px}button:hover:enabled{background:#e3eef6}button:disabled{opacity:.43;cursor:not-allowed}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.selected{background:var(--pale);border-color:var(--green);color:var(--green)}textarea{width:100%;height:210px;padding:12px;border:1px solid var(--line);border-radius:4px;font:13px/1.4 ui-monospace,monospace;resize:vertical}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;min-width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;white-space:nowrap}th{background:#edf3f6;font-weight:600}.nonzero{background:#e1edf6;font-weight:650}.mark{border:1px solid #91a9b7;border-radius:6px;margin:8px 0;padding:12px;background:#fff}.mark.live{border:2px solid var(--green);background:var(--pale)}.mark .bar{height:7px;background:#cfdae0;border-radius:3px;margin-top:8px;overflow:hidden}.mark .fill{height:7px;background:var(--green)}.marktitle{display:flex;align-items:center;justify-content:space-between;gap:12px}.members{font-family:ui-monospace,monospace;overflow-wrap:anywhere}.words{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.word{font:13px/1.3 ui-monospace,monospace;background:#edf2f5;border:1px solid #c7d5dd;padding:4px 6px;border-radius:3px}.outcome{border:2px solid #9fb6c4;border-radius:8px;padding:14px;margin:14px 0}.or{text-align:center;font-weight:750;color:var(--orange);font-size:17px}.tag{display:inline-block;padding:3px 8px;border-radius:4px;background:#e4eef4;font-size:13px;font-weight:650}.dead{color:#8f291f;font-weight:600}.status{padding:12px 16px;background:#e5eef4;border-left:4px solid var(--blue);margin:0 0 16px}.error{color:#8b201d;background:#fbe9e6;border-left:4px solid #a72d25;padding:12px;display:none}details{margin:12px 0}summary{cursor:pointer;font-weight:600}ol.log{font-size:14px;max-height:200px;overflow:auto;padding-left:25px}.inline{display:inline;font-weight:400}code{font-family:ui-monospace,monospace;font-size:.93em}.nativehint{max-width:880px}.rootrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rootpoint{display:inline-block;border:2px solid #90a6b5;padding:10px 14px;border-radius:40px;background:white}.rootpoint.chosen{border-color:var(--green);background:var(--pale)}footer{max-width:1400px;margin:0 auto;padding:4px 22px 28px;color:var(--muted);font-size:14px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c98623;outline-offset:2px}@media(max-width:850px){.grid{grid-template-columns:1fr}header h1{font-size:25px}main{padding:12px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+<h1>What survives a change?</h1>
+<p>Classes are inferred from native experiments. Select a class, choose what the selection means, then change the law or execute a new sequence. Read simultaneous descendants separately from alternative histories.</p>
+</header>
+<main>
+<div id="error" class="error" role="alert"></div>
+<section class="panel">
+<h2>1. Specify the native law and the use</h2>
+<div class="controls">
+<button id="load-main">Four-state source</button>
+<button id="load-transfer">Six-state transfer</button>
+<label>Selection means
+<select id="policy"><option value="cohort">Follow every selected member</option><option value="individual">Follow one unknown member</option><option value="behavior">Follow the same response behavior</option></select>
+</label>
+<label>Local row order
+<select id="layout"><option value="signature">Experiment results</option><option value="names">Native identifier</option></select>
+</label>
+</div>
+<div><strong>Permitted experiment symbols</strong> <span class="muted small">(none means current output only)</span><div id="probe-actions" class="controls"></div></div>
+<p class="small muted">Changing the use starts a new selection. Local row addresses and row positions do not establish continuation. A law edit preserves native identifiers; a rename carries an explicit bijection.</p>
+<details><summary>Load another native finite machine</summary>
+<p class="small">Supply only states, outputs and native action tables. This reader accepts up to 32 states. Output symbols may be strings, booleans, null, or integer JSON tokens between −9007199254740991 and 9007199254740991. Write other exact symbols as strings. The Python compiler has no fixed state limit. No class memberships or feature correspondences are accepted as input.</p>
+<textarea id="native-json" aria-label="Native machine JSON" spellcheck="false"></textarea>
+<div class="controls"><button id="load-json" class="primary">Construct from these laws</button><button id="export">Download current native evidence</button></div>
+</details>
+<details><summary>Current native transition table</summary><div id="native-table" class="scroll"></div></details>
+</section>
+<section class="panel">
+<h2>2. Select after construction, then make fresh changes</h2>
+<div id="selection-status" class="status" aria-live="polite"></div>
+<div class="controls">
+<label>Native operation<select id="action"></select></label><button id="apply">Execute operation</button>
+<label>Edit source state<select id="edit-state"></select></label>
+<label>New destination<select id="edit-target"></select></label>
+<button id="retune">Edit this transition</button>
+<button id="rename">Rename by reversed identifiers</button>
+</div>
+<div class="controls">
+<label>Delete native state<select id="delete-state"></select></label>
+<label>Redirect remaining incoming transitions<select id="redirect"></select></label>
+<button id="delete">Delete with this redirect</button>
+<button id="adopt">Select whole current classes again</button>
+<button id="clear-selection">Clear selection</button>
+</div>
+<details open><summary>Incomplete evidence and a real native observation</summary>
+<div class="controls">
+<label>Hidden choice key<input id="coin" value="c" maxlength="40" size="10"></label>
+<button id="hidden">Unknown: zero or one operation</button>
+<button id="new-coin">Use a new independent key</button>
+</div>
+<p class="small muted">The same key reuses the same hidden bit. Two uses of a swap with the same bit return the selection. A different key permits an independent choice. No probabilities are assumed.</p>
+<div id="reports" class="controls"></div>
+<p id="report-help" class="small muted"></p>
+</details>
+</section>
+<div class="grid">
+<section class="panel"><h2 id="before-title">Native questions determine the marks</h2><div id="before"></div></section>
+<section class="panel"><h2>3. Current selectable classes</h2><div id="current"></div></section>
+</div>
+<section class="panel"><h2>4. Lawful comparison of the last change</h2><div id="comparison"></div></section>
+<section class="panel"><h2>5. Warranted continuation of the selection</h2><div id="outcomes" aria-live="polite"></div></section>
+<section class="panel">
+<h2>Reading rule</h2>
+<p>Each cell denotes exactly its listed native states with equal answers to every permitted experiment. A labelled experiment chip gives that class's actual output after that native word. A comparison entry counts native predecessor states, not a visual similarity.</p>
+<p><strong>Within one alternative, all highlighted subsets coexist.</strong> Different alternatives are mutually exclusive native possibilities. A fraction such as 1/2 selects one native member of a two-member class. Selecting the whole class again is a separate, explicit operation.</p>
+<p class="small muted">The current answer can be certain while earlier history is uncertain. Exact origin maps and reused hidden choices remain in memory for subsequent changes. The comparison matrix describes one change; it is not composed as a replacement for those maps.</p>
+<details><summary>Native event transcript and retained histories</summary><ol id="log" class="log"></ol><pre id="retained" class="scroll small"></pre></details>
+</section>
+<section class="panel">
+<h2>Root diagnostic: the same endpoint, a different selection</h2>
+<p>The native equation is z² = t with |t| = 1. The initial coefficient is 1; the initially selected root is +1. These controls specify actual signed quarter-turns of the coefficient.</p>
+<div class="controls"><button id="root-plus">Positive quarter-turn</button><button id="root-minus">Negative quarter-turn</button><button id="root-loop">One positive circuit</button><button id="root-reset">Constant path / reset</button>
+<label>Available evidence<select id="root-evidence"><option value="path">Signed path increments recorded</option><option value="endpoint">Only endpoint coefficient</option></select></label></div>
+<div id="roots"></div>
+<p class="small muted">Signed increments determine the lift. Endpoint-only evidence allows both root matchings. Repeated endpoint measurements do not recover erased winding parity. Actual coefficient samples warrant signed shortest increments only when a native motion bound makes every gap strictly less than a half-turn.</p>
+</section>
+</main>
+<footer>Q198 · A complete finite construction and executable reader. No human usability result is claimed. The accompanying report gives the native derivations, proofs, cost accounting and scope.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const copy=x=>JSON.parse(JSON.stringify(x));
+const symbol=x=>JSON.stringify(x);
+const wordName=w=>w.length?w.map(symbol).join(' · '):'ε';
+const setName=xs=>'{'+xs.map(symbol).join(', ')+'}';
+const sorted=xs=>Array.from(xs).sort();
+const MAIN={states:['1','2','3','4'],output:{'1':0,'2':0,'3':1,'4':1},transitions:{tick:{'1':'3','2':'4','3':'1','4':'2'}}};
+const TRANSFER={states:['p','q','r','s','u','v'],output:{p:0,q:0,r:0,s:0,u:1,v:1},transitions:{a:{p:'r',q:'s',r:'u',s:'v',u:'u',v:'v'},b:{p:'p',q:'q',r:'p',s:'q',u:'u',v:'v'}}};
+let state,rootQuarter=0;
+function node(tag,attrs,...children){
+ const e=document.createElement(tag);
+ for(const [k,v] of Object.entries(attrs||{})){
+  if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+  else if(k==='class')e.className=v;
+  else if(k==='disabled')e.disabled=!!v;
+  else e.setAttribute(k,v);
+ }
+ for(const c of children.flat(Infinity))if(c!==null&&c!==undefined)e.append(c instanceof Node?c:document.createTextNode(String(c)));
+ return e;
+}
+function safe(fn){return (...args)=>{try{$('error').style.display='none';return fn(...args);}catch(e){$('error').textContent=e.message;$('error').style.display='block';throw e;}}}
+function handle(fn){return (...args)=>{try{$('error').style.display='none';fn(...args);}catch(e){$('error').textContent=e.message;$('error').style.display='block';}}}
+function validate(m){
+ if(!m||typeof m!=='object'||Array.isArray(m))throw Error('The native machine must be a JSON record.');
+ if(Object.keys(m).some(k=>!['states','output','transitions','tick'].includes(k)))throw Error('Only native states, outputs and transition tables are accepted.');
+ if(!!m.transitions===!!m.tick)throw Error('Supply exactly one of transitions and tick.');
+ if(!Array.isArray(m.states)||m.states.length>32||m.states.some(s=>typeof s!=='string')||new Set(m.states).size!==m.states.length)throw Error('Use at most 32 distinct string state IDs.');
+ const o=m.output,t=m.transitions||{tick:m.tick},sameKeys=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===m.states.length&&m.states.every(s=>Object.hasOwn(x,s));
+ if(!sameKeys(o))throw Error('The output table must have one entry for every state.');
+ for(const v of Object.values(o))if(v!==null&&!['string','number','boolean'].includes(typeof v)||typeof v==='number'&&!Number.isSafeInteger(v))throw Error('Use strings, booleans, null, or exact safe integers for output symbols; encode other symbols as strings.');
+ if(!t||typeof t!=='object'||Array.isArray(t))throw Error('transitions must be a record indexed by native operation symbols.');
+ for(const [a,f] of Object.entries(t))if(!a||!sameKeys(f)||Object.values(f).some(s=>!m.states.includes(s)))throw Error('Every native operation must be total on the stated native states.');
+ return {states:[...m.states],output:copy(o),transitions:copy(t)};
+}
+function parseNative(text){
+ const withoutStrings=text.replace(/"(?:\\.|[^"\\])*"/g,'');
+ const tokens=withoutStrings.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g)||[];
+ if(tokens.some(t=>! /^-?\d+$/.test(t)||!Number.isSafeInteger(Number(t))))throw Error('Numeric output symbols must use exact safe integer tokens. Encode decimals, fractions, exponents and larger integers as strings.');
+ return JSON.parse(text);
+}
+function evaluate(m,s,w){for(const a of w)s=m.transitions[a][s];return m.output[s];}
+function distinguish(m,p,n,q,actions){
+ const queue=[[p,q,[]]],seen=new Set([JSON.stringify([p,q])]);
+ for(let head=0;head<queue.length;head++){
+  const [x,y,w]=queue[head];
+  if(symbol(m.output[x])!==symbol(n.output[y]))return w;
+  for(const a of actions){
+   const nx=m.transitions[a][x],ny=n.transitions[a][y],k=JSON.stringify([nx,ny]);
+   if(!seen.has(k)){seen.add(k);queue.push([nx,ny,w.concat([a])]);}
+  }
+ }
+ return null;
+}
+function analyze(m,actions){
+ let groups=[];
+ for(const s of m.states){let g=groups.find(x=>symbol(m.output[x[0]])===symbol(m.output[s]));if(g)g.push(s);else groups.push([s]);}
+ let depth=0;
+ while(true){
+  const cls=new Map(groups.flatMap((g,i)=>g.map(s=>[s,i]))),map=new Map();
+  for(const s of m.states){
+   const key=JSON.stringify([symbol(m.output[s]),actions.map(a=>cls.get(m.transitions[a][s]))]);
+   if(!map.has(key))map.set(key,[]);map.get(key).push(s);
+  }
+  const next=[...map.values()];
+  if(next.length===groups.length)break;
+  groups=next;depth++;
+ }
+ const words=new Map([['[]',[]]]);
+ for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){
+  const w=distinguish(m,groups[i][0],m,groups[j][0],actions);
+  if(w===null)throw Error('Internal class certificate failed.');
+  words.set(JSON.stringify(w),w);
+ }
+ const ws=[...words.values()].sort((a,b)=>a.length-b.length||JSON.stringify(a).localeCompare(JSON.stringify(b)));
+ groups=groups.map(sorted).sort((a,b)=>JSON.stringify(ws.map(w=>evaluate(m,a[0],w))).localeCompare(JSON.stringify(ws.map(w=>evaluate(m,b[0],w)))));
+ return {groups,words:ws,depth};
+}
+function commonWords(before,after,actions){
+ const w=new Map([['[]',[]]]),sources=before?[before,after]:[after],points=sources.flatMap((m,i)=>m.states.map(s=>[i,s]));
+ for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){
+  const [mi,p]=points[i],[ni,q]=points[j],v=distinguish(sources[mi],p,sources[ni],q,actions);
+  if(v!==null)w.set(JSON.stringify(v),v);
+ }
+ return [...w.values()].sort((a,b)=>a.length-b.length||JSON.stringify(a).localeCompare(JSON.stringify(b)));
+}
+function ordered(groups,m,words){
+ const out=groups.map(g=>[...g]);
+ if($('layout').value==='names')out.sort((a,b)=>a[0].localeCompare(b[0]));
+ else out.sort((a,b)=>JSON.stringify(words.map(w=>evaluate(m,a[0],w))).localeCompare(JSON.stringify(words.map(w=>evaluate(m,b[0],w)))));
+ return out;
+}
+function options(id,values,preferred){
+ const e=$(id),old=preferred===undefined?e.value:preferred;e.replaceChildren(...values.map(v=>node('option',{value:v},v)));
+ if(values.includes(old))e.value=old;
+}
+function load(m){
+ m=validate(m);state={machine:m,actions:Object.keys(m.transitions).sort(),worlds:null,latents:[{}],selection:null,previous:null,last:null,log:[],reads:0,operations:0,newCoin:1};
+ $('native-json').value=JSON.stringify(m,null,2);
+ render();
+}
+function latentChoices(){
+ const candidates=state.worlds===null?state.latents:state.worlds.map(w=>w.choices),unique=new Map();
+ for(const c of candidates){const entries=Object.entries(c).sort((x,y)=>x[0].localeCompare(y[0]));unique.set(JSON.stringify(entries),Object.fromEntries(entries));}
+ return [...unique.values()];
+}
+function clearSelection(){
+ state.latents=latentChoices();state.worlds=null;state.selection=null;state.previous=null;state.last=null;
+}
+function selected(world,m=state.machine){
+ if(state.selection?.policy==='behavior'){
+  const old=state.selection;
+  return sorted(m.states.filter(s=>distinguish(old.machine,old.members[0],m,s,state.actions)===null));
+ }
+ return sorted(new Set(Object.values(world.lineage).filter(s=>s!==null)));
+}
+function choose(members,policy=$('policy').value){
+ if(!members.length)throw Error('Choose a nonempty current class.');
+ const latents=latentChoices();state.latents=latents;
+ state.selection={machine:copy(state.machine),members:[...members],policy};
+ const maps=policy==='individual'?members.map(s=>[s]):[members];
+ state.worlds=latents.flatMap(c=>maps.map(g=>({lineage:Object.fromEntries(g.map(s=>[s,s])),choices:{...c},epoch:0})));
+ state.previous=null;state.last=null;
+ state.log.push('Selected '+setName(members)+'; '+policyLabel(policy)+'.');
+ render();
+}
+function policyLabel(p){return {cohort:'follow every member',individual:'one unknown member',behavior:'follow the same response behavior'}[p];}
+function mapWorld(w,f){return {lineage:Object.fromEntries(Object.entries(w.lineage).map(([o,s])=>[o,s===null?null:f[s]])),choices:{...w.choices},epoch:w.epoch};}
+function execute(event){
+ const old=copy(state.machine),beforeWorlds=state.worlds?copy(state.worlds):null;
+ let m=copy(old),maps=[],label='',identity=Object.fromEntries(old.states.map(s=>[s,s])),kind=event.kind;
+ if(kind==='act'){
+  if(!Object.hasOwn(m.transitions,event.action))throw Error('Unknown operation.');
+  maps=[{condition:'Known native execution',map:{...m.transitions[event.action]}}];label='Execute '+symbol(event.action);state.operations++;
+ }else if(kind==='retune'){
+  if(!Object.hasOwn(m.transitions,event.action)||!m.states.includes(event.state)||!m.states.includes(event.target))throw Error('Edit existing native states and an existing operation.');
+  const was=m.transitions[event.action][event.state];m.transitions[event.action][event.state]=event.target;
+  maps=[{condition:'Known identity-preserving law edit',map:identity}];label='Edit '+symbol(event.action)+'('+symbol(event.state)+'): '+symbol(was)+' → '+symbol(event.target);
+ }else if(kind==='rename'){
+  const f=event.mapping,values=Object.values(f);
+  if(Object.keys(f).length!==m.states.length||!m.states.every(s=>Object.hasOwn(f,s))||values.some(s=>typeof s!=='string')||new Set(values).size!==m.states.length)throw Error('A rename needs a bijection on all native IDs.');
+  m={states:old.states.map(s=>f[s]),output:Object.fromEntries(old.states.map(s=>[f[s],old.output[s]])),transitions:Object.fromEntries(Object.entries(old.transitions).map(([a,t])=>[a,Object.fromEntries(old.states.map(s=>[f[s],f[t[s]]]))]))};
+  maps=[{condition:'Presentation rename; operations and outputs conjugated',map:copy(f)}];label='Rename '+old.states.map(s=>symbol(s)+'→'+symbol(f[s])).join(', ');
+ }else if(kind==='delete'){
+  const removed=new Set(event.states),survive=m.states.filter(s=>!removed.has(s)),redirect=event.redirect;
+  if([...removed].some(s=>!m.states.includes(s)))throw Error('Cannot delete a nonexistent native state.');
+  if(redirect!==null&&redirect!==undefined&&!survive.includes(redirect))throw Error('The redirect must be a surviving native state.');
+  const ts=Object.create(null);
+  for(const [a,t] of Object.entries(m.transitions)){
+   ts[a]=Object.fromEntries(survive.map(s=>{
+    let dest=t[s];if(removed.has(dest)){if(!survive.includes(redirect))throw Error('An incoming transition needs an explicit surviving redirect.');dest=redirect;}
+    return [s,dest];
+   }));
+  }
+  m={states:survive,output:Object.fromEntries(survive.map(s=>[s,m.output[s]])),transitions:ts};
+  maps=[{condition:'Native deletion, with the specified law repair',map:Object.fromEntries(old.states.map(s=>[s,removed.has(s)?null:s]))}];
+  label='Delete '+setName([...removed])+(survive.length?'; redirect incoming transitions to '+symbol(redirect):'');
+ }else if(kind==='hidden'){
+  if(!state.worlds)throw Error('Select a class first.');
+  if(!Object.hasOwn(m.transitions,event.action))throw Error('Choose an existing operation.');
+  if(typeof event.coin!=='string'||!event.coin)throw Error('Give the reused native choice a key.');
+  const f=[identity,m.transitions[event.action]],expanded=[],bits=new Set();
+  for(const w of state.worlds){
+   const bs=Object.hasOwn(w.choices,event.coin)?[w.choices[event.coin]]:[0,1];
+   for(const bit of bs){bits.add(bit);const nw=mapWorld(w,f[bit]);nw.choices={...nw.choices,[event.coin]:bit};expanded.push(nw);}
+  }
+  state.worlds=expanded;
+  maps=sorted(bits).map(bit=>({condition:symbol(event.coin)+' = '+bit,map:{...f[bit]}}));
+  label='Hidden '+symbol(event.coin)+': zero or one '+symbol(event.action)+'; existing key is reused';
+ }else if(kind==='observe'){
+  if(!state.worlds||state.selection.policy==='behavior')throw Error('A lamp observation requires a selected native member.');
+  if(state.worlds.some(w=>selected(w).length!==1))throw Error('This sensor reads one current state, not an entire cohort.');
+  state.worlds=state.worlds.filter(w=>symbol(m.output[selected(w)[0]])===symbol(event.value));
+  state.reads++;label='Native READ report '+symbol(event.value);
+ }else if(kind==='adopt'){
+  if(!state.worlds||state.selection.policy==='behavior')throw Error('Select native members first.');
+  const groups=analyze(m,state.actions).groups;
+  state.worlds=state.worlds.map(w=>{
+   const s=new Set(selected(w)),g=sorted(groups.filter(x=>x.some(v=>s.has(v))).flat());
+   return {lineage:Object.fromEntries(g.map(v=>[v,v])),choices:{...w.choices},epoch:w.epoch+1};
+  });
+  state.selection.policy='cohort';$('policy').value='cohort';label='Explicitly select whole current classes again; origin epoch restarted';
+ }else throw Error('Unknown event.');
+ if(!['hidden','observe','adopt'].includes(kind)&&state.worlds)state.worlds=state.worlds.map(w=>mapWorld(w,maps[0].map));
+ state.machine=m;state.previous={machine:old,worlds:beforeWorlds};
+ state.last={kind,label,maps,event:copy(event)};state.log.push(label);render();
+}
+function mark(m,g,words,chosen=null,click=false){
+ const chosenSet=new Set(chosen||[]),hits=g.filter(s=>chosenSet.has(s)),e=node('div',{class:'mark'+(hits.length?' live':'')});
+ const title=node('div',{class:'marktitle'},node('strong',{class:'members'},setName(g)));
+ if(click)title.append(node('button',{onclick:handle(()=>choose(g)),'data-select':g.join('|')},'Select this class'));
+ e.append(title,node('div',{class:'words'},words.map(w=>node('span',{class:'word'},wordName(w)+' → '+symbol(evaluate(m,g[0],w))))));
+ if(chosen!==null){
+  e.append(node('div',{class:'small'},hits.length+'/'+g.length+' selected'+(hits.length?': '+setName(hits):'')));
+  e.append(node('div',{class:'bar'},node('div',{class:'fill',style:'width:'+(100*hits.length/g.length)+'%'})));
+ }
+ return e;
+}
+function fillTable(target,headers,rows){
+ target.replaceChildren(node('table',{},node('thead',{},node('tr',{},headers.map(h=>node('th',{},h)))),node('tbody',{},rows.map(r=>node('tr',{},r.map(v=>node('td',{},v)))))));
+}
+function render(){
+ const m=state.machine,analysis=analyze(m,state.actions),old=state.previous?.machine,words=commonWords(old,m,state.actions),groups=ordered(analysis.groups,m,words),actions=Object.keys(m.transitions).sort();
+ $('probe-actions').replaceChildren(...actions.map(a=>{const c=node('input',{type:'checkbox','data-probe':a});c.checked=state.actions.includes(a);c.addEventListener('change',handle(()=>{state.actions=actions.filter(b=>document.querySelector('input[data-probe="'+CSS.escape(b)+'"]').checked);clearSelection();state.log.push('Use changed: experiment symbols '+setName(state.actions)+'; new selection required; native hidden choices retained.');render();}));return node('label',{class:'check'},c,a);}));
+ options('action',actions);options('edit-state',m.states);options('edit-target',m.states);options('delete-state',m.states);updateRedirect();
+ for(const id of ['apply','retune'])$(id).disabled=!m.states.length||!actions.length;
+ $('rename').disabled=!m.states.length;$('delete').disabled=!m.states.length;
+ $('hidden').disabled=!state.selection||!actions.length||!m.states.length;
+ $('adopt').disabled=!state.selection||state.selection.policy==='behavior';$('clear-selection').disabled=!state.selection;
+ fillTable($('native-table'),['Native state','Output',...actions],m.states.map(s=>[s,symbol(m.output[s]),...actions.map(a=>m.transitions[a][s])]));
+ const current=$('current');current.replaceChildren(node('p',{class:'small muted'},groups.length+' derived classes; '+analysis.depth+' strict refinement rounds. Test words are labelled; every mark is computed from the native law.'));
+ if(!groups.length)current.append(node('p',{},'No native states remain.'));
+ for(const g of groups)current.append(mark(m,g,words,null,true));
+ const before=$('before');
+ if(old){
+  $('before-title').textContent='Before the last event';const a=analyze(old,state.actions);
+  before.replaceChildren(node('p',{class:'tag'},state.last.label),...ordered(a.groups,old,words).map(g=>mark(old,g,words)));
+ }else{
+  $('before-title').textContent='Native questions determine the marks';
+  before.replaceChildren(node('p',{},state.actions.length?'Two native states denote one current mark exactly when every finite word over '+setName(state.actions)+' gives the same output.':'Only the current output is requested. Equal current outputs define the selectable classes.'),node('p',{},'A proposed identification is split when a native experiment gives different answers. The actual separating experiments appear on the marks.'),node('p',{},'Choose any current class on the right. The program does not preselect a trajectory.'),node('p',{class:'small muted'},'A selection made after a merge can differ from an earlier selection carried through that merge.'));
+ }
+ $('selection-status').textContent=state.selection?'Selected '+setName(state.selection.members)+' when chosen; '+policyLabel(state.selection.policy)+'. Native reads: '+state.reads+'. Recorded known operations: '+state.operations+'.':'The first figure has been constructed. Select any current class to begin.';
+ renderComparison(words);renderOutcomes(words);renderReports();
+ $('log').replaceChildren(...state.log.map(s=>node('li',{},s)));
+ $('retained').textContent=state.worlds?JSON.stringify(state.worlds,null,2):'No selection is stored. Native latent choices: '+JSON.stringify(state.latents,null,2);
+}
+function updateRedirect(){const s=$('delete-state').value;options('redirect',state.machine.states.filter(v=>v!==s));}
+function renderComparison(words){
+ const target=$('comparison');target.replaceChildren();
+ if(!state.previous){target.append(node('p',{class:'muted'},'Make a native change after construction. Its correspondence will be derived from that change.'));return;}
+ const old=state.previous.machine,m=state.machine,rows=ordered(analyze(old,state.actions).groups,old,words),cols=ordered(analyze(m,state.actions).groups,m,words);
+ if(state.last.kind==='observe'||state.last.kind==='adopt'){target.append(node('p',{},state.last.kind==='observe'?'The native law is unchanged. The supplied report filters possible histories.':'The native law is unchanged. The selection has explicitly been expanded to whole current classes.'));return;}
+ let maps=state.last.maps;
+ if(state.selection?.policy==='behavior'){
+  const matrix=rows.map(g=>cols.map(h=>distinguish(old,g[0],m,h[0],state.actions)===null?'same response function':''));
+  const wrap=node('div',{class:'scroll'});fillTable(wrap,['Old response class',...cols.map(setName)],rows.map((g,i)=>[setName(g),...matrix[i]]));target.append(node('p',{},'For this use, correspondence means equality of every permitted response. It is derived by native pair-graph search, without matching state names.'),wrap);return;
+ }
+ target.append(node('p',{class:'small'},'Each entry counts the old native states with successors in that new class. These are complete alternative native event maps. Do not compose these matrices to update an old selection; the exact subsets below retain its provenance.'));
+ for(let k=0;k<maps.length;k++){
+  if(k)target.append(node('div',{class:'or'},'OR'));
+  const map=maps[k].map,box=node('div',{class:'outcome'},node('strong',{},maps[k].condition));
+  const dead=Object.values(map).some(s=>s===null),headers=['Old class → new class',...cols.map(setName),...(dead?['Deleted']:[])],body=node('tbody',{});
+  for(const g of rows){
+   const tr=node('tr',{},node('th',{},setName(g)));
+   for(const h of cols){
+    const list=g.filter(s=>map[s]!==null&&h.includes(map[s]));
+    tr.append(node('td',{class:list.length?'nonzero':'',title:list.length?'Native sources '+setName(list):'Empty support'},list.length?list.length:'·'));
+   }
+   if(dead){const list=g.filter(s=>map[s]===null);tr.append(node('td',{class:list.length?'dead':''},list.length?list.length:'·'));}
+   body.append(tr);
+  }
+  box.append(node('div',{class:'scroll'},node('table',{},node('thead',{},node('tr',{},headers.map(h=>node('th',{},h)))),body)));
+  box.append(node('p',{class:'small muted'},'Native map: '+old.states.map(s=>symbol(s)+'→'+(map[s]===null?'deleted':symbol(map[s]))).join(', ')));
+  target.append(box);
+ }
+}
+function outcomeData(){
+ if(!state.worlds)return [];
+ const records=new Map();
+ for(const w of state.worlds){
+  const s=selected(w),dead=state.selection.policy==='behavior'?0:Object.values(w.lineage).filter(q=>q===null).length,key=JSON.stringify([s,dead]);
+  if(!records.has(key))records.set(key,{selected:s,dead,histories:0,worlds:[]});
+  const r=records.get(key);r.histories++;r.worlds.push(w);
+ }
+ return [...records.values()];
+}
+function renderOutcomes(words){
+ const target=$('outcomes');target.replaceChildren();
+ if(!state.selection){target.append(node('p',{class:'muted'},'Select a class after the figure is constructed.'));return;}
+ if(!state.worlds.length){target.append(node('p',{class:'dead'},'The supplied evidence is inconsistent: no native history has this report.'));return;}
+ const records=outcomeData(),groups=ordered(analyze(state.machine,state.actions).groups,state.machine,words);
+ target.append(node('p',{},records.length===1?'The current native continuation is certain.':'There are '+records.length+' alternative current continuations. Exactly one alternative is actual.'));
+ target.append(node('p',{class:'small muted'},state.worlds.length+' native histories are retained. Histories agreeing on this current answer are grouped here; they remain distinct in memory when their origin or a reused hidden choice differs.'));
+ for(let i=0;i<records.length;i++){
+  if(i)target.append(node('div',{class:'or'},'OR — another complete possibility'));
+  const r=records[i],box=node('div',{class:'outcome','data-outcome':i});
+  box.append(node('h3',{},'Alternative '+(i+1)+': all selected subsets below coexist'));
+  box.append(node('p',{class:'members','data-current-selection':'true'},'Current native selection '+setName(r.selected)));
+  if(state.selection.policy!=='behavior'){
+   const totals=sorted(new Set(r.worlds.map(w=>Object.values(w.lineage).filter(s=>s!==null).length)));
+   const coalescence=totals.every(n=>n>r.selected.length)?' Multiple native trajectories have coalesced.':totals.some(n=>n>r.selected.length)?' Coalescence is possible in some retained histories.':'';
+   box.append(node('p',{class:'small'},'Live original-state trajectories: '+totals.join(' OR ')+'. Distinct selected current states: '+r.selected.length+'.'+coalescence));
+  }
+  if(!r.selected.length)box.append(node('p',{class:'dead'},state.selection.policy==='behavior'?'No current state realizes the selected response function.':'No selected native state survives.'));
+  for(const g of groups)if(g.some(s=>r.selected.includes(s)))box.append(mark(state.machine,g,words,r.selected));
+  if(r.dead)box.append(node('p',{class:'dead'},r.dead+' selected origin'+(r.dead===1?' has':'s have')+' disappeared.'));
+  box.append(node('p',{class:'small muted'},r.histories+' compatible retained histor'+(r.histories===1?'y':'ies')+' gives this current answer.'));
+  target.append(box);
+ }
+}
+function renderReports(){
+ const div=$('reports');div.replaceChildren();
+ if(!state.worlds||!state.worlds.length){$('report-help').textContent='Select a native member or cohort first.';return;}
+ if(state.selection.policy==='behavior'){$('report-help').textContent='A response-function selection is not a live-state sensor target. Its equality is computed from the native laws.';return;}
+ if(state.worlds.some(w=>selected(w).length!==1)){$('report-help').textContent='This available sensor reads one selected current state. It is not defined for a cohort with multiple live states or a disappeared selection.';return;}
+ const values=new Map();for(const w of state.worlds){const v=state.machine.output[selected(w)[0]];values.set(symbol(v),v);}
+ div.append(node('strong',{},'Add a feasible native READ report:'));
+ for(const [key,value] of values)div.append(node('button',{onclick:handle(()=>execute({kind:'observe',value})),'data-read':key},key));
+ $('report-help').textContent='Choose the report actually obtained in the native model. A READ costs one observation and leaves the state unchanged. If both candidates give the same report, this read does not distinguish them.';
+}
+function renderRoots(){
+ const q=rootQuarter,mod=(n,k)=>((n%k)+k)%k,base=mod(q,4),chosenIndex=mod(q,8),coefficients=['1','i','−1','−i'],values=['+1','(1 + i)/√2','+i','(−1 + i)/√2','−1','(−1 − i)/√2','−i','(1 − i)/√2'];
+ const t=coefficients[base],known=$('root-evidence').value==='path',e=$('roots');e.replaceChildren();
+ e.append(node('p',{},'Current coefficient t = '+t+'. '+(known?'Recorded signed quarter-turns: '+q+'.':'Only the endpoint coefficient is supplied.')));
+ const row=node('div',{class:'rootrow'},...[base,base+4].map(i=>node('span',{class:'rootpoint'+(known&&i===chosenIndex?' chosen':'')},values[i])));
+ e.append(row);
+ if(known)e.append(node('p',{},'The continuously selected root is '+values[chosenIndex]+'. The unordered pair is the two listed exact values.'));
+ else e.append(node('p',{},'Endpoint-only evidence permits the selected root '+values[base]+' OR '+values[base+4]+'. This is one selected root with two possible continuations, not a root splitting into two.'));
+ if(q%4===0)e.append(node('p',{class:'tag'},'At coefficient 1: '+(known?(Math.abs(q/4)%2?'odd winding → −1':'even winding → +1'):'winding parity is unobserved')));
+}
+$('load-main').onclick=handle(()=>load(MAIN));$('load-transfer').onclick=handle(()=>load(TRANSFER));$('load-json').onclick=handle(()=>load(parseNative($('native-json').value)));
+$('policy').onchange=handle(()=>{clearSelection();state.log.push('Selection policy changed; choose a current class; native hidden choices retained.');render();});
+$('layout').onchange=handle(render);
+$('apply').onclick=handle(()=>execute({kind:'act',action:$('action').value}));
+$('retune').onclick=handle(()=>execute({kind:'retune',action:$('action').value,state:$('edit-state').value,target:$('edit-target').value}));
+$('rename').onclick=handle(()=>{const ss=state.machine.states,rr=[...ss].reverse();execute({kind:'rename',mapping:Object.fromEntries(ss.map((s,i)=>[s,rr[i]]))});});
+$('delete-state').onchange=handle(updateRedirect);
+$('delete').onclick=handle(()=>execute({kind:'delete',states:[$('delete-state').value],redirect:$('redirect').value||null}));
+$('adopt').onclick=handle(()=>execute({kind:'adopt'}));$('clear-selection').onclick=handle(()=>{clearSelection();state.log.push('Selection cleared; native hidden choices retained.');render();});
+$('hidden').onclick=handle(()=>execute({kind:'hidden',action:$('action').value,coin:$('coin').value}));
+$('new-coin').onclick=()=>{const used=new Set(latentChoices().flatMap(c=>Object.keys(c)));let key;do{key='c'+(state.newCoin++);}while(used.has(key));$('coin').value=key;};
+$('export').onclick=handle(()=>{const b=new Blob([JSON.stringify({native_machine:state.machine,use_actions:state.actions,selection:state.selection,retained_worlds:state.worlds,latent_assignments:latentChoices(),transcript:state.log},null,2)],{type:'application/json'}),a=node('a',{href:URL.createObjectURL(b),download:'Q198-native-evidence.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);});
+$('root-plus').onclick=()=>{rootQuarter++;renderRoots();};$('root-minus').onclick=()=>{rootQuarter--;renderRoots();};$('root-loop').onclick=()=>{rootQuarter+=4;renderRoots();};$('root-reset').onclick=()=>{rootQuarter=0;renderRoots();};$('root-evidence').onchange=renderRoots;
+window.Q198={analyze,evaluate,distinguish,load,choose,execute,outcomeData,getState:()=>copy(state),main:copy(MAIN),transfer:copy(TRANSFER)};
+load(MAIN);renderRoots();
+</script>
+</body>
+</html>

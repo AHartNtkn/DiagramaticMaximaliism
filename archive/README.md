@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Which of twelve diagram-design submissions closed their claimed class and where general invention remains open | [Reviews and commission audit](docs/research/responses/incorporated/bundle-7d371e0/README.md) |
 | When one edit should involve several inputs, and which native choice a view must carry | [Contextual responses, exact witnesses and viewpoint review](docs/research/responses/incorporated/bundle-6db7bdd/README.md) |
 | What a diagram actually helped its designer discover and what the independent reader saw | [Exploratory algebra figures, chronology and review](docs/research/responses/incorporated/bundle-a8a4411/README.md) |
 | Which design decisions were derived in the proof, perception, notation and comparison results | [Eight original submissions, assessments and frontier decisions](docs/research/responses/incorporated/bundle-28d9e1b/README.md) |

@@ -1,0 +1,70 @@
+{
+  "budget": {
+    "charged": "Every submitted cell item, including repeats and malformed items, consumes one slot. A malformed batch consumes one slot. Initial acquisition consumes the receiving reader role's slots. Attempts after slot 256 are logged and refused.",
+    "comparison": "Comparison roles must receive the same initial information and have separate allowances of 256. Naming roles and enforcing reader separation are procedural responsibilities.",
+    "maximum_charged_requests_per_role": 256,
+    "scope": "Combined across A and B for each named role"
+  },
+  "partial_access": {
+    "condition": "Native name interpretations and the familiar source constructions are withheld initially. These public laws and names are initial non-cell information. Exact native values are fixed by the privately committed complete tables; access is through individually charged literal cell requests.",
+    "law_scope": "The listed laws are true defining laws for the chosen subjects. They are not claimed to characterize a unique labeled table or to disclose the complete native construction.",
+    "native_names": "Element IDs are literal opaque names. Their spelling is not a declared coordinate interpretation or semantic ordering."
+  },
+  "schema_version": 1,
+  "sources": {
+    "A": {
+      "declared_laws": [
+        "For all x,y,z: sum(sum(x,y),z)=sum(x,sum(y,z)); sum(x,y)=sum(y,x).",
+        "There exists an element z such that sum(z,x)=x for all x; for every x there exists y with sum(x,y)=z.",
+        "For all x,y,z: product(product(x,y),z)=product(x,product(y,z)); product(x,y)=product(y,x).",
+        "There exists an element u distinct from the additive neutral element z such that product(u,x)=x for all x; every x distinct from z has a y with product(x,y)=u.",
+        "For all x,y,z: product(x,sum(y,z))=sum(product(x,y),product(x,z)).",
+        "For every x: sum(x,sum(x,x)) equals the additive neutral element."
+      ],
+      "elements": [
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5",
+        "a6",
+        "a7",
+        "a8"
+      ],
+      "operations": {
+        "product": {
+          "arity": 2
+        },
+        "sum": {
+          "arity": 2
+        }
+      }
+    },
+    "B": {
+      "declared_laws": [
+        "For all x,y,z: compose(compose(x,y),z)=compose(x,compose(y,z)).",
+        "There exists an absorbing element z such that compose(z,x)=compose(x,z)=z for every x.",
+        "For every x there exists a unique y satisfying compose(compose(x,y),x)=x and compose(compose(y,x),y)=y.",
+        "For every x: compose(compose(x,x),x)=compose(x,x)."
+      ],
+      "elements": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9"
+      ],
+      "operations": {
+        "compose": {
+          "arity": 2
+        }
+      }
+    }
+  }
+}
