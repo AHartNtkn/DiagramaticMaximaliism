@@ -4,6 +4,8 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [A question suggested by the working figure](bundle-a8a4411/README.md) | Q184 round 03 |
+| [What the mathematics determines in a diagram](bundle-28d9e1b/README.md) | Q182 round 03, Q187 and Q189 round 02, Q193–Q197 |
 | [Where useful readings, marks and practices come from](bundle-24f22dd/README.md) | Q127 round 02, Q128 round 03, Q182/Q184/Q185 round 02 and Q187–Q192 |
 | [Invention from a given subject and what the author supplied](bundle-ed06eeb/README.md) | Q181–Q186 |
 | [Deriving conventions and figures from native evidence](bundle-5b36095/README.md) | Second round of Q128 and Q172–Q180 |

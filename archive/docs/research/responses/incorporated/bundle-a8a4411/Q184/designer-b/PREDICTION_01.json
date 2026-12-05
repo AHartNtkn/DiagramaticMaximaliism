@@ -1,0 +1,62 @@
+{
+  "frozen_utc": "2026-12-05T16:37:59.724759+00:00",
+  "question": "Does the displayed b00 constant-meet/right-pass-through-join behavior extend to all sixteen labels?",
+  "prediction": [
+    {
+      "request": {
+        "operation": "meet",
+        "args": [
+          "b00",
+          "b12"
+        ]
+      },
+      "value": "b00"
+    },
+    {
+      "request": {
+        "operation": "meet",
+        "args": [
+          "b00",
+          "b13"
+        ]
+      },
+      "value": "b00"
+    },
+    {
+      "request": {
+        "operation": "meet",
+        "args": [
+          "b00",
+          "b14"
+        ]
+      },
+      "value": "b00"
+    },
+    {
+      "request": {
+        "operation": "meet",
+        "args": [
+          "b00",
+          "b15"
+        ]
+      },
+      "value": "b00"
+    }
+  ],
+  "judgement": "Pattern extension from twelve aligned meet outputs; explicitly not entailed by the current evidence.",
+  "live_continuations": {
+    "C": {
+      "law_and_evidence_assertions": 9272,
+      "meet_b00_b12": "b00"
+    },
+    "D": {
+      "law_and_evidence_assertions": 9272,
+      "meet_b00_b12": "b12"
+    }
+  },
+  "lawful_models_sha256": {
+    "C": "77d2490384a0e5198b21ce573b9805d471bae94564ab8ffbdbbe10d825096917",
+    "D": "d100fb301ed5a8da8017925dc0aa781a85bfa0e9073fe14b504b82fc3b2baf43"
+  },
+  "why_meet_tests_suffice": "If meet(b00,y)=b00, then commutativity and join absorption give join(y,b00)=join(y,meet(y,b00))=y."
+}

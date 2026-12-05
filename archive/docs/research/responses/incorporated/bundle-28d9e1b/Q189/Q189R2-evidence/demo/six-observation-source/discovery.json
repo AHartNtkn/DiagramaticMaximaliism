@@ -1,0 +1,915 @@
+{
+  "native": {
+    "prime": 2,
+    "names": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "empty": false,
+    "dimension": 3,
+    "origin": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "direction_basis": [
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ]
+    ],
+    "equations": [
+      {
+        "coefficients": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "constant": 0
+      },
+      {
+        "coefficients": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "constant": 0
+      },
+      {
+        "coefficients": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "constant": 0
+      }
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "circuits": [
+    {
+      "id": "c1",
+      "coefficients": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "constant": 0,
+      "support": [
+        "a",
+        "b",
+        "d"
+      ],
+      "arity": 3,
+      "projection_certified": true,
+      "type_arguments": [
+        "a",
+        "b",
+        "d"
+      ],
+      "type": "T1"
+    },
+    {
+      "id": "c2",
+      "coefficients": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "constant": 0,
+      "support": [
+        "a",
+        "c",
+        "f"
+      ],
+      "arity": 3,
+      "projection_certified": true,
+      "type_arguments": [
+        "a",
+        "c",
+        "f"
+      ],
+      "type": "T1"
+    },
+    {
+      "id": "c3",
+      "coefficients": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "constant": 0,
+      "support": [
+        "b",
+        "c",
+        "e"
+      ],
+      "arity": 3,
+      "projection_certified": true,
+      "type_arguments": [
+        "b",
+        "c",
+        "e"
+      ],
+      "type": "T1"
+    },
+    {
+      "id": "c4",
+      "coefficients": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "constant": 0,
+      "support": [
+        "d",
+        "e",
+        "f"
+      ],
+      "arity": 3,
+      "projection_certified": true,
+      "type_arguments": [
+        "d",
+        "e",
+        "f"
+      ],
+      "type": "T1"
+    },
+    {
+      "id": "c5",
+      "coefficients": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "constant": 0,
+      "support": [
+        "a",
+        "b",
+        "e",
+        "f"
+      ],
+      "arity": 4,
+      "projection_certified": true,
+      "type_arguments": [
+        "a",
+        "b",
+        "e",
+        "f"
+      ],
+      "type": "T2"
+    },
+    {
+      "id": "c6",
+      "coefficients": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "constant": 0,
+      "support": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "arity": 4,
+      "projection_certified": true,
+      "type_arguments": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "type": "T2"
+    },
+    {
+      "id": "c7",
+      "coefficients": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "constant": 0,
+      "support": [
+        "b",
+        "c",
+        "d",
+        "f"
+      ],
+      "arity": 4,
+      "projection_certified": true,
+      "type_arguments": [
+        "b",
+        "c",
+        "d",
+        "f"
+      ],
+      "type": "T2"
+    }
+  ],
+  "circuit_count": 7,
+  "annihilator_rank": 3,
+  "bases": [
+    {
+      "circuits": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    },
+    {
+      "circuits": [
+        "c1",
+        "c2",
+        "c4"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    },
+    {
+      "circuits": [
+        "c1",
+        "c2",
+        "c5"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c2",
+        "c6"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c3",
+        "c4"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    },
+    {
+      "circuits": [
+        "c1",
+        "c3",
+        "c5"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c3",
+        "c7"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c4",
+        "c6"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c4",
+        "c7"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c5",
+        "c6"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c5",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c1",
+        "c6",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    },
+    {
+      "circuits": [
+        "c2",
+        "c3",
+        "c6"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c2",
+        "c3",
+        "c7"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c2",
+        "c4",
+        "c5"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c2",
+        "c4",
+        "c7"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c2",
+        "c5",
+        "c6"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c2",
+        "c5",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c2",
+        "c6",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c3",
+        "c4",
+        "c6"
+      ],
+      "incidences": 10,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c3",
+        "c5",
+        "c6"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c3",
+        "c5",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c3",
+        "c6",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c4",
+        "c5",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    },
+    {
+      "circuits": [
+        "c4",
+        "c6",
+        "c7"
+      ],
+      "incidences": 11,
+      "distinct_types": 2
+    }
+  ],
+  "basis_count": 28,
+  "incidence_histogram": {
+    "9": 4,
+    "10": 12,
+    "11": 12
+  },
+  "minimum_incidence": 9,
+  "minimum_bases": [
+    {
+      "circuits": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    },
+    {
+      "circuits": [
+        "c1",
+        "c2",
+        "c4"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    },
+    {
+      "circuits": [
+        "c1",
+        "c3",
+        "c4"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    },
+    {
+      "circuits": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "incidences": 9,
+      "distinct_types": 1
+    }
+  ],
+  "public_kit": {
+    "prime": 2,
+    "allowed_pins": [
+      0,
+      1
+    ],
+    "free_scalar_available": true,
+    "free_scalar_evidence": {
+      "explicit_native_resource": false,
+      "full_coordinate_projection": "a"
+    },
+    "part_types": [
+      {
+        "id": "T1",
+        "arity": 3,
+        "equations": [
+          {
+            "coefficients": [
+              1,
+              1,
+              1
+            ],
+            "constant": 0
+          }
+        ],
+        "hidden_multiplicity_exponent": 0,
+        "provenance": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "permitted_argument_permutations": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "T2",
+        "arity": 4,
+        "equations": [
+          {
+            "coefficients": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "constant": 0
+          }
+        ],
+        "hidden_multiplicity_exponent": 0,
+        "provenance": [
+          "c5",
+          "c6",
+          "c7"
+        ],
+        "permitted_argument_permutations": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            0,
+            3
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "observation_identity": "Equal argument names refer to one native variable; all unlisted coincidences are absent",
+    "scope": "Projection-derived affine parts; each primitive instance has unweighted native tuple semantics"
+  },
+  "one_minimum_assembly": {
+    "names": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "parts": [
+      {
+        "type": "T1",
+        "arguments": [
+          "a",
+          "b",
+          "d"
+        ]
+      },
+      {
+        "type": "T1",
+        "arguments": [
+          "a",
+          "c",
+          "f"
+        ]
+      },
+      {
+        "type": "T1",
+        "arguments": [
+          "b",
+          "c",
+          "e"
+        ]
+      }
+    ],
+    "boundary": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+    ],
+    "preserve_probes": []
+  }
+}

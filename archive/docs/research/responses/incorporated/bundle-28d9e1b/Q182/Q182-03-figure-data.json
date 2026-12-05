@@ -1,0 +1,3752 @@
+{
+  "schema": "q182-03-figure-data-v1",
+  "scenarios": [
+    {
+      "id": "return_two",
+      "native_id": "return_two",
+      "obligation_index": 0,
+      "obligation_count": 1,
+      "n": 13,
+      "map_name": "p",
+      "scope": {
+        "power_laws": [
+          84,
+          140
+        ],
+        "target": {
+          "kind": "forall_exists",
+          "witness": {
+            "kind": "returns",
+            "exponent": 2
+          }
+        },
+        "target_label": "For every lawful p, there exists x with p^2(x) = x.",
+        "enumeration_exhaustive": true
+      },
+      "predicate": {
+        "kind": "returns",
+        "exponent": 2
+      },
+      "predicate_label": "p^2(x) = x",
+      "palette": [
+        {
+          "length": 1,
+          "good": true,
+          "unit_cells": [
+            0
+          ]
+        },
+        {
+          "length": 2,
+          "good": true,
+          "unit_cells": [
+            0,
+            1
+          ]
+        },
+        {
+          "length": 4,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "length": 7,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "witness_free_lengths": [
+        4,
+        7
+      ],
+      "specimen": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "successor_indices": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "source_table": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        },
+        "sha256": "3cfb83c01b5988dfa6882014b65ee0086031a82cb54a1a7a21f7ec7dd6cdc508",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 7,
+            "labels": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "unit_cells": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "unit_cells": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 2,
+            "labels": [
+              11,
+              12
+            ],
+            "unit_cells": [
+              11,
+              12
+            ],
+            "good": true,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [
+          11,
+          12
+        ],
+        "witness_policy": "The full set; no individual state is selected as uniform across models."
+      },
+      "residual": {
+        "start": 13,
+        "nodes": [
+          {
+            "remainder": 13,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 9,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 6,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 5,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 2,
+            "unit_cells": [
+              0,
+              1
+            ],
+            "outgoing_lengths": []
+          },
+          {
+            "remainder": 1,
+            "unit_cells": [
+              0
+            ],
+            "outgoing_lengths": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 13,
+            "to": 9,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 6,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              13
+            ]
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 2,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              9
+            ]
+          },
+          {
+            "from": 6,
+            "to": 2,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              6
+            ]
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              5
+            ]
+          }
+        ],
+        "complete": true,
+        "merge_rule": "Equal residual counts have exactly the same future permitted segments."
+      },
+      "selected_certificate": {
+        "kind": "residual",
+        "selection_rule": "Use every reachable residual and every permitted transition."
+      },
+      "geometry": {
+        "unit_length": 1,
+        "total_units": 13,
+        "measure": "one state per unit of length",
+        "assembly": "exact concatenation without gaps or overlap"
+      },
+      "legend": {
+        "palette": "Every orbit length admitted by the global laws and finite cardinality appears.",
+        "good": "Every state of this length satisfies the displayed point predicate.",
+        "segment": "Labels follow the native successor; the last returns to the first.",
+        "residual": "Each row includes every fitting witness-free segment length.",
+        "zero": "Zero remaining units means exact completion of the finite state set.",
+        "freedom": "State names, cyclic cuts, orbit order, and multiplicities may vary as the native laws permit.",
+        "quantifiers": "Separate panels for separate existentials do not supply one common state."
+      },
+      "additional_model": null
+    },
+    {
+      "id": "return_two_one_law",
+      "native_id": "return_two_one_law",
+      "obligation_index": 0,
+      "obligation_count": 1,
+      "n": 13,
+      "map_name": "p",
+      "scope": {
+        "power_laws": [
+          84
+        ],
+        "target": {
+          "kind": "forall_exists",
+          "witness": {
+            "kind": "returns",
+            "exponent": 2
+          }
+        },
+        "target_label": "For every lawful p, there exists x with p^2(x) = x.",
+        "enumeration_exhaustive": true
+      },
+      "predicate": {
+        "kind": "returns",
+        "exponent": 2
+      },
+      "predicate_label": "p^2(x) = x",
+      "palette": [
+        {
+          "length": 1,
+          "good": true,
+          "unit_cells": [
+            0
+          ]
+        },
+        {
+          "length": 2,
+          "good": true,
+          "unit_cells": [
+            0,
+            1
+          ]
+        },
+        {
+          "length": 3,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "length": 4,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "length": 6,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "length": 7,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "length": 12,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "allowed_lengths": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        12
+      ],
+      "witness_free_lengths": [
+        3,
+        4,
+        6,
+        7,
+        12
+      ],
+      "specimen": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "successor_indices": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "source_table": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        },
+        "sha256": "3cfb83c01b5988dfa6882014b65ee0086031a82cb54a1a7a21f7ec7dd6cdc508",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 7,
+            "labels": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "unit_cells": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "unit_cells": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 2,
+            "labels": [
+              11,
+              12
+            ],
+            "unit_cells": [
+              11,
+              12
+            ],
+            "good": true,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [
+          11,
+          12
+        ],
+        "witness_policy": "The full set; no individual state is selected as uniform across models."
+      },
+      "residual": {
+        "start": 13,
+        "nodes": [
+          {
+            "remainder": 13,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "outgoing_lengths": [
+              3,
+              4,
+              6,
+              7,
+              12
+            ]
+          },
+          {
+            "remainder": 10,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "outgoing_lengths": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          {
+            "remainder": 9,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "outgoing_lengths": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          {
+            "remainder": 7,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "outgoing_lengths": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          {
+            "remainder": 6,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "outgoing_lengths": [
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "remainder": 5,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "outgoing_lengths": [
+              3,
+              4
+            ]
+          },
+          {
+            "remainder": 4,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "outgoing_lengths": [
+              3,
+              4
+            ]
+          },
+          {
+            "remainder": 3,
+            "unit_cells": [
+              0,
+              1,
+              2
+            ],
+            "outgoing_lengths": [
+              3
+            ]
+          },
+          {
+            "remainder": 2,
+            "unit_cells": [
+              0,
+              1
+            ],
+            "outgoing_lengths": []
+          },
+          {
+            "remainder": 1,
+            "unit_cells": [
+              0
+            ],
+            "outgoing_lengths": []
+          },
+          {
+            "remainder": 0,
+            "unit_cells": [],
+            "outgoing_lengths": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 13,
+            "to": 10,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 9,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 7,
+            "length": 6,
+            "removed_interval": [
+              0,
+              6
+            ],
+            "remaining_interval": [
+              6,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 6,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 1,
+            "length": 12,
+            "removed_interval": [
+              0,
+              12
+            ],
+            "remaining_interval": [
+              12,
+              13
+            ]
+          },
+          {
+            "from": 10,
+            "to": 7,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              10
+            ]
+          },
+          {
+            "from": 10,
+            "to": 6,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              10
+            ]
+          },
+          {
+            "from": 10,
+            "to": 4,
+            "length": 6,
+            "removed_interval": [
+              0,
+              6
+            ],
+            "remaining_interval": [
+              6,
+              10
+            ]
+          },
+          {
+            "from": 10,
+            "to": 3,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              10
+            ]
+          },
+          {
+            "from": 9,
+            "to": 6,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 3,
+            "length": 6,
+            "removed_interval": [
+              0,
+              6
+            ],
+            "remaining_interval": [
+              6,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 2,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              9
+            ]
+          },
+          {
+            "from": 7,
+            "to": 4,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              7
+            ]
+          },
+          {
+            "from": 7,
+            "to": 3,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              7
+            ]
+          },
+          {
+            "from": 7,
+            "to": 1,
+            "length": 6,
+            "removed_interval": [
+              0,
+              6
+            ],
+            "remaining_interval": [
+              6,
+              7
+            ]
+          },
+          {
+            "from": 7,
+            "to": 0,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              7
+            ]
+          },
+          {
+            "from": 6,
+            "to": 3,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              6
+            ]
+          },
+          {
+            "from": 6,
+            "to": 2,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              6
+            ]
+          },
+          {
+            "from": 6,
+            "to": 0,
+            "length": 6,
+            "removed_interval": [
+              0,
+              6
+            ],
+            "remaining_interval": [
+              6,
+              6
+            ]
+          },
+          {
+            "from": 5,
+            "to": 2,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              5
+            ]
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              5
+            ]
+          },
+          {
+            "from": 4,
+            "to": 1,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              4
+            ]
+          },
+          {
+            "from": 4,
+            "to": 0,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              4
+            ]
+          },
+          {
+            "from": 3,
+            "to": 0,
+            "length": 3,
+            "removed_interval": [
+              0,
+              3
+            ],
+            "remaining_interval": [
+              3,
+              3
+            ]
+          }
+        ],
+        "complete": true,
+        "merge_rule": "Equal residual counts have exactly the same future permitted segments."
+      },
+      "selected_certificate": {
+        "kind": "residual",
+        "selection_rule": "Use every reachable residual and every permitted transition."
+      },
+      "geometry": {
+        "unit_length": 1,
+        "total_units": 13,
+        "measure": "one state per unit of length",
+        "assembly": "exact concatenation without gaps or overlap"
+      },
+      "legend": {
+        "palette": "Every orbit length admitted by the global laws and finite cardinality appears.",
+        "good": "Every state of this length satisfies the displayed point predicate.",
+        "segment": "Labels follow the native successor; the last returns to the first.",
+        "residual": "Each row includes every fitting witness-free segment length.",
+        "zero": "Zero remaining units means exact completion of the finite state set.",
+        "freedom": "State names, cyclic cuts, orbit order, and multiplicities may vary as the native laws permit.",
+        "quantifiers": "Separate panels for separate existentials do not supply one common state."
+      },
+      "additional_model": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          6
+        ],
+        "successor_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          6
+        ],
+        "source_table": {
+          "0": 1,
+          "1": 2,
+          "2": 3,
+          "3": 4,
+          "4": 5,
+          "5": 0,
+          "6": 7,
+          "7": 8,
+          "8": 9,
+          "9": 10,
+          "10": 11,
+          "11": 12,
+          "12": 6
+        },
+        "sha256": "ac0742e7e4ba8b819d918fe1681b0179bd1f6b201586bee0437ecb65f8e5d4c2",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 6,
+            "labels": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 7,
+            "labels": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "unit_cells": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [],
+        "witness_policy": "The full set; no individual state is selected as uniform across models.",
+        "role": "An additional operation on the same finite labels satisfying the displayed global laws."
+      }
+    },
+    {
+      "id": "return_two_alternative_law",
+      "native_id": "return_two_alternative_law",
+      "obligation_index": 0,
+      "obligation_count": 1,
+      "n": 13,
+      "map_name": "p",
+      "scope": {
+        "power_laws": [
+          476
+        ],
+        "target": {
+          "kind": "forall_exists",
+          "witness": {
+            "kind": "returns",
+            "exponent": 2
+          }
+        },
+        "target_label": "For every lawful p, there exists x with p^2(x) = x.",
+        "enumeration_exhaustive": true
+      },
+      "predicate": {
+        "kind": "returns",
+        "exponent": 2
+      },
+      "predicate_label": "p^2(x) = x",
+      "palette": [
+        {
+          "length": 1,
+          "good": true,
+          "unit_cells": [
+            0
+          ]
+        },
+        {
+          "length": 2,
+          "good": true,
+          "unit_cells": [
+            0,
+            1
+          ]
+        },
+        {
+          "length": 4,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "length": 7,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "witness_free_lengths": [
+        4,
+        7
+      ],
+      "specimen": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "successor_indices": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "source_table": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        },
+        "sha256": "3cfb83c01b5988dfa6882014b65ee0086031a82cb54a1a7a21f7ec7dd6cdc508",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 7,
+            "labels": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "unit_cells": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "unit_cells": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 2,
+            "labels": [
+              11,
+              12
+            ],
+            "unit_cells": [
+              11,
+              12
+            ],
+            "good": true,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [
+          11,
+          12
+        ],
+        "witness_policy": "The full set; no individual state is selected as uniform across models."
+      },
+      "residual": {
+        "start": 13,
+        "nodes": [
+          {
+            "remainder": 13,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 9,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 6,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 5,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 2,
+            "unit_cells": [
+              0,
+              1
+            ],
+            "outgoing_lengths": []
+          },
+          {
+            "remainder": 1,
+            "unit_cells": [
+              0
+            ],
+            "outgoing_lengths": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 13,
+            "to": 9,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 6,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              13
+            ]
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 2,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              9
+            ]
+          },
+          {
+            "from": 6,
+            "to": 2,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              6
+            ]
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              5
+            ]
+          }
+        ],
+        "complete": true,
+        "merge_rule": "Equal residual counts have exactly the same future permitted segments."
+      },
+      "selected_certificate": {
+        "kind": "residual",
+        "selection_rule": "Use every reachable residual and every permitted transition."
+      },
+      "geometry": {
+        "unit_length": 1,
+        "total_units": 13,
+        "measure": "one state per unit of length",
+        "assembly": "exact concatenation without gaps or overlap"
+      },
+      "legend": {
+        "palette": "Every orbit length admitted by the global laws and finite cardinality appears.",
+        "good": "Every state of this length satisfies the displayed point predicate.",
+        "segment": "Labels follow the native successor; the last returns to the first.",
+        "residual": "Each row includes every fitting witness-free segment length.",
+        "zero": "Zero remaining units means exact completion of the finite state set.",
+        "freedom": "State names, cyclic cuts, orbit order, and multiplicities may vary as the native laws permit.",
+        "quantifiers": "Separate panels for separate existentials do not supply one common state."
+      },
+      "additional_model": null
+    },
+    {
+      "id": "two_separate_witnesses__witness_1",
+      "native_id": "two_separate_witnesses",
+      "obligation_index": 0,
+      "obligation_count": 2,
+      "n": 13,
+      "map_name": "p",
+      "scope": {
+        "power_laws": [
+          84,
+          140
+        ],
+        "target": {
+          "kind": "forall_exists_separately",
+          "witnesses": [
+            {
+              "kind": "returns",
+              "exponent": 2
+            },
+            {
+              "kind": "returns",
+              "exponent": 7
+            }
+          ]
+        },
+        "target_label": "For every lawful p, there exists x1 with p^2(x1) = x1; independently, there exists x2 with p^7(x2) = x2.",
+        "enumeration_exhaustive": true
+      },
+      "predicate": {
+        "kind": "returns",
+        "exponent": 2
+      },
+      "predicate_label": "p^2(x) = x",
+      "palette": [
+        {
+          "length": 1,
+          "good": true,
+          "unit_cells": [
+            0
+          ]
+        },
+        {
+          "length": 2,
+          "good": true,
+          "unit_cells": [
+            0,
+            1
+          ]
+        },
+        {
+          "length": 4,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "length": 7,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "witness_free_lengths": [
+        4,
+        7
+      ],
+      "specimen": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "successor_indices": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "source_table": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        },
+        "sha256": "3cfb83c01b5988dfa6882014b65ee0086031a82cb54a1a7a21f7ec7dd6cdc508",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 7,
+            "labels": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "unit_cells": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "unit_cells": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 2,
+            "labels": [
+              11,
+              12
+            ],
+            "unit_cells": [
+              11,
+              12
+            ],
+            "good": true,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [
+          11,
+          12
+        ],
+        "witness_policy": "The full set; no individual state is selected as uniform across models."
+      },
+      "residual": {
+        "start": 13,
+        "nodes": [
+          {
+            "remainder": 13,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 9,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 6,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 5,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 2,
+            "unit_cells": [
+              0,
+              1
+            ],
+            "outgoing_lengths": []
+          },
+          {
+            "remainder": 1,
+            "unit_cells": [
+              0
+            ],
+            "outgoing_lengths": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 13,
+            "to": 9,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 6,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              13
+            ]
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 2,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              9
+            ]
+          },
+          {
+            "from": 6,
+            "to": 2,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              6
+            ]
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              5
+            ]
+          }
+        ],
+        "complete": true,
+        "merge_rule": "Equal residual counts have exactly the same future permitted segments."
+      },
+      "selected_certificate": {
+        "kind": "residual",
+        "selection_rule": "Use every reachable residual and every permitted transition."
+      },
+      "geometry": {
+        "unit_length": 1,
+        "total_units": 13,
+        "measure": "one state per unit of length",
+        "assembly": "exact concatenation without gaps or overlap"
+      },
+      "legend": {
+        "palette": "Every orbit length admitted by the global laws and finite cardinality appears.",
+        "good": "Every state of this length satisfies the displayed point predicate.",
+        "segment": "Labels follow the native successor; the last returns to the first.",
+        "residual": "Each row includes every fitting witness-free segment length.",
+        "zero": "Zero remaining units means exact completion of the finite state set.",
+        "freedom": "State names, cyclic cuts, orbit order, and multiplicities may vary as the native laws permit.",
+        "quantifiers": "Separate panels for separate existentials do not supply one common state."
+      },
+      "additional_model": null
+    },
+    {
+      "id": "two_separate_witnesses__witness_2",
+      "native_id": "two_separate_witnesses",
+      "obligation_index": 1,
+      "obligation_count": 2,
+      "n": 13,
+      "map_name": "p",
+      "scope": {
+        "power_laws": [
+          84,
+          140
+        ],
+        "target": {
+          "kind": "forall_exists_separately",
+          "witnesses": [
+            {
+              "kind": "returns",
+              "exponent": 2
+            },
+            {
+              "kind": "returns",
+              "exponent": 7
+            }
+          ]
+        },
+        "target_label": "For every lawful p, there exists x1 with p^2(x1) = x1; independently, there exists x2 with p^7(x2) = x2.",
+        "enumeration_exhaustive": true
+      },
+      "predicate": {
+        "kind": "returns",
+        "exponent": 7
+      },
+      "predicate_label": "p^7(x) = x",
+      "palette": [
+        {
+          "length": 1,
+          "good": true,
+          "unit_cells": [
+            0
+          ]
+        },
+        {
+          "length": 2,
+          "good": false,
+          "unit_cells": [
+            0,
+            1
+          ]
+        },
+        {
+          "length": 4,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "length": 7,
+          "good": true,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "witness_free_lengths": [
+        2,
+        4
+      ],
+      "specimen": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "successor_indices": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "source_table": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        },
+        "sha256": "3cfb83c01b5988dfa6882014b65ee0086031a82cb54a1a7a21f7ec7dd6cdc508",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 7,
+            "labels": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "unit_cells": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "good": true,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "unit_cells": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 2,
+            "labels": [
+              11,
+              12
+            ],
+            "unit_cells": [
+              11,
+              12
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "witness_policy": "The full set; no individual state is selected as uniform across models."
+      },
+      "residual": {
+        "start": 13,
+        "nodes": [
+          {
+            "remainder": 13,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 11,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 9,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 7,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 5,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 3,
+            "unit_cells": [
+              0,
+              1,
+              2
+            ],
+            "outgoing_lengths": [
+              2
+            ]
+          },
+          {
+            "remainder": 1,
+            "unit_cells": [
+              0
+            ],
+            "outgoing_lengths": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 13,
+            "to": 11,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 9,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              13
+            ]
+          },
+          {
+            "from": 11,
+            "to": 9,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              11
+            ]
+          },
+          {
+            "from": 11,
+            "to": 7,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              11
+            ]
+          },
+          {
+            "from": 9,
+            "to": 7,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              9
+            ]
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              7
+            ]
+          },
+          {
+            "from": 7,
+            "to": 3,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              7
+            ]
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              5
+            ]
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              5
+            ]
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              3
+            ]
+          }
+        ],
+        "complete": true,
+        "merge_rule": "Equal residual counts have exactly the same future permitted segments."
+      },
+      "selected_certificate": {
+        "kind": "modular",
+        "modulus": 2,
+        "total_residue": 1,
+        "permitted_residues": {
+          "2": 0,
+          "4": 0
+        },
+        "selection_rule": "Least modulus dividing every permitted segment length but not the total."
+      },
+      "geometry": {
+        "unit_length": 1,
+        "total_units": 13,
+        "measure": "one state per unit of length",
+        "assembly": "exact concatenation without gaps or overlap"
+      },
+      "legend": {
+        "palette": "Every orbit length admitted by the global laws and finite cardinality appears.",
+        "good": "Every state of this length satisfies the displayed point predicate.",
+        "segment": "Labels follow the native successor; the last returns to the first.",
+        "residual": "Each row includes every fitting witness-free segment length.",
+        "zero": "Zero remaining units means exact completion of the finite state set.",
+        "freedom": "State names, cyclic cuts, orbit order, and multiplicities may vary as the native laws permit.",
+        "quantifiers": "Separate panels for separate existentials do not supply one common state."
+      },
+      "additional_model": null
+    },
+    {
+      "id": "one_joint_witness",
+      "native_id": "one_joint_witness",
+      "obligation_index": 0,
+      "obligation_count": 1,
+      "n": 13,
+      "map_name": "p",
+      "scope": {
+        "power_laws": [
+          84,
+          140
+        ],
+        "target": {
+          "kind": "forall_exists",
+          "witness": {
+            "kind": "and",
+            "args": [
+              {
+                "kind": "returns",
+                "exponent": 2
+              },
+              {
+                "kind": "returns",
+                "exponent": 7
+              }
+            ]
+          }
+        },
+        "target_label": "For every lawful p, there exists x with (p^2(x) = x and p^7(x) = x).",
+        "enumeration_exhaustive": true
+      },
+      "predicate": {
+        "kind": "and",
+        "args": [
+          {
+            "kind": "returns",
+            "exponent": 2
+          },
+          {
+            "kind": "returns",
+            "exponent": 7
+          }
+        ]
+      },
+      "predicate_label": "(p^2(x) = x and p^7(x) = x)",
+      "palette": [
+        {
+          "length": 1,
+          "good": true,
+          "unit_cells": [
+            0
+          ]
+        },
+        {
+          "length": 2,
+          "good": false,
+          "unit_cells": [
+            0,
+            1
+          ]
+        },
+        {
+          "length": 4,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "length": 7,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "witness_free_lengths": [
+        2,
+        4,
+        7
+      ],
+      "specimen": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "successor_indices": [
+          6,
+          5,
+          4,
+          0,
+          1,
+          3,
+          2,
+          9,
+          10,
+          8,
+          7,
+          12,
+          11
+        ],
+        "source_table": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        },
+        "sha256": "3cfb83c01b5988dfa6882014b65ee0086031a82cb54a1a7a21f7ec7dd6cdc508",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 7,
+            "labels": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "unit_cells": [
+              0,
+              6,
+              2,
+              4,
+              1,
+              5,
+              3
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "unit_cells": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 2,
+            "labels": [
+              11,
+              12
+            ],
+            "unit_cells": [
+              11,
+              12
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [],
+        "witness_policy": "The full set; no individual state is selected as uniform across models."
+      },
+      "residual": {
+        "start": 13,
+        "nodes": [
+          {
+            "remainder": 13,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "outgoing_lengths": [
+              2,
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 11,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ],
+            "outgoing_lengths": [
+              2,
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 9,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "outgoing_lengths": [
+              2,
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 7,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "outgoing_lengths": [
+              2,
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 6,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 5,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 4,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "outgoing_lengths": [
+              2,
+              4
+            ]
+          },
+          {
+            "remainder": 3,
+            "unit_cells": [
+              0,
+              1,
+              2
+            ],
+            "outgoing_lengths": [
+              2
+            ]
+          },
+          {
+            "remainder": 2,
+            "unit_cells": [
+              0,
+              1
+            ],
+            "outgoing_lengths": [
+              2
+            ]
+          },
+          {
+            "remainder": 1,
+            "unit_cells": [
+              0
+            ],
+            "outgoing_lengths": []
+          },
+          {
+            "remainder": 0,
+            "unit_cells": [],
+            "outgoing_lengths": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 13,
+            "to": 11,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 9,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 6,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              13
+            ]
+          },
+          {
+            "from": 11,
+            "to": 9,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              11
+            ]
+          },
+          {
+            "from": 11,
+            "to": 7,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              11
+            ]
+          },
+          {
+            "from": 11,
+            "to": 4,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              11
+            ]
+          },
+          {
+            "from": 9,
+            "to": 7,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 2,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              9
+            ]
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              7
+            ]
+          },
+          {
+            "from": 7,
+            "to": 3,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              7
+            ]
+          },
+          {
+            "from": 7,
+            "to": 0,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              7
+            ]
+          },
+          {
+            "from": 6,
+            "to": 4,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              6
+            ]
+          },
+          {
+            "from": 6,
+            "to": 2,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              6
+            ]
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              5
+            ]
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              5
+            ]
+          },
+          {
+            "from": 4,
+            "to": 2,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              4
+            ]
+          },
+          {
+            "from": 4,
+            "to": 0,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              4
+            ]
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              3
+            ]
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "length": 2,
+            "removed_interval": [
+              0,
+              2
+            ],
+            "remaining_interval": [
+              2,
+              2
+            ]
+          }
+        ],
+        "complete": true,
+        "merge_rule": "Equal residual counts have exactly the same future permitted segments."
+      },
+      "selected_certificate": {
+        "kind": "residual",
+        "selection_rule": "Use every reachable residual and every permitted transition."
+      },
+      "geometry": {
+        "unit_length": 1,
+        "total_units": 13,
+        "measure": "one state per unit of length",
+        "assembly": "exact concatenation without gaps or overlap"
+      },
+      "legend": {
+        "palette": "Every orbit length admitted by the global laws and finite cardinality appears.",
+        "good": "Every state of this length satisfies the displayed point predicate.",
+        "segment": "Labels follow the native successor; the last returns to the first.",
+        "residual": "Each row includes every fitting witness-free segment length.",
+        "zero": "Zero remaining units means exact completion of the finite state set.",
+        "freedom": "State names, cyclic cuts, orbit order, and multiplicities may vary as the native laws permit.",
+        "quantifiers": "Separate panels for separate existentials do not supply one common state."
+      },
+      "additional_model": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          1,
+          0,
+          3,
+          4,
+          5,
+          2,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          6
+        ],
+        "successor_indices": [
+          1,
+          0,
+          3,
+          4,
+          5,
+          2,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          6
+        ],
+        "source_table": {
+          "0": 1,
+          "1": 0,
+          "2": 3,
+          "3": 4,
+          "4": 5,
+          "5": 2,
+          "6": 7,
+          "7": 8,
+          "8": 9,
+          "9": 10,
+          "10": 11,
+          "11": 12,
+          "12": 6
+        },
+        "sha256": "b8879392cf1007cd2fc4dd13f90dd108d1976e0868b991e75939df6554bf2c96",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 2,
+            "labels": [
+              0,
+              1
+            ],
+            "unit_cells": [
+              0,
+              1
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "unit_cells": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 7,
+            "labels": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "unit_cells": [
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [],
+        "witness_policy": "The full set; no individual state is selected as uniform across models.",
+        "role": "An additional operation on the same finite labels satisfying the displayed global laws."
+      }
+    },
+    {
+      "id": "return_two_fresh_case",
+      "native_id": "return_two_fresh_case",
+      "obligation_index": 0,
+      "obligation_count": 1,
+      "n": 13,
+      "map_name": "p",
+      "scope": {
+        "power_laws": [
+          84,
+          140
+        ],
+        "target": {
+          "kind": "forall_exists",
+          "witness": {
+            "kind": "returns",
+            "exponent": 2
+          }
+        },
+        "target_label": "For every lawful p, there exists x with p^2(x) = x.",
+        "enumeration_exhaustive": true
+      },
+      "predicate": {
+        "kind": "returns",
+        "exponent": 2
+      },
+      "predicate_label": "p^2(x) = x",
+      "palette": [
+        {
+          "length": 1,
+          "good": true,
+          "unit_cells": [
+            0
+          ]
+        },
+        {
+          "length": 2,
+          "good": true,
+          "unit_cells": [
+            0,
+            1
+          ]
+        },
+        {
+          "length": 4,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "length": 7,
+          "good": false,
+          "unit_cells": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "witness_free_lengths": [
+        4,
+        7
+      ],
+      "specimen": {
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "successor": [
+          0,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "successor_indices": [
+          0,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          1,
+          2,
+          3
+        ],
+        "source_table": {
+          "0": 0,
+          "1": 4,
+          "2": 5,
+          "3": 6,
+          "4": 7,
+          "5": 8,
+          "6": 9,
+          "7": 10,
+          "8": 11,
+          "9": 12,
+          "10": 1,
+          "11": 2,
+          "12": 3
+        },
+        "sha256": "647c2653320729e06acb73f33e9d961edba623407c08369cb56358a31ed522c9",
+        "cycles": [
+          {
+            "id": "orbit_1",
+            "length": 1,
+            "labels": [
+              0
+            ],
+            "unit_cells": [
+              0
+            ],
+            "good": true,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_2",
+            "length": 4,
+            "labels": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "unit_cells": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_3",
+            "length": 4,
+            "labels": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "unit_cells": [
+              2,
+              5,
+              8,
+              11
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          },
+          {
+            "id": "orbit_4",
+            "length": 4,
+            "labels": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "unit_cells": [
+              3,
+              6,
+              9,
+              12
+            ],
+            "good": false,
+            "cyclic_cut_is_arbitrary": true
+          }
+        ],
+        "witnesses": [
+          0
+        ],
+        "witness_policy": "The full set; no individual state is selected as uniform across models."
+      },
+      "residual": {
+        "start": 13,
+        "nodes": [
+          {
+            "remainder": 13,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 9,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "outgoing_lengths": [
+              4,
+              7
+            ]
+          },
+          {
+            "remainder": 6,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 5,
+            "unit_cells": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "outgoing_lengths": [
+              4
+            ]
+          },
+          {
+            "remainder": 2,
+            "unit_cells": [
+              0,
+              1
+            ],
+            "outgoing_lengths": []
+          },
+          {
+            "remainder": 1,
+            "unit_cells": [
+              0
+            ],
+            "outgoing_lengths": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 13,
+            "to": 9,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              13
+            ]
+          },
+          {
+            "from": 13,
+            "to": 6,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              13
+            ]
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              9
+            ]
+          },
+          {
+            "from": 9,
+            "to": 2,
+            "length": 7,
+            "removed_interval": [
+              0,
+              7
+            ],
+            "remaining_interval": [
+              7,
+              9
+            ]
+          },
+          {
+            "from": 6,
+            "to": 2,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              6
+            ]
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "length": 4,
+            "removed_interval": [
+              0,
+              4
+            ],
+            "remaining_interval": [
+              4,
+              5
+            ]
+          }
+        ],
+        "complete": true,
+        "merge_rule": "Equal residual counts have exactly the same future permitted segments."
+      },
+      "selected_certificate": {
+        "kind": "residual",
+        "selection_rule": "Use every reachable residual and every permitted transition."
+      },
+      "geometry": {
+        "unit_length": 1,
+        "total_units": 13,
+        "measure": "one state per unit of length",
+        "assembly": "exact concatenation without gaps or overlap"
+      },
+      "legend": {
+        "palette": "Every orbit length admitted by the global laws and finite cardinality appears.",
+        "good": "Every state of this length satisfies the displayed point predicate.",
+        "segment": "Labels follow the native successor; the last returns to the first.",
+        "residual": "Each row includes every fitting witness-free segment length.",
+        "zero": "Zero remaining units means exact completion of the finite state set.",
+        "freedom": "State names, cyclic cuts, orbit order, and multiplicities may vary as the native laws permit.",
+        "quantifiers": "Separate panels for separate existentials do not supply one common state."
+      },
+      "additional_model": null
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "names": [
+    "north_beacon",
+    "east_beacon",
+    "south_beacon",
+    "west_beacon",
+    "diagonal_beacon",
+    "b_ns_parity",
+    "b_ew_parity",
+    "b_residual"
+  ],
+  "parts": [
+    {
+      "type": "AuthorA",
+      "arguments": [
+        "north_beacon",
+        "east_beacon",
+        "south_beacon",
+        "west_beacon",
+        "diagonal_beacon"
+      ]
+    },
+    {
+      "type": "Even3",
+      "arguments": [
+        "north_beacon",
+        "south_beacon",
+        "b_ns_parity"
+      ]
+    },
+    {
+      "type": "Even3",
+      "arguments": [
+        "east_beacon",
+        "west_beacon",
+        "b_ew_parity"
+      ]
+    },
+    {
+      "type": "Even3",
+      "arguments": [
+        "b_ns_parity",
+        "b_ew_parity",
+        "b_residual"
+      ]
+    }
+  ],
+  "boundary": [
+    "b_ns_parity",
+    "b_ew_parity",
+    "b_residual"
+  ]
+}

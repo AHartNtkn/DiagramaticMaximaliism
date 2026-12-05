@@ -1,0 +1,7 @@
+# Independent symbolic comparison
+
+The symbolic explorer receives each public schema and exactly the initial requests and literal results used for the corresponding first working sheet. It receives no picture, graphical observation, proposed question, prediction or source-generation rationale. It may construct mathematical notation, sets, sequences, functions, partitions and equations, and perform exact deductions/computations on the records. It is not restricted to unstructured scanning. It may recognize prior mathematics and must attribute that recognition.
+
+Charge the same initial cells to its128-cell budget for each source. Additional requests, including repeats, count against the remainder. Its first substantive conjecture, at least two alternatives and a discriminating uninspected test must be recorded before requesting that result. It may find the same or a different useful question. Complete its selected inquiry and preserve failed ideas. This is a software-agent comparison with unmeasured invention effort, not an elapsed-time or human-performance contest.
+
+Compare afterward: exact initial information, the mathematical reorganization each route introduced, when the query was selected, the prediction and result, additional information requested, and final scope. A diagram is credited only with its actual visible relations and available operations. The symbolic route's ability to reconstruct that relation is reported as a strength, not blocked. Question-first depiction can reuse an explanation only after its derivation cost is included.

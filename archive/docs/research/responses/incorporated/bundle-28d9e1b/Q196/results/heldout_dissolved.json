@@ -1,0 +1,268 @@
+{
+  "format": "Q196-effects-v1",
+  "title": "Charge capacity reduced from two units to one",
+  "goal": "Compare how sequences of native control requests compose and what distinctions between request histories each device retains. Treat the two native devices symmetrically; no physical identification of their controls or stored quantities is supplied.",
+  "protocol_sha256": "4b045f1592de16a24bfaf079276d657cfab120d7b4b8e89c7f574cc89955b362",
+  "input_sha256": "368b31315b17ee66f7235d828d4d15681264715f43cd6449d33730e6cba27156",
+  "probe_bound": 4,
+  "effect_budget": 8,
+  "grounding": [],
+  "left": {
+    "kind": "actions",
+    "source": {
+      "kind": "actions",
+      "states": [
+        "uncharged",
+        "one_unit"
+      ],
+      "primitives": {
+        "pulse": [
+          1,
+          1
+        ],
+        "discharge": [
+          0,
+          0
+        ]
+      },
+      "source_note": "A substantive change of the charge device: capacity is now one unit. State q ranges over {0,1}; pulse sends q to min(1,q+1), and discharge sends q to 0. Each request costs one use. The magnetic orientation device is unchanged."
+    },
+    "size": 3,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        2
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "pulse"
+      ],
+      [
+        "discharge"
+      ]
+    ],
+    "primitive_effects": {
+      "pulse": 1,
+      "discharge": 2
+    },
+    "primitive_basis": [
+      1,
+      2
+    ],
+    "extraction": {
+      "native_table_entries": 4,
+      "compose_calls": 15,
+      "scalar_composition_slots": 30
+    }
+  },
+  "right": {
+    "kind": "actions",
+    "source": {
+      "kind": "actions",
+      "states": [
+        "north",
+        "south"
+      ],
+      "primitives": {
+        "orient_north": [
+          0,
+          0
+        ],
+        "orient_south": [
+          1,
+          1
+        ]
+      },
+      "source_note": "Exact idealized magnetic orientation memory with state N or S. A north-setting field sends either state to N; a south-setting field sends either state to S. Requests act deterministically. States are enumerated N,S."
+    },
+    "size": 3,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        2
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "orient_north"
+      ],
+      [
+        "orient_south"
+      ]
+    ],
+    "primitive_effects": {
+      "orient_north": 1,
+      "orient_south": 2
+    },
+    "primitive_basis": [
+      1,
+      2
+    ],
+    "extraction": {
+      "native_table_entries": 4,
+      "compose_calls": 15,
+      "scalar_composition_slots": 30
+    }
+  },
+  "bridge_search": {
+    "left": {
+      "partitions_tested": 5,
+      "congruences": 3,
+      "paired_stability_checks": 14
+    },
+    "right": {
+      "partitions_tested": 5,
+      "congruences": 3,
+      "paired_stability_checks": 14
+    },
+    "unit_preserving_bijections_tested": 2,
+    "multiplication_tables_tested": 2,
+    "quotient_pairs_tested": 1,
+    "maximum_common_size": 3,
+    "retained_bridges": 2
+  },
+  "bridges": [
+    {
+      "size": 3,
+      "target_table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "left_map": [
+        0,
+        1,
+        2
+      ],
+      "right_map": [
+        0,
+        1,
+        2
+      ],
+      "id": 0,
+      "eligible_letters": [
+        1,
+        2
+      ],
+      "checked_by_length": [],
+      "probes": [],
+      "shortest_length": null,
+      "all_lengths_agree": true,
+      "absence_reason": "Both quotient maps are isomorphisms; all eligible equal-effect probes agree."
+    },
+    {
+      "size": 3,
+      "target_table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "left_map": [
+        0,
+        1,
+        2
+      ],
+      "right_map": [
+        0,
+        2,
+        1
+      ],
+      "id": 1,
+      "eligible_letters": [
+        1,
+        2
+      ],
+      "checked_by_length": [],
+      "probes": [],
+      "shortest_length": null,
+      "all_lengths_agree": true,
+      "absence_reason": "Both quotient maps are isomorphisms; all eligible equal-effect probes agree."
+    }
+  ],
+  "comparison_status": "nontrivial-common-composition",
+  "timings_seconds": {
+    "extraction": 4.588800038618501e-05,
+    "bridges": 4.475599962461274e-05,
+    "probes": 3.3149990485981107e-06,
+    "total": 9.395899905939586e-05
+  }
+}

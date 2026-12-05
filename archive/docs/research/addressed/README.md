@@ -1,5 +1,9 @@
 # Addressed research
 
+[Which question arose while drawing and which facts the initial sheet already implied](Q184-round-03.md)
+
+[Which structure makes a witness necessary](Q182-round-03.md) · [What distinctions should a figure retain](Q187-round-02.md) · [What can a locally drawable part express](Q189-round-02.md) · [Where can a reader find a violated global law](Q193.md) · [How can a response to a sketch change the design](Q194.md) · [Which true geometric reading should give way](Q195.md) · [What two accounts of an operation can share](Q196.md) · [How can a reader recover a drawing’s convention](Q197.md)
+
 [What can two proof records identify?](Q127-round-02.md) · [What has to be carried between charts?](Q128-round-03.md) · [What part of an inference must be visible?](Q182-round-02.md) · [How did a designer find a worthwhile question?](Q184-round-02.md) · [What changes when a donor reading changes?](Q185-round-02.md) · [Which residual test deserves a picture?](Q187.md) · [Which choice can the operator make?](Q188.md) · [What must two authors expose at a join?](Q189.md) · [Which incidental grouping can change an action?](Q190.md) · [Can the reader ask a fresh question after delivery?](Q191.md) · [Which reason could a reader reconstruct later?](Q192.md)
 
 [Explanatory arrangements](Q181.md) · [Motion as evidence for an equation](Q182.md) · [The alternatives around one allocation](Q183.md) · [What an ordered permission grid reveals](Q184.md) · [Which donor inference to reuse](Q185.md) · [When marks need routing](Q186.md)

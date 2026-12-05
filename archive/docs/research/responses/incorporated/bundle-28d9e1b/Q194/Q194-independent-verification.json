@@ -1,0 +1,364 @@
+{
+  "status": "all assertions passed",
+  "native_system": {
+    "u": [
+      "[R]",
+      "[B]"
+    ],
+    "v": [
+      "[RB]"
+    ],
+    "w": [
+      "[RB]",
+      "[BG]"
+    ],
+    "z": [
+      "[RG]"
+    ],
+    "p": [
+      "[R]+[B]"
+    ]
+  },
+  "token_identity": "distinct tuple positions, even for equal capabilities",
+  "must_quantifiers": "for every realized outcome, some injective assignment",
+  "singleton_program_color_pairs": 15,
+  "finite_demands_per_program": 10,
+  "finite_program_demand_pairs": 50,
+  "modes_checked_per_pair": [
+    "may",
+    "must"
+  ],
+  "larger_demands": "impossible because every outcome has at most two tokens",
+  "singleton_quotients": {
+    "may": {
+      "profiles": {
+        "u": "{R,B}",
+        "v": "{R,B}",
+        "w": "{R,B,G}",
+        "z": "{R,G}",
+        "p": "{R,B}"
+      },
+      "quotient_vertices": [
+        {
+          "profile": "{R,B}",
+          "programs": [
+            "u",
+            "v",
+            "p"
+          ]
+        },
+        {
+          "profile": "{R,G}",
+          "programs": [
+            "z"
+          ]
+        },
+        {
+          "profile": "{R,B,G}",
+          "programs": [
+            "w"
+          ]
+        }
+      ],
+      "cover_arrows": [
+        [
+          "{R,B}",
+          "{R,B,G}"
+        ],
+        [
+          "{R,G}",
+          "{R,B,G}"
+        ]
+      ],
+      "vertex_count": 3,
+      "arrow_count": 2,
+      "path_relation_equals_strict_inclusion": true
+    },
+    "must": {
+      "profiles": {
+        "u": "{}",
+        "v": "{R,B}",
+        "w": "{B}",
+        "z": "{R,G}",
+        "p": "{R,B}"
+      },
+      "quotient_vertices": [
+        {
+          "profile": "{}",
+          "programs": [
+            "u"
+          ]
+        },
+        {
+          "profile": "{B}",
+          "programs": [
+            "w"
+          ]
+        },
+        {
+          "profile": "{R,B}",
+          "programs": [
+            "v",
+            "p"
+          ]
+        },
+        {
+          "profile": "{R,G}",
+          "programs": [
+            "z"
+          ]
+        }
+      ],
+      "cover_arrows": [
+        [
+          "{}",
+          "{B}"
+        ],
+        [
+          "{}",
+          "{R,G}"
+        ],
+        [
+          "{B}",
+          "{R,B}"
+        ]
+      ],
+      "vertex_count": 4,
+      "arrow_count": 3,
+      "path_relation_equals_strict_inclusion": true
+    }
+  },
+  "multiset_frontiers": {
+    "may": {
+      "u": {
+        "maximal_demands": [
+          "B",
+          "R"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "B",
+          "R"
+        ],
+        "downward_closure_verified": true
+      },
+      "v": {
+        "maximal_demands": [
+          "B",
+          "R"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "B",
+          "R"
+        ],
+        "downward_closure_verified": true
+      },
+      "w": {
+        "maximal_demands": [
+          "G",
+          "B",
+          "R"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "G",
+          "B",
+          "R"
+        ],
+        "downward_closure_verified": true
+      },
+      "z": {
+        "maximal_demands": [
+          "G",
+          "R"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "G",
+          "R"
+        ],
+        "downward_closure_verified": true
+      },
+      "p": {
+        "maximal_demands": [
+          "R+B"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "B",
+          "R",
+          "R+B"
+        ],
+        "downward_closure_verified": true
+      }
+    },
+    "must": {
+      "u": {
+        "maximal_demands": [
+          "empty"
+        ],
+        "all_feasible_demands": [
+          "empty"
+        ],
+        "downward_closure_verified": true
+      },
+      "v": {
+        "maximal_demands": [
+          "B",
+          "R"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "B",
+          "R"
+        ],
+        "downward_closure_verified": true
+      },
+      "w": {
+        "maximal_demands": [
+          "B"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "B"
+        ],
+        "downward_closure_verified": true
+      },
+      "z": {
+        "maximal_demands": [
+          "G",
+          "R"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "G",
+          "R"
+        ],
+        "downward_closure_verified": true
+      },
+      "p": {
+        "maximal_demands": [
+          "R+B"
+        ],
+        "all_feasible_demands": [
+          "empty",
+          "B",
+          "R",
+          "R+B"
+        ],
+        "downward_closure_verified": true
+      }
+    }
+  },
+  "rival_figure_failures": [
+    {
+      "wrong_reading": "Use the may profile as a guarantee",
+      "program": "u",
+      "demand": "B",
+      "wrong_answer": true,
+      "correct_answer": false,
+      "counterexample_outcome": "[R]"
+    },
+    {
+      "wrong_reading": "Use the must profile to deny every possibility",
+      "program": "u",
+      "demand": "R",
+      "wrong_answer": false,
+      "correct_answer": true,
+      "witness_outcome": "[R]"
+    },
+    {
+      "wrong_reading": "Use singleton-profile equality for joint demand R+B",
+      "equal_singleton_profiles": [
+        "v",
+        "p"
+      ],
+      "joint_may_answers": {
+        "v": false,
+        "p": true
+      },
+      "joint_must_answers": {
+        "v": false,
+        "p": true
+      }
+    },
+    {
+      "wrong_reading": "Spend one [RB] token twice",
+      "outcome": "[RB]",
+      "demand": "R+B",
+      "wrong_answer": true,
+      "correct_answer": false
+    }
+  ],
+  "restricted_encounter": {
+    "allowed_singleton_probes": [
+      [
+        "v",
+        "R"
+      ],
+      [
+        "v",
+        "B"
+      ],
+      [
+        "v",
+        "G"
+      ],
+      [
+        "z",
+        "R"
+      ],
+      [
+        "z",
+        "B"
+      ],
+      [
+        "z",
+        "G"
+      ],
+      [
+        "p",
+        "R"
+      ],
+      [
+        "p",
+        "B"
+      ],
+      [
+        "p",
+        "G"
+      ]
+    ],
+    "may_and_must_transcripts_identical": true,
+    "full_scope_separating_probes": [
+      [
+        "u",
+        "R"
+      ],
+      [
+        "u",
+        "B"
+      ],
+      [
+        "w",
+        "R"
+      ],
+      [
+        "w",
+        "G"
+      ]
+    ],
+    "single_unlabelled_channel_for_both_possible": false,
+    "reason": "The channel would need both values at u with demand B.",
+    "two_labelled_channels_possible": true,
+    "additional_separating_encounter": {
+      "program": "u",
+      "requested_color": "B",
+      "inspected_outcome": "[R]",
+      "may_policy_still_accepts_program": true,
+      "must_policy_still_accepts_program": false
+    },
+    "one_informative_binary_answer_separates_these_two_policies": true
+  }
+}

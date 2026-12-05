@@ -1,0 +1,58 @@
+{
+  "title": "A coarse no-op class with unresolved native action choice",
+  "goal": "Compare whether a coarse no-op can be omitted; retain all primitive choices with that coarse effect.",
+  "left": {
+    "kind": "actions",
+    "states": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "primitives": {
+      "advance_0": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "advance_1": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "advance_2": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "advance_3": [
+        3,
+        0,
+        1,
+        2
+      ]
+    },
+    "source_note": "A cyclic four-state register. Each advance a=0,1,2,3 is available as one explicit primitive request, including the request advance zero."
+  },
+  "right": {
+    "kind": "actions",
+    "states": [
+      0,
+      1
+    ],
+    "primitives": {
+      "toggle_0": [
+        0,
+        1
+      ],
+      "toggle_1": [
+        1,
+        0
+      ]
+    },
+    "source_note": "A cyclic two-state register with explicit zero and one advances as primitive requests."
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "native": {
+    "prime": 2,
+    "names": [
+      "w",
+      "x",
+      "y",
+      "z"
+    ],
+    "empty": false,
+    "dimension": 3,
+    "origin": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "direction_basis": [
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "equations": [
+      {
+        "coefficients": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "constant": 0
+      }
+    ],
+    "rows": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "circuits": [
+    {
+      "id": "c1",
+      "coefficients": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "constant": 0,
+      "support": [
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "arity": 4,
+      "projection_certified": true,
+      "type_arguments": [
+        "w",
+        "x",
+        "y",
+        "z"
+      ],
+      "type": "T1"
+    }
+  ],
+  "circuit_count": 1,
+  "annihilator_rank": 1,
+  "bases": [
+    {
+      "circuits": [
+        "c1"
+      ],
+      "incidences": 4,
+      "distinct_types": 1
+    }
+  ],
+  "basis_count": 1,
+  "incidence_histogram": {
+    "4": 1
+  },
+  "minimum_incidence": 4,
+  "minimum_bases": [
+    {
+      "circuits": [
+        "c1"
+      ],
+      "incidences": 4,
+      "distinct_types": 1
+    }
+  ],
+  "public_kit": {
+    "prime": 2,
+    "allowed_pins": [],
+    "free_scalar_available": true,
+    "free_scalar_evidence": {
+      "explicit_native_resource": false,
+      "full_coordinate_projection": "w"
+    },
+    "part_types": [
+      {
+        "id": "T1",
+        "arity": 4,
+        "equations": [
+          {
+            "coefficients": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "constant": 0
+          }
+        ],
+        "hidden_multiplicity_exponent": 0,
+        "provenance": [
+          "c1"
+        ],
+        "permitted_argument_permutations": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            0,
+            3
+          ],
+          [
+            1,
+            2,
+            3,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            2
+          ],
+          [
+            1,
+            3,
+            2,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            3
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            1,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            0,
+            2
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ]
+      }
+    ],
+    "observation_identity": "Equal argument names refer to one native variable; all unlisted coincidences are absent",
+    "scope": "Projection-derived affine parts; each primitive instance has unweighted native tuple semantics"
+  },
+  "one_minimum_assembly": {
+    "names": [
+      "w",
+      "x",
+      "y",
+      "z"
+    ],
+    "parts": [
+      {
+        "type": "T1",
+        "arguments": [
+          "w",
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    ],
+    "boundary": [
+      "w",
+      "x",
+      "y",
+      "z"
+    ],
+    "preserve_probes": []
+  }
+}

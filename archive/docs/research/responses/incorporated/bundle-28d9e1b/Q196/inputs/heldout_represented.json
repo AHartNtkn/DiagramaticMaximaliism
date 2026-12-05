@@ -1,0 +1,43 @@
+{
+  "title": "The charge and orientation memories in renamed native coordinates",
+  "goal": "Compare how sequences of native control requests compose and what distinctions between request histories each device retains. Treat the two native devices symmetrically; no physical identification of their controls or stored quantities is supplied.",
+  "left": {
+    "kind": "actions",
+    "states": [
+      "gap_zero",
+      "gap_one",
+      "gap_two"
+    ],
+    "primitives": {
+      "restore_gap": [
+        2,
+        2,
+        2
+      ],
+      "lower_gap": [
+        0,
+        0,
+        1
+      ]
+    },
+    "source_note": "The same charge memory, using remaining capacity z=2-q instead of charge q. State gap_zero means q=2, gap_one means q=1, and gap_two means q=0. The request formerly called pulse is now lower_gap and sends z to max(0,z-1). The request formerly called discharge is now restore_gap and sends z to 2. Both native request names and their enumeration order have changed; each still costs one use."
+  },
+  "right": {
+    "kind": "actions",
+    "states": [
+      "bearing_beta",
+      "bearing_alpha"
+    ],
+    "primitives": {
+      "write_beta": [
+        0,
+        0
+      ],
+      "write_alpha": [
+        1,
+        1
+      ]
+    },
+    "source_note": "The same magnetic orientation memory. The former state S is renamed bearing_beta and is now listed first; the former state N is renamed bearing_alpha and is listed second. The former orient_south request is write_beta; the former orient_north request is write_alpha. Both are constant transformations, and both still cost one use. These are changes within the native description, with no dictionary to charge requests supplied."
+  }
+}

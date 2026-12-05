@@ -1,0 +1,38 @@
+{
+  "elements": ["base", "anchor", "left", "right", "top"],
+  "operations": {
+    "meet": {
+      "arity": 2,
+      "table": [
+        ["base", "base", "base", "base", "base"],
+        ["base", "anchor", "base", "base", "anchor"],
+        ["base", "base", "left", "left", "left"],
+        ["base", "base", "left", "right", "right"],
+        ["base", "anchor", "left", "right", "top"]
+      ]
+    },
+    "join": {
+      "arity": 2,
+      "table": [
+        ["base", "anchor", "left", "right", "top"],
+        ["anchor", "anchor", "top", "top", "top"],
+        ["left", "top", "left", "right", "top"],
+        ["right", "top", "right", "right", "top"],
+        ["top", "top", "top", "top", "top"]
+      ]
+    }
+  },
+  "laws": ["Meet and join are lattice operations. Names identify values."],
+  "initial": [
+    ["meet", "anchor", "base"],
+    ["meet", "anchor", "anchor"],
+    ["meet", "anchor", "left"],
+    ["meet", "anchor", "right"],
+    ["meet", "anchor", "top"],
+    ["join", "anchor", "base"],
+    ["join", "anchor", "anchor"],
+    ["join", "anchor", "left"],
+    ["join", "anchor", "right"],
+    ["join", "anchor", "top"]
+  ]
+}

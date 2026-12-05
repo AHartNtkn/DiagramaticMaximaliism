@@ -1,0 +1,534 @@
+{
+  "case_id": "archive_routing",
+  "provenance": {
+    "author_role": "independent delegated fresh-case designer",
+    "procedure_status_at_selection": "The parent supplied the fixed procedure before this graph was selected: enumerate native transitions, contrast a witnessed success with a missing continuation, validate the finite scope, then quotient equal offered-output sets and draw the inclusion covers with integer ranks.",
+    "independence_scope": "This source was constructed after that procedure was supplied. It was not used to choose or amend the procedure. The constructor inherited the broader Q194 discussion, including the manufacturing example.",
+    "selection_reason": "Use multi-step directed reachability after an uncertain network configuration, without consumable production tokens, so the supplied procedure must compute continuations from a different native relation.",
+    "evidence_scope": "Constructed finite mathematical case and simulated response policies; no human participants, recognition observations, preference observations, or empirical independence claim.",
+    "initial_check": "A separate Python breadth-first search and set-cover computation produced the expected profiles and cover relations recorded below."
+  },
+  "native_semantics": {
+    "vertices": [
+      "s",
+      "a",
+      "b",
+      "m",
+      "c",
+      "d",
+      "i",
+      "I",
+      "M",
+      "C",
+      "L"
+    ],
+    "start_vertex": "s",
+    "outputs": {
+      "I": "Invoice",
+      "M": "Manifest",
+      "C": "Certificate",
+      "L": "Log"
+    },
+    "output_order": [
+      "I",
+      "M",
+      "C",
+      "L"
+    ],
+    "common_edges": [
+      [
+        "s",
+        "a"
+      ],
+      [
+        "b",
+        "I"
+      ],
+      [
+        "b",
+        "M"
+      ],
+      [
+        "m",
+        "M"
+      ],
+      [
+        "c",
+        "C"
+      ],
+      [
+        "d",
+        "L"
+      ],
+      [
+        "i",
+        "I"
+      ]
+    ],
+    "configuration_extra_edges": {
+      "n0": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "n1": [
+        [
+          "a",
+          "m"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "n2": [
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "d"
+        ]
+      ],
+      "n3": [
+        [
+          "a",
+          "i"
+        ],
+        [
+          "a",
+          "d"
+        ]
+      ]
+    },
+    "modes": {
+      "A": [
+        "n0",
+        "n1"
+      ],
+      "B": [
+        "n1",
+        "n2"
+      ],
+      "G": [
+        "n0",
+        "n2"
+      ],
+      "D": [
+        "n0"
+      ],
+      "E": [
+        "n3"
+      ]
+    },
+    "execution_law": "Select a mode. The environment chooses one permitted configuration, which is observable and remains fixed for the run. Start at s. Each move must follow a common edge or an extra edge of that configuration. Arrival at an output vertex retrieves its named file. There are no other edges, recovery actions, changes of configuration, or assigned probabilities.",
+    "review_scope": "Twenty questions, one for each of the five modes and four individual files. No claim about simultaneous or sequential retrieval of several files is made."
+  },
+  "initial_observation": {
+    "mode": "D",
+    "selected_outputs": [
+      "I",
+      "M"
+    ],
+    "utterance": "These belong together here."
+  },
+  "separating_probe": {
+    "mode": "A",
+    "output": "I",
+    "success_configuration": "n0",
+    "success_path": [
+      "s",
+      "a",
+      "b",
+      "I"
+    ],
+    "failure_configuration": "n1",
+    "failure_reachable_outputs": [
+      "M",
+      "C"
+    ],
+    "question": "Here is a run of A that selected n1. There is no route to the invoice. Does this require removing the invoice from A’s bracket? If it does not, point to what warrants keeping it.",
+    "first_simulated_response": "Keep I, citing the successful path under n0.",
+    "second_simulated_response": "Remove I, citing n1 and its exhaustive reachable-file set {M,C}.",
+    "remaining_ambiguity": "A single response does not determine the other nineteen mode/file judgements or a global intention. Validate the complete finite review scope before advertising its whole table."
+  },
+  "expected_original": {
+    "configuration_reachable_outputs": {
+      "n0": [
+        "I",
+        "M"
+      ],
+      "n1": [
+        "M",
+        "C"
+      ],
+      "n2": [
+        "C",
+        "L"
+      ],
+      "n3": [
+        "I",
+        "L"
+      ]
+    },
+    "some_configuration": {
+      "profiles": {
+        "A": [
+          "I",
+          "M",
+          "C"
+        ],
+        "B": [
+          "M",
+          "C",
+          "L"
+        ],
+        "G": [
+          "I",
+          "M",
+          "C",
+          "L"
+        ],
+        "D": [
+          "I",
+          "M"
+        ],
+        "E": [
+          "I",
+          "L"
+        ]
+      },
+      "quotient_groups": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "G"
+        ],
+        [
+          "D"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "covers": [
+        [
+          [
+            "D"
+          ],
+          [
+            "A"
+          ]
+        ],
+        [
+          [
+            "A"
+          ],
+          [
+            "G"
+          ]
+        ],
+        [
+          [
+            "B"
+          ],
+          [
+            "G"
+          ]
+        ],
+        [
+          [
+            "E"
+          ],
+          [
+            "G"
+          ]
+        ]
+      ],
+      "longest_chain_ranks": {
+        "A": 1,
+        "B": 0,
+        "G": 2,
+        "D": 0,
+        "E": 0
+      }
+    },
+    "every_configuration": {
+      "profiles": {
+        "A": [
+          "M"
+        ],
+        "B": [
+          "C"
+        ],
+        "G": [],
+        "D": [
+          "I",
+          "M"
+        ],
+        "E": [
+          "I",
+          "L"
+        ]
+      },
+      "quotient_groups": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "G"
+        ],
+        [
+          "D"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "covers": [
+        [
+          [
+            "G"
+          ],
+          [
+            "A"
+          ]
+        ],
+        [
+          [
+            "A"
+          ],
+          [
+            "D"
+          ]
+        ],
+        [
+          [
+            "G"
+          ],
+          [
+            "B"
+          ]
+        ],
+        [
+          [
+            "G"
+          ],
+          [
+            "E"
+          ]
+        ]
+      ],
+      "longest_chain_ranks": {
+        "A": 1,
+        "B": 1,
+        "G": 0,
+        "D": 2,
+        "E": 1
+      }
+    }
+  },
+  "changed_law": {
+    "operation": "add_configuration_edge",
+    "configuration": "n2",
+    "edge": [
+      "a",
+      "b"
+    ],
+    "all_other_native_data_unchanged": true
+  },
+  "expected_changed": {
+    "configuration_reachable_outputs": {
+      "n0": [
+        "I",
+        "M"
+      ],
+      "n1": [
+        "M",
+        "C"
+      ],
+      "n2": [
+        "I",
+        "M",
+        "C",
+        "L"
+      ],
+      "n3": [
+        "I",
+        "L"
+      ]
+    },
+    "some_configuration": {
+      "profiles": {
+        "A": [
+          "I",
+          "M",
+          "C"
+        ],
+        "B": [
+          "I",
+          "M",
+          "C",
+          "L"
+        ],
+        "G": [
+          "I",
+          "M",
+          "C",
+          "L"
+        ],
+        "D": [
+          "I",
+          "M"
+        ],
+        "E": [
+          "I",
+          "L"
+        ]
+      },
+      "quotient_groups": [
+        [
+          "A"
+        ],
+        [
+          "B",
+          "G"
+        ],
+        [
+          "D"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "covers": [
+        [
+          [
+            "D"
+          ],
+          [
+            "A"
+          ]
+        ],
+        [
+          [
+            "A"
+          ],
+          [
+            "B",
+            "G"
+          ]
+        ],
+        [
+          [
+            "E"
+          ],
+          [
+            "B",
+            "G"
+          ]
+        ]
+      ],
+      "longest_chain_ranks": {
+        "A": 1,
+        "B": 2,
+        "G": 2,
+        "D": 0,
+        "E": 0
+      }
+    },
+    "every_configuration": {
+      "profiles": {
+        "A": [
+          "M"
+        ],
+        "B": [
+          "M",
+          "C"
+        ],
+        "G": [
+          "I",
+          "M"
+        ],
+        "D": [
+          "I",
+          "M"
+        ],
+        "E": [
+          "I",
+          "L"
+        ]
+      },
+      "quotient_groups": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "D",
+          "G"
+        ],
+        [
+          "E"
+        ]
+      ],
+      "covers": [
+        [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        [
+          [
+            "A"
+          ],
+          [
+            "D",
+            "G"
+          ]
+        ]
+      ],
+      "longest_chain_ranks": {
+        "A": 0,
+        "B": 1,
+        "G": 1,
+        "D": 1,
+        "E": 0
+      },
+      "isolated_quotient_groups": [
+        [
+          "E"
+        ]
+      ],
+      "isolation_reason": "Neither {M}, {M,C}, nor {I,M} is a subset of {I,L}; {I,L} is a subset of none of those three sets."
+    }
+  },
+  "figure_reading": {
+    "badge": "The output belongs to this group’s offered-output set under the stated reviewed reading.",
+    "merged_mode_names": "Equality of reviewed offered-output sets; not equality of network configurations or execution paths.",
+    "arrow": "Strict set inclusion with no displayed set strictly between endpoints.",
+    "upward_path": "Set inclusion.",
+    "missing_path": "Failure of set inclusion, including incomparability; it does not by itself mean no execution exists."
+  },
+  "native_readbacks": [
+    "Original first reading: G permits every individual file that any mode permits, but the successful configuration may depend on the file.",
+    "Original second reading: D retains every file retained by A and also I; G retains no individual file across its two configurations.",
+    "Original first diagram cannot justify promising I under every G configuration: n2 has no I path.",
+    "Original second diagram cannot justify saying I is impossible under A: n0 supplies path s-a-b-I.",
+    "After restoring a-to-b only in n2, the first-reading quotient merges B with G, while the second-reading quotient merges G with D and leaves E incomparable to every other class."
+  ]
+}

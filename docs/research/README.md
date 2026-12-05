@@ -2,25 +2,25 @@
 
 ## Highest priorities
 
-1. **[Discover the mathematical idea and its figure](open/Q187-request-02.md).** If the right concept is a kernel, a boundary, or a new kind of part, knowing how to render it solves only the last part of the problem. This asks what evidence can lead a designer to propose the concept in the first place.
-2. **[Make the relationship visible before the reader knows where to look](open/Q193-request-01.md).** A diagram can encode every answer and still make the reader examine each entry. Success would give the designer a reason to choose an arrangement in which the reader can locate and check a whole pattern.
-3. **[Invent a diagram with someone who cannot yet state the criterion](open/Q194-request-01.md).** Sometimes the user can recognize why a sketch is wrong for their purpose long before they can formalize the desired figure. Success would turn that recognition into a consequential design choice and a drawing the user can use.
-
-For discovery without an assigned question, the highest-payoff speculative ask is an [exploratory figure from which the designer can learn something unexpected](open/Q184-request-03.md).
+1. **[Discover what to inspect and draw](open/Q187-request-03.md).** A subject and a purpose rarely specify the observation that will reveal the reason. Success would take a designer from that starting point to an actual figure without first asking them to invent the decisive test.
+2. **[Create an exploratory figure someone else can use](open/Q184-request-04.md).** When the reader has no question yet, an instrument they can use to form and test their own conjecture would extend what diagrams are for. The decisive test is what the recipient can discover with the figure after its maker leaves.
+3. **[Construct a working model directly from compact laws](open/Q191-request-02.md).** A designer often receives a short definition of an unbounded family. Success would let them build geometry a reader can use on cases and questions chosen later, with a way back to the original mathematics.
+4. **[Let an unfamiliar reader find evidence and work out what it means](open/Q193-request-02.md).** Even an exact figure can need someone to point out both the revealing part and its meaning. Success would give a designer grounds for choosing an arrangement that does some of that work for the reader.
 
 ## All open requests
 
 | Design decision | What a resolution would change |
 | --- | --- |
-| [Discover the missing mathematical idea and its figure](open/Q187-request-02.md) | A designer can propose and test a new distinction or unit when the native description contains no name for it. |
-| [Make a global relationship visible before the reader knows where to look](open/Q193-request-01.md) | Spatial grouping or shape can direct a reader to the mathematical evidence without being told its location. |
-| [Design with someone who can recognize a distinction before they can name it](open/Q194-request-01.md) | A contrast between sketches elicits a mathematical commitment and helps construct a figure beyond either sketch. |
-| [Invent an exploratory diagram that can surprise its designer](open/Q184-request-03.md) | The drawing itself helps suggest a consequential mathematical question or conjecture before its answer is available. |
-| [Discover what a figure should distort or leave out](open/Q195-request-01.md) | The designer can choose which true relations to sacrifice to make an important distinction legible, and let the reader tell which other inferences survive. |
-| [Discover what should count as a reusable part](open/Q189-request-02.md) | Several decompositions of the same object can serve different future constructions. Derive and depict the units and interfaces other authors will need. |
-| [Invent a change of viewpoint a reader can use](open/Q128-request-04.md) | A reader can move between a constituent and a larger structure while knowing which selection, action or inference is being carried over. |
-| [Make visible why an inference has to hold](open/Q182-request-03.md) | A figure shows which aspects of a specimen may vary and why the warranted conclusion survives throughout the promised cases. |
-| [Invent a figure for comparing two mathematical accounts](open/Q196-request-01.md) | Derive what can correspond, which native comparison matters, and how a reader could recognize an actual disagreement through different descriptions. |
-| [Invent a diagram whose meaning a reader can work out](open/Q197-request-01.md) | Derive the visual convention and a revealing introduction together. A new reader can infer an unshown native correspondence without being taught a full dictionary. |
+| [Discover what to inspect and draw](open/Q187-request-03.md) | Start from the native subject and a purpose. Derive the observation that exposes a consequential distinction and the figure through which someone can recover it. |
+| [Invent an exploratory figure someone else can use to discover their own question](open/Q184-request-04.md) | A designer could hand a mathematician an instrument for discovering something neither person selected in advance. |
+| [Construct a working model directly from compact laws](open/Q191-request-02.md) | A single geometric construction would answer later questions about arbitrary legal instances without first expanding a table of solved cases. |
+| [Help a new reader find evidence and discover what it means](open/Q193-request-02.md) | Derive an arrangement in which someone can locate a consequential pattern and learn enough of the convention to draw a fresh native inference. |
+| [Discover the visual reason an inference covers every case](open/Q182-request-04.md) | A designer could produce a visual proof even when they do not start with a classification of possible counterexamples. |
+| [Invent a visual distinction from a correction the sketch cannot express](open/Q194-request-02.md) | A person's concrete counterexample could change the graphical vocabulary even when all the designer's candidate intentions predict the same available answers. |
+| [Discover what should stay identifiable when the subject changes](open/Q198-request-01.md) | A diagram could show whether a selected feature persists, splits or exchanges with another, even when the start and end pictures look identical. |
+| [Design for two conflicting readings of the same selection](open/Q195-request-02.md) | A person could use both readings together and trace the same native witness through their disagreement. |
+| [Invent a reusable part whose interface is missing from the source](open/Q189-request-03.md) | A designer could discover a useful intermediate object even when decomposing the original fields loses the relation. |
+| [Discover on what basis two mathematical accounts can be compared](open/Q196-request-02.md) | The designer could decide which native relationship to depict when the accounts admit several faithful but incompatible comparisons. |
+| [Invent a change of viewpoint that lets a reader keep working](open/Q128-request-04.md) | A reader could move between a constituent and a larger structure while knowing which selection, action or inference carries over. |
 
 [Research plan](plan.md) · [Usable methods](../methods.md) · [Capabilities and limits](coverage.md) · [Submit a response](responses/pending/README.md) · [Reviews and original reports](../../archive/README.md)

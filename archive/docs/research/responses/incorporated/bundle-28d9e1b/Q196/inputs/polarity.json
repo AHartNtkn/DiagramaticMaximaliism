@@ -1,0 +1,88 @@
+{
+  "title": "Even and odd parity \u2014 identical information, different calibrated values",
+  "goal": "Compare whether collecting an additional exact readout can still improve prediction after earlier readouts. Native readout names have no cross-account meaning.",
+  "left": {
+    "kind": "measurements",
+    "worlds": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "readouts": {
+      "row_10": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "row_01": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "row_11": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "source_note": "Linear account: vectors (u,v) in F2^2. Available readings are multiplication by rows (1,0), (0,1), (1,1). Arithmetic is modulo two; readings are exact and nondisturbing."
+  },
+  "right": {
+    "kind": "measurements",
+    "worlds": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "readouts": {
+      "row_10": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "row_01": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "row_11": [
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    "source_note": "Affine readout (u,v) -> 1+u+v, alongside u and v. Outcome labels remain 0 and 1."
+  }
+}

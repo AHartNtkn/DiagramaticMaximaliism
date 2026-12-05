@@ -1,0 +1,2220 @@
+{
+  "format": "Q196-effects-v1",
+  "title": "Quaternion actions and square symmetries",
+  "goal": "Compare sequential effects of reversible transformations and when a continuation can be omitted. No matching action names, center, quotient, or square probe is supplied to the engine.",
+  "protocol_sha256": "4b045f1592de16a24bfaf079276d657cfab120d7b4b8e89c7f574cc89955b362",
+  "input_sha256": "4d580a069a5b62d8c7c005bd171494740e2ae115cfa43ec816941444469c7d61",
+  "probe_bound": 4,
+  "effect_budget": 8,
+  "grounding": [],
+  "left": {
+    "kind": "actions",
+    "source": {
+      "kind": "actions",
+      "states": [
+        "1",
+        "minus_1",
+        "i",
+        "minus_i",
+        "j",
+        "minus_j",
+        "k",
+        "minus_k"
+      ],
+      "primitives": {
+        "minus_1": [
+          1,
+          0,
+          3,
+          2,
+          5,
+          4,
+          7,
+          6
+        ],
+        "i": [
+          2,
+          3,
+          1,
+          0,
+          7,
+          6,
+          4,
+          5
+        ],
+        "minus_i": [
+          3,
+          2,
+          0,
+          1,
+          6,
+          7,
+          5,
+          4
+        ],
+        "j": [
+          4,
+          5,
+          6,
+          7,
+          1,
+          0,
+          3,
+          2
+        ],
+        "minus_j": [
+          5,
+          4,
+          7,
+          6,
+          0,
+          1,
+          2,
+          3
+        ],
+        "k": [
+          6,
+          7,
+          5,
+          4,
+          2,
+          3,
+          1,
+          0
+        ],
+        "minus_k": [
+          7,
+          6,
+          4,
+          5,
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "source_note": "States are unit quaternions \u00b11, \u00b1i, \u00b1j, \u00b1k. Primitive named g sends x to xg. Multiplication uses i\u00b2=j\u00b2=k\u00b2=-1, ij=k, jk=i, ki=j, and a sign reversal for the opposite order. Every nonidentity element-action is available at one primitive-use cost."
+    },
+    "size": 8,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        7,
+        6
+      ],
+      [
+        2,
+        3,
+        1,
+        0,
+        7,
+        6,
+        4,
+        5
+      ],
+      [
+        3,
+        2,
+        0,
+        1,
+        6,
+        7,
+        5,
+        4
+      ],
+      [
+        4,
+        5,
+        6,
+        7,
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        5,
+        4,
+        7,
+        6,
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        6,
+        7,
+        5,
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      [
+        7,
+        6,
+        4,
+        5,
+        3,
+        2,
+        0,
+        1
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        7,
+        6
+      ],
+      [
+        2,
+        3,
+        1,
+        0,
+        6,
+        7,
+        5,
+        4
+      ],
+      [
+        3,
+        2,
+        0,
+        1,
+        7,
+        6,
+        4,
+        5
+      ],
+      [
+        4,
+        5,
+        7,
+        6,
+        1,
+        0,
+        2,
+        3
+      ],
+      [
+        5,
+        4,
+        6,
+        7,
+        0,
+        1,
+        3,
+        2
+      ],
+      [
+        6,
+        7,
+        4,
+        5,
+        3,
+        2,
+        1,
+        0
+      ],
+      [
+        7,
+        6,
+        5,
+        4,
+        2,
+        3,
+        0,
+        1
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "minus_1"
+      ],
+      [
+        "i"
+      ],
+      [
+        "minus_i"
+      ],
+      [
+        "j"
+      ],
+      [
+        "minus_j"
+      ],
+      [
+        "k"
+      ],
+      [
+        "minus_k"
+      ]
+    ],
+    "primitive_effects": {
+      "minus_1": 1,
+      "i": 2,
+      "minus_i": 3,
+      "j": 4,
+      "minus_j": 5,
+      "k": 6,
+      "minus_k": 7
+    },
+    "primitive_basis": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "extraction": {
+      "native_table_entries": 56,
+      "compose_calls": 120,
+      "scalar_composition_slots": 960
+    }
+  },
+  "right": {
+    "kind": "actions",
+    "source": {
+      "kind": "actions",
+      "states": [
+        "vertex_0",
+        "vertex_1",
+        "vertex_2",
+        "vertex_3"
+      ],
+      "primitives": {
+        "r1": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "r2": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "r3": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "s": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "r1s": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "r2s": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "r3s": [
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "source_note": "Vertices are residue classes v modulo four in cyclic order. The independently named native action r^a s^b sends v to a+(-1)^b v modulo four. Every nonidentity square symmetry is available at one primitive-use cost. Execution of u then v means function v after function u."
+    },
+    "size": 8,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        3,
+        0
+      ],
+      [
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        3,
+        2
+      ],
+      [
+        2,
+        1,
+        0,
+        3
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        2,
+        3,
+        0,
+        7,
+        4,
+        5,
+        6
+      ],
+      [
+        2,
+        3,
+        0,
+        1,
+        6,
+        7,
+        4,
+        5
+      ],
+      [
+        3,
+        0,
+        1,
+        2,
+        5,
+        6,
+        7,
+        4
+      ],
+      [
+        4,
+        5,
+        6,
+        7,
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        5,
+        6,
+        7,
+        4,
+        3,
+        0,
+        1,
+        2
+      ],
+      [
+        6,
+        7,
+        4,
+        5,
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        7,
+        4,
+        5,
+        6,
+        1,
+        2,
+        3,
+        0
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "r1"
+      ],
+      [
+        "r2"
+      ],
+      [
+        "r3"
+      ],
+      [
+        "s"
+      ],
+      [
+        "r1s"
+      ],
+      [
+        "r2s"
+      ],
+      [
+        "r3s"
+      ]
+    ],
+    "primitive_effects": {
+      "r1": 1,
+      "r2": 2,
+      "r3": 3,
+      "s": 4,
+      "r1s": 5,
+      "r2s": 6,
+      "r3s": 7
+    },
+    "primitive_basis": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "extraction": {
+      "native_table_entries": 28,
+      "compose_calls": 120,
+      "scalar_composition_slots": 480
+    }
+  },
+  "bridge_search": {
+    "left": {
+      "partitions_tested": 4140,
+      "congruences": 6,
+      "paired_stability_checks": 10828
+    },
+    "right": {
+      "partitions_tested": 4140,
+      "congruences": 6,
+      "paired_stability_checks": 9550
+    },
+    "unit_preserving_bijections_tested": 5046,
+    "multiplication_tables_tested": 6,
+    "quotient_pairs_tested": 2,
+    "maximum_common_size": 4,
+    "retained_bridges": 6
+  },
+  "bridges": [
+    {
+      "size": 4,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "left_map": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "right_map": [
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        2,
+        3
+      ],
+      "id": 0,
+      "eligible_letters": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 4,
+          "prefix_pairs": 4,
+          "eligible_prefix_pairs": 1,
+          "lift_evaluations": 2,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 16,
+          "prefix_pairs": 32,
+          "eligible_prefix_pairs": 8,
+          "lift_evaluations": 28,
+          "different_answer_sets": 2
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            2,
+            2
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "2": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "2": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "2": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "2": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            3
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "3": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "3": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "3": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "3": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    },
+    {
+      "size": 4,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "left_map": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "right_map": [
+        0,
+        1,
+        0,
+        1,
+        3,
+        2,
+        3,
+        2
+      ],
+      "id": 1,
+      "eligible_letters": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 4,
+          "prefix_pairs": 4,
+          "eligible_prefix_pairs": 1,
+          "lift_evaluations": 2,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 16,
+          "prefix_pairs": 32,
+          "eligible_prefix_pairs": 8,
+          "lift_evaluations": 28,
+          "different_answer_sets": 2
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            2,
+            2
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "2": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "2": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "2": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "2": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            3
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "3": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "3": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "3": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "3": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    },
+    {
+      "size": 4,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "left_map": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "right_map": [
+        0,
+        2,
+        0,
+        2,
+        1,
+        3,
+        1,
+        3
+      ],
+      "id": 2,
+      "eligible_letters": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 4,
+          "prefix_pairs": 4,
+          "eligible_prefix_pairs": 1,
+          "lift_evaluations": 2,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 16,
+          "prefix_pairs": 32,
+          "eligible_prefix_pairs": 8,
+          "lift_evaluations": 28,
+          "different_answer_sets": 2
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            1
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 2
+              },
+              "native_word": [
+                2,
+                2
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "1": 3
+              },
+              "native_word": [
+                3,
+                3
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "1": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            3
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "3": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "3": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "3": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "3": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    },
+    {
+      "size": 4,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "left_map": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "right_map": [
+        0,
+        2,
+        0,
+        2,
+        3,
+        1,
+        3,
+        1
+      ],
+      "id": 3,
+      "eligible_letters": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 4,
+          "prefix_pairs": 4,
+          "eligible_prefix_pairs": 1,
+          "lift_evaluations": 2,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 16,
+          "prefix_pairs": 32,
+          "eligible_prefix_pairs": 8,
+          "lift_evaluations": 28,
+          "different_answer_sets": 2
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            1
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 2
+              },
+              "native_word": [
+                2,
+                2
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "1": 3
+              },
+              "native_word": [
+                3,
+                3
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "1": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            3
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "3": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "3": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "3": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "3": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    },
+    {
+      "size": 4,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "left_map": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "right_map": [
+        0,
+        3,
+        0,
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "id": 4,
+      "eligible_letters": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 4,
+          "prefix_pairs": 4,
+          "eligible_prefix_pairs": 1,
+          "lift_evaluations": 2,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 16,
+          "prefix_pairs": 32,
+          "eligible_prefix_pairs": 8,
+          "lift_evaluations": 28,
+          "different_answer_sets": 2
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            1
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 2
+              },
+              "native_word": [
+                2,
+                2
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "1": 3
+              },
+              "native_word": [
+                3,
+                3
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "1": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            2,
+            2
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "2": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "2": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "2": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "2": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    },
+    {
+      "size": 4,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      "left_map": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "right_map": [
+        0,
+        3,
+        0,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "id": 5,
+      "eligible_letters": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 4,
+          "prefix_pairs": 4,
+          "eligible_prefix_pairs": 1,
+          "lift_evaluations": 2,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 16,
+          "prefix_pairs": 32,
+          "eligible_prefix_pairs": 8,
+          "lift_evaluations": 28,
+          "different_answer_sets": 2
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            1
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 2
+              },
+              "native_word": [
+                2,
+                2
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "1": 3
+              },
+              "native_word": [
+                3,
+                3
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "1": 7
+              },
+              "native_word": [
+                7,
+                7
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            2,
+            2
+          ],
+          "cut": 0,
+          "common_effect": 0,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "2": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            },
+            {
+              "lifts": {
+                "2": 5
+              },
+              "native_word": [
+                5,
+                5
+              ],
+              "prefix_effect": 0,
+              "full_effect": 1,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "1",
+                "prefix_output": "1",
+                "full_output": "minus_1"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "2": 4
+              },
+              "native_word": [
+                4,
+                4
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "lifts": {
+                "2": 6
+              },
+              "native_word": [
+                6,
+                6
+              ],
+              "prefix_effect": 0,
+              "full_effect": 0,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    }
+  ],
+  "comparison_status": "nontrivial-common-composition",
+  "timings_seconds": {
+    "extraction": 0.00036897500103805214,
+    "bridges": 0.013026244998400216,
+    "probes": 0.0006585420014744159,
+    "total": 0.014053762000912684
+  }
+}

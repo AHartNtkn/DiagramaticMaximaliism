@@ -15,7 +15,15 @@ From native binary operation tables, the designer can [derive the meaning, order
 
 ## How much of the design is given?
 
+When the subject has named operations and the reader has yet to choose a question, [start with a sheet of native observations](../docs/toolkit/insights-from-figures.md#start-with-a-sheet-of-observations-before-choosing-a-question). A copied result can become an argument in the next experiment. Keeping uninspected cells visible gives the reader somewhere to test a conjecture that emerges from the drawing.
+
 Suppose the brief gives native operations and asks for an explanation. The [readings and controls guide](../docs/toolkit/inventing-readings-and-actions.md) derives a complete test for supported kinds of movement and constructs its spatial reading. If the designer does not yet know what mathematical relationship to investigate, the [exploration guide](../docs/toolkit/finding-significant-relations.md) shows experiments that can separate proposed explanations. If several charts have already been proposed, the [model and chart tools](../docs/toolkit/models-and-linked-views.md) can establish which joint readings survive. These entry points put different decisions in the designer’s hands.
+
+A person's example can also leave the intended use unsettled. A flexible stock can offer a product occasionally or on every outcome. The [sketch worksheet](../docs/toolkit/designing-with-sketches.md) asks about a concrete outcome where those purposes disagree and builds the diagram from the reviewed decisions. When the use is already clear, a designer can instead vary what a reader does: changing the permitted experiments can require a different [predictive reading board](../docs/toolkit/inventing-readings-and-actions.md#discover-concepts-from-the-experiments-that-distinguish-them). An unfamiliar resulting convention may need a lesson; the [demonstration method](../docs/toolkit/comparisons-and-conventions.md#how-much-must-a-reader-see-to-identify-a-convention) accepts a finite meet operation and specified meanings of selection and return.
+
+## Decide what a geometric coincidence means
+
+For named quantities and ratio reports, [alignment can expose a contradiction](../docs/toolkit/seeing-structure-and-necessity.md). The off-reference endpoint points back to a cycle whose native ratios fail to multiply to one. For named positions with an anisotropic displacement cost, [a change of coordinates can make lengths represent cost](../docs/toolkit/selective-geometry.md). An apparent equality of drawn lengths now has a different warrant. In a composed affine figure, matching boundary values can instead express a shared constraint; a [public part](../docs/toolkit/inventing-compositional-notation.md#when-a-part-expresses-a-joint-constraint) can preserve every permitted boundary assignment while admitting a different number of private realizations. The input relation and the proposed use determine which of these readings a designer can promise.
 
 ## Which picture does this assignment question need?
 

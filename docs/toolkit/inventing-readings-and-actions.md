@@ -28,3 +28,29 @@ A native change can have several legitimate outcomes. Determine the full set of 
 - **An action on one fixed distribution.** Start with (6,2,4) counters and ask for four in the first outcome. The sum of 12 leaves eight between the other two. On the [nine-slot control](../../archive/docs/research/responses/incorporated/bundle-24f22dd/Q188/reviewer-distribution.svg), place a token at 3 on the upper scale. Read 5 on the lower scale and recover (4,3,5). Every legal endpoint has its own slot. If the intended policy changes the fewest named counts, retain only the slots 2 and 4. Choosing which name goes above the line is an orientation convention; the sums and the available endpoints follow from the mathematics.
 
 These constructions derive coordinates once the completion problem and physical resources are understood. On a new subject, observing several outcomes can reveal a missing distinction. Turning it into an operable mark can still require a designer to find a new quantity, grouping or notion of change. [Operating assumptions and practical design procedure](../../archive/docs/research/responses/incorporated/bundle-24f22dd/Q188/designer-guide.md)
+
+## Discover concepts from the experiments that distinguish them
+
+Suppose two native states give the same reading. Should they occupy the same place in the drawing? Try a permitted action on both and compare again. A common continuation with different observations is a reason to separate the states, and also tells a reader how to expose the difference. For finite deterministic actions and exact observation tables, repeating this split computes the smallest collection of states that preserves every promised future reading.
+
+Two partitions of the resulting states can supply independent axes. Each action must act consistently on each coordinate, and each row–column pair must name exactly one state. A joint observation can then be read *at the intersection* after moving each coordinate. For example, label the twelve pitch classes T0 through T11 and allow a rise of seven semitones and inversion around T0. If the promised reading tests only whether a pitch is even, two classes suffice. If it tests whether the pitch is T0, all twelve are distinguished. The native operations then admit one independent pair of coordinates up to exchange and naming: residues modulo three and modulo four. No named residue or proposed tuning diagram is supplied to the construction.
+
+Generate the reading board and open the resulting HTML locally. Edit the [native actions or readings](../../tools/predictive_figures/example.json) to change the question. Each action column gives one destination state per source, in source order. Observation columns give scalar labels in that same order. The model must be finite and each action total. The program enumerates compatible equivalences, whose number can grow rapidly. It displays the first exact product when one exists. Use `--factor 0` to display the class board, or a positive index to choose another product. [Construction and proof of scope](../../archive/docs/research/addressed/Q187-round-02.md)
+
+```sh
+python3 tools/predictive_figures/draw.py tools/predictive_figures/example.json /tmp/pitches.html
+```
+
+### A symbolic subject with infinitely many possible experiments
+
+Take a rational polynomial. A reader can ask whether its current value at zero vanishes. If the only available operation is differentiation, the future readings are precisely the positions of the zero coefficients. Allow one additional move, replacing f(x) by f(x+1). The same coefficient-support picture would identify (x−1)² and (x−2)². One advance distinguishes them: the former now vanishes at zero, while the latter does not.
+
+Derive a different picture from the laws of the operations. Since differentiation commutes with advance, every finite experiment has the same reading as differentiating j times and then advancing k times. On the initial polynomial that tests whether its j-th derivative vanishes at k. Draw a row per derivative and mark its nonnegative integer roots. Each mark is both a mathematical feature and a prescription for a concrete experiment. Beyond the degree every derivative is identically zero. Empty positions on earlier rows rule out zero for their corresponding experiments. The columns preserve exact shift labels. Their spacing has no metric meaning.
+
+In the [worked figure](../../tools/derivative_readings/example.svg), choose order 1 and shift 2. The filled circle singles out (x−2)². By contrast (x+1)² and (x+2)² have identical boards: these experiments cannot distinguish them. A designer discovered the relevant summary here by proving commutation and recognizing polynomial roots. The native source supplies the legal operations and what may be observed. The figure can guide the reader even when the raw state space is infinite.
+
+From the repository root, use Python with SymPy. The [input](../../tools/derivative_readings/example.json) lists exact coefficients in increasing powers, so `[4,-4,1]` denotes (x−2)². Add `--only-differentiate` to compare the figure for the first operation policy.
+
+```sh
+python3 tools/derivative_readings/draw.py tools/derivative_readings/example.json /tmp/derivative-readings.svg
+```

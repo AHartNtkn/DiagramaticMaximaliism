@@ -1,0 +1,30 @@
+{
+  "title": "Q197: learn the six-dot figure from three observations",
+  "native_modulus": 12,
+  "native_states": [1, 2, 3, 4, 6, 12],
+  "points": [
+    {"id": "A", "x": 0, "y": 0},
+    {"id": "B", "x": 1, "y": 0},
+    {"id": "C", "x": 2, "y": 0},
+    {"id": "D", "x": 0, "y": 1},
+    {"id": "E", "x": 1, "y": 1},
+    {"id": "F", "x": 2, "y": 1}
+  ],
+  "intended_values": [1, 2, 4, 3, 6, 12],
+  "observations": [
+    {"inputs": ["A", "B"], "output": "A"},
+    {"inputs": ["C", "D"], "output": "A"},
+    {"inputs": ["C", "E"], "output": "B"}
+  ],
+  "expected_survivor_counts": [720, 288, 28, 1],
+  "common_native_brief": "The native values are the six positive divisors of 12. You know ordinary divisibility, greatest common divisor (GCD), and least common multiple (LCM). The later work is to name a selected value, locate a named value, and find the GCD or LCM of two selected values.",
+  "learner_contract": "The six dots denote the six positive divisors of 12, each exactly once, by one fixed assignment. Letters identify dots, not numbers. Each observation selects two dots with rings, then fills the dot for their greatest common divisor. No rule relating position to value is promised. Infer the assignment from three observations.",
+  "baseline_formula": "Number columns 0, 1, 2 from left to right and rows 0, 1 from bottom to top. The dot in column c and row r denotes 2^c times 3^r. To find a GCD dot, take the smaller column and smaller row. For an LCM dot, take the larger column and larger row.",
+  "baseline_direct": "The bottom row from left to right denotes 1, 2, 4. The top row denotes 3, 6, 12. Compute a requested GCD or LCM using the integer values, then select its dot. Alternatively, take the smaller column and row for GCD and the larger column and row for LCM.",
+  "baseline_labelled": "Read each printed integer as that dot's value. To find a GCD dot, use the smaller column and smaller row of the two input dots. For an LCM dot, use the larger column and larger row. You may instead compute with the printed integers.",
+  "questions": [
+    {"id": "untouched", "kind": "point", "prompt": "Select the dot for LCM(3, 4). No observation selected or filled this dot.", "answer": "F", "native_answer": 12},
+    {"id": "new_pair", "kind": "point", "prompt": "Predict the filled dot if E and F were selected for a GCD observation.", "answer": "E", "native_answer": 6},
+    {"id": "new_operation", "kind": "point", "prompt": "Select the LCM dot of B and D. LCM was never demonstrated.", "answer": "E", "native_answer": 6}
+  ]
+}

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Q195 · A geometry derived from a quadratic law</title>
+  <style>
+    :root{color-scheme:light;--ink:#142432;--muted:#536575;--line:#ced7dd;--blue:#125e91;--orange:#a34c15;--paper:#fff;--wash:#f3f6f8;--ok:#16653c;--bad:#9c371d}
+    *{box-sizing:border-box}body{margin:0;background:#edf1f4;color:var(--ink);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:28px auto;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:12px}h1{font-size:26px;line-height:1.2;margin:0 0 10px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}p{margin:8px 0}.lead{max-width:82ch;color:var(--muted);margin-bottom:18px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}button,select{font:inherit;border:1px solid #a9b7c1;border-radius:5px;background:#fff;color:var(--ink);padding:7px 10px}button{cursor:pointer}button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #7ab7df;outline-offset:3px}.selection{display:flex;flex-wrap:wrap;gap:10px 25px;margin-bottom:16px}.selection fieldset{border:0;padding:0;margin:0;min-width:0}.selection legend{font-size:13px;font-weight:650;margin-bottom:6px;padding:0}.selection label{font-size:13px}.selection select{max-width:145px;padding:5px 7px}.stroke-key{display:inline-block;width:27px;margin:0 6px 3px 0;border-top:3px solid var(--blue)}.stroke-key.dashed{border-color:var(--orange);border-top-style:dashed}.workbench{display:grid;grid-template-columns:540px minmax(260px,1fr);gap:21px;align-items:start}.plot-scroll{overflow-x:auto;max-width:100%;background:white;border:1px solid var(--line);border-radius:5px}.plot-scroll svg{display:block;width:540px;min-width:540px;height:360px;max-width:none;flex:none}.plot-meta{font-size:13px;color:var(--muted);margin-top:8px}.reading{border-left:3px solid #aebbc5;padding-left:16px;min-width:0}.mode-label{font-size:12px;letter-spacing:.045em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-bottom:6px}.reading table,.source-table{width:100%;border-collapse:collapse;font-size:13px}.reading th,.reading td,.source-table th,.source-table td{text-align:left;padding:6px 5px;border-bottom:1px solid #dde4e9;vertical-align:top;overflow-wrap:anywhere}.reading th,.source-table th{font-weight:600}.reading tbody th{font-weight:500}.reading thead th{font-size:12px}.math{font-family:"Cambria Math","STIX Two Math",Georgia,serif}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.answer{font-size:14px;padding:10px 11px;margin-top:12px;border:1px solid var(--line);border-radius:5px;background:var(--wash)}.answer strong{display:block;margin-bottom:3px}.answer.allowed{border-color:#a8cbb7;background:#f2f9f5}.answer.denied{border-color:#d5b2a6;background:#fcf5f1}.answer.neutral{border-color:var(--line)}.reason{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.legend{font-size:14px;margin-top:18px;border-top:1px solid var(--line);padding-top:13px;max-width:100ch}.key-grid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(250px,1fr);gap:24px;margin-top:22px}.law{font-size:15px;overflow-wrap:anywhere}.caption{font-size:12px;color:var(--muted)}details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);padding:12px;font-size:12px}.error{border:1px solid #b85237;background:#fff3ee;padding:16px}.footnote{margin-top:18px;font-size:12px;color:var(--muted)}
+    @media(max-width:970px){main{margin:12px;padding:18px}.workbench{grid-template-columns:minmax(0,1fr)}.plot-wrap{max-width:542px}.reading{border-left:0;border-top:3px solid #aebbc5;padding:14px 0 0;max-width:700px}.key-grid{grid-template-columns:1fr}}
+    @media print{body{background:white}main{margin:0;border:0;padding:0}.toolbar,.selection,details{display:none}.workbench{grid-template-columns:540px minmax(220px,1fr);gap:14px}h1{font-size:22px}button{color:black}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>A geometry derived from a quadratic law</h1>
+  <p class="lead">Choose two pairs of named points. In energy geometry, squared segment length records the quadratic cost of the displacement. The adjacent exact calculation checks which native comparisons this particular selection permits.</p>
+  <div class="toolbar" role="group" aria-label="Choose the geometry">
+    <button type="button" id="energy-button" aria-pressed="true">Energy geometry</button>
+    <button type="button" id="native-button" aria-pressed="false">Native geometry</button>
+  </div>
+  <div class="selection">
+    <fieldset>
+      <legend><span class="stroke-key" aria-hidden="true"></span>Solid segment</legend>
+      <label for="first-start">From</label> <select id="first-start" aria-label="Solid segment start"></select>
+      <label for="first-end">to</label> <select id="first-end" aria-label="Solid segment end"></select>
+    </fieldset>
+    <fieldset>
+      <legend><span class="stroke-key dashed" aria-hidden="true"></span>Dashed segment</legend>
+      <label for="second-start">From</label> <select id="second-start" aria-label="Dashed segment start"></select>
+      <label for="second-end">to</label> <select id="second-end" aria-label="Dashed segment end"></select>
+    </fieldset>
+  </div>
+  <section class="workbench" aria-label="Diagram and local warrant">
+    <div class="plot-wrap">
+      <div class="plot-scroll" tabindex="0" aria-label="Fixed size plot; scroll horizontally if needed">
+        <svg id="plot" width="540" height="360" viewBox="0 0 540 360" role="img" aria-labelledby="plot-title plot-description">
+          <title id="plot-title">Energy geometry</title>
+          <desc id="plot-description">A diagram of named points and two selected segments.</desc>
+          <g id="plot-content"></g>
+        </svg>
+      </div>
+      <p class="plot-meta" id="plot-meta"></p>
+      <p class="caption" id="mode-certificate"></p>
+      <p class="caption">The plot stays 540 × 360 CSS pixels at 100% browser zoom. It scrolls on a narrow screen; it does not shrink. Grey dotted leaders identify point labels and do not encode costs.</p>
+    </div>
+    <section class="reading" aria-live="polite" aria-atomic="true" aria-label="Exact readings and warrant for the selected segments">
+      <div class="mode-label" id="mode-label"></div>
+      <h2>Selected comparison</h2>
+      <table aria-label="Exact native values for each selected displacement">
+        <thead><tr><th scope="col">Native quantity</th><th scope="col" id="first-heading">Solid</th><th scope="col" id="second-heading">Dashed</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Displacement Δ</th><td id="first-delta" class="mono"></td><td id="second-delta" class="mono"></td></tr>
+          <tr><th scope="row">Cost E = q(Δ)</th><td id="first-energy" class="mono"></td><td id="second-energy" class="mono"></td></tr>
+          <tr><th scope="row">Native length² N</th><td id="first-native" class="mono"></td><td id="second-native" class="mono"></td></tr>
+        </tbody>
+      </table>
+      <div id="task-answer" class="answer"></div>
+      <div id="physical-answer" class="answer"></div>
+      <div id="order-answer" class="answer"></div>
+      <div id="ratio-answer" class="answer"></div>
+      <p class="caption">Exact verdicts use rational arithmetic on the source coordinates and law. The separate resolution check uses the stated endpoint-error bound. Raw pixel equality is not an exact test; use a finite-catalogue equality rule only when it is explicitly certified here.</p>
+    </section>
+  </section>
+  <section class="legend" aria-label="Legend">
+    <h2>Reading the marks</h2>
+    <p id="mode-legend"></p>
+    <p>The task is the displacement cost <span class="math">q(B − A)</span>. It is not the difference <span class="math">q(B) − q(A)</span>. Point identities and the native coordinate key are retained in both views.</p>
+  </section>
+  <section class="key-grid" aria-label="Source law and native coordinate key">
+    <div>
+      <h2>Source law</h2>
+      <p id="source-law" class="law math"></p>
+      <p id="source-id" class="caption"></p>
+      <p class="caption">The renderer uses the supplied point coordinates. It does not choose or factor the transformation. Switching views changes only the supplied geometry and its interpretation.</p>
+    </div>
+    <div>
+      <h2>Native coordinate key</h2>
+      <table class="source-table" aria-label="Exact native coordinate key">
+        <thead><tr><th scope="col">Name</th><th scope="col">x₁</th><th scope="col">x₂</th></tr></thead>
+        <tbody id="source-key"></tbody>
+      </table>
+    </div>
+  </section>
+  <details>
+    <summary>Physical certificate supplied with this figure</summary>
+    <pre id="physical-certificate"></pre>
+  </details>
+  <p class="footnote">Mathematical readback is exact. Browser rasterization, display scale, and the reader’s ability to resolve marks are governed by the separately stated physical assumptions.</p>
+</main>
+<script type="application/json" id="q195-data">{"id": "Q195-elastic-displacement", "status": {"kind": "positive_definite", "rank": 2, "determinant": "1/10000", "native_similarity": false}, "source_sha256": "10132c1c23a08c73726e7e26d25dc7a1be4fab77b73c619349eb9aa9e7d22ca0", "implementation_sha256": "e1e0e79b5976ddd179866cc1c3404cbaf6bd720fca59bd434901620fb69a76dc", "source": {"Q": [["1", "-3"], ["-3", "90001/10000"]], "points": [{"id": "A", "x": ["0", "0"]}, {"id": "B", "x": ["1", "0"]}, {"id": "C", "x": ["300", "100"]}, {"id": "D", "x": ["302", "100"]}, {"id": "E", "x": ["600", "200"]}, {"id": "F", "x": ["601", "200"]}, {"id": "G", "x": ["900", "300"]}, {"id": "H", "x": ["903", "300"]}]}, "chart": {"width": 540, "height": 360, "mode": "energy", "scale": 93.0, "scale_exact": "93", "points": [{"id": "A", "x": 130.5, "y": 319.5, "u": 0.0, "v": 0.0}, {"id": "B", "x": 223.5, "y": 319.5, "u": 1.0, "v": 0.0}, {"id": "C", "x": 130.5, "y": 226.5, "u": 0.0, "v": 1.0}, {"id": "D", "x": 316.5, "y": 226.5, "u": 2.0, "v": 1.0}, {"id": "E", "x": 130.5, "y": 133.5, "u": 0.0, "v": 2.0}, {"id": "F", "x": 223.5, "y": 133.5, "u": 1.0, "v": 2.0}, {"id": "G", "x": 130.5, "y": 40.5, "u": 0.0, "v": 3.0}, {"id": "H", "x": 409.5, "y": 40.5, "u": 3.0, "v": 3.0}], "factor": {"a": "1", "t": "-3", "d": "1/10000"}, "center": [1.5, 1.5], "coordinate_interval_width_at_most": 0.0, "coordinate_interval_width_at_most_exact": "0", "bounds": {"u": ["0", "3"], "v": ["0", "3"]}}, "native": {"width": 540, "height": 360, "mode": "native", "scale": 0.5094130675526024, "scale_exact": "460/903", "points": [{"id": "A", "x": 40.0, "y": 256.4119601328904, "u": 0.0, "v": 0.0}, {"id": "B", "x": 40.5094130675526, "y": 256.4119601328904, "u": 1.0, "v": 0.0}, {"id": "C", "x": 192.82392026578074, "y": 205.47065337763013, "u": 300.0, "v": 100.0}, {"id": "D", "x": 193.84274640088594, "y": 205.47065337763013, "u": 302.0, "v": 100.0}, {"id": "E", "x": 345.6478405315615, "y": 154.52934662236987, "u": 600.0, "v": 200.0}, {"id": "F", "x": 346.1572535991141, "y": 154.52934662236987, "u": 601.0, "v": 200.0}, {"id": "G", "x": 498.4717607973422, "y": 103.58803986710963, "u": 900.0, "v": 300.0}, {"id": "H", "x": 500.0, "y": 103.58803986710963, "u": 903.0, "v": 300.0}], "factor": {"a": "1", "t": "0", "d": "1"}, "center": [451.5, 150.0], "coordinate_interval_width_at_most": 0.0, "coordinate_interval_width_at_most_exact": "0", "bounds": {"u": ["0", "903"], "v": ["0", "300"]}}, "certificate": {"factor": {"a": "1", "t": "-3", "d": "1/10000", "identity": "q(dx,dy) = a*(dx+t*dy)^2 + d*dy^2"}, "pairs": [{"pair": ["A", "B"], "native_delta": ["1", "0"], "unscaled_factor_delta": ["1", "0"], "cost": "1", "native_squared_length": "1"}, {"pair": ["A", "C"], "native_delta": ["300", "100"], "unscaled_factor_delta": ["0", "100"], "cost": "1", "native_squared_length": "100000"}, {"pair": ["A", "D"], "native_delta": ["302", "100"], "unscaled_factor_delta": ["2", "100"], "cost": "5", "native_squared_length": "101204"}, {"pair": ["A", "E"], "native_delta": ["600", "200"], "unscaled_factor_delta": ["0", "200"], "cost": "4", "native_squared_length": "400000"}, {"pair": ["A", "F"], "native_delta": ["601", "200"], "unscaled_factor_delta": ["1", "200"], "cost": "5", "native_squared_length": "401201"}, {"pair": ["A", "G"], "native_delta": ["900", "300"], "unscaled_factor_delta": ["0", "300"], "cost": "9", "native_squared_length": "900000"}, {"pair": ["A", "H"], "native_delta": ["903", "300"], "unscaled_factor_delta": ["3", "300"], "cost": "18", "native_squared_length": "905409"}, {"pair": ["B", "C"], "native_delta": ["299", "100"], "unscaled_factor_delta": ["-1", "100"], "cost": "2", "native_squared_length": "99401"}, {"pair": ["B", "D"], "native_delta": ["301", "100"], "unscaled_factor_delta": ["1", "100"], "cost": "2", "native_squared_length": "100601"}, {"pair": ["B", "E"], "native_delta": ["599", "200"], "unscaled_factor_delta": ["-1", "200"], "cost": "5", "native_squared_length": "398801"}, {"pair": ["B", "F"], "native_delta": ["600", "200"], "unscaled_factor_delta": ["0", "200"], "cost": "4", "native_squared_length": "400000"}, {"pair": ["B", "G"], "native_delta": ["899", "300"], "unscaled_factor_delta": ["-1", "300"], "cost": "10", "native_squared_length": "898201"}, {"pair": ["B", "H"], "native_delta": ["902", "300"], "unscaled_factor_delta": ["2", "300"], "cost": "13", "native_squared_length": "903604"}, {"pair": ["C", "D"], "native_delta": ["2", "0"], "unscaled_factor_delta": ["2", "0"], "cost": "4", "native_squared_length": "4"}, {"pair": ["C", "E"], "native_delta": ["300", "100"], "unscaled_factor_delta": ["0", "100"], "cost": "1", "native_squared_length": "100000"}, {"pair": ["C", "F"], "native_delta": ["301", "100"], "unscaled_factor_delta": ["1", "100"], "cost": "2", "native_squared_length": "100601"}, {"pair": ["C", "G"], "native_delta": ["600", "200"], "unscaled_factor_delta": ["0", "200"], "cost": "4", "native_squared_length": "400000"}, {"pair": ["C", "H"], "native_delta": ["603", "200"], "unscaled_factor_delta": ["3", "200"], "cost": "13", "native_squared_length": "403609"}, {"pair": ["D", "E"], "native_delta": ["298", "100"], "unscaled_factor_delta": ["-2", "100"], "cost": "5", "native_squared_length": "98804"}, {"pair": ["D", "F"], "native_delta": ["299", "100"], "unscaled_factor_delta": ["-1", "100"], "cost": "2", "native_squared_length": "99401"}, {"pair": ["D", "G"], "native_delta": ["598", "200"], "unscaled_factor_delta": ["-2", "200"], "cost": "8", "native_squared_length": "397604"}, {"pair": ["D", "H"], "native_delta": ["601", "200"], "unscaled_factor_delta": ["1", "200"], "cost": "5", "native_squared_length": "401201"}, {"pair": ["E", "F"], "native_delta": ["1", "0"], "unscaled_factor_delta": ["1", "0"], "cost": "1", "native_squared_length": "1"}, {"pair": ["E", "G"], "native_delta": ["300", "100"], "unscaled_factor_delta": ["0", "100"], "cost": "1", "native_squared_length": "100000"}, {"pair": ["E", "H"], "native_delta": ["303", "100"], "unscaled_factor_delta": ["3", "100"], "cost": "10", "native_squared_length": "101809"}, {"pair": ["F", "G"], "native_delta": ["299", "100"], "unscaled_factor_delta": ["-1", "100"], "cost": "2", "native_squared_length": "99401"}, {"pair": ["F", "H"], "native_delta": ["302", "100"], "unscaled_factor_delta": ["2", "100"], "cost": "5", "native_squared_length": "101204"}, {"pair": ["G", "H"], "native_delta": ["3", "0"], "unscaled_factor_delta": ["3", "0"], "cost": "9", "native_squared_length": "9"}], "physical": {"width": 540, "height": 360, "endpoint_error": "1", "required_observed_separation": "12", "rendering_error_upper": "1/100000", "rendering_within_endpoint_error_budget": true, "energy_values": ["0", "1", "2", "4", "5", "8", "9", "10", "13", "18"], "minimum_center_separation_lower": "93", "centers_resolved": true, "minimum_unequal_length_gap_bounds": ["15091822395659277783/1000000000000000000", "3772955598914819469/250000000000000000"], "minimum_unequal_length_gap_approx": 15.091822395659278, "all_strict_orders_robust": true, "all_comparisons_including_equalities_robust_with_finite_catalogue": true, "equality_threshold": "15091822395659277783/2000000000000000000", "guarantee_is_conditional_on_endpoint_error_and_exact_source": true, "native_diameter_squared": "905409", "any_faithful_similarity_scale_upper_squared": "46800/100601", "any_faithful_similarity_smallest_separation_upper_squared": "46800/100601", "pair_comparisons_checked": 784, "strict_comparisons_with_margin_above_4eta": 668, "catalogue_comparisons_certified": 784, "fallback_when_uncertified": "Use the exact selected-segment certificate; do not infer equality from unresolved lengths."}, "finite_necessity": {"rank_of_homogeneous_gram_equalities": 2, "energy_equalities_force_metric_up_to_scale": true, "witnesses": [{"segments": [["A", "B"], ["A", "C"]], "equal_cost": "1", "gram_equation_coefficients": ["-89999", "-60000", "-10000"]}, {"segments": [["A", "D"], ["B", "E"]], "equal_cost": "5", "gram_equation_coefficients": ["-267597", "-179200", "-30000"]}], "scope": "Exact equality-as-length in the affine family, for this finite source."}}}</script>
+<script>
+(() => {
+  'use strict';
+  const abs = n => n < 0n ? -n : n;
+  const gcd = (a, b) => { a = abs(a); b = abs(b); while (b !== 0n) { const r = a % b; a = b; b = r; } return a; };
+  const fraction = (n, d = 1n) => {
+    if (d === 0n) throw new Error('A rational denominator is zero.');
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    return {n: n / g, d: d / g};
+  };
+  const parse = value => {
+    const s = String(value).trim();
+    if (/^[+-]?\d+(?:\/[+-]?\d+)?$/.test(s)) {
+      const parts = s.split('/'); return fraction(BigInt(parts[0]), parts.length === 2 ? BigInt(parts[1]) : 1n);
+    }
+    if (/^[+-]?\d*\.\d+$/.test(s)) {
+      const negative = s[0] === '-'; const unsigned = s.replace(/^[+-]/, '');
+      const parts = unsigned.split('.'); const n = BigInt((parts[0] || '0') + parts[1]);
+      return fraction(negative ? -n : n, 10n ** BigInt(parts[1].length));
+    }
+    throw new Error('Invalid rational value: ' + s);
+  };
+  const add = (a,b) => fraction(a.n*b.d+b.n*a.d,a.d*b.d);
+  const sub = (a,b) => fraction(a.n*b.d-b.n*a.d,a.d*b.d);
+  const mul = (a,b) => fraction(a.n*b.n,a.d*b.d);
+  const div = (a,b) => fraction(a.n*b.d,a.d*b.n);
+  const sq = a => mul(a,a);
+  const cmp = (a,b) => { const n = a.n*b.d-b.n*a.d; return n < 0n ? -1 : n > 0n ? 1 : 0; };
+  const fmt = a => a.d === 1n ? String(a.n) : String(a.n) + '/' + String(a.d);
+  const Z = fraction(0n), ONE = fraction(1n);
+  const SQRT_DENOMINATOR = 1000000000000n;
+  const isqrt = n => {
+    if (n < 0n) throw new Error('Cannot take the square root of a negative integer.');
+    if (n < 2n) return n;
+    let a = 1n << BigInt(Math.ceil(n.toString(2).length / 2));
+    while (true) { const b = (a + n/a)/2n; if (b >= a) return a; a = b; }
+  };
+  const sqrtBounds = value => {
+    if (value.n < 0n) throw new Error('Cannot bound the square root of a negative rational.');
+    const numerator = value.n * SQRT_DENOMINATOR * SQRT_DENOMINATOR;
+    const k = isqrt(numerator / value.d);
+    const exact = k*k*value.d === numerator;
+    return {lower:fraction(k,SQRT_DENOMINATOR),upper:fraction(exact?k:k+1n,SQRT_DENOMINATOR)};
+  };
+  const lengthGapBounds = (first,second,scale) => {
+    const sign = cmp(first,second);
+    if (sign === 0) return {lower:Z,upper:Z};
+    const large = sqrtBounds(sign>0?first:second),small = sqrtBounds(sign>0?second:first);
+    const lower = mul(scale,sub(large.lower,small.upper));
+    return {lower:cmp(lower,Z)>0?lower:Z,upper:mul(scale,sub(large.upper,small.lower))};
+  };
+  const floorDecimal = (value, places) => {
+    if (value.n < 0n) throw new Error('A displayed lower bound must be nonnegative.');
+    const factor = 10n ** BigInt(places), n = value.n*factor/value.d;
+    const integer = n/factor, decimal = String(n%factor).padStart(places,'0').replace(/0+$/,'');
+    return {value:fraction(n,factor),text:String(integer)+(decimal?'.'+decimal:'')};
+  };
+  const lowerBoundText = (value,above) => {
+    for (const places of [3,6,9,12]) {
+      const rounded = floorDecimal(value,places);
+      if (above === undefined || cmp(rounded.value,above)>0) return rounded.text;
+    }
+    return fmt(value);
+  };
+  const relation = sign => sign < 0 ? 'less than' : sign > 0 ? 'greater than' : 'equal to';
+  const symbol = sign => sign < 0 ? '<' : sign > 0 ? '>' : '=';
+  const el = id => document.getElementById(id);
+  const put = (id, value) => { el(id).textContent = value; };
+  const svg = (tag, attributes = {}, text) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [key,value] of Object.entries(attributes)) node.setAttribute(key,String(value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const notice = (id, title, body, reason, kind = 'neutral') => {
+    const node = el(id); node.replaceChildren(); node.className = 'answer ' + kind;
+    const strong = document.createElement('strong'); strong.textContent = title; node.append(strong);
+    const description = document.createElement('div'); description.textContent = body; node.append(description);
+    if (reason) { const detail = document.createElement('div'); detail.className = 'reason'; detail.textContent = reason; node.append(detail); }
+  };
+  const numberText = number => Number(number).toLocaleString('en-US',{maximumSignificantDigits:7});
+
+  try {
+    const data = JSON.parse(el('q195-data').textContent);
+    if (!data.source || !Array.isArray(data.source.points) || data.source.points.length === 0) throw new Error('No source points were supplied.');
+    if (!Array.isArray(data.source.Q) || data.source.Q.length !== 2 || data.source.Q.some(row => row.length !== 2)) throw new Error('The source law must be a 2 × 2 rational matrix.');
+    const Q = data.source.Q.map(row => row.map(parse));
+    if (cmp(Q[0][1],Q[1][0]) !== 0 || cmp(Q[0][0],Z) <= 0 || cmp(sub(mul(Q[0][0],Q[1][1]),mul(Q[0][1],Q[1][0])),Z) <= 0) throw new Error('The quadratic matrix must be symmetric and positive definite.');
+    if (data.source.points.some(p => !Array.isArray(p.x) || p.x.length !== 2)) throw new Error('Every source point must have two rational coordinates.');
+    if (data.chart.width !== 540 || data.chart.height !== 360) throw new Error('This presentation requires a 540 × 360 pixel chart.');
+    const source = new Map(data.source.points.map(p => [String(p.id),p.x.map(parse)]));
+    if (source.size !== data.source.points.length) throw new Error('Point names must be distinct.');
+    const names = [...source.keys()];
+    const selectors = ['first-start','first-end','second-start','second-end'].map(el);
+    for (const [index, select] of selectors.entries()) {
+      for (const name of names) { const option = document.createElement('option'); option.value = name; option.textContent = name; select.append(option); }
+      select.value = names[Math.min(index,names.length-1)];
+    }
+    const scenes = {energy: data.chart, native: data.native};
+    for (const [name,scene] of Object.entries(scenes)) {
+      if (!scene || !Array.isArray(scene.points) || !(scene.scale > 0)) throw new Error('The ' + name + ' geometry has invalid data.');
+      const ids = new Set(scene.points.map(p => String(p.id)));
+      if (scene.points.length !== source.size || ids.size !== source.size || names.some(id => !ids.has(id))) throw new Error('The ' + name + ' geometry does not identify every source point exactly once.');
+      for (const p of scene.points) if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) throw new Error('A plotted coordinate is not finite.');
+    }
+    const measure = (start,end) => {
+      const a = source.get(start), b = source.get(end), delta = b.map((x,i) => sub(x,a[i]));
+      let E = Z;
+      for (let i=0;i<2;i++) for (let j=0;j<2;j++) E = add(E,mul(mul(delta[i],Q[i][j]),delta[j]));
+      return {start,end,delta,E,N:add(sq(delta[0]),sq(delta[1]))};
+    };
+    const physical = data.certificate && data.certificate.physical ? data.certificate.physical : {};
+    const eta = physical.endpoint_error === undefined ? null : parse(physical.endpoint_error);
+    const fourEta = eta === null ? null : mul(fraction(4n),eta);
+    const eightEta = eta === null ? null : mul(fraction(8n),eta);
+    if (eta !== null && cmp(eta,Z)<0) throw new Error('The endpoint-error bound must be nonnegative.');
+    const energyScale = data.chart.scale_exact === undefined ? null : parse(data.chart.scale_exact);
+    const catalogue = new Map([[fmt(Z),Z]]);
+    for (let i=0;i<names.length;i++) for (let j=i+1;j<names.length;j++) {
+      const value=measure(names[i],names[j]).E;catalogue.set(fmt(value),value);
+    }
+    const catalogueValues = [...catalogue.values()].sort(cmp);
+    let catalogueGapLower = null;
+    if (energyScale !== null && cmp(energyScale,Z)>0) {
+      for(let i=1;i<catalogueValues.length;i++){
+        const gap=lengthGapBounds(catalogueValues[i],catalogueValues[i-1],energyScale).lower;
+        if(catalogueGapLower===null||cmp(gap,catalogueGapLower)<0)catalogueGapLower=gap;
+      }
+    }
+    const declaredCatalogue = new Set((physical.energy_values||[]).map(value=>fmt(parse(value))));
+    const catalogueMatches = declaredCatalogue.size===catalogue.size && [...catalogue.keys()].every(value=>declaredCatalogue.has(value));
+    const equalityThreshold = physical.equality_threshold===null || physical.equality_threshold===undefined ? null : parse(physical.equality_threshold);
+    const catalogueCertified = physical.all_comparisons_including_equalities_robust_with_finite_catalogue===true
+      && physical.rendering_within_endpoint_error_budget===true && eta!==null && catalogueMatches
+      && catalogueGapLower!==null && cmp(catalogueGapLower,eightEta)>0 && equalityThreshold!==null
+      && cmp(equalityThreshold,fourEta)>0 && cmp(equalityThreshold,sub(catalogueGapLower,fourEta))<0;
+    const term = (coefficient, variable, first) => {
+      if (coefficient.n === 0n) return '';
+      const positive = coefficient.n > 0n;
+      const magnitude = fraction(abs(coefficient.n),coefficient.d);
+      const lead = first ? (positive ? '' : '−') : (positive ? ' + ' : ' − ');
+      return lead + (cmp(magnitude,ONE) === 0 ? '' : '(' + fmt(magnitude) + ')') + variable;
+    };
+    let formula = '';
+    for (const [c,v] of [[Q[0][0],'Δx₁²'],[add(Q[0][1],Q[1][0]),'Δx₁Δx₂'],[Q[1][1],'Δx₂²']]) formula += term(c,v,formula.length===0);
+    put('source-law','q(Δ) = ' + (formula || '0'));
+    put('source-id','Source: ' + String(data.id));
+    for (const [name,coordinates] of source) {
+      const row = document.createElement('tr');
+      for (const [index,value] of [name,...coordinates.map(fmt)].entries()) {
+        const cell = document.createElement(index===0 ? 'th' : 'td');
+        if (index===0) cell.scope='row'; else cell.className='mono';
+        cell.textContent=value; row.append(cell);
+      }
+      el('source-key').append(row);
+    }
+    put('physical-certificate',JSON.stringify(physical,null,2));
+    let mode = data.chart.mode === 'native' ? 'native' : 'energy';
+
+    const rectOverlap = (a,b) => a.x < b.x+b.w+3 && a.x+a.w+3 > b.x && a.y < b.y+b.h+3 && a.y+a.h+3 > b.y;
+    const draw = (first,second) => {
+      const scene = scenes[mode]; const points = new Map(scene.points.map(p => [String(p.id),p]));
+      const group = el('plot-content'); group.replaceChildren();
+      group.append(svg('rect',{x:0,y:0,width:540,height:360,fill:'#fff'}));
+      const selected = new Set([first.start,first.end,second.start,second.end]);
+      const lines = [[first,'#125e91',null],[second,'#a34c15','7 5']];
+      for (const [segment,color,dash] of lines) {
+        const a = points.get(segment.start), b = points.get(segment.end);
+        if (a.x===b.x && a.y===b.y) {
+          const attrs={cx:a.x,cy:a.y,r:8,fill:'none',stroke:color,'stroke-width':2.5};
+          if (dash) attrs['stroke-dasharray']='3 3'; group.append(svg('circle',attrs));
+        } else {
+          const attrs={x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-width':3,'stroke-linecap':'butt'};
+          if(dash)attrs['stroke-dasharray']=dash;group.append(svg('line',attrs));
+        }
+      }
+      for (const [id,p] of points) group.append(svg('circle',{cx:p.x,cy:p.y,r:selected.has(id)?4:3.3,fill:'#142432',stroke:'#fff','stroke-width':1}));
+      const occupied=[];
+      const labelLayer=svg('g');
+      for (const [id,p] of points) {
+        const w=Math.max(16,7.5*id.length+8),h=19;
+        const candidates=[];
+        for (const distance of [11,27,45,65,88,115]) {
+          for (const [dx,dy] of [[distance,-9],[-distance-w,-9],[8,-distance-h],[8,distance],[-w-5,-distance-h],[-w-5,distance]]) candidates.push({x:p.x+dx,y:p.y+dy,w,h});
+        }
+        for (let row=0;row<16;row++) {
+          candidates.push({x:8,y:8+21*row,w,h},{x:532-w,y:8+21*row,w,h});
+        }
+        const valid=candidates.filter(r=>r.x>=5&&r.y>=5&&r.x+r.w<=535&&r.y+r.h<=355);
+        const score=r=>occupied.reduce((n,b)=>n+(rectOverlap(r,b)?1e7:0),0)+(r.x+w/2-p.x)**2+(r.y+h/2-p.y)**2;
+        valid.sort((a,b)=>score(a)-score(b));
+        const r=valid[0] || {x:8,y:8,w,h};occupied.push(r);
+        const lx=Math.max(r.x,Math.min(p.x,r.x+r.w)),ly=Math.max(r.y,Math.min(p.y,r.y+r.h));
+        labelLayer.append(svg('line',{x1:p.x,y1:p.y,x2:lx,y2:ly,stroke:'#8a9ba7','stroke-width':0.8,'stroke-dasharray':'2 3'}));
+        labelLayer.append(svg('rect',{x:r.x,y:r.y,width:r.w,height:r.h,rx:3,fill:'#fff','fill-opacity':0.94}));
+        labelLayer.append(svg('text',{x:r.x+4,y:r.y+14,fill:'#213645','font-size':12,'font-family':'system-ui,sans-serif'},id));
+      }
+      group.append(labelLayer);
+      put('plot-title',mode==='energy'?'Energy geometry':'Native geometry');
+      put('plot-description',`Named points in ${mode} geometry. Solid segment ${first.start} to ${first.end}. Dashed segment ${second.start} to ${second.end}. Exact readings follow beside the plot.`);
+      const scale=numberText(scene.scale);
+      put('plot-meta',mode==='energy'?`Ideal screen length = ${scale} × √q(Δ) pixels.`:`Ideal screen length = ${scale} × native length pixels.`);
+      if(mode==='energy'){
+        const count=physical.pair_comparisons_checked;
+        const strict=physical.strict_comparisons_with_margin_above_4eta;
+        const catalogueCount=physical.catalogue_comparisons_certified;
+        const prefix=Number.isInteger(count)?`Source certificate: ${count} comparisons between distinct-endpoint segments checked. `:'';
+        put('mode-certificate',prefix+(catalogueCertified?
+          `${catalogueCount} comparisons have a finite-catalogue certificate, including equalities. The selected comparison is checked below.`:
+          `${Number.isInteger(strict)?strict+' strict comparisons have a margin above 4η. ':''}There is no general equality certificate at this scale. The selected comparison is checked below.`));
+      }else{
+        put('mode-certificate','Native mode uses the same endpoint-error bound. Each selected strict comparison is checked separately; no native equality catalogue is promised.');
+      }
+    };
+
+    const showPhysicalWarrant = (first,second) => {
+      const scene=scenes[mode];
+      const scale=scene.scale_exact===undefined?null:parse(scene.scale_exact);
+      const a=mode==='energy'?first.E:first.N,b=mode==='energy'?second.E:second.N;
+      const selectionEqual=cmp(a,b)===0;
+      const etaText=eta===null?'unspecified':fmt(eta);
+      if(eta===null||scale===null||cmp(scale,Z)<=0||physical.rendering_within_endpoint_error_budget!==true){
+        notice('physical-answer','Physical resolution: use the exact witness','Geometry does not certify this comparison at this resolution; use the exact witness.','A positive exact scale, an endpoint-error bound, and its rendering certificate are required.','denied');
+      }else if(selectionEqual){
+        if(mode==='energy'&&catalogueCertified&&catalogue.has(fmt(first.E))&&catalogue.has(fmt(second.E))){
+          const thresholdText=lowerBoundText(equalityThreshold);
+          const roundedThreshold=floorDecimal(equalityThreshold,3).value;
+          const displayThreshold=cmp(roundedThreshold,fourEta)>0&&cmp(roundedThreshold,sub(catalogueGapLower,fourEta))<0?roundedThreshold:equalityThreshold;
+          const displayText=cmp(displayThreshold,roundedThreshold)===0?thresholdText:fmt(equalityThreshold);
+          notice('physical-answer','Equality resolved with the finite catalogue',
+            `Under the ${etaText} px endpoint bound, classify an observed absolute length difference below ${displayText} px as equal for these listed points.`,
+            `Equal ideal lengths can differ by at most ${fmt(fourEta)} px after observation. Unequal catalogue lengths have a certified ideal gap ≥ ${lowerBoundText(catalogueGapLower,eightEta)} px > ${fmt(eightEta)} px. This rule does not apply to arbitrary new points.`,'allowed');
+        }else{
+          notice('physical-answer','Equality: use the exact witness','Geometry does not certify this comparison at this resolution; use the exact witness.',
+            mode==='native'?'Native equality is exact in the coordinate key. No finite native-length catalogue has been certified for reading equality from noisy lengths.':'The source gives exact equality, but the finite catalogue does not have a certified separation sufficient to recognize equality from noisy lengths.','denied');
+        }
+      }else{
+        const gap=lengthGapBounds(a,b,scale);
+        if(cmp(gap.lower,fourEta)>0){
+          notice('physical-answer',`Length comparison resolved under the ${etaText} px endpoint bound`,
+            `Certified ideal length gap ≥ ${lowerBoundText(gap.lower,fourEta)} px > ${fmt(fourEta)} px.`,
+            `Each observed length can change by at most ${fmt(mul(fraction(2n),eta))} px, so this strict length order survives the stated error. The lower bound uses exact integer square-root intervals.`,'allowed');
+        }else{
+          notice('physical-answer','Physical resolution: use the exact witness','Geometry does not certify this comparison at this resolution; use the exact witness.',
+            `The certified gap lower bound ${lowerBoundText(gap.lower)} px does not exceed the required ${fmt(fourEta)} px. Failure of this sufficient test is not a claim about what a person will notice.`,'denied');
+        }
+      }
+    };
+
+    const update = () => {
+      const first=measure(selectors[0].value,selectors[1].value),second=measure(selectors[2].value,selectors[3].value);
+      for(const [prefix,m] of [['first',first],['second',second]]){
+        put(prefix+'-heading',(prefix==='first'?'Solid: ':'Dashed: ')+m.start+' → '+m.end);
+        put(prefix+'-delta','('+m.delta.map(fmt).join(', ')+')');put(prefix+'-energy',fmt(m.E));put(prefix+'-native',fmt(m.N));
+      }
+      const eOrder=cmp(first.E,second.E),nOrder=cmp(first.N,second.N),geometricOrder=mode==='energy'?eOrder:nOrder;
+      put('mode-label',mode==='energy'?'Energy geometry · local warrant':'Native geometry · local warrant');
+      el('energy-button').setAttribute('aria-pressed',String(mode==='energy'));el('native-button').setAttribute('aria-pressed',String(mode==='native'));
+      const costRatio=second.E.n===0n?'The solid/dashed cost ratio is undefined because the dashed cost is zero.':'Exact cost ratio E₁/E₂ = '+fmt(div(first.E,second.E))+'.';
+      notice('task-answer','Displacement-cost answer','The solid cost is '+relation(eOrder)+' the dashed cost. '+costRatio,
+        mode==='energy'?'In the ideal geometry, squared length has this order. Cost ratios require squaring the screen length ratio.':'This native view gives native length directly. Its screen lengths alone need not give the cost order.','neutral');
+      showPhysicalWarrant(first,second);
+      const transfers=geometricOrder===nOrder;
+      notice('order-answer',transfers?'Native length order: permitted for this selection':'Native length order: do not transfer this comparison',
+        'The ideal drawn solid length is '+relation(geometricOrder)+' the dashed length. The native solid length is '+relation(nOrder)+' the dashed length.',
+        mode==='energy'?`Exact check: sign(E₁ − E₂) ${transfers?'=':'≠'} sign(N₁ − N₂). This verdict is specific to the selected segments.`:'Both drawn lengths use the same native Euclidean scale.',transfers?'allowed':'denied');
+      if(second.E.n===0n||second.N.n===0n){
+        notice('ratio-answer','Native length ratio: undefined','The dashed segment has zero length, so the solid/dashed length ratio is undefined.','No division or ratio comparison is licensed.','neutral');
+      }else if(mode==='native'){
+        notice('ratio-answer','Native length ratio: permitted','Ideal drawn length ratios equal native length ratios. The exact squared native ratio is '+fmt(div(first.N,second.N))+'.','Cost comparisons use the separate values E₁ and E₂ above.','allowed');
+      }else{
+        const left=mul(first.N,second.E),right=mul(second.N,first.E),ratioTransfers=cmp(left,right)===0;
+        notice('ratio-answer',ratioTransfers?'Native length ratio: permitted for this selection':'Native length ratio: use the native key',
+          `Squared ideal drawn ratio E₁/E₂ = ${fmt(div(first.E,second.E))}; squared native ratio N₁/N₂ = ${fmt(div(first.N,second.N))}.`,
+          `Exact transfer check: N₁E₂ ${symbol(cmp(left,right))} N₂E₁ (${fmt(left)} ${symbol(cmp(left,right))} ${fmt(right)}).`,ratioTransfers?'allowed':'denied');
+      }
+      put('mode-legend',mode==='energy'?
+        'A segment joins the two named source points. Its ideal squared screen length is one common positive factor times q(Δ). Equal ideal lengths mean equal costs; a length ratio r means a cost ratio r². Native lengths and angles require the key or their own local warrant.':
+        'A segment joins the two named source points at one common Euclidean scale. Ideal length ratios and angles retain their native meanings. Quadratic displacement costs require the source law or the energy view.');
+      draw(first,second);
+    };
+    for(const select of selectors)select.addEventListener('change',update);
+    el('energy-button').addEventListener('click',()=>{mode='energy';update();});
+    el('native-button').addEventListener('click',()=>{mode='native';update();});
+    update();
+  } catch(error) {
+    const message=document.createElement('p');message.className='error';message.setAttribute('role','alert');
+    message.textContent='The figure could not be loaded: '+error.message;document.querySelector('main').prepend(message);
+  }
+})();
+</script>
+</body>
+</html>

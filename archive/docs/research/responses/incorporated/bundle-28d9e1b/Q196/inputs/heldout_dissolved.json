@@ -1,0 +1,40 @@
+{
+  "title": "Charge capacity reduced from two units to one",
+  "goal": "Compare how sequences of native control requests compose and what distinctions between request histories each device retains. Treat the two native devices symmetrically; no physical identification of their controls or stored quantities is supplied.",
+  "left": {
+    "kind": "actions",
+    "states": [
+      "uncharged",
+      "one_unit"
+    ],
+    "primitives": {
+      "pulse": [
+        1,
+        1
+      ],
+      "discharge": [
+        0,
+        0
+      ]
+    },
+    "source_note": "A substantive change of the charge device: capacity is now one unit. State q ranges over {0,1}; pulse sends q to min(1,q+1), and discharge sends q to 0. Each request costs one use. The magnetic orientation device is unchanged."
+  },
+  "right": {
+    "kind": "actions",
+    "states": [
+      "north",
+      "south"
+    ],
+    "primitives": {
+      "orient_north": [
+        0,
+        0
+      ],
+      "orient_south": [
+        1,
+        1
+      ]
+    },
+    "source_note": "Exact idealized magnetic orientation memory with state N or S. A north-setting field sends either state to N; a south-setting field sends either state to S. Requests act deterministically. States are enumerated N,S."
+  }
+}

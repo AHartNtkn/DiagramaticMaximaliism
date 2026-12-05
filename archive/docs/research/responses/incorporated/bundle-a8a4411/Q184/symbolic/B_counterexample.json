@@ -1,0 +1,60 @@
+{
+  "consequences": [
+    "The inspected native lattice fails meet-over-join distributivity.",
+    "The function a -> meet(b03,a) fails to preserve this binary join.",
+    "The principal lower set of b04 strictly exceeds the union of those of b01 and b02, witnessed by b03.",
+    "No injective map from B to sets can preserve both meet as intersection and join as union."
+  ],
+  "initial_alternative_checks": {
+    "Boolean_four_bits": {
+      "absorption_pairs_per_identity": 256,
+      "associativity_triples_per_operation": 4096,
+      "commutativity_pairs_per_operation": 256,
+      "equal": true,
+      "initial_records_checked": 24,
+      "initial_test_predictions": [
+        "b03",
+        "b01",
+        "b02"
+      ],
+      "lhs": "b03",
+      "rhs": "b03"
+    },
+    "Fourteen_atoms": {
+      "absorption_pairs_per_identity": 256,
+      "associativity_triples_per_operation": 4096,
+      "commutativity_pairs_per_operation": 256,
+      "equal": false,
+      "initial_records_checked": 24,
+      "initial_test_predictions": [
+        "b15",
+        "b00",
+        "b00"
+      ],
+      "lhs": "b03",
+      "rhs": "b00"
+    },
+    "Three_atoms_then_chain": {
+      "absorption_pairs_per_identity": 256,
+      "associativity_triples_per_operation": 4096,
+      "commutativity_pairs_per_operation": 256,
+      "equal": false,
+      "initial_records_checked": 24,
+      "initial_test_predictions": [
+        "b04",
+        "b00",
+        "b00"
+      ],
+      "lhs": "b03",
+      "rhs": "b00"
+    }
+  },
+  "join_meet_x_y_meet_x_z": "b00",
+  "join_y_z": "b04",
+  "meet_x_join_y_z": "b03",
+  "meet_x_y": "b00",
+  "meet_x_z": "b00",
+  "x": "b03",
+  "y": "b01",
+  "z": "b02"
+}

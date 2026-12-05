@@ -1,0 +1,28 @@
+{
+  "variables": [
+    "north_beacon",
+    "east_beacon",
+    "south_beacon",
+    "west_beacon",
+    "diagonal_beacon",
+    "northwest_station",
+    "northeast_station",
+    "southeast_station",
+    "southwest_station"
+  ],
+  "triangles": [
+    ["north_beacon", "northwest_station", "northeast_station"],
+    ["east_beacon", "northeast_station", "southeast_station"],
+    ["south_beacon", "southeast_station", "southwest_station"],
+    ["west_beacon", "southwest_station", "northwest_station"],
+    ["diagonal_beacon", "northwest_station", "southeast_station"]
+  ],
+  "boundary": [
+    "north_beacon",
+    "east_beacon",
+    "south_beacon",
+    "west_beacon",
+    "diagonal_beacon"
+  ],
+  "description": "Four private station checks occupy the compass corners of a square. Four exposed beacons give the modulo-two disagreement of adjacent station checks; an exposed diagonal beacon gives the modulo-two disagreement of the northwest and southeast station checks. Each listed triangle imposes sum zero on its three named observations. The five listed triangles are the entire construction. Only the five boundary names are available for later reference. The export promises external feasibility and the exact number of private assignments, with no future access to private observation names."
+}

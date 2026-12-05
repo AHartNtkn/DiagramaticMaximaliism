@@ -1,0 +1,27 @@
+{
+  "changes_after_handoff": [
+    {
+      "added_fields": {
+        "first_action": "The native action prefixed to the earlier distinguishing word.",
+        "prior_classes": "The two previous-round class IDs of those successors.",
+        "prior_word": "The earlier distinguishing word used as the continuation.",
+        "successor_states": "The two native successor-state IDs after first_action."
+      },
+      "location": "refine: each newly separated pair record"
+    },
+    {
+      "added_checks": [
+        "The recorded full word equals [first_action] + prior_word.",
+        "The two recorded successor-state IDs equal the actual native action images."
+      ],
+      "location": "verify: refinement witness checks"
+    }
+  ],
+  "current_engine_path": "discover.py",
+  "current_engine_sha256": "b2a4eafa3b0df1e516d7e29f8bdb74a5e5b509f4edf693f32a3d0fcc44ade75e",
+  "current_engine_unchanged": true,
+  "handoff_engine_path": "evidence/discover-at-handoff.py",
+  "handoff_engine_sha256": "e30c853bf67c72115ced9bf1c6b625862c2075b9100a6758dbc79c13392929cd",
+  "preservation_method": "Recovered the handoff version by reversing only the two exact dependency-metadata additions in the current engine; the recovered SHA-256 equals the previously recorded handoff hash.",
+  "semantic_scope": "These additions expose and check derivation metadata already implicit in the generated word. Predictive equivalence, generated concept predicates, congruence enumeration, product selection, coordinate maps, and construction counters are unchanged."
+}

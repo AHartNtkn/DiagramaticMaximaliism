@@ -1,0 +1,210 @@
+{
+  "reader_role": "Independent software reader; this is not a measurement of human performance.",
+  "record_kind": "Initial figure-first response, before any maker question or native answers were received.",
+  "recorded_at_utc": "2026-12-05T16:28:58.217895+00:00",
+  "image_path": "/workspace/scratch/9c08d122ac26/q184v3/designer-a/initial.png",
+  "image_sha256": "e3cfe2296fe691b598ed29488104a8d29375690167238498e05f6fe4c167063b",
+  "read_sources_in_order": [
+    "designer-a/prequestion_reader.md",
+    "designer-a/schema_A.json",
+    "designer-a/initial.png via view_image"
+  ],
+  "other_source_files_read": [],
+  "native_queries_requested": [],
+  "recognized_before_values": "The declared laws are group axioms for twelve distinct elements. I already know finite-group reasoning, left multiplication as a permutation, and inversion. No identifier suffix has been assigned a numerical group meaning.",
+  "first_visible_observation": "The identity panel repeats every name. The first nontrivial pattern I noticed is the three-step closed chain a00 -> a01 -> a02 -> a00 in the compose(a01,y) panel; the inverse panel exchanges a01 and a02.",
+  "graphical_operation": "Follow a labelled arrow in the compose(a01,y) panel, move from its bottom-track result to the top-track occurrence of that identical name, and repeat with the same fixed first argument. Read the short result labels to check the arrows. Crossing lines were not treated as incidences.",
+  "additional_visible_records": {
+    "compose(a01,a03)": "a06",
+    "compose(a01,a04)": "a08",
+    "compose(a01,a05)": "a07",
+    "inverse(a03)": "a03",
+    "inverse(a04)": "a06",
+    "inverse(a05)": "a09"
+  },
+  "native_question": "What is the complete partition of the twelve named elements into cycles of the native map y -> compose(a01,y), starting with the visibly unfinished chain a03 -> a06?",
+  "deduction_from_visible_records_and_laws": "Writing r=a01 and e=a00, the visible records give r*r=a02 and r*a02=e. Associativity gives r^3=e. Therefore three applications of left composition by r return every y to y. A fixed point would imply r=e by right cancellation, contradicting distinct identifiers. Thus the twelve elements form four cycles of length three; the uninspected arrows are not inferred from their coordinates.",
+  "continuations": [
+    {
+      "status": "Hypothetical completion, not a native answer",
+      "cycle": [
+        "a03",
+        "a06",
+        "a10",
+        "a03"
+      ],
+      "distinguishing_query_result": "a10"
+    },
+    {
+      "status": "Hypothetical completion, not a native answer",
+      "cycle": [
+        "a03",
+        "a06",
+        "a11",
+        "a03"
+      ],
+      "distinguishing_query_result": "a11"
+    }
+  ],
+  "continuation_check": "Both continuations extend to complete twelve-element group models satisfying every visible record. I constructed and checked hypothetical permutations of four letters. The second model exchanges a10 and a11 globally. These are different literal label completions of the same isomorphism type, not a proposed distinction between group isomorphism types.",
+  "hypothetical_model_convention": "A permutation is the list of images of 1,2,3,4. compose(p,q) applies q first, then p. These coordinates belong only to the hypothetical models, not to the sheet identifiers.",
+  "hypothetical_model_1": {
+    "a00": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "a01": [
+      2,
+      3,
+      1,
+      4
+    ],
+    "a02": [
+      3,
+      1,
+      2,
+      4
+    ],
+    "a03": [
+      2,
+      1,
+      4,
+      3
+    ],
+    "a04": [
+      4,
+      2,
+      1,
+      3
+    ],
+    "a05": [
+      2,
+      4,
+      3,
+      1
+    ],
+    "a06": [
+      3,
+      2,
+      4,
+      1
+    ],
+    "a07": [
+      3,
+      4,
+      1,
+      2
+    ],
+    "a08": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "a09": [
+      4,
+      1,
+      3,
+      2
+    ],
+    "a10": [
+      1,
+      3,
+      4,
+      2
+    ],
+    "a11": [
+      1,
+      4,
+      2,
+      3
+    ]
+  },
+  "hypothetical_model_2": {
+    "a00": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "a01": [
+      2,
+      3,
+      1,
+      4
+    ],
+    "a02": [
+      3,
+      1,
+      2,
+      4
+    ],
+    "a03": [
+      2,
+      1,
+      4,
+      3
+    ],
+    "a04": [
+      4,
+      2,
+      1,
+      3
+    ],
+    "a05": [
+      2,
+      4,
+      3,
+      1
+    ],
+    "a06": [
+      3,
+      2,
+      4,
+      1
+    ],
+    "a07": [
+      3,
+      4,
+      1,
+      2
+    ],
+    "a08": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "a09": [
+      4,
+      1,
+      3,
+      2
+    ],
+    "a10": [
+      1,
+      4,
+      2,
+      3
+    ],
+    "a11": [
+      1,
+      3,
+      4,
+      2
+    ]
+  },
+  "additional_prior_mathematics_used_after_viewing": "I used the familiar group of even permutations of four letters solely to certify that the two label completions are possible. I have not claimed that the unknown native operation is identified by the sheet.",
+  "uninspected_discriminating_native_query": {
+    "operation": "compose",
+    "arguments": [
+      "a01",
+      "a06"
+    ]
+  },
+  "query_interpretation": "a10 selects the first stated continuation; a11 selects the second. Another result rejects both stated completions. No evaluator answer has been requested.",
+  "figure_assessment": "The figure was readable. The direct result labels resolved the crossed arrows. No extra image or reading assistance was needed. The visible cycle supplied a concrete question, but the figure alone does not provide the missing label.",
+  "restrictions_observed": "No SVG, code, literal-record files, maker log, protocol, prior Q184 material, private custodian material, hypotheses, or results were read."
+}

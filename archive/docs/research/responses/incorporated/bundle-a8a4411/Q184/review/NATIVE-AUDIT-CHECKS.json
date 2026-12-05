@@ -1,0 +1,259 @@
+{
+  "audit_timestamp_utc": "2026-12-05T16:53:54.298599+00:00",
+  "source_release_utc": "2026-12-05T16:47:27.758286+00:00",
+  "native_evaluator_requests": 0,
+  "loaded_committed_native_cells": 668,
+  "committed_table_hashes_match": true,
+  "record_files": {
+    "designer-a/records_action.jsonl": 36,
+    "designer-a/records_calculator_check.jsonl": 1,
+    "designer-a/records_completion.jsonl": 11,
+    "designer-a/records_initial.jsonl": 24,
+    "designer-a/records_resource_check.jsonl": 1,
+    "designer-a/records_test01.jsonl": 1,
+    "designer-b/control.records.jsonl": 1,
+    "designer-b/initial.records.jsonl": 24,
+    "designer-b/second.records.jsonl": 28,
+    "designer-b/test01.records.jsonl": 4,
+    "designer-b/test02.records.jsonl": 2,
+    "symbolic/A_initial.jsonl": 24,
+    "symbolic/A_test01.jsonl": 1,
+    "symbolic/A_generators.jsonl": 7,
+    "symbolic/B_initial.jsonl": 24,
+    "symbolic/B_test01.jsonl": 3,
+    "symbolic/B_test_tail.jsonl": 1
+  },
+  "native_laws": {
+    "A": {
+      "closure_cells": 144,
+      "associativity_triples": 1728,
+      "identity_equalities": 24,
+      "inverse_equalities": 24
+    },
+    "B": {
+      "idempotence_equalities": 32,
+      "commutativity_equalities": 512,
+      "associativity_triples": 8192,
+      "absorption_equalities": 512
+    }
+  },
+  "A_reconstructions": {
+    "graphical_native_cell_equalities": 156,
+    "symbolic_native_cell_equalities": 156,
+    "native_values_loaded_for_these_comparisons": 156
+  },
+  "ledger_checks": {
+    "custodian_budget_audit--A.jsonl": {
+      "requests": 129,
+      "repeated_requests": 128,
+      "successful_native_values": 0,
+      "error_responses": {
+        "unknown_operation": 128,
+        "cell_budget_exhausted": 1
+      },
+      "first_timestamp": "2026-12-05T16:22:17.328809+00:00",
+      "last_timestamp": "2026-12-05T16:22:17.446422+00:00",
+      "every_response_matches_interface_and_committed_table": true
+    },
+    "custodian_interface_test--A.jsonl": {
+      "requests": 2,
+      "repeated_requests": 0,
+      "successful_native_values": 1,
+      "error_responses": {
+        "unknown_operation": 1
+      },
+      "first_timestamp": "2026-12-05T16:21:09.322297+00:00",
+      "last_timestamp": "2026-12-05T16:21:09.324277+00:00",
+      "every_response_matches_interface_and_committed_table": true
+    },
+    "custodian_interface_test--B.jsonl": {
+      "requests": 1,
+      "repeated_requests": 0,
+      "successful_native_values": 1,
+      "error_responses": {},
+      "first_timestamp": "2026-12-05T16:21:09.543831+00:00",
+      "last_timestamp": "2026-12-05T16:21:09.543831+00:00",
+      "every_response_matches_interface_and_committed_table": true
+    },
+    "designer_a--A.jsonl": {
+      "requests": 74,
+      "repeated_requests": 1,
+      "successful_native_values": 74,
+      "error_responses": {},
+      "first_timestamp": "2026-12-05T16:24:31.091699+00:00",
+      "last_timestamp": "2026-12-05T16:47:55.354482+00:00",
+      "every_response_matches_interface_and_committed_table": true
+    },
+    "designer_b--B.jsonl": {
+      "requests": 59,
+      "repeated_requests": 1,
+      "successful_native_values": 59,
+      "error_responses": {},
+      "first_timestamp": "2026-12-05T16:30:51.527528+00:00",
+      "last_timestamp": "2026-12-05T16:47:59.127349+00:00",
+      "every_response_matches_interface_and_committed_table": true
+    },
+    "symbolic_a--A.jsonl": {
+      "requests": 32,
+      "repeated_requests": 0,
+      "successful_native_values": 32,
+      "error_responses": {},
+      "first_timestamp": "2026-12-05T16:25:49.339743+00:00",
+      "last_timestamp": "2026-12-05T16:29:27.570820+00:00",
+      "every_response_matches_interface_and_committed_table": true
+    },
+    "symbolic_b--B.jsonl": {
+      "requests": 28,
+      "repeated_requests": 0,
+      "successful_native_values": 28,
+      "error_responses": {},
+      "first_timestamp": "2026-12-05T16:32:58.696159+00:00",
+      "last_timestamp": "2026-12-05T16:36:42.148226+00:00",
+      "every_response_matches_interface_and_committed_table": true
+    }
+  },
+  "B_conclusions": {
+    "graphical_signature_meet_failure": true,
+    "graphical_signature_join_failure": true,
+    "graphical_distributivity_counterexample": true,
+    "symbolic_distributivity_counterexample": true
+  },
+  "ledger_release_utc": "2026-12-05T16:48:16.260665+00:00",
+  "chronology_checks": {
+    "designer-a/prequery_freeze.json": {
+      "freeze_utc": "2026-12-05T16:24:30.866100+00:00",
+      "next_request_ordinal": 1,
+      "next_request_utc": "2026-12-05T16:24:31.091699+00:00",
+      "batch_length": 24,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "designer-a/prediction_01_freeze.json": {
+      "freeze_utc": "2026-12-05T16:40:45.817610+00:00",
+      "next_request_ordinal": 25,
+      "next_request_utc": "2026-12-05T16:40:53.735843+00:00",
+      "batch_length": 1,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "designer-a/action_inquiry_freeze.json": {
+      "freeze_utc": "2026-12-05T16:42:24.491411+00:00",
+      "next_request_ordinal": 37,
+      "next_request_utc": "2026-12-05T16:42:24.745695+00:00",
+      "batch_length": 36,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "designer-a/prediction_02_freeze.json": {
+      "freeze_utc": "2026-12-05T16:46:57.991165+00:00",
+      "next_request_ordinal": 73,
+      "next_request_utc": "2026-12-05T16:46:58.196373+00:00",
+      "batch_length": 1,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "designer-a/resource_control_freeze.json": {
+      "freeze_utc": "2026-12-05T16:47:55.146190+00:00",
+      "next_request_ordinal": 74,
+      "next_request_utc": "2026-12-05T16:47:55.354482+00:00",
+      "batch_length": 1,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": true
+    },
+    "designer-b/INITIAL_FROZEN.json": {
+      "freeze_utc": "2026-12-05T16:30:51.491909+00:00",
+      "next_request_ordinal": 1,
+      "next_request_utc": "2026-12-05T16:30:51.527528+00:00",
+      "batch_length": 24,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "designer-b/PREDICTION_01.json": {
+      "freeze_utc": "2026-12-05T16:37:59.724759+00:00",
+      "next_request_ordinal": 25,
+      "next_request_utc": "2026-12-05T16:38:08.866386+00:00",
+      "batch_length": 4,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "designer-b/PREDICTION_02.json": {
+      "freeze_utc": "2026-12-05T16:43:17.594640+00:00",
+      "next_request_ordinal": 57,
+      "next_request_utc": "2026-12-05T16:43:39.255341+00:00",
+      "batch_length": 2,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "designer-b/CONTROL_FROZEN.json": {
+      "freeze_utc": "2026-12-05T16:47:02.639852+00:00",
+      "next_request_ordinal": 59,
+      "next_request_utc": "2026-12-05T16:47:59.127349+00:00",
+      "batch_length": 1,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": true
+    },
+    "symbolic/A_prediction01.json": {
+      "freeze_utc": "2026-12-05T16:28:03.918845+00:00",
+      "next_request_ordinal": 25,
+      "next_request_utc": "2026-12-05T16:28:10.423971+00:00",
+      "batch_length": 1,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "symbolic/A_prediction02.json": {
+      "freeze_utc": "2026-12-05T16:29:25.025984+00:00",
+      "next_request_ordinal": 26,
+      "next_request_utc": "2026-12-05T16:29:27.561484+00:00",
+      "batch_length": 7,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "symbolic/B_prediction01.json": {
+      "freeze_utc": "2026-12-05T16:36:03.468436+00:00",
+      "next_request_ordinal": 25,
+      "next_request_utc": "2026-12-05T16:36:09.651700+00:00",
+      "batch_length": 3,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    },
+    "symbolic/B_test_tail_plan.json": {
+      "freeze_utc": "2026-12-05T16:36:39.985066+00:00",
+      "next_request_ordinal": 28,
+      "next_request_utc": "2026-12-05T16:36:42.148226+00:00",
+      "batch_length": 1,
+      "frozen_before_next_request": true,
+      "every_test_cell_previously_queried": false
+    }
+  },
+  "direct_loaded_native_table_evaluations_by_phase": {
+    "native_A_declared_laws": {
+      "A": 7128,
+      "B": 0
+    },
+    "native_B_declared_laws": {
+      "A": 0,
+      "B": 34848
+    },
+    "fixed_record_cells_against_native_tables": {
+      "A": 106,
+      "B": 87
+    },
+    "both_A_reconstructions_against_native": {
+      "A": 156,
+      "B": 0
+    },
+    "B_reported_native_consequences": {
+      "A": 0,
+      "B": 28
+    },
+    "ledger_record_cells_against_native_tables": {
+      "A": 107,
+      "B": 88
+    }
+  },
+  "direct_loaded_native_table_evaluations_total": {
+    "A": 7497,
+    "B": 35051
+  },
+  "new_native_oracle_calls": 0
+}

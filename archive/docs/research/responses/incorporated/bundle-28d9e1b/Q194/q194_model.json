@@ -1,0 +1,26 @@
+{
+  "name": "One-use production tokens",
+  "products": ["R", "B", "G"],
+  "token_types": {
+    "r": ["R"],
+    "b": ["B"],
+    "x": ["R", "B"],
+    "y": ["B", "G"],
+    "t": ["R", "G"]
+  },
+  "setups": {
+    "u": [["r"], ["b"]],
+    "v": [["x"]],
+    "w": [["x"], ["y"]],
+    "z": [["t"]],
+    "p": [["r", "b"]]
+  },
+  "laws": [
+    "Selecting a setup lets the environment select one listed stock outcome.",
+    "The selected stock is observable before any finishing choice.",
+    "Each entry of a stock list is a distinct token, even when type names repeat.",
+    "A finishing action chooses a remaining token and one product allowed by its type.",
+    "The finishing action consumes that token and emits exactly that product.",
+    "There are no other actions, probabilities, durations, or replenishment rules."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "A saturating charge memory and a magnetic orientation memory",
+  "goal": "Compare how sequences of native control requests compose and what distinctions between request histories each device retains. Treat the two native devices symmetrically; no physical identification of their controls or stored quantities is supplied.",
+  "left": {
+    "kind": "actions",
+    "states": [
+      "uncharged",
+      "one_unit",
+      "two_units"
+    ],
+    "primitives": {
+      "pulse": [
+        1,
+        2,
+        2
+      ],
+      "discharge": [
+        0,
+        0,
+        0
+      ]
+    },
+    "source_note": "Exact idealized charge memory with state q in {0,1,2}. A pulse sends q to min(2,q+1); discharge sends every q to 0. Requests act deterministically. The states are enumerated in increasing q."
+  },
+  "right": {
+    "kind": "actions",
+    "states": [
+      "north",
+      "south"
+    ],
+    "primitives": {
+      "orient_north": [
+        0,
+        0
+      ],
+      "orient_south": [
+        1,
+        1
+      ]
+    },
+    "source_note": "Exact idealized magnetic orientation memory with state N or S. A north-setting field sends either state to N; a south-setting field sends either state to S. Requests act deterministically. States are enumerated N,S."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "correction": "After-state caption distinguishes removal of original probe cards from restoration of one observation below.",
+  "started_utc": "2026-12-05T17:00:51.745627+00:00",
+  "completed_utc": "2026-12-05T17:01:47.930851+00:00",
+  "prior_deliverable_seal_sha256": "58c19567f3b89983ba74beb3983e449ce69e7ea9a8bb8c29693d4840cbfd81a9",
+  "prior_seal_preserved_at": "post_seal_corrections/2026-12-05_control_after_caption/prior_DELIVERABLES.sha256.json",
+  "historical_versions_preserved": [
+    "post_seal_corrections/2026-12-05_control_after_caption/prior_render_control.py",
+    "post_seal_corrections/2026-12-05_control_after_caption/prior_control_after.svg",
+    "post_seal_corrections/2026-12-05_control_after_caption/prior_control_after.png"
+  ],
+  "changed_existing_artifacts": {
+    "render_control.py": {
+      "before_sha256": "846e77cebebaaa7d891ba9ac8f112ce1f8a570bc0e1e94a5005c6490ef95b92f",
+      "after_sha256": "3cf58ed16ac07f275fa20b9614a9ee9de98cfbc72aa06e3c5f4c4c2511cdacd3"
+    },
+    "control_after.svg": {
+      "before_sha256": "0021a64285c95c24ce0d465c209c6efe4a3f604cc208e4c7514fc6b3d1161767",
+      "after_sha256": "3b962e9f78a59941311dad0f1545ef200afaa63473c669205ca69c441318e562"
+    },
+    "control_after.png": {
+      "before_sha256": "96936786db29e330bd233a6c6c010c12cde355c3d16f53b61b2798a9b3eed072",
+      "after_sha256": "c4236a9895639264430524e0e12f9f75972e50462b04d6d671a4169c57a492eb"
+    }
+  },
+  "caption_before": "The reader retains 56 fixed-anchor cells (L=b00 or b01); the two b02/b03 probe cells are absent.",
+  "caption_after": "The 56 fixed-anchor cells remain. The original probe cards were removed; one observation is restored below.",
+  "verification": {
+    "svg_diff_exactly_one_caption_text_node": true,
+    "affected_png_rerendered_with_inkscape": true,
+    "affected_png_visually_inspected": true,
+    "caption_legible_without_clipping": true,
+    "only_existing_files_changed_before_reseal": [
+      "render_control.py",
+      "control_after.svg",
+      "control_after.png"
+    ],
+    "all_historical_prediction_and_native_evidence_bytes_unchanged": true,
+    "native_ledger_unchanged": true,
+    "control_before_files_unchanged": true,
+    "unrelated_figures_not_rerendered": true
+  },
+  "additional_costs": {
+    "native_calls": 0,
+    "cached_native_jsonl_record_decodes": 1,
+    "svg_builds": 1,
+    "png_renders": 1,
+    "png_views": 1,
+    "design_effort": "Unmeasured caption correction and bounded verification."
+  },
+  "earlier_replay_results": "The replayed directory and its report are preserved as results for the previous seal. This correction verifies only the affected after-state figure."
+}

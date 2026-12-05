@@ -1,0 +1,76 @@
+{
+  "frozen_utc": "2026-12-05T16:43:17.594640+00:00",
+  "question": "Can native elements be replaced by s(y)=(meet(b01,y),join(b01,y)) with well-defined meet and join?",
+  "current_judgement": "Provisionally yes; paired repeated outputs suggest trying to suppress the label distinctions. This judgement is not entailed by the evidence.",
+  "concrete_test_predictions": [
+    {
+      "request": {
+        "operation": "meet",
+        "args": [
+          "b02",
+          "b03"
+        ]
+      },
+      "result_in": [
+        "b02",
+        "b03"
+      ]
+    },
+    {
+      "request": {
+        "operation": "join",
+        "args": [
+          "b02",
+          "b03"
+        ]
+      },
+      "result_in": [
+        "b02",
+        "b03"
+      ]
+    }
+  ],
+  "direction_not_predicted": "The nominal spelling order gives no reason to choose b02 rather than b03 as the meet result.",
+  "success_scope": "These two predictions, if correct, check only one equivalence class in one context. They do not prove quotient well-definedness.",
+  "failure_scope": "An output with a different s-pair supplies a context separating b02 and b03 despite equal s-pairs.",
+  "models": {
+    "chains": {
+      "law_and_evidence_assertions": 9304,
+      "quotient_well_defined": true,
+      "context_checks": 1088,
+      "failure_count": 0,
+      "first_failure": null,
+      "meet_b02_b03": "b02",
+      "join_b02_b03": "b03"
+    },
+    "forks": {
+      "law_and_evidence_assertions": 9304,
+      "quotient_well_defined": false,
+      "context_checks": 1088,
+      "failure_count": 72,
+      "first_failure": {
+        "operation": "meet",
+        "y": "b02",
+        "z": "b03",
+        "w": "b02",
+        "left_signature": [
+          "b00",
+          "b04"
+        ],
+        "right_signature": [
+          "b00",
+          "b01"
+        ]
+      },
+      "meet_b02_b03": "b00",
+      "join_b02_b03": "b04"
+    }
+  },
+  "model_hashes": {
+    "chains": "a2038eb670c96f38cbef60704707070cff714b43876f182954969530c7eeef5d",
+    "forks": "6bd6c48ae0947bba3591306266c5c1a08187b27e11881b8382912e4a5d4bea37"
+  },
+  "native_cells_before_test": 56,
+  "native_test_cells": 2,
+  "cached_record_reads_model_construction": 56
+}

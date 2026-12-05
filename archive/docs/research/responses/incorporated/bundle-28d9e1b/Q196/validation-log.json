@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "python3",
+      "checker_selftest.py"
+    ],
+    "exit_code": 0,
+    "stdout": "Congruence oracle checked all 11 labeled three-element monoids with identity 0.\n",
+    "stderr": "test_all_saved_results (__main__.CertificateTests.test_all_saved_results) ... ok\ntest_changed_multiplication (__main__.CertificateTests.test_changed_multiplication) ... ok\ntest_changed_native_primitive (__main__.CertificateTests.test_changed_native_primitive) ... ok\ntest_congruence_closure_against_exhaustive_three_element_monoids (__main__.CertificateTests.test_congruence_closure_against_exhaustive_three_element_monoids) ... ok\ntest_false_all_lengths_claim (__main__.CertificateTests.test_false_all_lengths_claim) ... ok\ntest_false_native_action_witness (__main__.CertificateTests.test_false_native_action_witness) ... ok\ntest_false_native_measurement_witness (__main__.CertificateTests.test_false_native_measurement_witness) ... ok\ntest_grounding_violation (__main__.CertificateTests.test_grounding_violation) ... ok\ntest_omitted_lift_assignment (__main__.CertificateTests.test_omitted_lift_assignment) ... ok\ntest_omitted_maximum_bridge (__main__.CertificateTests.test_omitted_maximum_bridge) ... ok\ntest_omitted_shortest_probe (__main__.CertificateTests.test_omitted_shortest_probe) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 1.258s\n\nOK\n"
+  },
+  {
+    "command": [
+      "python3",
+      "check_figures_selftest.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "test_current_reader (__main__.FigureTests.test_current_reader) ... ok\ntest_move_prefix_without_changing_effect_metadata (__main__.FigureTests.test_move_prefix_without_changing_effect_metadata) ... ok\ntest_omitted_native_lift_frame (__main__.FigureTests.test_omitted_native_lift_frame) ... ok\ntest_wrong_quotient_edge_endpoint (__main__.FigureTests.test_wrong_quotient_edge_endpoint) ... ok\ntest_wrong_visible_answer_caption (__main__.FigureTests.test_wrong_visible_answer_caption) ... ok\ntest_wrong_visible_native_label (__main__.FigureTests.test_wrong_visible_native_label) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.334s\n\nOK\n"
+  },
+  {
+    "command": [
+      "node",
+      "check_reader.js",
+      "figures/comparisons.html"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"valid\":true,\"cases\":5,\"frames\":94,\"prediction_checks\":88,\"scope\":\"Actual reader script exercised in a minimal DOM harness; not browser layout or human timing.\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "check_reader.js",
+      "render-edge-check/comparisons.html"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"valid\":true,\"cases\":2,\"frames\":7,\"prediction_checks\":0,\"scope\":\"Actual reader script exercised in a minimal DOM harness; not browser layout or human timing.\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python3",
+      "check_figures.py",
+      "render-edge-check/comparisons.html",
+      "results"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"valid\": true, \"frames_decoded\": 7, \"scope\": \"Complete bridge/probe/lift frame coverage; actual quotient-edge endpoints and row positions; visible node labels; marker coincidence with the named native nodes; selected equations and three-valued captions.\"}\n",
+    "stderr": ""
+  }
+]

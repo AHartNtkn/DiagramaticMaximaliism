@@ -1,0 +1,111 @@
+{
+  "coordinate_order": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "enumeration": "Deduplicate six-coordinate value vectors at each exact operator count; combine every root operator and every cost split.",
+  "formula": "(2^c)*(3^r)",
+  "formula_operator_count": 3,
+  "formula_values": [
+    1,
+    2,
+    4,
+    3,
+    6,
+    12
+  ],
+  "grammar": {
+    "binary_operators": [
+      "+",
+      "*",
+      "^"
+    ],
+    "constant_leaves": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "cost": "number of binary operator nodes",
+    "every_subtree_integer_value_range": [
+      0,
+      4096
+    ],
+    "variables": [
+      "c",
+      "r"
+    ],
+    "zero_to_zero_power": 1
+  },
+  "levels": [
+    {
+      "distinct_vectors": 15,
+      "exact_operator_count": 0,
+      "new_vectors": 15,
+      "target_present": false,
+      "union_vectors_through_this_count": 15
+    },
+    {
+      "attempted_semantic_combinations": 675,
+      "distinct_vectors": 170,
+      "exact_operator_count": 1,
+      "new_vectors": 155,
+      "target_present": false,
+      "union_vectors_through_this_count": 170,
+      "within_bound_semantic_combinations": 597
+    },
+    {
+      "attempted_semantic_combinations": 15300,
+      "distinct_vectors": 2735,
+      "exact_operator_count": 2,
+      "new_vectors": 2565,
+      "target_present": false,
+      "union_vectors_through_this_count": 2735,
+      "within_bound_semantic_combinations": 11785
+    }
+  ],
+  "minimality_reason": "The target is absent at costs 0, 1, and 2, and the supplied admissible formula attains it at cost 3. A binary tree with three operator nodes has four leaf nodes.",
+  "minimum_operator_count": 3,
+  "minimum_total_tree_nodes": 7,
+  "scope": "Minimum number of binary operators in the stated bounded arithmetic grammar; no universal shortest-description or human-learning claim.",
+  "status": "verified",
+  "target_values": [
+    1,
+    2,
+    4,
+    3,
+    6,
+    12
+  ]
+}

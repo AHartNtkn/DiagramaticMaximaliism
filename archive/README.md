@@ -2,6 +2,8 @@
 
 | Find | Location |
 | --- | --- |
+| What a diagram actually helped its designer discover and what the independent reader saw | [Exploratory algebra figures, chronology and review](docs/research/responses/incorporated/bundle-a8a4411/README.md) |
+| Which design decisions were derived in the proof, perception, notation and comparison results | [Eight original submissions, assessments and frontier decisions](docs/research/responses/incorporated/bundle-28d9e1b/README.md) |
 | What a designer still had to invent and how to research those decisions | [Portfolio review and worked control](decisions/where-the-designer-had-to-invent.md) · [Eleven original submissions and assessments](docs/research/responses/incorporated/bundle-24f22dd/README.md) |
 | Older design goals that could remain unmet with six successful diagram inventions | [Portfolio review from the reader’s next use](decisions/beyond-a-finished-figure.md) |
 | Which diagram inventions the six requests actually demanded | [Responses, checks and review of the research frontier](docs/research/responses/incorporated/bundle-ed06eeb/README.md) |

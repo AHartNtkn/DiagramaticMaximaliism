@@ -1,5 +1,9 @@
 # Request history
 
+[Inventing a diagram before its designer knows what to ask](Q184-request-03.md) · [Response, replay and assessment](../responses/incorporated/bundle-a8a4411/README.md)
+
+[Eight issued briefs, original submissions and review decisions](../responses/incorporated/bundle-28d9e1b/README.md)
+
 [Eleven issued dispatches on diagram invention and their assessments](../responses/incorporated/bundle-24f22dd/README.md)
 
 [Six issued questions on inventing diagrams and what their terms actually settled](../responses/incorporated/bundle-ed06eeb/README.md)

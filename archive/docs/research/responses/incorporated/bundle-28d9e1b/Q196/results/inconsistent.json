@@ -1,0 +1,492 @@
+{
+  "format": "Q196-effects-v1",
+  "title": "Inconsistent supplied interpretation constraints",
+  "goal": "Compare whether collecting an additional exact readout can still improve prediction after earlier readouts. Native readout names have no cross-account meaning.",
+  "protocol_sha256": "4b045f1592de16a24bfaf079276d657cfab120d7b4b8e89c7f574cc89955b362",
+  "input_sha256": "2b88d4e0ee2e9469946367dc94c057f15189640e37878dfc419036225c1791c3",
+  "probe_bound": 4,
+  "effect_budget": 8,
+  "grounding": [
+    {
+      "kind": "align_primitives",
+      "left": "a",
+      "right": "row_10"
+    },
+    {
+      "kind": "align_primitives",
+      "left": "b",
+      "right": "row_10"
+    },
+    {
+      "kind": "distinguish_primitives",
+      "side": "left",
+      "names": [
+        "a",
+        "b"
+      ]
+    }
+  ],
+  "left": {
+    "kind": "measurements",
+    "source": {
+      "kind": "measurements",
+      "worlds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "readouts": {
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "b": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "c": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "source_note": "Propositional account: all eight assignments satisfying True over variables a,b,c. Available readings evaluate one variable. Readings are exact and nondisturbing."
+    },
+    "size": 8,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        1,
+        4,
+        5,
+        4,
+        5,
+        7,
+        7
+      ],
+      [
+        2,
+        4,
+        2,
+        6,
+        4,
+        7,
+        6,
+        7
+      ],
+      [
+        3,
+        5,
+        6,
+        3,
+        7,
+        5,
+        6,
+        7
+      ],
+      [
+        4,
+        4,
+        4,
+        7,
+        4,
+        7,
+        7,
+        7
+      ],
+      [
+        5,
+        5,
+        7,
+        5,
+        7,
+        5,
+        7,
+        7
+      ],
+      [
+        6,
+        7,
+        6,
+        6,
+        7,
+        7,
+        6,
+        7
+      ],
+      [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "a"
+      ],
+      [
+        "b"
+      ],
+      [
+        "c"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "primitive_effects": {
+      "a": 1,
+      "b": 2,
+      "c": 3
+    },
+    "primitive_basis": [
+      1,
+      2,
+      3
+    ],
+    "extraction": {
+      "native_table_entries": 24,
+      "compose_calls": 88,
+      "scalar_composition_slots": 704
+    }
+  },
+  "right": {
+    "kind": "measurements",
+    "source": {
+      "kind": "measurements",
+      "worlds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "readouts": {
+        "row_10": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_01": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_11": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "source_note": "Linear account: vectors (u,v) in F2^2. Available readings are multiplication by rows (1,0), (0,1), (1,1). Arithmetic is modulo two; readings are exact and nondisturbing."
+    },
+    "size": 5,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        1,
+        4,
+        4,
+        4
+      ],
+      [
+        2,
+        4,
+        2,
+        4,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "row_10"
+      ],
+      [
+        "row_01"
+      ],
+      [
+        "row_11"
+      ],
+      [
+        "row_10",
+        "row_01"
+      ]
+    ],
+    "primitive_effects": {
+      "row_10": 1,
+      "row_01": 2,
+      "row_11": 3
+    },
+    "primitive_basis": [
+      1,
+      2,
+      3
+    ],
+    "extraction": {
+      "native_table_entries": 12,
+      "compose_calls": 40,
+      "scalar_composition_slots": 160
+    }
+  },
+  "bridge_search": {
+    "left": {
+      "partitions_tested": 4140,
+      "congruences": 61,
+      "paired_stability_checks": 13308
+    },
+    "right": {
+      "partitions_tested": 52,
+      "congruences": 12,
+      "paired_stability_checks": 229
+    },
+    "unit_preserving_bijections_tested": 683,
+    "multiplication_tables_tested": 125,
+    "quotient_pairs_tested": 123,
+    "maximum_common_size": null,
+    "retained_bridges": 0
+  },
+  "bridges": [],
+  "comparison_status": "no-admissible-alignment",
+  "timings_seconds": {
+    "extraction": 0.001601392001248314,
+    "bridges": 0.006787872998756939,
+    "probes": 4.1100065573118627e-07,
+    "total": 0.008389676000660984
+  }
+}

@@ -10,8 +10,20 @@ Use the [subject workspace](subject-workspace.md) to return to the same subject 
 - [Build a model for questions posed after delivery](../docs/toolkit/models-and-linked-views.md). Select compatible charts, identify where a walk ends, or certify what a later numerical query permits. Each family has a specified realization.
 - [Draw the proof or its inferential warrant](../docs/toolkit/proof-identity-and-inference.md). Derive which rule uses share a mark or which distinction a composite resets. Native proof policy and supported map structure enter separately.
 - [Author and join prerequisite diagrams](../docs/toolkit/inventing-compositional-notation.md). Derive the parts, test boundary compatibility and read the joined construction.
+- [Explore a subject before choosing a question](../docs/toolkit/insights-from-figures.md#start-with-a-sheet-of-observations-before-choosing-a-question). Build an offline sheet from native operation tables. The reader can juxtapose observed records, record a prediction and reveal a new cell.
 - [Discover a consequential relation or selection](../docs/toolkit/finding-significant-relations.md). Use native experiments to test a proposed insight. In a supplied selection device, derive marks and measure competing readings.
 - [Transfer a principle to another mathematical use](../docs/toolkit/learning-visual-principles.md). Build and check a target interpretation or a figure for reconstructing a reasoning strategy. Human acquisition is a separate claim.
+
+### Try a new input
+
+| Native input | Runnable construction |
+| --- | --- |
+| Finite action and observation tables, or a family of polynomial observables | Generate a [predictive reading board](predictive_figures/draw.py) or [derivative diagram](derivative_readings/draw.py). [Inputs, commands and what the reader can recover](../docs/toolkit/inventing-readings-and-actions.md#discover-concepts-from-the-experiments-that-distinguish-them) |
+| A complete affine relation table in the given field coordinates | [Discover part types, assemble a public part, then use it inside another](../docs/toolkit/inventing-compositional-notation.md#when-a-part-expresses-a-joint-constraint). [Builder](affine_parts/build.py) |
+| A person and a finite setup with uncertain stock | [Generate a worksheet](sketch_review/worksheet.py) for grounded local decisions and a new offer diagram. [Completed example and custom inputs](../docs/toolkit/designing-with-sketches.md) |
+| Positive ratio measurements or a permutation with a scope of admissible laws | [Generate a ratio drawing](ratio_patterns/draw.py) and follow an inconsistent cycle. For the law question, [compile the allowed lengths and inspect the witness-free alternatives](../docs/toolkit/seeing-structure-and-necessity.md). |
+| Point coordinates, quadratic displacement cost and selected segments | [Generate linked geometric views](selective_geometry/draw.py), select the same segments in both and read their cost and ordinary lengths. [Input and worked comparison](../docs/toolkit/selective-geometry.md) |
+| Two accounts of an action sequence, or a native meet table and an unfamiliar dictionary | [Build an experiment comparing the accounts](../docs/toolkit/comparisons-and-conventions.md), or [generate a lesson](comparison_figures/operation_lesson.py) distinguishing the possible dictionaries. |
 
 ## Draw from native data
 

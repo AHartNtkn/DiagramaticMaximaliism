@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920">
+<rect width="1280" height="920" fill="#fbfaf5"/>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#172735}</style>
+<text x="32" y="44" font-size="27" font-weight="bold">B · can equal two-result signatures support a quotient?</text>
+<text x="32" y="76" font-size="18" font-weight="normal">Working move: copy two rows from each native-operation panel; compare their ordered result pairs.</text>
+<text x="32" y="105" font-size="18" font-weight="normal">New chosen definition: s(y) = (meet(b01,y), join(b01,y)). It was not calculated in the initial renderer.</text>
+<rect x="40" y="140" width="575" height="230" rx="12" fill="#edf2f5" stroke="#afbac3"/>
+<text x="60" y="176" font-size="23" font-weight="bold">Native input label: b02</text>
+<text x="60" y="222" font-size="21" font-weight="normal">meet   L:b01   R:b02   →   result:b00</text>
+<text x="60" y="270" font-size="21" font-weight="normal">join   L:b01   R:b02   →   result:b04</text>
+<text x="60" y="332" font-size="24" font-weight="bold">s(b02) = (b00, b04)</text>
+<rect x="660" y="140" width="575" height="230" rx="12" fill="#edf2f5" stroke="#afbac3"/>
+<text x="680" y="176" font-size="23" font-weight="bold">Native input label: b03</text>
+<text x="680" y="222" font-size="21" font-weight="normal">meet   L:b01   R:b03   →   result:b00</text>
+<text x="680" y="270" font-size="21" font-weight="normal">join   L:b01   R:b03   →   result:b04</text>
+<text x="680" y="332" font-size="24" font-weight="bold">s(b03) = (b00, b04)</text>
+<text x="493" y="408" font-size="20" font-weight="bold">Equal pairs; distinct labels</text>
+<path d="M 330 374 L 330 401 L 475 401 M 950 374 L 950 401 L 783 401" fill="none" stroke="#b8831f" stroke-width="3"/>
+<text x="40" y="452" font-size="21" font-weight="normal">Proposed move: replace each native label by its s-pair, then compute meet/join on pairs.</text>
+<text x="40" y="485" font-size="19" font-weight="normal">Required check: changing a representative with equal s must not change the resulting s-pair.</text>
+<rect x="40" y="520" width="575" height="180" rx="12" fill="#eaf3eb" stroke="#afbac3"/>
+<text x="60" y="557" font-size="21" font-weight="bold">Known context (declared idempotence)</text>
+<text x="60" y="599" font-size="22" font-weight="normal">meet   L:b02   R:b02   →   result:b02</text>
+<text x="60" y="650" font-size="22" font-weight="normal">s(result) = s(b02) = (b00, b04)</text>
+<rect x="660" y="520" width="575" height="180" rx="12" fill="#fff1db" stroke="#afbac3"/>
+<text x="680" y="557" font-size="21" font-weight="bold">Replace first argument by b03</text>
+<text x="680" y="599" font-size="22" font-weight="normal">meet   L:b03   R:b02   →   b00</text>
+<text x="680" y="650" font-size="19" font-weight="normal">Apply s to the native result and compare.</text>
+<text x="40" y="747" font-size="22" font-weight="normal">Additional context: join   L:b02   R:b03   →   b04</text>
+<text x="40" y="790" font-size="19" font-weight="normal">Before test: the construction predicts both new results belong to {b02, b03}.</text>
+<text x="40" y="824" font-size="18" font-weight="normal">One lawful continuation has chain branches; another has incomparable branches. Both fit the inspected rows.</text>
+<text x="40" y="874" font-size="16" font-weight="normal">Roles stay explicit. Labels stay distinct until the proposed equivalence is stated. A dashed/blank test is not a native value.</text>
+</svg>

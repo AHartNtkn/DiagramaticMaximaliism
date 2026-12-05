@@ -1,0 +1,315 @@
+{
+  "schema": "q182-03-native-inputs-v1",
+  "provenance": {
+    "procedure_file": "Q182-03-procedure.md",
+    "procedure_sha256": "940229b61ad5049a38354da2ba732d1a248f746b958c4578eff69a820f352752",
+    "specified_after_reading_and_hash_verifying_procedure": true,
+    "independence": "Separate audit agent specified these exact native data after the procedure was fixed. The method was known; no historical blinding is claimed.",
+    "source_contract": "Every source contains only finite state labels, exhaustive cardinality, global power laws, and a complete native operation table. Audit expectations are in a separate file."
+  },
+  "inputs": [
+    {
+      "id": "return_two",
+      "source": {
+        "n": 13,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "enumeration_exhaustive": true,
+        "power_laws": [
+          84,
+          140
+        ],
+        "specimen": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        }
+      },
+      "target": {
+        "kind": "forall_exists",
+        "witness": {
+          "kind": "returns",
+          "exponent": 2
+        }
+      },
+      "scopes": [
+        {
+          "id": "return_two_one_law",
+          "source": {
+            "n": 13,
+            "labels": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "enumeration_exhaustive": true,
+            "power_laws": [
+              84
+            ],
+            "specimen": {
+              "0": 6,
+              "1": 5,
+              "2": 4,
+              "3": 0,
+              "4": 1,
+              "5": 3,
+              "6": 2,
+              "7": 9,
+              "8": 10,
+              "9": 8,
+              "10": 7,
+              "11": 12,
+              "12": 11
+            }
+          },
+          "target": {
+            "kind": "forall_exists",
+            "witness": {
+              "kind": "returns",
+              "exponent": 2
+            }
+          }
+        },
+        {
+          "id": "return_two_alternative_law",
+          "source": {
+            "n": 13,
+            "labels": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "enumeration_exhaustive": true,
+            "power_laws": [
+              476
+            ],
+            "specimen": {
+              "0": 6,
+              "1": 5,
+              "2": 4,
+              "3": 0,
+              "4": 1,
+              "5": 3,
+              "6": 2,
+              "7": 9,
+              "8": 10,
+              "9": 8,
+              "10": 7,
+              "11": 12,
+              "12": 11
+            }
+          },
+          "target": {
+            "kind": "forall_exists",
+            "witness": {
+              "kind": "returns",
+              "exponent": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "two_separate_witnesses",
+      "source": {
+        "n": 13,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "enumeration_exhaustive": true,
+        "power_laws": [
+          84,
+          140
+        ],
+        "specimen": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        }
+      },
+      "target": {
+        "kind": "forall_exists_separately",
+        "witnesses": [
+          {
+            "kind": "returns",
+            "exponent": 2
+          },
+          {
+            "kind": "returns",
+            "exponent": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "one_joint_witness",
+      "source": {
+        "n": 13,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "enumeration_exhaustive": true,
+        "power_laws": [
+          84,
+          140
+        ],
+        "specimen": {
+          "0": 6,
+          "1": 5,
+          "2": 4,
+          "3": 0,
+          "4": 1,
+          "5": 3,
+          "6": 2,
+          "7": 9,
+          "8": 10,
+          "9": 8,
+          "10": 7,
+          "11": 12,
+          "12": 11
+        }
+      },
+      "target": {
+        "kind": "forall_exists",
+        "witness": {
+          "kind": "and",
+          "args": [
+            {
+              "kind": "returns",
+              "exponent": 2
+            },
+            {
+              "kind": "returns",
+              "exponent": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "return_two_fresh_case",
+      "source": {
+        "n": 13,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "enumeration_exhaustive": true,
+        "power_laws": [
+          84,
+          140
+        ],
+        "specimen": {
+          "0": 0,
+          "1": 4,
+          "2": 5,
+          "3": 6,
+          "4": 7,
+          "5": 8,
+          "6": 9,
+          "7": 10,
+          "8": 11,
+          "9": 12,
+          "10": 1,
+          "11": 2,
+          "12": 3
+        }
+      },
+      "target": {
+        "kind": "forall_exists",
+        "witness": {
+          "kind": "returns",
+          "exponent": 2
+        }
+      }
+    }
+  ]
+}

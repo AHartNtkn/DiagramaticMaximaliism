@@ -1,0 +1,33 @@
+{
+  "variables": [
+    "north_beacon",
+    "east_beacon",
+    "south_beacon",
+    "west_beacon",
+    "diagonal_beacon",
+    "b_ns_parity",
+    "b_ew_parity",
+    "b_residual"
+  ],
+  "imported_parts": [
+    {
+      "instance_id": "a_once",
+      "public_export": "author-a-export.json",
+      "argument_mapping": {
+        "north_beacon": "north_beacon",
+        "east_beacon": "east_beacon",
+        "south_beacon": "south_beacon",
+        "west_beacon": "west_beacon",
+        "diagonal_beacon": "diagonal_beacon"
+      }
+    }
+  ],
+  "triangles": [
+    ["north_beacon", "south_beacon", "b_ns_parity"],
+    ["east_beacon", "west_beacon", "b_ew_parity"],
+    ["b_ns_parity", "b_ew_parity", "b_residual"]
+  ],
+  "boundary": ["b_ns_parity", "b_ew_parity", "b_residual"],
+  "description": "Use A's completed public part once to form two compass-pair parity readings and their residual. The argument mapping explicitly identifies each imported contact with the named B observation; identical spellings across author namespaces alone do not assert identity. The first new triangle uses A's north and south observations, the second uses A's east and west observations, and the third computes the residual between the resulting readings. Expose the two readings and residual; hide all five imported contacts. This is an agent authoring test, not human usability evidence.",
+  "intended_use": "A reusable three-contact parity-consistency part for external feasibility and exact assignment counts. No named probe of a hidden A or B observation is promised."
+}

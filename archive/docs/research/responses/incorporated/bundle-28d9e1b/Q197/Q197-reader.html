@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q197 · Infer the six-dot figure</title>
+<style>
+:root{color-scheme:light;--ink:#182f40;--muted:#526577;--paper:#f5f3ed;--panel:#fff;--teal:#006f73;--line:#ced8db;--gold:#aa5b00}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:32px 22px 60px}h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12;margin:6px 0 20px}h2{font-size:1.3rem;margin:0 0 14px}p{margin:12px 0}.eyebrow{font-size:.79rem;text-transform:uppercase;letter-spacing:.13em;color:var(--teal);font-weight:750}.lead{max-width:78ch}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px;margin:20px 0}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:23px}.muted{color:var(--muted);font-size:.91rem}button,select{font:inherit}button{cursor:pointer;border:1px solid var(--teal);border-radius:7px;background:var(--teal);color:white;padding:10px 16px;font-weight:650}button:disabled{opacity:.4;cursor:default}button.secondary{background:white;color:var(--teal)}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}svg{width:100%;height:auto;display:block}.point circle.core{fill:#182f40;stroke:#182f40;stroke-width:2}.point circle.ring{fill:none;stroke:#aa5b00;stroke-width:4;opacity:0}.point.selected circle.ring{opacity:1}.point.output circle.core{fill:#006f73;stroke:#006f73;stroke-width:5}.point.output circle.halo{opacity:1}.point circle.halo{fill:none;stroke:#006f73;stroke-width:3;opacity:0}.point text{font-size:21px;fill:#182f40;font-weight:650;text-anchor:middle}.point .native{font-size:16px;fill:#006f73;font-weight:750}.pulse{animation:pulse .6s ease-in-out 2}@keyframes pulse{50%{opacity:.25}}table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #e2e7e8}caption{text-align:left;font-weight:700;margin-bottom:9px}.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}.legend span{display:flex;gap:8px;align-items:center}.ring-icon{display:inline-block;width:18px;height:18px;border:3px solid var(--gold);border-radius:100%}.fill-icon{display:inline-block;width:17px;height:17px;background:var(--teal);border-radius:100%}.status{min-height:3.2em;font-weight:600}.mapping{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.mapping label{display:flex;flex-direction:column;gap:5px;font-weight:650}select{background:white;color:var(--ink);border:1px solid #a7b8c0;border-radius:6px;padding:7px;width:100%;min-height:42px}.question{margin:18px 0;display:grid;grid-template-columns:1fr 100px;gap:18px;align-items:center}.question label{display:block}.result{padding:13px 17px;border-left:4px solid var(--teal);background:#edf6f3}.wrong{border-color:var(--gold);background:#fff6e9}.answer-text{font-size:1.07rem;font-weight:650}.formula{font-family:ui-monospace,monospace;overflow-wrap:anywhere}.hidden,[hidden]{display:none!important}footer{font-size:.86rem;color:var(--muted);margin-top:28px}code{font-family:ui-monospace,monospace}.step{font-variant-numeric:tabular-nums}@media(max-width:740px){.layout{grid-template-columns:1fr}.mapping{grid-template-columns:repeat(3,1fr)}.card{padding:18px}.question{grid-template-columns:1fr 85px}main{padding:22px 14px 45px}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Q197 · A reader experiment</div>
+<h1>What do these six dots mean?</h1>
+<p class="lead">The native values are the six positive divisors of 12: <strong>1, 2, 3, 4, 6, 12</strong>. Use ordinary divisibility, greatest common divisor (GCD), least common multiple (LCM), and finite deduction. The figure stays available throughout.</p>
+<section class="card" aria-labelledby="contract-heading">
+<h2 id="contract-heading">The entire introduction</h2>
+<p id="contract">The six dots denote the six positive divisors of 12, each exactly once, by one fixed assignment. Letters identify dots, not numbers. Each observation selects two dots with rings, then fills the dot for their greatest common divisor. No rule relating position to value is promised. Infer the assignment from three observations.</p>
+<p class="muted">Read the observations, infer a value for each dot, then answer the new questions. The numeric labels and explanation appear only after you submit all answers. Replaying a recorded observation supplies no additional example.</p>
+</section>
+<section class="card layout" aria-label="Figure and observations">
+<div>
+<div class="legend"><span><i class="ring-icon"></i>Selected input</span><span><i class="fill-icon"></i>GCD response</span></div>
+<svg id="figure" viewBox="0 0 560 320" role="img" aria-labelledby="figtitle figdesc">
+<title id="figtitle">Six dots, with no native value labels</title>
+<desc id="figdesc">Bottom row A, B, C from left to right. Top row D, E, F from left to right. Letters are only addresses.</desc>
+</svg>
+<div class="controls"><button id="next">Show observation 1</button><button id="replay" class="secondary" disabled>Replay latest</button></div>
+<div id="status" class="status" aria-live="polite">No observation has been shown.</div>
+</div>
+<div>
+<h2>Recorded evidence</h2>
+<p class="muted">These are literal input and response records. You need not assume anything about why the designer chose them.</p>
+<table><thead><tr><th>Record</th><th>Selected dots</th><th>Filled dot</th></tr></thead><tbody id="records"></tbody></table>
+<p id="count" class="muted step">0 of 3 observations shown.</p>
+<p class="muted">After observation 3, the response service closes. Predict the new outcomes before receiving feedback.</p>
+</div>
+</section>
+<section id="test" class="card" hidden aria-labelledby="test-heading">
+<h2 id="test-heading">Use your interpretation</h2>
+<p>Assign every dot its native value. Then select answers to the three new questions. No answer feedback is given until all entries are submitted.</p>
+<div id="mapping" class="mapping"></div>
+<div id="questions"></div>
+<div class="controls"><button id="check" disabled>Check all answers</button></div>
+<div id="feedback" aria-live="polite"></div>
+</section>
+<section id="explanation" class="card" hidden>
+<h2>Why the observations force this reading</h2>
+<p class="answer-text">Bottom row: 1, 2, 4. Top row: 3, 6, 12.</p>
+<p>The first record says A is a proper divisor of B. The third says B is a proper divisor of both C and E. Thus B is 2 or 3. If B were 3, C and E would be 6 and 12, whose GCD is 6, not 3. Therefore B is 2 and A is 1.</p>
+<p>The distinct proper multiples of 2 whose GCD is 2 are 4 and 6, so C and E are those two numbers in some order. The second record says C has a distinct unused divisor of 12 coprime to it. C cannot be 6, since only 1 is coprime to 6 among these divisors and A already denotes 1. Hence C is 4, D is 3, and E is 6. The one remaining value forces F to be 12.</p>
+<p>F was never selected or filled in the three observations. No native-to-dot correspondence was displayed.</p>
+<p>Now number columns <code>c = 0,1,2</code> from the left and rows <code>r = 0,1</code> from the bottom. The inferred value is <span class="formula">2<sup>c</sup>3<sup>r</sup></span>. GCD takes the smaller coordinate in each direction; LCM takes the larger coordinate in each direction. These rules follow from the recovered values. They were not assumptions in the introduction.</p>
+<p class="muted">This page demonstrates a logically sufficient lesson. It supplies no evidence about unprompted human learning or superiority over a direct formula or labelled figure.</p>
+</section>
+<footer>Standalone offline reader. For an unassisted attempt, use the rendered page without inspecting its source or the accompanying solution. All checking runs locally in this page.</footer>
+</main>
+<script>
+'use strict';
+const points=[{id:'A',x:0,y:0},{id:'B',x:1,y:0},{id:'C',x:2,y:0},{id:'D',x:0,y:1},{id:'E',x:1,y:1},{id:'F',x:2,y:1}];
+const values=[1,2,4,3,6,12];
+const observations=[{inputs:['A','B'],output:'A'},{inputs:['C','D'],output:'A'},{inputs:['C','E'],output:'B'}];
+const questions=[{id:'untouched',prompt:'Select the dot for LCM(3, 4). No observation selected or filled this dot.',answer:'F',native:12},{id:'new_pair',prompt:'Predict the filled dot if E and F were selected for a GCD observation.',answer:'E',native:6},{id:'new_operation',prompt:'Select the LCM dot of B and D. LCM was never demonstrated.',answer:'E',native:6}];
+const $=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg';
+let shown=0,submitted=false,busy=false;
+function svgEl(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;}
+for(const p of points){
+ const g=svgEl('g',{id:'dot-'+p.id,class:'point',transform:`translate(${100+180*p.x},${230-150*p.y})`});
+ g.append(svgEl('circle',{class:'ring',r:25}),svgEl('circle',{class:'halo',r:17}),svgEl('circle',{class:'core',r:8}));
+ const t=svgEl('text',{y:57});t.textContent=p.id;g.append(t);
+ const n=svgEl('text',{y:-39,class:'native'});n.textContent='';g.append(n);$('figure').append(g);
+}
+function clearDots(){for(const p of points)$('dot-'+p.id).setAttribute('class','point');}
+function play(record){
+ busy=true;$('next').disabled=true;$('replay').disabled=true;clearDots();
+ for(const id of record.inputs)$('dot-'+id).classList.add('selected');
+ $('status').textContent='Selected '+record.inputs.join(' and ')+'.';
+ window.setTimeout(()=>{
+  $('dot-'+record.output).classList.add('output','pulse');
+  $('status').textContent='Selected '+record.inputs.join(' and ')+'. Filled '+record.output+'.';
+  busy=false;$('next').disabled=shown>=3;$('replay').disabled=submitted;
+ },450);
+}
+function addSelect(container,id,options,label){
+ const l=document.createElement('label');l.setAttribute('for',id);l.textContent=label;
+ const s=document.createElement('select');s.id=id;
+ const empty=document.createElement('option');empty.value='';empty.textContent='Choose';s.append(empty);
+ for(const x of options){const o=document.createElement('option');o.value=String(x);o.textContent=String(x);s.append(o);}
+ s.addEventListener('change',()=>{$('check').disabled=submitted||[...document.querySelectorAll('#test select')].some(x=>x.value==='');});
+ container.append(l,s);
+}
+for(const p of points){const d=document.createElement('div');addSelect(d,'value-'+p.id,[1,2,3,4,6,12],p.id+' =');$('mapping').append(d);}
+for(const q of questions){const d=document.createElement('div');d.className='question';addSelect(d,'answer-'+q.id,points.map(p=>p.id),q.prompt);$('questions').append(d);}
+$('next').addEventListener('click',()=>{
+ if(busy||shown>=3)return;
+ const o=observations[shown];shown++;
+ const tr=document.createElement('tr');for(const t of [shown,o.inputs.join(' and '),o.output]){const td=document.createElement('td');td.textContent=t;tr.append(td);}$('records').append(tr);
+ $('count').textContent=shown+' of 3 observations shown.';
+ $('next').textContent=shown<3?'Show observation '+(shown+1):'All observations shown';
+ if(shown===3)$('test').hidden=false;
+ play(o);
+});
+$('replay').addEventListener('click',()=>{if(!busy&&shown&&!submitted)play(observations[shown-1]);});
+$('check').addEventListener('click',()=>{
+ if(submitted||[...document.querySelectorAll('#test select')].some(x=>x.value===''))return;
+ submitted=true;let correct=0;
+ const rows=[];
+ for(let i=0;i<points.length;i++){const p=points[i],given=Number($('value-'+p.id).value),ok=given===values[i];correct+=Number(ok);rows.push(p.id+': you entered '+given+'; correct value '+values[i]+'.');$('dot-'+p.id).querySelector('.native').textContent=String(values[i]);}
+ for(const q of questions){const given=$('answer-'+q.id).value,ok=given===q.answer;correct+=Number(ok);rows.push(q.prompt+' You chose '+given+'; correct dot '+q.answer+' (native value '+q.native+').');}
+ const result=document.createElement('div');result.className='result'+(correct===9?'':' wrong');
+ const heading=document.createElement('strong');heading.textContent=correct+' of 9 entries correct on this submission.';result.append(heading);
+ const list=document.createElement('ul');for(const row of rows){const li=document.createElement('li');li.textContent=row;list.append(li);}result.append(list);$('feedback').append(result);
+ for(const s of document.querySelectorAll('#test select'))s.disabled=true;
+ $('check').disabled=true;$('replay').disabled=true;clearDots();$('explanation').hidden=false;
+ $('figtitle').textContent='Six dots with the inferred native values revealed';
+ $('status').textContent='Answers submitted. The inferred native values are now displayed.';
+});
+</script>
+</body>
+</html>

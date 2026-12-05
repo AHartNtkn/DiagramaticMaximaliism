@@ -1,0 +1,144 @@
+{
+  "title": "Quaternion actions and square symmetries",
+  "goal": "Compare sequential effects of reversible transformations and when a continuation can be omitted. No matching action names, center, quotient, or square probe is supplied to the engine.",
+  "left": {
+    "kind": "actions",
+    "states": [
+      "1",
+      "minus_1",
+      "i",
+      "minus_i",
+      "j",
+      "minus_j",
+      "k",
+      "minus_k"
+    ],
+    "primitives": {
+      "minus_1": [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4,
+        7,
+        6
+      ],
+      "i": [
+        2,
+        3,
+        1,
+        0,
+        7,
+        6,
+        4,
+        5
+      ],
+      "minus_i": [
+        3,
+        2,
+        0,
+        1,
+        6,
+        7,
+        5,
+        4
+      ],
+      "j": [
+        4,
+        5,
+        6,
+        7,
+        1,
+        0,
+        3,
+        2
+      ],
+      "minus_j": [
+        5,
+        4,
+        7,
+        6,
+        0,
+        1,
+        2,
+        3
+      ],
+      "k": [
+        6,
+        7,
+        5,
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      "minus_k": [
+        7,
+        6,
+        4,
+        5,
+        3,
+        2,
+        0,
+        1
+      ]
+    },
+    "source_note": "States are unit quaternions \u00b11, \u00b1i, \u00b1j, \u00b1k. Primitive named g sends x to xg. Multiplication uses i\u00b2=j\u00b2=k\u00b2=-1, ij=k, jk=i, ki=j, and a sign reversal for the opposite order. Every nonidentity element-action is available at one primitive-use cost."
+  },
+  "right": {
+    "kind": "actions",
+    "states": [
+      "vertex_0",
+      "vertex_1",
+      "vertex_2",
+      "vertex_3"
+    ],
+    "primitives": {
+      "r1": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "r2": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "r3": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "s": [
+        0,
+        3,
+        2,
+        1
+      ],
+      "r1s": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "r2s": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "r3s": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "source_note": "Vertices are residue classes v modulo four in cyclic order. The independently named native action r^a s^b sends v to a+(-1)^b v modulo four. Every nonidentity square symmetry is available at one primitive-use cost. Execution of u then v means function v after function u."
+  }
+}

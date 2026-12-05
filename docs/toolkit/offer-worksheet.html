@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Design an offer diagram</title>
+<style>
+body{font:18px/1.45 system-ui,sans-serif;color:#172d35;max-width:58rem;padding:1rem;margin:auto}button{font:inherit;margin:.25rem;padding:.35rem .7rem}th,td{border:1px solid #78949a;text-align:center;padding:.4rem}table{border-collapse:collapse}.marked{color:#064f49;background:#d4eee9;font-weight:bold}#message{min-height:1.4em}
+</style>
+<h1>Design an offer diagram</h1><p>Each setup has one or more possible stocks. You see the realized stock before choosing what each token produces. Each token can be used once. Decide which requests this diagram should offer. Each card concerns one fresh run.</p>
+<section id="review"><p id="progress"></p><h2 id="question"></h2><ul id="evidence"></ul>
+<p>Should this setup offer this request for your purpose?</p>
+<button id="keep">Keep</button><button id="omit">Omit</button><button id="later">Leave undecided</button><button id="back">Previous card</button>
+<p id="message" role="status"></p></section><section id="figure"></section>
+<script>
+const source = {"setups": ["u", "v", "w", "z", "p"], "requests": [["R"], ["B"], ["G"]], "cards": [{"setup": "u", "request": 0, "outcomes": [{"stock": ["r"], "witness": [0]}, {"stock": ["b"], "witness": null}], "contrast": true}, {"setup": "u", "request": 1, "outcomes": [{"stock": ["r"], "witness": null}, {"stock": ["b"], "witness": [0]}], "contrast": true}, {"setup": "w", "request": 0, "outcomes": [{"stock": ["x"], "witness": [0]}, {"stock": ["y"], "witness": null}], "contrast": true}, {"setup": "w", "request": 2, "outcomes": [{"stock": ["x"], "witness": null}, {"stock": ["y"], "witness": [0]}], "contrast": true}, {"setup": "v", "request": 0, "outcomes": [{"stock": ["x"], "witness": [0]}], "contrast": false}, {"setup": "v", "request": 1, "outcomes": [{"stock": ["x"], "witness": [0]}], "contrast": false}, {"setup": "v", "request": 2, "outcomes": [{"stock": ["x"], "witness": null}], "contrast": false}, {"setup": "z", "request": 0, "outcomes": [{"stock": ["t"], "witness": [0]}], "contrast": false}, {"setup": "z", "request": 1, "outcomes": [{"stock": ["t"], "witness": null}], "contrast": false}, {"setup": "z", "request": 2, "outcomes": [{"stock": ["t"], "witness": [0]}], "contrast": false}, {"setup": "p", "request": 0, "outcomes": [{"stock": ["r", "b"], "witness": [0]}], "contrast": false}, {"setup": "p", "request": 1, "outcomes": [{"stock": ["r", "b"], "witness": [1]}], "contrast": false}, {"setup": "p", "request": 2, "outcomes": [{"stock": ["r", "b"], "witness": null}], "contrast": false}, {"setup": "u", "request": 2, "outcomes": [{"stock": ["r"], "witness": null}, {"stock": ["b"], "witness": null}], "contrast": false}, {"setup": "w", "request": 1, "outcomes": [{"stock": ["x"], "witness": [0]}, {"stock": ["y"], "witness": [0]}], "contrast": false}]};
+const answers = Array(source.cards.length).fill(null);
+let position = 0;
+const el = id => document.getElementById(id);
+function add(parent, tag, text) {const e = document.createElement(tag); e.textContent=text; parent.append(e); return e;}
+const label = i => source.requests[i].join(' + ');
+function show() {
+  const card = source.cards[position];
+  el('progress').textContent = 'Card '+(position+1)+' of '+answers.length;
+  el('question').textContent = card.setup+' · '+label(card.request);
+  el('evidence').replaceChildren();
+  card.outcomes.forEach((o,i) => {
+    const witness = o.witness === null ? 'no assignment' : o.witness.map((index,j)=>'token '+(index+1)+' → '+source.requests[card.request][j]).join(', ');
+    add(el('evidence'),'li','Outcome '+(i+1)+' ['+o.stock.join(', ')+'] · '+witness);
+  });
+  el('keep').disabled = !card.outcomes.some(o=>o.witness !== null);
+  el('back').disabled = position === 0;
+  el('message').textContent = answers[position] === null ? '' : 'Current decision: '+(answers[position]?'keep':'omit');
+}
+function save(value) {
+  answers[position] = value;
+  if(position+1<answers.length){position++; show();} else draw();
+}
+function draw(){
+  const root=el('figure');root.replaceChildren();
+  el('review').hidden=true;
+  const missing=answers.indexOf(null);
+  if(missing!==-1){
+    add(root,'h2','Review unfinished');
+    add(root,'p',answers.filter(v=>v===null).length+' local decisions are open. Which setups can substitute for each other may still change.');
+    add(root,'button','Return to undecided card').onclick=()=>{position=missing;root.replaceChildren();el('review').hidden=false;show();};
+    return;
+  }
+  add(root,'h2','Your reviewed offer diagram');
+  add(root,'p','A filled cell is a request you kept. Each row groups setups with identical reviewed offers. A setup can replace another for these requests if its row contains every filled cell of the other.');
+  const rows=new Map(source.setups.map(name=>[name, source.requests.map(()=>false)]));
+  source.cards.forEach((c,i)=>{rows.get(c.setup)[c.request]=answers[i];});
+  const groups=new Map();
+  for(const [name, yes] of rows){const k=JSON.stringify(yes);if(!groups.has(k))groups.set(k,{yes,names:[]});groups.get(k).names.push(name);}
+  const table=document.createElement('table');root.append(table);
+  const head=table.insertRow();add(head,'th','Setups'); source.requests.forEach((_,i)=>add(head,'th',label(i)));
+  for(const {yes,names} of groups.values()){
+    const row=table.insertRow();add(row,'th',names.join(', '));
+    yes.forEach(v=>{const c=add(row,'td',v?'●':'·'); if(v)c.className='marked';c.setAttribute('aria-label',v?'kept':'omitted');});
+  }
+  add(root,'button','Revisit decisions').onclick=()=>{position=0;root.replaceChildren();el('review').hidden=false;show();};
+}
+el('keep').onclick=()=>save(true);el('omit').onclick=()=>save(false);el('later').onclick=()=>save(null);
+el('back').onclick=()=>{if(position>0)position--;show();};
+show();
+</script></html>

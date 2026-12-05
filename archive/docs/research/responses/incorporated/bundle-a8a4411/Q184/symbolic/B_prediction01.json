@@ -1,0 +1,97 @@
+{
+  "admissible_explanations": {
+    "Boolean_four_bits": "b00,...,b15 are assigned the sixteen four-bit vectors. Meet is coordinatewise AND and join is coordinatewise OR.",
+    "Fourteen_atoms": "b00 is least, b15 greatest, and b01,...,b14 are pairwise incomparable between them. Meet/join are the greatest common lower bound and least common upper bound.",
+    "Three_atoms_then_chain": "b00 is least; b01,b02,b03 are pairwise incomparable above b00 and below b04; b04 < b05 < ... < b15. Meet/join are the greatest common lower bound and least common upper bound."
+  },
+  "candidate_checks_and_predictions": {
+    "Boolean_four_bits": {
+      "absorption_pairs_per_identity": 256,
+      "associativity_triples_per_operation": 4096,
+      "commutativity_pairs_per_operation": 256,
+      "equal": true,
+      "initial_records_checked": 24,
+      "initial_test_predictions": [
+        "b03",
+        "b01",
+        "b02"
+      ],
+      "lhs": "b03",
+      "rhs": "b03"
+    },
+    "Fourteen_atoms": {
+      "absorption_pairs_per_identity": 256,
+      "associativity_triples_per_operation": 4096,
+      "commutativity_pairs_per_operation": 256,
+      "equal": false,
+      "initial_records_checked": 24,
+      "initial_test_predictions": [
+        "b15",
+        "b00",
+        "b00"
+      ],
+      "lhs": "b03",
+      "rhs": "b00"
+    },
+    "Three_atoms_then_chain": {
+      "absorption_pairs_per_identity": 256,
+      "associativity_triples_per_operation": 4096,
+      "commutativity_pairs_per_operation": 256,
+      "equal": false,
+      "initial_records_checked": 24,
+      "initial_test_predictions": [
+        "b04",
+        "b00",
+        "b00"
+      ],
+      "lhs": "b03",
+      "rhs": "b00"
+    }
+  },
+  "candidate_models_sha256": "0d79beea66b52aed1ac9a3a7f6d009f7756d46eb37cd1ccc882e55511ad28e94",
+  "concrete_uninspected_first_batch": [
+    {
+      "args": [
+        "b01",
+        "b02"
+      ],
+      "operation": "join"
+    },
+    {
+      "args": [
+        "b03",
+        "b01"
+      ],
+      "operation": "meet"
+    },
+    {
+      "args": [
+        "b03",
+        "b02"
+      ],
+      "operation": "meet"
+    }
+  ],
+  "first_cell_predictions": {
+    "Boolean_four_bits": "b03",
+    "Fourteen_atoms": "b15",
+    "Three_atoms_then_chain": "b04"
+  },
+  "first_substantive_conjecture": "The intersection/union distributive identity holds for the fixed triple x=b03, y=b01, z=b02: meet(x,join(y,z)) = join(meet(x,y),meet(x,z)).",
+  "initial_deduction": "Define a <= b iff meet(a,b)=a. The observed row proves b00 <= b00,...,b11. It does not yet establish a least element among all 16 identifiers.",
+  "initial_records_sha256": "937f473514421777976acfc65a24ed09573ff84e0547426f17bac1631833c430",
+  "native_cells_requested_before_seal": 24,
+  "precommitted_term_evaluation": [
+    "Request join(b01,b02), meet(b03,b01), meet(b03,b02) exactly as above.",
+    "Call the resulting literal values u,p,q respectively. Determine meet(b03,u) and join(p,q) using already inspected cells or declared laws when possible; otherwise request those fully specified native cells.",
+    "Compare the literal identifiers. Preferred hypothesis predicts equality. Each non-distributive alternative predicts left=b03 and right=b00."
+  ],
+  "preferred_explanation": "Boolean_four_bits",
+  "role": "symbolic_b",
+  "scope": "The candidates establish that the tested term equality is not a consequence of the initial 24 cells plus the declared laws. They are examples, not an exhaustive family, and their native label predictions may all fail.",
+  "selected_question": "Does the distributive rule suggested by the intersection/union analogy follow in this native lattice, or does a fixed triple give a counterexample?",
+  "source": "B",
+  "status": "sealed_before_test",
+  "timestamp_utc": "2026-12-05T16:36:03.468436+00:00",
+  "why_this_question": "The initial cells show an anchor acting like the empty set on twelve identifiers, but do not distinguish independent unions from additional join dependencies. Distributivity is recalled prior mathematics, introduced by this explorer after the initial records rather than supplied as a task target. The first distinct non-anchor identifiers define the initial trial triple. No algebraic meaning is inferred from their numerical spelling."
+}

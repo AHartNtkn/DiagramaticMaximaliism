@@ -1,0 +1,87 @@
+{
+  "access": {
+    "budget": "At most 128 requested cells per (role, source) investigation. Every submitted request, including an invalid request, counts. Distinct roles have independent budgets.",
+    "definition": "The exact native definition is the committed operation table for each source. The tables are held privately by the custodian. During initial investigation, investigators may access entries only through query.py. Full native tables and their construction are withheld until predictions are fixed under the governing procedure.",
+    "no_derived_endpoint": true,
+    "privacy": "Access restrictions are procedural; filesystem permissions are not a security boundary.",
+    "request_unit": "One named operation evaluated at one fully specified tuple of native identifiers."
+  },
+  "schema_version": 1,
+  "sources": {
+    "A": {
+      "declared_laws": [
+        "For every x,y,z in A: compose(compose(x,y),z) = compose(x,compose(y,z)).",
+        "For every x in A: compose(a00,x) = x = compose(x,a00).",
+        "For every x in A: compose(inverse(x),x) = a00 = compose(x,inverse(x))."
+      ],
+      "elements": [
+        "a00",
+        "a01",
+        "a02",
+        "a03",
+        "a04",
+        "a05",
+        "a06",
+        "a07",
+        "a08",
+        "a09",
+        "a10",
+        "a11"
+      ],
+      "operations": {
+        "compose": {
+          "arity": 2,
+          "codomain": "A",
+          "domain": "A x A",
+          "kind": "operation"
+        },
+        "inverse": {
+          "arity": 1,
+          "codomain": "A",
+          "domain": "A",
+          "kind": "operation"
+        }
+      }
+    },
+    "B": {
+      "declared_laws": [
+        "For every x,y in B: meet(x,y) = meet(y,x), and join(x,y) = join(y,x).",
+        "For every x,y,z in B: meet(meet(x,y),z) = meet(x,meet(y,z)), and join(join(x,y),z) = join(x,join(y,z)).",
+        "For every x in B: meet(x,x) = x = join(x,x).",
+        "For every x,y in B: meet(x,join(x,y)) = x = join(x,meet(x,y))."
+      ],
+      "elements": [
+        "b00",
+        "b01",
+        "b02",
+        "b03",
+        "b04",
+        "b05",
+        "b06",
+        "b07",
+        "b08",
+        "b09",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "operations": {
+        "join": {
+          "arity": 2,
+          "codomain": "B",
+          "domain": "B x B",
+          "kind": "operation"
+        },
+        "meet": {
+          "arity": 2,
+          "codomain": "B",
+          "domain": "B x B",
+          "kind": "operation"
+        }
+      }
+    }
+  }
+}

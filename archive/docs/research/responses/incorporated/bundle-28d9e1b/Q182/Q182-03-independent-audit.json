@@ -1,0 +1,430 @@
+{
+  "schema": "q182-03-independent-audit-v1",
+  "input_sha256": "0aeec3ce59c88cb924735759941b107664ccbb6d4353b7b53e963e13f96310ca",
+  "not_constructor_input": true,
+  "checks": [
+    {
+      "id": "return_two",
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "cycle_type_count": 22,
+      "specimen_orbits": [
+        [
+          0,
+          6,
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "obligations": [
+        {
+          "good_lengths": [
+            1,
+            2
+          ],
+          "witness_free_lengths": [
+            4,
+            7
+          ],
+          "bad_cycle_types": [],
+          "valid": true
+        }
+      ],
+      "universal_valid": true
+    },
+    {
+      "id": "return_two_one_law",
+      "allowed_lengths": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        12
+      ],
+      "cycle_type_count": 62,
+      "specimen_orbits": [
+        [
+          0,
+          6,
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "obligations": [
+        {
+          "good_lengths": [
+            1,
+            2
+          ],
+          "witness_free_lengths": [
+            3,
+            4,
+            6,
+            7,
+            12
+          ],
+          "bad_cycle_types": [
+            [
+              3,
+              3,
+              3,
+              4
+            ],
+            [
+              3,
+              3,
+              7
+            ],
+            [
+              3,
+              4,
+              6
+            ],
+            [
+              6,
+              7
+            ]
+          ],
+          "valid": false
+        }
+      ],
+      "universal_valid": false
+    },
+    {
+      "id": "return_two_alternative_law",
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "cycle_type_count": 22,
+      "specimen_orbits": [
+        [
+          0,
+          6,
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "obligations": [
+        {
+          "good_lengths": [
+            1,
+            2
+          ],
+          "witness_free_lengths": [
+            4,
+            7
+          ],
+          "bad_cycle_types": [],
+          "valid": true
+        }
+      ],
+      "universal_valid": true
+    },
+    {
+      "id": "two_separate_witnesses",
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "cycle_type_count": 22,
+      "specimen_orbits": [
+        [
+          0,
+          6,
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "obligations": [
+        {
+          "good_lengths": [
+            1,
+            2
+          ],
+          "witness_free_lengths": [
+            4,
+            7
+          ],
+          "bad_cycle_types": [],
+          "valid": true
+        },
+        {
+          "good_lengths": [
+            1,
+            7
+          ],
+          "witness_free_lengths": [
+            2,
+            4
+          ],
+          "bad_cycle_types": [],
+          "valid": true
+        }
+      ],
+      "universal_valid": true
+    },
+    {
+      "id": "one_joint_witness",
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "cycle_type_count": 22,
+      "specimen_orbits": [
+        [
+          0,
+          6,
+          2,
+          4,
+          1,
+          5,
+          3
+        ],
+        [
+          7,
+          9,
+          8,
+          10
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "obligations": [
+        {
+          "good_lengths": [
+            1
+          ],
+          "witness_free_lengths": [
+            2,
+            4,
+            7
+          ],
+          "bad_cycle_types": [
+            [
+              2,
+              2,
+              2,
+              7
+            ],
+            [
+              2,
+              4,
+              7
+            ]
+          ],
+          "valid": false
+        }
+      ],
+      "universal_valid": false
+    },
+    {
+      "id": "return_two_fresh_case",
+      "allowed_lengths": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "cycle_type_count": 22,
+      "specimen_orbits": [
+        [
+          0
+        ],
+        [
+          1,
+          4,
+          7,
+          10
+        ],
+        [
+          2,
+          5,
+          8,
+          11
+        ],
+        [
+          3,
+          6,
+          9,
+          12
+        ]
+      ],
+      "obligations": [
+        {
+          "good_lengths": [
+            1,
+            2
+          ],
+          "witness_free_lengths": [
+            4,
+            7
+          ],
+          "bad_cycle_types": [],
+          "valid": true
+        }
+      ],
+      "universal_valid": true
+    }
+  ],
+  "native_witness_sets": {
+    "return_two": [
+      11,
+      12
+    ],
+    "return_seven": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "joint": [],
+    "fresh_return_two": [
+      0
+    ]
+  },
+  "weakened_scope_countermodel": {
+    "source": {
+      "n": 13,
+      "labels": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "enumeration_exhaustive": true,
+      "power_laws": [
+        84
+      ],
+      "specimen": {
+        "0": 6,
+        "1": 5,
+        "2": 4,
+        "3": 0,
+        "4": 1,
+        "5": 3,
+        "6": 2,
+        "7": 9,
+        "8": 10,
+        "9": 8,
+        "10": 11,
+        "11": 12,
+        "12": 7
+      }
+    },
+    "witnesses_for_return_two": [],
+    "violated_removed_law": {
+      "exponent": 140,
+      "state": 7,
+      "result": 8
+    }
+  },
+  "exact_accounting": {
+    "n": 13,
+    "witness_free_lengths": [
+      4,
+      7
+    ],
+    "gcd": 1,
+    "both_parities_present": true,
+    "argument": "If 4a+7b=13 with nonnegative integers a,b, then b is 0 or 1. The corresponding remainder is 13 or 6, neither divisible by 4."
+  },
+  "same_class_after_size_cap": {
+    "original_laws": [
+      84,
+      140
+    ],
+    "alternative_laws": [
+      476
+    ],
+    "gcd_original": 28,
+    "divisors_up_to_13_of_both": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "why_cap_matters": "A 17-cycle satisfies the alternative power law but not the original two laws; the cardinality 13 excludes it."
+  },
+  "scope_control": "The complete original specimen is bytewise identical in both law variants; only the legal operation class changes.",
+  "witness_control": "Separate existential return-two and return-seven claims are both valid. A common witness need not exist; the supplied original specimen has disjoint witness sets.",
+  "fresh_native_case_control": "The fresh lawful table has exactly one return-two witness, label 0. The original table has exactly two, labels 11 and 12. Neither a fixed witness label nor witness count follows from the source laws."
+}

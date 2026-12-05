@@ -1,0 +1,1614 @@
+{
+  "format": "Q196-effects-v1",
+  "title": "Independent facts and linear readings \u2014 one grounded primitive pair",
+  "goal": "Compare whether collecting an additional exact readout can still improve prediction after earlier readouts. Native readout names have no cross-account meaning.",
+  "protocol_sha256": "4b045f1592de16a24bfaf079276d657cfab120d7b4b8e89c7f574cc89955b362",
+  "input_sha256": "6eafdd584f19461c24fe2a0c4e3d8c68a957129bd37ebaa2dc06a9333ed6ab2d",
+  "probe_bound": 4,
+  "effect_budget": 8,
+  "grounding": [
+    {
+      "kind": "align_primitives",
+      "left": "a",
+      "right": "row_10"
+    }
+  ],
+  "left": {
+    "kind": "measurements",
+    "source": {
+      "kind": "measurements",
+      "worlds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "readouts": {
+        "a": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "b": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "c": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "source_note": "Propositional account: all eight assignments satisfying True over variables a,b,c. Available readings evaluate one variable. Readings are exact and nondisturbing."
+    },
+    "size": 8,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        1,
+        1,
+        4,
+        5,
+        4,
+        5,
+        7,
+        7
+      ],
+      [
+        2,
+        4,
+        2,
+        6,
+        4,
+        7,
+        6,
+        7
+      ],
+      [
+        3,
+        5,
+        6,
+        3,
+        7,
+        5,
+        6,
+        7
+      ],
+      [
+        4,
+        4,
+        4,
+        7,
+        4,
+        7,
+        7,
+        7
+      ],
+      [
+        5,
+        5,
+        7,
+        5,
+        7,
+        5,
+        7,
+        7
+      ],
+      [
+        6,
+        7,
+        6,
+        6,
+        7,
+        7,
+        6,
+        7
+      ],
+      [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "a"
+      ],
+      [
+        "b"
+      ],
+      [
+        "c"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "primitive_effects": {
+      "a": 1,
+      "b": 2,
+      "c": 3
+    },
+    "primitive_basis": [
+      1,
+      2,
+      3
+    ],
+    "extraction": {
+      "native_table_entries": 24,
+      "compose_calls": 88,
+      "scalar_composition_slots": 704
+    }
+  },
+  "right": {
+    "kind": "measurements",
+    "source": {
+      "kind": "measurements",
+      "worlds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "readouts": {
+        "row_10": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "row_01": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "row_11": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "source_note": "Linear account: vectors (u,v) in F2^2. Available readings are multiplication by rows (1,0), (0,1), (1,1). Arithmetic is modulo two; readings are exact and nondisturbing."
+    },
+    "size": 5,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        1,
+        4,
+        4,
+        4
+      ],
+      [
+        2,
+        4,
+        2,
+        4,
+        4
+      ],
+      [
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "row_10"
+      ],
+      [
+        "row_01"
+      ],
+      [
+        "row_11"
+      ],
+      [
+        "row_10",
+        "row_01"
+      ]
+    ],
+    "primitive_effects": {
+      "row_10": 1,
+      "row_01": 2,
+      "row_11": 3
+    },
+    "primitive_basis": [
+      1,
+      2,
+      3
+    ],
+    "extraction": {
+      "native_table_entries": 12,
+      "compose_calls": 40,
+      "scalar_composition_slots": 160
+    }
+  },
+  "bridge_search": {
+    "left": {
+      "partitions_tested": 4140,
+      "congruences": 61,
+      "paired_stability_checks": 13308
+    },
+    "right": {
+      "partitions_tested": 52,
+      "congruences": 12,
+      "paired_stability_checks": 229
+    },
+    "unit_preserving_bijections_tested": 312,
+    "multiplication_tables_tested": 6,
+    "quotient_pairs_tested": 13,
+    "maximum_common_size": 5,
+    "retained_bridges": 2
+  },
+  "bridges": [
+    {
+      "size": 5,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          4,
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "left_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "right_map": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "id": 0,
+      "eligible_letters": [
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 3,
+          "prefix_pairs": 3,
+          "eligible_prefix_pairs": 0,
+          "lift_evaluations": 0,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 9,
+          "prefix_pairs": 18,
+          "eligible_prefix_pairs": 3,
+          "lift_evaluations": 6,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 3,
+          "words": 27,
+          "prefix_pairs": 81,
+          "eligible_prefix_pairs": 24,
+          "lift_evaluations": 48,
+          "different_answer_sets": 6
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            2,
+            3
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                1,
+                2,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  1
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                1,
+                2,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            1,
+            3,
+            2
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                1,
+                3,
+                2
+              ],
+              "prefix_effect": 5,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  2
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                1,
+                3,
+                2
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            2,
+            1,
+            3
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                2,
+                1,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  1
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                2,
+                1,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            2,
+            3,
+            1
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                2,
+                3,
+                1
+              ],
+              "prefix_effect": 6,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  4
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                2,
+                3,
+                1
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            1,
+            2
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                3,
+                1,
+                2
+              ],
+              "prefix_effect": 5,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  2
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                3,
+                1,
+                2
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            2,
+            1
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                3,
+                2,
+                1
+              ],
+              "prefix_effect": 6,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  4
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                3,
+                2,
+                1
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 3,
+      "all_lengths_agree": false
+    },
+    {
+      "size": 5,
+      "target_table": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          1,
+          4,
+          4,
+          4
+        ],
+        [
+          2,
+          4,
+          2,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          4,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "left_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "right_map": [
+        0,
+        1,
+        3,
+        2,
+        4
+      ],
+      "id": 1,
+      "eligible_letters": [
+        1,
+        2,
+        3
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 3,
+          "prefix_pairs": 3,
+          "eligible_prefix_pairs": 0,
+          "lift_evaluations": 0,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 9,
+          "prefix_pairs": 18,
+          "eligible_prefix_pairs": 3,
+          "lift_evaluations": 6,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 3,
+          "words": 27,
+          "prefix_pairs": 81,
+          "eligible_prefix_pairs": 24,
+          "lift_evaluations": 48,
+          "different_answer_sets": 6
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            2,
+            3
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                1,
+                2,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  1
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 3,
+                "3": 2
+              },
+              "native_word": [
+                1,
+                3,
+                2
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            1,
+            3,
+            2
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                1,
+                3,
+                2
+              ],
+              "prefix_effect": 5,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  2
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 3,
+                "3": 2
+              },
+              "native_word": [
+                1,
+                2,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            2,
+            1,
+            3
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                2,
+                1,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  1
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 3,
+                "3": 2
+              },
+              "native_word": [
+                3,
+                1,
+                2
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            2,
+            3,
+            1
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                2,
+                3,
+                1
+              ],
+              "prefix_effect": 6,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  4
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 3,
+                "3": 2
+              },
+              "native_word": [
+                3,
+                2,
+                1
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            1,
+            2
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                3,
+                1,
+                2
+              ],
+              "prefix_effect": 5,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  2
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 3,
+                "3": 2
+              },
+              "native_word": [
+                2,
+                1,
+                3
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "word": [
+            3,
+            2,
+            1
+          ],
+          "cut": 2,
+          "common_effect": 4,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 2,
+                "3": 3
+              },
+              "native_word": [
+                3,
+                2,
+                1
+              ],
+              "prefix_effect": 6,
+              "full_effect": 7,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_worlds",
+                "indices": [
+                  0,
+                  4
+                ],
+                "worlds": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "prefix_agrees": true,
+                "full_agrees": false
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1,
+                "2": 3,
+                "3": 2
+              },
+              "native_word": [
+                2,
+                3,
+                1
+              ],
+              "prefix_effect": 4,
+              "full_effect": 4,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 3,
+      "all_lengths_agree": false
+    }
+  ],
+  "comparison_status": "nontrivial-common-composition",
+  "timings_seconds": {
+    "extraction": 0.0016768040004535578,
+    "bridges": 0.0060793879983975785,
+    "probes": 0.0003678130015032366,
+    "total": 0.008124005000354373
+  }
+}

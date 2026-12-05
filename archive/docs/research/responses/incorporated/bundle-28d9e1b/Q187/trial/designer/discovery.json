@@ -1,0 +1,982 @@
+{
+  "bounds": {
+    "congruences_at_most": "Bell(predictive_units)",
+    "counter_scope": "Instrumented construction table accesses and iterations only; parsing, serialization, independent verification, physical drawing and human reading are separate costs.",
+    "pair_distinguishers": 15,
+    "predictive_units": 6,
+    "quotient_graph_directed_edges": 18,
+    "quotient_graph_vertices": 6,
+    "strict_refinement_rounds_at_most": 22
+  },
+  "congruences": [
+    {
+      "block_of": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "classes": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "generated_from": null,
+      "id": 0
+    },
+    {
+      "block_of": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2
+      ],
+      "classes": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "generated_from": {
+        "congruence": 0,
+        "merge_units": [
+          0,
+          1
+        ]
+      },
+      "id": 1
+    },
+    {
+      "block_of": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "classes": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "generated_from": {
+        "congruence": 0,
+        "merge_units": [
+          0,
+          2
+        ]
+      },
+      "id": 2
+    }
+  ],
+  "counters": {
+    "congruence_action_table_reads": 954,
+    "congruence_closure_calls": 18,
+    "congruence_forced_image_merges": 57,
+    "congruences_found": 3,
+    "distinguishing_word_extensions": 6,
+    "factor_axis_transition_reads": 0,
+    "factor_intersection_insertions": 0,
+    "factor_pairs_considered": 0,
+    "factor_size_compatible_pairs": 0,
+    "initial_observation_scalar_reads": 24,
+    "native_actions": 3,
+    "native_readings": 1,
+    "native_states": 24,
+    "refinement_passes": 2,
+    "refinement_transition_lookups": 144,
+    "strict_refinement_rounds": 1
+  },
+  "geometry": {
+    "all_valid_factor_alternatives": [],
+    "chosen_factor": null,
+    "chosen_kind": "quotient_transition_graph",
+    "meaning": {
+      "action_edge": "the induced native action on a predictive unit",
+      "axis_action": "the induced quotient action; both axis updates together equal the native action",
+      "cell_reading": "the supplied native observation, decoded jointly from the coordinate pair",
+      "grid_cell": "the unique predictive unit in that row-class and column-class intersection",
+      "missing_factor": "no exact product of two proper action-compatible quotient maps exists; this does not rule out other drawings",
+      "row_or_column": "one class of an action-compatible equivalence computed on predictive units",
+      "unit_mark": "one equivalence class of native states with identical readings after every action word"
+    },
+    "optimality_claim": null,
+    "policy": "Use a certified nontrivial two-coordinate product when one exists; otherwise use the predictive-unit transition graph. Preserve all factor ties; the first is only a deterministic source-order choice."
+  },
+  "native": {
+    "actions": {
+      "exchange": [
+        "M03",
+        "M04",
+        "M01",
+        "M02",
+        "M23",
+        "M24",
+        "M13",
+        "M14",
+        "M11",
+        "M12",
+        "M09",
+        "M10",
+        "M07",
+        "M08",
+        "M21",
+        "M22",
+        "M19",
+        "M20",
+        "M17",
+        "M18",
+        "M15",
+        "M16",
+        "M05",
+        "M06"
+      ],
+      "index": [
+        "M15",
+        "M24",
+        "M12",
+        "M03",
+        "M14",
+        "M05",
+        "M01",
+        "M10",
+        "M22",
+        "M13",
+        "M08",
+        "M23",
+        "M11",
+        "M20",
+        "M16",
+        "M07",
+        "M18",
+        "M09",
+        "M21",
+        "M06",
+        "M02",
+        "M17",
+        "M04",
+        "M19"
+      ],
+      "reverse": [
+        "M05",
+        "M10",
+        "M22",
+        "M17",
+        "M01",
+        "M15",
+        "M14",
+        "M24",
+        "M12",
+        "M02",
+        "M19",
+        "M09",
+        "M21",
+        "M07",
+        "M06",
+        "M20",
+        "M04",
+        "M23",
+        "M11",
+        "M16",
+        "M13",
+        "M03",
+        "M18",
+        "M08"
+      ]
+    },
+    "observations": {
+      "release": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "states": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24"
+    ]
+  },
+  "product_factors": [],
+  "quotient": {
+    "actions": {
+      "exchange": [
+        2,
+        3,
+        0,
+        1,
+        4,
+        5
+      ],
+      "index": [
+        5,
+        4,
+        3,
+        2,
+        0,
+        1
+      ],
+      "reverse": [
+        0,
+        1,
+        3,
+        2,
+        5,
+        4
+      ]
+    },
+    "classes": [
+      [
+        "M01",
+        "M05",
+        "M11",
+        "M19"
+      ],
+      [
+        "M02",
+        "M10",
+        "M16",
+        "M20"
+      ],
+      [
+        "M03",
+        "M09",
+        "M17",
+        "M23"
+      ],
+      [
+        "M04",
+        "M12",
+        "M18",
+        "M22"
+      ],
+      [
+        "M06",
+        "M07",
+        "M13",
+        "M24"
+      ],
+      [
+        "M08",
+        "M14",
+        "M15",
+        "M21"
+      ]
+    ],
+    "distinguishers": [
+      {
+        "reading": "release",
+        "units": [
+          0,
+          1
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          0,
+          2
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          0,
+          3
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "word": [
+          "index"
+        ]
+      },
+      {
+        "reading": "release",
+        "units": [
+          0,
+          4
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          0,
+          5
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": [
+          "exchange"
+        ]
+      },
+      {
+        "reading": "release",
+        "units": [
+          1,
+          2
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": [
+          "index"
+        ]
+      },
+      {
+        "reading": "release",
+        "units": [
+          1,
+          3
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          1,
+          4
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "word": [
+          "exchange"
+        ]
+      },
+      {
+        "reading": "release",
+        "units": [
+          1,
+          5
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          2,
+          3
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          2,
+          4
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "word": [
+          "exchange"
+        ]
+      },
+      {
+        "reading": "release",
+        "units": [
+          2,
+          5
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          3,
+          4
+        ],
+        "values": [
+          1,
+          0
+        ],
+        "word": []
+      },
+      {
+        "reading": "release",
+        "units": [
+          3,
+          5
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": [
+          "exchange"
+        ]
+      },
+      {
+        "reading": "release",
+        "units": [
+          4,
+          5
+        ],
+        "values": [
+          0,
+          1
+        ],
+        "word": []
+      }
+    ],
+    "observations": {
+      "release": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "representatives": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M06",
+      "M08"
+    ],
+    "source_to_unit": {
+      "M01": 0,
+      "M02": 1,
+      "M03": 2,
+      "M04": 3,
+      "M05": 0,
+      "M06": 4,
+      "M07": 4,
+      "M08": 5,
+      "M09": 2,
+      "M10": 1,
+      "M11": 0,
+      "M12": 3,
+      "M13": 4,
+      "M14": 5,
+      "M15": 5,
+      "M16": 1,
+      "M17": 2,
+      "M18": 3,
+      "M19": 0,
+      "M20": 1,
+      "M21": 5,
+      "M22": 3,
+      "M23": 2,
+      "M24": 4
+    },
+    "unit_predicates": [
+      {
+        "all_of": [
+          {
+            "excludes_unit": 1,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 2,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 3,
+            "expected": 1,
+            "reading": "release",
+            "word": [
+              "index"
+            ]
+          },
+          {
+            "excludes_unit": 4,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 5,
+            "expected": 0,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          }
+        ],
+        "unit": 0
+      },
+      {
+        "all_of": [
+          {
+            "excludes_unit": 0,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 2,
+            "expected": 0,
+            "reading": "release",
+            "word": [
+              "index"
+            ]
+          },
+          {
+            "excludes_unit": 3,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 4,
+            "expected": 1,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "excludes_unit": 5,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          }
+        ],
+        "unit": 1
+      },
+      {
+        "all_of": [
+          {
+            "excludes_unit": 0,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 1,
+            "expected": 1,
+            "reading": "release",
+            "word": [
+              "index"
+            ]
+          },
+          {
+            "excludes_unit": 3,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 4,
+            "expected": 1,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "excludes_unit": 5,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          }
+        ],
+        "unit": 2
+      },
+      {
+        "all_of": [
+          {
+            "excludes_unit": 0,
+            "expected": 0,
+            "reading": "release",
+            "word": [
+              "index"
+            ]
+          },
+          {
+            "excludes_unit": 1,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 2,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 4,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 5,
+            "expected": 0,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          }
+        ],
+        "unit": 3
+      },
+      {
+        "all_of": [
+          {
+            "excludes_unit": 0,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 1,
+            "expected": 0,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "excludes_unit": 2,
+            "expected": 0,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "excludes_unit": 3,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 5,
+            "expected": 0,
+            "reading": "release",
+            "word": []
+          }
+        ],
+        "unit": 4
+      },
+      {
+        "all_of": [
+          {
+            "excludes_unit": 0,
+            "expected": 1,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "excludes_unit": 1,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 2,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          },
+          {
+            "excludes_unit": 3,
+            "expected": 1,
+            "reading": "release",
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "excludes_unit": 4,
+            "expected": 1,
+            "reading": "release",
+            "word": []
+          }
+        ],
+        "unit": 5
+      }
+    ]
+  },
+  "refinement": {
+    "initial_blocks": 2,
+    "initial_experiment": [],
+    "rounds": [
+      {
+        "after_blocks": 6,
+        "before_blocks": 2,
+        "new_distinctions": [
+          {
+            "first_action": "index",
+            "new_classes": [
+              0,
+              3
+            ],
+            "old_class": 0,
+            "prior_classes": [
+              0,
+              1
+            ],
+            "prior_word": [],
+            "reading": "release",
+            "states": [
+              "M01",
+              "M04"
+            ],
+            "successor_states": [
+              "M15",
+              "M03"
+            ],
+            "word": [
+              "index"
+            ]
+          },
+          {
+            "first_action": "exchange",
+            "new_classes": [
+              0,
+              5
+            ],
+            "old_class": 0,
+            "prior_classes": [
+              1,
+              0
+            ],
+            "prior_word": [],
+            "reading": "release",
+            "states": [
+              "M01",
+              "M08"
+            ],
+            "successor_states": [
+              "M03",
+              "M14"
+            ],
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "first_action": "index",
+            "new_classes": [
+              1,
+              2
+            ],
+            "old_class": 1,
+            "prior_classes": [
+              1,
+              0
+            ],
+            "prior_word": [],
+            "reading": "release",
+            "states": [
+              "M02",
+              "M03"
+            ],
+            "successor_states": [
+              "M24",
+              "M12"
+            ],
+            "word": [
+              "index"
+            ]
+          },
+          {
+            "first_action": "exchange",
+            "new_classes": [
+              1,
+              4
+            ],
+            "old_class": 1,
+            "prior_classes": [
+              0,
+              1
+            ],
+            "prior_word": [],
+            "reading": "release",
+            "states": [
+              "M02",
+              "M06"
+            ],
+            "successor_states": [
+              "M04",
+              "M24"
+            ],
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "first_action": "exchange",
+            "new_classes": [
+              2,
+              4
+            ],
+            "old_class": 1,
+            "prior_classes": [
+              0,
+              1
+            ],
+            "prior_word": [],
+            "reading": "release",
+            "states": [
+              "M03",
+              "M06"
+            ],
+            "successor_states": [
+              "M01",
+              "M24"
+            ],
+            "word": [
+              "exchange"
+            ]
+          },
+          {
+            "first_action": "exchange",
+            "new_classes": [
+              3,
+              5
+            ],
+            "old_class": 0,
+            "prior_classes": [
+              1,
+              0
+            ],
+            "prior_word": [],
+            "reading": "release",
+            "states": [
+              "M04",
+              "M08"
+            ],
+            "successor_states": [
+              "M02",
+              "M14"
+            ],
+            "word": [
+              "exchange"
+            ]
+          }
+        ],
+        "round": 1
+      }
+    ],
+    "stable_blocks": 6
+  },
+  "schema": "q187-02.discovery.v1",
+  "task": "Answer every supplied reading after every finite word of supplied actions."
+}

@@ -1,0 +1,462 @@
+{
+  "format": "Q196-effects-v1",
+  "title": "A saturating charge memory and a magnetic orientation memory",
+  "goal": "Compare how sequences of native control requests compose and what distinctions between request histories each device retains. Treat the two native devices symmetrically; no physical identification of their controls or stored quantities is supplied.",
+  "protocol_sha256": "4b045f1592de16a24bfaf079276d657cfab120d7b4b8e89c7f574cc89955b362",
+  "input_sha256": "34c5baeb57d075a262424d5482774582feb84785275c5af60656d8f3cbbc8c91",
+  "probe_bound": 4,
+  "effect_budget": 8,
+  "grounding": [],
+  "left": {
+    "kind": "actions",
+    "source": {
+      "kind": "actions",
+      "states": [
+        "uncharged",
+        "one_unit",
+        "two_units"
+      ],
+      "primitives": {
+        "pulse": [
+          1,
+          2,
+          2
+        ],
+        "discharge": [
+          0,
+          0,
+          0
+        ]
+      },
+      "source_note": "Exact idealized charge memory with state q in {0,1,2}. A pulse sends q to min(2,q+1); discharge sends every q to 0. Requests act deterministically. The states are enumerated in increasing q."
+    },
+    "size": 5,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        4,
+        2,
+        3,
+        4
+      ],
+      [
+        3,
+        3,
+        2,
+        3,
+        4
+      ],
+      [
+        4,
+        3,
+        2,
+        3,
+        4
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "pulse"
+      ],
+      [
+        "discharge"
+      ],
+      [
+        "pulse",
+        "pulse"
+      ],
+      [
+        "discharge",
+        "pulse"
+      ]
+    ],
+    "primitive_effects": {
+      "pulse": 1,
+      "discharge": 2
+    },
+    "primitive_basis": [
+      1,
+      2
+    ],
+    "extraction": {
+      "native_table_entries": 6,
+      "compose_calls": 35,
+      "scalar_composition_slots": 105
+    }
+  },
+  "right": {
+    "kind": "actions",
+    "source": {
+      "kind": "actions",
+      "states": [
+        "north",
+        "south"
+      ],
+      "primitives": {
+        "orient_north": [
+          0,
+          0
+        ],
+        "orient_south": [
+          1,
+          1
+        ]
+      },
+      "source_note": "Exact idealized magnetic orientation memory with state N or S. A north-setting field sends either state to N; a south-setting field sends either state to S. Requests act deterministically. States are enumerated N,S."
+    },
+    "size": 3,
+    "unit": 0,
+    "effects": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "table": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        2
+      ]
+    ],
+    "recipes": [
+      [],
+      [
+        "orient_north"
+      ],
+      [
+        "orient_south"
+      ]
+    ],
+    "primitive_effects": {
+      "orient_north": 1,
+      "orient_south": 2
+    },
+    "primitive_basis": [
+      1,
+      2
+    ],
+    "extraction": {
+      "native_table_entries": 4,
+      "compose_calls": 15,
+      "scalar_composition_slots": 30
+    }
+  },
+  "bridge_search": {
+    "left": {
+      "partitions_tested": 52,
+      "congruences": 6,
+      "paired_stability_checks": 161
+    },
+    "right": {
+      "partitions_tested": 5,
+      "congruences": 3,
+      "paired_stability_checks": 14
+    },
+    "unit_preserving_bijections_tested": 4,
+    "multiplication_tables_tested": 2,
+    "quotient_pairs_tested": 2,
+    "maximum_common_size": 3,
+    "retained_bridges": 2
+  },
+  "bridges": [
+    {
+      "size": 3,
+      "target_table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "left_map": [
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      "right_map": [
+        0,
+        1,
+        2
+      ],
+      "id": 0,
+      "eligible_letters": [
+        1,
+        2
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 2,
+          "prefix_pairs": 2,
+          "eligible_prefix_pairs": 0,
+          "lift_evaluations": 0,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 4,
+          "prefix_pairs": 8,
+          "eligible_prefix_pairs": 2,
+          "lift_evaluations": 4,
+          "different_answer_sets": 1
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            1
+          ],
+          "cut": 1,
+          "common_effect": 1,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1
+              },
+              "native_word": [
+                1,
+                1
+              ],
+              "prefix_effect": 1,
+              "full_effect": 3,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "uncharged",
+                "prefix_output": "one_unit",
+                "full_output": "two_units"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 1
+              },
+              "native_word": [
+                1,
+                1
+              ],
+              "prefix_effect": 1,
+              "full_effect": 1,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  0,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    },
+    {
+      "size": 3,
+      "target_table": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "left_map": [
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      "right_map": [
+        0,
+        2,
+        1
+      ],
+      "id": 1,
+      "eligible_letters": [
+        1,
+        2
+      ],
+      "checked_by_length": [
+        {
+          "length": 1,
+          "words": 2,
+          "prefix_pairs": 2,
+          "eligible_prefix_pairs": 0,
+          "lift_evaluations": 0,
+          "different_answer_sets": 0
+        },
+        {
+          "length": 2,
+          "words": 4,
+          "prefix_pairs": 8,
+          "eligible_prefix_pairs": 2,
+          "lift_evaluations": 4,
+          "different_answer_sets": 1
+        }
+      ],
+      "probes": [
+        {
+          "word": [
+            1,
+            1
+          ],
+          "cut": 1,
+          "common_effect": 1,
+          "left_answers": [
+            false
+          ],
+          "right_answers": [
+            true
+          ],
+          "left_lifts": [
+            {
+              "lifts": {
+                "1": 1
+              },
+              "native_word": [
+                1,
+                1
+              ],
+              "prefix_effect": 1,
+              "full_effect": 3,
+              "equal": false,
+              "certificate": {
+                "kind": "distinguishing_state",
+                "input_index": 0,
+                "input": "uncharged",
+                "prefix_output": "one_unit",
+                "full_output": "two_units"
+              }
+            }
+          ],
+          "right_lifts": [
+            {
+              "lifts": {
+                "1": 2
+              },
+              "native_word": [
+                2,
+                2
+              ],
+              "prefix_effect": 2,
+              "full_effect": 2,
+              "equal": true,
+              "certificate": {
+                "kind": "exact_equality",
+                "vector": [
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shortest_length": 2,
+      "all_lengths_agree": false
+    }
+  ],
+  "comparison_status": "nontrivial-common-composition",
+  "timings_seconds": {
+    "extraction": 7.069400089676492e-05,
+    "bridges": 0.0001577929997438332,
+    "probes": 5.3648998800781555e-05,
+    "total": 0.0002821359994413797
+  }
+}

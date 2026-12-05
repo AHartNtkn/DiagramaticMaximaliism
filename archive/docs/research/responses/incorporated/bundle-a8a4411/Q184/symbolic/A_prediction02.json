@@ -1,0 +1,97 @@
+{
+  "deduction_plan": [
+    "a01 has exact order 3, so each observed two-step prefix extends to a 3-cycle. Query the three missing successors a01*a06, a01*a07, a01*a08; the reverse closing edges then follow.",
+    "a03 has exact order 2, so its left multiplication is an involution without fixed points. Existing facts determine a00<->a03 and a02<->a04. Four requested products predict the four remaining pairs.",
+    "Compute words in a01 and a03 reaching each native identifier using the proved left multiplication functions. Associativity then calculates every product by applying the corresponding word as a composed function. No native table entry outside the 32 requested cells is read."
+  ],
+  "native_cells_requested_before_seal": 25,
+  "next_goal": "Establish both complete left multiplication functions L_a01 and L_a03, then prove that their products identify all 12 elements and determine every native operation.",
+  "previous_test": {
+    "observed": "a10",
+    "outcome": "First conjecture refuted. Candidate model 2 agrees; candidate models 1, 3, and 4 disagree.",
+    "prediction": "a00",
+    "request": {
+      "args": [
+        "a07",
+        "a07"
+      ],
+      "operation": "compose"
+    }
+  },
+  "requests_and_predictions": [
+    {
+      "predicted_value": "a09",
+      "request": {
+        "args": [
+          "a01",
+          "a06"
+        ],
+        "operation": "compose"
+      }
+    },
+    {
+      "predicted_value": "a11",
+      "request": {
+        "args": [
+          "a01",
+          "a07"
+        ],
+        "operation": "compose"
+      }
+    },
+    {
+      "predicted_value": "a10",
+      "request": {
+        "args": [
+          "a01",
+          "a08"
+        ],
+        "operation": "compose"
+      }
+    },
+    {
+      "predicted_value": "a05",
+      "request": {
+        "args": [
+          "a03",
+          "a01"
+        ],
+        "operation": "compose"
+      }
+    },
+    {
+      "predicted_value": "a10",
+      "request": {
+        "args": [
+          "a03",
+          "a06"
+        ],
+        "operation": "compose"
+      }
+    },
+    {
+      "predicted_value": "a09",
+      "request": {
+        "args": [
+          "a03",
+          "a07"
+        ],
+        "operation": "compose"
+      }
+    },
+    {
+      "predicted_value": "a11",
+      "request": {
+        "args": [
+          "a03",
+          "a08"
+        ],
+        "operation": "compose"
+      }
+    }
+  ],
+  "role": "symbolic_a",
+  "source": "A",
+  "status": "sealed_before_requests",
+  "timestamp_utc": "2026-12-05T16:29:25.025984+00:00"
+}
