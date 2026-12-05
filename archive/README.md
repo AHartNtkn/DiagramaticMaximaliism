@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Older design goals that could remain unmet with six successful diagram inventions | [Portfolio review from the reader’s next use](decisions/beyond-a-finished-figure.md) |
 | Which diagram inventions the six requests actually demanded | [Responses, checks and review of the research frontier](docs/research/responses/incorporated/bundle-ed06eeb/README.md) |
 | What native laws can determine about marks and arrangements, and where diagram invention is still open | [Ten assessments, sources and frontier decisions](docs/research/responses/incorporated/bundle-5b36095/README.md) |
 | Supporting work and its reopening conditions before the language-creation phase | [Preserved research and engineering plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/1c9a7f9/docs/research/plan.md) |

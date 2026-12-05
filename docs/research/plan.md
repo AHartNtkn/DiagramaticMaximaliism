@@ -20,6 +20,11 @@ Begin with the mathematical subject and, when one is given, the aspect someone w
 | [A claim or proof obligation](open/Q182-request-02.md) | Use the invented figure to make a native inference and see why a change of hypothesis can invalidate it. |
 | [An object someone wants to manipulate](open/Q188-request-01.md) | Derive what can be grasped, which changes it makes, and how to depict ambiguous or incompatible responses. Perform the change on the working figure and check the native result. |
 | [A worked depiction in another subject](open/Q185-request-02.md) | Recover the source of a visual insight and use it to design the target drawing. Changing the donor's genuine warrant should change the transfer when it matters. |
+| [Other people need to author unseen objects](open/Q189-request-01.md) | Give two authors the invented conventions. Combine independently produced fragments, substitute one in a fresh context and verify the native construction and the claimed range of expressible objects. |
+| [One object must support later, unanticipated questions](open/Q191-request-01.md) | After the model is constructed, choose native elements and apply a promised operation or relation. Recover the answer from the geometry. Test a hidden identification or unresolved feature before making an exact claim. |
+| [Derivations themselves are the things to depict](open/Q127-request-02.md) | Compare two presentations of one proof and two different proofs of the same claim. Compose them with further proof evidence and check which distinctions survive. |
+| [Extra visual relations can mislead](open/Q190-request-01.md) | Hold success and cost for an intended reading fixed. Try a competing action the figure invites and check its native consequence. Test a change of use where removing that feature would erase real information. |
+| [Someone needs to reconstruct a method unaided](open/Q192-request-01.md) | Remove the teaching figure and present an unfamiliar native problem on which a plausible shortcut and the intended strategy disagree. Distinguish mathematically available reasoning from observed acquisition. |
 
 ## Evidence to collect at intake
 
