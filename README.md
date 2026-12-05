@@ -2,6 +2,8 @@
 
 Given a precise mathematical subject, what could a diagram help someone see, prove or do? If the person already has a question, which diagram would help them answer it? The subject might be specified by axioms, by a model, or by a family of models. The aim is to derive the representation where possible and give a mathematical reason to prefer one representation to another where a choice remains.
 
+The current research objective is to **create novel visual languages from a specified subject**. A successful method derives reusable rules for making and interpreting figures on fresh instances. [Research objective and evidence of progress](docs/research/plan.md)
+
 If you are developing diagrams for a whole subject, start by identifying what the starting description licenses, what the existing figures let someone do together, and which missing distinction would change the next design decision. [Develop a family of diagrams for one subject](docs/domain-problems/develop-a-subject.md)
 
 Use the [diagram-design library](tools/library.md) to find which tool accepts your starting material, what it produces and where another tool can use the result.

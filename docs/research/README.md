@@ -2,12 +2,13 @@
 
 ## Highest priorities
 
-1. **Derive a family of graphical conventions from the subject.** Construct usable depictions of individual objects, explain what can be seen or inferred in each, and derive how their information relates. This is the outstanding design decision when the subject is given and nobody has chosen the visual language. [Discover a family of depictions](open/Q128-request-02.md)
-2. **Derive the geometric meaning of a drawing.** Identify which spatial relations can express a native use and which reference would warrant them. This would let a designer justify a midpoint, comparison or displacement in a newly constructed figure. [Discover spatial references](open/Q174-request-01.md)
-3. **Derive the rules of a graphical argument.** Turn native proof semantics into pieces someone can draw, combine and check to establish a fresh conclusion. This covers subjects for which the needed output is a way to reason. [Discover graphical proof operations](open/Q173-request-01.md)
-4. **Judge the incidental structure in proposed diagrams.** Discover when an apparent crossing, enclosure or grouping affects a warranted reading and what a redesign would buy. This advances the comparison of candidate depictions even where automatic generation is unavailable. [Discover unintended visual relationships](open/Q180-request-01.md)
+New research is devoted to **deriving a novel visual language from a specified mathematical subject**. The desired output is a convention somebody can use to construct and read fresh drawings. The central commission asks how to derive such conventions, including how views of the same object or of related objects fit together. [Discover a family of graphical conventions](open/Q128-request-02.md)
+
+Two running investigations can contribute directly when their constructions yield a reusable language: deriving spatial relations and reference marks for depicting objects, and deriving the visible pieces and rules of a graphical argument. [Spatial conventions](open/Q174-request-01.md) · [Graphical reasoning](open/Q173-request-01.md)
 
 ## All open requests
+
+This is the intake list for issued briefs. Research already under way continues under the published terms. Only language creation is a priority for new commissions or followups.
 
 | Design decision | What a resolution would make possible |
 | --- | --- |

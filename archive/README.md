@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| Supporting work and its reopening conditions before the language-creation phase | [Preserved research and engineering plan](https://github.com/AHartNtkn/DiagramaticMaximaliism/blob/1c9a7f9/docs/research/plan.md) |
 | Which research decisions directly help make a subject diagrammatic | [Portfolio review against the project aim](decisions/from-a-subject-to-its-depictions.md) |
 | Which graphical choices now return native witnesses, and what still has to be designed | [Nine submissions, reviews and frontier decisions](docs/research/responses/incorporated/bundle-1595e0a/README.md) |
 | How scoped answers relate to the promised design decisions | [Eight original responses, independent checks and formulation audit](docs/research/responses/incorporated/bundle-e466b5a/README.md) |
