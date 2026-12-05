@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Q186 · Read the derived diagrams</title>
+<style>
+:root{color-scheme:light;--ink:#16212c;--muted:#526270;--paper:#f5f7f9;--accent:#b25300}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}h1{font-size:30px;line-height:1.2;margin:0 0 12px}
+h2{font-size:23px;margin:0 0 8px}p{margin:10px 0}.intro{max-width:85ch;color:var(--muted)}
+section{margin-top:32px;border:1px solid #ccd5dd;border-radius:10px;overflow:hidden}.head{padding:20px 22px;background:var(--paper)}
+.controls{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin:18px 0 8px}label{display:flex;flex-direction:column;gap:5px;font-weight:600}
+select,button{font:inherit;padding:7px 11px;border:1px solid #97a7b4;border-radius:5px;background:white;color:var(--ink)}
+button{cursor:pointer}button[aria-pressed=true]{background:#ffecd9;border-color:var(--accent);color:#7b3500}
+.panel{padding:18px 22px}.graph{overflow:auto}svg{max-width:100%;height:auto;min-width:620px;display:block}
+.answer{font-size:21px;font-weight:700}.muted{color:var(--muted)}.traces{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.baseline{background:var(--paper);padding:13px 16px;border-radius:6px;margin-top:12px}.legend{font-size:14px;color:var(--muted)}
+.bitrows{display:grid;gap:13px;max-width:760px;margin:20px 0}.bitrow{display:flex;align-items:center;gap:24px}.rowlabel{width:190px}
+.bit{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;font-weight:700}
+.one{background:var(--ink);color:white}.path-eq{font-variant-numeric:tabular-nums}.verify{font-size:14px;padding-top:12px;color:var(--muted)}
+details{margin-top:12px}summary{cursor:pointer}pre{white-space:pre-wrap;background:var(--paper);padding:16px;border-radius:6px}
+@media(max-width:650px){main{padding:20px 12px}h1{font-size:26px}.panel,.head{padding:15px}.rowlabel{width:130px}.bitrow{gap:14px}}
+</style></head><body><main>
+<h1>Read the derived diagrams</h1>
+<p class="intro">Choose two native values. For a route diagram, start at a numbered port,
+follow the right operand, and then follow the left operand. The full list of endpoints identifies
+the product. A gap at a crossing is an underpass; numbered ports are the only junctions.
+A diagram with a retained strip must be read jointly with that strip. The last example
+keeps only the original independent binary sites.</p>
+<p class="intro">This page stores the derived diagram for each individual value. Products are computed
+by endpoint composition or the displayed Boolean rule. It stores no native multiplication table.</p>
+<div id="cases"></div><p id="verification" class="verify"></p>
+<details><summary>Geometry and reading convention</summary><p>Port rows are 80 pixels apart.
+Waypoints use a 4-pixel grid. Route strokes are 4 pixels wide; a 16-pixel white casing marks
+crossing underpasses. Route lengths and crossing clearances are recorded in the accompanying
+geometry-metrics.json. Highlighting a path is optional; it does not change its endpoints.</p></details>
+</main><script type="application/json" id="data">{"cases":[{"id":"s3","title":"Six native values: derived reversible routes","mode":"transport","ports":["1","2","3"],"elements":[{"id":"x0","label":"e","map":[0,1,2],"baseline":[0]},{"id":"x1","label":"r","map":[1,2,0],"baseline":[0]},{"id":"x2","label":"r²","map":[2,0,1],"baseline":[0]},{"id":"x3","label":"s","map":[0,2,1],"baseline":[1]},{"id":"x4","label":"rs","map":[1,0,2],"baseline":[1]},{"id":"x5","label":"r²s","map":[2,1,0],"baseline":[1]}],"obstruction":"Every adequate scalar bit would factor through parity, so e, r and r² coincide.","baseline_truth":[0,1,1,0],"initial":{"left":"x1","right":"x1"}},{"id":"m4","title":"Four native values: derived convergence","mode":"transport","ports":["1","2"],"elements":[{"id":"x0","label":"e","map":[0,1],"baseline":[1]},{"id":"x1","label":"s","map":[1,0],"baseline":[1]},{"id":"x2","label":"a","map":[0,0],"baseline":[0]},{"id":"x3","label":"b","map":[1,1],"baseline":[0]}],"obstruction":"Every adequate scalar bit would factor through units versus resets, so a and b coincide.","baseline_truth":[0,0,0,1],"initial":{"left":"x1","right":"x2"}},{"id":"c6","title":"C6 comparison: the minimum pure route display","mode":"transport","ports":["1","2","3","4","5"],"elements":[{"id":"x0","label":"e","map":[0,1,2,3,4],"baseline":[0]},{"id":"x1","label":"r","map":[0,1,3,4,2],"baseline":[0]},{"id":"x2","label":"r²","map":[0,1,4,2,3],"baseline":[0]},{"id":"x3","label":"s","map":[1,0,2,3,4],"baseline":[1]},{"id":"x4","label":"rs","map":[1,0,3,4,2],"baseline":[1]},{"id":"x5","label":"r²s","map":[1,0,4,2,3],"baseline":[1]}],"obstruction":"Binary evidence matches S3. This pure route comparison needs five ports; the selected repair uses three plus one bit.","baseline_truth":[0,1,1,0],"comparison":"pure-context-profile","initial":{"left":"x3","right":"x1"}},{"id":"c6-repair","title":"C6: retain one bit and derive three routes","mode":"hybrid","ports":["1","2","3"],"elements":[{"id":"x0","label":"e","map":[0,1,2],"baseline":[0],"bits":[0]},{"id":"x1","label":"r","map":[1,2,0],"baseline":[0],"bits":[0]},{"id":"x2","label":"r²","map":[2,0,1],"baseline":[0],"bits":[0]},{"id":"x3","label":"s","map":[0,1,2],"baseline":[1],"bits":[1]},{"id":"x4","label":"rs","map":[1,2,0],"baseline":[1],"bits":[1]},{"id":"x5","label":"r²s","map":[2,0,1],"baseline":[1],"bits":[1]}],"obstruction":"Only pairs with equal parity need repair. Three cyclic routes separate those pairs; the parity bit remains necessary.","baseline_truth":[0,1,1,0],"truth":[0,1,1,0],"initial":{"left":"x3","right":"x1"}},{"id":"v4","title":"Four native values: keep independent sites","mode":"scalar","ports":["1","2"],"elements":[{"id":"x0","label":"00","bits":[0,0]},{"id":"x1","label":"11","bits":[1,1]},{"id":"x2","label":"10","bits":[1,0]},{"id":"x3","label":"01","bits":[0,1]}],"obstruction":"No new physical capability is required: two independent XOR sites suffice.","truth":[0,1,1,0],"initial":{"left":"x1","right":"x3"}}]}</script><script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const eq = (a,b) => a.length===b.length && a.every((x,i)=>x===b[i]);
+const compose = (left,right) => right.map(j=>left[j]);
+const scalar = (truth,left,right) => left.map((a,i)=>truth[2*a+right[i]]);
+const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const operationName = f => ({"0110":"XOR","0001":"AND","0111":"OR","1001":"XNOR"}[f.join("")] || "F");
+const widthFor = n => Math.max(260,164+48*(n-1));
+function points(i,j,n,x,y){const a=[x,y+80*i],z=[x+widthFor(n),y+80*j];return i===j?[a,z]:[a,[x+40+48*i,a[1]],z]}
+function wire(ps,color="#16212c"){
+ const coord=ps.map(p=>p.join(",")).join(" ");
+ const a=ps[ps.length-2],b=ps[ps.length-1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const u=[(b[0]-a[0])/l,(b[1]-a[1])/l],v=[-u[1],u[0]],tip=[b[0]-15*u[0],b[1]-15*u[1]],base=[tip[0]-11*u[0],tip[1]-11*u[1]];
+ const arrow=[tip,[base[0]+5*v[0],base[1]+5*v[1]],[base[0]-5*v[0],base[1]-5*v[1]]].map(p=>p.join(",")).join(" ");
+ return `<polyline points="${coord}" fill="none" stroke="white" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${coord}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="${arrow}" fill="${color}"/>`;
+}
+function transportSVG(c,l,r,selected){
+ const n=c.ports.length,w=widthFor(n),x0=34,y0=66,W=2*w+90,H=80*(n-1)+105;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Two route diagrams composed by following the right operand first"><rect width="100%" height="100%" fill="white"/>`;
+ s+=`<g font-family="system-ui,sans-serif" font-size="16" fill="#16212c" text-anchor="middle"><text x="${x0+w/2}" y="24">First: ${escapeHTML(r.label)}</text><text x="${x0+1.5*w}" y="24">Then: ${escapeHTML(l.label)}</text></g>`;
+ [r.map,l.map].forEach((m,k)=>m.forEach((j,i)=>s+=wire(points(i,j,n,x0+k*w,y0))));
+ if(selected!==null){const j=r.map[selected];s+=wire(points(selected,j,n,x0,y0),"#b25300");s+=wire(points(j,l.map[j],n,x0+w,y0),"#b25300")}
+ for(let k=0;k<3;k++)for(let i=0;i<n;i++){
+  const chosen=selected!==null && i===[selected,r.map[selected],l.map[r.map[selected]]][k];
+  s+=`<circle cx="${x0+k*w}" cy="${y0+80*i}" r="10" fill="${chosen?"#ffecd9":"white"}" stroke="${chosen?"#b25300":"#16212c"}" stroke-width="3"/><text x="${x0+k*w}" y="${y0+80*i}" dominant-baseline="middle" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700">${escapeHTML(c.ports[i])}</text>`;
+ }
+ return s+"</svg>";
+}
+function resolve(c,value){const found=c.mode==="hybrid"?c.elements.filter(e=>eq(e.map,value.map)&&eq(e.bits,value.bits)):c.elements.filter(e=>eq(e[c.mode==="transport"?"map":"bits"],value));if(found.length!==1)throw Error("Diagrams fail faithfulness or closure");return found[0]}
+function valueOf(c,e){return c.mode==="hybrid"?{map:e.map,bits:e.bits}:e[c.mode==="transport"?"map":"bits"]}
+function operate(c,a,b){return c.mode==="hybrid"?{map:compose(a.map,b.map),bits:scalar(c.truth,a.bits,b.bits)}:c.mode==="transport"?compose(a,b):scalar(c.truth,a,b)}
+function valueEqual(c,a,b){return c.mode==="hybrid"?eq(a.map,b.map)&&eq(a.bits,b.bits):eq(a,b)}
+function bitRow(label,e,bits){return `<div class="bitrow"><span class="rowlabel">${escapeHTML(label)}: <b>${escapeHTML(e.label)}</b></span>${bits.map(x=>`<span class="bit ${x?"one":""}">${x}</span>`).join("")}</div>`}
+function buildCase(c,index){
+ const box=document.createElement("section");
+ box.innerHTML=`<div class="head"><h2>${escapeHTML(c.title)}</h2><p class="muted">${escapeHTML(c.obstruction||"")}</p><div class="controls"><label>Left operand<select class="left"></select></label><label>Right operand<select class="right"></select></label></div></div><div class="panel"><div class="answer"></div><p class="muted order"></p><div class="graph"></div><div class="traces"></div><div class="baseline"></div></div>`;
+ document.getElementById("cases").appendChild(box);
+ const ls=box.querySelector(".left"),rs=box.querySelector(".right"),byId=Object.fromEntries(c.elements.map(e=>[e.id,e]));
+ for(const e of c.elements){for(const select of [ls,rs]){const o=document.createElement("option");o.value=e.id;o.textContent=e.label;select.appendChild(o)}}
+ ls.value=c.initial.left;rs.value=c.initial.right;let selected=null;
+ const update=()=>{
+  const l=byId[ls.value],r=byId[rs.value],value=operate(c,valueOf(c,l),valueOf(c,r)),z=resolve(c,value);
+  box.querySelector(".answer").textContent=`${l.label} · ${r.label} = ${z.label}`;
+  const graph=box.querySelector(".graph"),traces=box.querySelector(".traces"),baseline=box.querySelector(".baseline");traces.innerHTML="";
+  if(c.mode!=="scalar"){
+   box.querySelector(".order").textContent=`Follow ${r.label} first, then ${l.label}. Read the destination of every starting port.`;
+   graph.innerHTML=transportSVG(c,l,r,selected)+(c.mode==="hybrid"?`<p><b>Retained binary strip — read jointly with the route endpoints</b></p><div class="bitrows">${bitRow("Left operand",l,l.bits)}${bitRow("Right operand",r,r.bits)}${bitRow("Result",z,value.bits)}</div>`:"");
+   const clear=document.createElement("button");clear.textContent="No highlight";clear.setAttribute("aria-pressed",String(selected===null));clear.onclick=()=>{selected=null;update()};traces.appendChild(clear);
+   for(let i=0;i<c.ports.length;i++){const j=r.map[i],k=l.map[j],button=document.createElement("button");button.className="path-eq";button.textContent=[i,j,k].map(t=>c.ports[t]).join(" → ");button.setAttribute("aria-pressed",String(selected===i));button.onclick=()=>{selected=i;update()};traces.appendChild(button)}
+   const bt=c.baseline_truth||c.truth,lb=l.baseline||l.bits,rb=r.baseline||r.bits,b=scalar(bt,lb,rb),same=c.elements.filter(e=>eq(e.baseline||e.bits,b)).map(e=>e.label);
+   baseline.innerHTML=`<b>${c.mode==="hybrid"?"Retained strip":"Original strip"}:</b> ${escapeHTML(lb.join(""))} ${operationName(bt)} ${escapeHTML(rb.join(""))} = ${b.join("")}<br><span class="muted">That bit result alone is identical for: ${escapeHTML(same.join(", "))}.</span>`;
+  }else{
+   box.querySelector(".order").textContent=`Apply ${operationName(c.truth)} independently at each registered site.`;
+   graph.innerHTML=`<div class="bitrows">${bitRow("Left operand",l,l.bits)}${bitRow("Right operand",r,r.bits)}${bitRow("Result",z,value)}</div>`;
+   baseline.innerHTML=`${l.bits.map((a,i)=>`${a} ${operationName(c.truth)} ${r.bits[i]} = ${value[i]}`).join("; &nbsp; ")}<br><span class="muted">Every native value already has a distinct strip. The original medium is retained.</span>`;
+  }
+ };
+ ls.onchange=()=>{selected=null;update()};rs.onchange=()=>{selected=null;update()};update();
+}
+const checks=[];
+for(const c of data.cases){let products=0,associative=0;const get=e=>valueOf(c,e),op=(a,b)=>operate(c,a,b);
+ for(const a of c.elements)for(const b of c.elements){resolve(c,op(get(a),get(b)));products++;for(const d of c.elements){if(!valueEqual(c,op(op(get(a),get(b)),get(d)),op(get(a),op(get(b),get(d)))))throw Error("Nonassociative derived operation");associative++}}
+ checks.push({id:c.id,products,associativityChecks:associative});}
+data.cases.forEach(buildCase);
+document.getElementById("verification").textContent=`Local verification: ${checks.reduce((n,c)=>n+c.products,0)} endpoint/bit products are closed; ${checks.reduce((n,c)=>n+c.associativityChecks,0)} three-factor checks pass. These checks use only the displayed single-value diagrams.`;
+window.Q186={compose,scalar,resolve,valueOf,operate,valueEqual,checks,data};
+</script></body></html>

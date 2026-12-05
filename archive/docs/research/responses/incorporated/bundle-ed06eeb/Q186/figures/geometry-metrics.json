@@ -1,0 +1,2474 @@
+{
+  "grid_px": 4,
+  "row_separation_px": 80,
+  "ink_width_px": 4,
+  "crossing_casing_px": 16,
+  "port_radius_px": 10,
+  "length_rule": "Sum Euclidean lengths of explicitly drawn straight segments.",
+  "reading_rule": "Trace each starting port through both layers; common suffixes may be traversed more than once.",
+  "cases": [
+    {
+      "id": "s3",
+      "mode": "transport",
+      "demos": [
+        {
+          "left": "x1",
+          "right": "x1",
+          "result": "x2",
+          "computed_map": [
+            2,
+            0,
+            1
+          ],
+          "paths": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              1
+            ]
+          ],
+          "registered_ports_in_product_figure": 9,
+          "route_links_in_product_figure": 6,
+          "straight_segments_in_product_figure": 12,
+          "crossings_in_product_figure": 4,
+          "centerline_ink_length_px": 1780.427568597085,
+          "individual_trace_lengths_px": [
+            551.7884894364626,
+            616.11978608415,
+            612.5192930764724
+          ],
+          "all_paths_trace_length_px": 1780.427568597085,
+          "all_paths_grid_steps": 447,
+          "baseline_result": [
+            0
+          ],
+          "baseline_indistinguishable_labels": [
+            "e",
+            "r",
+            "r²"
+          ],
+          "canvas_width_px": 860,
+          "canvas_height_px": 564,
+          "svg": "s3-demo-1.svg",
+          "png": "s3-demo-1.png"
+        },
+        {
+          "left": "x3",
+          "right": "x1",
+          "result": "x5",
+          "computed_map": [
+            2,
+            1,
+            0
+          ],
+          "paths": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "registered_ports_in_product_figure": 9,
+          "route_links_in_product_figure": 6,
+          "straight_segments_in_product_figure": 11,
+          "crossings_in_product_figure": 3,
+          "centerline_ink_length_px": 1711.4752094861863,
+          "individual_trace_lengths_px": [
+            551.7884894364626,
+            561.2614251876438,
+            598.4252948620799
+          ],
+          "all_paths_trace_length_px": 1711.4752094861863,
+          "all_paths_grid_steps": 429,
+          "baseline_result": [
+            1
+          ],
+          "baseline_indistinguishable_labels": [
+            "s",
+            "rs",
+            "r²s"
+          ],
+          "canvas_width_px": 860,
+          "canvas_height_px": 564,
+          "svg": "s3-demo-2.svg",
+          "png": "s3-demo-2.png"
+        }
+      ],
+      "individual_elements": {
+        "x0": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 2,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 3,
+          "centerline_length_px": 780.0,
+          "crossing_count": 0,
+          "crossings": [],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": null,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x1": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 274.0939982143925
+            },
+            {
+              "source": 1,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 338.4252948620799
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 6,
+          "centerline_length_px": 890.2137842985425,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                2
+              ],
+              "point": [
+                211.63120567375887,
+                62.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                1,
+                2
+              ],
+              "point": [
+                168.85470085470087,
+                117.60683760683762
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 69.83102097715323,
+          "minimum_crossing_to_vertex_px": 51.46747478472459,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x2": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 312.02941017470886
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 283.56693396557375
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 6,
+          "centerline_length_px": 873.2908353623527,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                125.81560283687944,
+                62.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                0,
+                2
+              ],
+              "point": [
+                201.70940170940173,
+                117.60683760683762
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 93.84247883277375,
+          "minimum_crossing_to_vertex_px": 41.705881048823905,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x3": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 1,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 283.56693396557375
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 5,
+          "centerline_length_px": 821.2614251876438,
+          "crossing_count": 1,
+          "crossings": [
+            {
+              "wires": [
+                1,
+                2
+              ],
+              "point": [
+                187.94594594594594,
+                126.48648648648648
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": 61.81858044503764,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x4": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 274.0939982143925
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 5,
+          "centerline_length_px": 811.7884894364626,
+          "crossing_count": 1,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                163.46938775510205,
+                44.897959183673464
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": 83.23329716886747,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x5": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 312.02941017470886
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 338.4252948620799
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 5,
+          "centerline_length_px": 910.4547050367887,
+          "crossing_count": 3,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                150.0,
+                80.0
+              ]
+            },
+            {
+              "wires": [
+                0,
+                2
+              ],
+              "point": [
+                180.69767441860466,
+                102.32558139534885
+              ]
+            },
+            {
+              "wires": [
+                1,
+                2
+              ],
+              "point": [
+                198.0,
+                80.0
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 28.24538998075534,
+          "minimum_crossing_to_vertex_px": 62.0,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "m4",
+      "mode": "transport",
+      "demos": [
+        {
+          "left": "x1",
+          "right": "x2",
+          "result": "x3",
+          "computed_map": [
+            1,
+            1
+          ],
+          "paths": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "registered_ports_in_product_figure": 6,
+          "route_links_in_product_figure": 4,
+          "straight_segments_in_product_figure": 7,
+          "crossings_in_product_figure": 1,
+          "centerline_ink_length_px": 1089.4829806585326,
+          "individual_trace_lengths_px": [
+            534.0939982143925,
+            551.7884894364626
+          ],
+          "all_paths_trace_length_px": 1085.8824876508552,
+          "all_paths_grid_steps": 272,
+          "baseline_result": [
+            0
+          ],
+          "baseline_indistinguishable_labels": [
+            "a",
+            "b"
+          ],
+          "canvas_width_px": 860,
+          "canvas_height_px": 484,
+          "svg": "m4-demo-1.svg",
+          "png": "m4-demo-1.png"
+        },
+        {
+          "left": "x2",
+          "right": "x1",
+          "result": "x2",
+          "computed_map": [
+            0,
+            0
+          ],
+          "paths": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "registered_ports_in_product_figure": 6,
+          "route_links_in_product_figure": 4,
+          "straight_segments_in_product_figure": 7,
+          "crossings_in_product_figure": 1,
+          "centerline_ink_length_px": 1089.4829806585326,
+          "individual_trace_lengths_px": [
+            551.7884894364626,
+            537.69449122207
+          ],
+          "all_paths_trace_length_px": 1089.4829806585326,
+          "all_paths_grid_steps": 273,
+          "baseline_result": [
+            0
+          ],
+          "baseline_indistinguishable_labels": [
+            "a",
+            "b"
+          ],
+          "canvas_width_px": 860,
+          "canvas_height_px": 484,
+          "svg": "m4-demo-2.svg",
+          "png": "m4-demo-2.png"
+        }
+      ],
+      "individual_elements": {
+        "x0": {
+          "ports": 2,
+          "width_px": 260,
+          "height_between_outer_ports_px": 80,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            }
+          ],
+          "edge_count": 2,
+          "straight_segment_count": 2,
+          "centerline_length_px": 520.0,
+          "crossing_count": 0,
+          "crossings": [],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": null,
+          "indegrees": [
+            1,
+            1
+          ]
+        },
+        "x1": {
+          "ports": 2,
+          "width_px": 260,
+          "height_between_outer_ports_px": 80,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 274.0939982143925
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            }
+          ],
+          "edge_count": 2,
+          "straight_segment_count": 4,
+          "centerline_length_px": 551.7884894364626,
+          "crossing_count": 1,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                163.46938775510205,
+                44.897959183673464
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": 83.23329716886747,
+          "indegrees": [
+            1,
+            1
+          ]
+        },
+        "x2": {
+          "ports": 2,
+          "width_px": 260,
+          "height_between_outer_ports_px": 80,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            }
+          ],
+          "edge_count": 2,
+          "straight_segment_count": 3,
+          "centerline_length_px": 537.69449122207,
+          "crossing_count": 0,
+          "crossings": [],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": null,
+          "indegrees": [
+            2,
+            0
+          ]
+        },
+        "x3": {
+          "ports": 2,
+          "width_px": 260,
+          "height_between_outer_ports_px": 80,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 274.0939982143925
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            }
+          ],
+          "edge_count": 2,
+          "straight_segment_count": 3,
+          "centerline_length_px": 534.0939982143925,
+          "crossing_count": 0,
+          "crossings": [],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": null,
+          "indegrees": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "c6",
+      "mode": "transport",
+      "demos": [
+        {
+          "left": "x3",
+          "right": "x1",
+          "result": "x4",
+          "computed_map": [
+            1,
+            0,
+            3,
+            4,
+            2
+          ],
+          "paths": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              3,
+              4,
+              4
+            ],
+            [
+              4,
+              2,
+              2
+            ]
+          ],
+          "registered_ports_in_product_figure": 15,
+          "route_links_in_product_figure": 10,
+          "straight_segments_in_product_figure": 15,
+          "crossings_in_product_figure": 3,
+          "centerline_ink_length_px": 3691.8686457112253,
+          "individual_trace_lengths_px": [
+            721.9693237100694,
+            723.6855377026134,
+            726.0939982143925,
+            729.69449122207,
+            790.4252948620799
+          ],
+          "all_paths_trace_length_px": 3691.8686457112253,
+          "all_paths_grid_steps": 925,
+          "baseline_result": [
+            1
+          ],
+          "baseline_indistinguishable_labels": [
+            "s",
+            "rs",
+            "r²s"
+          ],
+          "canvas_width_px": 1052,
+          "canvas_height_px": 724,
+          "svg": "c6-demo-1.svg",
+          "png": "c6-demo-1.png"
+        }
+      ],
+      "individual_elements": {
+        "x0": {
+          "ports": 5,
+          "width_px": 356,
+          "height_between_outer_ports_px": 320,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  356,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  356,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 2,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  356,
+                  160
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 3,
+              "target": 3,
+              "points": [
+                [
+                  0,
+                  240
+                ],
+                [
+                  356,
+                  240
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 4,
+              "target": 4,
+              "points": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  356,
+                  320
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            }
+          ],
+          "edge_count": 5,
+          "straight_segment_count": 5,
+          "centerline_length_px": 1780.0,
+          "crossing_count": 0,
+          "crossings": [],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": null,
+          "indegrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "x1": {
+          "ports": 5,
+          "width_px": 356,
+          "height_between_outer_ports_px": 320,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  356,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  356,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 2,
+              "target": 3,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  356,
+                  240
+                ]
+              ],
+              "segments": 2,
+              "length_px": 370.0939982143925
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "points": [
+                [
+                  0,
+                  240
+                ],
+                [
+                  184,
+                  240
+                ],
+                [
+                  356,
+                  320
+                ]
+              ],
+              "segments": 2,
+              "length_px": 373.69449122207004
+            },
+            {
+              "source": 4,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  232,
+                  320
+                ],
+                [
+                  356,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 434.4252948620799
+            }
+          ],
+          "edge_count": 5,
+          "straight_segment_count": 8,
+          "centerline_length_px": 1890.2137842985426,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                2,
+                4
+              ],
+              "point": [
+                307.63120567375887,
+                222.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                3,
+                4
+              ],
+              "point": [
+                264.85470085470087,
+                277.6068376068376
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 69.83102097715322,
+          "minimum_crossing_to_vertex_px": 51.46747478472459,
+          "indegrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "x2": {
+          "ports": 5,
+          "width_px": 356,
+          "height_between_outer_ports_px": 320,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  356,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  356,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 2,
+              "target": 4,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  356,
+                  320
+                ]
+              ],
+              "segments": 2,
+              "length_px": 408.02941017470886
+            },
+            {
+              "source": 3,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  240
+                ],
+                [
+                  184,
+                  240
+                ],
+                [
+                  356,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 373.69449122207004
+            },
+            {
+              "source": 4,
+              "target": 3,
+              "points": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  232,
+                  320
+                ],
+                [
+                  356,
+                  240
+                ]
+              ],
+              "segments": 2,
+              "length_px": 379.56693396557375
+            }
+          ],
+          "edge_count": 5,
+          "straight_segment_count": 8,
+          "centerline_length_px": 1873.2908353623527,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                2,
+                3
+              ],
+              "point": [
+                221.81560283687944,
+                222.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                2,
+                4
+              ],
+              "point": [
+                297.70940170940173,
+                277.60683760683764
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 93.84247883277376,
+          "minimum_crossing_to_vertex_px": 41.70588104882391,
+          "indegrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "x3": {
+          "ports": 5,
+          "width_px": 356,
+          "height_between_outer_ports_px": 320,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  356,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 365.9693237100694
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  356,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 367.68553770261343
+            },
+            {
+              "source": 2,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  356,
+                  160
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 3,
+              "target": 3,
+              "points": [
+                [
+                  0,
+                  240
+                ],
+                [
+                  356,
+                  240
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            },
+            {
+              "source": 4,
+              "target": 4,
+              "points": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  356,
+                  320
+                ]
+              ],
+              "segments": 1,
+              "length_px": 356.0
+            }
+          ],
+          "edge_count": 5,
+          "straight_segment_count": 7,
+          "centerline_length_px": 1801.6548614126827,
+          "crossing_count": 1,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                210.98630136986304,
+                43.28767123287672
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": 128.34884264435001,
+          "indegrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "x4": {
+          "ports": 5,
+          "width_px": 356,
+          "height_between_outer_ports_px": 320,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  356,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 365.9693237100694
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  356,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 367.68553770261343
+            },
+            {
+              "source": 2,
+              "target": 3,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  356,
+                  240
+                ]
+              ],
+              "segments": 2,
+              "length_px": 370.0939982143925
+            },
+            {
+              "source": 3,
+              "target": 4,
+              "points": [
+                [
+                  0,
+                  240
+                ],
+                [
+                  184,
+                  240
+                ],
+                [
+                  356,
+                  320
+                ]
+              ],
+              "segments": 2,
+              "length_px": 373.69449122207004
+            },
+            {
+              "source": 4,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  232,
+                  320
+                ],
+                [
+                  356,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 434.4252948620799
+            }
+          ],
+          "edge_count": 5,
+          "straight_segment_count": 10,
+          "centerline_length_px": 1911.8686457112253,
+          "crossing_count": 3,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                210.98630136986304,
+                43.28767123287672
+              ]
+            },
+            {
+              "wires": [
+                2,
+                4
+              ],
+              "point": [
+                307.63120567375887,
+                222.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                3,
+                4
+              ],
+              "point": [
+                264.85470085470087,
+                277.6068376068376
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 69.83102097715322,
+          "minimum_crossing_to_vertex_px": 51.46747478472459,
+          "indegrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "x5": {
+          "ports": 5,
+          "width_px": 356,
+          "height_between_outer_ports_px": 320,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  356,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 365.9693237100694
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  356,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 367.68553770261343
+            },
+            {
+              "source": 2,
+              "target": 4,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  356,
+                  320
+                ]
+              ],
+              "segments": 2,
+              "length_px": 408.02941017470886
+            },
+            {
+              "source": 3,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  240
+                ],
+                [
+                  184,
+                  240
+                ],
+                [
+                  356,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 373.69449122207004
+            },
+            {
+              "source": 4,
+              "target": 3,
+              "points": [
+                [
+                  0,
+                  320
+                ],
+                [
+                  232,
+                  320
+                ],
+                [
+                  356,
+                  240
+                ]
+              ],
+              "segments": 2,
+              "length_px": 379.56693396557375
+            }
+          ],
+          "edge_count": 5,
+          "straight_segment_count": 10,
+          "centerline_length_px": 1894.9456967750355,
+          "crossing_count": 3,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                210.98630136986304,
+                43.28767123287672
+              ]
+            },
+            {
+              "wires": [
+                2,
+                3
+              ],
+              "point": [
+                221.81560283687944,
+                222.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                2,
+                4
+              ],
+              "point": [
+                297.70940170940173,
+                277.60683760683764
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 93.84247883277376,
+          "minimum_crossing_to_vertex_px": 41.70588104882391,
+          "indegrees": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "c6-repair",
+      "mode": "hybrid",
+      "demos": [
+        {
+          "left": "x3",
+          "right": "x1",
+          "result": "x4",
+          "computed_map": [
+            1,
+            2,
+            0
+          ],
+          "paths": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "registered_ports_in_product_figure": 9,
+          "route_links_in_product_figure": 6,
+          "straight_segments_in_product_figure": 9,
+          "crossings_in_product_figure": 2,
+          "centerline_ink_length_px": 1670.2137842985426,
+          "individual_trace_lengths_px": [
+            534.0939982143925,
+            537.69449122207,
+            598.4252948620799
+          ],
+          "all_paths_trace_length_px": 1670.2137842985426,
+          "all_paths_grid_steps": 419,
+          "baseline_result": [
+            1
+          ],
+          "baseline_indistinguishable_labels": [
+            "s",
+            "rs",
+            "r²s"
+          ],
+          "canvas_width_px": 860,
+          "canvas_height_px": 612,
+          "computed_bits": [
+            1
+          ],
+          "retained_binary_sites_per_value": 1,
+          "retained_binary_marks_in_product_figure": 3,
+          "retained_Boolean_evaluations": 1,
+          "svg": "c6-repair-demo-1.svg",
+          "png": "c6-repair-demo-1.png"
+        }
+      ],
+      "individual_elements": {
+        "x0": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 2,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 3,
+          "centerline_length_px": 780.0,
+          "crossing_count": 0,
+          "crossings": [],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": null,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x1": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 274.0939982143925
+            },
+            {
+              "source": 1,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 338.4252948620799
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 6,
+          "centerline_length_px": 890.2137842985425,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                2
+              ],
+              "point": [
+                211.63120567375887,
+                62.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                1,
+                2
+              ],
+              "point": [
+                168.85470085470087,
+                117.60683760683762
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 69.83102097715323,
+          "minimum_crossing_to_vertex_px": 51.46747478472459,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x2": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 312.02941017470886
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 283.56693396557375
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 6,
+          "centerline_length_px": 873.2908353623527,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                125.81560283687944,
+                62.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                0,
+                2
+              ],
+              "point": [
+                201.70940170940173,
+                117.60683760683762
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 93.84247883277375,
+          "minimum_crossing_to_vertex_px": 41.705881048823905,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x3": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 1,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            },
+            {
+              "source": 2,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 1,
+              "length_px": 260.0
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 3,
+          "centerline_length_px": 780.0,
+          "crossing_count": 0,
+          "crossings": [],
+          "minimum_crossing_separation_px": null,
+          "minimum_crossing_to_vertex_px": null,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x4": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 274.0939982143925
+            },
+            {
+              "source": 1,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 338.4252948620799
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 6,
+          "centerline_length_px": 890.2137842985425,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                2
+              ],
+              "point": [
+                211.63120567375887,
+                62.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                1,
+                2
+              ],
+              "point": [
+                168.85470085470087,
+                117.60683760683762
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 69.83102097715323,
+          "minimum_crossing_to_vertex_px": 51.46747478472459,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        },
+        "x5": {
+          "ports": 3,
+          "width_px": 260,
+          "height_between_outer_ports_px": 160,
+          "routes": [
+            {
+              "source": 0,
+              "target": 2,
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  40,
+                  0
+                ],
+                [
+                  260,
+                  160
+                ]
+              ],
+              "segments": 2,
+              "length_px": 312.02941017470886
+            },
+            {
+              "source": 1,
+              "target": 0,
+              "points": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  88,
+                  80
+                ],
+                [
+                  260,
+                  0
+                ]
+              ],
+              "segments": 2,
+              "length_px": 277.69449122207004
+            },
+            {
+              "source": 2,
+              "target": 1,
+              "points": [
+                [
+                  0,
+                  160
+                ],
+                [
+                  136,
+                  160
+                ],
+                [
+                  260,
+                  80
+                ]
+              ],
+              "segments": 2,
+              "length_px": 283.56693396557375
+            }
+          ],
+          "edge_count": 3,
+          "straight_segment_count": 6,
+          "centerline_length_px": 873.2908353623527,
+          "crossing_count": 2,
+          "crossings": [
+            {
+              "wires": [
+                0,
+                1
+              ],
+              "point": [
+                125.81560283687944,
+                62.4113475177305
+              ]
+            },
+            {
+              "wires": [
+                0,
+                2
+              ],
+              "point": [
+                201.70940170940173,
+                117.60683760683762
+              ]
+            }
+          ],
+          "minimum_crossing_separation_px": 93.84247883277375,
+          "minimum_crossing_to_vertex_px": 41.705881048823905,
+          "indegrees": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "v4",
+      "mode": "scalar",
+      "demos": [
+        {
+          "left": "x1",
+          "right": "x3",
+          "result": "x2",
+          "computed_bits": [
+            1,
+            0
+          ],
+          "registered_sites_per_value": 2,
+          "visible_bit_marks": 6,
+          "Boolean_evaluations": 2,
+          "canvas_width_px": 820,
+          "canvas_height_px": 478,
+          "svg": "v4-demo-1.svg",
+          "png": "v4-demo-1.png"
+        }
+      ]
+    }
+  ]
+}

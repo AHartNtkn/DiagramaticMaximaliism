@@ -1,0 +1,574 @@
+{
+  "all_checks_passed": true,
+  "examples": {
+    "A_three_cycle": {
+      "base": {
+        "1": "j1",
+        "2": "j2",
+        "3": "j3"
+      },
+      "directed_simple_cycles": [
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "forced_when_changed": {
+        "1": [
+          "1",
+          "2",
+          "3"
+        ],
+        "2": [
+          "1",
+          "2",
+          "3"
+        ],
+        "3": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "global_minimal_nonempty_change_supports": [
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "jobs": [
+        "j1",
+        "j2",
+        "j3"
+      ],
+      "minimal_change_supports_by_queried_worker": {
+        "1": [
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "2": [
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "3": [
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      },
+      "movable_workers_missing_from_global_minima": [],
+      "native_matchings": [
+        {
+          "1": "j1",
+          "2": "j2",
+          "3": "j3"
+        },
+        {
+          "1": "j2",
+          "2": "j3",
+          "3": "j1"
+        }
+      ],
+      "number_of_native_matchings": 2,
+      "permissions": {
+        "1": [
+          "j1",
+          "j2"
+        ],
+        "2": [
+          "j2",
+          "j3"
+        ],
+        "3": [
+          "j1",
+          "j3"
+        ]
+      },
+      "renaming_check": {
+        "input_row_orders_checked": 6,
+        "job_renaming": {
+          "j1": "independent-job-11",
+          "j2": "independent-job-18",
+          "j3": "independent-job-25"
+        },
+        "passed": true,
+        "worker_renaming": {
+          "1": "opaque-worker-3",
+          "2": "opaque-worker-2",
+          "3": "opaque-worker-1"
+        }
+      },
+      "workers": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "B_swap_and_fixed": {
+      "base": {
+        "1": "j1",
+        "2": "j2",
+        "3": "j3"
+      },
+      "directed_simple_cycles": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "forced_when_changed": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "1",
+          "2"
+        ],
+        "3": "fixed"
+      },
+      "global_minimal_nonempty_change_supports": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "jobs": [
+        "j1",
+        "j2",
+        "j3"
+      ],
+      "minimal_change_supports_by_queried_worker": {
+        "1": [
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "2": [
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "3": []
+      },
+      "movable_workers_missing_from_global_minima": [],
+      "native_matchings": [
+        {
+          "1": "j1",
+          "2": "j2",
+          "3": "j3"
+        },
+        {
+          "1": "j2",
+          "2": "j1",
+          "3": "j3"
+        }
+      ],
+      "number_of_native_matchings": 2,
+      "permissions": {
+        "1": [
+          "j1",
+          "j2"
+        ],
+        "2": [
+          "j1",
+          "j2"
+        ],
+        "3": [
+          "j3"
+        ]
+      },
+      "renaming_check": {
+        "input_row_orders_checked": 6,
+        "job_renaming": {
+          "j1": "independent-job-11",
+          "j2": "independent-job-18",
+          "j3": "independent-job-25"
+        },
+        "passed": true,
+        "worker_renaming": {
+          "1": "opaque-worker-3",
+          "2": "opaque-worker-2",
+          "3": "opaque-worker-1"
+        }
+      },
+      "workers": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "fresh_five_worker_two_cycles_at_3": {
+      "base": {
+        "1": "j1",
+        "2": "j2",
+        "3": "j3",
+        "4": "j4",
+        "5": "j5"
+      },
+      "directed_simple_cycles": [
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "4",
+          "5"
+        ]
+      ],
+      "forced_when_changed": {
+        "1": [
+          "1",
+          "2",
+          "3"
+        ],
+        "2": [
+          "1",
+          "2",
+          "3"
+        ],
+        "3": [
+          "3"
+        ],
+        "4": [
+          "3",
+          "4",
+          "5"
+        ],
+        "5": [
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "global_minimal_nonempty_change_supports": [
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "4",
+          "5"
+        ]
+      ],
+      "jobs": [
+        "j1",
+        "j2",
+        "j3",
+        "j4",
+        "j5"
+      ],
+      "minimal_change_supports_by_queried_worker": {
+        "1": [
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "2": [
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "3": [
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "4",
+            "5"
+          ]
+        ],
+        "4": [
+          [
+            "3",
+            "4",
+            "5"
+          ]
+        ],
+        "5": [
+          [
+            "3",
+            "4",
+            "5"
+          ]
+        ]
+      },
+      "movable_workers_missing_from_global_minima": [],
+      "native_matchings": [
+        {
+          "1": "j1",
+          "2": "j2",
+          "3": "j3",
+          "4": "j4",
+          "5": "j5"
+        },
+        {
+          "1": "j1",
+          "2": "j2",
+          "3": "j4",
+          "4": "j5",
+          "5": "j3"
+        },
+        {
+          "1": "j2",
+          "2": "j3",
+          "3": "j1",
+          "4": "j4",
+          "5": "j5"
+        }
+      ],
+      "number_of_native_matchings": 3,
+      "permissions": {
+        "1": [
+          "j1",
+          "j2"
+        ],
+        "2": [
+          "j2",
+          "j3"
+        ],
+        "3": [
+          "j1",
+          "j3",
+          "j4"
+        ],
+        "4": [
+          "j4",
+          "j5"
+        ],
+        "5": [
+          "j3",
+          "j5"
+        ]
+      },
+      "renaming_check": {
+        "input_row_orders_checked": 120,
+        "job_renaming": {
+          "j1": "independent-job-11",
+          "j2": "independent-job-18",
+          "j3": "independent-job-25",
+          "j4": "independent-job-32",
+          "j5": "independent-job-39"
+        },
+        "passed": true,
+        "worker_renaming": {
+          "1": "opaque-worker-5",
+          "2": "opaque-worker-4",
+          "3": "opaque-worker-3",
+          "4": "opaque-worker-2",
+          "5": "opaque-worker-1"
+        }
+      },
+      "workers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "regression_global_minima_lose_worker_3": {
+      "base": {
+        "1": "j1",
+        "2": "j2",
+        "3": "j3"
+      },
+      "directed_simple_cycles": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "forced_when_changed": {
+        "1": [
+          "1",
+          "2"
+        ],
+        "2": [
+          "1",
+          "2"
+        ],
+        "3": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "global_minimal_nonempty_change_supports": [
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "jobs": [
+        "j1",
+        "j2",
+        "j3"
+      ],
+      "minimal_change_supports_by_queried_worker": {
+        "1": [
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "2": [
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "3": [
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ]
+      },
+      "movable_workers_missing_from_global_minima": [
+        "3"
+      ],
+      "native_matchings": [
+        {
+          "1": "j1",
+          "2": "j2",
+          "3": "j3"
+        },
+        {
+          "1": "j2",
+          "2": "j1",
+          "3": "j3"
+        },
+        {
+          "1": "j2",
+          "2": "j3",
+          "3": "j1"
+        }
+      ],
+      "number_of_native_matchings": 3,
+      "permissions": {
+        "1": [
+          "j1",
+          "j2"
+        ],
+        "2": [
+          "j1",
+          "j2",
+          "j3"
+        ],
+        "3": [
+          "j1",
+          "j3"
+        ]
+      },
+      "renaming_check": {
+        "input_row_orders_checked": 6,
+        "job_renaming": {
+          "j1": "independent-job-11",
+          "j2": "independent-job-18",
+          "j3": "independent-job-25"
+        },
+        "passed": true,
+        "worker_renaming": {
+          "1": "opaque-worker-3",
+          "2": "opaque-worker-2",
+          "3": "opaque-worker-1"
+        }
+      },
+      "workers": [
+        "1",
+        "2",
+        "3"
+      ]
+    }
+  },
+  "exhaustive_four_worker": {
+    "directed_simple_cycles_checked": 11776,
+    "fixed_worker_instances": 4800,
+    "free_nonbase_permission_bits": 12,
+    "instances_checked": 4096,
+    "maximum_cycles_in_one_instance": 20,
+    "maximum_matchings_in_one_instance": 24,
+    "native_matchings_checked": 16640,
+    "nonvacuous_strict_forcing_pairs": 10176,
+    "passed": true
+  },
+  "reader_navigation": {
+    "examples": [
+      {
+        "common_permission_record_reads_excluded": 3,
+        "cycle_order": [
+          "a",
+          "b",
+          "c"
+        ],
+        "local_endpoint_equality_comparisons": 3,
+        "restarted_linear_search_equality_comparisons": 6,
+        "scattered_record_order": [
+          "b",
+          "a",
+          "c"
+        ],
+        "scope": "Counts for specified programs; no optimal-reader lower bound is claimed."
+      },
+      {
+        "common_permission_record_reads_excluded": 5,
+        "cycle_order": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e"
+        ],
+        "local_endpoint_equality_comparisons": 5,
+        "restarted_linear_search_equality_comparisons": 15,
+        "scattered_record_order": [
+          "d",
+          "b",
+          "e",
+          "a",
+          "c"
+        ],
+        "scope": "Counts for specified programs; no optimal-reader lower bound is claimed."
+      }
+    ],
+    "formula_local": "k",
+    "formula_restarted_linear_scan": "k*(k+1)/2"
+  },
+  "semantics": {
+    "cycle": "A directed simple cycle, listed without repeating its first worker.",
+    "fixed": "No native feasible assignment changes this worker.",
+    "forced_when_changed": "Intersection of changed-worker sets over all assignments changing the queried worker; includes the queried worker.",
+    "vacuity": "Fixed workers are reported as fixed rather than assigned a vacuous universal implication set.",
+    "verification_scope": "Finite exhaustive evidence accompanies, and does not replace, the general cycle-decomposition proof."
+  }
+}

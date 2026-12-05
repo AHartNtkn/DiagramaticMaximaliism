@@ -95,3 +95,19 @@ Suppose a movable marker enables a production of three pieces at one site and fo
 Suppose the diagram must let the reader increase a *proposed target* by one and ask the same question again. Two counts can share a mark precisely when adding any further nonnegative number gives the same membership answer at both. In this example all counts from 6 onward may share a mark. Any two earlier counts $i<j$ with $i<6$ can be separated by adding $5-i$: the first becomes the last gap, and the second is at least 6. Seven marks suffice and seven are necessary in this deterministic model. The unit increment edits the proposed target. It need not be an available production. A preprocessed symbolic reader can use exactly the same distinctions.
 
 A compiler can derive the marker components and allowed increases from multiset rules, before an initial inventory or target is chosen. It also handles a rank-two family of planar productions. It uses integer labels, directed incidence and repeatable operations as its proof medium. An unrecognized set of rules can leave the answer inconclusive. [Construct the proof panels and replay the supporting rules](../../tools/engines/construction_proofs/README.md)
+
+## Construct a moving proof from pairwise laws
+
+Suppose positive words have one defining equation for each pair of distinct generators. Each equation either commutes the pair, as in `ab = ba`, or exchanges an alternating triple, as in `aba = bab`. Can each generator be drawn as a single positive crossing of adjacent strands, so that two drawings deform into one another with fixed ends exactly when their words are equal?
+
+Join two generator names whenever their equation exchanges a triple. The required drawing exists precisely when the resulting graph consists of disjoint paths, counting isolated names as paths. List the names along each path and assign them consecutive crossing positions. Leave one unused crossing position between paths. With *k* names on *c* paths the result uses *k + c* strands, the minimum. The source equations determine which crossings must share a strand. The method takes as given that strands have depth, keep their boundary pins fixed, and cross in a specified positive direction.
+
+Open the [standalone strand designer](../../tools/strand_figures/designer.html) locally. In **Generate the convention**, enter the three lines below and choose **Construct strand assignment**. A 2 denotes commutation and a 3 the triple equation.
+
+```text
+a b 3
+a c 2
+b c 3
+```
+
+Four strands suffice. Follow the exchange of `aba` with `bab` in the moving figure. Individual strands persist and stay separated in depth while three projected crossing events change order. Reading crossing positions before and after the move recovers the native equation. The two-letter words `ab` and `ba` still reach different boundary permutations. Change the second line to `a c 3` and retry. Each of the three pairs would now have to occupy neighboring crossing positions, which is impossible on an ordered row. A different physical convention can still serve that subject. [Geometric proof and exact scope](../../archive/docs/research/responses/incorporated/bundle-ed06eeb/Q182/Q182-resolution.md)

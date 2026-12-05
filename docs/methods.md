@@ -2,6 +2,16 @@
 
 Start with the object or relation that is specified and the judgment someone needs to make. If a method takes a projection, a reading vocabulary, a proof grammar or a reader model as input, that choice is still the designer’s responsibility. The engine documentation gives the native input, an example, and the scope of the answer. The [design briefs](domain-problems/brief.md) give runnable subject-and-task inputs.
 
+## Construct a diagram for a native question
+
+| What someone wants to see | Method and assumptions |
+| --- | --- |
+| Which changes a particular solution forces, or why a set of numerical requirements conflicts | [Choose and arrange evidence](toolkit/instance-explanations.md). Contacts encode identified workers; aligned lengths let a reader check a weighted contradiction. |
+| Which individual permissions can never be used, or which complete reallocations could improve a given assignment | [Generate an exclusion grid](toolkit/insights-from-figures.md) from a permission relation. With an actual assignment and preference rankings, [draw its alternatives](toolkit/surrounding-alternatives.md). Preferences are additional input. |
+| How a native equality can be performed as a motion | [Construct a moving proof](domain-problems/visual-proofs.md#construct-a-moving-proof-from-pairwise-laws) when the relations admit the stated strand interpretation. |
+| What can replace independent marks that lose a native product | [Draw the routing of observations](toolkit/medium-from-obstructions.md). The source supplies the multiplication table; positions represent distinctions among contexts. |
+| Which part of a worked example another subject can reuse | [Derive a figure from a donor reading](toolkit/inventing-by-analogy.md). Changing what the donor reading permits changes the inferred operation on the target graph. |
+
 ## Discover what to draw
 
 Starting from native operation tables, [derive what each physical mark means and how the reader combines it](toolkit/subject-to-conventions.md). Starting from a proof checker or a finite order with area data, [derive the join test for a proof figure or generate regions whose containment expresses the order](toolkit/constructing-proof-and-reference-figures.md).

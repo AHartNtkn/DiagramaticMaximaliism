@@ -1,5 +1,7 @@
 # Addressed research
 
+[Explanatory arrangements](Q181.md) · [Motion as evidence for an equation](Q182.md) · [The alternatives around one allocation](Q183.md) · [What an ordered permission grid reveals](Q184.md) · [Which donor inference to reuse](Q185.md) · [When marks need routing](Q186.md)
+
 [What aligned marks mean](Q128-round-02-intake.md) · [Which activities survive a change of presentation](Q172.md) · [How to assemble a proof in a figure](Q173.md) · [What warrants a spatial relationship](Q174.md) · [How to compose procedures and return one witness](Q175.md) · [What authors must retain about a shared origin](Q176.md) · [Which native object approximate readings support](Q177.md) · [When a discovered feature can be selected or changed](Q178.md) · [Which joint observations a model class permits](Q179.md) · [Which incidental visual relations warrant a redraw](Q180.md)
 
 [Designing cooperating marks](Q162.md) · [Bounded records before destructive actions](Q163.md) · [Producing native proof evidence](Q164-round-02.md) · [Observable quantified formulas](Q166-round-02.md) · [Useful choices from construction records](Q167-round-02.md) · [Calibration between media](Q168-round-02.md) · [Graphical path permissions](Q169-round-02.md) · [Witness-preserving method interpretations](Q170.md) · [Independently authored notation](Q171.md)

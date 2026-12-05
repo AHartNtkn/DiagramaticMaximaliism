@@ -1,0 +1,24 @@
+# Choose evidence that a reader can check by its arrangement
+
+Suppose several explanations of the same object are mathematically valid. The shortest written explanation can need the widest diagram. Price the physical operations needed to check each explanation and consider the evidence and its arrangement together. Two constructions make that choice concrete. [Proofs and source assumptions](../../archive/docs/research/responses/incorporated/bundle-ed06eeb/Q181/Q181-resolution.md) · [Figures with the conclusions concealed](../../archive/docs/research/responses/incorporated/bundle-ed06eeb/Q181/Q181-reader.html)
+
+## Which assignments have to change together?
+
+Start with a feasible one-to-one assignment of workers to jobs and a list of each worker's permitted jobs. Draw one point per worker. Draw an arrow from A to B when A can take B's reference job. Following a cycle produces a valid exchange. Every reassignment decomposes into disjoint cycles because each moved worker takes exactly one distinct reference job. To see who must move if A moves, trace every simple cycle through A and keep the workers common to all of them. If there is no such cycle, A's assignment is fixed.
+
+With only the four arrows 1→2→3→4→1, moving worker 1 forces all four workers to move. Add 2→1, keeping the same reference jobs. Now the reader can exhibit an exchange affecting only 1 and 2; the longer cycle is still possible. One highlighted alternative would hide the distinction between a possible and a forced change. The arrangement puts successive handoffs in physical contact. The direction convention and the identification of each worker with their reference job are supplied meanings. Recovering every cycle can be expensive. The figure generator's placement search supports connected components of up to five points. [Assignment figures](../../archive/docs/research/responses/incorporated/bundle-ed06eeb/Q181/assignment_figures.png)
+
+## Which inconsistent premises will fit on the page?
+
+Given rational inequalities Ax ≤ b, a reader can prove inconsistency by combining premises with nonnegative weights. Each variable's positive and negative weighted coefficients must cancel, and the sum of the weighted right sides must be strictly negative. Group the positive and negative lengths for each variable on parallel rails with a common origin and the same scale. Equal endpoints establish cancellation. Do the same for the right sides. A longer negative rail then shows a strict contradiction. The selected premises and weights come from the producer. The arrangement lets the reader check what their combination establishes. Separating two segments that previously met end to end adds a relocation or an arithmetic sum.
+
+Try x ≥ 2, y ≥ 2, x + y ≤ 3, z ≥ 7/2 and z ≤ 3. The contradiction from x and y uses three rows; its largest rail has length 4 and the final gap is 1. The contradiction from z uses two rows; its gap is only 1/2. Giving the gap one visible unit makes the widest rail 7 units long. Only the three-row proof fits a width of 4. Change the last two bounds to z ≥ 1 and z ≤ 0. The two-row explanation fits in width 1. Generate the two competing figures from the same native premises by changing the available width. Run these commands from the repository root with Python 3.10 or newer.
+
+```sh
+python3 tools/inequality_figures/draw.py tools/inequality_figures/competing-bounds.json /tmp/narrow.svg --width 4
+python3 tools/inequality_figures/draw.py tools/inequality_figures/competing-bounds.json /tmp/wide.svg --width 7
+```
+
+Open either SVG. The width-four drawing uses the first three premises; the width-seven drawing uses the last two. The input specifies the coefficient matrix `A` and right sides `b` in the convention `Ax ≤ b`. Optionally name the variables and premises with `variable_names` and `row_names`. Use integers or rational strings such as `"-7/2"`. Given a width, the tool chooses the fewest premises among minimal supports fitting the bound, breaking ties by width. Without a bound, it chooses the least width, breaking ties by number of premises. It reports feasibility or an insufficient width when appropriate. Hover over a segment for its native row, weight and signed coefficient. [Native example](../../tools/inequality_figures/competing-bounds.json) · [Inspect the width-four figure](../../tools/inequality_figures/cancellation.svg) · [Draw another system](../../tools/inequality_figures/draw.py)
+
+The width calculation measures the widest individual rail at a common scale. Labels, margins, and packing the collections of rails on a page have separate costs. Other proof mixtures, new arithmetic encodings, or a different physical medium could warrant a different drawing. The signed-length rule and same-name contact rule are available design conventions. Discovering a new visual meaning that an unfamiliar subject needs is a separate design decision.

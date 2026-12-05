@@ -1,0 +1,77 @@
+{
+  "donor": {
+    "vertices": [
+      "S",
+      "A",
+      "B"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "worked_query": [
+      0,
+      2
+    ],
+    "worked_answer": true,
+    "journey_law": {
+      "maximum_moves": null
+    },
+    "legal_probes": {
+      "all_loopless_graphs_through_order": 3,
+      "additional_chain_orders": [
+        4,
+        5
+      ]
+    }
+  },
+  "target": {
+    "id": "tiles",
+    "title": "Changing one tile at a time",
+    "fields": [
+      "raw",
+      "done"
+    ],
+    "scalar_type": "nat",
+    "update": [
+      "add",
+      [
+        "sub",
+        "state",
+        "input"
+      ],
+      "output"
+    ],
+    "initial": [
+      3,
+      0
+    ],
+    "goal_at_least": [
+      1,
+      2
+    ],
+    "rules": [
+      {
+        "name": "turn",
+        "input": [
+          1,
+          0
+        ],
+        "output": [
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

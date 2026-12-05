@@ -4,6 +4,10 @@ Choose an entry by the material you have and the decision you need to make. Run 
 
 Use the [subject workspace](subject-workspace.md) to return to the same subject over several changes. Two external specifications have runnable workflows for [ordinary-text contrast](../docs/domain-problems/text-contrast.md) and [Unicode grapheme boundaries on a restricted alphabet](grapheme_trial/README.md).
 
+## Draw from native data
+
+For feasibility or change, use [a permission grid](../docs/toolkit/insights-from-figures.md), [a comparison of possible allocations](../docs/toolkit/surrounding-alternatives.md), or [a figure isolating the evidence for this instance](../docs/toolkit/instance-explanations.md). To make an operation legible, [draw routes derived from a multiplication table](../docs/toolkit/medium-from-obstructions.md). To make reasoning visible, [build a strand figure from equations](../docs/domain-problems/visual-proofs.md#construct-a-moving-proof-from-pairwise-laws) or [interpret a donor figure on a new rule system](../docs/toolkit/inventing-by-analogy.md). Each guide states which visual conventions the constructor uses.
+
 ## Build, check or compare a design
 
 From finite binary operations, [derive a graphic convention for an aligned strip](../docs/toolkit/subject-to-conventions.md). From an order with rational quantities, [generate an exact region diagram](../docs/toolkit/constructing-proof-and-reference-figures.md#draw-containment-and-quantity-on-the-same-figure). The same guide provides an editable proof figure for composing paths or linear inequalities.

@@ -1,0 +1,482 @@
+{
+  "schema": "q186-figures-v1",
+  "product_order": "follow right operand, then left operand",
+  "cases": [
+    {
+      "id": "s3",
+      "title": "Six native values: derived reversible routes",
+      "mode": "transport",
+      "ports": [
+        "1",
+        "2",
+        "3"
+      ],
+      "elements": [
+        {
+          "id": "x0",
+          "label": "e",
+          "map": [
+            0,
+            1,
+            2
+          ],
+          "baseline": [
+            0
+          ]
+        },
+        {
+          "id": "x1",
+          "label": "r",
+          "map": [
+            1,
+            2,
+            0
+          ],
+          "baseline": [
+            0
+          ]
+        },
+        {
+          "id": "x2",
+          "label": "r\u00b2",
+          "map": [
+            2,
+            0,
+            1
+          ],
+          "baseline": [
+            0
+          ]
+        },
+        {
+          "id": "x3",
+          "label": "s",
+          "map": [
+            0,
+            2,
+            1
+          ],
+          "baseline": [
+            1
+          ]
+        },
+        {
+          "id": "x4",
+          "label": "rs",
+          "map": [
+            1,
+            0,
+            2
+          ],
+          "baseline": [
+            1
+          ]
+        },
+        {
+          "id": "x5",
+          "label": "r\u00b2s",
+          "map": [
+            2,
+            1,
+            0
+          ],
+          "baseline": [
+            1
+          ]
+        }
+      ],
+      "demos": [
+        {
+          "left": "x1",
+          "right": "x1",
+          "expected": "x2",
+          "caption": "r \u00b7 r = r\u00b2. Follow the right operand first. Parity reads 0 for e, r, and r\u00b2."
+        },
+        {
+          "left": "x3",
+          "right": "x1",
+          "expected": "x5",
+          "caption": "s \u00b7 r = r\u00b2s. The order of the two panels matters."
+        }
+      ],
+      "obstruction": "Every adequate scalar bit would factor through parity, so e, r and r\u00b2 coincide.",
+      "baseline_truth": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Four native values: derived convergence",
+      "mode": "transport",
+      "ports": [
+        "1",
+        "2"
+      ],
+      "elements": [
+        {
+          "id": "x0",
+          "label": "e",
+          "map": [
+            0,
+            1
+          ],
+          "baseline": [
+            1
+          ]
+        },
+        {
+          "id": "x1",
+          "label": "s",
+          "map": [
+            1,
+            0
+          ],
+          "baseline": [
+            1
+          ]
+        },
+        {
+          "id": "x2",
+          "label": "a",
+          "map": [
+            0,
+            0
+          ],
+          "baseline": [
+            0
+          ]
+        },
+        {
+          "id": "x3",
+          "label": "b",
+          "map": [
+            1,
+            1
+          ],
+          "baseline": [
+            0
+          ]
+        }
+      ],
+      "demos": [
+        {
+          "left": "x1",
+          "right": "x2",
+          "expected": "x3",
+          "caption": "s \u00b7 a = b. First the two routes merge at port 1; s sends that endpoint to port 2."
+        },
+        {
+          "left": "x2",
+          "right": "x1",
+          "expected": "x2",
+          "caption": "a \u00b7 s = a. Reversing the panels sends both routes to port 1."
+        }
+      ],
+      "obstruction": "Every adequate scalar bit would factor through units versus resets, so a and b coincide.",
+      "baseline_truth": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "c6",
+      "title": "C6 comparison: the minimum pure route display",
+      "mode": "transport",
+      "ports": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "elements": [
+        {
+          "id": "x0",
+          "label": "e",
+          "map": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "baseline": [
+            0
+          ]
+        },
+        {
+          "id": "x1",
+          "label": "r",
+          "map": [
+            0,
+            1,
+            3,
+            4,
+            2
+          ],
+          "baseline": [
+            0
+          ]
+        },
+        {
+          "id": "x2",
+          "label": "r\u00b2",
+          "map": [
+            0,
+            1,
+            4,
+            2,
+            3
+          ],
+          "baseline": [
+            0
+          ]
+        },
+        {
+          "id": "x3",
+          "label": "s",
+          "map": [
+            1,
+            0,
+            2,
+            3,
+            4
+          ],
+          "baseline": [
+            1
+          ]
+        },
+        {
+          "id": "x4",
+          "label": "rs",
+          "map": [
+            1,
+            0,
+            3,
+            4,
+            2
+          ],
+          "baseline": [
+            1
+          ]
+        },
+        {
+          "id": "x5",
+          "label": "r\u00b2s",
+          "map": [
+            1,
+            0,
+            4,
+            2,
+            3
+          ],
+          "baseline": [
+            1
+          ]
+        }
+      ],
+      "demos": [
+        {
+          "left": "x3",
+          "right": "x1",
+          "expected": "x4",
+          "caption": "s \u00b7 r = rs. The separate three-port and two-port sets preserve both distinctions."
+        }
+      ],
+      "obstruction": "Binary evidence matches S3. This pure route comparison needs five ports; the selected repair uses three plus one bit.",
+      "baseline_truth": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "comparison": "pure-context-profile"
+    },
+    {
+      "id": "c6-repair",
+      "title": "C6: retain one bit and derive three routes",
+      "mode": "hybrid",
+      "ports": [
+        "1",
+        "2",
+        "3"
+      ],
+      "elements": [
+        {
+          "id": "x0",
+          "label": "e",
+          "map": [
+            0,
+            1,
+            2
+          ],
+          "baseline": [
+            0
+          ],
+          "bits": [
+            0
+          ]
+        },
+        {
+          "id": "x1",
+          "label": "r",
+          "map": [
+            1,
+            2,
+            0
+          ],
+          "baseline": [
+            0
+          ],
+          "bits": [
+            0
+          ]
+        },
+        {
+          "id": "x2",
+          "label": "r\u00b2",
+          "map": [
+            2,
+            0,
+            1
+          ],
+          "baseline": [
+            0
+          ],
+          "bits": [
+            0
+          ]
+        },
+        {
+          "id": "x3",
+          "label": "s",
+          "map": [
+            0,
+            1,
+            2
+          ],
+          "baseline": [
+            1
+          ],
+          "bits": [
+            1
+          ]
+        },
+        {
+          "id": "x4",
+          "label": "rs",
+          "map": [
+            1,
+            2,
+            0
+          ],
+          "baseline": [
+            1
+          ],
+          "bits": [
+            1
+          ]
+        },
+        {
+          "id": "x5",
+          "label": "r\u00b2s",
+          "map": [
+            2,
+            0,
+            1
+          ],
+          "baseline": [
+            1
+          ],
+          "bits": [
+            1
+          ]
+        }
+      ],
+      "demos": [
+        {
+          "left": "x3",
+          "right": "x1",
+          "expected": "x4",
+          "caption": "s \u00b7 r = rs. Follow the three routes and apply XOR to the retained parity bits."
+        }
+      ],
+      "obstruction": "Only pairs with equal parity need repair. Three cyclic routes separate those pairs; the parity bit remains necessary.",
+      "baseline_truth": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "truth": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "v4",
+      "title": "Four native values: keep independent sites",
+      "mode": "scalar",
+      "ports": [
+        "1",
+        "2"
+      ],
+      "elements": [
+        {
+          "id": "x0",
+          "label": "00",
+          "bits": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "x1",
+          "label": "11",
+          "bits": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "x2",
+          "label": "10",
+          "bits": [
+            1,
+            0
+          ]
+        },
+        {
+          "id": "x3",
+          "label": "01",
+          "bits": [
+            0,
+            1
+          ]
+        }
+      ],
+      "demos": [
+        {
+          "left": "x1",
+          "right": "x3",
+          "expected": "x2",
+          "caption": "Compute the same derived Boolean rule at each registered site."
+        }
+      ],
+      "obstruction": "No new physical capability is required: two independent XOR sites suffice.",
+      "truth": [
+        0,
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4581 @@
+{
+  "evidence_sha256": "9b450aa23f3ffb96bffbf79fc3e7228a04a30ec36e953dde130cd561597c3799",
+  "checker_sha256": "0e59ed7ba0c15b63968260cdcba218dd0e1b4c4c073ab76150d1e0649692e99e",
+  "method": "epsilon-NFA versus explicit reference-DFA language equivalence",
+  "scope": "Every binary relation on every set, finite or infinite",
+  "soundness_argument": [
+    "Interpret forward as R, backward as the converse of R, and the empty word as identity.",
+    "Interpret a word as relational composition of its letters, and a language as the union of those word relations.",
+    "Structural induction on an expression proves that the compiled NFA language denotes that expression.",
+    "Converse reverses a word and swaps forward/backward; the compiler implements both operations.",
+    "The certificate pairs the initial determinized NFA state with the reference DFA start.",
+    "Every pair has equal acceptance, and the listed pairs are closed under both letters.",
+    "Induction on word length proves equal acceptance of every finite word, not merely tested words.",
+    "Equal languages have equal relation denotations on every set."
+  ],
+  "groups": [
+    {
+      "source": "donor",
+      "canonical_relation_expression": "star(R)",
+      "reference_language": "all_forward_words",
+      "proved_count": 49,
+      "certificates": [
+        {
+          "expression": "star(R)",
+          "expression_ast": [
+            "star",
+            [
+              "R"
+            ]
+          ],
+          "nfa_states": 4,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star(R))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(I ; star(R))",
+          "expression_ast": [
+            "compose",
+            [
+              "I"
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(I | star(R))",
+          "expression_ast": [
+            "union",
+            [
+              "I"
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | star(R))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 3,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 3,
+                "nfa_subset": [
+                  1,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 3,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(R) ; I)",
+          "expression_ast": [
+            "compose",
+            [
+              "star",
+              [
+                "R"
+              ]
+            ],
+            [
+              "I"
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "rev(rev(star(R)))",
+          "expression_ast": [
+            "rev",
+            [
+              "rev",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 4,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "rev(star(rev(R)))",
+          "expression_ast": [
+            "rev",
+            [
+              "star",
+              [
+                "rev",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 4,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((I ; R))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "I"
+              ],
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((I | R))",
+          "expression_ast": [
+            "star",
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R ; I))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "R"
+              ],
+              [
+                "I"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R | R))",
+          "expression_ast": [
+            "star",
+            [
+              "union",
+              [
+                "R"
+              ],
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(rev(rev(R)))",
+          "expression_ast": [
+            "star",
+            [
+              "rev",
+              [
+                "rev",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 4,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star(star(R)))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(I ; star(star(R)))",
+          "expression_ast": [
+            "compose",
+            [
+              "I"
+            ],
+            [
+              "star",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(I | star(star(R)))",
+          "expression_ast": [
+            "union",
+            [
+              "I"
+            ],
+            [
+              "star",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | star(star(R)))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "star",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 3,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 3,
+                "nfa_subset": [
+                  1,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 3,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(rev(I) ; star(R))",
+          "expression_ast": [
+            "compose",
+            [
+              "rev",
+              [
+                "I"
+              ]
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(rev(I) | star(R))",
+          "expression_ast": [
+            "union",
+            [
+              "rev",
+              [
+                "I"
+              ]
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(I) ; star(R))",
+          "expression_ast": [
+            "compose",
+            [
+              "star",
+              [
+                "I"
+              ]
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(I) | star(R))",
+          "expression_ast": [
+            "union",
+            [
+              "star",
+              [
+                "I"
+              ]
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(R) ; rev(I))",
+          "expression_ast": [
+            "compose",
+            [
+              "star",
+              [
+                "R"
+              ]
+            ],
+            [
+              "rev",
+              [
+                "I"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(R) ; star(I))",
+          "expression_ast": [
+            "compose",
+            [
+              "star",
+              [
+                "R"
+              ]
+            ],
+            [
+              "star",
+              [
+                "I"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(R) ; star(R))",
+          "expression_ast": [
+            "compose",
+            [
+              "star",
+              [
+                "R"
+              ]
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(R) | star(R))",
+          "expression_ast": [
+            "union",
+            [
+              "star",
+              [
+                "R"
+              ]
+            ],
+            [
+              "star",
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(star(star(R)) ; I)",
+          "expression_ast": [
+            "compose",
+            [
+              "star",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ],
+            [
+              "I"
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "rev(rev(star(star(R))))",
+          "expression_ast": [
+            "rev",
+            [
+              "rev",
+              [
+                "star",
+                [
+                  "star",
+                  [
+                    "R"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "rev(star(rev(star(R))))",
+          "expression_ast": [
+            "rev",
+            [
+              "star",
+              [
+                "rev",
+                [
+                  "star",
+                  [
+                    "R"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "rev(star(star(rev(R))))",
+          "expression_ast": [
+            "rev",
+            [
+              "star",
+              [
+                "star",
+                [
+                  "rev",
+                  [
+                    "R"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((I ; star(R)))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "I"
+              ],
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((I | star(R)))",
+          "expression_ast": [
+            "star",
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R ; rev(I)))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "R"
+              ],
+              [
+                "rev",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R ; star(I)))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "R"
+              ],
+              [
+                "star",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R ; star(R)))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "R"
+              ],
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 3,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 3,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 3,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R | rev(I)))",
+          "expression_ast": [
+            "star",
+            [
+              "union",
+              [
+                "R"
+              ],
+              [
+                "rev",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R | star(I)))",
+          "expression_ast": [
+            "star",
+            [
+              "union",
+              [
+                "R"
+              ],
+              [
+                "star",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((R | star(R)))",
+          "expression_ast": [
+            "star",
+            [
+              "union",
+              [
+                "R"
+              ],
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((rev(I) ; R))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "rev",
+                [
+                  "I"
+                ]
+              ],
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((star(I) ; R))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "star",
+                [
+                  "I"
+                ]
+              ],
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((star(R) ; I))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ],
+              [
+                "I"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star((star(R) ; R))",
+          "expression_ast": [
+            "star",
+            [
+              "compose",
+              [
+                "star",
+                [
+                  "R"
+                ]
+              ],
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(rev(rev(star(R))))",
+          "expression_ast": [
+            "star",
+            [
+              "rev",
+              [
+                "rev",
+                [
+                  "star",
+                  [
+                    "R"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(rev(star(rev(R))))",
+          "expression_ast": [
+            "star",
+            [
+              "rev",
+              [
+                "star",
+                [
+                  "rev",
+                  [
+                    "R"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star((I ; R)))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "compose",
+                [
+                  "I"
+                ],
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star((I | R)))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "union",
+                [
+                  "I"
+                ],
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star((R ; I)))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "compose",
+                [
+                  "R"
+                ],
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star((R | R)))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "union",
+                [
+                  "R"
+                ],
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star(rev(rev(R))))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "rev",
+                [
+                  "rev",
+                  [
+                    "R"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "star(star(star(star(R))))",
+          "expression_ast": [
+            "star",
+            [
+              "star",
+              [
+                "star",
+                [
+                  "star",
+                  [
+                    "R"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "good",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "changed_donor",
+      "canonical_relation_expression": "(I | R)",
+      "reference_language": "zero_or_one_forward_step",
+      "proved_count": 19,
+      "certificates": [
+        {
+          "expression": "(I | R)",
+          "expression_ast": [
+            "union",
+            [
+              "I"
+            ],
+            [
+              "R"
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | rev(I))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "rev",
+              [
+                "I"
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | star(I))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "star",
+              [
+                "I"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((I ; I) | R)",
+          "expression_ast": [
+            "union",
+            [
+              "compose",
+              [
+                "I"
+              ],
+              [
+                "I"
+              ]
+            ],
+            [
+              "R"
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  7
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((I ; R) | I)",
+          "expression_ast": [
+            "union",
+            [
+              "compose",
+              [
+                "I"
+              ],
+              [
+                "R"
+              ]
+            ],
+            [
+              "I"
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((I | I) | R)",
+          "expression_ast": [
+            "union",
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "I"
+              ]
+            ],
+            [
+              "R"
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  9
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((I | R) ; I)",
+          "expression_ast": [
+            "compose",
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "R"
+              ]
+            ],
+            [
+              "I"
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((I | R) | I)",
+          "expression_ast": [
+            "union",
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "R"
+              ]
+            ],
+            [
+              "I"
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  9
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3,
+                  7
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((I | R) | R)",
+          "expression_ast": [
+            "union",
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "R"
+              ]
+            ],
+            [
+              "R"
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3,
+                  7,
+                  9
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((R ; I) | I)",
+          "expression_ast": [
+            "union",
+            [
+              "compose",
+              [
+                "R"
+              ],
+              [
+                "I"
+              ]
+            ],
+            [
+              "I"
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  6,
+                  7
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3,
+                  4,
+                  5
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "((R | R) | I)",
+          "expression_ast": [
+            "union",
+            [
+              "union",
+              [
+                "R"
+              ],
+              [
+                "R"
+              ]
+            ],
+            [
+              "I"
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  6,
+                  8,
+                  9
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3,
+                  5,
+                  7
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(I ; (I | R))",
+          "expression_ast": [
+            "compose",
+            [
+              "I"
+            ],
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "R"
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  3,
+                  7
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(I | rev(rev(R)))",
+          "expression_ast": [
+            "union",
+            [
+              "I"
+            ],
+            [
+              "rev",
+              [
+                "rev",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | rev(rev(I)))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "rev",
+              [
+                "rev",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | rev(star(I)))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "rev",
+              [
+                "star",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | star(rev(I)))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "star",
+              [
+                "rev",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 8,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "(R | star(star(I)))",
+          "expression_ast": [
+            "union",
+            [
+              "R"
+            ],
+            [
+              "star",
+              [
+                "star",
+                [
+                  "I"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 10,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  3
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "rev((I | rev(R)))",
+          "expression_ast": [
+            "rev",
+            [
+              "union",
+              [
+                "I"
+              ],
+              [
+                "rev",
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "expression": "rev(rev((I | R)))",
+          "expression_ast": [
+            "rev",
+            [
+              "rev",
+              [
+                "union",
+                [
+                  "I"
+                ],
+                [
+                  "R"
+                ]
+              ]
+            ]
+          ],
+          "nfa_states": 6,
+          "certificate": {
+            "start": 0,
+            "pairs": [
+              {
+                "id": 0,
+                "nfa_subset": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "reference_state": "zero",
+                "accepting": true,
+                "transitions": {
+                  "forward": 1,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 1,
+                "nfa_subset": [
+                  1,
+                  5
+                ],
+                "reference_state": "one",
+                "accepting": true,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              },
+              {
+                "id": 2,
+                "nfa_subset": [],
+                "reference_state": "dead",
+                "accepting": false,
+                "transitions": {
+                  "forward": 2,
+                  "backward": 2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

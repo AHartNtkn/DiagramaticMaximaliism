@@ -1,0 +1,502 @@
+{
+  "and_or_comparison": {
+    "and_enabled": false,
+    "initial": [
+      "a"
+    ],
+    "or_enabled": true,
+    "same_atomic_edges": [
+      [
+        "a",
+        "d"
+      ],
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "separating_observation": "attempt the rule from the state with a alone"
+  },
+  "atomic_reduct_comparison": {
+    "consuming_unary_attainability": {
+      "a": true,
+      "b": true,
+      "c": true,
+      "d": true
+    },
+    "identical": true,
+    "joint_goal_differs": true,
+    "persistent_unary_attainability": {
+      "a": true,
+      "b": true,
+      "c": true,
+      "d": true
+    },
+    "reduct": {
+      "goal_presence": [
+        "c",
+        "d"
+      ],
+      "initial_presence": [
+        "a",
+        "b"
+      ],
+      "rules": [
+        {
+          "name": "r",
+          "outputs": [
+            "c"
+          ],
+          "premises": [
+            "a"
+          ]
+        },
+        {
+          "name": "s",
+          "outputs": [
+            "d"
+          ],
+          "premises": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "species": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    "separating_observation": {
+      "action": "r from initial a+b; observe whether a remains",
+      "consuming_result": [
+        "b",
+        "c"
+      ],
+      "persistent_result": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  },
+  "multiplicity_comparison": {
+    "different_s_successors": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1
+      ]
+    ],
+    "integer_goal_reachable": true,
+    "presence_only_goal_reachable": false,
+    "presence_only_reachable_states": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ],
+      [
+        "c"
+      ]
+    ],
+    "same_presence_states": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    "separating_observation": "count b before applying s"
+  },
+  "systems": [
+    {
+      "action_words_examined": 65535,
+      "closed_set_rows": null,
+      "domain_justification": "Four Boolean facts give 16 states. Union updates preserve this domain. No-change updates are omitted.",
+      "domain_size": 16,
+      "domain_transition_count": 6,
+      "exhaustive_words_agree_with_closure": true,
+      "goal": "c and d hold in the same state",
+      "goal_reachable": true,
+      "goal_states": [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ],
+      "initial": [
+        "a",
+        "b"
+      ],
+      "legal_action_words_within_bound": 5,
+      "name": "persistent_facts",
+      "reachable_count": 4,
+      "reachable_states": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ],
+      "reachable_transition_count": 4,
+      "shortest_goal_path": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ],
+      "shortest_goal_word": [
+        "r",
+        "s"
+      ],
+      "simple_action_words": [
+        [],
+        [
+          "r"
+        ],
+        [
+          "s"
+        ],
+        [
+          "r",
+          "s"
+        ],
+        [
+          "s",
+          "r"
+        ]
+      ],
+      "simple_goal_words": [
+        [
+          "r",
+          "s"
+        ],
+        [
+          "s",
+          "r"
+        ]
+      ],
+      "successor_closed": true,
+      "transitions": [
+        {
+          "action": "r",
+          "from": [
+            "a",
+            "b"
+          ],
+          "to": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "action": "s",
+          "from": [
+            "a",
+            "b"
+          ],
+          "to": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "action": "s",
+          "from": [
+            "a",
+            "b",
+            "c"
+          ],
+          "to": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "action": "r",
+          "from": [
+            "a",
+            "b",
+            "d"
+          ],
+          "to": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        }
+      ],
+      "word_length_bound": 15
+    },
+    {
+      "action_words_examined": 32767,
+      "closed_set_rows": [
+        {
+          "goal": false,
+          "state": [
+            "a",
+            "b"
+          ],
+          "successors": {
+            "r": [
+              "b",
+              "c"
+            ],
+            "s": [
+              "d"
+            ]
+          }
+        },
+        {
+          "goal": false,
+          "state": [
+            "b",
+            "c"
+          ],
+          "successors": {
+            "r": null,
+            "s": null
+          }
+        },
+        {
+          "goal": false,
+          "state": [
+            "d"
+          ],
+          "successors": {
+            "r": null,
+            "s": null
+          }
+        }
+      ],
+      "domain_justification": "Nonnegative integer counts with a+b+c+d <= 2. r preserves total count; s decreases it by one.",
+      "domain_size": 15,
+      "domain_transition_count": 6,
+      "exhaustive_words_agree_with_closure": true,
+      "goal": "at least one c and at least one d are simultaneously available",
+      "goal_reachable": false,
+      "goal_states": [],
+      "initial": [
+        "a",
+        "b"
+      ],
+      "legal_action_words_within_bound": 3,
+      "name": "consuming_tokens",
+      "reachable_count": 3,
+      "reachable_states": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "reachable_transition_count": 2,
+      "shortest_goal_path": null,
+      "shortest_goal_word": null,
+      "simple_action_words": [
+        [],
+        [
+          "r"
+        ],
+        [
+          "s"
+        ]
+      ],
+      "simple_goal_words": [],
+      "successor_closed": true,
+      "transitions": [
+        {
+          "action": "r",
+          "from": [
+            "a",
+            "b"
+          ],
+          "to": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "action": "s",
+          "from": [
+            "a",
+            "b"
+          ],
+          "to": [
+            "d"
+          ]
+        }
+      ],
+      "word_length_bound": 14
+    },
+    {
+      "action_words_examined": 127,
+      "closed_set_rows": null,
+      "domain_justification": "Nonnegative integer counts with 2a+b+c <= 2. Both r:a->2b and s:b->c preserve 2a+b+c.",
+      "domain_size": 7,
+      "domain_transition_count": 4,
+      "exhaustive_words_agree_with_closure": true,
+      "goal": "at least one b and at least one c are simultaneously available",
+      "goal_reachable": true,
+      "goal_states": [
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "initial": [
+        "a"
+      ],
+      "legal_action_words_within_bound": 4,
+      "name": "multiplicity_required",
+      "reachable_count": 4,
+      "reachable_states": [
+        [
+          "a"
+        ],
+        [
+          "b",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "c",
+          "c"
+        ]
+      ],
+      "reachable_transition_count": 3,
+      "shortest_goal_path": [
+        [
+          "a"
+        ],
+        [
+          "b",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "shortest_goal_word": [
+        "r",
+        "s"
+      ],
+      "simple_action_words": [
+        [],
+        [
+          "r"
+        ],
+        [
+          "r",
+          "s"
+        ],
+        [
+          "r",
+          "s",
+          "s"
+        ]
+      ],
+      "simple_goal_words": [
+        [
+          "r",
+          "s"
+        ]
+      ],
+      "successor_closed": true,
+      "transitions": [
+        {
+          "action": "r",
+          "from": [
+            "a"
+          ],
+          "to": [
+            "b",
+            "b"
+          ]
+        },
+        {
+          "action": "s",
+          "from": [
+            "b",
+            "b"
+          ],
+          "to": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "action": "s",
+          "from": [
+            "b",
+            "c"
+          ],
+          "to": [
+            "c",
+            "c"
+          ]
+        }
+      ],
+      "word_length_bound": 6
+    }
+  ],
+  "total_action_words_examined": 98429,
+  "verification": "all assertions passed"
+}

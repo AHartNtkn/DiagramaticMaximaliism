@@ -1,0 +1,198 @@
+{
+  "input_sha256": "9b4de6fecc78e344ddece3d3cc2306513f5ec81408c8ffcbb741aa4437fe716c",
+  "engine_sha256": "ca3dca140227ec9a3ce65fef2a2c95745d4619aff353a9d6f99df043a9d6d4fc",
+  "evidence_sha256": "9b450aa23f3ffb96bffbf79fc3e7228a04a30ec36e953dde130cd561597c3799",
+  "export_checker_sha256": "ce16cdd9c11ddefd33c3b9c03fce42e652e3bac480c2b4bfa11d382a295a33d4",
+  "scope": "Four submitted SVGs and four specified export-binding mutations; no general SVG-security or layout guarantee.",
+  "generator_called": false,
+  "original_exports_unchanged": true,
+  "baseline_readings": [
+    {
+      "file": "persistent.svg",
+      "svg_sha256": "e7ff6d2dda8a724bb21abd9cc84d8f22fda4116a29701d0008cfad5a0846b95d",
+      "selected_relation": "R",
+      "visible_points": 4,
+      "visible_arrows": 4,
+      "visible_words": [
+        [
+          "s"
+        ],
+        [
+          "r"
+        ],
+        [
+          "r"
+        ],
+        [
+          "s"
+        ]
+      ],
+      "native_word_recovered": [
+        "s",
+        "r"
+      ],
+      "display_arrows_used": 2,
+      "reader_account": "star(R)",
+      "slot_modes_read_from_glyphs": [
+        "positive",
+        "positive",
+        "positive",
+        "positive"
+      ],
+      "selected_relation_complete": true,
+      "closed_union_of_fibres": true,
+      "no_goal_in_displayed_fibres": false,
+      "reads_conclusion_label": false,
+      "reads_hidden_graph_metadata": false
+    },
+    {
+      "file": "consuming.svg",
+      "svg_sha256": "585b2481c7207672ace5fbff067b2d2fdf8691f5c7aeb88c0812b96fb44ce5af",
+      "selected_relation": "R",
+      "visible_points": 3,
+      "visible_arrows": 2,
+      "visible_words": [
+        [
+          "s"
+        ],
+        [
+          "r"
+        ]
+      ],
+      "native_word_recovered": null,
+      "display_arrows_used": null,
+      "reader_account": "star(R)",
+      "slot_modes_read_from_glyphs": [
+        "exact",
+        "positive",
+        "positive",
+        "positive"
+      ],
+      "selected_relation_complete": true,
+      "closed_union_of_fibres": true,
+      "no_goal_in_displayed_fibres": true,
+      "reads_conclusion_label": false,
+      "reads_hidden_graph_metadata": false
+    },
+    {
+      "file": "multiplicity.svg",
+      "svg_sha256": "4cae6cfac0ccbfaad956222e2f491fee61bc22594250d1c88ef9bc5a8044c19e",
+      "selected_relation": "R",
+      "visible_points": 4,
+      "visible_arrows": 3,
+      "visible_words": [
+        [
+          "s"
+        ],
+        [
+          "s"
+        ],
+        [
+          "r"
+        ]
+      ],
+      "native_word_recovered": [
+        "r",
+        "s"
+      ],
+      "display_arrows_used": 2,
+      "reader_account": "star(R)",
+      "slot_modes_read_from_glyphs": [
+        "positive",
+        "exact",
+        "positive"
+      ],
+      "selected_relation_complete": true,
+      "closed_union_of_fibres": true,
+      "no_goal_in_displayed_fibres": false,
+      "reads_conclusion_label": false,
+      "reads_hidden_graph_metadata": false
+    },
+    {
+      "file": "changed_donor.svg",
+      "svg_sha256": "fafaf20dd0d437c8667a42691945bb83da27078eec24bfc9842de4f881b8eb9e",
+      "selected_relation": "star(R)",
+      "visible_points": 4,
+      "visible_arrows": 5,
+      "visible_words": [
+        [
+          "s"
+        ],
+        [
+          "r"
+        ],
+        [
+          "r",
+          "s"
+        ],
+        [
+          "r"
+        ],
+        [
+          "s"
+        ]
+      ],
+      "native_word_recovered": [
+        "r",
+        "s"
+      ],
+      "display_arrows_used": 1,
+      "reader_account": "(I | R)",
+      "slot_modes_read_from_glyphs": [
+        "positive",
+        "positive",
+        "positive",
+        "positive"
+      ],
+      "selected_relation_complete": true,
+      "closed_union_of_fibres": true,
+      "no_goal_in_displayed_fibres": false,
+      "reads_conclusion_label": false,
+      "reads_hidden_graph_metadata": false
+    }
+  ],
+  "mutation_checks": [
+    {
+      "mutation": "remove_edge",
+      "source": "persistent.svg",
+      "changes": {
+        "removed_visible_word": "s"
+      },
+      "rejected": true,
+      "rejecting_check": "assert observed_pairs == {(u,v) for u,v in pairs(expected_relation) if u!=v}"
+    },
+    {
+      "mutation": "remove_nonstart_point_and_incident_edges",
+      "source": "consuming.svg",
+      "changes": {
+        "removed_visible_point": "(0, 0, 0, 1)",
+        "removed_incident_words": [
+          "s"
+        ]
+      },
+      "rejected": true,
+      "rejecting_check": "assert closed"
+    },
+    {
+      "mutation": "change_start_tuple",
+      "source": "persistent.svg",
+      "changes": {
+        "old_visible_tuple": "(1, 1, 0, 0)",
+        "new_visible_tuple": "(0, 0, 0, 0)"
+      },
+      "rejected": true,
+      "rejecting_check": "assert start == observe(native.initial, modes)"
+    },
+    {
+      "mutation": "remove_arrowhead",
+      "source": "persistent.svg",
+      "changes": {
+        "removed_marker_end": "url(#arrow)",
+        "visible_word": "s"
+      },
+      "rejected": true,
+      "rejecting_check": "assert path_element.attrib.get(\"marker-end\")==\"url(#arrow)\""
+    }
+  ],
+  "all_checks_passed": true
+}

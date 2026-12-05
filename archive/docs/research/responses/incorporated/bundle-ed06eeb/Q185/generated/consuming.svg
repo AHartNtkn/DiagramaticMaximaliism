@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="567.5" viewBox="0 0 800 567.5">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 Z" fill="#334155"/></marker></defs>
+<rect width="800" height="567.5" fill="#fbfcfe"/>
+<text x="28" y="36" font-family="DejaVu Sans,sans-serif" font-size="24" font-weight="bold" fill="#14253d">Consuming tokens</text>
+<text x="28" y="64" font-family="DejaVu Sans,sans-serif" font-size="14" fill="#334155">One arrow = a native action word; the ordinary run selects one action per arrow.</text>
+<g class="edge">
+<path d="M 219.0 200.0 C 400.0 200.0 400.0 127.5 581.0 127.5" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="400.0" y="153.75" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="bold" fill="#1c5b91">s</text></g>
+<g class="edge">
+<path d="M 219.0 200.0 C 400.0 200.0 400.0 272.5 581.0 272.5" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="400.0" y="226.25" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="bold" fill="#1c5b91">r</text></g>
+<g class="point">
+<rect x="581.0" y="92.5" width="198" height="70" rx="10" fill="#edf4fb" stroke="#236394" stroke-width="2"/>
+<text x="680.0" y="117.5" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#445e77">a  b?  c?  d?</text>
+<text x="680.0" y="145.5" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="bold" fill="#14253d">(0, 0, 0, 1)</text>
+</g>
+<g class="point">
+<rect x="581.0" y="237.5" width="198" height="70" rx="10" fill="#edf4fb" stroke="#236394" stroke-width="2"/>
+<text x="680.0" y="262.5" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#445e77">a  b?  c?  d?</text>
+<text x="680.0" y="290.5" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="bold" fill="#14253d">(0, 1, 1, 0)</text>
+</g>
+<g class="point">
+<rect x="21.0" y="165.0" width="198" height="70" rx="10" fill="#edf4fb" stroke="#236394" stroke-width="2"/>
+<rect x="26.0" y="170.0" width="188" height="60" rx="7" fill="none" stroke="#236394" stroke-width="1"/>
+<text x="120.0" y="190.0" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="14" fill="#445e77">a  b?  c?  d?</text>
+<text x="120.0" y="218.0" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-size="21" font-weight="bold" fill="#14253d">(1, 1, 0, 0)</text>
+<text x="120.0" y="254.0" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" fill="#236394">START</text>
+</g>
+<text x="28" y="357.5" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#334155">Question: can one state satisfy c &gt;= 1, d &gt;= 1?</text>
+<text x="28" y="381.5" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#334155">Slot x? is 1 exactly when x &gt; 0. A slot without ? gives the exact count.</text>
+<text x="28" y="405.5" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#334155">Each point denotes all native states with that slot tuple; path words recover native states from START.</text>
+<text x="28" y="429.5" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#334155">Rules: r: a -&gt; c;   s: a + b -&gt; d</text>
+<text x="28" y="453.5" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#334155">All inputs are required together. Update: ((x - input) + output).</text>
+<text x="28" y="477.5" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#334155">All strict successors are accounted for. Updates that change no native state are omitted.</text>
+<text x="28" y="501.5" font-family="DejaVu Sans,sans-serif" font-size="13" fill="#334155">Native bound: a + b + c + d &lt;= 2</text>
+</svg>

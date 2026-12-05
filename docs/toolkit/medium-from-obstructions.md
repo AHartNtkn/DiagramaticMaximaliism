@@ -1,0 +1,21 @@
+# Turn failed binary readings of a product into traceable routes
+
+A finite monoid specifies a collection of native objects and how two compose. A user may want to recover the whole product or only certain observations of it. Suppose a drawing surface supports aligned bits, marked route endpoints and strokes a reader can follow. The method derives how many endpoints to draw, where each operand takes them, and which binary marks to keep. The physical interpretation of a stroke as a function and the resources for tracing it are assumptions.
+
+## Draw a product
+
+In a four-stage process, composing two stages adds their advances, up to a maximum of three. The native source names the four effects and lists their multiplication table. Obtain a drawing for two single steps:
+
+~~~sh
+python3 tools/context_profile_figures/draw.py tools/context_profile_figures/stages.json step step /tmp/stages.svg
+~~~
+
+Start at each dot on the left and follow its route across both layers, reading the right operand first. The four endpoints are 2, 3, 3 and 3. Only the row for `twice` in the key has those endpoints. Replacing the left operand with `twice` sends all four starts to 3, indicating `settled`. The drawing permits the reader to make these distinctions by tracing. The separate native multiplication table gives a direct lookup when only the answer is wanted. [Native input](../../tools/context_profile_figures/stages.json) · [Two-step figure](../../tools/context_profile_figures/stages.svg) · [Try other products in the interactive examples](../../archive/docs/research/responses/incorporated/bundle-ed06eeb/Q186/figures/q186-interactive.html)
+
+For a different subject supply distinct string `elements` and a square `multiplication` matrix of zero-based indices in that order. Each row corresponds to a left operand. The table must be associative with an identity. To request selected observations only, add `observations`, one list of native answers per observation in element order. The command returns all elements compatible with the resulting graphical reading. For instance, add `"observations": [[false, true, true, true]]` to the example to ask only whether some advance occurred. A single bit suffices for every product and the routes disappear. [Generator](../../tools/context_profile_figures/draw.py)
+
+## How the failed distinction determines the positions
+
+For each candidate native predicate, test whether a single Boolean operation computes its result from the bits of the two operands. Among families sharing one operation, choose a minimum basis attaining the largest number of required pair distinctions; ties can depend on input order. Take the required pairs still indistinguishable. For an equivalence relation on possible right contexts, test whether left multiplication preserves it. Every such equivalence gives a display for each native element $a$: from the class of $x$, draw a route to the class of $ax$. Associativity ensures that composing two layers draws their product. Select the family of class systems with the fewest total endpoints that distinguishes all the missing pairs, then retain a smallest sufficient subset of the original bits. This can produce a reversible route map, several convergent paths, a combination of routes and bits, or bits alone. Positions count the registered addresses in one layer.
+
+The construction is complete for that order of priorities among disjoint class systems. The identity partition supplies a faithful fallback even when the search finds no smaller repair. For a finite group every action decomposes into disjoint coset actions, so the minimum number of added positions is sharp among group actions repairing the selected binary readings. For an arbitrary monoid two actions can share a state and beat the disjoint construction. Enumerating native partitions can be expensive, and a smaller address set need not yield a quicker reading. The argument determines a route organization within the supplied physical language. A method that decides to invent routes in the first place would solve an additional design problem. [Construction, proof and limits](../../archive/docs/research/responses/incorporated/bundle-ed06eeb/Q186/Q186-resolution.md)

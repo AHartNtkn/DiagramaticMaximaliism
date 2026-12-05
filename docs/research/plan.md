@@ -10,22 +10,24 @@ Begin with the mathematical subject and, when one is given, the aspect someone w
 - **Sensitivity and transfer.** Hold the discovery method fixed and vary the subject or the aspect of interest. Explain why the arrangement should change or why it remains appropriate. The method can generalize even when each resulting figure is specific to its instance.
 - **Applicability.** State which assumptions make the construction possible, which choices the designer supplies and how a missing premise can be recognized. Compare the result with ordinary symbolic reasoning and the strongest available construction for the same use.
 
-## Independent routes from the designer’s starting information
+## Decisions the theory needs to settle
 
-| Starting decision | Research test | What would settle it |
-| --- | --- | --- |
-| [How to draw the reason in this instance](open/Q181-request-01.md) | Hold the native verdict fixed and change which parts force it. Withhold the producer’s trace. | The figure changes in a way justified by the mathematics. A reader can use that arrangement to recover the relevant dependence or witness. |
-| [How to invent a more capable medium](open/Q186-request-01.md) | Exhibit a structural reason an entire proposed mode of depiction fails, then withhold the usual replacement. | The diagnosis directs construction of a physical convention that recovers the lost capability. Show when the initial medium suffices. |
-| [What to offer when the question is open](open/Q184-request-01.md) | Bring a model without a task. Compare choosing an interesting question first with searching for an observation and its depiction together. | A figure exposes the scope and native consequence of the observation. A changed model tests why the proposal was worth making. |
-| [Which visible motions can express the reasoning](open/Q182-request-01.md) | Change a law so that freely rearranging the same pieces would prove a false identity. | A discovered geometric freedom expresses a licensed step, with enough visible evidence to distinguish the invalid one. |
-| [What surrounding possibilities explain this object](open/Q183-request-01.md) | Use the same distinguished specimen in two families with different possible continuations. | Derive a surrounding space and recover in native terms which alternatives exist and how they relate to the specimen. |
-| [How to invent a figure using an analogy](open/Q185-request-01.md) | Give a worked donor figure and a target where blindly copying its convention fails. Withhold the correspondence. | Identify and justify the transferable insight and use it to build a target figure that visibly resolves the false analogy. |
+| Starting point | Independent use of a successful method |
+| --- | --- |
+| [A specified native question](open/Q187-request-01.md) | A second designer can obtain an explanatory figure without supplying the interpretation of the crucial spatial relation. Where an initial portrayal fails, use the lost capability to construct the alternative. |
+| [A subject alone](open/Q184-request-02.md) | A second designer can discover a meaningful question together with the figure that makes it answerable. Vary an assumption that changes what is worth depicting. |
+| [A subject with overlapping uses](open/Q128-request-03.md) | Determine which objects and surrounding possibilities deserve distinct views. Recover a native fact or witness using those views together, and decide whether an important capability is missing. |
+| [A claim or proof obligation](open/Q182-request-02.md) | Use the invented figure to make a native inference and see why a change of hypothesis can invalidate it. |
+| [An object someone wants to manipulate](open/Q188-request-01.md) | Derive what can be grasped, which changes it makes, and how to depict ambiguous or incompatible responses. Perform the change on the working figure and check the native result. |
+| [A worked depiction in another subject](open/Q185-request-02.md) | Recover the source of a visual insight and use it to design the target drawing. Changing the donor's genuine warrant should change the transfer when it matters. |
 
 ## Evidence to collect at intake
 
-For a claimed invention, replay the designer’s route starting with the native brief. Record who chose the question, the physical resources, the meanings of the marks and the reading procedure. Try a fresh instance on which an author-chosen convention would give a wrong answer or conceal the reason. For a claim about the figure, let the reviewer work from the marks and then check the result against the native source. Compare the cost of finding the diagram with the cost of using it, allowing a direct symbolic solution the same preprocessing and evidence.
+First apply the submitted method to a native brief independently of its inventor. Use its stated applicability conditions; record why the brief qualifies and every choice still required from the designer. A person may carry out the method on paper. A new input that already fits an authored graphical interpretation tests that interpretation on the input. To test discovery, the person applying the method must still need to find the interpretation itself.
 
-The [binary-site construction](../toolkit/subject-to-conventions.md) supplies a positive control for discovering meanings and operations on a fixed device. The [proof and reference figures](../toolkit/constructing-proof-and-reference-figures.md) supply controls for deriving a join guard and realizing a prescribed spatial reading. A negative result can settle a design decision when it identifies the missing premise and demonstrates the lawful figure that premise makes possible. Stop for the promised inputs once the designer can make the decision with those guarantees. Claims about another device, another subject or reader learning need evidence for that additional reach.
+For the resulting diagram, let a reader work from the marks and then check their reading against the native source. Change a source law or a use that ought to affect the design. Compare the cost of constructing the diagram and the cost of using it with ordinary symbolic work under the same conditions. Stop for a promised class when the method has a constructive guarantee or a precise information limit with a usable remedy. Keep the broader design decision open whenever the author had to invent a decisive translation to make the demonstration work.
+
+A [binary-site synthesis](../toolkit/subject-to-conventions.md) is a positive control for deriving meanings on a given board. A [routing construction](../toolkit/medium-from-obstructions.md) shows how a particular interpretation can repair such a board. Use both when assessing a claim to invent a replacement medium. A claim of method discovery should explain how a designer gets to the interpretation itself.
 
 ## Testing a claim about learning
 
