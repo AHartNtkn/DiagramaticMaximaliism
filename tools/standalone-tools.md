@@ -6,6 +6,8 @@ Use the [subject workspace](subject-workspace.md) to return to the same subject 
 
 ## Construct a view for another person to use
 
+- [Construct an exact reader for a native question](../docs/toolkit/from-a-native-brief.md). Change the question or the permitted comparisons and inspect the resulting decision tree or indistinguishable cases.
+- [Design a display and decoder together](../docs/domain-problems/diagram-quality.md#derive-a-display-and-a-reading-rule-together). Change the required witness answer and test whether the same display capacity still suffices.
 - [Derive a complete reading or a lawful control](../docs/toolkit/inventing-readings-and-actions.md). Construct a distinguishing test or parameterize a set of admissible outcomes. The input class, operator access and physical realization matter.
 - [Work from a compact law](../docs/toolkit/working-from-compact-laws.md). Compile joint inspections of rational affine laws or derive a cyclic tile model from a local binary update rule. The reader can ask for a new native witness after the model is built.
 - [Build a model for questions posed after delivery](../docs/toolkit/models-and-linked-views.md). Select compatible charts, identify where a walk ends, or certify what a later numerical query permits. Each family has a specified realization.

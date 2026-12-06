@@ -6,6 +6,7 @@ Start with the object or relation that is specified and the judgment someone nee
 
 | Native starting material | Designer’s route | What the result establishes |
 | --- | --- | --- |
+| Native operations, reader access and a whole-use criterion | [Work from an explicit design contract](toolkit/from-a-native-brief.md) | Derive a finite inspection procedure, return a native answer, and expose which part of the design is supplied by the contract. |
 | Movement questions, finite commands with observations, or polynomial readings | [Derive an experimental reading or a lawful control](toolkit/inventing-readings-and-actions.md) | Identify observable distinctions that survive later operations. Changing the available experiments can require different marks. |
 | Rational affine feasibility laws, or a compact cyclic binary pulse rule | [Construct a working model from a compact law](toolkit/working-from-compact-laws.md) | Recover joint attainable observations and native witnesses, or use local tiles to solve a later reachability question. The two routes require different native interpretations. |
 | Finite relational assignments, abelian group presentations or sampled Lipschitz maps | [Build a model for questions posed after delivery](toolkit/models-and-linked-views.md) | Select compatible charts, identify where a walk ends, or certify what a later numerical query permits. Each family has a specified realization. |

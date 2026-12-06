@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-05T22:02:10.337772+00:00",
+  "completed_utc": "2026-12-05T22:02:41.570915+00:00",
+  "checks": [
+    {
+      "check": "finite-discovery-normal-forms",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "verify-discovery-normal-forms.py"
+      ],
+      "log": "verification-logs/finite-discovery-normal-forms.log",
+      "exit_code": 0
+    },
+    {
+      "check": "native-coupling-policy-classification",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "verify-policy-coupling.py"
+      ],
+      "log": "verification-logs/native-coupling-policy-classification.log",
+      "exit_code": 0
+    },
+    {
+      "check": "generic-native-engine",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "engine-check.py"
+      ],
+      "log": "verification-logs/generic-native-engine.log",
+      "exit_code": 0
+    },
+    {
+      "check": "original-bound-controls",
+      "status": "PASS",
+      "command": [
+        "node",
+        "figure-check.js"
+      ],
+      "log": "verification-logs/original-bound-controls.log",
+      "exit_code": 0
+    },
+    {
+      "check": "independent-native-evaluator-and-replay",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "audit-finite-native.py"
+      ],
+      "log": "verification-logs/independent-native-evaluator-and-replay.log",
+      "exit_code": 0
+    },
+    {
+      "check": "fresh-reader-nonoverwriting-reproduction",
+      "status": "PASS",
+      "command": [
+        "node",
+        "fresh-reader-check.js",
+        "--verify-only"
+      ],
+      "log": "verification-logs/fresh-reader-nonoverwriting-reproduction.log",
+      "exit_code": 0
+    },
+    {
+      "check": "changed-source-native-derivation",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "finite_native.py",
+        "verify",
+        "changed-compiled.json"
+      ],
+      "log": "verification-logs/changed-source-native-derivation.log",
+      "exit_code": 0
+    },
+    {
+      "check": "changed-law-bound-controls",
+      "status": "PASS",
+      "command": [
+        "node",
+        "changed-law-check.js"
+      ],
+      "log": "verification-logs/changed-law-bound-controls.log",
+      "exit_code": 0
+    },
+    {
+      "check": "independent-change-and-reader-evidence",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "verify-changed-law.py"
+      ],
+      "log": "verification-logs/independent-change-and-reader-evidence.log",
+      "exit_code": 0
+    },
+    {
+      "check": "preserved-cubic-application",
+      "status": "PASS",
+      "command": [
+        "python3",
+        "../q188-round3/verify-all.py"
+      ],
+      "log": "verification-logs/preserved-cubic-application.log",
+      "exit_code": 0
+    }
+  ],
+  "prospective_files_verified_before_and_after": {
+    "finite_native.py": "a87fbe6a886552441435977ac4a556b5b4152a14e60acec1df6dbbc1898353d2",
+    "native-runtime.js": "e27524eda5a30e8fd73e7a615fa5617f85433fb38e814061efeb1c2e332d52da",
+    "native-figure-template.html": "a9b20575fdf6d12990f7df5405c948fc42cf9e49384f6d4d635c34d26e48b8bd",
+    "dom-harness.js": "13c3dfab7ff59a4b71b444edf685029a0b7bcac3987a0a38bbe4d99611c17a07",
+    "finite-native-engine-guide.md": "5b9aa522c252959aab855982602fdbd5160a3aa922c17255b3e8b782ee3ee105",
+    "figure.html": "7f5369c8344e4eff93c2b93803499f384b20559da4acbe8ab3d6ef545c37537b",
+    "native-compiled.json": "f99f94ded90a7e3873a635e0331793f9ec5b40181896541b63edfd759beb094a",
+    "briefs/native-source.json": "b190b113fdba2268ec0df3324f68bc266abde37cd50be40d7050afd084f1af7d",
+    "briefs/native-brief.md": "d0a8cfefa5e121fdc5c6782b160d2e501efaf83ebacc9ef3585e54aa439cbcac",
+    "native-test-protocol-frozen.md": "f63388262e069e00c3300e536d30b92d690a5019605b503054ecfa58f1f9d497",
+    "engine-check.py": "c973674adde3c36b563f0bdb3831c3c94e4b1e93c028bbfacea13b8cf21a24a7",
+    "figure-check.js": "064ed8dabc898ad8281972d62543dde94a452612a8e3cd8635685d3cb10a3ca5",
+    "engine-check-results.json": "5f126f8067f04b9359e8eb628afa174fa790f9b3ff8bc123bad6b23929a565e5",
+    "figure-check-results.json": "57370808c490655914b5a2d86694347fa1dc004e660225c31d8903a04ac6ab47",
+    "implementation-browser-witness.json": "8c19980e1a598f8647c27a6c10aeb02d3361a3054b8f36fc5576cee733584a68",
+    "initial-native-diagram.svg": "661140943a457d8f5d534b6940c6446933a741bf091adee3d4aa536517aec718",
+    "engine-freeze.json": "cfe9c3d537fe2aa27d2191e96b592ea298849b165741880233ba9b4eb001e0a0",
+    "reader-intention.md": "32ba1b1b4d3d988c82795a30be94b8170969570bd6fe14590ec9e203fc3a98ef",
+    "fresh-reader-check.js": "c818e7c08f4d02145dac083572d56812357e42981dcc86962b85729ac39543c7",
+    "fresh-reader-transcript.json": "18a8961823c73da6b4f182065c1c934841ba1521fd0c0d27fe281fe2ae8b2d21",
+    "fresh-reader-main-witness.json": "022f29294fdfe66746d333490ca779d323a82e853cee1c107c9cfce62934e924",
+    "fresh-reader-witness.json": "af1ee3d6097be8857565278de2269e9d8c7455736fe7da3fe6db7851234ef014",
+    "briefs/withheld-change.md": "a4ca3f002d3c8af9041aedd4b6854265f2a79d27f9c029efe78efafeac566f7d"
+  },
+  "result_file_sha256": {
+    "discovery-normal-form-checks.json": "8890c7a91c235a65d42eb934e38fee073af9515341a1e0b77eea09e73203bb3c",
+    "engine-check-results.json": "5f126f8067f04b9359e8eb628afa174fa790f9b3ff8bc123bad6b23929a565e5",
+    "figure-check-results.json": "57370808c490655914b5a2d86694347fa1dc004e660225c31d8903a04ac6ab47",
+    "finite-independent-audit-results.json": "5fdf675fd59e7b3e2e9648fcacce91e28ad760a5b17dc11718dfe69df7b3c4f2",
+    "changed-law-results.json": "befb0c1537be6a7a72b370db520c9766b8d9681a9e4f6b24ccac53b1d40f12f7",
+    "changed-law-independent.json": "68cfae719cf7a438f195fc6e3a365a45dee6174f9f9afa3a3de68d0d87fde216"
+  },
+  "scope": "Exact native mathematics, independent source oracles, and actual standalone HTML bound handlers in a DOM double. The reader exercise is a model-agent test. No human-usability or full browser-layout claim."
+}

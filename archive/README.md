@@ -2,6 +2,7 @@
 
 | Find | Location |
 | --- | --- |
+| What can be guaranteed once the native task and reader interface are known, and which part of discovery remains open | [Twelve packages, version histories and research decisions](docs/research/responses/incorporated/bundle-5d0d3e2/README.md) |
 | Which of twelve diagram-design submissions closed their claimed class and where general invention remains open | [Reviews and commission audit](docs/research/responses/incorporated/bundle-7d371e0/README.md) |
 | When one edit should involve several inputs, and which native choice a view must carry | [Contextual responses, exact witnesses and viewpoint review](docs/research/responses/incorporated/bundle-6db7bdd/README.md) |
 | What a diagram actually helped its designer discover and what the independent reader saw | [Exploratory algebra figures, chronology and review](docs/research/responses/incorporated/bundle-a8a4411/README.md) |

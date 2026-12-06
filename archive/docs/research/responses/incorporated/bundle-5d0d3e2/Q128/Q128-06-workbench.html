@@ -1,0 +1,1748 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q128-06 — Native evidence, comparison, and continuation</title><style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#193442;background:#f3f7f9}*{box-sizing:border-box}body{margin:0}main{max-width:1440px;margin:auto;padding:25px}h1{font-size:2.15rem;line-height:1.13;margin:0 0 18px}h2{font-size:1.4rem}h3{font-size:1.08rem}p,li{line-height:1.55}.lede{max-width:1100px;color:#476170}.panel{background:#fff;border:1px solid #d0e0e6;border-radius:12px;padding:22px;margin:22px 0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}label{font-weight:650;font-size:.92rem}input,select,textarea{display:block;width:100%;font:inherit;border:1px solid #95aeb9;border-radius:6px;padding:9px;margin:7px 0 13px;color:inherit;background:#fff}textarea{font-family:ui-monospace,monospace;font-size:.86rem;line-height:1.5}#query{min-height:290px}button{font:inherit;cursor:pointer;border:1px solid #8ba8b7;border-radius:6px;padding:9px 13px;margin:4px;background:#eaf3f6;color:#173d4b}button:hover{background:#d9ecef}button:disabled{opacity:.45;cursor:default}.primary{background:#08696c;color:#fff;border-color:#08696c}.actions{display:flex;flex-wrap:wrap;gap:3px}.small{font-size:.87rem;color:#526b78}.notice,.success,.error{padding:13px;border-left:4px solid;border-radius:3px;line-height:1.6}.notice{background:#fff6e9;border-color:#b16a10}.success{background:#e9f5f0;border-color:#167b61}.error{background:#fff0ec;border-color:#b13e25}.scroll{overflow:auto;max-height:570px}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid #cedee5;padding:8px;text-align:left;vertical-align:top}th{background:#edf5f8;position:sticky;top:0}pre{font-family:ui-monospace,monospace;font-size:.83rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto}details{margin:13px 0}summary{cursor:pointer;font-weight:650}.art svg{display:block;width:100%;height:auto}.phase-selected .phase-port{stroke:#bd5a12!important;stroke-width:5!important}.native-note{padding:12px;background:#f0f6f8}.mono{font-family:ui-monospace,monospace}footer{margin:25px 0;color:#526b78}@media(max-width:800px){main{padding:12px}.panel{padding:14px}.two{grid-template-columns:1fr}.art{overflow:auto}.art svg{min-width:1000px}h1{font-size:1.7rem}}
+[hidden]{display:none!important}</style></head><body><main>
+<header><h1>Which findings can be used together?</h1><p class="lede">Read complete native witnesses through evidence, comparison and change. A structural match, an endpoint match and a possible execution make different promises. Two authored commissions test these distinctions: a continuous phase-divider and a finite cartridge stock system.</p><p class="small">The source's performed records are distinguished from a new stipulated observation, an explicitly selected mathematical witness, and a proposed future path. Inspection does not identify the actual unknown case.</p></header>
+<section class="panel" id="reader"><h2>Choose a native request</h2><div class="controls">
+<label>Subject<select id="system"><option value="phase">Phase-divider commissioning</option><option value="carrier">Cartridge stock and physical specimen transport</option></select></label>
+<label>Operative reader<select id="plan"><option value="drawings">Decode the drawn relations</option><option value="native">Read the prepared native overview</option></select></label>
+<label>Construction example<select id="example"><option value="recorded">The supplied performed run</option><option value="comparison">Replacement without an adapter</option><option value="continuation">A selected response through a full drive turn</option><option value="endpoint">The same endpoint with the word missing</option></select></label>
+</div><button id="load-example">Load example request</button><p class="small">These are construction examples, not the independently chosen later-reader questions. Either reader receives the same records and mathematical preparation.</p>
+<details id="ordinary-controls"><summary id="ordinary-summary">Compose a phase request using native controls</summary><div data-system="phase"><div class="controls">
+<label>Initial evidence<select id="initial-kind"><option value="source_record">Original initial drive and distance meter</option><option value="observed_selection">Explicit observed response selection</option></select></label>
+<label>Selection observed in<select id="selection-account"><option>A</option><option>B</option></select></label>
+<label>Observed selected response<select id="selected-phase"></select></label>
+<label>Path account<select id="path-account"><option>A</option><option>B</option></select></label>
+<label>Path evidence<select id="path-kind"><option value="source_log">Supplied A log, then an optional proposed suffix</option><option value="proposed">A proposed native script from the initial evidence</option><option value="performed">An explicitly stipulated performed log</option><option value="endpoints">Only endpoint settings retained</option></select></label>
+<label>Native command word, or suffix after the supplied log / unknown interval<input id="commands" value="" spellcheck="false"></label>
+<label>Suffix provenance, when a prefix or unknown interval precedes it<select id="suffix-provenance"><option value="proposed path">Proposed future suffix</option><option value="stipulated performed log">Newly stipulated performed suffix</option></select></label>
+<label>Final local drive, if word missing<select id="endpoint-drive"></select></label>
+<label>Requested values<select id="column-layout"><option value="single">Final response</option><option value="pair">Final response in both accounts</option><option value="initial_final">Initial and final response</option><option value="drive_response">Final drive and selected response</option></select></label>
+<label>Report account<select id="report-account"><option>A</option><option>B</option></select></label>
+<label>Gate requirement<select id="gate-kind"><option value="all">Display every compatible tuple</option><option value="table">Require one of these exact tuples</option></select></label>
+</div><label>Accepted joint tuples, as JSON<textarea id="accepted-tuples" rows="2">[["p01"]]</textarea></label><p class="small">An observed selection specifies a new native starting value. To refine the original performed run, keep its initial evidence and add an observation at its named checkpoint in the JSON. A suffix has its own proposed or stipulated-performed provenance. An erased prefix remains unknown.</p></div>
+<div data-system="carrier" hidden><p class="small">The form orders supplied motion words → nomination → optional actual lost-log interval → proposed motion → conditional observation. A nomination can instead precede the supplied history. If a motion has already occurred before an actual lost interval, supply it as performed. The exact JSON below permits any finite legal sequence, including repeated nominations and lost-log intervals before a proposed suffix.</p><div class="controls">
+<label>Starting motion history<select id="carrier-prefix"><option value="source_log">Start with the supplied performed log</option><option value="none">Start at the source's initial setting</option></select></label>
+<label>Newly supplied performed word, after that source prefix<input id="carrier-performed" value="" spellcheck="false"></label>
+<label>Nominate the current occupant with this reference<input id="nomination-id" value="" spellcheck="false"></label>
+<label>Nomination checkpoint<select id="nomination-time"><option value="after_history">After retained motion words, before any lost interval</option><option value="before_history">Before the supplied motion history</option></select></label>
+<label>Nomination socket<select id="nomination-socket"></select></label>
+<label>Proposed later native motion word<input id="carrier-commands" value="" spellcheck="false"></label>
+<label>Actual lost-log endpoint A record, before proposed motion<select id="gap-A"></select></label>
+<label>Actual lost-log endpoint B record, before proposed motion<select id="gap-B"></select></label>
+<label>Observation socket after those events<select id="observation-socket"></select></label>
+<label>Observed lot at that socket<select id="observation-lot"></select></label>
+<label>Observed profile at that socket<select id="observation-profile"></select></label>
+<label>Explicit added interpretation premise<select id="scenario-premise"></select></label>
+<label>Order input<select id="carrier-order-kind"><option value="single">Use the order fields</option><option value="table">Use the complete order JSON</option></select></label>
+<label>Requested lot<select id="order-lot"></select></label>
+<label>Required connector<select id="order-connector"></select></label>
+<label>Quantity<input id="order-quantity" type="number" min="1" max="4" value="2"></label>
+<label>Requested current socket<select id="order-socket"></select></label>
+<label>Requested nominated specimen reference<input id="order-specimen" value="" spellcheck="false"></label>
+</div><label>Complete order, as JSON<textarea id="carrier-order-json" rows="5"></textarea></label><p class="small">Use one combined order to request several shipments together. Every expanded line must use a different physical cartridge. A nomination names the occupant at its stated checkpoint; it does not invent a serial number.</p></div>
+<button id="compose">Build the exact request</button><p class="small">Building replaces the JSON below. Editing controls clears the previous answer; press Build, then Read.</p></details>
+<label for="query">Exact native request</label><textarea id="query" spellcheck="false"></textarea>
+<div class="actions"><button id="run" class="primary">Read the complete joint answer</button><button id="download" disabled>Download complete answer</button><button id="save-reading">Retain every compatible witness</button><button id="save-passing">Retain passing witnesses only</button><button id="join-readings">Intersect retained witnesses</button><button id="clear-readings">Clear retained readings</button></div>
+<p id="status" class="notice">Load a request and Run. No witness is selected automatically.</p><div id="results" class="scroll"></div><div class="actions"><button id="prev" disabled>Previous rows</button><button id="next" disabled>Next rows</button></div><p id="row-count" class="small">No current answer.</p>
+<details><summary>Complete alternatives, request and executed work</summary><pre id="details"></pre></details>
+<section id="observation-panel"><h2>Which observation resolves this?</h2><p>Keep the original gate, value tuple, shipment, or specimen question fixed. The analysis either gives a finite native measurement plan with every report-to-answer branch, identifies the missing accessibility information, or exhibits two different target answers that the declared native measurements cannot distinguish.</p>
+<label>Requested distinction<select id="observation-target"><option value="all">Every requested distinction</option></select></label>
+<div id="phase-observation-context" data-system="phase"><p class="small">The source's single recorded commissioning run identifies its live performed endpoint when that execution is unambiguous. For other named runs, declare which selected responses remain physically accessible, or recoverable by a retained known transport, under the same installation. All declared readings must be jointly attainable. Declaring access supplies no measured value. Stationary live readings precede the reference-rig calibration already available in the native brief.</p>
+<label>Native accessibility<select id="phase-access-mode"><option value="source">Use unambiguous source context; otherwise ask for accessibility</option><option value="declared">Use the explicitly declared live points below</option></select></label>
+<div class="controls"><label>Retained run<select id="live-run"></select></label><label>Checkpoint kind<select id="live-checkpoint-kind"><option value="last">Last retained checkpoint</option><option value="initial">Initial selected value</option><option value="known_step">Known command checkpoint</option><option value="after_gap">Known steps after an erased interval</option></select></label><label>Command index or after_gap count<input id="live-checkpoint-number" type="number" min="0" step="1" value="0"></label></div>
+<button id="add-live-point" disabled>Add jointly accessible point</button><button id="no-live-points">Declare no accessible point</button>
+<label>Explicit live_points list, as JSON<textarea id="live-points" rows="3" spellcheck="false">[]</textarea></label><p class="small">A record such as {"run":"run","checkpoint":"last"} is an access premise only when you declare it physically attainable. A past or proposed checkpoint name alone does not establish access. An explicit [] states that no earlier selected response is accessible.</p></div>
+<p data-system="carrier" class="small" hidden>The native apparatus permits four stationary joint lot/profile inspections at the actual checkpoint before the first proposed motion. Known proposed motions transport those reports to the requested endpoint. The analysis does not execute a proposal or invent a permanent cartridge serial number.</p>
+<div class="actions"><button id="analyze-observation" disabled>Which observation resolves this?</button><button id="download-observation" disabled>Download complete observation analysis</button></div><p id="observation-status" class="notice">Read a native request before analyzing additional observations.</p><div id="observation-results"></div><details><summary>Complete observation protocol, branches, bindings, and obstruction certificates</summary><pre id="observation-details"></pre></details></section>
+<h3>Inspect one complete native witness</h3><p id="selection-status" class="small">No witness selected.</p><button id="restrict-witness" disabled>Use inspected chart and trace values as premises</button><p id="carrier-inspection-note" class="small" hidden>For cartridge requests, add a typed scenario premise or an actual local observation explicitly in the request. Inspecting a possible transport does not supply evidence identifying a previously unmarked cartridge.</p><pre id="selected-details"></pre>
+<p id="saved-count" class="small">No retained readings.</p><details><summary>Exact common-witness intersection</summary><pre id="joined"></pre></details>
+</section>
+<section class="panel" data-system="phase"><h2>What the phase labels mean</h2><p><span class="mono">p00,…,p17</span> denote the exact local response values exp(i·k·π/9) in A's complex account and the corresponding local pair (cos(kπ/9), sin(kπ/9)) in B's account. <span class="mono">d0,…,d5</span> denote local drive detents exp(i·n·π/3). A local B value has an A-reference value only through an admissible installation relation.</p><p>The selected response remains continuous and satisfies the native cubic equation through every ratchet command. The diagram's finite cycle follows from that proved reduction. A closed drive turn may change the selected response. Only a retained path or a sufficient native observation warrants its continuation.</p>
+<div class="art" id="phase-art"><?xml version="1.0" encoding="UTF-8"?>
+<svg id="phase-svg" xmlns="http://www.w3.org/2000/svg" width="1440" height="1675" viewBox="0 0 1440 1675" role="img" aria-label="Selected phase, native continuation, and both calibrated account charts">
+<title>Selected phase, native continuation, and both calibrated account charts</title>
+<defs><marker id="phase-arrow" viewBox="0 0 10 10" refX="19" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#087f88"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172b40} .mono{font-family:DejaVu Sans Mono,monospace} .muted{fill:#53677b} .title{font-weight:700} line{vector-effect:non-scaling-stroke}</style>
+<rect width="1440" height="1675" fill="#f6f9fc"/>
+<text x="30" y="45" font-size="28" class="title">A selected response needs its path and its calibrated account</text>
+<text x="30" y="76" font-size="17" class="muted">Continuous native equations · exact finite reduction · one complete chart per possible installation</text>
+<rect x="30" y="98" width="1380" height="112" rx="12" fill="white" stroke="#d4dfe8"/>
+<text x="50" y="127" font-size="17" class="title">NATIVE A — complex coordinates</text>
+<text x="50" y="155" font-size="20" class="mono">|a| = |b| = 1;   b³ = a</text>
+<text x="50" y="184" font-size="15" class="mono">Drive detents: a = exp(i*n*pi/3),  n ∈ {0,…,5}.</text>
+<text x="735" y="127" font-size="17" class="title">NATIVE B — real coordinates</text>
+<text x="735" y="155" font-size="18" class="mono">x²+y²=1;   x³−3xy²=U;   3x²y−y³=V</text>
+<text x="735" y="184" font-size="16" class="mono">U²+V²=1.  Response x+iy; drive U+iV.</text>
+<rect x="30" y="230" width="710" height="672" rx="12" fill="white" stroke="#d4dfe8"/>
+<text x="52" y="267" font-size="20" class="title">1  Native continuation of the selected response</text>
+<text x="52" y="298" font-size="15" class="muted">Forward = mathematical counterclockwise; reverse retraces an edge.</text>
+<rect x="760" y="230" width="650" height="384" rx="12" fill="white" stroke="#d4dfe8"/>
+<text x="782" y="267" font-size="20" class="title">Exact phase values in the A chart</text>
+<text x="782" y="295" font-size="15" class="muted">The same names label the circle.  Formula text is the decoder.</text>
+<g class="phase-forward">
+<line x1="582.0" y1="580.0" x2="568.310225" y2="502.361427" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="568.310225" y1="502.361427" x2="528.892089" y2="434.087213" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="528.892089" y1="434.087213" x2="468.5" y2="383.412233" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="468.5" y1="383.412233" x2="394.418136" y2="356.44864" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="394.418136" y1="356.44864" x2="315.581864" y2="356.44864" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="315.581864" y1="356.44864" x2="241.5" y2="383.412233" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="241.5" y1="383.412233" x2="181.107911" y2="434.087213" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="181.107911" y1="434.087213" x2="141.689775" y2="502.361427" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="141.689775" y1="502.361427" x2="128.0" y2="580.0" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="128.0" y1="580.0" x2="141.689775" y2="657.638573" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="141.689775" y1="657.638573" x2="181.107911" y2="725.912787" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="181.107911" y1="725.912787" x2="241.5" y2="776.587767" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="241.5" y1="776.587767" x2="315.581864" y2="803.55136" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="315.581864" y1="803.55136" x2="394.418136" y2="803.55136" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="394.418136" y1="803.55136" x2="468.5" y2="776.587767" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="468.5" y1="776.587767" x2="528.892089" y2="725.912787" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="528.892089" y1="725.912787" x2="568.310225" y2="657.638573" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+<line x1="568.310225" y1="657.638573" x2="582.0" y2="580.0" class="forward-edge" stroke="#087f88" stroke-width="2.6" marker-end="url(#phase-arrow)"/>
+</g>
+<g class="phase-node">
+<circle cx="582.0" cy="580.0" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="610.0" y="586.0" font-size="16" class="phase-id mono title" text-anchor="middle">p00</text>
+<text x="782" y="327" font-size="15" class="mono title">p00</text>
+<text x="839" y="327" font-size="15" class="phase-expression mono">exp(i*0*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="568.310225" cy="502.361427" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="594.621618" y="498.784863" font-size="16" class="phase-id mono title" text-anchor="middle">p01</text>
+<text x="782" y="357" font-size="15" class="mono title">p01</text>
+<text x="839" y="357" font-size="15" class="phase-expression mono">exp(i*1*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="528.892089" cy="434.087213" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="550.341333" y="422.08916" font-size="16" class="phase-id mono title" text-anchor="middle">p02</text>
+<text x="782" y="387" font-size="15" class="mono title">p02</text>
+<text x="839" y="387" font-size="15" class="phase-expression mono">exp(i*2*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="468.5" cy="383.412233" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="482.5" y="365.163522" font-size="16" class="phase-id mono title" text-anchor="middle">p03</text>
+<text x="782" y="417" font-size="15" class="mono title">p03</text>
+<text x="839" y="417" font-size="15" class="phase-expression mono">exp(i*3*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="394.418136" cy="356.44864" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="399.280285" y="334.874023" font-size="16" class="phase-id mono title" text-anchor="middle">p04</text>
+<text x="782" y="447" font-size="15" class="mono title">p04</text>
+<text x="839" y="447" font-size="15" class="phase-expression mono">exp(i*4*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="315.581864" cy="356.44864" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="310.719715" y="334.874023" font-size="16" class="phase-id mono title" text-anchor="middle">p05</text>
+<text x="782" y="477" font-size="15" class="mono title">p05</text>
+<text x="839" y="477" font-size="15" class="phase-expression mono">exp(i*5*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="241.5" cy="383.412233" r="14" class="" fill="#fff0cb" stroke="#a46200" stroke-width="1.2"/>
+<circle cx="241.5" cy="383.412233" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="227.5" y="365.163522" font-size="16" class="phase-id mono title" text-anchor="middle">p06</text>
+<text x="782" y="507" font-size="15" class="mono title">p06</text>
+<text x="839" y="507" font-size="15" class="phase-expression mono">exp(i*6*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="181.107911" cy="434.087213" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="159.658667" y="422.08916" font-size="16" class="phase-id mono title" text-anchor="middle">p07</text>
+<text x="782" y="537" font-size="15" class="mono title">p07</text>
+<text x="839" y="537" font-size="15" class="phase-expression mono">exp(i*7*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="141.689775" cy="502.361427" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="115.378382" y="498.784863" font-size="16" class="phase-id mono title" text-anchor="middle">p08</text>
+<text x="782" y="567" font-size="15" class="mono title">p08</text>
+<text x="839" y="567" font-size="15" class="phase-expression mono">exp(i*8*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="128.0" cy="580.0" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="100.0" y="586.0" font-size="16" class="phase-id mono title" text-anchor="middle">p09</text>
+<text x="1092" y="327" font-size="15" class="mono title">p09</text>
+<text x="1149" y="327" font-size="15" class="phase-expression mono">exp(i*9*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="141.689775" cy="657.638573" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="115.378382" y="673.215137" font-size="16" class="phase-id mono title" text-anchor="middle">p10</text>
+<text x="1092" y="357" font-size="15" class="mono title">p10</text>
+<text x="1149" y="357" font-size="15" class="phase-expression mono">exp(i*10*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="181.107911" cy="725.912787" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="159.658667" y="749.91084" font-size="16" class="phase-id mono title" text-anchor="middle">p11</text>
+<text x="1092" y="387" font-size="15" class="mono title">p11</text>
+<text x="1149" y="387" font-size="15" class="phase-expression mono">exp(i*11*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="241.5" cy="776.587767" r="14" class="" fill="#fff0cb" stroke="#a46200" stroke-width="1.2"/>
+<circle cx="241.5" cy="776.587767" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="227.5" y="806.836478" font-size="16" class="phase-id mono title" text-anchor="middle">p12</text>
+<text x="1092" y="417" font-size="15" class="mono title">p12</text>
+<text x="1149" y="417" font-size="15" class="phase-expression mono">exp(i*12*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="315.581864" cy="803.55136" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="310.719715" y="837.125977" font-size="16" class="phase-id mono title" text-anchor="middle">p13</text>
+<text x="1092" y="447" font-size="15" class="mono title">p13</text>
+<text x="1149" y="447" font-size="15" class="phase-expression mono">exp(i*13*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="394.418136" cy="803.55136" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="399.280285" y="837.125977" font-size="16" class="phase-id mono title" text-anchor="middle">p14</text>
+<text x="1092" y="477" font-size="15" class="mono title">p14</text>
+<text x="1149" y="477" font-size="15" class="phase-expression mono">exp(i*14*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="468.5" cy="776.587767" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="482.5" y="806.836478" font-size="16" class="phase-id mono title" text-anchor="middle">p15</text>
+<text x="1092" y="507" font-size="15" class="mono title">p15</text>
+<text x="1149" y="507" font-size="15" class="phase-expression mono">exp(i*15*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="528.892089" cy="725.912787" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="550.341333" y="749.91084" font-size="16" class="phase-id mono title" text-anchor="middle">p16</text>
+<text x="1092" y="537" font-size="15" class="mono title">p16</text>
+<text x="1149" y="537" font-size="15" class="phase-expression mono">exp(i*16*pi/9)</text>
+</g>
+<g class="phase-node">
+<circle cx="568.310225" cy="657.638573" r="7" class="phase-port" fill="white" stroke="#087f88" stroke-width="2.6"/>
+<text x="594.621618" y="673.215137" font-size="16" class="phase-id mono title" text-anchor="middle">p17</text>
+<text x="1092" y="567" font-size="15" class="mono title">p17</text>
+<text x="1149" y="567" font-size="15" class="phase-expression mono">exp(i*17*pi/9)</text>
+</g>
+<rect x="198" y="511" width="314" height="134" rx="12" fill="#f0f8f9" stroke="#b8dadd"/>
+<text x="355" y="544" font-size="21" class="mono title" text-anchor="middle">ζ = exp(i*pi/9)</text>
+<text x="355" y="576" font-size="20" class="mono" text-anchor="middle">pᵣ denotes ζʳ</text>
+<text x="355" y="607" font-size="17" class="" text-anchor="middle">Follow one selected response.</text>
+<text x="355" y="632" font-size="15" class="muted" text-anchor="middle">Never reselect a root at a step.</text>
+<text x="52" y="868" font-size="15" class="muted">Gold rings: two possible recorded initial phases; only one was actual.</text>
+<text x="52" y="891" font-size="14" class="muted">Node coincidence is phase equality.  Arrows denote native continuation.</text>
+<rect x="760" y="632" width="650" height="270" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="projection-table">
+<text x="782" y="667" font-size="20" class="title">2  Cubic projection: three responses per drive</text>
+<text x="782" y="699" font-size="15" class="title">drive</text>
+<text x="855" y="699" font-size="15" class="title">native A value</text>
+<text x="1094" y="699" font-size="15" class="title">exact response alternatives</text>
+<line x1="782" y1="737" x2="1387" y2="737" class="" stroke="#e6edf3"/>
+<g class="projection-row">
+<text x="782" y="729" font-size="16" class="drive-id mono title">d0</text>
+<text x="855" y="729" font-size="15" class="mono">exp(i*0*pi/3)</text>
+<text x="1100" y="729" font-size="16" class="phase-entry mono">p00</text>
+<text x="1198" y="729" font-size="16" class="phase-entry mono">p06</text>
+<text x="1296" y="729" font-size="16" class="phase-entry mono">p12</text>
+</g>
+<line x1="782" y1="765" x2="1387" y2="765" class="" stroke="#e6edf3"/>
+<g class="projection-row">
+<text x="782" y="757" font-size="16" class="drive-id mono title">d1</text>
+<text x="855" y="757" font-size="15" class="mono">exp(i*1*pi/3)</text>
+<text x="1100" y="757" font-size="16" class="phase-entry mono">p01</text>
+<text x="1198" y="757" font-size="16" class="phase-entry mono">p07</text>
+<text x="1296" y="757" font-size="16" class="phase-entry mono">p13</text>
+</g>
+<line x1="782" y1="793" x2="1387" y2="793" class="" stroke="#e6edf3"/>
+<g class="projection-row">
+<text x="782" y="785" font-size="16" class="drive-id mono title">d2</text>
+<text x="855" y="785" font-size="15" class="mono">exp(i*2*pi/3)</text>
+<text x="1100" y="785" font-size="16" class="phase-entry mono">p02</text>
+<text x="1198" y="785" font-size="16" class="phase-entry mono">p08</text>
+<text x="1296" y="785" font-size="16" class="phase-entry mono">p14</text>
+</g>
+<line x1="782" y1="821" x2="1387" y2="821" class="" stroke="#e6edf3"/>
+<g class="projection-row">
+<text x="782" y="813" font-size="16" class="drive-id mono title">d3</text>
+<text x="855" y="813" font-size="15" class="mono">exp(i*3*pi/3)</text>
+<text x="1100" y="813" font-size="16" class="phase-entry mono">p03</text>
+<text x="1198" y="813" font-size="16" class="phase-entry mono">p09</text>
+<text x="1296" y="813" font-size="16" class="phase-entry mono">p15</text>
+</g>
+<line x1="782" y1="849" x2="1387" y2="849" class="" stroke="#e6edf3"/>
+<g class="projection-row">
+<text x="782" y="841" font-size="16" class="drive-id mono title">d4</text>
+<text x="855" y="841" font-size="15" class="mono">exp(i*4*pi/3)</text>
+<text x="1100" y="841" font-size="16" class="phase-entry mono">p04</text>
+<text x="1198" y="841" font-size="16" class="phase-entry mono">p10</text>
+<text x="1296" y="841" font-size="16" class="phase-entry mono">p16</text>
+</g>
+<line x1="782" y1="877" x2="1387" y2="877" class="" stroke="#e6edf3"/>
+<g class="projection-row">
+<text x="782" y="869" font-size="16" class="drive-id mono title">d5</text>
+<text x="855" y="869" font-size="15" class="mono">exp(i*5*pi/3)</text>
+<text x="1100" y="869" font-size="16" class="phase-entry mono">p05</text>
+<text x="1198" y="869" font-size="16" class="phase-entry mono">p11</text>
+<text x="1296" y="869" font-size="16" class="phase-entry mono">p17</text>
+</g>
+</g>
+<rect x="30" y="920" width="675" height="368" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="chart-table">
+<text x="52" y="955" font-size="23" class="chart-name title">preserving</text>
+<text x="240" y="955" font-size="17" class="mono">ε = +1;   (x,y) ↦ (x,y)</text>
+<text x="52" y="984" font-size="15" class="muted">3  Real linear Euclidean isometry, same for drive and response</text>
+<text x="76" y="1012" font-size="15" class="title">A phase</text>
+<text x="235" y="1012" font-size="15" class="title">B phase</text>
+<text x="395" y="1012" font-size="15" class="title">A phase</text>
+<text x="554" y="1012" font-size="15" class="title">B phase</text>
+<g class="chart-row">
+<text x="76" y="1040" font-size="16" class="from-phase mono">p00</text>
+<text x="180" y="1040" font-size="16" class="muted">→</text>
+<text x="235" y="1040" font-size="16" class="to-phase mono">p00</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1065" font-size="16" class="from-phase mono">p01</text>
+<text x="180" y="1065" font-size="16" class="muted">→</text>
+<text x="235" y="1065" font-size="16" class="to-phase mono">p01</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1090" font-size="16" class="from-phase mono">p02</text>
+<text x="180" y="1090" font-size="16" class="muted">→</text>
+<text x="235" y="1090" font-size="16" class="to-phase mono">p02</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1115" font-size="16" class="from-phase mono">p03</text>
+<text x="180" y="1115" font-size="16" class="muted">→</text>
+<text x="235" y="1115" font-size="16" class="to-phase mono">p03</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1140" font-size="16" class="from-phase mono">p04</text>
+<text x="180" y="1140" font-size="16" class="muted">→</text>
+<text x="235" y="1140" font-size="16" class="to-phase mono">p04</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1165" font-size="16" class="from-phase mono">p05</text>
+<text x="180" y="1165" font-size="16" class="muted">→</text>
+<text x="235" y="1165" font-size="16" class="to-phase mono">p05</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1190" font-size="16" class="from-phase mono">p06</text>
+<text x="180" y="1190" font-size="16" class="muted">→</text>
+<text x="235" y="1190" font-size="16" class="to-phase mono">p06</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1215" font-size="16" class="from-phase mono">p07</text>
+<text x="180" y="1215" font-size="16" class="muted">→</text>
+<text x="235" y="1215" font-size="16" class="to-phase mono">p07</text>
+</g>
+<g class="chart-row">
+<text x="76" y="1240" font-size="16" class="from-phase mono">p08</text>
+<text x="180" y="1240" font-size="16" class="muted">→</text>
+<text x="235" y="1240" font-size="16" class="to-phase mono">p08</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1040" font-size="16" class="from-phase mono">p09</text>
+<text x="499" y="1040" font-size="16" class="muted">→</text>
+<text x="554" y="1040" font-size="16" class="to-phase mono">p09</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1065" font-size="16" class="from-phase mono">p10</text>
+<text x="499" y="1065" font-size="16" class="muted">→</text>
+<text x="554" y="1065" font-size="16" class="to-phase mono">p10</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1090" font-size="16" class="from-phase mono">p11</text>
+<text x="499" y="1090" font-size="16" class="muted">→</text>
+<text x="554" y="1090" font-size="16" class="to-phase mono">p11</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1115" font-size="16" class="from-phase mono">p12</text>
+<text x="499" y="1115" font-size="16" class="muted">→</text>
+<text x="554" y="1115" font-size="16" class="to-phase mono">p12</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1140" font-size="16" class="from-phase mono">p13</text>
+<text x="499" y="1140" font-size="16" class="muted">→</text>
+<text x="554" y="1140" font-size="16" class="to-phase mono">p13</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1165" font-size="16" class="from-phase mono">p14</text>
+<text x="499" y="1165" font-size="16" class="muted">→</text>
+<text x="554" y="1165" font-size="16" class="to-phase mono">p14</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1190" font-size="16" class="from-phase mono">p15</text>
+<text x="499" y="1190" font-size="16" class="muted">→</text>
+<text x="554" y="1190" font-size="16" class="to-phase mono">p15</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1215" font-size="16" class="from-phase mono">p16</text>
+<text x="499" y="1215" font-size="16" class="muted">→</text>
+<text x="554" y="1215" font-size="16" class="to-phase mono">p16</text>
+</g>
+<g class="chart-row">
+<text x="395" y="1240" font-size="16" class="from-phase mono">p17</text>
+<text x="499" y="1240" font-size="16" class="muted">→</text>
+<text x="554" y="1240" font-size="16" class="to-phase mono">p17</text>
+</g>
+<text x="52" y="1271" font-size="14" class="muted">Calibration fixes (0,0) and (1,0); both entire charts remain possible.</text>
+</g>
+<rect x="735" y="920" width="675" height="368" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="chart-table">
+<text x="757" y="955" font-size="23" class="chart-name title">reversing</text>
+<text x="945" y="955" font-size="17" class="mono">ε = −1;   (x,y) ↦ (x,−y)</text>
+<text x="757" y="984" font-size="15" class="muted">3  Real linear Euclidean isometry, same for drive and response</text>
+<text x="781" y="1012" font-size="15" class="title">A phase</text>
+<text x="940" y="1012" font-size="15" class="title">B phase</text>
+<text x="1100" y="1012" font-size="15" class="title">A phase</text>
+<text x="1259" y="1012" font-size="15" class="title">B phase</text>
+<g class="chart-row">
+<text x="781" y="1040" font-size="16" class="from-phase mono">p00</text>
+<text x="885" y="1040" font-size="16" class="muted">→</text>
+<text x="940" y="1040" font-size="16" class="to-phase mono">p00</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1065" font-size="16" class="from-phase mono">p01</text>
+<text x="885" y="1065" font-size="16" class="muted">→</text>
+<text x="940" y="1065" font-size="16" class="to-phase mono">p17</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1090" font-size="16" class="from-phase mono">p02</text>
+<text x="885" y="1090" font-size="16" class="muted">→</text>
+<text x="940" y="1090" font-size="16" class="to-phase mono">p16</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1115" font-size="16" class="from-phase mono">p03</text>
+<text x="885" y="1115" font-size="16" class="muted">→</text>
+<text x="940" y="1115" font-size="16" class="to-phase mono">p15</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1140" font-size="16" class="from-phase mono">p04</text>
+<text x="885" y="1140" font-size="16" class="muted">→</text>
+<text x="940" y="1140" font-size="16" class="to-phase mono">p14</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1165" font-size="16" class="from-phase mono">p05</text>
+<text x="885" y="1165" font-size="16" class="muted">→</text>
+<text x="940" y="1165" font-size="16" class="to-phase mono">p13</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1190" font-size="16" class="from-phase mono">p06</text>
+<text x="885" y="1190" font-size="16" class="muted">→</text>
+<text x="940" y="1190" font-size="16" class="to-phase mono">p12</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1215" font-size="16" class="from-phase mono">p07</text>
+<text x="885" y="1215" font-size="16" class="muted">→</text>
+<text x="940" y="1215" font-size="16" class="to-phase mono">p11</text>
+</g>
+<g class="chart-row">
+<text x="781" y="1240" font-size="16" class="from-phase mono">p08</text>
+<text x="885" y="1240" font-size="16" class="muted">→</text>
+<text x="940" y="1240" font-size="16" class="to-phase mono">p10</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1040" font-size="16" class="from-phase mono">p09</text>
+<text x="1204" y="1040" font-size="16" class="muted">→</text>
+<text x="1259" y="1040" font-size="16" class="to-phase mono">p09</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1065" font-size="16" class="from-phase mono">p10</text>
+<text x="1204" y="1065" font-size="16" class="muted">→</text>
+<text x="1259" y="1065" font-size="16" class="to-phase mono">p08</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1090" font-size="16" class="from-phase mono">p11</text>
+<text x="1204" y="1090" font-size="16" class="muted">→</text>
+<text x="1259" y="1090" font-size="16" class="to-phase mono">p07</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1115" font-size="16" class="from-phase mono">p12</text>
+<text x="1204" y="1115" font-size="16" class="muted">→</text>
+<text x="1259" y="1115" font-size="16" class="to-phase mono">p06</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1140" font-size="16" class="from-phase mono">p13</text>
+<text x="1204" y="1140" font-size="16" class="muted">→</text>
+<text x="1259" y="1140" font-size="16" class="to-phase mono">p05</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1165" font-size="16" class="from-phase mono">p14</text>
+<text x="1204" y="1165" font-size="16" class="muted">→</text>
+<text x="1259" y="1165" font-size="16" class="to-phase mono">p04</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1190" font-size="16" class="from-phase mono">p15</text>
+<text x="1204" y="1190" font-size="16" class="muted">→</text>
+<text x="1259" y="1190" font-size="16" class="to-phase mono">p03</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1215" font-size="16" class="from-phase mono">p16</text>
+<text x="1204" y="1215" font-size="16" class="muted">→</text>
+<text x="1259" y="1215" font-size="16" class="to-phase mono">p02</text>
+</g>
+<g class="chart-row">
+<text x="1100" y="1240" font-size="16" class="from-phase mono">p17</text>
+<text x="1204" y="1240" font-size="16" class="muted">→</text>
+<text x="1259" y="1240" font-size="16" class="to-phase mono">p01</text>
+</g>
+<text x="757" y="1271" font-size="14" class="muted">Calibration fixes (0,0) and (1,0); both entire charts remain possible.</text>
+</g>
+<rect x="30" y="1310" width="1380" height="299" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="native-op-table">
+<text x="52" y="1347" font-size="20" class="title">4  Native local commands</text>
+<text x="52" y="1380" font-size="15" class="title">account</text>
+<text x="164" y="1380" font-size="15" class="title">opcode</text>
+<text x="271" y="1380" font-size="15" class="title">local direction</text>
+<g class="op-row">
+<text x="52" y="1412" font-size="17" class="account-key mono">A</text>
+<text x="164" y="1412" font-size="17" class="opcode-key mono">13</text>
+<text x="271" y="1412" font-size="17" class="direction-key mono">forward</text>
+</g>
+<g class="op-row">
+<text x="52" y="1443" font-size="17" class="account-key mono">A</text>
+<text x="164" y="1443" font-size="17" class="opcode-key mono">47</text>
+<text x="271" y="1443" font-size="17" class="direction-key mono">reverse</text>
+</g>
+<g class="op-row">
+<text x="52" y="1474" font-size="17" class="account-key mono">B</text>
+<text x="164" y="1474" font-size="17" class="opcode-key mono">u</text>
+<text x="271" y="1474" font-size="17" class="direction-key mono">forward</text>
+</g>
+<g class="op-row">
+<text x="52" y="1505" font-size="17" class="account-key mono">B</text>
+<text x="164" y="1505" font-size="17" class="opcode-key mono">d</text>
+<text x="271" y="1505" font-size="17" class="direction-key mono">reverse</text>
+</g>
+</g>
+<text x="52" y="1544" font-size="14" class="muted">For B: convert through the selected chart</text>
+<text x="52" y="1566" font-size="14" class="muted">before and after applying its local direction.</text>
+<text x="52" y="1588" font-size="14" class="muted">One installation keeps the same chart throughout.</text>
+<g class="initial-evidence">
+<text x="495" y="1347" font-size="20" class="title">5  Original evidence — actual phase unresolved</text>
+<text x="495" y="1380" font-size="17" class="mono">Initial A drive: 1.   Recorded meter: |b−1|² = 3.</text>
+<text x="495" y="1415" font-size="17" class="">Possible initial selected responses:</text>
+<rect x="880" y="1390" width="89" height="36" rx="7" fill="#fff4d7" stroke="#dbb56b"/>
+<text x="924" y="1415" font-size="17" class="initial-phase mono title" text-anchor="middle">p06</text>
+<rect x="986" y="1390" width="89" height="36" rx="7" fill="#fff4d7" stroke="#dbb56b"/>
+<text x="1030" y="1415" font-size="17" class="initial-phase mono title" text-anchor="middle">p12</text>
+</g>
+<g class="source-log">
+<text x="495" y="1463" font-size="17" class="title">Original A command log — left to right</text>
+<rect x="495" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="540.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">13</text>
+<rect x="602" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="647.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">13</text>
+<rect x="709" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="754.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">47</text>
+<rect x="816" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="861.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">13</text>
+<rect x="923" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="968.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">13</text>
+<rect x="1030" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="1075.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">13</text>
+<rect x="1137" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="1182.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">13</text>
+<rect x="1244" y="1480" width="91" height="41" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="1289.5" y="1508" font-size="20" class="recorded-opcode mono title" text-anchor="middle">13</text>
+</g>
+<text x="495" y="1553" font-size="16" class="muted">Use one phase and one whole chart as the witness for all correlated findings.</text>
+<text x="495" y="1580" font-size="15" class="muted">Equal drive values do not identify equal selected responses or equal execution paths.</text>
+<text x="30" y="1645" font-size="12" class="muted mono">Native source SHA-256:</text>
+<text x="217" y="1645" font-size="12" class="native-source-sha mono">320f1f59f434b06211c2173bf5a23b32f08ebc64ca7df2908ff43643c6eb2e25</text>
+</svg>
+</div></section>
+<section class="panel" id="native-overview" data-system="phase"><h2>Strong prepared native overview</h2><p>This alternative reader uses direct table lookup after the same native reduction and calibration analysis. It does not pay an invented search or navigation penalty. The complete table below is operative when that plan is selected.</p><div class="scroll"><table id="phase-native-table"><thead><tr><th>Phase ID</th><th>Native A value</th><th>Positive step</th><th>Negative step</th><th>Cubic drive</th><th>B local: preserving</th><th>B local: reversing</th></tr></thead><tbody>
+<tr><td class="native-phase-id">p00</td><td class="native-expression">exp(i*0*pi/9)</td><td class="native-forward">p01</td><td class="native-backward">p17</td><td class="native-drive">d0</td><td class="native-chart" data-chart="preserving">p00</td><td class="native-chart" data-chart="reversing">p00</td></tr>
+<tr><td class="native-phase-id">p01</td><td class="native-expression">exp(i*1*pi/9)</td><td class="native-forward">p02</td><td class="native-backward">p00</td><td class="native-drive">d1</td><td class="native-chart" data-chart="preserving">p01</td><td class="native-chart" data-chart="reversing">p17</td></tr>
+<tr><td class="native-phase-id">p02</td><td class="native-expression">exp(i*2*pi/9)</td><td class="native-forward">p03</td><td class="native-backward">p01</td><td class="native-drive">d2</td><td class="native-chart" data-chart="preserving">p02</td><td class="native-chart" data-chart="reversing">p16</td></tr>
+<tr><td class="native-phase-id">p03</td><td class="native-expression">exp(i*3*pi/9)</td><td class="native-forward">p04</td><td class="native-backward">p02</td><td class="native-drive">d3</td><td class="native-chart" data-chart="preserving">p03</td><td class="native-chart" data-chart="reversing">p15</td></tr>
+<tr><td class="native-phase-id">p04</td><td class="native-expression">exp(i*4*pi/9)</td><td class="native-forward">p05</td><td class="native-backward">p03</td><td class="native-drive">d4</td><td class="native-chart" data-chart="preserving">p04</td><td class="native-chart" data-chart="reversing">p14</td></tr>
+<tr><td class="native-phase-id">p05</td><td class="native-expression">exp(i*5*pi/9)</td><td class="native-forward">p06</td><td class="native-backward">p04</td><td class="native-drive">d5</td><td class="native-chart" data-chart="preserving">p05</td><td class="native-chart" data-chart="reversing">p13</td></tr>
+<tr><td class="native-phase-id">p06</td><td class="native-expression">exp(i*6*pi/9)</td><td class="native-forward">p07</td><td class="native-backward">p05</td><td class="native-drive">d0</td><td class="native-chart" data-chart="preserving">p06</td><td class="native-chart" data-chart="reversing">p12</td></tr>
+<tr><td class="native-phase-id">p07</td><td class="native-expression">exp(i*7*pi/9)</td><td class="native-forward">p08</td><td class="native-backward">p06</td><td class="native-drive">d1</td><td class="native-chart" data-chart="preserving">p07</td><td class="native-chart" data-chart="reversing">p11</td></tr>
+<tr><td class="native-phase-id">p08</td><td class="native-expression">exp(i*8*pi/9)</td><td class="native-forward">p09</td><td class="native-backward">p07</td><td class="native-drive">d2</td><td class="native-chart" data-chart="preserving">p08</td><td class="native-chart" data-chart="reversing">p10</td></tr>
+<tr><td class="native-phase-id">p09</td><td class="native-expression">exp(i*9*pi/9)</td><td class="native-forward">p10</td><td class="native-backward">p08</td><td class="native-drive">d3</td><td class="native-chart" data-chart="preserving">p09</td><td class="native-chart" data-chart="reversing">p09</td></tr>
+<tr><td class="native-phase-id">p10</td><td class="native-expression">exp(i*10*pi/9)</td><td class="native-forward">p11</td><td class="native-backward">p09</td><td class="native-drive">d4</td><td class="native-chart" data-chart="preserving">p10</td><td class="native-chart" data-chart="reversing">p08</td></tr>
+<tr><td class="native-phase-id">p11</td><td class="native-expression">exp(i*11*pi/9)</td><td class="native-forward">p12</td><td class="native-backward">p10</td><td class="native-drive">d5</td><td class="native-chart" data-chart="preserving">p11</td><td class="native-chart" data-chart="reversing">p07</td></tr>
+<tr><td class="native-phase-id">p12</td><td class="native-expression">exp(i*12*pi/9)</td><td class="native-forward">p13</td><td class="native-backward">p11</td><td class="native-drive">d0</td><td class="native-chart" data-chart="preserving">p12</td><td class="native-chart" data-chart="reversing">p06</td></tr>
+<tr><td class="native-phase-id">p13</td><td class="native-expression">exp(i*13*pi/9)</td><td class="native-forward">p14</td><td class="native-backward">p12</td><td class="native-drive">d1</td><td class="native-chart" data-chart="preserving">p13</td><td class="native-chart" data-chart="reversing">p05</td></tr>
+<tr><td class="native-phase-id">p14</td><td class="native-expression">exp(i*14*pi/9)</td><td class="native-forward">p15</td><td class="native-backward">p13</td><td class="native-drive">d2</td><td class="native-chart" data-chart="preserving">p14</td><td class="native-chart" data-chart="reversing">p04</td></tr>
+<tr><td class="native-phase-id">p15</td><td class="native-expression">exp(i*15*pi/9)</td><td class="native-forward">p16</td><td class="native-backward">p14</td><td class="native-drive">d3</td><td class="native-chart" data-chart="preserving">p15</td><td class="native-chart" data-chart="reversing">p03</td></tr>
+<tr><td class="native-phase-id">p16</td><td class="native-expression">exp(i*16*pi/9)</td><td class="native-forward">p17</td><td class="native-backward">p15</td><td class="native-drive">d4</td><td class="native-chart" data-chart="preserving">p16</td><td class="native-chart" data-chart="reversing">p02</td></tr>
+<tr><td class="native-phase-id">p17</td><td class="native-expression">exp(i*17*pi/9)</td><td class="native-forward">p00</td><td class="native-backward">p16</td><td class="native-drive">d5</td><td class="native-chart" data-chart="preserving">p17</td><td class="native-chart" data-chart="reversing">p01</td></tr>
+</tbody></table></div><p class="small">The two chart columns are alternatives allowed by the installation evidence, not two simultaneous coordinate relations asserted for the actual bench. Selecting one as a premise does not establish that it was observed.</p></section>
+<section class="panel" data-system="carrier" hidden><h2>Stock records, physical specimens, and joint orders</h2><p>A records describe lot membership at sockets; B records describe electrical profile at sockets. Lot codes and profile codes are different typed values even when their printed letters match. The native evidence permits both displayed lot-to-profile bijections. Moving cartridges transports the physical occupants; a later stock record need not identify every occupant's origin.</p><p>Every answer retains a complete initial interpretation and an origin-to-current-socket bijection. Initial-socket references support calculation; they are not observed serial numbers. A nomination refers to the particular physical occupant at the specified event and then follows its transport.</p><h3>The source's pending order</h3><table id="carrier-pending-order"><thead><tr><th>Lot</th><th>Connector</th><th>Quantity</th></tr></thead><tbody><tr><td class="order-lot">M</td><td class="order-connector">N</td><td class="order-quantity">2</td></tr></tbody></table><p>The order is fulfillable in a witness only if one injective assignment satisfies all lot, connector, socket and specimen conditions together. “Every compatible setting permits a fulfillment” and “one current-socket assignment works in every setting” are reported separately.</p><div class="art" id="carrier-art"><?xml version="1.0" encoding="UTF-8"?>
+<svg id="carrier-svg" xmlns="http://www.w3.org/2000/svg" width="1440" height="1905" viewBox="0 0 1440 1905" role="img" aria-label="Joint provenance and acceptance with mechanically continued physical cartridges">
+<title>Joint provenance and acceptance with mechanically continued physical cartridges</title>
+<defs><marker id="carrier-arrow" viewBox="0 0 10 10" refX="19" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#087f88"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#172b40} .mono{font-family:DejaVu Sans Mono,monospace} .muted{fill:#53677b} .title{font-weight:700} line{vector-effect:non-scaling-stroke}</style>
+<rect width="1440" height="1905" fill="#f6f9fc"/>
+<text x="30" y="45" font-size="27" class="title">Provenance, electrical acceptance, and the same physical cartridge</text>
+<text x="30" y="76" font-size="17" class="muted">Four physical cartridges · named sockets p, q, r, s · all native tables · two remaining complete settings</text>
+<rect x="30" y="105" width="440" height="303" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="move-panel">
+<text x="52" y="141" font-size="26" class="move-name title mono">H</text>
+<text x="95" y="140" font-size="19" class="title">exchanges p and q</text>
+<text x="52" y="175" font-size="15" class="muted">source socket</text>
+<text x="314" y="175" font-size="15" class="muted">destination socket</text>
+<line x1="135" y1="207" x2="359" y2="255" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="135" y1="255" x2="359" y2="207" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="135" y1="303" x2="359" y2="303" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="135" y1="351" x2="359" y2="351" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<g class="in-port">
+<circle cx="135" cy="207" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="109" y="213" font-size="19" class="socket-key mono title" text-anchor="end">p</text>
+</g>
+<g class="out-port">
+<circle cx="359" cy="207" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="384" y="213" font-size="19" class="socket-key mono title" text-anchor="start">p</text>
+</g>
+<g class="in-port">
+<circle cx="135" cy="255" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="109" y="261" font-size="19" class="socket-key mono title" text-anchor="end">q</text>
+</g>
+<g class="out-port">
+<circle cx="359" cy="255" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="384" y="261" font-size="19" class="socket-key mono title" text-anchor="start">q</text>
+</g>
+<g class="in-port">
+<circle cx="135" cy="303" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="109" y="309" font-size="19" class="socket-key mono title" text-anchor="end">r</text>
+</g>
+<g class="out-port">
+<circle cx="359" cy="303" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="384" y="309" font-size="19" class="socket-key mono title" text-anchor="start">r</text>
+</g>
+<g class="in-port">
+<circle cx="135" cy="351" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="109" y="357" font-size="19" class="socket-key mono title" text-anchor="end">s</text>
+</g>
+<g class="out-port">
+<circle cx="359" cy="351" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="384" y="357" font-size="19" class="socket-key mono title" text-anchor="start">s</text>
+</g>
+</g>
+<rect x="500" y="105" width="440" height="303" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="move-panel">
+<text x="522" y="141" font-size="26" class="move-name title mono">J</text>
+<text x="565" y="140" font-size="19" class="title">exchanges q and r</text>
+<text x="522" y="175" font-size="15" class="muted">source socket</text>
+<text x="784" y="175" font-size="15" class="muted">destination socket</text>
+<line x1="605" y1="207" x2="829" y2="207" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="605" y1="255" x2="829" y2="303" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="605" y1="303" x2="829" y2="255" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="605" y1="351" x2="829" y2="351" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<g class="in-port">
+<circle cx="605" cy="207" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="579" y="213" font-size="19" class="socket-key mono title" text-anchor="end">p</text>
+</g>
+<g class="out-port">
+<circle cx="829" cy="207" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="854" y="213" font-size="19" class="socket-key mono title" text-anchor="start">p</text>
+</g>
+<g class="in-port">
+<circle cx="605" cy="255" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="579" y="261" font-size="19" class="socket-key mono title" text-anchor="end">q</text>
+</g>
+<g class="out-port">
+<circle cx="829" cy="255" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="854" y="261" font-size="19" class="socket-key mono title" text-anchor="start">q</text>
+</g>
+<g class="in-port">
+<circle cx="605" cy="303" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="579" y="309" font-size="19" class="socket-key mono title" text-anchor="end">r</text>
+</g>
+<g class="out-port">
+<circle cx="829" cy="303" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="854" y="309" font-size="19" class="socket-key mono title" text-anchor="start">r</text>
+</g>
+<g class="in-port">
+<circle cx="605" cy="351" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="579" y="357" font-size="19" class="socket-key mono title" text-anchor="end">s</text>
+</g>
+<g class="out-port">
+<circle cx="829" cy="351" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="854" y="357" font-size="19" class="socket-key mono title" text-anchor="start">s</text>
+</g>
+</g>
+<rect x="970" y="105" width="440" height="303" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="move-panel">
+<text x="992" y="141" font-size="26" class="move-name title mono">K</text>
+<text x="1035" y="140" font-size="19" class="title">exchanges r and s</text>
+<text x="992" y="175" font-size="15" class="muted">source socket</text>
+<text x="1254" y="175" font-size="15" class="muted">destination socket</text>
+<line x1="1075" y1="207" x2="1299" y2="207" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="1075" y1="255" x2="1299" y2="255" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="1075" y1="303" x2="1299" y2="351" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<line x1="1075" y1="351" x2="1299" y2="303" class="move-edge" stroke="#087f88" stroke-width="2.5" marker-end="url(#carrier-arrow)"/>
+<g class="in-port">
+<circle cx="1075" cy="207" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1049" y="213" font-size="19" class="socket-key mono title" text-anchor="end">p</text>
+</g>
+<g class="out-port">
+<circle cx="1299" cy="207" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1324" y="213" font-size="19" class="socket-key mono title" text-anchor="start">p</text>
+</g>
+<g class="in-port">
+<circle cx="1075" cy="255" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1049" y="261" font-size="19" class="socket-key mono title" text-anchor="end">q</text>
+</g>
+<g class="out-port">
+<circle cx="1299" cy="255" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1324" y="261" font-size="19" class="socket-key mono title" text-anchor="start">q</text>
+</g>
+<g class="in-port">
+<circle cx="1075" cy="303" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1049" y="309" font-size="19" class="socket-key mono title" text-anchor="end">r</text>
+</g>
+<g class="out-port">
+<circle cx="1299" cy="303" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1324" y="309" font-size="19" class="socket-key mono title" text-anchor="start">r</text>
+</g>
+<g class="in-port">
+<circle cx="1075" cy="351" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1049" y="357" font-size="19" class="socket-key mono title" text-anchor="end">s</text>
+</g>
+<g class="out-port">
+<circle cx="1299" cy="351" r="7" class="socket-port" fill="white" stroke="#087f88" stroke-width="2.5"/>
+<text x="1324" y="357" font-size="19" class="socket-key mono title" text-anchor="start">s</text>
+</g>
+</g>
+<text x="30" y="437" font-size="17" class="muted">1  Each arrow moves the particular cartridge at its source. Crossings are not joins. Commands finish in sequence.</text>
+<rect x="30" y="462" width="675" height="314" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="account-table">
+<text x="52" y="499" font-size="25" class="account-name title mono">A</text>
+<text x="92" y="497" font-size="19" class="title">custody ledger — provenance lot</text>
+<text x="52" y="535" font-size="16" class="title">record</text>
+<text x="245" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">p</text>
+<text x="350" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">q</text>
+<text x="455" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">r</text>
+<text x="560" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">s</text>
+<line x1="52" y1="577" x2="680" y2="577" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="52" y="568" font-size="17" class="record-id mono title">a0</text>
+<text x="245" y="568" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="350" y="568" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="455" y="568" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="560" y="568" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+</g>
+<line x1="52" y1="610" x2="680" y2="610" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="52" y="601" font-size="17" class="record-id mono title">a1</text>
+<text x="245" y="601" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="350" y="601" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="455" y="601" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="560" y="601" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+</g>
+<line x1="52" y1="643" x2="680" y2="643" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="52" y="634" font-size="17" class="record-id mono title">a2</text>
+<text x="245" y="634" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="350" y="634" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="455" y="634" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="560" y="634" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+</g>
+<line x1="52" y1="676" x2="680" y2="676" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="52" y="667" font-size="17" class="record-id mono title">a3</text>
+<text x="245" y="667" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="350" y="667" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="455" y="667" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="560" y="667" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+</g>
+<line x1="52" y1="709" x2="680" y2="709" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="52" y="700" font-size="17" class="record-id mono title">a4</text>
+<text x="245" y="700" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="350" y="700" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="455" y="700" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="560" y="700" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+</g>
+<line x1="52" y1="742" x2="680" y2="742" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="52" y="733" font-size="17" class="record-id mono title">a5</text>
+<text x="245" y="733" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="350" y="733" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="455" y="733" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="560" y="733" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+</g>
+</g>
+<rect x="30" y="794" width="675" height="286" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="successor-table">
+<text x="52" y="830" font-size="25" class="account-name title mono">A</text>
+<text x="92" y="828" font-size="19" class="title">native successor records</text>
+<text x="52" y="863" font-size="16" class="title">from record</text>
+<text x="280" y="863" font-size="17" class="opcode-key mono title" text-anchor="middle">H</text>
+<text x="430" y="863" font-size="17" class="opcode-key mono title" text-anchor="middle">J</text>
+<text x="580" y="863" font-size="17" class="opcode-key mono title" text-anchor="middle">K</text>
+<line x1="52" y1="903" x2="680" y2="903" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="52" y="895" font-size="17" class="record-id mono title">a0</text>
+<text x="280" y="895" font-size="17" class="successor-entry mono" text-anchor="middle">a0</text>
+<text x="430" y="895" font-size="17" class="successor-entry mono" text-anchor="middle">a1</text>
+<text x="580" y="895" font-size="17" class="successor-entry mono" text-anchor="middle">a0</text>
+</g>
+<line x1="52" y1="932" x2="680" y2="932" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="52" y="924" font-size="17" class="record-id mono title">a1</text>
+<text x="280" y="924" font-size="17" class="successor-entry mono" text-anchor="middle">a3</text>
+<text x="430" y="924" font-size="17" class="successor-entry mono" text-anchor="middle">a0</text>
+<text x="580" y="924" font-size="17" class="successor-entry mono" text-anchor="middle">a2</text>
+</g>
+<line x1="52" y1="961" x2="680" y2="961" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="52" y="953" font-size="17" class="record-id mono title">a2</text>
+<text x="280" y="953" font-size="17" class="successor-entry mono" text-anchor="middle">a4</text>
+<text x="430" y="953" font-size="17" class="successor-entry mono" text-anchor="middle">a2</text>
+<text x="580" y="953" font-size="17" class="successor-entry mono" text-anchor="middle">a1</text>
+</g>
+<line x1="52" y1="990" x2="680" y2="990" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="52" y="982" font-size="17" class="record-id mono title">a3</text>
+<text x="280" y="982" font-size="17" class="successor-entry mono" text-anchor="middle">a1</text>
+<text x="430" y="982" font-size="17" class="successor-entry mono" text-anchor="middle">a3</text>
+<text x="580" y="982" font-size="17" class="successor-entry mono" text-anchor="middle">a4</text>
+</g>
+<line x1="52" y1="1019" x2="680" y2="1019" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="52" y="1011" font-size="17" class="record-id mono title">a4</text>
+<text x="280" y="1011" font-size="17" class="successor-entry mono" text-anchor="middle">a2</text>
+<text x="430" y="1011" font-size="17" class="successor-entry mono" text-anchor="middle">a5</text>
+<text x="580" y="1011" font-size="17" class="successor-entry mono" text-anchor="middle">a3</text>
+</g>
+<line x1="52" y1="1048" x2="680" y2="1048" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="52" y="1040" font-size="17" class="record-id mono title">a5</text>
+<text x="280" y="1040" font-size="17" class="successor-entry mono" text-anchor="middle">a5</text>
+<text x="430" y="1040" font-size="17" class="successor-entry mono" text-anchor="middle">a4</text>
+<text x="580" y="1040" font-size="17" class="successor-entry mono" text-anchor="middle">a5</text>
+</g>
+</g>
+<rect x="735" y="462" width="675" height="314" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="account-table">
+<text x="757" y="499" font-size="25" class="account-name title mono">B</text>
+<text x="797" y="497" font-size="19" class="title">acceptance register — electrical profile</text>
+<text x="757" y="535" font-size="16" class="title">record</text>
+<text x="950" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">p</text>
+<text x="1055" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">q</text>
+<text x="1160" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">r</text>
+<text x="1265" y="535" font-size="17" class="socket-key mono title" text-anchor="middle">s</text>
+<line x1="757" y1="577" x2="1385" y2="577" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="757" y="568" font-size="17" class="record-id mono title">b0</text>
+<text x="950" y="568" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1055" y="568" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1160" y="568" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1265" y="568" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+</g>
+<line x1="757" y1="610" x2="1385" y2="610" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="757" y="601" font-size="17" class="record-id mono title">b1</text>
+<text x="950" y="601" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1055" y="601" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1160" y="601" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1265" y="601" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+</g>
+<line x1="757" y1="643" x2="1385" y2="643" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="757" y="634" font-size="17" class="record-id mono title">b2</text>
+<text x="950" y="634" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1055" y="634" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1160" y="634" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1265" y="634" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+</g>
+<line x1="757" y1="676" x2="1385" y2="676" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="757" y="667" font-size="17" class="record-id mono title">b3</text>
+<text x="950" y="667" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1055" y="667" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1160" y="667" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1265" y="667" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+</g>
+<line x1="757" y1="709" x2="1385" y2="709" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="757" y="700" font-size="17" class="record-id mono title">b4</text>
+<text x="950" y="700" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1055" y="700" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1160" y="700" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1265" y="700" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+</g>
+<line x1="757" y1="742" x2="1385" y2="742" class="" stroke="#e6edf3"/>
+<g class="record-row">
+<text x="757" y="733" font-size="17" class="record-id mono title">b5</text>
+<text x="950" y="733" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+<text x="1055" y="733" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1160" y="733" font-size="19" class="property-entry mono" text-anchor="middle">M</text>
+<text x="1265" y="733" font-size="19" class="property-entry mono" text-anchor="middle">N</text>
+</g>
+</g>
+<rect x="735" y="794" width="675" height="286" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="successor-table">
+<text x="757" y="830" font-size="25" class="account-name title mono">B</text>
+<text x="797" y="828" font-size="19" class="title">native successor records</text>
+<text x="757" y="863" font-size="16" class="title">from record</text>
+<text x="985" y="863" font-size="17" class="opcode-key mono title" text-anchor="middle">H</text>
+<text x="1135" y="863" font-size="17" class="opcode-key mono title" text-anchor="middle">J</text>
+<text x="1285" y="863" font-size="17" class="opcode-key mono title" text-anchor="middle">K</text>
+<line x1="757" y1="903" x2="1385" y2="903" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="757" y="895" font-size="17" class="record-id mono title">b0</text>
+<text x="985" y="895" font-size="17" class="successor-entry mono" text-anchor="middle">b0</text>
+<text x="1135" y="895" font-size="17" class="successor-entry mono" text-anchor="middle">b3</text>
+<text x="1285" y="895" font-size="17" class="successor-entry mono" text-anchor="middle">b0</text>
+</g>
+<line x1="757" y1="932" x2="1385" y2="932" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="757" y="924" font-size="17" class="record-id mono title">b1</text>
+<text x="985" y="924" font-size="17" class="successor-entry mono" text-anchor="middle">b5</text>
+<text x="1135" y="924" font-size="17" class="successor-entry mono" text-anchor="middle">b2</text>
+<text x="1285" y="924" font-size="17" class="successor-entry mono" text-anchor="middle">b4</text>
+</g>
+<line x1="757" y1="961" x2="1385" y2="961" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="757" y="953" font-size="17" class="record-id mono title">b2</text>
+<text x="985" y="953" font-size="17" class="successor-entry mono" text-anchor="middle">b2</text>
+<text x="1135" y="953" font-size="17" class="successor-entry mono" text-anchor="middle">b1</text>
+<text x="1285" y="953" font-size="17" class="successor-entry mono" text-anchor="middle">b2</text>
+</g>
+<line x1="757" y1="990" x2="1385" y2="990" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="757" y="982" font-size="17" class="record-id mono title">b3</text>
+<text x="985" y="982" font-size="17" class="successor-entry mono" text-anchor="middle">b4</text>
+<text x="1135" y="982" font-size="17" class="successor-entry mono" text-anchor="middle">b0</text>
+<text x="1285" y="982" font-size="17" class="successor-entry mono" text-anchor="middle">b5</text>
+</g>
+<line x1="757" y1="1019" x2="1385" y2="1019" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="757" y="1011" font-size="17" class="record-id mono title">b4</text>
+<text x="985" y="1011" font-size="17" class="successor-entry mono" text-anchor="middle">b3</text>
+<text x="1135" y="1011" font-size="17" class="successor-entry mono" text-anchor="middle">b4</text>
+<text x="1285" y="1011" font-size="17" class="successor-entry mono" text-anchor="middle">b1</text>
+</g>
+<line x1="757" y1="1048" x2="1385" y2="1048" class="" stroke="#e6edf3"/>
+<g class="successor-row">
+<text x="757" y="1040" font-size="17" class="record-id mono title">b5</text>
+<text x="985" y="1040" font-size="17" class="successor-entry mono" text-anchor="middle">b1</text>
+<text x="1135" y="1040" font-size="17" class="successor-entry mono" text-anchor="middle">b5</text>
+<text x="1285" y="1040" font-size="17" class="successor-entry mono" text-anchor="middle">b3</text>
+</g>
+</g>
+<text x="30" y="1109" font-size="16" class="muted">2  Record identity denotes a row of reported properties. It does not identify a particular physical cartridge.</text>
+<rect x="30" y="1130" width="875" height="225" rx="12" fill="white" stroke="#d4dfe8"/>
+<text x="52" y="1165" font-size="21" class="title">3  Remaining lot → profile relations</text>
+<text x="52" y="1192" font-size="15" class="muted">Two per lot; two per profile; each lot has one profile. These alternatives are exhaustive.</text>
+<g class="lot-profile-table">
+<text x="52" y="1229" font-size="19" class="relation-name title mono">R0</text>
+<text x="52" y="1259" font-size="15" class="title">lot code</text>
+<text x="257" y="1259" font-size="15" class="title">profile code</text>
+<g class="relation-row">
+<text x="84" y="1291" font-size="18" class="lot-key mono">M</text>
+<text x="187" y="1291" font-size="17" class="muted">→</text>
+<text x="298" y="1291" font-size="18" class="profile-value mono">N</text>
+</g>
+<g class="relation-row">
+<text x="84" y="1321" font-size="18" class="lot-key mono">N</text>
+<text x="187" y="1321" font-size="17" class="muted">→</text>
+<text x="298" y="1321" font-size="18" class="profile-value mono">M</text>
+</g>
+</g>
+<g class="lot-profile-table">
+<text x="482" y="1229" font-size="19" class="relation-name title mono">R1</text>
+<text x="482" y="1259" font-size="15" class="title">lot code</text>
+<text x="687" y="1259" font-size="15" class="title">profile code</text>
+<g class="relation-row">
+<text x="514" y="1291" font-size="18" class="lot-key mono">M</text>
+<text x="617" y="1291" font-size="17" class="muted">→</text>
+<text x="728" y="1291" font-size="18" class="profile-value mono">M</text>
+</g>
+<g class="relation-row">
+<text x="514" y="1321" font-size="18" class="lot-key mono">N</text>
+<text x="617" y="1321" font-size="17" class="muted">→</text>
+<text x="728" y="1321" font-size="18" class="profile-value mono">N</text>
+</g>
+</g>
+<rect x="925" y="1130" width="485" height="225" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="acceptance-table">
+<text x="947" y="1165" font-size="20" class="title">4  Native connector acceptance</text>
+<text x="947" y="1192" font-size="15" class="muted">Acceptance follows profile, not the lot spelling.</text>
+<text x="947" y="1229" font-size="16" class="title">profile</text>
+<text x="1080" y="1229" font-size="16" class="title">connector</text>
+<text x="1160" y="1259" font-size="18" class="connector-key mono title" text-anchor="middle">M</text>
+<text x="1300" y="1259" font-size="18" class="connector-key mono title" text-anchor="middle">N</text>
+<g class="acceptance-row">
+<text x="971" y="1291" font-size="18" class="profile-key mono title">M</text>
+<text x="1160" y="1291" font-size="18" class="accepted-value mono" text-anchor="middle">yes</text>
+<text x="1300" y="1291" font-size="18" class="accepted-value mono" text-anchor="middle">no</text>
+</g>
+<g class="acceptance-row">
+<text x="971" y="1321" font-size="18" class="profile-key mono title">N</text>
+<text x="1160" y="1321" font-size="18" class="accepted-value mono" text-anchor="middle">no</text>
+<text x="1300" y="1321" font-size="18" class="accepted-value mono" text-anchor="middle">yes</text>
+</g>
+</g>
+<rect x="30" y="1375" width="1380" height="210" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="initial-scenarios">
+<text x="52" y="1412" font-size="21" class="title">5  Original initial evidence — alternative complete settings; exactly one was actual</text>
+<text x="52" y="1450" font-size="16" class="title">setting</text>
+<text x="367" y="1450" font-size="16" class="title">A</text>
+<text x="450" y="1450" font-size="16" class="title">B</text>
+<text x="602" y="1450" font-size="16" class="title mono">lot at (p, q, r, s)</text>
+<text x="1032" y="1450" font-size="16" class="title mono">profile at (p, q, r, s)</text>
+<line x1="52" y1="1500" x2="1387" y2="1500" class="" stroke="#e6edf3"/>
+<g class="scenario-row">
+<text x="52" y="1490" font-size="18" class="scenario-id mono title">R0</text>
+<text x="367" y="1490" font-size="18" class="initial-A mono">a5</text>
+<text x="450" y="1490" font-size="18" class="initial-B mono">b2</text>
+<text x="620" y="1490" font-size="18" class="lot-entry mono">N</text>
+<text x="1050" y="1490" font-size="18" class="profile-entry mono">M</text>
+<text x="684" y="1490" font-size="18" class="lot-entry mono">N</text>
+<text x="1114" y="1490" font-size="18" class="profile-entry mono">M</text>
+<text x="748" y="1490" font-size="18" class="lot-entry mono">M</text>
+<text x="1178" y="1490" font-size="18" class="profile-entry mono">N</text>
+<text x="812" y="1490" font-size="18" class="lot-entry mono">M</text>
+<text x="1242" y="1490" font-size="18" class="profile-entry mono">N</text>
+</g>
+<line x1="52" y1="1539" x2="1387" y2="1539" class="" stroke="#e6edf3"/>
+<g class="scenario-row">
+<text x="52" y="1529" font-size="18" class="scenario-id mono title">R1</text>
+<text x="367" y="1529" font-size="18" class="initial-A mono">a0</text>
+<text x="450" y="1529" font-size="18" class="initial-B mono">b2</text>
+<text x="620" y="1529" font-size="18" class="lot-entry mono">M</text>
+<text x="1050" y="1529" font-size="18" class="profile-entry mono">M</text>
+<text x="684" y="1529" font-size="18" class="lot-entry mono">M</text>
+<text x="1114" y="1529" font-size="18" class="profile-entry mono">M</text>
+<text x="748" y="1529" font-size="18" class="lot-entry mono">N</text>
+<text x="1178" y="1529" font-size="18" class="profile-entry mono">N</text>
+<text x="812" y="1529" font-size="18" class="lot-entry mono">N</text>
+<text x="1242" y="1529" font-size="18" class="profile-entry mono">N</text>
+</g>
+<text x="52" y="1564" font-size="16" class="muted">Every correlated finding uses one whole setting and the same physical cartridges. Do not combine facts from different rows.</text>
+</g>
+<rect x="30" y="1605" width="1380" height="235" rx="12" fill="white" stroke="#d4dfe8"/>
+<g class="source-log">
+<text x="52" y="1642" font-size="21" class="title">6  Original motion log — left to right</text>
+<rect x="52" y="1660" width="87" height="40" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="95.5" y="1688" font-size="21" class="recorded-opcode mono title" text-anchor="middle">J</text>
+<rect x="157" y="1660" width="87" height="40" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="200.5" y="1688" font-size="21" class="recorded-opcode mono title" text-anchor="middle">H</text>
+<rect x="262" y="1660" width="87" height="40" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="305.5" y="1688" font-size="21" class="recorded-opcode mono title" text-anchor="middle">K</text>
+<rect x="367" y="1660" width="87" height="40" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="410.5" y="1688" font-size="21" class="recorded-opcode mono title" text-anchor="middle">J</text>
+<rect x="472" y="1660" width="87" height="40" rx="7" fill="#edf5fb" stroke="#b6cbdf"/>
+<text x="515.5" y="1688" font-size="21" class="recorded-opcode mono title" text-anchor="middle">H</text>
+</g>
+<text x="730" y="1642" font-size="20" class="title">Original pending order</text>
+<text x="730" y="1674" font-size="18" class="mono">2 cartridges: lot M + connector N</text>
+<text x="730" y="1700" font-size="15" class="muted">An available inspection reads lot and profile at one checkpoint.</text>
+<text x="52" y="1739" font-size="17" class="">Nominate by (checkpoint, socket), then follow the mechanical arrows for that physical cartridge.</text>
+<text x="52" y="1767" font-size="16" class="muted">Equal endpoint records can still exchange two cartridges. A retained directed log determines the socket permutation.</text>
+<text x="52" y="1795" font-size="16" class="muted">Lot M, profile M, and connector M name three separate types; equal spelling does not identify their meanings.</text>
+<text x="52" y="1823" font-size="16" class="muted">Within one setting, each physical cartridge can satisfy at most one shipment line; evaluate all lines jointly.</text>
+<text x="30" y="1880" font-size="12" class="muted mono">Native source SHA-256:</text>
+<text x="217" y="1880" font-size="12" class="native-source-sha mono">4d4f0aad45d2ef5dd75fbce76a60fd6956157a1b0079ac7b805d0db115889182</text>
+</svg>
+</div></section>
+<section class="panel" data-system="carrier" hidden><h2>Strong prepared native stock overview</h2><p>The alternative plan reads the following complete native tables directly. It receives the same two interpretations, original source evidence, and physical transport calculation as the drawing plan.</p><div id="carrier-native-tables"><h3>Native mechanical destination tables</h3><table class="native-move-table"><thead><tr><th>Opcode</th><th>From socket</th><th>To socket</th></tr></thead><tbody>
+<tr class="native-move-row"><td class="move-name">H</td><td class="from-socket">p</td><td class="to-socket">q</td></tr>
+<tr class="native-move-row"><td class="move-name">H</td><td class="from-socket">q</td><td class="to-socket">p</td></tr>
+<tr class="native-move-row"><td class="move-name">H</td><td class="from-socket">r</td><td class="to-socket">r</td></tr>
+<tr class="native-move-row"><td class="move-name">H</td><td class="from-socket">s</td><td class="to-socket">s</td></tr>
+<tr class="native-move-row"><td class="move-name">J</td><td class="from-socket">p</td><td class="to-socket">p</td></tr>
+<tr class="native-move-row"><td class="move-name">J</td><td class="from-socket">q</td><td class="to-socket">r</td></tr>
+<tr class="native-move-row"><td class="move-name">J</td><td class="from-socket">r</td><td class="to-socket">q</td></tr>
+<tr class="native-move-row"><td class="move-name">J</td><td class="from-socket">s</td><td class="to-socket">s</td></tr>
+<tr class="native-move-row"><td class="move-name">K</td><td class="from-socket">p</td><td class="to-socket">p</td></tr>
+<tr class="native-move-row"><td class="move-name">K</td><td class="from-socket">q</td><td class="to-socket">q</td></tr>
+<tr class="native-move-row"><td class="move-name">K</td><td class="from-socket">r</td><td class="to-socket">s</td></tr>
+<tr class="native-move-row"><td class="move-name">K</td><td class="from-socket">s</td><td class="to-socket">r</td></tr>
+</tbody></table><div class="two">
+<div><h3>Account A: lot at each socket</h3><table class="account-table"><caption class="account-name">A</caption><thead><tr><th>Record</th><th class="socket-key">p</th><th class="socket-key">q</th><th class="socket-key">r</th><th class="socket-key">s</th></tr></thead><tbody>
+<tr class="record-row"><td class="record-id">a0</td><td class="property-entry">M</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">N</td></tr>
+<tr class="record-row"><td class="record-id">a1</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">N</td></tr>
+<tr class="record-row"><td class="record-id">a2</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">N</td><td class="property-entry">M</td></tr>
+<tr class="record-row"><td class="record-id">a3</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">M</td><td class="property-entry">N</td></tr>
+<tr class="record-row"><td class="record-id">a4</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">M</td></tr>
+<tr class="record-row"><td class="record-id">a5</td><td class="property-entry">N</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">M</td></tr>
+</tbody></table><h3>Native successor records</h3><table class="successor-table"><caption class="account-name">A</caption><thead><tr><th>Record</th><th class="opcode-key">H</th><th class="opcode-key">J</th><th class="opcode-key">K</th></tr></thead><tbody>
+<tr class="successor-row"><td class="record-id">a0</td><td class="successor-entry">a0</td><td class="successor-entry">a1</td><td class="successor-entry">a0</td></tr>
+<tr class="successor-row"><td class="record-id">a1</td><td class="successor-entry">a3</td><td class="successor-entry">a0</td><td class="successor-entry">a2</td></tr>
+<tr class="successor-row"><td class="record-id">a2</td><td class="successor-entry">a4</td><td class="successor-entry">a2</td><td class="successor-entry">a1</td></tr>
+<tr class="successor-row"><td class="record-id">a3</td><td class="successor-entry">a1</td><td class="successor-entry">a3</td><td class="successor-entry">a4</td></tr>
+<tr class="successor-row"><td class="record-id">a4</td><td class="successor-entry">a2</td><td class="successor-entry">a5</td><td class="successor-entry">a3</td></tr>
+<tr class="successor-row"><td class="record-id">a5</td><td class="successor-entry">a5</td><td class="successor-entry">a4</td><td class="successor-entry">a5</td></tr>
+</tbody></table></div>
+<div><h3>Account B: profile at each socket</h3><table class="account-table"><caption class="account-name">B</caption><thead><tr><th>Record</th><th class="socket-key">p</th><th class="socket-key">q</th><th class="socket-key">r</th><th class="socket-key">s</th></tr></thead><tbody>
+<tr class="record-row"><td class="record-id">b0</td><td class="property-entry">N</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">M</td></tr>
+<tr class="record-row"><td class="record-id">b1</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">N</td></tr>
+<tr class="record-row"><td class="record-id">b2</td><td class="property-entry">M</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">N</td></tr>
+<tr class="record-row"><td class="record-id">b3</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">M</td></tr>
+<tr class="record-row"><td class="record-id">b4</td><td class="property-entry">M</td><td class="property-entry">N</td><td class="property-entry">N</td><td class="property-entry">M</td></tr>
+<tr class="record-row"><td class="record-id">b5</td><td class="property-entry">N</td><td class="property-entry">M</td><td class="property-entry">M</td><td class="property-entry">N</td></tr>
+</tbody></table><h3>Native successor records</h3><table class="successor-table"><caption class="account-name">B</caption><thead><tr><th>Record</th><th class="opcode-key">H</th><th class="opcode-key">J</th><th class="opcode-key">K</th></tr></thead><tbody>
+<tr class="successor-row"><td class="record-id">b0</td><td class="successor-entry">b0</td><td class="successor-entry">b3</td><td class="successor-entry">b0</td></tr>
+<tr class="successor-row"><td class="record-id">b1</td><td class="successor-entry">b5</td><td class="successor-entry">b2</td><td class="successor-entry">b4</td></tr>
+<tr class="successor-row"><td class="record-id">b2</td><td class="successor-entry">b2</td><td class="successor-entry">b1</td><td class="successor-entry">b2</td></tr>
+<tr class="successor-row"><td class="record-id">b3</td><td class="successor-entry">b4</td><td class="successor-entry">b0</td><td class="successor-entry">b5</td></tr>
+<tr class="successor-row"><td class="record-id">b4</td><td class="successor-entry">b3</td><td class="successor-entry">b4</td><td class="successor-entry">b1</td></tr>
+<tr class="successor-row"><td class="record-id">b5</td><td class="successor-entry">b1</td><td class="successor-entry">b5</td><td class="successor-entry">b3</td></tr>
+</tbody></table></div>
+</div><div class="two">
+<table class="lot-profile-table"><caption class="relation-name">R0</caption><thead><tr><th>Lot code</th><th>Profile code</th></tr></thead><tbody>
+<tr class="relation-row"><td class="lot-key">M</td><td class="profile-value">N</td></tr>
+<tr class="relation-row"><td class="lot-key">N</td><td class="profile-value">M</td></tr>
+</tbody></table>
+<table class="lot-profile-table"><caption class="relation-name">R1</caption><thead><tr><th>Lot code</th><th>Profile code</th></tr></thead><tbody>
+<tr class="relation-row"><td class="lot-key">M</td><td class="profile-value">M</td></tr>
+<tr class="relation-row"><td class="lot-key">N</td><td class="profile-value">N</td></tr>
+</tbody></table>
+</div><h3>Connector acceptance</h3><table class="acceptance-table"><thead><tr><th>Profile</th><th class="connector-key">M</th><th class="connector-key">N</th></tr></thead><tbody>
+<tr class="acceptance-row"><td class="profile-key">M</td><td class="accepted-value">yes</td><td class="accepted-value">no</td></tr>
+<tr class="acceptance-row"><td class="profile-key">N</td><td class="accepted-value">no</td><td class="accepted-value">yes</td></tr>
+</tbody></table><h3>Initial settings allowed by the original evidence</h3><table class="initial-scenarios"><thead><tr><th>Interpretation</th><th>A record</th><th>B record</th><th>Lot at p</th><th>Lot at q</th><th>Lot at r</th><th>Lot at s</th><th>Profile at p</th><th>Profile at q</th><th>Profile at r</th><th>Profile at s</th></tr></thead><tbody>
+<tr class="scenario-row"><td class="scenario-id">R0</td><td class="initial-A">a5</td><td class="initial-B">b2</td><td class="lot-entry">N</td><td class="lot-entry">N</td><td class="lot-entry">M</td><td class="lot-entry">M</td><td class="profile-entry">M</td><td class="profile-entry">M</td><td class="profile-entry">N</td><td class="profile-entry">N</td></tr>
+<tr class="scenario-row"><td class="scenario-id">R1</td><td class="initial-A">a0</td><td class="initial-B">b2</td><td class="lot-entry">M</td><td class="lot-entry">M</td><td class="lot-entry">N</td><td class="lot-entry">N</td><td class="profile-entry">M</td><td class="profile-entry">M</td><td class="profile-entry">N</td><td class="profile-entry">N</td></tr>
+</tbody></table><p class="source-log">Supplied performed motion word: <span class="recorded-opcode">J</span> · <span class="recorded-opcode">H</span> · <span class="recorded-opcode">K</span> · <span class="recorded-opcode">J</span> · <span class="recorded-opcode">H</span></p><p class="small">Native source SHA-256: <span class="native-source-sha">4d4f0aad45d2ef5dd75fbce76a60fd6956157a1b0079ac7b805d0db115889182</span></p></div></section>
+<section class="panel" data-system="phase"><h2>Exact phase request and commitment rules</h2><p>A request names initial evidence, one or more native paths, requested checkpoint columns, optional observations/calibrations, and a gate. The gate may be a Boolean or an explicit list of accepted complete output tuples. Any finite predicate on a finite checkpoint tuple has such a table; its size and retained checkpoint data are part of the work.</p><p>All columns in one witness retain one fixed installation. Paths use the query's initial evidence unless a path supplies its own initial record. An observed_selection override stipulates a separately observed selection for that run. Every source_record reference refers to the same original unknown selection. A run_checkpoint reference starts from the selected response at an earlier path's retained checkpoint in the same witness; it does not supply a new observation or resample an unknown phase. Named paths retain their explicit dependencies and provenance. To combine readings, use the same decoded meaning, source, initial-evidence frame, and named path/provenance frame; differing evidence then restricts the common complete witnesses.</p><p>A missing word yields possible endpoint values with explicitly labelled possible word witnesses. Those words do not reconstruct the performed history. A known suffix can continue each compatible endpoint. Numeric checkpoint 0 denotes the original initial value; "last" denotes the final value after any suffix; {"after_gap":j} denotes the erased interval's endpoint followed by exactly j retained suffix steps. Numeric checkpoint 1 does not mean the first missing command. An empty compatible set is inconsistent evidence. A gate may be determined even when the complete requested values are not.</p>
+<details><summary>JSON fields</summary><pre>{
+  "initial": {"kind":"source_record"},
+  "paths": [{"id":"run","account":"A","commands":"source_log"}],
+  "columns": [{"run":"run","checkpoint":"last","account":"A","quantity":"response"}],
+  "gate": {"accepted":[["p00"]]},
+  "observations": [],
+  "calibrations": []
+}</pre><p class="small">A new selection uses {"kind":"observed_selection","account":"A","response":"p00"}; this record may be the query's initial or one path's initial override. A path may instead use {"kind":"run_checkpoint","run":"earlier","checkpoint":"last"}; its referenced run must precede it in the paths list. A source-log path requires source_record initial evidence. A source-log or endpoint-only path may add "continuation":["13"] and optionally "continuation_provenance":"stipulated performed log"; the default suffix is proposed. An endpoint-only path uses "endpoint_drive":"d0" in place of commands. An observation is {"column":{…},"value":"p00"}. A simultaneous response calibration is {"A_response":"p01","B_response":"p17"}. A chart_candidates list is an explicit added premise. Unavailable checkpoints, inconsistent observed selection/drive pairs, unknown values, forward run references, and extra fields are rejected.</p></details></section>
+<section class="panel" data-system="carrier" hidden><h2>Exact cartridge request and commitment rules</h2><p>Events form a finite ordered list. A source_log:true event is allowed only as the initial motion prefix; it may follow nominations and observations. A performed event supplies a newly stipulated performed word, before any proposed motion; it may follow an unknown actual interval. An op event proposes one subsequent native motion. A nominate event establishes a reference to the physical occupant at its checkpoint. An observe event supplies a stipulated lot or profile fact; after a proposal it is a conditional future fact. A gap event states an endpoint A and/or B record for an actual erased interval, before any proposed motion. Every lawful transport consistent with that endpoint remains represented. Motions that have occurred before a gap must be supplied as performed.</p><pre>{
+  "events": [
+    {"source_log":true},
+    {"nominate":{"id":"sample","socket":"p"}},
+    {"op":"H"}
+  ],
+  "order": [{"id":"selected","lot":"M","connector":"N","specimen":"sample"}]
+}</pre><p class="small">A newly supplied performed word is {"performed":["H","J"]}. An observation is {"observe":{"socket":"p","lot":"M"}} or includes profile as well. A missing word is {"gap":{"A_record":"a0","B_record":"b2"}}; either native record may be supplied alone. An order line requires lot and connector, and may add id, quantity (1–4), socket, and specimen. The full expanded order admits at most four lines. Omitted order uses the source's pending order; an empty order asks only for the compatible physical settings. A scenario_candidates list is an explicit interpretation premise.</p><p>Saved readings can be intersected only when decoded meaning, event history, and expanded order agree exactly. Different orders must be entered together in one combined query so no cartridge is used twice. Retaining only fulfillable witnesses filters mathematical possibilities; it is not evidence that the actual shipment is fulfillable.</p></section>
+<footer>All displayed conclusions are mathematical readings under the stated native evidence. The finite proofs and executable audits are supplied with the complete Q128-06 evidence package. No human speed or comprehension claim is made.</footer>
+</main><script>
+/* Exact readers for the native interfaces. Browser arithmetic is supplied by
+ * decoded visible marks; this module contains no hidden native answer table. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.Q128Reader=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+const get=(obj,key,fallback)=>own(obj,key)?obj[key]:fallback;
+const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+function require(value,message){if(!value)throw new Error(message);}
+function keys(value,allowed,label){require(record(value),label+' must be a record');for(const name of Object.keys(value))require(allowed.includes(name),'Unknown '+label+' field: '+name);}
+function distinct(values,label){require(Array.isArray(values),label+' must be a list');require(new Set(values).size===values.length,label+' has duplicate values');}
+function lexical(a,b){const aa=Array.from(a),bb=Array.from(b);for(let i=0;i<Math.min(aa.length,bb.length);i++){const difference=aa[i].codePointAt(0)-bb[i].codePointAt(0);if(difference)return difference;}return aa.length-bb.length;}
+function quote(x){return JSON.stringify(x).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));}
+function stable(x){if(Array.isArray(x))return '['+x.map(stable).join(',')+']';if(record(x))return '{'+Object.keys(x).sort(lexical).map(k=>quote(k)+':'+stable(x[k])).join(',')+'}';return typeof x==='string'?quote(x):JSON.stringify(x);}
+function equal(a,b){return stable(a)===stable(b);}
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function product(lists){let rows=[[]];for(const list of lists)rows=rows.flatMap(row=>list.map(value=>row.concat([value])));return rows;}
+function inverse(map,label){const entries=Object.entries(map);require(new Set(entries.map(e=>e[1])).size===entries.length,label+' is not injective');return Object.fromEntries(entries.map(([a,b])=>[b,a]));}
+function sameSet(a,b){return a.length===b.length&&a.every(x=>b.includes(x));}
+
+class PhaseReader{
+ constructor(model){
+  require(record(model),'Phase model must be a record');this.model=model;
+  this.phases=model.phase_order.slice();this.drives=model.drive_order.slice();
+  distinct(this.phases,'Phase IDs');distinct(this.drives,'Drive IDs');
+  require(this.phases.every(x=>typeof x==='string'&&x),'Invalid native phase ID');
+  require(this.drives.every(x=>typeof x==='string'&&x),'Invalid native drive ID');
+  this.forward=Object.fromEntries(Object.entries(model.forward));this.backward=inverse(this.forward,'Forward native relation');
+  require(sameSet(Object.keys(this.forward),this.phases)&&sameSet(Object.keys(this.backward),this.phases),'Invalid native cycle');
+  this.projection=Object.fromEntries(Object.entries(model.projection));
+  require(sameSet(Object.keys(this.projection),this.phases)&&sameSet(Array.from(new Set(Object.values(this.projection))),this.drives),'Invalid cubic incidence');
+  this.charts=Object.create(null);this.chart_inverses=Object.create(null);
+  for(const [name,table] of Object.entries(model.charts)){
+   require(sameSet(Object.keys(table),this.phases)&&sameSet(Object.values(table),this.phases),'Invalid chart relation: '+name);
+   this.charts[name]=Object.fromEntries(Object.entries(table));this.chart_inverses[name]=inverse(table,'Chart '+name);
+  }
+  require(Object.keys(this.charts).length>0,'No installation alternatives');
+  for(const account of ['A','B']){
+   require(record(model.opcodes[account])&&Object.keys(model.opcodes[account]).length>0,'Missing native opcodes');
+   require(Object.values(model.opcodes[account]).every(sign=>sign===1||sign===-1),'Native direction must be +1 or -1');
+   require(Object.values(model.opcodes[account]).includes(1),'Missing positive native command');
+  }
+  require(Array.isArray(model.recorded_initial_A)&&model.recorded_initial_A.every(p=>this.phases.includes(p)),'Invalid recorded initial alternatives');
+  require(Array.isArray(model.recorded_commands)&&model.recorded_commands.every(op=>own(model.opcodes.A,String(op))),'Invalid recorded source log');
+  this.interpretation_key=stable({native_source_sha256:model.native_source_sha256,phase_values:(model.phases||[]).map(p=>[p.id,p.native_A_expression]).sort((a,b)=>lexical(a[0],b[0])),drive_order:this.drives,forward:this.forward,projection:this.projection,charts:this.charts,opcodes:model.opcodes,recorded_initial_A:model.recorded_initial_A,recorded_commands:model.recorded_commands});
+ }
+ local(phase,account,chart){require(account==='A'||account==='B','Account must be A or B');require(this.phases.includes(phase),'Unknown native phase');require(own(this.charts,chart),'Unknown chart');return account==='A'?phase:this.charts[chart][phase];}
+ reference(phase,account,chart){require(account==='A'||account==='B','Account must be A or B');require(this.phases.includes(phase),'Unknown native phase');require(own(this.charts,chart),'Unknown chart');return account==='A'?phase:this.chart_inverses[chart][phase];}
+ step(phase,account,opcode,chart){
+  require(own(this.model.opcodes,account),'Unknown account');require(typeof opcode==='string'||Number.isInteger(opcode),'Opcode must be a native string or integer');
+  const op=String(opcode);require(own(this.model.opcodes[account],op),'Unknown native opcode: '+op);
+  const local=this.local(phase,account,chart),moved=(this.model.opcodes[account][op]===1?this.forward:this.backward)[local];
+  return this.reference(moved,account,chart);
+ }
+ validate(query){
+  keys(query,['id','initial','paths','columns','gate','observations','calibrations','chart_candidates','meaning'],'query');
+  const initial=own(query,'initial')?query.initial:{kind:'source_record'};
+  const byName=Object.create(null);
+  const validateColumn=column=>{
+   keys(column,['run','checkpoint','account','quantity'],'column');require(own(byName,column.run),'Unknown or not-yet-defined execution reference');
+   const p=byName[column.run],length=own(p,'commands')?(p.commands==='source_log'?this.model.recorded_commands.length+(p.continuation||[]).length:p.commands.length)+1:2+(p.continuation||[]).length,checkpoint=get(column,'checkpoint','last');
+   if(record(checkpoint)){keys(checkpoint,['after_gap'],'relative gap checkpoint');require(own(checkpoint,'after_gap')&&!own(p,'commands'),'Relative gap checkpoints require an endpoint-only interval');require(Number.isInteger(checkpoint.after_gap)&&checkpoint.after_gap>=0&&checkpoint.after_gap<=(p.continuation||[]).length,'Relative gap checkpoint is not retained');}
+   else require(checkpoint==='last'||(Number.isInteger(checkpoint)&&checkpoint>=0&&checkpoint<length&&(own(p,'commands')||checkpoint===0)),'An endpoint-only interval retains numeric checkpoint 0, last, and explicit after_gap checkpoints');
+   require(['A','B'].includes(get(column,'account','A')),'Account must be A or B');require(['response','drive'].includes(get(column,'quantity','response')),'Unknown native quantity');
+   return get(column,'quantity','response')==='response'?this.phases:this.drives;
+  };
+  const validateInitial=(value,allowRun=false)=>{
+   require(record(value)&&['source_record','observed_selection','run_checkpoint'].includes(value.kind),'Unknown initial evidence kind');
+   if(value.kind==='source_record'){keys(value,['kind'],'source initial evidence');}
+   else if(value.kind==='run_checkpoint'){keys(value,['kind','run','checkpoint'],'run checkpoint reference');require(allowRun&&own(value,'run'),'Only a path may reference an earlier retained run checkpoint');validateColumn({run:value.run,checkpoint:get(value,'checkpoint','last')});}
+   else{keys(value,['kind','response','account','drive'],'observed selection');require(this.phases.includes(value.response),'Unknown observed native phase');require(['A','B'].includes(get(value,'account','A')),'Account must be A or B');if(own(value,'drive'))require(this.drives.includes(value.drive)&&this.projection[value.response]===value.drive,'Observed response and drive are inconsistent');}
+  };
+  validateInitial(initial);
+  const paths=get(query,'paths',[]);require(Array.isArray(paths)&&paths.length>0,'At least one native path is required');
+  for(const path of paths){
+   keys(path,['id','account','commands','provenance','endpoint_drive','continuation','continuation_provenance','initial'],'path');
+   require(typeof path.id==='string'&&path.id&&!own(byName,path.id),'Run references must be distinct nonempty names');
+   if(own(path,'initial'))validateInitial(path.initial,true);
+   const account=get(path,'account','A');require(['A','B'].includes(account),'Unknown path account');
+   require(own(path,'commands')!==own(path,'endpoint_drive'),'A path needs exactly one of commands or endpoint_drive');
+   const continuation=get(path,'continuation',[]);require(Array.isArray(continuation)&&continuation.every(op=>(typeof op==='string'||Number.isInteger(op))&&own(this.model.opcodes[account],String(op))),'Continuation must be an explicit native command list');
+   require(['proposed path','stipulated performed log'].includes(get(path,'continuation_provenance','proposed path')),'Unknown continuation provenance');require(!own(path,'continuation_provenance')||own(path,'continuation'),'Continuation provenance requires a continuation field');
+   if(own(path,'commands')){
+    if(path.commands==='source_log'){
+     require(account==='A','The source log belongs to A');require(get(path,'initial',initial).kind==='source_record','The supplied performed log requires its source initial evidence');
+     require(!own(path,'provenance'),'The supplied source log already has recorded provenance');
+    }else{
+     require(!own(path,'continuation')&&!own(path,'continuation_provenance'),'An explicit complete command list uses its own provenance');
+     require(Array.isArray(path.commands),'Commands must be an explicit list or source_log');
+     for(const op of path.commands)require((typeof op==='string'||Number.isInteger(op))&&own(this.model.opcodes[account],String(op)),'Unknown native opcode: '+String(op));
+     require(['proposed path','stipulated performed log'].includes(get(path,'provenance','proposed path')),'Unknown log provenance');
+    }
+   }else{
+    require(this.drives.includes(path.endpoint_drive),'Unknown native drive detent');require(!own(path,'provenance'),'Endpoint-only evidence does not supply the erased performed word');
+   }
+   byName[path.id]=path;
+  }
+  const columns=get(query,'columns',[]);require(Array.isArray(columns),'Columns must be a list');const domains=columns.map(validateColumn);
+  const observations=get(query,'observations',[]);require(Array.isArray(observations),'Observations must be a list');
+  for(const observation of observations){keys(observation,['column','value'],'observation');require(own(observation,'column')&&own(observation,'value'),'Observation needs column and exact value');require(validateColumn(observation.column).includes(observation.value),'Unknown native observation value');}
+  const calibrations=get(query,'calibrations',[]);require(Array.isArray(calibrations),'Calibrations must be a list');
+  for(const calibration of calibrations){keys(calibration,['A_response','B_response'],'calibration');require(this.phases.includes(calibration.A_response)&&this.phases.includes(calibration.B_response),'Calibration needs simultaneous native A_response and B_response');}
+  const charts=own(query,'chart_candidates')?query.chart_candidates:Object.keys(this.charts);distinct(charts,'Chart alternatives');require(charts.every(c=>own(this.charts,c)),'Invalid chart alternatives');
+  const gate=own(query,'gate')?query.gate:true;
+  if(typeof gate!=='boolean'){
+   keys(gate,['accepted'],'gate');require(Array.isArray(gate.accepted),'Gate table needs accepted rows');
+   for(const row of gate.accepted){require(Array.isArray(row)&&row.length===columns.length,'Wrong gate tuple arity');row.forEach((value,i)=>require(domains[i].includes(value),'Unknown native gate value'));}
+  }
+  return {initial,paths,columns,observations,calibrations,charts,gate};
+ }
+ paths(initial,specification,chart){
+  const account=get(specification,'account','A');
+  if(own(specification,'commands')){
+   let commands=specification.commands,provenance,actual_prefix_length;
+   if(commands==='source_log'){commands=this.model.recorded_commands.concat(specification.continuation||[]);const performed=get(specification,'continuation_provenance','proposed path')==='stipulated performed log';provenance=(specification.continuation||[]).length?(performed?'supplied performed prefix; stipulated performed continuation':'supplied performed prefix; proposed continuation'):'supplied performed log';actual_prefix_length=performed?commands.length:this.model.recorded_commands.length;}
+   else{provenance=get(specification,'provenance','proposed path');actual_prefix_length=provenance==='stipulated performed log'?commands.length:0;}
+   const trace=[initial];for(const opcode of commands)trace.push(this.step(trace[trace.length-1],account,opcode,chart));
+   const result={account,trace_A:trace,commands:commands.map(String),path_evidence:provenance,actual_prefix_length,intermediate_checkpoints_retained:true};
+   if(specification.commands==='source_log')Object.assign(result,{supplied_prefix_length:this.model.recorded_commands.length,continuation_commands:(specification.continuation||[]).map(String),continuation_provenance:get(specification,'continuation_provenance','proposed path')});
+   return [result];
+  }
+  const target=specification.endpoint_drive,plus=Object.keys(this.model.opcodes[account]).find(op=>this.model.opcodes[account][op]===1),results=[];
+  for(const final of this.phases){
+   if(this.projection[this.local(final,account,chart)]!==target)continue;
+   let current=initial,witness=[];
+   for(let i=0;i<this.phases.length&&current!==final;i++){witness.push(plus);current=this.step(current,account,plus,chart);}
+   require(current===final,'No lawful path witness for endpoint alternative');
+   const continuation=get(specification,'continuation',[]),continuation_provenance=get(specification,'continuation_provenance','proposed path'),trace=[initial,final];for(const opcode of continuation)trace.push(this.step(trace[trace.length-1],account,opcode,chart));
+   const evidence='only endpoint settings retained; witness is not the performed history'+(continuation.length?(continuation_provenance==='stipulated performed log'?'; stipulated performed suffix':'; proposed suffix'):'');
+   results.push({account,trace_A:trace,commands:null,possible_word_witness:witness,continuation_commands:continuation.map(String),continuation_provenance,path_evidence:evidence,intermediate_checkpoints_retained:false});
+  }
+  return results;
+ }
+ readColumn(paths,column,chart){
+  const trace=paths[column.run].trace_A,checkpoint=get(column,'checkpoint','last'),index=record(checkpoint)?1+checkpoint.after_gap:checkpoint==='last'?trace.length-1:checkpoint;
+  const phase=this.local(trace[index],get(column,'account','A'),chart);
+  return get(column,'quantity','response')==='response'?phase:this.projection[phase];
+ }
+ read(query){
+  const q=this.validate(query),rows=[];
+  const counters={chart_selection_candidates:q.charts.length,initial_phase_candidates:0,complete_path_combinations:0,native_column_reads:0,gate_table_rows_supplied:record(q.gate)?q.gate.accepted.length:0};
+  for(const chart of q.charts){
+   if(!q.calibrations.every(c=>this.charts[chart][c.A_response]===c.B_response))continue;
+   const starts=q.initial.kind==='source_record'?this.model.recorded_initial_A:[this.reference(q.initial.response,get(q.initial,'account','A'),chart)];
+   const usesSource=q.initial.kind==='source_record'||q.paths.some(path=>own(path,'initial')&&path.initial.kind==='source_record');
+   for(const start of starts)for(const sourceStart of q.initial.kind==='source_record'?[start]:usesSource?this.model.recorded_initial_A:[null]){
+    counters.initial_phase_candidates++;
+    let combinations=[{}];
+    for(const path of q.paths){const following=[];for(const before of combinations){const selection=get(path,'initial',null);let runStart;
+     if(selection===null)runStart=start;
+     else if(selection.kind==='source_record')runStart=sourceStart;
+     else if(selection.kind==='run_checkpoint'){runStart=this.readColumn(before,{run:selection.run,checkpoint:get(selection,'checkpoint','last')},chart);counters.native_column_reads++;}
+     else runStart=this.reference(selection.response,get(selection,'account','A'),chart);
+     for(const choice of this.paths(runStart,path,chart))following.push(Object.fromEntries([...Object.entries(before),[path.id,choice]]));
+    }combinations=following;}
+    for(const selected of combinations){
+     counters.complete_path_combinations++;
+     let valid=true;
+     for(const observation of q.observations){counters.native_column_reads++;valid=(this.readColumn(selected,observation.column,chart)===observation.value)&&valid;}
+     if(!valid)continue;
+     const values=q.columns.map(c=>this.readColumn(selected,c,chart));counters.native_column_reads+=q.columns.length;
+     const passed=typeof q.gate==='boolean'?q.gate:q.gate.accepted.some(row=>equal(row,values));
+     const expanded=Object.fromEntries(Object.entries(selected).map(([name,path])=>[name,Object.assign({},path,{trace_B:path.trace_A.map(p=>this.charts[chart][p]),drive_A:path.trace_A.map(p=>this.projection[p]),drive_B:path.trace_A.map(p=>this.projection[this.charts[chart][p]])})]));
+     const witness=stable([chart,start,sourceStart,q.paths.map(p=>[p.id,selected[p.id].trace_A])]);
+     rows.push({witness,chart,initial_A:start,source_initial_A:sourceStart,initial_A_by_run:Object.fromEntries(Object.entries(selected).map(([name,path])=>[name,path.trace_A[0]])),paths:expanded,values,passes:passed});
+    }
+   }
+  }
+  const passing=rows.filter(r=>r.passes).length,alternatives=Array.from(new Set(rows.map(r=>JSON.stringify([r.passes,r.values])))).sort();
+  const status=rows.length===0?'inconsistent_evidence':passing===rows.length?'guaranteed':passing===0?'impossible':'underdetermined';
+  return {schema:'q128-06.phase-reading/1',native_source_sha256:this.model.native_source_sha256,interpretation_key:this.interpretation_key,witness_base:stable({interpretation_key:this.interpretation_key,initial:q.initial,paths:q.paths}),query:clone(query),status,rows,passing_witnesses:passing,failing_witnesses:rows.length-passing,joint_alternatives:alternatives.map(JSON.parse),joint_values_determined:rows.length>0&&new Set(rows.map(r=>JSON.stringify(r.values))).size===1,meaning:'One fixed installation per witness. Default starts use the query selection; observed selections are stipulated; run_checkpoint references preserve the earlier selected value in the same witness. Every source_record denotes the same original selection. Named paths retain their explicit dependencies and performed/proposed/unknown provenance.',work:counters};
+ }
+}
+
+function permutations(values,length){if(length===0)return [[]];const out=[];for(let i=0;i<values.length;i++)for(const tail of permutations(values.filter((_,j)=>i!==j),length-1))out.push([values[i],...tail]);return out;}
+class CarrierReader{
+ constructor(model){
+  this.model=model;this.sockets=model.sockets.slice();distinct(this.sockets,'Native sockets');require(this.sockets.length===4,'Carrier needs four distinct native sockets');this.moves=model.moves;
+  for(const table of Object.values(this.moves))require(sameSet(Object.keys(table),this.sockets)&&sameSet(Object.values(table),this.sockets),'Native motion must be a permutation');
+  this.A=Object.fromEntries(model.A_records.map(r=>[r.record,r]));this.B=Object.fromEntries(model.B_records.map(r=>[r.record,r]));
+  this.A_index=new Map(model.A_records.map(r=>[JSON.stringify(this.sockets.map(s=>r.lot_at_socket[s])),r.record]));this.B_index=new Map(model.B_records.map(r=>[JSON.stringify(this.sockets.map(s=>r.profile_at_socket[s])),r.record]));
+  require(Object.keys(this.A).length===6&&Object.keys(this.B).length===6&&this.A_index.size===6&&this.B_index.size===6,'Both accounts need six distinct native records');
+  this.acceptance=new Map(model.acceptance.map(r=>[JSON.stringify([r.profile,r.connector]),r.accepted]));require(this.acceptance.size===4&&model.acceptance.every(r=>typeof r.accepted==='boolean'),'Incomplete native acceptance table');
+  this.scenarios=Object.fromEntries(model.initial_scenarios.map(r=>[r.id,r]));require(Object.keys(this.scenarios).length===model.initial_scenarios.length,'Duplicate native initial scenario');
+  this.motion_closure=new Map([[JSON.stringify(this.sockets),{permutation:this.sockets.slice(),word:[]}]]);const queue=[this.sockets.slice()];
+  for(let index=0;index<queue.length;index++){
+   const permutation=queue[index],entry=this.motion_closure.get(JSON.stringify(permutation));
+   for(const [opcode,move] of Object.entries(this.moves)){
+    const next=permutation.map(value=>move[value]),key=JSON.stringify(next);
+    if(!this.motion_closure.has(key)){this.motion_closure.set(key,{permutation:next,word:entry.word.concat([opcode])});queue.push(next);}
+   }
+  }
+  for(const [records,field,index] of [[model.A_records,'lot_at_socket',this.A_index],[model.B_records,'profile_at_socket',this.B_index]])for(const row of records)for(const [op,move] of Object.entries(this.moves)){
+   const moved=Object.fromEntries(this.sockets.map(from=>[move[from],row[field][from]]));
+   require(row.successor&&row.successor[op]===index.get(JSON.stringify(this.sockets.map(s=>moved[s]))),'Native account successor disagrees with mechanical motion');
+  }
+  this.interpretation_key=stable({native_source_sha256:model.native_source_sha256,sockets:model.sockets,lots:model.lots,profiles:model.profiles,connectors:model.connectors,A_records:model.A_records,B_records:model.B_records,moves:model.moves,acceptance:model.acceptance,relations:model.relations.map(r=>({id:r.id,profile_of_lot:r.profile_of_lot})),initial_scenarios:model.initial_scenarios,recorded_commands:model.recorded_commands,pending_order:model.pending_order});
+ }
+ snapshot(world){
+  const source=this.scenarios[world.scenario],at=Object.fromEntries(Object.entries(world.position_of_origin).map(([origin,destination])=>[destination,origin]));
+  const lots=Object.fromEntries(this.sockets.map(s=>[s,source.initial_lot[at[s]]])),profiles=Object.fromEntries(this.sockets.map(s=>[s,source.initial_profile[at[s]]]));
+  const A_record=this.A_index.get(JSON.stringify(this.sockets.map(s=>lots[s]))),B_record=this.B_index.get(JSON.stringify(this.sockets.map(s=>profiles[s])));require(A_record!==undefined&&B_record!==undefined,'Physical setting leaves the native account tables');
+  return {A_record,B_record,lot_at_socket:lots,profile_at_socket:profiles,nominated_socket:Object.fromEntries(Object.entries(world.nominations).map(([name,origin])=>[name,world.position_of_origin[origin]]))};
+ }
+ validate(query){
+  keys(query,['id','events','order','scenario_candidates','meaning'],'carrier query');const events=get(query,'events',[]);require(Array.isArray(events),'Events must be a finite list');const nominations=new Set();let motionStarted=false,proposalStarted=false;
+  events.forEach((event,index)=>{
+   require(record(event)&&Object.keys(event).length===1,'An event has exactly one native kind');const [kind,value]=Object.entries(event)[0];
+   if(kind==='op'){require(typeof value==='string'&&own(this.moves,value),'Unknown motion opcode');motionStarted=true;proposalStarted=true;}
+   else if(kind==='source_log'){require(value===true&&!motionStarted,'The source performed log can only be the initial motion prefix');motionStarted=true;}
+   else if(kind==='performed'){require(Array.isArray(value)&&value.every(op=>typeof op==='string'&&own(this.moves,op)),'A stipulated performed log needs a native command list');require(!proposalStarted,'Performed motion cannot follow proposed motion');motionStarted=motionStarted||value.length>0;}
+   else if(kind==='nominate'){
+    keys(value,['id','socket'],'nomination');require(Object.keys(value).length===2&&typeof value.id==='string'&&value.id&&!nominations.has(value.id),'Nomination IDs must be distinct nonempty records');require(this.sockets.includes(value.socket),'Unknown nomination socket');nominations.add(value.id);
+   }else if(kind==='observe'){
+    keys(value,['socket','lot','profile'],'local observation');require(own(value,'socket')&&(own(value,'lot')||own(value,'profile')),'Observation needs a native socket and fact');require(this.sockets.includes(value.socket),'Unknown observation socket');require(!own(value,'lot')||this.model.lots.includes(value.lot),'Unknown lot');require(!own(value,'profile')||this.model.profiles.includes(value.profile),'Unknown profile');
+   }else if(kind==='gap'){
+    keys(value,['A_record','B_record'],'lost-log interval');require(Object.keys(value).length>0,'A lost-log interval needs an endpoint stock description');require(!own(value,'A_record')||own(this.A,value.A_record),'Unknown endpoint custody record');require(!own(value,'B_record')||own(this.B,value.B_record),'Unknown endpoint electrical record');require(!proposalStarted,'An actual lost interval cannot follow proposed motion; supply completed motions as performed before the lost interval');motionStarted=true;
+   }else throw Error('Unknown event kind');
+  });
+  const supplied=get(query,'order',this.model.pending_order);require(Array.isArray(supplied),'An order is a finite list');const order=[];
+  supplied.forEach((item,index)=>{
+   keys(item,['id','lot','connector','quantity','socket','specimen'],'order line');require(this.model.lots.includes(item.lot)&&this.model.connectors.includes(item.connector),'Order needs native lot and connector');
+   const quantity=get(item,'quantity',1);require(Number.isInteger(quantity)&&quantity>=1&&quantity<=4,'Invalid order quantity');require(!own(item,'socket')||this.sockets.includes(item.socket),'Unknown requested destination socket');require(!own(item,'specimen')||nominations.has(item.specimen),'Order references an unnominated specimen');
+   const identity=get(item,'id','line'+(index+1));require(typeof identity==='string'&&identity,'Order ID must be a nonempty string');
+   for(let copy=0;copy<quantity;copy++){const line=Object.fromEntries(Object.entries(item).filter(([key])=>key!=='quantity'));line.id=quantity===1?identity:identity+'.'+(copy+1);order.push(line);}
+  });
+  require(order.length<=4,'The original remit admits orders of at most four cartridges');distinct(order.map(line=>line.id),'Expanded order-line IDs');
+  const scenarios=get(query,'scenario_candidates',Object.keys(this.scenarios));distinct(scenarios,'Scenario premises');require(scenarios.every(name=>own(this.scenarios,name)),'Invalid explicit scenario premises');return {events,order,scenarios};
+ }
+ fulfillments(snapshot,order){
+  const eligibility=Object.fromEntries(order.map(line=>[line.id,this.sockets.filter(socket=>snapshot.lot_at_socket[socket]===line.lot&&this.acceptance.get(JSON.stringify([snapshot.profile_at_socket[socket],line.connector]))&&(!own(line,'socket')||line.socket===socket)&&(!own(line,'specimen')||snapshot.nominated_socket[line.specimen]===socket))]));
+  const assignments=permutations(this.sockets,order.length).filter(places=>places.every((socket,i)=>eligibility[order[i].id].includes(socket))).map(places=>Object.fromEntries(order.map((line,i)=>[line.id,places[i]])));return {eligibility,assignments};
+ }
+ read(query){
+  const q=this.validate(query);let worlds=q.scenarios.map(name=>({scenario:name,position_of_origin:Object.fromEntries(this.sockets.map(s=>[s,s])),nominations:{},history:[],path_records:[]}));for(const world of worlds)world.history.push(this.snapshot(world));
+  const work={initial_native_scenarios:worlds.length,motion_origin_updates:0,possible_gap_permutations_examined:0,native_observation_tests:0,complete_final_scenarios:0,candidate_injective_order_assignments:0};
+  q.events.forEach((event,eventIndex)=>{
+   const [kind,value]=Object.entries(event)[0],updated=[];
+   for(const before of worlds){
+    if(kind==='op'||kind==='source_log'||kind==='performed'){
+     const word=kind==='op'?[value]:kind==='performed'?value:this.model.recorded_commands,world=clone(before);
+     for(const opcode of word){world.position_of_origin=Object.fromEntries(Object.entries(world.position_of_origin).map(([origin,socket])=>[origin,this.moves[opcode][socket]]));work.motion_origin_updates+=this.sockets.length;world.history.push(this.snapshot(world));}
+     world.path_records.push({event:eventIndex,word:word.slice(),status:kind==='source_log'?'supplied performed prefix':kind==='performed'?'stipulated performed log':'proposed continuation'});updated.push(world);
+    }else if(kind==='nominate'){
+     const world=clone(before),origin=Object.keys(world.position_of_origin).find(key=>world.position_of_origin[key]===value.socket);world.nominations=Object.fromEntries([...Object.entries(world.nominations),[value.id,origin]]);world.history.push(this.snapshot(world));world.path_records.push({event:eventIndex,nomination:clone(value),meaning:'reference to the physical occupant at this checkpoint; not a permanent serial number'});updated.push(world);
+    }else if(kind==='observe'){
+     const snapshot=this.snapshot(before);work.native_observation_tests++;
+     if(['lot','profile'].every(field=>!own(value,field)||snapshot[field+'_at_socket'][value.socket]===value[field])){const world=clone(before);world.path_records.push({event:eventIndex,stipulated_observation:clone(value)});updated.push(world);}
+    }else{
+     for(const entry of this.motion_closure.values()){
+      work.possible_gap_permutations_examined++;const move=Object.fromEntries(this.sockets.map((s,i)=>[s,entry.permutation[i]])),world=clone(before);world.position_of_origin=Object.fromEntries(Object.entries(world.position_of_origin).map(([origin,socket])=>[origin,move[socket]]));const snapshot=this.snapshot(world);
+      if(Object.entries(value).every(([key,item])=>snapshot[key]===item)){world.history.push(snapshot);world.path_records.push({event:eventIndex,endpoint_stock:clone(value),possible_motion_word:entry.word.slice(),status:'word is a lawful witness; actual lost log is not recovered'});updated.push(world);}
+     }
+    }
+   }worlds=updated;
+  });
+  const rows=[];for(const world of worlds){const snapshot=this.snapshot(world),f=this.fulfillments(snapshot,q.order);work.candidate_injective_order_assignments+=permutations(this.sockets,q.order.length).length;const witness=stable([world.scenario,world.position_of_origin,world.nominations,world.history.map(item=>[item.A_record,item.B_record,item.nominated_socket])]);rows.push(Object.assign({witness},world,{current:snapshot,eligible_sockets_by_line:f.eligibility,fulfillments:f.assignments,shipment_possible:f.assignments.length>0}));}
+  work.complete_final_scenarios=rows.length;const count=rows.filter(row=>row.shipment_possible).length,status=rows.length===0?'inconsistent_evidence':count===rows.length?'guaranteed_fulfillable':count===0?'impossible':'underdetermined';
+  let uniform=null;for(const row of rows){const set=new Set(row.fulfillments.map(stable));uniform=uniform===null?set:new Set(Array.from(uniform).filter(key=>set.has(key)));}
+  const current=Array.from(new Set(rows.map(row=>stable([row.current,row.fulfillments])))).sort();
+  return {schema:'q128-06.carrier-reading/1',native_source_sha256:this.model.native_source_sha256,interpretation_key:this.interpretation_key,witness_base:stable({interpretation_key:this.interpretation_key,events:q.events,expanded_order:q.order}),query:clone(query),expanded_order:q.order,status,rows,fulfillable_scenarios:count,unfulfillable_scenarios:rows.length-count,uniform_current_socket_assignments:Array.from(uniform||[]).sort().map(JSON.parse),joint_current_alternatives:current.map(JSON.parse),meaning:'Each complete scenario retains one lot/profile relation and physical origin-to-current transport. Fulfillments are injective line-to-current-socket assignments. Origin names are initial-socket references, not observed cartridge serial numbers. Guaranteed existence and one uniform usable assignment are reported separately.',work};
+ }
+}
+
+function phaseFrame(result){require(typeof result.interpretation_key==='string'&&typeof result.witness_base==='string','Reading lacks its decoded interpretation/witness binding');return stable({source:result.native_source_sha256,interpretation_key:result.interpretation_key,witness_base:result.witness_base});}
+function joinReadings(readings){
+ require(Array.isArray(readings)&&readings.length>0,'Retain at least one reading');const frame=phaseFrame(readings[0]);
+ if(readings[0].schema==='q128-06.carrier-reading/1'){
+  for(const r of readings)require(r.schema==='q128-06.carrier-reading/1'&&phaseFrame(r)===frame,'Carrier joins require identical decoded meaning, events and expanded order. Put different shipment lines in one combined order to enforce distinct physical cartridges.');
+  const maps=readings.map(r=>new Map(r.rows.map(row=>[row.witness,row]))),rows=[];
+  for(const row of readings[0].rows)if(maps.every(map=>map.has(row.witness)))rows.push({witness:row.witness,scenario:row.scenario,position_of_origin:clone(row.position_of_origin),nominations:clone(row.nominations),current:clone(row.current),findings:maps.map(map=>{const r=map.get(row.witness);return {shipment_possible:r.shipment_possible,fulfillments:clone(r.fulfillments)};})});
+  return {schema:'q128-06.carrier-common-witness/1',status:rows.length?'exact_common_witnesses':'no_common_witness',native_source_sha256:readings[0].native_source_sha256,frame:JSON.parse(frame),rows,meaning:'The same physical setting and the same expanded shipment order are retained. Separate orders are not combined by intersecting scenario rows.'};
+ }
+ for(const r of readings)require(r.schema==='q128-06.phase-reading/1'&&phaseFrame(r)===frame,'Readings need the same native source, initial-evidence frame and named path/provenance frame');
+ const maps=readings.map(r=>new Map(r.rows.map(row=>[row.witness,row]))),rows=[];
+ for(const row of readings[0].rows)if(maps.every(map=>map.has(row.witness)))rows.push({witness:row.witness,chart:row.chart,initial_A:row.initial_A,source_initial_A:row.source_initial_A,initial_A_by_run:clone(row.initial_A_by_run),paths:clone(row.paths),findings:maps.map(map=>{const other=map.get(row.witness);return {passes:other.passes,values:other.values.slice()};})});
+ return {schema:'q128-06.phase-common-witness/1',status:rows.length?'exact_common_witnesses':'no_common_witness',native_source_sha256:readings[0].native_source_sha256,frame:JSON.parse(frame),rows};
+}
+const PHASE_CLARIFICATION='Which selected response or responses are still physically accessible now, and which retained run/checkpoint records identify their current values? Supply jointly attainable live_points under this same installation. Use [] only if no earlier selected response remains accessible. A past or proposed checkpoint name alone does not establish current access.';
+const PHASE_OBSTRUCTION='These complete witnesses have the same installation calibration and the same values at every declared accessible selected response, but different original target values. Every permitted future command and sensor report on those accessible responses preserves this agreement. No guaranteed observation policy under the declared native access can recover the different original values. A retained historical record or a weaker target would be needed.';
+const CARRIER_OBSTRUCTION='These complete witnesses have identical lot/profile arrays at the actual inspection checkpoint but different original target values. Every native motion permutes those arrays equally, and every permitted attribute inspection gives the same report. No guaranteed observation policy can distinguish these witnesses. A retained physical motion/nomination record or a weaker target would be needed.';
+function bindObservation(reading,model,system){
+ require(record(reading)&&record(model),'Reading and model must be JSON records');require(reading.schema==='q128-06.'+system+'-reading/1','Wrong native reading schema');
+ require(['inconsistent_evidence','impossible','underdetermined',system==='phase'?'guaranteed':'guaranteed_fulfillable'].includes(reading.status),'Observation analysis needs a complete evidence reading, not an inspected or saved passing subset');
+ const interpretation=(system==='phase'?new PhaseReader(model):new CarrierReader(model)).interpretation_key;
+ require(reading.native_source_sha256===model.native_source_sha256,'Observation analysis needs the same native source');require(reading.interpretation_key===interpretation,'Observation analysis needs the same interpreted native tables');require(typeof reading.witness_base==='string','Reading has no witness-context binding');require(Array.isArray(reading.rows),'Reading needs its complete native witness rows');require(reading.rows.every(row=>record(row)&&typeof row.witness==='string'),'Invalid native witness row');
+ return {native_source_sha256:reading.native_source_sha256,interpretation_key:reading.interpretation_key,witness_base:reading.witness_base};
+}
+function bindObservationTargets(binding,reading,access,reports,targets){binding.analysis_input_key=stable({query:reading.query,reading_status:reading.status,native_access:access,witness_rows:reading.rows.map((row,index)=>({witness:row.witness,reports:reports[index],targets:Object.fromEntries(Object.entries(targets).map(([name,values])=>[name,values[index]]))}))});}
+function partitionObservation(rows,reports){
+ const byKey=new Map();reports.forEach((report,index)=>{const key=stable(report);if(!byKey.has(key))byKey.set(key,{reports:report,indices:[]});byKey.get(key).indices.push(index);});
+ const groups=[],classes=[];Array.from(byKey.keys()).sort().forEach((key,index)=>{const group=byKey.get(key);group.id='reports'+index;groups.push(group);classes.push({id:group.id,reports:clone(group.reports),witnesses:group.indices.map(i=>rows[i].witness)});});return {groups,classes};
+}
+function observationTarget(rows,values,groups,observations,accessKnown,reason){
+ const result={status:null,answer:null,observation_ids:[],branches:[],obstruction:null,clarification:null};
+ if(!rows.length){result.status='inconsistent_evidence';return result;}
+ const valueKeys=values.map(stable);if(new Set(valueKeys).size===1){result.status='already_determined';result.answer=clone(values[0]);return result;}
+ let bad=null;for(const group of groups){const first=group.indices[0],other=group.indices.find(i=>valueKeys[i]!==valueKeys[first]);if(other!==undefined){bad={report_class:group.id,witnesses:[first,other].map(i=>({witness:rows[i].witness,answer:clone(values[i])})),reason};break;}}
+ if(bad===null){result.status='guaranteed_resolution';result.observation_ids=observations.map(o=>o.id);result.branches=groups.map(group=>({report_class:group.id,answer:clone(values[group.indices[0]])}));}
+ else if(accessKnown){result.status='no_guaranteed_resolving_policy';result.obstruction=bad;}
+ else{result.status='native_access_clarification_required';result.clarification={question:PHASE_CLARIFICATION,required_context:'live_points: a finite list of jointly attainable current selected-response checkpoints; [] explicitly declares none'};}
+ return result;
+}
+function phaseLivePoints(reading,model,context){
+ let points=[];if(context!==null){keys(context,['live_points'],'Phase access context');require(Object.keys(context).length===1&&own(context,'live_points'),'Phase access context must contain exactly live_points');points=context.live_points;require(Array.isArray(points),'live_points must be a finite list');}
+ const paths=Object.fromEntries(reading.query.paths.map(path=>[path.id,path])),normalized=[],seen=new Set();
+ for(const point of points){keys(point,['run','checkpoint'],'live point');require(own(point,'run'),'A live point needs a run and optional retained checkpoint');require(typeof point.run==='string'&&own(paths,point.run),'A live point must name a retained run');const path=paths[point.run],checkpoint=get(point,'checkpoint','last');
+  if(checkpoint==='last'){}
+  else if(Number.isInteger(checkpoint)){require(checkpoint>=0,'A live checkpoint index cannot be negative');if(own(path,'endpoint_drive'))require(checkpoint===0,'A lost interval has no retained numeric checkpoint beyond its start');else{const length=(path.commands==='source_log'?model.recorded_commands.length:path.commands.length)+(path.continuation||[]).length;require(checkpoint<=length,'Live checkpoint exceeds its retained command list');}}
+  else{keys(checkpoint,['after_gap'],'retained live checkpoint');require(Object.keys(checkpoint).length===1&&Number.isInteger(checkpoint.after_gap),'Invalid retained live checkpoint');require(own(path,'endpoint_drive'),'after_gap requires a lost interval');require(checkpoint.after_gap>=0&&checkpoint.after_gap<=(path.continuation||[]).length,'Live after_gap index exceeds its known suffix');}
+  const canonical={run:point.run,checkpoint:clone(checkpoint)},key=stable(canonical);require(!seen.has(key),'Duplicate live-point records are not additional observations');seen.add(key);normalized.push(canonical);
+ }
+ return normalized;
+}
+function phasePointValue(row,point){const path=row.paths[point.run],checkpoint=point.checkpoint,index=checkpoint==='last'?path.trace_A.length-1:record(checkpoint)?checkpoint.after_gap+1:checkpoint;require(index>=0&&index<path.trace_A.length,'Live point has no retained value in a complete witness');return path.trace_A[index];}
+function sourceLiveContext(reading,model){const query=reading.query,paths=query.paths,initial=get(query,'initial',{kind:'source_record'});if(paths.length!==1||initial.kind!=='source_record')return null;const path=paths[0],effective=get(path,'initial',initial);if(path.commands!=='source_log'||get(path,'account','A')!=='A'||effective.kind!=='source_record')return null;let checkpoint=model.recorded_commands.length;if(path.continuation_provenance==='stipulated performed log')checkpoint+=(path.continuation||[]).length;return {live_points:[{run:path.id,checkpoint}]};}
+function referencePreparation(model,calibration){
+ const ones=[];for(const phase of model.phases){const match=/^exp\(i\*([+-]?\d+)\*pi\/([1-9]\d*)\)$/.exec(phase.native_A_expression);if(match&&BigInt(match[1])%(BigInt(2)*BigInt(match[2]))===BigInt(0))ones.push(phase.id);}
+ require(ones.length===1,'The visible native phase dictionary must identify exactly one reference response 1');const positive=Object.keys(model.opcodes.A).filter(opcode=>model.opcodes.A[opcode]===1);require(positive.length===1,'The native A command table must identify its positive ratchet');const start=ones[0],commands=[],visited=new Set();let current=start;while(current!==calibration){require(!visited.has(current),'The displayed positive cycle does not reach the chosen reference');visited.add(current);current=model.forward[current];commands.push(positive[0]);}
+ return {after_recording_all_live_A_values:true,account:'A',set_drive:model.projection[start],select_observed_response:start,commands,resulting_A_response:calibration,resulting_A_drive:model.projection[calibration]};
+}
+function analyzePhaseObservations(reading,model,context=null){
+ const binding=bindObservation(reading,model,'phase');let origin=context!==null?'explicit_native_premise':'not_supplied';if(context===null){const inferred=sourceLiveContext(reading,model);if(inferred!==null){context=inferred;origin='original_source_execution';}}
+ const points=phaseLivePoints(reading,model,context),rows=reading.rows,charts=model.charts;
+ const calibration=model.phase_order.find(phase=>new Set(Object.values(charts).map(table=>table[phase])).size===Object.keys(charts).length);require(calibration!==undefined,'The native installation family needs a separating reference calibration');
+ const observations=points.map((point,index)=>Object.assign({id:'live'+index,kind:'stationary_A_response'},clone(point)));observations.push({id:'calibration',kind:'simultaneous_reference_response',A_response:calibration,preparation:referencePreparation(model,calibration)});
+ const reports=rows.map(row=>{require(own(charts,row.chart),'Unknown native installation in a witness');const report=Object.fromEntries(points.map((point,index)=>['live'+index,phasePointValue(row,point)]));report.calibration={A_response:calibration,B_response:charts[row.chart][calibration]};return report;});
+ const partition=partitionObservation(rows,reports),accessKnown=context!==null;
+ const protocol={access_status:accessKnown?'specified':'unspecified',access:{live_points:accessKnown?points:null,origin,reference_rig_calibration:'available by the original native brief',premise:'Listed values are currently physically accessible, jointly measurable, and use the same fixed installation. A record name alone does not grant access.'},observations,report_classes:partition.classes,complete_for_declared_access:accessKnown};
+ const values={passes:rows.map(row=>row.passes),values:rows.map(row=>row.values)},targets=Object.fromEntries(Object.entries(values).map(([name,value])=>[name,observationTarget(rows,value,partition.groups,observations,accessKnown,PHASE_OBSTRUCTION)]));bindObservationTargets(binding,reading,protocol.access,reports,values);
+ return {schema:'q128-06.observation-analysis/1',system:'phase',binding,protocol,targets};
+}
+function analyzeCarrierObservations(reading,model){
+ const binding=bindObservation(reading,model,'carrier'),sockets=model.sockets,events=get(reading.query,'events',[]);let firstProposed=null;const proposedWord=[];
+ events.forEach((event,index)=>{const [kind,value]=Object.entries(event)[0];if(kind==='op'){if(firstProposed===null)firstProposed=index;proposedWord.push(value);}else if(firstProposed!==null)require(!['gap','performed','source_log'].includes(kind),'An actual lost/performed interval cannot follow a proposed motion; supply completed motions as performed before the lost interval');});
+ let transport=Object.fromEntries(sockets.map(socket=>[socket,socket]));for(const opcode of proposedWord){require(own(model.moves,opcode),'Unknown proposed native motion');transport=Object.fromEntries(Object.entries(transport).map(([socket,destination])=>[socket,model.moves[opcode][destination]]));}
+ const observations=sockets.map((socket,index)=>({id:'socket'+index,kind:'stationary_joint_lot_profile',socket})),rows=reading.rows,reports=rows.map(row=>Object.fromEntries(sockets.map((socket,index)=>{const destination=transport[socket];return ['socket'+index,{lot:row.current.lot_at_socket[destination],profile:row.current.profile_at_socket[destination]}];}))),partition=partitionObservation(rows,reports);
+ const protocol={access_status:'specified',access:{inspection_checkpoint:firstProposed!==null?'immediately before first proposed motion':'final actual checkpoint',first_proposed_event:firstProposed,proposed_word:proposedWord,actual_prefix_to_evaluated_socket:transport,premise:'Stationary same-cartridge lot/profile inspections are available by the original native brief. Proposed motions and conditional future observations have not thereby occurred.'},observations,report_classes:partition.classes,complete_for_declared_access:true};
+ const values={shipment_possible:rows.map(row=>row.shipment_possible),nominated_socket:rows.map(row=>row.current.nominated_socket),fulfillments:rows.map(row=>row.fulfillments.slice().sort((a,b)=>stable(a)<stable(b)?-1:stable(a)>stable(b)?1:0))};
+ const targets=Object.fromEntries(Object.entries(values).map(([name,value])=>[name,observationTarget(rows,value,partition.groups,observations,true,CARRIER_OBSTRUCTION)]));
+ bindObservationTargets(binding,reading,protocol.access,reports,values);
+ return {schema:'q128-06.observation-analysis/1',system:'carrier',binding,protocol,targets};
+}
+return {PhaseReader,CarrierReader,joinReadings,analyzePhaseObservations,analyzeCarrierObservations,stable,equal,clone,require};
+});
+
+</script>
+<script>
+(function(){
+'use strict';
+const R=window.Q128Reader,el=id=>document.getElementById(id);
+const state={result:null,selected:null,page:0,saved:[],joined:null,lastDecoding:null,system:'phase',observation:null};
+const pageSize=40;
+function text(node){R.require(node,'Missing required visible mark');return node.textContent.trim();}
+function unique(items,label){R.require(new Set(items).size===items.length,'Duplicate '+label);return items;}
+function only(parent,selector){const nodes=parent.querySelectorAll(selector);R.require(nodes.length===1,'Expected one '+selector);return nodes[0];}
+function number(node,attribute){const n=Number(node.getAttribute(attribute));R.require(Number.isFinite(n),'Invalid visible coordinate '+attribute);return n;}
+function samePoint(a,b){return Math.abs(a[0]-b[0])<0.0001&&Math.abs(a[1]-b[1])<0.0001;}
+function decodePhase(plan){
+ const svg=el('phase-svg');R.require(svg,'The operative phase figure is missing');
+ if(plan==='drawings')R.require(!svg.hasAttribute('transform')&&!svg.querySelector('[transform]'),'Native phase ports must use the displayed global coordinates');
+ const counts={phase_nodes:0,phase_expression_labels:0,phase_arrow_endpoints:0,geometry_port_candidates:0,cubic_projection_entries:0,chart_relation_pairs:0,native_prepared_table_cells:0,native_opcode_records:0,initial_evidence_labels:0,source_log_opcode_labels:0};
+ const nodes=Array.from(svg.querySelectorAll('.phase-node'));
+ const ports=nodes.map(group=>{const id=text(only(group,'.phase-id')),expression=text(only(group,'.phase-expression'));counts.phase_nodes++;counts.phase_expression_labels++;const p=plan==='drawings'?only(group,'.phase-port'):null;return {id,expression,point:p?[number(p,'cx'),number(p,'cy')]:null};});
+ const phase_order=unique(ports.map(p=>p.id),'native phase ID');R.require(phase_order.length===18,'The phase reduction must depict all eighteen values');
+ const driveRows=Array.from(svg.querySelectorAll('.projection-table .projection-row'));
+ const drive_order=unique(driveRows.map(g=>text(only(g,'.drive-id'))),'native drive ID');R.require(drive_order.length===6,'The figure must depict all six drive detents');
+ let forward=Object.create(null),projection=Object.create(null),charts=Object.create(null);
+ const chartGroups=Array.from(svg.querySelectorAll('.chart-table'));
+ const chartNames=unique(chartGroups.map(g=>text(only(g,'.chart-name'))),'chart candidate');R.require(chartNames.length===2,'The exhaustive chart certificate has two alternatives');
+ if(plan==='native'){
+  const native=el('phase-native-table');R.require(native,'The operative native overview is missing');
+  const rows=Array.from(native.querySelectorAll('tbody tr'));R.require(rows.length===phase_order.length,'Native overview lacks a phase row');
+  charts=Object.fromEntries(chartNames.map(name=>[name,Object.create(null)]));
+  for(const row of rows){
+   const p=text(only(row,'.native-phase-id'));R.require(phase_order.includes(p)&&!Object.prototype.hasOwnProperty.call(forward,p),'Unknown or duplicated native phase row');
+   forward[p]=text(only(row,'.native-forward'));const reverse=text(only(row,'.native-backward'));projection[p]=text(only(row,'.native-drive'));
+   for(const name of chartNames){const cell=Array.from(row.querySelectorAll('.native-chart')).find(c=>c.getAttribute('data-chart')===name);charts[name][p]=text(cell);}
+   counts.native_prepared_table_cells+=6;
+   row.__decodedReverse=reverse;
+  }
+  for(const row of rows){const p=text(only(row,'.native-phase-id'));R.require(forward[row.__decodedReverse]===p,'Prepared reverse table does not invert its forward table');delete row.__decodedReverse;}
+ }else{
+  R.require(plan==='drawings','Unknown reader plan');
+  const endpoint=(point,label)=>{counts.geometry_port_candidates+=ports.length;const matches=ports.filter(p=>samePoint(p.point,point));R.require(matches.length===1,'Arrow '+label+' does not meet one labelled native port');return matches[0].id;};
+  for(const edge of svg.querySelectorAll('.phase-forward .forward-edge')){
+   R.require(edge.getAttribute('marker-end')&&!edge.getAttribute('marker-start'),'A native forward edge needs its visible directed arrowhead');
+   const source=endpoint([number(edge,'x1'),number(edge,'y1')],'source'),target=endpoint([number(edge,'x2'),number(edge,'y2')],'target');
+   R.require(!Object.prototype.hasOwnProperty.call(forward,source),'Multiple forward arrows from one phase');forward[source]=target;counts.phase_arrow_endpoints+=2;
+  }
+  R.require(Object.keys(forward).length===18,'Missing forward phase arrow');
+  for(const group of driveRows){const drive=text(only(group,'.drive-id')),members=Array.from(group.querySelectorAll('.phase-entry')).map(text);R.require(members.length===3,'A cubic fiber needs three phase references');
+   for(const p of members){R.require(phase_order.includes(p)&&!Object.prototype.hasOwnProperty.call(projection,p),'Invalid duplicate cubic incidence');projection[p]=drive;counts.cubic_projection_entries++;}}
+  for(const group of chartGroups){const name=text(only(group,'.chart-name'));charts[name]=Object.create(null);
+   for(const row of group.querySelectorAll('.chart-row')){const source=text(only(row,'.from-phase')),target=text(only(row,'.to-phase'));R.require(phase_order.includes(source)&&!Object.prototype.hasOwnProperty.call(charts[name],source),'Invalid chart domain row');charts[name][source]=target;counts.chart_relation_pairs++;}
+   R.require(Object.keys(charts[name]).length===18,'Missing native chart correspondence');}
+ }
+ const opcodes={A:Object.create(null),B:Object.create(null)};
+ for(const row of svg.querySelectorAll('.native-op-table .op-row')){
+  const account=text(only(row,'.account-key')),opcode=text(only(row,'.opcode-key')),direction=text(only(row,'.direction-key'));
+  R.require(account==='A'||account==='B','Unknown printed account');R.require(direction==='forward'||direction==='reverse','Unknown printed native direction');
+  R.require(!Object.prototype.hasOwnProperty.call(opcodes[account],opcode),'Duplicate native opcode');opcodes[account][opcode]=direction==='forward'?1:-1;counts.native_opcode_records++;}
+ const recorded_initial_A=Array.from(svg.querySelectorAll('.initial-evidence .initial-phase')).map(text);
+ const recorded_commands=Array.from(svg.querySelectorAll('.source-log .recorded-opcode')).map(text);
+ counts.initial_evidence_labels=recorded_initial_A.length;counts.source_log_opcode_labels=recorded_commands.length;
+ const native_source_sha256=text(only(svg,'.native-source-sha'));R.require(/^[a-f0-9]{64}$/.test(native_source_sha256),'Invalid printed native source digest');
+ const model={schema:'q128-06.phase-family/1',native_source_sha256,phase_order,drive_order,forward,projection,charts,opcodes,recorded_initial_A,recorded_commands,
+  phases:ports.map(p=>({id:p.id,native_A_expression:p.expression})),svg_decoding:counts};
+ new R.PhaseReader(model);state.lastDecoding=counts;return model;
+}
+function decodeCarrier(plan){
+ R.require(plan==='drawings'||plan==='native','Unknown reader plan');
+ const root=el(plan==='drawings'?'carrier-svg':'carrier-native-tables');R.require(root,'The operative cartridge relations are missing');
+ if(plan==='drawings')R.require(!root.hasAttribute('transform')&&!root.querySelector('[transform]'),'Native motion ports must use displayed global coordinates');
+ const counts={move_arrow_endpoints:0,geometry_port_candidates:0,prepared_move_cells:0,account_property_entries:0,account_successor_entries:0,lot_profile_pairs:0,acceptance_entries:0,initial_scenario_property_entries:0,source_log_opcode_labels:0,pending_order_fields:0};
+ const accountTables=Array.from(root.querySelectorAll('.account-table')),accounts=Object.create(null);let sockets;
+ for(const table of accountTables){
+  const account=text(only(table,'.account-name'));R.require(['A','B'].includes(account)&&!own(accounts,account),'Unknown or duplicate account table');
+  const headings=unique(Array.from(table.querySelectorAll('.socket-key')).map(text),'socket heading');R.require(headings.length===4,'Each native account needs four socket headings');
+  if(sockets)R.require(R.equal(sockets,headings),'Native account socket order disagrees');else sockets=headings;
+  const rows=Array.from(table.querySelectorAll('.record-row'));R.require(rows.length===6,'The native account needs all six stock records');
+  accounts[account]=rows.map(row=>{const record=text(only(row,'.record-id')),values=Array.from(row.querySelectorAll('.property-entry')).map(text);R.require(values.length===sockets.length,'Missing stock property entry');counts.account_property_entries+=values.length;return {record,[account==='A'?'lot_at_socket':'profile_at_socket']:Object.fromEntries(sockets.map((s,i)=>[s,values[i]]))};});
+  unique(accounts[account].map(row=>row.record),'native stock record');
+ }
+ R.require(own(accounts,'A')&&own(accounts,'B'),'Both native accounts must be drawn');
+ const moves=Object.create(null);
+ if(plan==='drawings'){
+  for(const panel of root.querySelectorAll('.move-panel')){
+   const name=text(only(panel,'.move-name'));R.require(!own(moves,name),'Duplicate native motion');
+   const readPorts=selector=>Array.from(panel.querySelectorAll(selector)).map(group=>{const port=only(group,'.socket-port');return {id:text(only(group,'.socket-key')),point:[number(port,'cx'),number(port,'cy')]};});
+   const inputs=readPorts('.in-port'),outputs=readPorts('.out-port');
+   R.require(inputs.length===4&&outputs.length===4&&R.equal(inputs.map(p=>p.id).sort(),sockets.slice().sort())&&R.equal(outputs.map(p=>p.id).sort(),sockets.slice().sort()),'Motion diagram needs one input and output port per socket');
+   const endpoint=(ports,point)=>{counts.geometry_port_candidates+=ports.length;const matches=ports.filter(p=>samePoint(p.point,point));R.require(matches.length===1,'Motion arrow does not meet one native socket port');return matches[0].id;};
+   const table=Object.create(null);for(const edge of panel.querySelectorAll('.move-edge')){R.require(edge.getAttribute('marker-end')&&!edge.getAttribute('marker-start'),'A native motion edge needs its visible directed arrowhead');const from=endpoint(inputs,[number(edge,'x1'),number(edge,'y1')]),to=endpoint(outputs,[number(edge,'x2'),number(edge,'y2')]);R.require(!own(table,from),'Multiple motion arrows from one input');table[from]=to;counts.move_arrow_endpoints+=2;}
+   R.require(Object.keys(table).length===4,'Missing native motion edge');moves[name]=table;
+  }
+ }else{
+  for(const row of root.querySelectorAll('.native-move-row')){const name=text(only(row,'.move-name')),from=text(only(row,'.from-socket')),to=text(only(row,'.to-socket'));if(!own(moves,name))moves[name]=Object.create(null);R.require(!own(moves[name],from),'Duplicate prepared native move');moves[name][from]=to;counts.prepared_move_cells+=3;}
+ }
+ R.require(Object.keys(moves).length===3,'The source has three native motion opcodes');
+ const successorAccounts=[];
+ for(const table of root.querySelectorAll('.successor-table')){
+  const account=text(only(table,'.account-name'));R.require(own(accounts,account),'Unknown successor account');successorAccounts.push(account);
+  const opcodes=unique(Array.from(table.querySelectorAll('.opcode-key')).map(text),'successor opcode');R.require(R.equal(opcodes.slice().sort(),Object.keys(moves).sort()),'Native successor headings disagree with motion opcodes');
+  const rows=Array.from(table.querySelectorAll('.successor-row'));R.require(rows.length===accounts[account].length,'Incomplete successor table');const recordIds=[];
+  for(const row of rows){const id=text(only(row,'.record-id')),values=Array.from(row.querySelectorAll('.successor-entry')).map(text),record=accounts[account].find(r=>r.record===id);R.require(record&&values.length===opcodes.length,'Invalid successor row');recordIds.push(id);record.successor=Object.fromEntries(opcodes.map((op,i)=>[op,values[i]]));counts.account_successor_entries+=values.length;}
+  unique(recordIds,'successor record');
+ }
+ R.require(R.equal(successorAccounts.slice().sort(),['A','B']),'Both complete native successor tables are required');
+ let lots;const relations=[];
+ for(const table of root.querySelectorAll('.lot-profile-table')){
+  const id=text(only(table,'.relation-name')),rows=Array.from(table.querySelectorAll('.relation-row')),lotKeys=rows.map(row=>text(only(row,'.lot-key')));unique(lotKeys,'lot code');
+  if(lots)R.require(R.equal(lots,lotKeys),'Relation tables disagree on native lot order');else lots=lotKeys;
+  const profile_of_lot=Object.fromEntries(rows.map(row=>[text(only(row,'.lot-key')),text(only(row,'.profile-value'))]));counts.lot_profile_pairs+=rows.length;relations.push({id,profile_of_lot});
+ }
+ R.require(relations.length===2&&lots&&lots.length===2,'The native grounding needs both lot/profile bijections');unique(relations.map(r=>r.id),'interpretation reference');
+ const acceptanceTable=only(root,'.acceptance-table'),connectors=unique(Array.from(acceptanceTable.querySelectorAll('.connector-key')).map(text),'connector code'),acceptance=[],profiles=[];
+ for(const row of acceptanceTable.querySelectorAll('.acceptance-row')){const profile=text(only(row,'.profile-key')),values=Array.from(row.querySelectorAll('.accepted-value')).map(text);profiles.push(profile);R.require(values.length===connectors.length&&values.every(v=>v==='yes'||v==='no'),'Invalid native acceptance row');values.forEach((value,i)=>acceptance.push({profile,connector:connectors[i],accepted:value==='yes'}));counts.acceptance_entries+=values.length;}
+ unique(profiles,'profile code');R.require(profiles.length===2&&connectors.length===2,'The native electrical account needs two profiles and connectors');
+ const initial_scenarios=Array.from(root.querySelectorAll('.initial-scenarios .scenario-row')).map(row=>{
+  const id=text(only(row,'.scenario-id')),lotValues=Array.from(row.querySelectorAll('.lot-entry')).map(text),profileValues=Array.from(row.querySelectorAll('.profile-entry')).map(text);R.require(lotValues.length===4&&profileValues.length===4,'Incomplete initial native scenario');counts.initial_scenario_property_entries+=8;
+  return {id,lot_profile_relation:id,initial_lot:Object.fromEntries(sockets.map((s,i)=>[s,lotValues[i]])),initial_profile:Object.fromEntries(sockets.map((s,i)=>[s,profileValues[i]])),initial_A:text(only(row,'.initial-A')),initial_B:text(only(row,'.initial-B'))};
+ });
+ R.require(initial_scenarios.length===relations.length,'Initial scenarios do not cover all native interpretations');
+ const recorded_commands=Array.from(root.querySelectorAll('.source-log .recorded-opcode')).map(text);counts.source_log_opcode_labels=recorded_commands.length;
+ const pending_order=Array.from(el('carrier-pending-order').querySelectorAll('tbody tr')).map(row=>{const lot=text(only(row,'.order-lot')),connector=text(only(row,'.order-connector')),quantity=Number(text(only(row,'.order-quantity')));R.require(Number.isInteger(quantity),'Invalid printed pending order quantity');counts.pending_order_fields+=3;return {lot,connector,quantity};});
+ const native_source_sha256=text(only(root,'.native-source-sha'));R.require(/^[a-f0-9]{64}$/.test(native_source_sha256),'Invalid native source digest');
+ const model={schema:'q128-06.carrier-family/1',native_source_sha256,sockets,lots,profiles,connectors,A_records:accounts.A,B_records:accounts.B,moves,acceptance,relations,initial_scenarios,recorded_commands,pending_order,svg_decoding:counts};
+ new R.CarrierReader(model);state.lastDecoding=counts;return model;
+}
+function invalidate(message){
+ state.result=null;state.selected=null;state.page=0;state.joined=null;
+ invalidateObservation('Read a native request before analyzing additional observations.');
+ if(el('results'))el('results').textContent='';if(el('details'))el('details').textContent='';if(el('selected-details'))el('selected-details').textContent='';if(el('joined'))el('joined').textContent='';
+ if(el('row-count'))el('row-count').textContent='No current answer.';if(el('selection-status'))el('selection-status').textContent='No witness selected.';
+ for(const g of document.querySelectorAll('.phase-selected'))g.classList.remove('phase-selected');
+ if(el('status')){el('status').className='notice';el('status').textContent=message||'The request changed. Run it to obtain a current answer.';}
+ updateButtons();
+}
+function updateButtons(){if(el('prev'))el('prev').disabled=!state.result||state.page===0;if(el('next'))el('next').disabled=!state.result||(state.page+1)*pageSize>=state.result.rows.length;if(el('download'))el('download').disabled=!state.result;if(el('restrict-witness'))el('restrict-witness').disabled=state.selected===null||selectedSystem()!=='phase';if(el('analyze-observation'))el('analyze-observation').disabled=!state.result;if(el('add-live-point'))el('add-live-point').disabled=!state.result||selectedSystem()!=='phase';if(el('download-observation'))el('download-observation').disabled=!state.observation;}
+function setQuery(query){el('query').value=JSON.stringify(query,null,2);invalidate('A new native request is ready. Run it to read the complete joint answer.');}
+function selectedSystem(){return el('system')?el('system').value:'phase';}
+function decodeFamily(plan){return selectedSystem()==='phase'?decodePhase(plan):decodeCarrier(plan);}
+function run(){
+ invalidate('Reading the current native request…');
+ try{
+  const query=JSON.parse(el('query').value),plan=el('plan').value,system=selectedSystem(),model=decodeFamily(plan);
+  const result=system==='phase'?new R.PhaseReader(model).read(query):new R.CarrierReader(model).read(query);
+  result.plan=plan==='drawings'?'decoded diagram marks':'prepared native overview';result.svg_decoding=state.lastDecoding||model.svg_decoding;
+  state.result=result;state.page=0;state.selected=null;renderResult();prepareObservationControls();analyzeObservation(null,model);return result;
+ }catch(error){state.result=null;state.selected=null;el('status').className='error';el('status').textContent=String(error.message||error);updateButtons();return null;}
+}
+function renderResult(){
+ const result=state.result;if(!result)return;
+ const counts=result.rows.length,carrier=result.schema==='q128-06.carrier-reading/1',passing=carrier?result.fulfillable_scenarios:result.passing_witnesses,failing=carrier?result.unfulfillable_scenarios:result.failing_witnesses;
+ const labels={guaranteed:'Every compatible execution satisfies the gate.',impossible:'No compatible execution satisfies the gate.',underdetermined:'Some compatible executions pass and others fail; the available evidence does not decide the actual case.',inconsistent_evidence:'No execution satisfies the stipulated evidence.'};
+ el('status').className=result.status==='inconsistent_evidence'?'error':result.status==='underdetermined'?'notice':'success';
+ if(carrier){const labels={guaranteed_fulfillable:'Every compatible physical setting permits an injective fulfillment.',impossible:'No compatible physical setting permits this order.',underdetermined:'Some compatible settings permit this order and others do not; the evidence does not decide the actual case.',inconsistent_evidence:'No physical setting satisfies the stipulated evidence.'};el('status').textContent=labels[result.status]+' '+counts+' complete witnesses; '+passing+' fulfillable, '+failing+' unfulfillable. '+result.uniform_current_socket_assignments.length+' current-socket assignments work in every compatible witness. No possible row is designated actual.';}
+ else el('status').textContent=(labels[result.status]||result.status)+' '+counts+' complete native witnesses; '+passing+' pass, '+failing+' fail. '+(result.joint_values_determined?'The requested joint values are determined.':'The requested joint values are not uniquely determined.')+' No possible row is designated actual.';
+ el('details').textContent=JSON.stringify({status:result.status,joint_alternatives:result.joint_alternatives,expanded_order:result.expanded_order,joint_current_alternatives:result.joint_current_alternatives,uniform_current_socket_assignments:result.uniform_current_socket_assignments,meaning:result.meaning,request:result.query,work:result.work,svg_decoding:result.svg_decoding},null,2);
+ renderRows();
+}
+function invalidateObservation(message){state.observation=null;if(el('observation-results'))el('observation-results').textContent='';if(el('observation-details'))el('observation-details').textContent='';if(el('observation-status')){el('observation-status').className='notice';el('observation-status').textContent=message||'The observation context changed. Analyze it again for the current native request.';}if(el('download-observation'))el('download-observation').disabled=true;}
+function prepareObservationControls(){
+ const carrier=selectedSystem()==='carrier';
+ selectOptions('observation-target',carrier?[{value:'all',label:'All three requested distinctions'},{value:'shipment_possible',label:'Whether the full shipment is possible'},{value:'nominated_socket',label:'Specimen positions at the requested endpoint'},{value:'fulfillments',label:'The complete injective fulfillment relation'}]:[{value:'all',label:'Gate verdict and complete value tuple'},{value:'passes',label:'Whether the gate passes'},{value:'values',label:'The complete requested value tuple'}]);
+ if(!carrier&&state.result)selectOptions('live-run',state.result.query.paths.map(path=>path.id));
+ el('phase-access-mode').value='source';el('live-points').value='[]';
+ updateButtons();
+}
+function phaseObservationContext(){if(el('phase-access-mode').value==='source')return null;const points=JSON.parse(el('live-points').value);R.require(Array.isArray(points),'live_points must be a finite list');return {live_points:points};}
+function addLivePoint(){
+ try{R.require(state.result&&selectedSystem()==='phase','Read a phase request first');const points=JSON.parse(el('live-points').value);R.require(Array.isArray(points),'live_points must be a finite list');const mode=el('live-checkpoint-kind').value,index=Number(el('live-checkpoint-number').value);R.require(mode==='last'||mode==='initial'||(Number.isInteger(index)&&index>=0),'Use a nonnegative integer for a retained checkpoint');const checkpoint=mode==='last'?'last':mode==='initial'?0:mode==='after_gap'?{after_gap:index}:index;const point={run:el('live-run').value,checkpoint};points.push(point);el('live-points').value=JSON.stringify(points,null,2);el('phase-access-mode').value='declared';invalidateObservation('The listed selected responses are an explicit accessibility premise. Their measured values have not been supplied. Analyze this context.');}
+ catch(error){invalidateObservation(String(error.message||error));el('observation-status').className='error';}
+}
+function analyzeObservation(context,decodedModel){
+ try{R.require(state.result,'Read a native request before analyzing observations');const model=decodedModel||decodeFamily(el('plan').value),carrier=selectedSystem()==='carrier';const access=context===undefined&&!carrier?phaseObservationContext():context;
+  state.observation=carrier?R.analyzeCarrierObservations(state.result,model):R.analyzePhaseObservations(state.result,model,access===undefined?null:access);renderObservation();updateButtons();return state.observation;
+ }catch(error){invalidateObservation(String(error.message||error));el('observation-status').className='error';updateButtons();return null;}
+}
+function observationDescription(observation){
+ if(observation.kind==='stationary_A_response')return 'Read the A-response at declared accessible '+observation.run+'['+JSON.stringify(observation.checkpoint)+'].';
+ if(observation.kind==='simultaneous_reference_response')return 'After recording all declared live A values, set the reference rig’s A drive to '+observation.preparation.set_drive+', select and observe A response '+observation.preparation.select_observed_response+', execute the native A word '+JSON.stringify(observation.preparation.commands)+', and record the simultaneous B response when A response is '+observation.preparation.resulting_A_response+' at drive '+observation.preparation.resulting_A_drive+'.';
+ return 'Keep the apparatus stationary at the actual inspection checkpoint; jointly read the same cartridge’s lot and profile at socket '+observation.socket+'.';
+}
+function renderObservation(){
+ const analysis=state.observation;if(!analysis)return;const container=el('observation-results');container.textContent='';const protocol=analysis.protocol,filter=el('observation-target').value,labels={passes:'Gate verdict',values:'Complete requested value tuple',shipment_possible:'Joint shipment possibility',nominated_socket:'Specimen positions at the requested endpoint',fulfillments:'Complete injective fulfillment relation'};
+ el('observation-status').className='notice';el('observation-status').textContent='This analysis keeps the original request and every compatible witness. It proposes measurements or proves an obstruction; displaying a report branch does not assert that its report was obtained.';
+ const context=document.createElement('p');context.className='small';
+ if(analysis.system==='carrier')context.textContent='Inspection checkpoint: '+protocol.access.inspection_checkpoint+'. The known proposed motion word is '+JSON.stringify(protocol.access.proposed_word)+'. The original shipment and specimen questions are evaluated after that proposed transport without executing it merely to obtain a measurement.';
+ else context.textContent=protocol.access.origin==='original_source_execution'?'The supplied source execution identifies the live checkpoint at the end of its stipulated performed prefix. Any proposed suffix remains future. Live A readings precede reference-rig calibration.':protocol.access_status==='specified'?'The listed live points are an explicit premise of jointly attainable access under the same installation. They are not acquired sensor reports. Live A readings precede reference-rig calibration.':'Physical accessibility of earlier selected responses has not been supplied. The reference-rig calibration is available from the original native brief.';
+ container.appendChild(context);
+ for(const [name,target] of Object.entries(analysis.targets)){
+  if(filter!=='all'&&filter!==name)continue;const section=document.createElement('section'),heading=document.createElement('h3');heading.textContent=labels[name]||name;section.appendChild(heading);const status=document.createElement('p');status.className=target.status==='inconsistent_evidence'?'error':target.status==='already_determined'||target.status==='guaranteed_resolution'?'success':'notice';
+  const messages={already_determined:'Already determined by the present native evidence.',guaranteed_resolution:'The following finite observation plan determines this original target for every attainable report.',no_guaranteed_resolving_policy:'No observation policy using the declared native access is guaranteed to determine this original target.',native_access_clarification_required:target.clarification?target.clarification.question:'Native accessibility must be specified.',inconsistent_evidence:'The stipulated evidence has no compatible witness. An observation plan does not resolve that contradiction.'};status.textContent=messages[target.status]||target.status;section.appendChild(status);
+  if(target.status==='already_determined'){const answer=document.createElement('pre');answer.textContent=JSON.stringify(target.answer,null,2);section.appendChild(answer);}
+  if(target.status==='guaranteed_resolution'){
+   const list=document.createElement('ol');for(const id of target.observation_ids){const item=document.createElement('li'),observation=protocol.observations.find(o=>o.id===id);R.require(observation,'Observation plan references an absent native operation');item.textContent=observationDescription(observation);list.appendChild(item);}section.appendChild(list);
+   const table=document.createElement('table'),head=document.createElement('thead'),header=document.createElement('tr');for(const title of ['Joint native reports','Original target answer','Compatible witnesses'])cell(header,title,'th');head.appendChild(header);table.appendChild(head);const body=document.createElement('tbody');for(const branch of target.branches){const group=protocol.report_classes.find(c=>c.id===branch.report_class),tr=document.createElement('tr');R.require(group,'Missing native report class');cell(tr,JSON.stringify(group.reports));cell(tr,JSON.stringify(branch.answer));cell(tr,group.witnesses.length);body.appendChild(tr);}table.appendChild(body);const scroll=document.createElement('div');scroll.className='scroll';scroll.appendChild(table);section.appendChild(scroll);
+  }
+  if(target.obstruction){const reason=document.createElement('p');reason.textContent=target.obstruction.reason;section.appendChild(reason);const group=protocol.report_classes.find(c=>c.id===target.obstruction.report_class),reports=document.createElement('pre');reports.textContent='Identical native reports:\n'+JSON.stringify(group.reports,null,2);section.appendChild(reports);for(const entry of target.obstruction.witnesses){const index=state.result.rows.findIndex(row=>row.witness===entry.witness);R.require(index>=0,'Obstruction refers to an absent native witness');const item=document.createElement('p'),button=document.createElement('button');button.textContent='Inspect witness '+(index+1);button.addEventListener('click',()=>selectWitness(index));item.appendChild(button);item.appendChild(document.createTextNode('Original target answer: '+JSON.stringify(entry.answer)));section.appendChild(item);}}
+  if(target.clarification){const note=document.createElement('p');note.className='small';note.textContent=target.clarification.required_context;section.appendChild(note);}container.appendChild(section);
+ }
+ el('observation-details').textContent=JSON.stringify(analysis,null,2);
+}
+function downloadObservation(){R.require(state.observation,'No current observation analysis to download');const url=URL.createObjectURL(new Blob([JSON.stringify(state.observation,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='Q128-06-observation-analysis.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function cell(row,value,tag='td'){const td=document.createElement(tag);td.textContent=String(value);row.appendChild(td);return td;}
+function renderRows(){
+ const r=state.result;if(!r)return;const container=el('results');container.textContent='';
+ const table=document.createElement('table'),head=document.createElement('thead'),header=document.createElement('tr');
+ const columns=r.query.columns||[],carrier=r.schema==='q128-06.carrier-reading/1';
+ const headings=carrier?['Inspect','Lot/profile interpretation','Native A/B records at the requested endpoint','Order','Specimen positions at the requested endpoint','Complete injective fulfillments']:['Inspect','Installation','Declared initial A','Original source initial A','Initial A by run','Gate',...columns.map((c,i)=>(i+1)+': '+c.run+'['+(c.checkpoint===undefined?'last':typeof c.checkpoint==='object'?JSON.stringify(c.checkpoint):c.checkpoint)+'] '+(c.account||'A')+' '+(c.quantity||'response'))];
+ for(const label of headings)cell(header,label,'th');
+ head.appendChild(header);table.appendChild(head);const body=document.createElement('tbody'),start=state.page*pageSize;
+ r.rows.slice(start,start+pageSize).forEach((native,index)=>{
+  const tr=document.createElement('tr'),td=cell(tr,''),button=document.createElement('button');button.className='witness-button';button.dataset.index=String(start+index);button.textContent='Witness '+(start+index+1);button.addEventListener('click',()=>selectWitness(start+index));td.appendChild(button);
+  if(carrier){cell(tr,native.scenario);cell(tr,native.current.A_record+' / '+native.current.B_record);cell(tr,native.shipment_possible?'fulfillable':'unfulfillable');cell(tr,JSON.stringify(native.current.nominated_socket));cell(tr,JSON.stringify(native.fulfillments));}
+  else{cell(tr,native.chart);cell(tr,native.initial_A);cell(tr,native.source_initial_A===null?'No source selection used':native.source_initial_A);cell(tr,JSON.stringify(native.initial_A_by_run));cell(tr,native.passes?'pass':'fail');native.values.forEach(v=>cell(tr,typeof v==='object'?JSON.stringify(v):v));}body.appendChild(tr);
+ });table.appendChild(body);container.appendChild(table);
+ el('row-count').textContent=r.rows.length?'Showing '+(start+1)+'–'+Math.min(start+pageSize,r.rows.length)+' of '+r.rows.length+' complete witnesses.':'No compatible witness.';updateButtons();
+}
+function selectWitness(index){
+ R.require(state.result&&Number.isInteger(index)&&index>=0&&index<state.result.rows.length,'Unknown witness row');state.selected=index;
+ const row=state.result.rows[index];el('selection-status').textContent='Inspecting witness '+(index+1)+'. This inspection is a mathematical choice, not an observation that identifies the actual unknown case.';
+ el('selected-details').textContent=JSON.stringify(row,null,2);
+ for(const g of document.querySelectorAll('.phase-node')){const p=g.querySelector('.phase-id');g.classList.toggle('phase-selected',!!p&&Object.values(row.paths||{}).some(path=>path.trace_A.includes(p.textContent.trim())));}
+ updateButtons();return row;
+}
+function restrictWitness(){
+ R.require(state.result&&state.selected!==null,'Inspect a complete witness first');const row=state.result.rows[state.selected],q=R.clone(state.result.query);
+ R.require(selectedSystem()==='phase','Inspecting a cartridge witness does not supply a new observation of physical identity. Enter native observations or scenario premises explicitly.');
+ q.chart_candidates=[row.chart];q.observations=q.observations||[];
+ for(const [run,path] of Object.entries(row.paths))path.trace_A.forEach((value,index)=>q.observations.push({column:{run,checkpoint:path.intermediate_checkpoints_retained===false&&index>0?(index===path.trace_A.length-1?'last':{after_gap:index-1}):index,account:'A',quantity:'response'},value}));
+ q.meaning='Explicit hypothetical restriction to an inspected witness. This does not recover an actual unobserved setting or history.';
+ setQuery(q);el('status').textContent='The inspected chart and retained trace values are explicit added premises, not newly obtained actual evidence. Unused source evidence may still admit alternatives. Run the restricted request.';
+}
+function saveReading(passingOnly=false){R.require(state.result,'Run a request before retaining it');const saved=R.clone(state.result),carrier=saved.schema==='q128-06.carrier-reading/1';if(passingOnly){saved.original_reading_status=saved.status;saved.rows=saved.rows.filter(row=>carrier?row.shipment_possible:row.passes);saved.status=saved.rows.length?'passing_witnesses':'no_passing_witness';if(carrier){saved.fulfillable_scenarios=saved.rows.length;saved.unfulfillable_scenarios=0;saved.joint_current_alternatives=Array.from(new Set(saved.rows.map(row=>R.stable([row.current,row.fulfillments])))).sort().map(JSON.parse);let uniform=null;for(const row of saved.rows){const keys=new Set(row.fulfillments.map(R.stable));uniform=uniform===null?keys:new Set(Array.from(uniform).filter(k=>keys.has(k)));}saved.uniform_current_socket_assignments=Array.from(uniform||[]).sort().map(JSON.parse);}else{saved.passing_witnesses=saved.rows.length;saved.failing_witnesses=0;saved.joint_alternatives=Array.from(new Set(saved.rows.map(row=>JSON.stringify([true,row.values])))).sort().map(JSON.parse);saved.joint_values_determined=saved.rows.length>0&&new Set(saved.rows.map(row=>JSON.stringify(row.values))).size===1;}saved.retained_claim='Only mathematical witnesses satisfying this request; not an actual-evidence assertion';}state.saved.push(saved);el('saved-count').textContent=state.saved.length+' retained readings; '+state.saved.reduce((n,r)=>n+r.rows.length,0)+' complete witness rows.';return saved;}
+function joinSaved(){try{state.joined=R.joinReadings(state.saved);el('joined').textContent=JSON.stringify(state.joined,null,2);return state.joined;}catch(error){state.joined=null;el('joined').textContent='Cannot combine these readings: '+String(error.message||error);return null;}}
+function clearSaved(){state.saved=[];state.joined=null;el('saved-count').textContent='No retained readings.';el('joined').textContent='';}
+function download(){R.require(state.result,'No current answer to download');const url=URL.createObjectURL(new Blob([JSON.stringify(state.result,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Q128-06-native-reading.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+const phaseExamples={
+ recorded:{initial:{kind:'source_record'},paths:[{id:'logged',account:'A',commands:'source_log'}],columns:[{run:'logged',checkpoint:0,account:'A'},{run:'logged',checkpoint:'last',account:'A'},{run:'logged',checkpoint:'last',account:'B'}],gate:true},
+ comparison:{initial:{kind:'observed_selection',account:'A',response:'p00'},paths:[{id:'replacement',account:'B',commands:['u']}],columns:[{run:'replacement',checkpoint:'last',account:'A'},{run:'replacement',checkpoint:'last',account:'B'}],gate:{accepted:[['p01','p01']]}},
+ continuation:{initial:{kind:'observed_selection',account:'A',response:'p00'},paths:[{id:'loop',account:'A',commands:['13','13','13','13','13','13']}],columns:[{run:'loop',checkpoint:'last',quantity:'drive'},{run:'loop',checkpoint:'last',quantity:'response'}],gate:true},
+ endpoint:{initial:{kind:'observed_selection',account:'A',response:'p00'},paths:[{id:'unrecorded',account:'A',endpoint_drive:'d0'}],columns:[{run:'unrecorded',checkpoint:0},{run:'unrecorded',checkpoint:'last'}],gate:true}
+};
+const carrierExamples={
+ recorded:{events:[{source_log:true}]},
+ nomination:{events:[{source_log:true},{nominate:{id:'sample',socket:'p'}},{op:'H'}],order:[{id:'selected',lot:'M',connector:'N',specimen:'sample'}]},
+ gap:{events:[{nominate:{id:'sample',socket:'p'}},{gap:{B_record:'b2'}}],order:[{id:'selected',lot:'M',connector:'N',specimen:'sample'}]},
+ collision:{events:[{source_log:true},{nominate:{id:'sample',socket:'p'}}],order:[{id:'first',lot:'M',connector:'N',specimen:'sample'},{id:'second',lot:'M',connector:'N',specimen:'sample'}]}
+};
+function loadExample(){const name=el('example').value,examples=selectedSystem()==='phase'?phaseExamples:carrierExamples;R.require(own(examples,name),'Unknown example');setQuery(examples[name]);}
+function own(obj,key){return Object.prototype.hasOwnProperty.call(obj,key);}
+function composeCarrier(){
+ const events=[],nomination=el('nomination-id').value.trim(),nominate=()=>{if(nomination)events.push({nominate:{id:nomination,socket:el('nomination-socket').value}});};
+ if(el('nomination-time').value==='before_history')nominate();
+ if(el('carrier-prefix').value==='source_log')events.push({source_log:true});
+ const performed=el('carrier-performed').value.trim();if(performed)events.push({performed:performed.split(/[\s,]+/)});
+ if(el('nomination-time').value==='after_history')nominate();
+ const gap={};if(el('gap-A').value)gap.A_record=el('gap-A').value;if(el('gap-B').value)gap.B_record=el('gap-B').value;if(Object.keys(gap).length)events.push({gap});
+ const word=el('carrier-commands').value.trim();if(word)for(const op of word.split(/[\s,]+/))events.push({op});
+ const observation={socket:el('observation-socket').value};if(el('observation-lot').value)observation.lot=el('observation-lot').value;if(el('observation-profile').value)observation.profile=el('observation-profile').value;if(Object.keys(observation).length>1)events.push({observe:observation});
+ let order;
+ if(el('carrier-order-kind').value==='table')order=JSON.parse(el('carrier-order-json').value);
+ else{const line={id:'request',lot:el('order-lot').value,connector:el('order-connector').value,quantity:Number(el('order-quantity').value)};if(el('order-socket').value)line.socket=el('order-socket').value;if(el('order-specimen').value.trim())line.specimen=el('order-specimen').value.trim();order=[line];}
+ const query={events,order};if(el('scenario-premise').value)query.scenario_candidates=[el('scenario-premise').value];return query;
+}
+function compose(){
+ if(selectedSystem()!=='phase'){setQuery(composeCarrier());return;}
+ const initial=el('initial-kind').value==='source_record'?{kind:'source_record'}:{kind:'observed_selection',account:el('selection-account').value,response:el('selected-phase').value};
+ const path={id:'run',account:el('path-account').value},mode=el('path-kind').value;
+ if(mode==='source_log'||mode==='endpoints'){if(mode==='source_log'){path.commands='source_log';path.account='A';}else path.endpoint_drive=el('endpoint-drive').value;const suffix=el('commands').value.trim();if(suffix){path.continuation=suffix.split(/[\s,]+/);if(el('suffix-provenance').value!=='proposed path')path.continuation_provenance=el('suffix-provenance').value;}}
+ else{path.commands=el('commands').value.trim()?el('commands').value.trim().split(/[\s,]+/):[];path.provenance=mode==='performed'?'stipulated performed log':'proposed path';}
+ const layout=el('column-layout').value;
+ const columns=layout==='pair'?[{run:'run',checkpoint:'last',account:'A'},{run:'run',checkpoint:'last',account:'B'}]:layout==='initial_final'?[{run:'run',checkpoint:0,account:el('report-account').value},{run:'run',checkpoint:'last',account:el('report-account').value}]:layout==='drive_response'?[{run:'run',checkpoint:'last',account:el('report-account').value,quantity:'drive'},{run:'run',checkpoint:'last',account:el('report-account').value}]:[{run:'run',checkpoint:'last',account:el('report-account').value}];
+ const gate=el('gate-kind').value==='all'?true:{accepted:JSON.parse(el('accepted-tuples').value)};
+ setQuery({initial,paths:[path],columns,gate});
+}
+function selectOptions(id,values,emptyLabel){const node=el(id);node.textContent='';if(emptyLabel!==undefined){const option=document.createElement('option');option.value='';option.textContent=emptyLabel;node.appendChild(option);}for(const item of values){const option=document.createElement('option');option.value=typeof item==='string'?item:item.value;option.textContent=typeof item==='string'?item:item.label;node.appendChild(option);}}
+function fillNativeSelects(){const model=decodePhase('drawings');selectOptions('selected-phase',model.phases.map(p=>({value:p.id,label:p.id+' = '+p.native_A_expression})));selectOptions('endpoint-drive',model.drive_order);const carrier=decodeCarrier('drawings');for(const id of ['nomination-socket','observation-socket'])selectOptions(id,carrier.sockets);selectOptions('order-socket',carrier.sockets,'Any current socket');selectOptions('gap-A',carrier.A_records.map(r=>r.record),'No A endpoint condition');selectOptions('gap-B',carrier.B_records.map(r=>r.record),'No B endpoint condition');selectOptions('observation-lot',carrier.lots,'No lot observation');selectOptions('observation-profile',carrier.profiles,'No profile observation');selectOptions('order-lot',carrier.lots);selectOptions('order-connector',carrier.connectors);selectOptions('scenario-premise',carrier.relations.map(r=>({value:r.id,label:r.id+': '+Object.entries(r.profile_of_lot).map(([lot,profile])=>'lot '+lot+' → profile '+profile).join(', ')})),'All source-compatible interpretations');el('carrier-order-json').value=JSON.stringify(carrier.pending_order,null,2);el('order-lot').value=carrier.pending_order[0].lot;el('order-connector').value=carrier.pending_order[0].connector;el('order-quantity').value=String(carrier.pending_order[0].quantity);}
+function switchSystem(){state.system=selectedSystem();for(const node of document.querySelectorAll('[data-system]'))node.hidden=node.getAttribute('data-system')!==state.system;const choices=state.system==='phase'?[['recorded','The supplied performed run'],['comparison','Replacement without an adapter'],['continuation','A selected response through a full drive turn'],['endpoint','The same endpoint with the word missing']]:[['recorded','The supplied stock-motion log and pending order'],['nomination','Transport a nominated physical specimen'],['gap','A selected specimen after a missing motion log'],['collision','One specimen requested by two shipment lines']];selectOptions('example',choices.map(([value,label])=>({value,label})));el('ordinary-summary').textContent=state.system==='phase'?'Compose a phase request using native controls':'Compose a cartridge request using native controls';el('restrict-witness').hidden=state.system!=='phase';el('carrier-inspection-note').hidden=state.system!=='carrier';setQuery((state.system==='phase'?phaseExamples:carrierExamples).recorded);}
+function init(){
+ try{fillNativeSelects();}catch(error){invalidate('The visible native family could not be decoded: '+error.message);el('status').className='error';return;}el('run').addEventListener('click',run);el('compose').addEventListener('click',()=>{try{compose();}catch(error){invalidate(String(error.message||error));el('status').className='error';}});el('load-example').addEventListener('click',loadExample);
+ el('query').addEventListener('input',()=>invalidate());el('plan').addEventListener('change',()=>invalidate('The operative reading plan changed. Run the request again.'));
+ for(const node of document.querySelectorAll('#ordinary-controls input,#ordinary-controls select,#ordinary-controls textarea'))node.addEventListener('input',()=>invalidate('The native controls changed. Build the request, then Run.'));
+ el('prev').addEventListener('click',()=>{if(state.page>0){state.page--;renderRows();}});el('next').addEventListener('click',()=>{if(state.result&&(state.page+1)*pageSize<state.result.rows.length){state.page++;renderRows();}});
+ el('restrict-witness').addEventListener('click',restrictWitness);el('save-reading').addEventListener('click',()=>{try{saveReading(false);}catch(error){el('status').textContent=error.message;}});el('save-passing').addEventListener('click',()=>{try{saveReading(true);}catch(error){el('status').textContent=error.message;}});el('join-readings').addEventListener('click',joinSaved);el('clear-readings').addEventListener('click',clearSaved);el('download').addEventListener('click',download);
+ el('system').addEventListener('change',switchSystem);
+ el('analyze-observation').addEventListener('click',()=>analyzeObservation());el('observation-target').addEventListener('change',renderObservation);el('add-live-point').addEventListener('click',addLivePoint);el('no-live-points').addEventListener('click',()=>{el('phase-access-mode').value='declared';el('live-points').value='[]';invalidateObservation('You have explicitly declared that no earlier selected response is accessible. Analyze this native premise.');});el('download-observation').addEventListener('click',downloadObservation);
+ for(const node of document.querySelectorAll('#phase-observation-context input,#phase-observation-context select,#phase-observation-context textarea'))node.addEventListener('input',()=>invalidateObservation());
+ switchSystem();
+}
+window.workbench={state,decodeFamily,decodePhase,decodeCarrier,setQuery,run,selectWitness,restrictWitness,saveReading,joinSaved,clearSaved,compose,composeCarrier,switchSystem,phaseExamples,carrierExamples,analyzeObservation,addLivePoint,phaseObservationContext,renderObservation};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Q191 · Signed strips and native constructions</title><style>
+    :root{color-scheme:light;--ink:#18343d;--teal:#087f83;--purple:#914998;--muted:#58717a;--rule:#ccdadc}
+    *{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f0f5f4;color:var(--ink)}
+    header{background:#173c45;color:#fff;padding:32px max(24px,calc((100vw - 1220px)/2));border-bottom:6px solid #39bbaa}
+    header p{max-width:920px;margin:8px 0;color:#dfedec}h1{font-size:30px;line-height:1.2;margin:6px 0 15px;letter-spacing:-.6px}h2{font-size:21px;margin:0 0 14px}h3{font-size:18px}
+    main{max-width:1260px;margin:24px auto;padding:0 20px 40px}.eyebrow{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.7px;color:#6cdbca}
+    .row{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin:20px 0}.panel{background:#fff;padding:24px;border:1px solid var(--rule);border-radius:12px;box-shadow:0 3px 10px #143a3b08;overflow:auto}.wide{margin:20px 0}
+    label{font-size:14px;font-weight:650;display:block;margin-bottom:6px}input,select,textarea,button{font:inherit}input,select,textarea{padding:9px 11px;border:1px solid #9eafb3;border-radius:6px;max-width:100%;background:#fff;color:var(--ink)}textarea{width:100%;resize:vertical;min-height:80px;font-family:ui-monospace,monospace}
+    button{padding:9px 15px;border:1px solid #0a6d71;border-radius:6px;background:var(--teal);color:white;cursor:pointer;font-weight:600}button:hover{filter:brightness(.92)}button.secondary{background:#fff;color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fd8cc;outline-offset:2px}
+    .controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:12px 0}.controls p{margin:0}.small{font-size:13px;color:var(--muted)}.error{color:#a43126}.math{font-family:ui-monospace,monospace;overflow-wrap:anywhere;background:#eef6f4;border-left:3px solid var(--teal);padding:12px}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}svg{width:100%;display:block;min-width:300px}.stats{display:flex;gap:12px;flex-wrap:wrap}.stats div{padding:12px 14px;background:#ecf5f2;border-radius:7px;min-width:105px}.stats span{display:block;font-size:12px;color:var(--muted)}.stats strong{font:650 23px ui-monospace,monospace;overflow-wrap:anywhere}
+    table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th{text-align:left;background:#eaf3f2;font-size:12px;color:#46646b}th,td{padding:9px 10px;border-bottom:1px solid #dbe5e4;vertical-align:top}td{font-family:ui-monospace,monospace;overflow-wrap:anywhere}details{margin-top:16px}summary{cursor:pointer;color:var(--teal);font-weight:600}footer{font-size:13px;color:var(--muted);margin:25px 0}.legend{display:flex;gap:14px;font-size:13px}.legend span::before{content:' ';display:inline-block;width:12px;height:12px;margin-right:5px;background:#15a695}.legend span:last-child::before{background:#dd6b46}#targetResult{overflow-wrap:anywhere}
+    @media(max-width:850px){.row{grid-template-columns:1fr}header{padding:24px}h1{font-size:26px}.panel{padding:18px}}
+    </style></head><body>
+    <header><div class="eyebrow">Q191 · Reusable geometric apparatus</div><h1>Read paths. Measure signed strips. Trace native histories.</h1>
+    <p>The model is fixed before a history, native input or target is chosen. Every result below is obtained from exact endpoint counts, signed column measures and printed calibration scales.</p></header>
+    <main>
+    <section class="panel wide"><label for="model">Delivered law</label><select id="model"></select><p id="modelNote"></p><p class="math" id="modelP"></p>
+    <p class="small">A and B are positive command steps; a and b are their inverses. Grid axes count commands. Signed area records order. The changed law needs an additional column moment. All exact semantics use integers or rational numbers; the drawings are schematic.</p></section>
+    <div class="row"><section class="panel"><h2>1 · Build a command path</h2><label for="history">History, with optional signed powers</label><textarea id="history" spellcheck="false" placeholder="Enter A, B, a, b; signed powers such as A^12 are accepted."></textarea>
+    <div class="controls"><button id="read">Read path</button><button data-command="A">A →</button><button data-command="a">a ←</button><button data-command="B">B ↑</button><button data-command="b">b ↓</button><button class="secondary" id="reset">Reset</button></div><p id="error" class="error" role="alert"></p>
+    <svg id="pathFigure" viewBox="0 0 620 440" aria-label="Command path and oriented strips" role="img"></svg><div class="legend"><span>Positive strip</span><span>Negative strip</span></div>
+    <div class="controls"><label for="page">First run to display, starting at 0 <input id="page" type="number" min="0" value="0" style="width:100px"></label></div><p class="small">Each page shows at most 40 runs. Omitted pages remain in the exact trace below. A labelled strip replaces repeated unit cells; its integer height is still charged.</p></section>
+    <section class="panel"><h2>2 · Read the retained measures</h2><div class="stats" id="state"></div><p id="verticalMoments" class="small"></p><svg id="columnFigure" viewBox="0 0 620 250" aria-label="Integer signed heights in canonical columns" role="img"></svg>
+    <p class="small">These columns have the same retained moments as the path. Their signed heights determine boundary histories. They are calculated by the triangular binomial ruler, without native command evaluation.</p><table id="calibrationTable"></table><p id="nativeLaw" class="math"></p></section></div>
+    <div class="row"><section class="panel"><h2>3 · Choose a native target</h2><p>Ask for the operator <code>f(X) ↦ f(X+a) + q(X)</code>. Balance its coefficient marks against the calibrated endpoint and column scales. An integral balance gives a boundary history; a fractional height gives a native congruence obstruction.</p>
+    <div class="controls"><label for="aTarget">Shift a <input id="aTarget" value="0" inputmode="numeric" style="width:120px"></label></div><label for="qTarget">q coefficients, constant term first</label><input id="qTarget" value="0" style="width:100%"><p class="small">For q(X) = 7 − 2X + 4X², enter 7, -2, 4. This syntax describes the requested native polynomial, not a preselected answer.</p><div class="controls"><button id="construct">Balance target</button></div><div id="targetResult" aria-live="polite"></div></section>
+    <section class="panel"><h2>4 · Recover a native register value</h2><p>The certified chart converts the geometric reading back to the original two integer registers.</p><div class="controls"><label for="u">u <input id="u" value="0" inputmode="numeric" style="width:150px"></label><label for="v">v <input id="v" value="0" inputmode="numeric" style="width:150px"></label><button id="apply">Read value</button></div><p id="nativeOutput" class="math" aria-live="polite"></p>
+    <label for="functionInput">Native polynomial input f, constant coefficient first</label><input id="functionInput" value="0" style="width:100%"><div class="controls"><button id="functionApply">Read polynomial value</button></div><p id="functionOutput" class="math" aria-live="polite"></p>
+    <h2>5 · Translate and glue</h2><label for="second">Second history</label><textarea id="second" spellcheck="false"></textarea><div class="controls"><button id="glue">Glue after current path</button></div><p id="glueResult" class="math" aria-live="polite">The second path is translated to the first endpoint.</p><p class="small">The gluing rule accounts for the translated column weights and the strip below the second path. It does not run either native program.</p></section></div>
+    <section class="panel wide"><h2>Every decisive path step</h2><p id="cost"></p><details open><summary>Signed strip and endpoint trace</summary><table><thead><tr><th>Run</th><th>Command</th><th>Visible action</th><th>Moment increments</th><th>Retained state</th></tr></thead><tbody id="trace"></tbody></table></details></section>
+    <footer>This apparatus preserves all finite command histories, their exact transformations, application to later native arguments, and target construction or obstruction for the proved operator group. It does not claim shortest histories. The proof, source translations, discovery log, resource accounting and independent audit are in the accompanying resolution and complete bundle.</footer>
+    </main><script>const MODELS=[{"format":"q191-delivered-geometry-v1","name":"R-17 exact integer register commands","description":"Recovered from the raw simultaneous integer register laws. The printed scales and integral chart were proved before later questions were selected.","geometry":"signed-column-binomial-moments","degree":1,"calibration":{"p_coefficients":["2","-3"],"column_j_rule":"p(X+a-j)-p(X+a-j-1)","endpoint_b_rule":"p(X)","basis_weight_rule":"binomial(j,k)"},"register_chart":{"to_register":[["2","3"],["3","5"]],"from_register":[["5","-3"],["-3","2"]]},"native_commands_in_chart":{"A":"(x,y) -> (x-1,y)","a":"(x,y) -> (x+1,y)","B":"(x,y) -> (x,y+p(x))","b":"(x,y) -> (x,y-p(x))"},"native_function_readback":"f(X) -> f(X+a)+q(X)","native_register_readback":"(x,y) -> (x-a,y+q(x-a))","retained_state":["a","b","nu_0"],"construction_columns":[0],"target_contract":"Any integer polynomial register target can be injected and tested; function targets have integer shift a and arbitrary integer polynomial q. All finite command histories, their transformations and native arguments are covered.","excluded_claims":["shortest histories","enumeration of every equivalent history","fixed precision or bounded physical size for arbitrary integers","general discovery completeness outside the declared hypotheses"],"designer_chart_relation":{"designer_to_native":[[-2,3],[-3,5]],"reader_x_equals":"-designer_x","reader_y_equals":"designer_y","vertical_binomial_moment_relation":"M_k = b*binomial(a,k)-nu_(k-1), k>=1; M_0=b","reason":"Reverse the recovered native cursor axis to match the graph action of function translation; complement the vertical-edge area by a*b to obtain horizontal signed strips. These are exact invertible changes of coordinates and measures."},"provenance":{"native_source_sha256":"fd80e3725233831ef621eb4b8a342caed97d906899f140aa92a04ce4e3384bcb","designer_model_sha256":"8708303778b8d67382c662743d4b0afc3b589ebbf972b83cc314f9c783615dd9","new_generator_written_during_trial":true}},{"format":"q191-delivered-geometry-v1","name":"R-17C exact integer register commands","description":"Recovered from the raw simultaneous integer register laws. The printed scales and integral chart were proved before later questions were selected.","geometry":"signed-column-binomial-moments","degree":2,"calibration":{"p_coefficients":["2","-3","1"],"column_j_rule":"p(X+a-j)-p(X+a-j-1)","endpoint_b_rule":"p(X)","basis_weight_rule":"binomial(j,k)"},"register_chart":{"to_register":[["2","3"],["3","5"]],"from_register":[["5","-3"],["-3","2"]]},"native_commands_in_chart":{"A":"(x,y) -> (x-1,y)","a":"(x,y) -> (x+1,y)","B":"(x,y) -> (x,y+p(x))","b":"(x,y) -> (x,y-p(x))"},"native_function_readback":"f(X) -> f(X+a)+q(X)","native_register_readback":"(x,y) -> (x-a,y+q(x-a))","retained_state":["a","b","nu_0","nu_1"],"construction_columns":[0,1],"target_contract":"Any integer polynomial register target can be injected and tested; function targets have integer shift a and arbitrary integer polynomial q. All finite command histories, their transformations and native arguments are covered.","excluded_claims":["shortest histories","enumeration of every equivalent history","fixed precision or bounded physical size for arbitrary integers","general discovery completeness outside the declared hypotheses"],"designer_chart_relation":{"designer_to_native":[[-2,3],[-3,5]],"reader_x_equals":"-designer_x","reader_y_equals":"designer_y","vertical_binomial_moment_relation":"M_k = b*binomial(a,k)-nu_(k-1), k>=1; M_0=b","reason":"Reverse the recovered native cursor axis to match the graph action of function translation; complement the vertical-edge area by a*b to obtain horizontal signed strips. These are exact invertible changes of coordinates and measures."},"provenance":{"native_source_sha256":"62a8a9808c0cb3eb482995e8dda2e9248d987e3ad7435ec6d2538ce077c07706","designer_model_sha256":"56e7c9289f21ebc117a1aa39804f0f3d9ac0f79dd6f0343bb90d2c4fa9500f8c","new_generator_written_during_trial":true}}];
+/* Exact, source-free signed-column reader. Integer semantics use BigInt. */
+(function (root) {
+  'use strict';
+  const B = x => { if(typeof x==='number'&&!Number.isSafeInteger(x))throw Error('Exact semantic integers must be decimal strings when outside the safe Number range.');return BigInt(x); };
+  function bc(n,k) { let r=1n; for(let j=1;j<=k;j++) r=r*(n-B(j)+1n)/B(j); return r; }
+  function tr(p) { p=p.slice(); while(p.length>1 && p[p.length-1]===0n)p.pop(); return p.length?p:[0n]; }
+  function plus(p,q) { return tr(Array.from({length:Math.max(p.length,q.length)},(_,i)=>(p[i]||0n)+(q[i]||0n))); }
+  function scale(p,c) { return tr(p.map(x=>x*c)); }
+  function shift(p,a) { const out=p.map(()=>0n);p.forEach((c,j)=>{for(let k=0;k<=j;k++)out[k]+=c*bc(B(j),k)*a**B(j-k);});return tr(out); }
+  function ev(p,x) { let y=0n;for(let i=p.length-1;i>=0;i--)y=y*x+p[i];return y; }
+  function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;}
+  class Rat {
+    constructor(n,d=1n){n=B(n);d=B(d);if(d===0n)throw Error('Zero denominator');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);this.n=n/g;this.d=d/g;}
+    add(x){return new Rat(this.n*x.d+x.n*this.d,this.d*x.d);}
+    neg(){return new Rat(-this.n,this.d);}
+    sub(x){return this.add(x.neg());}
+    mul(x){return new Rat(this.n*x.n,this.d*x.d);}
+    div(x){return new Rat(this.n*x.d,this.d*x.n);}
+    toString(){return this.d===1n?String(this.n):`${this.n}/${this.d}`;}
+  }
+  function empty(model){return {a:0n,b:0n,moments:Array(model.degree).fill(0n)};}
+  function runs(text) {
+    const out=[];let cursor=0;const re=/([AaBb])(?:\s*\^\s*([+-]?\d+))?/gy;
+    while(cursor<text.length){while(cursor<text.length && /[\s,;]/.test(text[cursor]))cursor++;if(cursor===text.length)break;
+      re.lastIndex=cursor;const m=re.exec(text);if(!m)throw Error(`Invalid history near ${text.slice(cursor,cursor+15)}`);
+      cursor=re.lastIndex;let n=B(m[2]||1);if(m[1].toLowerCase()===m[1])n=-n;
+      if(n)out.push([m[1].toUpperCase(),n]);}
+    return out;
+  }
+  function advance(s,name,n) {
+    if(name==='B')return {state:{a:s.a,b:s.b+n,moments:s.moments.slice()},act:{kind:'vertical',at:s.a,from:s.b,to:s.b+n,changes:s.moments.map(()=>0n)}};
+    const weights=s.moments.map((_,k)=>bc(s.a+n,k+1)-bc(s.a,k+1));
+    const changes=weights.map(w=>w*s.b);
+    return {state:{a:s.a+n,b:s.b,moments:s.moments.map((v,k)=>v+changes[k])},act:{kind:'strip',from:s.a,to:s.a+n,height:s.b,weights,changes}};
+  }
+  function cols(s){const h=s.moments.map(()=>0n);for(let k=h.length-1;k>=0;k--){h[k]=s.moments[k];for(let j=k+1;j<h.length;j++)h[k]-=bc(B(j),k)*h[j];}return h;}
+  function scales(model,a){const p=model.calibration.p_coefficients.map(B);return [p,...Array.from({length:model.degree},(_,j)=>plus(shift(p,a-B(j)),scale(shift(p,a-B(j)-1n),-1n)))];}
+  function decode(model,s){const h=cols(s),weights=[s.b,...h],cal=scales(model,s.a);let q=[0n];cal.forEach((p,i)=>q=plus(q,scale(p,weights[i])));return {a:s.a,q,heights:h,weights,scales:cal};}
+  function read(model,word){let state=empty(model);const trace=[];word.forEach(([raw,power])=>{if(!/^[AaBb]$/.test(raw))throw Error('Unknown command');const s=raw.toUpperCase(),n=B(power)*(raw===raw.toLowerCase()?-1n:1n);const before=state,got=advance(state,s,n);state=got.state;trace.push({symbol:s,power:n,before,after:state,act:got.act});});return {state,trace,decoded:decode(model,state)};}
+  function compose(l,r){const nu=l.moments.map((v,k)=>{let t=0n;for(let j=0;j<=k;j++)t+=bc(l.a,k-j)*r.moments[j];return v+t+l.b*(bc(l.a+r.a,k+1)-bc(l.a,k+1));});return {a:l.a+r.a,b:l.b+r.b,moments:nu};}
+  function inverse(matrix){const n=matrix.length,rows=matrix.map((r,i)=>[...r.map(x=>new Rat(x)),...Array.from({length:n},(_,j)=>new Rat(i===j?1n:0n))]),trace=[];
+    for(let c=0;c<n;c++){let pivot=c;while(pivot<n && rows[pivot][c].n===0n)pivot++;if(pivot===n)throw Error('Dependent calibration');
+      if(pivot!==c){[rows[c],rows[pivot]]=[rows[pivot],rows[c]];trace.push(`Swap rows ${c} and ${pivot}.`);}
+      const divisor=rows[c][c];rows[c]=rows[c].map(v=>v.div(divisor));trace.push(`Divide row ${c} by ${divisor}.`);
+      for(let i=0;i<n;i++){if(i===c||rows[i][c].n===0n)continue;const m=rows[i][c];rows[i]=rows[i].map((v,j)=>v.sub(m.mul(rows[c][j])));trace.push(`Row ${i} ← row ${i} − (${m}) row ${c}.`);}}
+    return {matrix:rows.map(r=>r.slice(n)),trace};
+  }
+  function contour(a,b,h){const out=[];const add=(s,n)=>{if(n)out.push([s,n]);};h.forEach((n,j)=>{if(n){add('A',B(j));add('B',n);add('A',1n);add('B',-n);add('A',-B(j)-1n);}});add('A',a);add('B',b);return out;}
+  function construct(model,a,q){q=tr(q);if(q.length>model.degree+1)return {status:'impossible',reason:`Degree ${q.length-1} exceeds the proved maximum ${model.degree}.`};
+    const ss=scales(model,a),matrix=Array.from({length:model.degree+1},(_,i)=>ss.map(s=>s[i]||0n)),inv=inverse(matrix),target=Array.from({length:model.degree+1},(_,i)=>q[i]||0n);
+    const weights=inv.matrix.map(row=>row.reduce((v,x,i)=>v.add(x.mul(new Rat(target[i]))),new Rat(0n)));
+    const common={a,q,scales:ss,matrix,inverse:inv.matrix,balanceTrace:inv.trace,weights,target};
+    const bad=weights.findIndex(x=>x.d!==1n);if(bad>=0){let modulus=1n;inv.matrix[bad].forEach(x=>modulus=modulus/gcd(modulus,x.d)*x.d);const row=inv.matrix[bad].map(x=>x.n*(modulus/x.d));const dot=row.reduce((v,x,i)=>v+x*target[i],0n);return {...common,status:'impossible',reason:`Required height ${bad} is ${weights[bad]}, not an integer.`,obstruction:{row,modulus,dot,residue:(dot%modulus+modulus)%modulus}};}
+    const ints=weights.map(x=>x.n),b=ints[0],h=ints.slice(1),word=contour(a,b,h);return {...common,status:'constructed',heights:h,b,word};
+  }
+  function apply(model,s,uv){const ci=model.register_chart.from_register.map(r=>r.map(B)),c=model.register_chart.to_register.map(r=>r.map(B));const [x,y]=ci.map(r=>r[0]*uv[0]+r[1]*uv[1]),q=decode(model,s).q;const xy=[x-s.a,y+ev(q,x-s.a)];return {xy,native:c.map(r=>r[0]*xy[0]+r[1]*xy[1])};}
+  function applyFunction(model,s,f){return plus(shift(f,s.a),decode(model,s).q);}
+  function wordText(word){return word.map(([s,n])=>n===1n?s:`${s}^${n}`).join(' ');}
+  function polyText(p){const terms=[];p.forEach((c,i)=>{if(c)terms.push(`${c}${i===0?'':i===1?'X':`X^${i}`}`);});return terms.join(' + ').replace(/\+ -/g,'− ')||'0';}
+  function json(value){return JSON.stringify(value,(_,v)=>typeof v==='bigint'?String(v):v instanceof Rat?v.toString():v,2);}
+  const api={bc,tr,plus,scale,shift,ev,Rat,empty,runs,advance,cols,scales,decode,read,compose,construct,apply,applyFunction,wordText,polyText,json};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  root.Q191=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+if(typeof document!=='undefined') {
+  (function(){
+    'use strict';const G=Q191,$=id=>document.getElementById(id);let model=MODELS[0],result=G.read(model,[]),lastTarget=null;
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function svg(tag,attrs,parent){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(parent)parent.appendChild(el);return el;}
+    function text(parent,x,y,value,attrs={}){const e=svg('text',{x,y,...attrs},parent);e.textContent=value;return e;}
+    function drawPath(){const box=$('pathFigure');box.replaceChildren();const traces=result.trace,start=Math.max(0,Number($('page').value)||0),page=traces.slice(start,start+40);let pts=page.length?[[page[0].before.a,page[0].before.b]]:[[0n,0n]];page.forEach(t=>pts.push([t.after.a,t.after.b]));
+      const coords=[...pts,[0n,0n]],max=coords.flat().reduce((m,v)=>{v=v<0n?-v:v;return v>m?v:m;},1n);
+      // Drawing is schematic; all exact values remain printed. No native computation uses these pixel ratios.
+      const ratio=v=>Number(v*1000000n/max)/1000000,xx=v=>310+ratio(v)*235,yy=v=>205-ratio(v)*155;
+      svg('line',{x1:35,y1:205,x2:590,y2:205,stroke:'#a8b9bc'},box);svg('line',{x1:310,y1:25,x2:310,y2:385,stroke:'#a8b9bc'},box);
+      text(box,575,225,'A');text(box,321,35,'B');
+      page.forEach((t,i)=>{const x1=xx(t.before.a),y1=yy(t.before.b),x2=xx(t.after.a),y2=yy(t.after.b);
+        if(t.symbol==='A'&&t.before.b!==0n){const signed=(t.after.a-t.before.a)*t.before.b;svg('rect',{x:Math.min(x1,x2),y:Math.min(y1,205),width:Math.max(1,Math.abs(x2-x1)),height:Math.abs(y1-205),fill:signed>0n?'#15a695':'#dd6b46',opacity:.22},box);}
+        svg('line',{x1,y1,x2,y2,stroke:t.symbol==='A'?'#087f83':'#9b4c9f','stroke-width':3,'marker-end':'url(#arrow)'},box);
+        if(page.length<=16)text(box,(x1+x2)/2+5,(y1+y2)/2-7,`${t.symbol}^${t.power}`,{'font-size':12});});
+      const final=pts[pts.length-1];svg('circle',{cx:xx(final[0]),cy:yy(final[1]),r:5,fill:'#172d35'},box);
+      text(box,20,415,`Page: runs ${page.length?start+1:0}–${Math.min(traces.length,start+40)} of ${traces.length}. Exact endpoint (${result.state.a}, ${result.state.b}).`,{'font-size':12});
+      const defs=svg('defs',{},box),marker=svg('marker',{id:'arrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'},defs);svg('path',{d:'M 0 0 L 10 5 L 0 10 z',fill:'#172d35'},marker);
+    }
+    function drawColumns(){const box=$('columnFigure');box.replaceChildren();const h=G.cols(result.state),max=h.reduce((m,v)=>{v=v<0n?-v:v;return v>m?v:m;},1n);const width=500/(h.length||1);svg('line',{x1:30,y1:120,x2:575,y2:120,stroke:'#a8b9bc'},box);
+      h.forEach((v,j)=>{const height=Number(v*1000000n/max)/1000000*77,x=45+j*width;svg('rect',{x,y:height>=0?120-height:120,width:Math.min(70,width*.55),height:Math.max(.4,Math.abs(height)),fill:v>=0n?'#15a695':'#dd6b46',opacity:.8},box);text(box,x,225,`j=${j}`,{'font-size':13});text(box,x,20,`h=${v}`,{'font-size':13});});
+      if(!h.length)text(box,35,70,'No moment layer is needed for a constant calibration.');
+    }
+    function render(){const s=result.state,d=result.decoded;const originalArea=s.a*s.b-(s.moments[0]||0n);
+      $('state').innerHTML=`<div><span>Endpoint a</span><strong>${s.a}</strong></div><div><span>Endpoint b</span><strong>${s.b}</strong></div>`+s.moments.map((v,k)=>`<div><span>${k===0?'Signed strip area S':`Binomial moment ν${k}`}</span><strong>${v}</strong></div>`).join('');
+      $('verticalMoments').textContent=model.degree<1?'The constant law requires only the endpoint counts. Area is not retained.':`Designer’s vertical-edge area R = a·b − S = ${originalArea}.`+(model.degree>=2?` Vertical square moment T = a²·b − S − 2ν₁ = ${s.a*s.a*s.b-s.moments[0]-2n*s.moments[1]}.`:'');
+      $('nativeLaw').textContent=`F(f)(X) = f(X ${s.a<0n?'− '+(-s.a):'+ '+s.a}) + (${G.polyText(d.q)}).`;
+      $('calibrationTable').innerHTML='<thead><tr><th>Measure</th><th>Exact height</th><th>Printed native scale</th><th>Contribution</th></tr></thead><tbody>'+d.weights.map((w,i)=>`<tr><td>${i===0?'Endpoint b':`Column ${i-1}`}</td><td>${w}</td><td>${esc(G.polyText(d.scales[i]))}</td><td>${esc(G.polyText(G.scale(d.scales[i],w)))}</td></tr>`).join('')+'</tbody>';
+      $('trace').innerHTML=result.trace.map((t,i)=>`<tr><td>${i+1}</td><td>${t.symbol}^${t.power}</td><td>${t.act.kind==='strip'?`Columns ${t.act.from}→${t.act.to}, signed height ${t.act.height}`:`Vertical ${t.act.from}→${t.act.to} at column ${t.act.at}`}</td><td>[${t.act.changes.join(', ')}]</td><td>(${t.after.a}, ${t.after.b}; ${t.after.moments.join(', ')})</td></tr>`).join('');
+      $('cost').textContent=`${result.trace.length} displayed runs; ${result.trace.reduce((n,t)=>n+(t.power<0n?-t.power:t.power),0n)} unit commands; ${model.degree} moment layers. Binary labels and stored pages are part of the resource cost.`;
+      drawPath();drawColumns();applyNative();applyPolynomial();
+    }
+    function applyNative(){try{const input=[$('u').value,$('v').value].map(BigInt),out=G.apply(model,result.state,input);$('nativeOutput').textContent=`(${input}) → (${out.native}). Chart output: (${out.xy}).`;}catch(e){$('nativeOutput').textContent=e.message;}}
+    function applyPolynomial(){try{const f=$('functionInput').value.split(/[\s,]+/).filter(Boolean).map(BigInt),out=G.applyFunction(model,result.state,f);$('functionOutput').textContent=`f(X) = ${G.polyText(f)} → ${G.polyText(out)}.`;}catch(e){$('functionOutput').textContent=e.message;}}
+    function run(){try{result=G.read(model,G.runs($('history').value));$('error').textContent='';render();}catch(e){$('error').textContent=e.message;}}
+    function load(){model=MODELS[Number($('model').value)];$('modelNote').textContent=model.description; $('modelP').textContent=`Calibrated polynomial p(X) = ${G.polyText(model.calibration.p_coefficients.map(BigInt))}; D = ${model.degree}.`;
+      $('history').value='';$('page').value='0';$('aTarget').value='0';$('qTarget').value='0';$('targetResult').replaceChildren();lastTarget=null;run();}
+    $('model').innerHTML=MODELS.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');$('model').addEventListener('change',load);
+    $('read').addEventListener('click',run);$('reset').addEventListener('click',()=>{$('history').value='';run();});$('page').addEventListener('change',drawPath);
+    document.querySelectorAll('[data-command]').forEach(el=>el.addEventListener('click',()=>{$('history').value+=' '+el.dataset.command;run();}));
+    $('apply').addEventListener('click',applyNative);
+    $('functionApply').addEventListener('click',applyPolynomial);
+    $('construct').addEventListener('click',()=>{try{const a=BigInt($('aTarget').value),q=$('qTarget').value.split(/[\s,]+/).filter(Boolean).map(BigInt),r=G.construct(model,a,q);lastTarget=r;
+      let html=`<h3>${r.status==='constructed'?'Integer columns found':'Obstruction'}</h3>`;
+      if(r.weights)html+='<table><thead><tr><th>Height</th><th>Ruler row · native target</th><th>Reading</th></tr></thead><tbody>'+r.weights.map((w,i)=>`<tr><td>${i===0?'b':`h${i-1}`}</td><td>[${r.inverse[i].join(', ')}] · [${r.target.join(', ')}]</td><td>${w}</td></tr>`).join('')+'</tbody>';
+      if(r.status==='constructed')html+=`<p>Trace the signed rectangle boundaries, then move to endpoint (${r.a}, ${r.b}).</p><code>${esc(G.wordText(r.word))||'Identity history'}</code><p>Exact column heights: [${r.heights.join(', ')}].</p><button id="useWitness">Load boundary trace</button>`;
+      else{html+=`<p>${esc(r.reason)}</p>`;if(r.obstruction)html+=`<p>Integer invariant: [${r.obstruction.row.join(', ')}] · coefficients ≡ 0 (mod ${r.obstruction.modulus}). Requested residue: ${r.obstruction.residue}.</p>`;}
+      if(r.balanceTrace)html+='<details><summary>Every calibration-row operation</summary><ol>'+r.balanceTrace.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol></details>';
+      $('targetResult').innerHTML=html;if($('useWitness'))$('useWitness').addEventListener('click',()=>{$('history').value=G.wordText(lastTarget.word);run();});
+    }catch(e){$('targetResult').textContent=e.message;}});
+    $('glue').addEventListener('click',()=>{try{const right=G.read(model,G.runs($('second').value)),s=G.compose(result.state,right.state),d=G.decode(model,s);$('glueResult').textContent=`Translated and glued endpoint (${s.a}, ${s.b}); moments [${s.moments}]. Native q(X) = ${G.polyText(d.q)}. The second path starts at the first endpoint; its column weights and baseline strip both change.`;}catch(e){$('glueResult').textContent=e.message;}});
+    load();
+  })();
+}
+</script></body></html>

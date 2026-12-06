@@ -1,5 +1,7 @@
 # Addressed research
 
+[Eight goal assessments, including the purpose-formation checkpoint and the relative completeness theorem](../responses/incorporated/bundle-5d0d3e2/README.md)
+
 [Twelve assessments of source-to-diagram constructions, transfer and closure](../responses/incorporated/bundle-7d371e0/README.md)
 
 [From a selected input to the possible effects of editing it in context](Q128-round-04.md)

@@ -1,0 +1,114 @@
+{
+  "contract_id": "q200-fixed-classification-all-device-v1",
+  "native_source": "../../upstream/main-source.json",
+  "native_source_sha256": "c62ab1df88191b623fcb14b84d5f87c8de159bfbcf85301d3a6b1872695c8c3d",
+  "native_query": {
+    "response_order": [
+      "r>=9",
+      "c<=30"
+    ],
+    "same_selection": true,
+    "required_response": "ordered pair of both truth bits, not only their conjunction",
+    "visible_premise_requirement": false
+  },
+  "native_conformance_reading_pairs": [
+    [
+      8,
+      40
+    ],
+    [
+      8,
+      20
+    ],
+    [
+      10,
+      40
+    ],
+    [
+      10,
+      26
+    ]
+  ],
+  "conformance_provenance": "The four lawful reading pairs are the preexisting exact witnesses recorded in Q200/native_checks.py and Q200/native-results.json. They are input to this compiler, not selected after physical synthesis.",
+  "constructor_interface": {
+    "fixed_preprocessor": "Compute x*x, x*y, y*y; then r and c; compare with 9 and 30; emit the two-bit class latch.",
+    "cost_model": "12 exact arithmetic operations and 2 exact comparisons, plus 1 four-bit encoder lookup and 4 physical site writes per command. These are formal operation counts, not bit complexity or human time.",
+    "encoders": "Every 16-bit lookup table, one four-bit frame for each of the four class-latch values.",
+    "encoder_setup": "Write all16 LUT bits through the paid configuration channel.",
+    "raw_source_limit": "Global creation dominance is only downstream of this fixed interface. Native response sufficiency does not prove cost-preserving factorization of arbitrary raw-(x,y) encoders."
+  },
+  "display": {
+    "rows": 2,
+    "columns": 2,
+    "alphabet": [
+      0,
+      1
+    ],
+    "site_order": [
+      "top left",
+      "top right",
+      "bottom left",
+      "bottom right"
+    ],
+    "static": true,
+    "source_dependent_channels": "Only the four frame sites. Decoder payload and labels are fixed before the source command is selected.",
+    "site_resource": "Number of physical sites whose value can depend on the source class. This counts source-sensitive channels, not total area, total ink, or site-write count.",
+    "constant_one_sites": "Permitted and fully counted as physical frames; do not silently normalize them to zero.",
+    "independently_stated_variable_site_cap_variations": [
+      2,
+      3
+    ]
+  },
+  "reader_prior": {
+    "semantics": "Knows the four site addresses, black=1, white=0, native response bit order, and the fixed instruction format.",
+    "single_site_probes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "optional_pair_probes": [
+      3,
+      12,
+      5,
+      10
+    ],
+    "possible_capability_profiles": "Every subset of the four optional pair probes (16 profiles).",
+    "interpreter": "The program counter is the only source-dependent executable state. A probe reads its listed sites and branches by their binary outcome. A return record emits its two literal native bits. No later instruction can access a hidden history, retained source coordinates, or a native-answer oracle.",
+    "program_delivery": "Acquire every payload bit from the delivered static legend, parse its 3-bit count header, validate all16-bit records, and store them before execution.",
+    "record_format": "Probe: tag0,3-bit action,4 three-bit target addresses; target7 means impossible. Return: tag1,two response bits,13 zero bits. Header is records-minus-one.",
+    "memory": "Exact source-independent program memory up to115 delivered bits; source-dependent program counter at most3 bits. Probe outcome is immediately consumed for branching.",
+    "acquisition_cost": "One read/store action per delivered bit; one parse dispatch for the header and one validation dispatch per record.",
+    "use_cost": "One instruction dispatch per visited record, one physical observation per probe, one response-emission action.",
+    "decoder_creation_cost": "One writer action per delivered decoder bit, in addition to the16 encoder-configuration writes.",
+    "profile_knowledge_for_conditional_frontier": "The capability profile is known before selecting and delivering its decoder. Equal frame arrays do not imply equal decoder payloads.",
+    "robust_unknown_profile": "When any of the16 profiles is possible and no calibration is performed, deliver one singleton-only program valid on their common action set. Report this as a separate complete-design result.",
+    "viewer_controls": "Source and profile selectors are experimenter controls, not observations available to the modeled reader."
+  },
+  "decision_promise": {
+    "adequacy": "For every feasible native input, return both fixed predicate bits exactly.",
+    "frontier_coordinates": [
+      "varying sites",
+      "H acquisition actions",
+      "V acquisition actions",
+      "H use actions",
+      "V use actions"
+    ],
+    "other_profiles": "Publish minimal acquisition/use costs for all16 profiles and every adequate physical frame assignment.",
+    "scope": "Deterministic static device and literal-return interpreter; no noise, writable source memory, empirical human timing, or mandatory premise-inspection predicate."
+  },
+  "native_law_variation": {
+    "operation": "Replace the second law by three times the first law; retain feasibility r<=20, query R=9,C=30, physical device, and reader prior.",
+    "attainable_response_labels": [
+      "01",
+      "10",
+      "11"
+    ],
+    "impossible_response": "00",
+    "preexisting_provenance": "The proportional-law falsifier in the earlier Q200 report and native-trial-contract.json.",
+    "variable_site_caps": [
+      2,
+      3
+    ]
+  }
+}

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emitted bits — exact initialization comparison, v1.1</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#172a35;background:#edf2f5;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:28px 22px 70px}h1{font-size:2rem;margin:.3em 0}h2{font-size:1.3rem;margin:.2em 0 .65em}h3{font-size:1rem}p{line-height:1.55;margin:.6em 0}.eyebrow{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:#526979}.panel{background:#fff;border:1px solid #d5e0e6;border-radius:12px;padding:22px;margin:20px 0;box-shadow:0 3px 14px #192a3510}.lede{max-width:920px}.note{font-size:.9rem;color:#455f70}.status{padding:10px 14px;background:#e6f4ed;border-left:4px solid #167956}.status.bad{background:#fff1e8;border-color:#a94522}label{display:flex;flex-direction:column;font-weight:600;gap:7px}select,input,button{font:inherit;padding:10px;border:1px solid #9eb1bf;border-radius:6px}input{font-family:ui-monospace,monospace}button{background:#173b51;color:white;cursor:pointer}button:disabled{background:#8798a2;cursor:default}button.secondary{background:#fff;color:#173b51}form{display:grid;grid-template-columns:1fr 1fr 2fr auto;gap:12px;align-items:end}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.verdict{font-size:1.1rem;font-weight:650;line-height:1.5;padding:14px;border-radius:7px;background:#edf6f2}.verdict.different{background:#fff0e8}.scroll{overflow-x:auto}.scroll svg{min-width:760px;width:100%;height:auto;display:block}.exact{font-family:ui-monospace,monospace;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:9px 11px;text-align:left;border-bottom:1px solid #dce4e9;vertical-align:top}th{background:#f3f6f8}td.number{font-family:ui-monospace,monospace;overflow-wrap:anywhere}details{margin:14px 0}summary{cursor:pointer;font-weight:650;padding:6px 0}code{font-family:ui-monospace,monospace}.mass-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.mass-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.mass{border:1px solid #c7d8e2;border-radius:5px;padding:8px;background:#f6fafc;min-width:0}.mass.zero{background:#fff;color:#71818b}.mass strong{font-family:ui-monospace,monospace}.mass .value{font-family:ui-monospace,monospace;overflow-wrap:anywhere;margin-top:4px}.prefix-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.prefix-controls label{flex:1;min-width:200px}.prefix-controls input{width:100%;padding:0}a{color:#11567c}.error{color:#a12f18;font-weight:650}.probability{font-size:1.12rem;font-family:ui-monospace,monospace;overflow-wrap:anywhere}.closures{font-family:ui-monospace,monospace;font-size:.9rem}.closures p{overflow-wrap:anywhere}footer{font-size:.85rem;color:#455f70}noscript{display:block;padding:20px;background:#ffe6d9}@media(max-width:760px){form{grid-template-columns:1fr 1fr}form label.word{grid-column:1/-1}.mass-pair{grid-template-columns:1fr}main{padding:18px 12px}.panel{padding:15px}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Fixed native source · Logging correction v1.1</div><h1>Which initializations emit the same probabilities?</h1><p class="lede">Compare the settings for every finite binary observation. A finite exact certificate decides the all-length claim. A failing comparison supplies an observed word and the two exact probabilities.</p><p id="verified" class="status">Checking the native records and exact finite certificate…</p></header>
+<noscript>The static diagrams below remain readable. Interactive calculations require JavaScript. The complete equivalent command line actions are documented in GUIDE.md.</noscript>
+
+<section class="panel" aria-labelledby="overview-heading"><h2 id="overview-heading">The fixed three settings</h2><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 986 390" role="img" aria-label="Exact basis probabilities and initialization comparison">
+<rect width="100%" height="100%" fill="#fff"/>
+<style>text{font:14px system-ui,sans-serif;fill:#172a35}.head{font-weight:700}.value{font:15px ui-monospace,monospace}.small{font-size:12px}.good{fill:#07533e}.different{fill:#8c3918}</style>
+<text x="18" y="28" class="head">Finite certificate for every finite observed word</text>
+<text x="18" y="55" class="small">Equal rows below imply equal probabilities at every word, by the checked closure identities.</text>
+<text x="18" y="90" class="head">Initialization</text>
+<text x="210" y="90" class="head">P(ε)</text>
+<text x="336" y="90" class="head">P(0)</text>
+<text x="462" y="90" class="head">P(00)</text>
+<text x="588" y="90" class="head">P(10)</text>
+<text x="714" y="90" class="head">P(000)</text>
+<text x="840" y="90" class="head">P(100)</text>
+<rect x="10" y="97" width="966" height="35" rx="5" fill="#e8f5f0"/>
+<text x="18" y="118" class="head">setting-1 → s7</text>
+<text x="210" y="118" class="value">1</text>
+<text x="336" y="118" class="value">1/2</text>
+<text x="462" y="118" class="value">1/4</text>
+<text x="588" y="118" class="value">1/4</text>
+<text x="714" y="118" class="value">11/96</text>
+<text x="840" y="118" class="value">1/8</text>
+<rect x="10" y="139" width="966" height="35" rx="5" fill="#e8f5f0"/>
+<text x="18" y="160" class="head">setting-2 → s8</text>
+<text x="210" y="160" class="value">1</text>
+<text x="336" y="160" class="value">1/2</text>
+<text x="462" y="160" class="value">1/4</text>
+<text x="588" y="160" class="value">1/4</text>
+<text x="714" y="160" class="value">11/96</text>
+<text x="840" y="160" class="value">1/8</text>
+<rect x="10" y="181" width="966" height="35" rx="5" fill="#fff0e8"/>
+<text x="18" y="202" class="head">setting-3 → s9</text>
+<text x="210" y="202" class="value">1</text>
+<text x="336" y="202" class="value">1/2</text>
+<text x="462" y="202" class="value">1/4</text>
+<text x="588" y="202" class="value">1/4</text>
+<text x="714" y="202" class="value">19/144</text>
+<text x="840" y="202" class="value">1/8</text>
+<text x="18" y="259" class="head good">setting-1 vs setting-2</text>
+<text x="225" y="259" class="good">exchange preserves every finite-word probability</text>
+<text x="18" y="302" class="head different">setting-1 vs setting-3</text>
+<text x="225" y="302" class="different">word 000: 11/96 differs from 19/144</text>
+<text x="18" y="345" class="head different">setting-2 vs setting-3</text>
+<text x="225" y="345" class="different">word 000: 11/96 differs from 19/144</text>
+</svg></div><p class="note">Each column is one actual emitted word. The selected columns span the probabilities of all words; the closure identities below justify that statement. Matching these finite rows therefore decides the unbounded question. Equal state names always refer to the same native state.</p></section>
+
+<section class="panel" aria-labelledby="control-heading"><h2 id="control-heading">Choose a comparison and an observation</h2>
+<form id="controls"><label>First initialization<select id="first" aria-label="First initialization"></select></label><label>Second initialization<select id="second" aria-label="Second initialization"></select></label><label class="word">Observed word<input id="word" value="" inputmode="numeric" pattern="[01]*" autocomplete="off" aria-describedby="word-help"></label><button type="submit">Calculate</button></form>
+<p id="word-help" class="note">Enter bits in emitted order. Leave the word empty for ε. Choosing a word computes its probability; it does not force the generator to emit it. Latent-state starts are available as analysis controls.</p>
+<p id="error" class="error" role="alert"></p><div id="verdict" class="verdict" aria-live="polite"></div>
+<div class="actions"><button id="witness" type="button" class="secondary">Load distinguishing word</button><button id="download" type="button" class="secondary">Save current action and exact readback</button></div>
+<div class="scroll"><table><thead><tr><th>Basis word</th><th id="first-basis-label">First probability</th><th id="second-basis-label">Second probability</th><th>First − second</th></tr></thead><tbody id="basis-rows"></tbody></table></div>
+</section>
+
+<section class="panel" aria-labelledby="flow-heading"><h2 id="flow-heading">Read an observed prefix</h2><div class="prefix-controls"><button id="previous" type="button" class="secondary">Previous bit</button><label>Prefix length<input id="prefix" type="range" min="0" max="0" value="0"></label><button id="next" type="button" class="secondary">Next bit</button></div><p id="prefix-label" class="exact"></p><p id="prefix-difference" class="probability"></p>
+<div class="mass-pair"><section><h3 id="first-mass-label"></h3><p id="first-probability" class="probability"></p><div id="first-masses" class="mass-grid"></div></section><section><h3 id="second-mass-label"></h3><p id="second-probability" class="probability"></p><div id="second-masses" class="mass-grid"></div></section></div>
+<p class="note">A state entry is the sum of probabilities of all latent paths ending at that state after this exact prefix. Summing the ten entries gives the prefix probability. These masses are analysis quantities; the external test sees the prefix alone. Distinct latent mass vectors can assign the same probability to every future emitted word.</p>
+<details><summary>Conditional latent probabilities after this prefix</summary><div class="scroll"><table><thead><tr><th>State</th><th>First conditional probability</th><th>Second conditional probability</th></tr></thead><tbody id="posterior-rows"></tbody></table></div></details>
+<details><summary>Every prefix of the entered word</summary><div class="scroll"><table><thead><tr><th>Length</th><th>Prefix</th><th>First probability</th><th>Second probability</th><th>First − second</th></tr></thead><tbody id="prefix-rows"></tbody></table></div></details>
+</section>
+
+<section class="panel" aria-labelledby="proof-heading"><h2 id="proof-heading">Why the finite comparison covers every length</h2><p>For an emitted word <code>w</code>, the column <code>V[w]</code> gives its probability at each of the ten latent starts. The empty word has column <code>1</code>. Prefixing a bit gives <code>V[bw] = M[b] V[w]</code>. The displayed basis includes <code>V[ε]</code>, and each of its columns stays in the same span after either prefix operation. Induction on word length therefore puts every <code>V[w]</code> in this span.</p><p>An initial distribution acts on these columns by a dot product. Two starts agreeing on every basis column agree on every linear combination, hence on every word. When a basis column differs, its label is an actual observed word witnessing the failure. The coefficients below are rational proof coordinates; a negative coefficient is not a native transition probability.</p><p><a href="PROOF.md">Complete proof</a> · <a href="certificate.json">Exact certificate JSON</a> · <a href="GUIDE.md">Ordinary guide and command line instructions</a></p><details><summary>All state probabilities on the basis words</summary><div class="scroll"><table id="state-basis"></table></div></details><details><summary>Every exact closure identity</summary><div id="closure" class="closures"></div></details></section>
+
+<section class="panel" aria-labelledby="native-heading"><h2 id="native-heading">All native transitions</h2><p class="note">A row's arrow goes from the named source to the named target. Repeated printed names denote references to the same state. A self-transition is printed with equal source and target names. Multiple arrows with the same emitted bit remain distinct probabilistic alternatives. Placement and line length carry no probability meaning.</p><div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 800" role="img" aria-label="All native transitions in source order">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#536879"/></marker></defs>
+<style>text{font:14px system-ui,sans-serif;fill:#172a35}.label{font:13px ui-monospace,monospace}</style>
+<text x="18" y="27">Every arrow is one native transition. Label: emitted bit : conditional transition probability.</text>
+<rect x="20" y="50" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="35" y="84">s0</text>
+<path d="M74 79H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="66" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="84" class="label">0 : 2/3</text>
+<text x="414" y="84">s0</text>
+<text x="35" y="127">s0</text>
+<path d="M74 122H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="109" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="127" class="label">1 : 1/3</text>
+<text x="414" y="127">s1</text>
+<rect x="20" y="200" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="35" y="234">s1</text>
+<path d="M74 229H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="216" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="234" class="label">0 : 1/4</text>
+<text x="414" y="234">s0</text>
+<text x="35" y="277">s1</text>
+<path d="M74 272H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="259" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="277" class="label">1 : 3/4</text>
+<text x="414" y="277">s1</text>
+<rect x="20" y="350" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="35" y="384">s2</text>
+<path d="M74 379H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="366" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="384" class="label">0 : 11/24</text>
+<text x="414" y="384">s0</text>
+<text x="35" y="427">s2</text>
+<path d="M74 422H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="409" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="427" class="label">1 : 13/24</text>
+<text x="414" y="427">s1</text>
+<rect x="20" y="500" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="35" y="534">s3</text>
+<path d="M74 529H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="516" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="534" class="label">0 : 2/5</text>
+<text x="414" y="534">s2</text>
+<text x="35" y="577">s3</text>
+<path d="M74 572H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="559" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="577" class="label">1 : 3/5</text>
+<text x="414" y="577">s3</text>
+<rect x="20" y="650" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="35" y="684">s4</text>
+<path d="M74 679H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="666" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="684" class="label">0 : 1/2</text>
+<text x="414" y="684">s2</text>
+<text x="35" y="727">s4</text>
+<path d="M74 722H390" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="176" y="709" width="100" height="23" fill="#f5f8fa"/>
+<text x="186" y="727" class="label">1 : 1/2</text>
+<text x="414" y="727">s3</text>
+<rect x="510" y="50" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="525" y="84">s5</text>
+<path d="M564 79H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="66" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="84" class="label">0 : 1/4</text>
+<text x="904" y="84">s0</text>
+<text x="525" y="127">s5</text>
+<path d="M564 122H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="109" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="127" class="label">0 : 1/4</text>
+<text x="904" y="127">s1</text>
+<text x="525" y="170">s5</text>
+<path d="M564 165H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="152" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="170" class="label">1 : 1/2</text>
+<text x="904" y="170">s3</text>
+<rect x="510" y="200" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="525" y="234">s6</text>
+<path d="M564 229H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="216" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="234" class="label">0 : 1/3</text>
+<text x="904" y="234">s0</text>
+<text x="525" y="277">s6</text>
+<path d="M564 272H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="259" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="277" class="label">0 : 1/6</text>
+<text x="904" y="277">s1</text>
+<text x="525" y="320">s6</text>
+<path d="M564 315H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="302" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="320" class="label">1 : 1/2</text>
+<text x="904" y="320">s3</text>
+<rect x="510" y="350" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="525" y="384">s7</text>
+<path d="M564 379H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="366" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="384" class="label">0 : 1/2</text>
+<text x="904" y="384">s4</text>
+<text x="525" y="427">s7</text>
+<path d="M564 422H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="409" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="427" class="label">1 : 1/2</text>
+<text x="904" y="427">s7</text>
+<rect x="510" y="500" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="525" y="534">s8</text>
+<path d="M564 529H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="516" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="534" class="label">0 : 1/2</text>
+<text x="904" y="534">s5</text>
+<text x="525" y="577">s8</text>
+<path d="M564 572H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="559" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="577" class="label">1 : 1/2</text>
+<text x="904" y="577">s8</text>
+<rect x="510" y="650" width="460" height="138" rx="7" fill="#f5f8fa" stroke="#d5e0e6"/>
+<text x="525" y="684">s9</text>
+<path d="M564 679H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="666" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="684" class="label">0 : 1/2</text>
+<text x="904" y="684">s6</text>
+<text x="525" y="727">s9</text>
+<path d="M564 722H880" stroke="#536879" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="666" y="709" width="100" height="23" fill="#f5f8fa"/>
+<text x="676" y="727" class="label">1 : 1/2</text>
+<text x="904" y="727">s9</text>
+</svg></div><p class="note">Each initialization starts with probability 1 at its assigned state: setting-1 → s7; setting-2 → s8; setting-3 → s9. Every native transition is shown above; omitted source/bit/target triples have probability zero.</p></section>
+<footer><p>Offline, exact rational arithmetic. No network, packages, credentials or hidden transition data are required. Computation time and integer sizes grow with word length. The word-layer CLI returns 2ⁿ entries at length n. See GUIDE.md for cost and access details.</p><p id="source-hash" class="exact"></p></footer>
+</main>
+<script id="native-data" type="application/json">{"schema": "finite-edge-emitting-binary-generator-v1", "alphabet": ["0", "1"], "states": ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"], "transitions": {"s0": [{"bit": "0", "next": "s0", "probability": "2/3"}, {"bit": "1", "next": "s1", "probability": "1/3"}], "s1": [{"bit": "0", "next": "s0", "probability": "1/4"}, {"bit": "1", "next": "s1", "probability": "3/4"}], "s2": [{"bit": "0", "next": "s0", "probability": "11/24"}, {"bit": "1", "next": "s1", "probability": "13/24"}], "s3": [{"bit": "0", "next": "s2", "probability": "2/5"}, {"bit": "1", "next": "s3", "probability": "3/5"}], "s4": [{"bit": "0", "next": "s2", "probability": "1/2"}, {"bit": "1", "next": "s3", "probability": "1/2"}], "s5": [{"bit": "0", "next": "s0", "probability": "1/4"}, {"bit": "0", "next": "s1", "probability": "1/4"}, {"bit": "1", "next": "s3", "probability": "1/2"}], "s6": [{"bit": "0", "next": "s0", "probability": "1/3"}, {"bit": "0", "next": "s1", "probability": "1/6"}, {"bit": "1", "next": "s3", "probability": "1/2"}], "s7": [{"bit": "0", "next": "s4", "probability": "1/2"}, {"bit": "1", "next": "s7", "probability": "1/2"}], "s8": [{"bit": "0", "next": "s5", "probability": "1/2"}, {"bit": "1", "next": "s8", "probability": "1/2"}], "s9": [{"bit": "0", "next": "s6", "probability": "1/2"}, {"bit": "1", "next": "s9", "probability": "1/2"}]}, "settings": {"setting-1": {"s7": "1"}, "setting-2": {"s8": "1"}, "setting-3": {"s9": "1"}}}</script>
+<script id="certificate-data" type="application/json">{"schema": "exact-future-span-v1", "source_sha256": "385c3d2be92834aff4619591c4c557c4ecd6ee7f3d3edd80f8ad8c0bab440d89", "state_order": ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9"], "basis": [{"word": "", "column": ["1", "1", "1", "1", "1", "1", "1", "1", "1", "1"]}, {"word": "0", "column": ["2/3", "1/4", "11/24", "2/5", "1/2", "1/2", "1/2", "1/2", "1/2", "1/2"]}, {"word": "00", "column": ["4/9", "1/6", "11/36", "11/60", "11/48", "11/48", "19/72", "1/4", "1/4", "1/4"]}, {"word": "10", "column": ["1/12", "3/16", "13/96", "6/25", "1/5", "1/5", "1/5", "1/4", "1/4", "1/4"]}, {"word": "000", "column": ["8/27", "1/9", "11/54", "11/90", "11/72", "11/72", "19/108", "11/96", "11/96", "19/144"]}, {"word": "100", "column": ["1/18", "1/8", "13/144", "11/100", "11/120", "11/120", "11/120", "1/8", "1/8", "1/8"]}], "closure": [{"bit": "0", "basis_index": 0, "result_word": "0", "coefficients": ["0", "1", "0", "0", "0", "0"]}, {"bit": "1", "basis_index": 0, "result_word": "1", "coefficients": ["1", "-1", "0", "0", "0", "0"]}, {"bit": "0", "basis_index": 1, "result_word": "00", "coefficients": ["0", "0", "1", "0", "0", "0"]}, {"bit": "1", "basis_index": 1, "result_word": "10", "coefficients": ["0", "0", "0", "1", "0", "0"]}, {"bit": "0", "basis_index": 2, "result_word": "000", "coefficients": ["0", "0", "0", "0", "1", "0"]}, {"bit": "1", "basis_index": 2, "result_word": "100", "coefficients": ["0", "0", "0", "0", "0", "1"]}, {"bit": "0", "basis_index": 3, "result_word": "010", "coefficients": ["-3/16", "7/16", "-1/4", "-3/20", "0", "27/20"]}, {"bit": "1", "basis_index": 3, "result_word": "110", "coefficients": ["13/80", "-13/80", "0", "2/5", "0", "-9/20"]}, {"bit": "0", "basis_index": 4, "result_word": "0000", "coefficients": ["0", "0", "0", "0", "2/3", "0"]}, {"bit": "1", "basis_index": 4, "result_word": "1000", "coefficients": ["0", "0", "-1/3", "0", "1/2", "2/3"]}, {"bit": "0", "basis_index": 5, "result_word": "0100", "coefficients": ["-1/48", "3/16", "-1/6", "-1/60", "0", "3/20"]}, {"bit": "1", "basis_index": 5, "result_word": "1100", "coefficients": ["7/80", "-7/80", "0", "-3/20", "0", "9/20"]}], "candidate_log": [{"word": "0", "new_independent_column": true}, {"word": "1", "new_independent_column": false}, {"word": "00", "new_independent_column": true}, {"word": "10", "new_independent_column": true}, {"word": "000", "new_independent_column": true}, {"word": "100", "new_independent_column": true}, {"word": "010", "new_independent_column": false}, {"word": "110", "new_independent_column": false}, {"word": "0000", "new_independent_column": false}, {"word": "1000", "new_independent_column": false}, {"word": "0100", "new_independent_column": false}, {"word": "1100", "new_independent_column": false}], "matrix_order": "V_word = M_first_bit ... M_last_bit * ones", "basis_extension": "Prefix a bit: M_b V_w = V_(bw)", "setting_pairs": [{"first": "setting-1", "second": "setting-2", "equal_for_every_finite_word": true, "witness": null, "basis_comparison": [{"word": "", "first_probability": "1", "second_probability": "1", "first_minus_second": "0"}, {"word": "0", "first_probability": "1/2", "second_probability": "1/2", "first_minus_second": "0"}, {"word": "00", "first_probability": "1/4", "second_probability": "1/4", "first_minus_second": "0"}, {"word": "10", "first_probability": "1/4", "second_probability": "1/4", "first_minus_second": "0"}, {"word": "000", "first_probability": "11/96", "second_probability": "11/96", "first_minus_second": "0"}, {"word": "100", "first_probability": "1/8", "second_probability": "1/8", "first_minus_second": "0"}], "reason": "Equality on the certified closed future span is equivalent to equality on every finite word."}, {"first": "setting-1", "second": "setting-3", "equal_for_every_finite_word": false, "witness": {"word": "000", "first_probability": "11/96", "second_probability": "19/144", "first_minus_second": "-5/288"}, "basis_comparison": [{"word": "", "first_probability": "1", "second_probability": "1", "first_minus_second": "0"}, {"word": "0", "first_probability": "1/2", "second_probability": "1/2", "first_minus_second": "0"}, {"word": "00", "first_probability": "1/4", "second_probability": "1/4", "first_minus_second": "0"}, {"word": "10", "first_probability": "1/4", "second_probability": "1/4", "first_minus_second": "0"}, {"word": "000", "first_probability": "11/96", "second_probability": "19/144", "first_minus_second": "-5/288"}, {"word": "100", "first_probability": "1/8", "second_probability": "1/8", "first_minus_second": "0"}], "reason": "Equality on the certified closed future span is equivalent to equality on every finite word."}, {"first": "setting-2", "second": "setting-3", "equal_for_every_finite_word": false, "witness": {"word": "000", "first_probability": "11/96", "second_probability": "19/144", "first_minus_second": "-5/288"}, "basis_comparison": [{"word": "", "first_probability": "1", "second_probability": "1", "first_minus_second": "0"}, {"word": "0", "first_probability": "1/2", "second_probability": "1/2", "first_minus_second": "0"}, {"word": "00", "first_probability": "1/4", "second_probability": "1/4", "first_minus_second": "0"}, {"word": "10", "first_probability": "1/4", "second_probability": "1/4", "first_minus_second": "0"}, {"word": "000", "first_probability": "11/96", "second_probability": "19/144", "first_minus_second": "-5/288"}, {"word": "100", "first_probability": "1/8", "second_probability": "1/8", "first_minus_second": "0"}], "reason": "Equality on the certified closed future span is equivalent to equality on every finite word."}]}</script>
+<script>"use strict";
+
+// Complete exact-rational engine, usable in the offline page and in Node.
+const EmittedBitModel = (() => {
+  const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { [a, b] = [b, a % b]; } return a; };
+  const rational = (n, d = 1n) => {
+    n = BigInt(n); d = BigInt(d);
+    if (!d) throw new Error("Zero denominator");
+    if (d < 0n) { n = -n; d = -d; }
+    const g = gcd(n, d); return { n: n / g, d: d / g };
+  };
+  const parse = value => {
+    if (value && typeof value.n === "bigint") return value;
+    const parts = String(value).split("/");
+    if (parts.length > 2) throw new Error("Invalid fraction");
+    return rational(parts[0], parts.length === 2 ? parts[1] : 1n);
+  };
+  const add = (a, b) => rational(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => rational(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => rational(a.n * b.n, a.d * b.d);
+  const div = (a, b) => rational(a.n * b.d, a.d * b.n);
+  const eq = (a, b) => a.n === b.n && a.d === b.d;
+  const text = a => a.d === 1n ? String(a.n) : `${a.n}/${a.d}`;
+  const zero = rational(0n), one = rational(1n);
+  const sum = values => values.reduce(add, zero);
+  const check = (condition, message) => { if (!condition) throw new Error(message); };
+
+  function rank(input) {
+    const rows = input.map(row => row.slice());
+    let p = 0;
+    const width = rows.length ? rows[0].length : 0;
+    for (let c = 0; c < width && p < rows.length; c++) {
+      const q = rows.findIndex((row, i) => i >= p && row[c].n !== 0n);
+      if (q < 0) continue;
+      [rows[p], rows[q]] = [rows[q], rows[p]];
+      const d = rows[p][c];
+      rows[p] = rows[p].map(value => div(value, d));
+      for (let i = 0; i < rows.length; i++) {
+        if (i !== p && rows[i][c].n) {
+          const f = rows[i][c];
+          rows[i] = rows[i].map((value, j) => sub(value, mul(f, rows[p][j])));
+        }
+      }
+      p++;
+    }
+    return p;
+  }
+
+  function create(raw, certificate) {
+    const states = raw.states.slice(), n = states.length;
+    check(n > 0 && new Set(states).size === n, "State identities are invalid");
+    check(JSON.stringify(raw.alphabet) === '["0","1"]', "Alphabet mismatch");
+    const stateIndex = Object.fromEntries(states.map((state, i) => [state, i]));
+    const edges = states.map(state => raw.transitions[state].map(edge => ({
+      bit: edge.bit, target: stateIndex[edge.next], probability: parse(edge.probability)
+    })));
+    edges.forEach((row, i) => {
+      check(row.length > 0, `Missing transitions at ${states[i]}`);
+      check(row.every(edge => (edge.bit === "0" || edge.bit === "1") && Number.isInteger(edge.target) && edge.probability.n > 0n), "Invalid transition");
+      check(eq(sum(row.map(edge => edge.probability)), one), "Transition row does not sum to one");
+      check(new Set(row.map(edge => `${edge.bit}/${edge.target}`)).size === row.length, "Duplicate native triple");
+    });
+    const starts = [...Object.keys(raw.settings), ...states];
+    function initial(start) {
+      const mass = states.map(() => zero);
+      if (Object.prototype.hasOwnProperty.call(raw.settings, start)) {
+        for (const [state, value] of Object.entries(raw.settings[start])) {
+          check(Object.prototype.hasOwnProperty.call(stateIndex, state), "Unknown initial state");
+          mass[stateIndex[state]] = parse(value);
+        }
+      } else {
+        check(Object.prototype.hasOwnProperty.call(stateIndex, start), `Unknown initialization ${start}`);
+        mass[stateIndex[start]] = one;
+      }
+      check(mass.every(value => value.n >= 0n) && eq(sum(mass), one), "Invalid initial distribution");
+      return mass;
+    }
+    function advance(mass, bit) {
+      check(bit === "0" || bit === "1", "Observed words must use only 0 and 1");
+      const next = states.map(() => zero);
+      for (let i = 0; i < n; i++) for (const edge of edges[i]) if (edge.bit === bit) {
+        next[edge.target] = add(next[edge.target], mul(mass[i], edge.probability));
+      }
+      return next;
+    }
+    function masses(start, word) {
+      check(/^[01]*$/.test(word), "Observed words must use only 0 and 1; an empty word is allowed");
+      return [...word].reduce(advance, initial(start));
+    }
+    function probability(start, word) { return sum(masses(start, word)); }
+    function columnAction(bit, column) {
+      return edges.map(row => sum(row.filter(edge => edge.bit === bit).map(edge => mul(edge.probability, column[edge.target]))));
+    }
+    const basis = certificate.basis.map(row => ({ word: row.word, column: row.column.map(parse) }));
+    check(JSON.stringify(certificate.state_order) === JSON.stringify(states), "Certificate state order mismatch");
+    check(basis.length > 0 && basis[0].word === "" && basis[0].column.every(v => eq(v, one)), "Missing empty-word vector");
+    check(basis.every(row => row.column.length === n), "Invalid basis vector length");
+    check(rank(states.map((state, i) => basis.map(row => row.column[i]))) === basis.length, "Dependent basis");
+    for (const row of basis) for (let i = 0; i < n; i++) check(eq(probability(states[i], row.word), row.column[i]), "Basis/native probability mismatch");
+    const expectedClosure = new Set(basis.flatMap((row, i) => ["0", "1"].map(bit => `${bit}/${i}`)));
+    check(certificate.closure.length === expectedClosure.size, "Wrong number of closure identities");
+    for (const row of certificate.closure) {
+      const key = `${row.bit}/${row.basis_index}`;
+      check(expectedClosure.delete(key), "Duplicate or unknown closure identity");
+      check(row.result_word === row.bit + basis[row.basis_index].word, "Closure word order mismatch");
+      const coefficients = row.coefficients.map(parse);
+      check(coefficients.length === basis.length, "Wrong closure coefficient count");
+      const actual = columnAction(row.bit, basis[row.basis_index].column);
+      for (let i = 0; i < n; i++) {
+        const expected = sum(basis.map((entry, j) => mul(coefficients[j], entry.column[i])));
+        check(eq(actual[i], expected), "Exact closure identity failed");
+      }
+    }
+    check(expectedClosure.size === 0, "Missing closure identity");
+    function compare(first, second) {
+      const a = initial(first), b = initial(second);
+      const values = basis.map(row => {
+        const p = sum(row.column.map((value, i) => mul(a[i], value)));
+        const q = sum(row.column.map((value, i) => mul(b[i], value)));
+        return { word: row.word, first_probability: text(p), second_probability: text(q), first_minus_second: text(sub(p, q)) };
+      });
+      const witness = values.find(row => row.first_probability !== row.second_probability) || null;
+      return { first, second, equal_for_every_finite_word: witness === null, witness, basis_comparison: values };
+    }
+    function ledger(first, second, word) {
+      check(/^[01]*$/.test(word), "Observed words must use only 0 and 1; an empty word is allowed");
+      let a = initial(first), b = initial(second);
+      const prefixes = [];
+      const dict = mass => Object.fromEntries(states.map((state, i) => [state, text(mass[i])]).filter(([state, value]) => value !== "0"));
+      for (let i = 0; i <= word.length; i++) {
+        const p = sum(a), q = sum(b);
+        prefixes.push({ length: i, prefix: word.slice(0, i), first_mass: dict(a), second_mass: dict(b),
+          first_probability: text(p), second_probability: text(q), first_minus_second: text(sub(p, q)),
+          first_posterior: p.n ? dict(a.map(value => div(value, p))) : null,
+          second_posterior: q.n ? dict(b.map(value => div(value, q))) : null });
+        if (i < word.length) { a = advance(a, word[i]); b = advance(b, word[i]); }
+      }
+      return { first, second, word, prefixes };
+    }
+    const verification = { verified: true, basis_dimension: basis.length,
+      native_transition_count: edges.reduce((s, row) => s + row.length, 0),
+      basis_entries_checked: n * basis.length, closure_identities_checked: certificate.closure.length };
+    return { states, starts, basis, compare, ledger, verification, probability: (start, word) => text(probability(start, word)) };
+  }
+  return { create };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = EmittedBitModel;
+</script>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const displayWord = word => word || "ε";
+  const make = (tag, text, css) => { const element = document.createElement(tag); if (text !== undefined) element.textContent = text; if (css) element.className = css; return element; };
+  const row = values => { const tr = make("tr"); values.forEach(value => tr.append(make("td", String(value), "number"))); return tr; };
+  let currentComparison, currentLedger, calculationId = 0;
+  const actionLog = [];
+  try {
+    const raw = JSON.parse(get("native-data").textContent);
+    const certificate = JSON.parse(get("certificate-data").textContent);
+    const model = EmittedBitModel.create(raw, certificate);
+    const checked = model.verification;
+    get("verified").textContent = `Checked exactly in this page: ${checked.native_transition_count} transitions, ${checked.basis_entries_checked} basis probabilities, ${checked.basis_dimension} independent columns and ${checked.closure_identities_checked} closure identities.`;
+    get("source-hash").textContent = `Native data SHA-256: ${certificate.source_sha256}`;
+    for (const start of model.starts) for (const id of ["first", "second"]) {
+      const option = make("option", start); option.value = start; get(id).append(option);
+    }
+    get("first").value = "setting-1"; get("second").value = "setting-2";
+    function record(action) {
+      const displayedPrefix = currentLedger ? currentLedger.prefixes[Number(get("prefix").value)] : null;
+      actionLog.push({
+        action, at_utc: new Date().toISOString(),
+        form_state: { first: get("first").value, second: get("second").value, word: get("word").value },
+        displayed_state: displayedPrefix ? {
+          calculation_id: calculationId, first: currentLedger.first, second: currentLedger.second,
+          word: currentLedger.word, prefix_length: displayedPrefix.length, prefix: displayedPrefix.prefix,
+          first_probability: displayedPrefix.first_probability, second_probability: displayedPrefix.second_probability,
+          first_minus_second: displayedPrefix.first_minus_second
+        } : null
+      });
+    }
+    function showPrefix() {
+      const index = Number(get("prefix").value);
+      const entry = currentLedger.prefixes[index];
+      get("prefix-label").textContent = `Prefix ${index} of ${currentLedger.word.length}: ${displayWord(entry.prefix)}`;
+      get("prefix-difference").textContent = `Pfirst − Psecond = ${entry.first_minus_second}`;
+      get("previous").disabled = index === 0; get("next").disabled = index === currentLedger.word.length;
+      for (const side of ["first", "second"]) {
+        get(`${side}-mass-label`).textContent = currentLedger[side];
+        get(`${side}-probability`).textContent = `P(${displayWord(entry.prefix)}) = ${entry[`${side}_probability`]}`;
+        const grid = get(`${side}-masses`); grid.replaceChildren();
+        for (const state of model.states) {
+          const value = entry[`${side}_mass`][state] || "0";
+          const cell = make("div", undefined, value === "0" ? "mass zero" : "mass");
+          cell.append(make("strong", state), make("div", value, "value")); grid.append(cell);
+        }
+      }
+      get("posterior-rows").replaceChildren(...model.states.map(state => row([state,
+        entry.first_posterior === null ? "undefined: zero-probability prefix" : entry.first_posterior[state] || "0",
+        entry.second_posterior === null ? "undefined: zero-probability prefix" : entry.second_posterior[state] || "0"])));
+    }
+    function calculate(action) {
+      try {
+        get("error").textContent = "";
+        const first = get("first").value, second = get("second").value, word = get("word").value;
+        const nextLedger = model.ledger(first, second, word);
+        const nextComparison = model.compare(first, second);
+        currentLedger = nextLedger; currentComparison = nextComparison;
+        calculationId++;
+        get("download").disabled = false;
+        const same = currentComparison.equal_for_every_finite_word;
+        get("verdict").className = same ? "verdict" : "verdict different";
+        if (same) get("verdict").textContent = `${first} and ${second} have equal probabilities for every finite observed word. This substitution satisfies the stated criterion.`;
+        else {
+          const w = currentComparison.witness;
+          get("verdict").textContent = `${first} and ${second} differ. The observed word ${displayWord(w.word)} has probabilities ${w.first_probability} and ${w.second_probability}, respectively.`;
+        }
+        get("witness").disabled = same;
+        get("witness").textContent = same ? "No distinguishing word: all-length equality" : `Load distinguishing word ${displayWord(currentComparison.witness.word)}`;
+        get("first-basis-label").textContent = `${first}: probability`; get("second-basis-label").textContent = `${second}: probability`;
+        get("basis-rows").replaceChildren(...currentComparison.basis_comparison.map(entry => row([displayWord(entry.word), entry.first_probability, entry.second_probability, entry.first_minus_second])));
+        get("prefix").max = word.length; get("prefix").value = word.length;
+        get("prefix-rows").replaceChildren(...currentLedger.prefixes.map(entry => row([entry.length, displayWord(entry.prefix), entry.first_probability, entry.second_probability, entry.first_minus_second])));
+        showPrefix(); record(action);
+      } catch (error) {
+        get("error").textContent = error.message;
+        get("download").disabled = true; get("witness").disabled = true;
+        get("verdict").textContent = "No new calculation: correct the invalid observation and press Calculate. The mass and basis tables retain the last successful calculation.";
+        record("rejected-invalid-input");
+      }
+    }
+    get("controls").addEventListener("submit", event => { event.preventDefault(); calculate("calculate"); });
+    for (const id of ["first", "second"]) get(id).addEventListener("change", () => calculate("choose-initialization"));
+    get("witness").addEventListener("click", () => { if (currentComparison.witness) { get("word").value = currentComparison.witness.word; calculate("load-distinguishing-word"); } });
+    get("prefix").addEventListener("input", () => { showPrefix(); record("choose-prefix-length"); });
+    get("previous").addEventListener("click", () => { get("prefix").value = Math.max(0, Number(get("prefix").value) - 1); showPrefix(); record("previous-bit"); });
+    get("next").addEventListener("click", () => { get("prefix").value = Math.min(currentLedger.word.length, Number(get("prefix").value) + 1); showPrefix(); record("next-bit"); });
+    get("download").addEventListener("click", () => {
+      if (get("first").value !== currentLedger.first || get("second").value !== currentLedger.second || get("word").value !== currentLedger.word) calculate("calculate-before-save");
+      if (get("download").disabled) return;
+      record("save-action-readback");
+      const output = { instrument_version: "v1.1", action_log_schema: "form-and-displayed-state-v2", source_sha256: certificate.source_sha256,
+        exported_at_utc: new Date().toISOString(), selected_prefix_length: Number(get("prefix").value),
+        all_length_comparison: currentComparison, word_readback: currentLedger, action_log: actionLog.slice() };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(output, null, 2) + "\n"], { type: "application/json" }));
+      const link = make("a"); link.href = url; link.download = "emitted-bit-action-v1.1.json"; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    const header = make("thead"), headerRow = make("tr"); headerRow.append(make("th", "Latent start"));
+    model.basis.forEach(entry => headerRow.append(make("th", `P(${displayWord(entry.word)})`))); header.append(headerRow);
+    const body = make("tbody"); model.states.forEach((state, i) => body.append(row([state, ...certificate.basis.map(entry => entry.column[i])]))); get("state-basis").append(header, body);
+    for (const identity of certificate.closure) {
+      const terms = identity.coefficients.map((value, i) => ({value, word: certificate.basis[i].word})).filter(term => term.value !== "0");
+      const rhs = terms.length ? terms.map(term => `(${term.value}) V[${displayWord(term.word)}]`).join(" + ") : "0";
+      get("closure").append(make("p", `M[${identity.bit}] V[${displayWord(certificate.basis[identity.basis_index].word)}] = V[${displayWord(identity.result_word)}] = ${rhs}`));
+    }
+    calculate("page-initialization");
+  } catch (error) {
+    get("verified").className = "status bad"; get("verified").textContent = `Verification failed: ${error.message}. The interactive comparison is unavailable.`;
+    document.querySelectorAll("button,select,input").forEach(control => { control.disabled = true; });
+    get("error").textContent = error.stack || error.message;
+  }
+})();
+</script>
+</body>
+</html>

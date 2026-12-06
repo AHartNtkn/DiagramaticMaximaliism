@@ -1,0 +1,65 @@
+{
+  "schema": "q182-05-native-v1",
+  "id": "odd-signal",
+  "title": "Set the reply to the parity of both signals",
+  "domains": {
+    "a": [
+      0,
+      1
+    ],
+    "b": [
+      0,
+      1
+    ],
+    "c": [
+      0,
+      1
+    ]
+  },
+  "prefix": [
+    {
+      "q": "forall",
+      "var": "a"
+    },
+    {
+      "q": "forall",
+      "var": "b"
+    },
+    {
+      "q": "exists",
+      "var": "c"
+    }
+  ],
+  "atoms": [
+    {
+      "id": "allowed",
+      "vars": [
+        "a",
+        "b",
+        "c"
+      ],
+      "rows": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

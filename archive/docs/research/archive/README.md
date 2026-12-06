@@ -1,5 +1,7 @@
 # Request history
 
+[Issued briefs, seven completed rounds and one continuing checkpoint](../responses/incorporated/bundle-5d0d3e2/README.md)
+
 [Twelve exact issued briefs with their replies and disposition](../responses/incorporated/bundle-7d371e0/README.md)
 
 [Discovering when to change viewpoint](Q128-request-04.md) · [Submission, assessment and scope](../responses/incorporated/bundle-6db7bdd/README.md)

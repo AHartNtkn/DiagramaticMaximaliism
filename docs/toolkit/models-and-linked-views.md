@@ -77,3 +77,18 @@ python3 tools/visual_continuation/observation.py
 ```
 
 In each step of the trace, read `current_outcomes` for current alternatives and `worlds` for their retained origins and latent choices. After step two only red and green are possible. Give the second command its own gate name and amber becomes possible too. The observation planner's default examples illustrate when a further output read suffices, when a preliminary operation is needed, and when every attainable experiment fails. It also accepts a JSON file with a machine and possible initial states via `python3 tools/visual_continuation/observation.py INPUT.json`. Exact traces may grow exponentially with independent hidden choices. The observation planner reports incomplete if it exceeds its search budget. To draw another finite system in the interactive reader, paste its native `machine` object into the native-machine field, load it, select a derived class and apply events. [Example input](examples/model-views/three-phase-indicator.json) · [Interactive reader](../../archive/docs/research/responses/incorporated/bundle-7d371e0/Q198/Q198-reader.html) · [Comparison figure](../../archive/docs/research/responses/incorporated/bundle-7d371e0/Q198/Q198-comparison.svg)
+
+## Which findings can the same evidence support?
+
+When a finite task identifies a relation to discover but leaves its meaning open, enumerate the native interpretations allowed by its constraints. Evaluate every requested finding on each *same* interpretation. Keep one row per surviving witness. A row that satisfies each marginal reading separately can still be impossible jointly. Given legal observations and reports, restrict the rows by the observed native transitions. For nondeterministic observations a guaranteed clarification must succeed on every legal report. A finite belief-state calculation finds a policy minimizing worst-case observation count, or shows that the available observations cannot always determine the requested fact. The designer supplies the task-relevant roles, supports, laws and what the user is asking to recover.
+
+For example, three named leads A, B, C occupy distinct indicated positions 0, 1, 2. Suppose a single inspection reads one lead without disturbing the wiring. With no readings there are six consistent arrangements and precisely six occupied ordered pairs for A and B. Reading A=0 leaves two rows.
+
+| A | B | C |
+| --- | --- | --- |
+| 0 | 1 | 2 |
+| 0 | 2 | 1 |
+
+Each of B and C may display 1. They cannot both display 1 in the same installation. Reading B settles the full arrangement. Further readings of A alone cannot distinguish them. The wiring bijection, the permission to inspect and the meaning of a position came from this problem. If the device only shows the set of occupied positions, all six arrangements report the same set; returning any one as the actual wiring would be unwarranted. The [finite grounding API and runnable worked example](../../archive/docs/research/responses/incorporated/bundle-5d0d3e2/Q128/CORE-API.md) give the calculation for typed relations and show how to keep the native witness through multiple readings.
+
+A [phase and cartridge workbench](../../archive/docs/research/responses/incorporated/bundle-5d0d3e2/Q128/Q128-06-workbench.html) lets you try this style of reasoning on linked native accounts and paths. In the phase example the integer index of a route and the endpoint phase do different jobs in following a selected root. When the work can ask about a new finite path or several remembered selections, the reader may need more storage as the query grows. The [coverage argument](../../archive/docs/research/responses/incorporated/bundle-5d0d3e2/Q128/REQUEST-COVERAGE.md) identifies what is promised in these two examples.

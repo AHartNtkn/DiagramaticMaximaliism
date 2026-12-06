@@ -181,7 +181,7 @@ def check_research_invariants(strict_pending: bool) -> list[str]:
         for m in gh_pin_re.finditer(req_text):
             rev, path = m.group(2), m.group(3)
             pinned_checked += 1
-            res = run_cmd(["git", "cat-file", "-e", f"{rev}:{path}"])
+            res = run_cmd(["git", "cat-file", "-e", f"{rev}:{unquote(path)}"])
             if res.returncode != 0:
                 errors.append(
                     f"docs/research/open/{name}: commit-pinned GitHub target not found in git ({rev}:{path})"

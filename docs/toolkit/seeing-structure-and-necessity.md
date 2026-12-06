@@ -71,3 +71,17 @@ PY
 ```
 
 In the first figure the three jobs A, D and F can use only workers 7 and 2. A single blank rectangle witnesses the deficit. In the second, F can also use worker 5. The search constructs a full assignment, and no blank rectangle certifies impossibility. On nonnested permissions the augmenting-route argument still applies; the nested-order rule has lost its premise.
+
+## Select a proof figure for a finite quantified claim
+
+Start with finite domains, a quantifier prefix specifying what the chooser can observe, and a conjunction of tables of allowed tuples. Existential choices may use earlier universal observations. The planner uses exact finite operations to choose among case panels, shared-coordinate joins, independent products and quantified fibres. A join forces two obligations to use the same native values. A case panel makes explicit whether the reader owes every branch or can select one. The selected figure supports local checks and recovery of a strategy or counterstrategy. It minimizes a specified table-record charge inside this grammar. Individual examples may have shorter direct symbolic proofs.
+
+The [two-signal source](examples/signal-parity.json) requires a reply bit c to equal the parity of two independently given signal bits a and b. Run the following commands from the repository root.
+
+```sh
+engine=archive/docs/research/responses/incorporated/bundle-5d0d3e2/Q182
+python3 "$engine/q182_synthesis.py" --compile docs/toolkit/examples/signal-parity.json --output /tmp/parity-plan.json --reader /tmp/parity-reading.json --repair
+python3 "$engine/q182_render_v3.py" /tmp/parity-reading.json --out /tmp/parity
+```
+
+Open `/tmp/parity-reader.html`. With a=1 and b=0, the permitted reply is 1. With a=1 and b=1, it is 0. Keeping the same four allowed triples, move the existential choice of c before the universal observation of b in the source prefix. Either fixed reply now fails for one value of b; the figure gives a counterstrategy. Releasing b before c restores the proof. The executable accepts at most four variables, five atomic tables and three values per domain. All domains must be finite, enumerated and nonempty. Its [soundness and coverage theorem](../../archive/docs/research/responses/incorporated/bundle-5d0d3e2/Q182/Q182-05-discovery-theorem.md) explains the complete finite case fallback. A general claim or a source without a supplied finite relation can still need a different proof principle and a different visual operation.

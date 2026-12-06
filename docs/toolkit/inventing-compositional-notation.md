@@ -58,3 +58,18 @@ python3 tools/transport_parts/heap_discovery.py assemble /tmp/transport-kit/publ
 ~~~
 
 Open `/tmp/transport-kit/transport-palette.svg` to trace the permutations. The `rows` and `weights` in `/tmp/twice/macro.json` give the public start and finish indices and their completion counts. For a new subject, supply a finite alphabet of distinct names and all lawful four-entry rows. The algorithm exhaustively tests orientations, cuts and subgroup actions. Its minimum concerns strand count within faithful permutation representations. If every orientation fails the heap identities, it returns the original law as a whole drawable cell and records the failed tests. Another compositional interpretation may still exist. [Six-position source](examples/transport-parts/six-positions.json) · [Author's two-step assembly](examples/transport-parts/twice.json) · [Executable construction](../../tools/transport_parts/heap_discovery.py)
+
+## Join schedules through shared named events
+
+Suppose each job runs exactly once, and importing two plans makes equal names denote the same job. A partial schedule can be drawn as the set of jobs already performed. Each labelled step adds one eligible job. Two paths ending at the same set admit the same future choices under precedence constraints. Their different past orders still count as different paths. Importing a second plan synchronizes every shared job step and allows private steps when their respective plan permits them. This gives a way to construct the combined state panel without forgetting whose event a later author can mention.
+
+```sh
+panels=archive/docs/research/responses/incorporated/bundle-5d0d3e2/Q189/Q189R4-evidence/designer_panels.py
+python3 "$panels" expand docs/toolkit/examples/named-packets/left.json --out /tmp/left-panel.json
+python3 "$panels" expand docs/toolkit/examples/named-packets/right.json --out /tmp/right-panel.json
+python3 "$panels" join /tmp/left-panel.json /tmp/right-panel.json --out /tmp/combined-panel.json
+python3 "$panels" analyze /tmp/combined-panel.json
+python3 tools/transport_parts/draw_schedule.py /tmp/combined-panel.json /tmp/combined-panel.svg
+```
+
+The last command uses Graphviz. In the [joined diagram](examples/named-packets/shared.svg), the first plan requires A before B. The second requires C before B before D. Read the two possible orders by following arrows from the empty set to the full set. Replace the right input by [a renamed copy](examples/named-packets/right-copy.json), with X in place of B. This removes the synchronization and yields ten interleavings of two independent chains. Reachability, number of paths and the possibility of later imports make different demands on a public interface. The finite refinement procedure can derive necessary distinctions for specified future uses. Finding a structural meaning and a usable graphical rule for them remains a separate design decision. [Public authoring kit](../../archive/docs/research/responses/incorporated/bundle-5d0d3e2/Q189/Q189R4-evidence/PUBLIC-KIT-R4.md)
