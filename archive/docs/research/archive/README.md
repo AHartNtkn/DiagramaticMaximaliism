@@ -1,5 +1,7 @@
 # Request history
 
+[Second general-invention brief](Q199-request-02.md) · [What the two submitted stages establish](../responses/incorporated/bundle-932f605/README.md)
+
 [Issued briefs, seven completed rounds and one continuing checkpoint](../responses/incorporated/bundle-5d0d3e2/README.md)
 
 [Twelve exact issued briefs with their replies and disposition](../responses/incorporated/bundle-7d371e0/README.md)

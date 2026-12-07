@@ -1,0 +1,482 @@
+{
+  "format": "native-bit-program-v1",
+  "head": 0,
+  "legend": [
+    "Native source: receive one bit a once. Retain x0=a and x1=1-a.",
+    "Native law: for every n>=0, x[n+2]=x[n] XOR x[n+1].",
+    "Query record: 1, then n copies of 1, then 0, then selector j (0/1).",
+    "Reply: x[n+j] for that SAME retained infinite trajectory. Stop record: 0.",
+    "Tape cells 0,1 retain x0,x1; cells 2,3 are the current recurrence pair.",
+    "No new source bit is read on later questions. All four tape cells are literal bits.",
+    "Native transitions: 7 + sum(22 + 7*n + 2*j) for a finite completed session."
+  ],
+  "program": {
+    "items": [
+      {
+        "one": {
+          "items": [
+            {
+              "bit": 1,
+              "op": "write"
+            },
+            {
+              "items": [
+                {
+                  "direction": "R",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            },
+            {
+              "bit": 0,
+              "op": "write"
+            },
+            {
+              "items": [
+                {
+                  "direction": "L",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            }
+          ],
+          "op": "seq"
+        },
+        "op": "if",
+        "test": {
+          "kind": "input",
+          "port": "source"
+        },
+        "zero": {
+          "items": [
+            {
+              "bit": 0,
+              "op": "write"
+            },
+            {
+              "items": [
+                {
+                  "direction": "R",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            },
+            {
+              "bit": 1,
+              "op": "write"
+            },
+            {
+              "items": [
+                {
+                  "direction": "L",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            }
+          ],
+          "op": "seq"
+        }
+      },
+      {
+        "body": {
+          "items": [
+            {
+              "one": {
+                "items": [
+                  {
+                    "items": [
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  },
+                  {
+                    "bit": 1,
+                    "op": "write"
+                  },
+                  {
+                    "items": [
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  }
+                ],
+                "op": "seq"
+              },
+              "op": "if",
+              "test": {
+                "kind": "tape"
+              },
+              "zero": {
+                "items": [
+                  {
+                    "items": [
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  },
+                  {
+                    "bit": 0,
+                    "op": "write"
+                  },
+                  {
+                    "items": [
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  }
+                ],
+                "op": "seq"
+              }
+            },
+            {
+              "items": [
+                {
+                  "direction": "R",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            },
+            {
+              "one": {
+                "items": [
+                  {
+                    "items": [
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  },
+                  {
+                    "bit": 1,
+                    "op": "write"
+                  },
+                  {
+                    "items": [
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  }
+                ],
+                "op": "seq"
+              },
+              "op": "if",
+              "test": {
+                "kind": "tape"
+              },
+              "zero": {
+                "items": [
+                  {
+                    "items": [
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  },
+                  {
+                    "bit": 0,
+                    "op": "write"
+                  },
+                  {
+                    "items": [
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      },
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  }
+                ],
+                "op": "seq"
+              }
+            },
+            {
+              "items": [
+                {
+                  "direction": "L",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            },
+            {
+              "items": [
+                {
+                  "direction": "R",
+                  "op": "move"
+                },
+                {
+                  "direction": "R",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            },
+            {
+              "body": {
+                "one": {
+                  "items": [
+                    {
+                      "items": [
+                        {
+                          "direction": "R",
+                          "op": "move"
+                        }
+                      ],
+                      "op": "seq"
+                    },
+                    {
+                      "one": {
+                        "items": [
+                          {
+                            "bit": 0,
+                            "op": "write"
+                          },
+                          {
+                            "items": [
+                              {
+                                "direction": "L",
+                                "op": "move"
+                              }
+                            ],
+                            "op": "seq"
+                          },
+                          {
+                            "bit": 1,
+                            "op": "write"
+                          }
+                        ],
+                        "op": "seq"
+                      },
+                      "op": "if",
+                      "test": {
+                        "kind": "tape"
+                      },
+                      "zero": {
+                        "items": [
+                          {
+                            "bit": 1,
+                            "op": "write"
+                          },
+                          {
+                            "items": [
+                              {
+                                "direction": "L",
+                                "op": "move"
+                              }
+                            ],
+                            "op": "seq"
+                          },
+                          {
+                            "bit": 0,
+                            "op": "write"
+                          }
+                        ],
+                        "op": "seq"
+                      }
+                    }
+                  ],
+                  "op": "seq"
+                },
+                "op": "if",
+                "test": {
+                  "kind": "tape"
+                },
+                "zero": {
+                  "items": [
+                    {
+                      "items": [
+                        {
+                          "direction": "R",
+                          "op": "move"
+                        }
+                      ],
+                      "op": "seq"
+                    },
+                    {
+                      "one": {
+                        "items": [
+                          {
+                            "bit": 1,
+                            "op": "write"
+                          },
+                          {
+                            "items": [
+                              {
+                                "direction": "L",
+                                "op": "move"
+                              }
+                            ],
+                            "op": "seq"
+                          },
+                          {
+                            "bit": 1,
+                            "op": "write"
+                          }
+                        ],
+                        "op": "seq"
+                      },
+                      "op": "if",
+                      "test": {
+                        "kind": "tape"
+                      },
+                      "zero": {
+                        "items": [
+                          {
+                            "bit": 0,
+                            "op": "write"
+                          },
+                          {
+                            "items": [
+                              {
+                                "direction": "L",
+                                "op": "move"
+                              }
+                            ],
+                            "op": "seq"
+                          },
+                          {
+                            "bit": 0,
+                            "op": "write"
+                          }
+                        ],
+                        "op": "seq"
+                      }
+                    }
+                  ],
+                  "op": "seq"
+                }
+              },
+              "op": "while",
+              "test": {
+                "kind": "input",
+                "port": "query"
+              }
+            },
+            {
+              "one": {
+                "items": [
+                  {
+                    "items": [
+                      {
+                        "direction": "R",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  },
+                  {
+                    "op": "emit",
+                    "port": "answer",
+                    "value": "head"
+                  },
+                  {
+                    "items": [
+                      {
+                        "direction": "L",
+                        "op": "move"
+                      }
+                    ],
+                    "op": "seq"
+                  }
+                ],
+                "op": "seq"
+              },
+              "op": "if",
+              "test": {
+                "kind": "input",
+                "port": "query"
+              },
+              "zero": {
+                "op": "emit",
+                "port": "answer",
+                "value": "head"
+              }
+            },
+            {
+              "items": [
+                {
+                  "direction": "L",
+                  "op": "move"
+                },
+                {
+                  "direction": "L",
+                  "op": "move"
+                }
+              ],
+              "op": "seq"
+            }
+          ],
+          "op": "seq"
+        },
+        "op": "while",
+        "test": {
+          "kind": "input",
+          "port": "query"
+        }
+      }
+    ],
+    "op": "seq"
+  },
+  "tape": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

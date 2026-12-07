@@ -1,0 +1,44 @@
+{
+  "format": "native-bit-program-v1",
+  "tape": [0, 0],
+  "head": 0,
+  "legend": [
+    "more=1: a new signal bit follows; more=0: the signal is finished.",
+    "Previous and parity are the two tape bits, initially zero.",
+    "At the end emit 1 exactly when the number of adjacent 11 pairs is odd."
+  ],
+  "program": {
+    "op": "seq",
+    "items": [
+      {
+        "op": "while",
+        "test": {"kind": "input", "port": "more"},
+        "body": {
+          "op": "if",
+          "test": {"kind": "input", "port": "signal"},
+          "zero": {"op": "write", "bit": 0},
+          "one": {
+            "op": "if",
+            "test": {"kind": "tape"},
+            "zero": {"op": "write", "bit": 1},
+            "one": {
+              "op": "seq",
+              "items": [
+                {"op": "move", "direction": "R"},
+                {
+                  "op": "if",
+                  "test": {"kind": "tape"},
+                  "zero": {"op": "write", "bit": 1},
+                  "one": {"op": "write", "bit": 0}
+                },
+                {"op": "move", "direction": "L"}
+              ]
+            }
+          }
+        }
+      },
+      {"op": "move", "direction": "R"},
+      {"op": "emit", "port": "odd", "value": "head"}
+    ]
+  }
+}

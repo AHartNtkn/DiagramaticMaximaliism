@@ -4,7 +4,7 @@ Given a precise mathematical subject, what could a diagram help someone see, pro
 
 The current research objective is to **develop a robust theory for creating novel diagrams from a precisely specified mathematical subject**. A single figure can reveal a relationship in one object or explain a particular proof. When the resulting conventions support further figures, they form a visual language. [What would establish completion](docs/research/completion.md) · [Research plan](docs/research/plan.md)
 
-A general calculus can verify a diagram protocol and search for one with a finite proof once the native task, access and reader operations have independently warranted meanings. Finding those meanings and an affordable graphical construction from a new subject remains open. [What the general result establishes](docs/toolkit/from-a-native-brief.md)
+A constructive native proof can supply a procedure that a fixed graphical worksheet implements, including the evidence that must persist between a reader’s questions. When the worksheet fits the reader and the available resources, this gives a complete route to a diagram. Discovering an effective visual interpretation when that route falls short remains open. [General construction and runnable examples](docs/toolkit/from-a-native-brief.md)
 
 For a concrete design, try [arranging the evidence that explains one instance](docs/toolkit/instance-explanations.md), [deriving a graphical convention from operation tables](docs/toolkit/subject-to-conventions.md), or [making a proof visible](docs/domain-problems/visual-proofs.md). Each method identifies which visual meanings it can derive and which it assumes.
 

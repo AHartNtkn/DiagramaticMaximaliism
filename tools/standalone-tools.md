@@ -6,6 +6,7 @@ Use the [subject workspace](subject-workspace.md) to return to the same subject 
 
 ## Construct a view for another person to use
 
+- [Compile a native procedure to a printable worksheet](../docs/toolkit/from-a-native-brief.md#turn-a-native-proof-into-a-working-figure). Run the printed instructions on a fresh input, retain the required state, and compare the resulting native answer and operation cost with a direct figure.
 - [Construct an exact reader for a native question](../docs/toolkit/from-a-native-brief.md). Change the question or the permitted comparisons and inspect the resulting decision tree or indistinguishable cases.
 - [Design a display and decoder together](../docs/domain-problems/diagram-quality.md#derive-a-display-and-a-reading-rule-together). Change the required witness answer and test whether the same display capacity still suffices.
 - [Derive a complete reading or a lawful control](../docs/toolkit/inventing-readings-and-actions.md). Construct a distinguishing test or parameterize a set of admissible outcomes. The input class, operator access and physical realization matter.

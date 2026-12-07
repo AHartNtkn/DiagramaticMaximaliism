@@ -2,7 +2,7 @@
 
 ## Highest priorities
 
-1. **[Derive a usable visual interpretation from the original subject and purpose](open/Q199-request-02.md).** A general construction calculus starts once the task and access rules are faithfully expressed. This request asks how an independent designer gets there, invents what the reader will see and use, and decides when the resulting figure suffices.
+1. **[Derive a usable visual interpretation from the original subject and purpose](open/Q199-request-03.md).** A native constructive proof can already yield an executable graphical worksheet. The remaining decision is how a designer discovers the interpretation and geometry that actually serve the original use, especially when that worksheet exceeds the reader’s limits.
 2. **[Discover a warranted diagram within the actual design budget](open/Q201-request-01.md).** Even when the interpretation of the task is agreed, eventual discovery can cost more than the project allows. A resolution would tell a designer what they can afford to try from the evidence in the brief, and when a different representation or extra observation could make the design attainable.
 3. **[Discover a mathematical purpose when the decisive criterion is missing](open/Q184-request-05.md).** A designer could give someone a way to originate and test their own question, or use that person's correction to invent a distinction neither party initially knew how to depict. Both situations need a way to tell what the resulting figure affords.
 4. **[Determine which related views suffice together](open/Q128-request-07.md).** Success would let a designer cover work that crosses object kinds, mathematical accounts and changes over time while preserving the reader's actual evidence. One view can suffice.
@@ -12,7 +12,7 @@
 
 | Decision to complete | What a resolution would deliver |
 | --- | --- |
-| [General diagram invention](open/Q199-request-02.md) | A constructive account, an independent warrant for its scope, a stopping decision for a subject, and a usable account of unavoidable limits. |
+| [General diagram invention](open/Q199-request-03.md) | A constructive account, an independent warrant for its scope, a stopping decision for a subject, and a usable account of unavoidable limits. |
 | [Find an attainable diagram under an agreed task and budget](open/Q201-request-01.md) | A construction whose discovery work can be justified from the native starting information, or a principled limit with a useful alternative. |
 | [Discover or elicit a purpose through a figure](open/Q184-request-05.md) | A means of independent exploration when the question is open, and of eliciting an unforeseen distinction when someone can recognize it in a concrete case. |
 | [Derive a sufficient family of related figures](open/Q128-request-07.md) | Native evidence for joint readings, for comparison between accounts and for continuation through changes. A reason to keep, combine or omit views. |

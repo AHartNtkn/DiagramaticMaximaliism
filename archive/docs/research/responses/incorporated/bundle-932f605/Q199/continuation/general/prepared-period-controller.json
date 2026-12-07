@@ -1,0 +1,155 @@
+{
+  "code": [
+    {
+      "op": "halt",
+      "origin": "native-period-proof:halt"
+    },
+    {
+      "one": 11,
+      "op": "branch_input",
+      "origin": "native-period-proof:receive-source",
+      "port": "source",
+      "zero": 2
+    },
+    {
+      "one": 5,
+      "op": "branch_input",
+      "origin": "native-period-proof:start-0",
+      "port": "query",
+      "zero": 0
+    },
+    {
+      "bit": 0,
+      "next": 2,
+      "op": "emit_const",
+      "origin": "native-period-proof:emit-0-0",
+      "port": "answer"
+    },
+    {
+      "bit": 1,
+      "next": 2,
+      "op": "emit_const",
+      "origin": "native-period-proof:emit-0-1",
+      "port": "answer"
+    },
+    {
+      "one": 6,
+      "op": "branch_input",
+      "origin": "native-period-proof:count-0-0",
+      "port": "query",
+      "zero": 8
+    },
+    {
+      "one": 7,
+      "op": "branch_input",
+      "origin": "native-period-proof:count-0-1",
+      "port": "query",
+      "zero": 9
+    },
+    {
+      "one": 5,
+      "op": "branch_input",
+      "origin": "native-period-proof:count-0-2",
+      "port": "query",
+      "zero": 10
+    },
+    {
+      "one": 4,
+      "op": "branch_input",
+      "origin": "native-period-proof:select-0-0",
+      "port": "query",
+      "zero": 3
+    },
+    {
+      "one": 4,
+      "op": "branch_input",
+      "origin": "native-period-proof:select-0-1",
+      "port": "query",
+      "zero": 4
+    },
+    {
+      "one": 3,
+      "op": "branch_input",
+      "origin": "native-period-proof:select-0-2",
+      "port": "query",
+      "zero": 4
+    },
+    {
+      "one": 14,
+      "op": "branch_input",
+      "origin": "native-period-proof:start-1",
+      "port": "query",
+      "zero": 0
+    },
+    {
+      "bit": 0,
+      "next": 11,
+      "op": "emit_const",
+      "origin": "native-period-proof:emit-1-0",
+      "port": "answer"
+    },
+    {
+      "bit": 1,
+      "next": 11,
+      "op": "emit_const",
+      "origin": "native-period-proof:emit-1-1",
+      "port": "answer"
+    },
+    {
+      "one": 15,
+      "op": "branch_input",
+      "origin": "native-period-proof:count-1-0",
+      "port": "query",
+      "zero": 17
+    },
+    {
+      "one": 16,
+      "op": "branch_input",
+      "origin": "native-period-proof:count-1-1",
+      "port": "query",
+      "zero": 18
+    },
+    {
+      "one": 14,
+      "op": "branch_input",
+      "origin": "native-period-proof:count-1-2",
+      "port": "query",
+      "zero": 19
+    },
+    {
+      "one": 12,
+      "op": "branch_input",
+      "origin": "native-period-proof:select-1-0",
+      "port": "query",
+      "zero": 13
+    },
+    {
+      "one": 13,
+      "op": "branch_input",
+      "origin": "native-period-proof:select-1-1",
+      "port": "query",
+      "zero": 12
+    },
+    {
+      "one": 13,
+      "op": "branch_input",
+      "origin": "native-period-proof:select-1-2",
+      "port": "query",
+      "zero": 13
+    }
+  ],
+  "entry": 1,
+  "format": "native-bit-controller-v1",
+  "head": 0,
+  "legend": [
+    "Same native source, pulse/query framing, XOR law and retained trajectory as the main example.",
+    "Native lemma: trajectory has period 3 with values (a,1-a,1).",
+    "The source bit a and residue mod3 are retained by the current controller-state identity.",
+    "All later replies use that same source-selected trajectory; no further source bit is read.",
+    "The one printed tape bit is unused. There is no unbounded integer register.",
+    "Native transitions for a completed session: 3 + sum(n+4)."
+  ],
+  "tape": [
+    0
+  ]
+}

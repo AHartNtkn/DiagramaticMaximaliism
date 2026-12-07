@@ -10,7 +10,7 @@ The [standard for finishing the core, a particular subject and each design goal]
 
 | Commission | Manager's next decision on a response |
 | --- | --- |
-| [General invention](open/Q199-request-02.md) | Start before the source has been translated for any engine. Follow a new brief all the way to a usable figure and a stopping judgment. Inspect the coverage argument, adversarial cases and every place an expert supplied the decisive idea. |
+| [General invention](open/Q199-request-03.md) | Check whether the native proof and the priced worksheet already finish the brief. When they do not, withhold the decisive visual interpretation, follow an independent designer from the native material to a figure, and check the same witness, resource caps and stopping condition in the reader’s actual use. |
 | [Affordable invention for an agreed task](open/Q201-request-01.md) | Fix the source and resource accounts independently. Check whether the proposed method can guide construction before knowing the winning generator, and distinguish intrinsic limitations from a costly search. |
 | [Exploratory and collaborative purpose formation](open/Q184-request-05.md) | Try an unprompted inquiry and an out-of-vocabulary correction separately. Determine whether the design procedure gives a usable answer in both, including when missing preferences require contact. |
 | [Joint coverage by related views](open/Q128-request-07.md) | Withhold the relationship worth drawing. Require a correct combined reading, a test across accounts, a path-dependent continuation, and a warranted decision about which views can be omitted under the respective uses. |

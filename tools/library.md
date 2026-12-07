@@ -25,6 +25,8 @@ When a reader asks how a chosen change would affect the whole calculation, a [co
 
 A subject can arrive as equations before there is a finite table of cases. When the purpose gives requested and adjustable quantities in rational affine laws, projecting the constraints produces a figure for joint feasibility and recovering a witness. A cyclic binary pulse rule instead yields a tile construction for later register sizes. Selecting and justifying the native interpretation is part of using either route. [Work from compact laws](../docs/toolkit/working-from-compact-laws.md)
 
+A proved native strategy can itself be the input to a drawing procedure. A fixed instruction board and working tape implement the strategy, with a cost for every physical operation. For a stream of bits, the native proof also yields a direct four-state figure. They answer the same question under different reading procedures. [Make and run the two figures](../docs/toolkit/from-a-native-brief.md#turn-a-native-proof-into-a-working-figure)
+
 An exact reader model lets a designer ask two different questions. Given possible native situations and legal tests, which sequence of inspections can recover the answer? Given markings and device capabilities, which display and decoder together meet the use? A designer who has yet to identify the right readings must justify the input contract to either construction. [Native question to inspection tree](../docs/toolkit/from-a-native-brief.md) · [Joint display and decoder synthesis](../docs/domain-problems/diagram-quality.md#derive-a-display-and-a-reading-rule-together)
 
 ## Decide what a geometric coincidence means

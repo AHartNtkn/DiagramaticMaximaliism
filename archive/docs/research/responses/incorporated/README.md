@@ -4,6 +4,7 @@ Each submission below has been reviewed and its disposition recorded. The five i
 
 | Response | Questions informed |
 | --- | --- |
+| [Native obligations, causal procedures and graphical realization](bundle-932f605/README.md) | Q199 round 02, initial submission and continuation |
 | [Relative completeness, costs and reader contracts](bundle-5d0d3e2/README.md) | Q128, Q182, Q184 checkpoint, Q188, Q189, Q191, Q199, Q200 and an additional inspection release |
 | [What twelve diagram-discovery responses can settle](bundle-7d371e0/README.md) | Q128, Q182, Q184, Q187–Q189, Q191, Q193–Q196, Q198 |
 | [Contextual responses and returning to the native edit](bundle-6db7bdd/README.md) | Q128 round 04 |

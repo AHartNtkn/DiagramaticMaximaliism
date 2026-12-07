@@ -1,5 +1,7 @@
 # Addressed research
 
+[Realizing a warranted native procedure as a graphical worksheet](Q199-round-02.md)
+
 [Eight goal assessments, including the purpose-formation checkpoint and the relative completeness theorem](../responses/incorporated/bundle-5d0d3e2/README.md)
 
 [Twelve assessments of source-to-diagram constructions, transfer and closure](../responses/incorporated/bundle-7d371e0/README.md)
